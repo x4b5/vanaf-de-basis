@@ -13,7 +13,7 @@
     return `rgb(${[1, 2, 3].map(n => Math.round(a[n] + (b[n] - a[n]) * f)).join()})`;
   }
   function taart({ appels, suiker, oven }) {
-    const top = 62 - appels * 3.5, k = korst(oven), rand = '#1f1235';
+    const top = 62 - appels * 3.5, k = korst(oven), rand = '#1c2708';
     let o = `<ellipse cx="100" cy="121" rx="92" ry="6" fill="${rand}" opacity=".18"/>`;
     o += `<path d="M10 ${top + 6}L28 118H172L190 ${top + 6}Z" fill="${k}" stroke="${rand}" stroke-width="2" stroke-linejoin="round"/>`;
     o += `<path d="M23 ${top + 8}L37 108H163L177 ${top + 8}Z" fill="#f2b75c"/>`;
@@ -24,7 +24,7 @@
     }
     for (let i = 0; i < 7; i++) o += `<rect x="${7 + i * 27}" y="${top - 6 + (i % 2) * 3}" width="25" height="15" rx="6" fill="${k}" stroke="${rand}" stroke-width="2"/>`;
     for (let i = 0; i < suiker / 6; i++) o += `<rect x="${12 + (i * 47) % 176}" y="${top - 10 + (i * 7) % 11}" width="3.4" height="3.4" fill="#fff" stroke="${rand}" stroke-width=".6"/>`;
-    if (oven >= 220) for (const x of [60, 100, 140]) o += `<path d="M${x} ${top - 14}q-8 -7 0 -13t0 -12" fill="none" stroke="#8c8199" stroke-width="3" stroke-linecap="round"/>`;
+    if (oven >= 220) for (const x of [60, 100, 140]) o += `<path d="M${x} ${top - 14}q-8 -7 0 -13t0 -12" fill="none" stroke="#868d79" stroke-width="3" stroke-linecap="round"/>`;
     return o;
   }
   const taartSvg = v => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 200 130'); e.setAttribute('aria-hidden', 'true'); e.innerHTML = taart(v); return e; };
