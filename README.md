@@ -8,7 +8,8 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 
-Geen bouwstap: `index.html`, `style.css` en `voortgang.js` zijn de bron.
+Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
+pagina heeft haar eigen bestanden in haar eigen map.
 
 `voortgang.js` leest de voortgang die de sites zelf in de browser bewaren. Komt er in een site een hoofdstuk of
 toetsvraag bij, pas dan ook het lijstje `vragen` in dat bestand aan.
