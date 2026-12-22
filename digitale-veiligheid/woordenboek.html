@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Woordenboek | Digitale veiligheid</title>
+    <meta name="description" content="Elke vakterm in één zin, met de plek in het huis erbij." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="veilig.css?v=1" />
+    <link rel="stylesheet" href="onderdelen.css?v=1" />
+  </head>
+  <body>
+    <a class="overslaan" href="#inhoud">Naar de inhoud</a>
+    <header class="kop met-foto">
+      <div class="kop-tekst">
+        <nav aria-label="Terug en hulp">
+          <a class="terug" href="../">← Alle onderwerpen</a><a href="./">Digitale veiligheid</a><a class="nood" href="noodgeval.html">Net opgelicht of gehackt?</a>
+        </nav>
+        <h1>Woordenboek</h1>
+        <p class="lede">Vakwoorden zijn vaak het eerste wat je buiten houdt. Hier staat elk woord in één zin, met de plek in huis erbij.</p>
+      </div>
+      <figure>
+        <img src="foto/brievenbussen.jpg" alt="Een wand met honderden koperen postbussen; één klepje staat open." />
+        <figcaption>Foto: <a href="https://stocksnap.io/photo/mail-boxes-TNTZW3A0BN">Bob Richards</a>, CC0</figcaption>
+      </figure>
+    </header>
+    <main id="inhoud" class="ruim">
+      <p>Elke vakterm in één zin, met de plek in het huis erbij.</p>
+      <div class="woordenboek" data-woordenboek="">
+        <div class="sorteer" role="group" aria-label="Volgorde van de lijst">
+          <span class="sorteer-kop">Volgorde</span><button type="button" data-sorteer="az" aria-pressed="true">A–Z</button
+          ><button type="button" data-sorteer="niveau" aria-pressed="false">Makkelijk eerst</button>
+        </div>
+        <label class="zoek"><span>Zoek een woord</span><input type="search" data-zoek="" placeholder="bijv. passkey, router, phishing" autocomplete="off" /></label>
+        <p class="stand" data-stand="" aria-live="polite"></p>
+        <div class="tabel-scroll" tabindex="0" role="region" aria-label="Woordenlijst">
+          <table>
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>In gewone taal</th>
+                <th>In het huis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="woord-2fa-tweestapsverificatie" data-niveau="2">
+                <td>2FA / tweestapsverificatie<span class="voluit"> (two-factor authentication)</span> <span class="niveau">gemiddeld</span></td>
+                <td>Inloggen met twee bewijzen: iets wat je weet én iets wat je hebt. Een code uit een app is 2FA, een passkey ook</td>
+                <td><a href="plattegrond.html#het-tweede-slot-tweestapsverificatie">Het tweede slot</a></td>
+              </tr>
+              <tr id="woord-accountherstel" data-niveau="2">
+                <td>Accountherstel <span class="niveau">gemiddeld</span></td>
+                <td>De achterdeur voor als je niet meer binnenkomt: een herstelmail, herstelcodes of een vraag. Vaak de zwakste plek van een goed beveiligd account</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">De achterdeur van je huis</a></td>
+              </tr>
+              <tr id="woord-aitm-phishing" data-niveau="3">
+                <td>AiTM-phishing<span class="voluit"> (adversary-in-the-middle)</span> <span class="niveau">vakjargon</span></td>
+                <td>
+                  Een nepsite die alles wat jij invult meteen doorgeeft aan de echte site, dus ook je code uit de app. Een passkey trapt er niet in, want die werkt alleen op het
+                  echte adres
+                </td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">De babbeltruc met een tussenpersoon</a></td>
+              </tr>
+              <tr id="woord-alias-e-mail" data-niveau="2">
+                <td>Alias (e-mail) <span class="niveau">gemiddeld</span></td>
+                <td>Een wegwerpadres dat doorstuurt naar je echte adres</td>
+                <td><a href="plattegrond.html#de-brievenbus-e-mail-sms-en-whatsapp">Een aparte brievenbus per afzender</a></td>
+              </tr>
+              <tr id="woord-antivirus-virusscanner" data-niveau="1">
+                <td>Antivirus / virusscanner <span class="niveau">makkelijk</span></td>
+                <td>Programma dat bekende malware herkent en tegenhoudt. Windows en macOS hebben er zelf een ingebouwd</td>
+                <td>De ongediertebestrijder met een vast rondje</td>
+              </tr>
+              <tr id="woord-authenticator-app" data-niveau="2">
+                <td>Authenticator-app <span class="niveau">gemiddeld</span></td>
+                <td>App die elke halve minuut een nieuwe inlogcode maakt. In het jargon: TOTP, voluit time-based one-time password</td>
+                <td><a href="plattegrond.html#het-tweede-slot-tweestapsverificatie">De sleutel van het tweede slot</a></td>
+              </tr>
+              <tr id="woord-avg" data-niveau="2">
+                <td>AVG<span class="voluit"> (Algemene verordening gegevensbescherming)</span> <span class="niveau">gemiddeld</span></td>
+                <td>De Europese privacywet over omgaan met persoonsgegevens</td>
+                <td>De huisregels voor andermans sleutels</td>
+              </tr>
+              <tr id="woord-back-up" data-niveau="1">
+                <td>Back-up <span class="niveau">makkelijk</span></td>
+                <td>Een kopie van je bestanden op een andere plek</td>
+                <td><a href="plattegrond.html#de-brandkast-buiten-de-deur-back-ups">De brandkast buiten de deur</a></td>
+              </tr>
+              <tr id="woord-botnet" data-niveau="3">
+                <td>Botnet <span class="niveau">vakjargon</span></td>
+                <td>Een leger van gekaapte apparaten (vaak oude routers) dat samen aanvallen uitvoert</td>
+                <td><a href="plattegrond.html#tuinhek-en-meterkast-router-en-wifi">Jouw schuur als schuilplaats van een ander</a></td>
+              </tr>
+              <tr id="woord-brute-force" data-niveau="2">
+                <td>Brute force <span class="niveau">gemiddeld</span></td>
+                <td>Automatisch miljoenen wachtwoorden proberen tot er een past. Lengte is het beste tegengif</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">Alle sleutels van de sleutelmaker langslopen</a></td>
+              </tr>
+              <tr id="woord-bsn" data-niveau="1">
+                <td>BSN<span class="voluit"> (burgerservicenummer)</span> <span class="niveau">makkelijk</span></td>
+                <td>Je burgerservicenummer, het nummer waarmee de overheid je kent. Met je naam, geboortedatum en BSN kan iemand een lening op jouw naam afsluiten</td>
+                <td><a href="plattegrond.html#de-eigendomsakte-je-identiteit">Het nummer op je eigendomsakte</a></td>
+              </tr>
+              <tr id="woord-ceo-fraude" data-niveau="2">
+                <td>CEO-fraude <span class="niveau">gemiddeld</span></td>
+                <td>Een oplichter doet zich voor als je baas en vraagt om een spoedbetaling</td>
+                <td>De inbreker die zegt dat hij van de huisbaas komt</td>
+              </tr>
+              <tr id="woord-certificaat-https" data-niveau="2">
+                <td>Certificaat / https<span class="voluit"> (hypertext transfer protocol secure)</span> <span class="niveau">gemiddeld</span></td>
+                <td>Het bewijs dat je echt met dit webadres praat, zichtbaar als het slotje in de adresbalk. Het zegt niets over of de site eerlijk is</td>
+                <td>Het naambordje naast de deur</td>
+              </tr>
+              <tr id="woord-cloud" data-niveau="1">
+                <td>Cloud <span class="niveau">makkelijk</span></td>
+                <td>Bestanden of diensten op de computers van een bedrijf ergens anders, bereikbaar via internet</td>
+                <td><a href="plattegrond.html#de-brandkast-buiten-de-deur-back-ups">De opslag buiten de deur</a></td>
+              </tr>
+              <tr id="woord-cloud-act" data-niveau="3">
+                <td>CLOUD Act<span class="voluit"> (Clarifying Lawful Overseas Use of Data Act)</span> <span class="niveau">vakjargon</span></td>
+                <td>Amerikaanse wet uit 2018: een Amerikaans bedrijf moet op bevel gegevens afgeven, ook als die in Europa op een server staan</td>
+                <td><a href="plattegrond.html#de-brandkast-buiten-de-deur-back-ups">De buurman die jouw reservesleutel aan een ander land moet afgeven</a></td>
+              </tr>
+              <tr id="woord-cookie" data-niveau="1">
+                <td>Cookie <span class="niveau">makkelijk</span></td>
+                <td>Klein bestandje dat een site op je apparaat zet om je te herkennen. Cookies van derden dienen vooral om je te volgen</td>
+                <td><a href="plattegrond.html#de-ramen-je-browser">Een krijtstreepje van de bezoeker op je deurpost</a></td>
+              </tr>
+              <tr id="woord-credential-stuffing" data-niveau="3">
+                <td>Credential stuffing <span class="niveau">vakjargon</span></td>
+                <td>Gelekte combinaties van adres en wachtwoord automatisch bij andere sites proberen. Werkt alleen als je een wachtwoord hergebruikt</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">De gestolen sleutel op elke deur in de straat proberen</a></td>
+              </tr>
+              <tr id="woord-data-privacy-framework" data-niveau="3">
+                <td>Data Privacy Framework <span class="niveau">vakjargon</span></td>
+                <td>De afspraak uit 2023 waardoor bedrijven persoonsgegevens naar de VS mogen sturen. De twee afspraken ervoor verklaarde het Europese Hof ongeldig</td>
+                <td><a href="plattegrond.html#de-brandkast-buiten-de-deur-back-ups">Het contract met de buren over wat ze met jouw sleutel mogen</a></td>
+              </tr>
+              <tr id="woord-datalek" data-niveau="1">
+                <td>Datalek <span class="niveau">makkelijk</span></td>
+                <td>Gegevens die bij een bedrijf op straat komen te liggen</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">Inbraak bij de sleutelmaker</a></td>
+              </tr>
+              <tr id="woord-ddos-aanval" data-niveau="3">
+                <td>DDoS-aanval<span class="voluit"> (distributed denial of service)</span> <span class="niveau">vakjargon</span></td>
+                <td>Duizenden computers bezoeken tegelijk één site, zodat die voor echte bezoekers onbereikbaar wordt</td>
+                <td>Een steen door de ruit, geen inbraak</td>
+              </tr>
+              <tr id="woord-deepfake" data-niveau="2">
+                <td>Deepfake <span class="niveau">gemiddeld</span></td>
+                <td>Met AI (kunstmatige intelligentie) nagemaakte video, foto of stem van een echt persoon</td>
+                <td>Een inbreker met het gezicht van je buurman</td>
+              </tr>
+              <tr id="woord-digitale-soevereiniteit" data-niveau="2">
+                <td>Digitale soevereiniteit <span class="niveau">gemiddeld</span></td>
+                <td>Zelf kunnen bepalen wie bij je gegevens kan en welke wet daarvoor geldt, zonder afhankelijk te zijn van bedrijven of landen buiten Europa</td>
+                <td>Zelf de baas over je eigen sleutelbos</td>
+              </tr>
+              <tr id="woord-dns" data-niveau="3">
+                <td>DNS<span class="voluit"> (domain name system)</span> <span class="niveau">vakjargon</span></td>
+                <td>Het telefoonboek van internet: het zet een webadres om in het nummer van de server. Een filterende DNS-dienst blokkeert bekende foute adressen</td>
+                <td><a href="plattegrond.html#tuinhek-en-meterkast-router-en-wifi">De portier die opzoekt waar je heen wilt</a></td>
+              </tr>
+              <tr id="woord-eenmalige-code" data-niveau="1">
+                <td>Eenmalige code <span class="niveau">makkelijk</span></td>
+                <td>Een code die maar een keer geldig is, per sms of uit een app. Uit een app is veiliger, want sms is te onderscheppen</td>
+                <td><a href="plattegrond.html#het-tweede-slot-tweestapsverificatie">Het wachtwoord van vanavond</a></td>
+              </tr>
+              <tr id="woord-encryptie-versleuteling" data-niveau="2">
+                <td>Encryptie / versleuteling <span class="niveau">gemiddeld</span></td>
+                <td>Gegevens onleesbaar maken voor wie de sleutel niet heeft</td>
+                <td>Een kluis om je spullen</td>
+              </tr>
+              <tr id="woord-end-to-end-versleuteling" data-niveau="2">
+                <td>End-to-end-versleuteling <span class="niveau">gemiddeld</span></td>
+                <td>Alleen de verzender en de ontvanger kunnen het bericht lezen, de dienst ertussen niet</td>
+                <td>Een brief in een verzegelde envelop</td>
+              </tr>
+              <tr id="woord-entropie" data-niveau="3">
+                <td>Entropie <span class="niveau">vakjargon</span></td>
+                <td>De maat voor hoe onvoorspelbaar een wachtwoord is. Een woord erbij levert meer op dan een rar teken erbij</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">Hoeveel standen het slot heeft</a></td>
+              </tr>
+              <tr id="woord-extensie" data-niveau="2">
+                <td>Extensie <span class="niveau">gemiddeld</span></td>
+                <td>Een uitbreiding voor je browser</td>
+                <td><a href="plattegrond.html#de-ramen-je-browser">Iemand die mag meekijken door je raam</a></td>
+              </tr>
+              <tr id="woord-fido2-webauthn" data-niveau="3">
+                <td>FIDO2 / WebAuthn<span class="voluit"> (Fast Identity Online 2 / Web Authentication)</span> <span class="niveau">vakjargon</span></td>
+                <td>De open standaard waar passkeys op draaien. Daarom werkt een passkey bij elk merk en op elke site die meedoet</td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">De norm waar elk slot zich aan houdt</a></td>
+              </tr>
+              <tr id="woord-firmware" data-niveau="3">
+                <td>Firmware <span class="niveau">vakjargon</span></td>
+                <td>De ingebouwde software van een apparaat, zoals je router</td>
+                <td><a href="plattegrond.html#tuinhek-en-meterkast-router-en-wifi">Het binnenwerk van het slot</a></td>
+              </tr>
+              <tr id="woord-gastnetwerk" data-niveau="2">
+                <td>Gastnetwerk <span class="niveau">gemiddeld</span></td>
+                <td>Een tweede wifi-netwerk van hetzelfde kastje, los van je eigen apparaten. Slimme apparaten horen daarop</td>
+                <td><a href="plattegrond.html#de-kattenluikjes-slimme-apparaten">De bijkeuken met een eigen deur</a></td>
+              </tr>
+              <tr id="woord-hacktivist" data-niveau="3">
+                <td>Hacktivist <span class="niveau">vakjargon</span></td>
+                <td>Iemand die hackt uit politieke overtuiging, vaak in een groep en soms gestuurd door een land</td>
+                <td>De relschopper in de straat</td>
+              </tr>
+              <tr id="woord-hardware-key" data-niveau="3">
+                <td>Hardware key <span class="niveau">vakjargon</span></td>
+                <td>
+                  Een fysiek sleuteltje dat je in je apparaat steekt of ertegen houdt: een passkey in metaal, en de sterkste vorm van 2FA. In winkels heet hij ook security key
+                </td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">Een echte sleutel aan je sleutelbos</a></td>
+              </tr>
+              <tr id="woord-hash" data-niveau="3">
+                <td>Hash <span class="niveau">vakjargon</span></td>
+                <td>De onomkeerbare vingerafdruk van een wachtwoord. Een goede site bewaart die in plaats van je wachtwoord zelf</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">De afdruk van de sleutel, niet de sleutel</a></td>
+              </tr>
+              <tr id="woord-helpdeskfraude" data-niveau="1">
+                <td>Helpdeskfraude <span class="niveau">makkelijk</span></td>
+                <td>Iemand belt of appt namens je bank of een groot techbedrijf en praat je naar een betaling of een installatie</td>
+                <td>De valse loodgieter aan de deur</td>
+              </tr>
+              <tr id="woord-herstelcodes" data-niveau="2">
+                <td>Herstelcodes <span class="niveau">gemiddeld</span></td>
+                <td>Eenmalige noodcodes om binnen te komen zonder telefoon. Ook wel noodcodes of backup codes</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">De reservesleutel bij de buren</a></td>
+              </tr>
+              <tr id="woord-hoofdwachtwoord" data-niveau="1">
+                <td>Hoofdwachtwoord <span class="niveau">makkelijk</span></td>
+                <td>Het ene lange wachtwoord dat je wachtwoordmanager opent. Als enige moet je dit uit je hoofd kennen</td>
+                <td><a href="plattegrond.html#de-sleutelkluis-de-wachtwoordmanager">De sleutel van de sleutelkluis</a></td>
+              </tr>
+              <tr id="woord-identiteitsfraude" data-niveau="1">
+                <td>Identiteitsfraude <span class="niveau">makkelijk</span></td>
+                <td>Iemand doet zich met jouw gegevens voor als jou, bijvoorbeeld om een lening of abonnement af te sluiten</td>
+                <td><a href="plattegrond.html#de-eigendomsakte-je-identiteit">Iemand zet zijn naam op jouw eigendomsakte</a></td>
+              </tr>
+              <tr id="woord-kwantumcomputer" data-niveau="3">
+                <td>Kwantumcomputer <span class="niveau">vakjargon</span></td>
+                <td>Nieuw type computer dat bepaalde wiskundige sloten kan breken</td>
+                <td>De loper voor oude sloten</td>
+              </tr>
+              <tr id="woord-malware" data-niveau="2">
+                <td>Malware <span class="niveau">gemiddeld</span></td>
+                <td>Verzamelnaam voor kwaadaardige software</td>
+                <td>Ongedierte in huis</td>
+              </tr>
+              <tr id="woord-open-broncode" data-niveau="3">
+                <td>Open broncode <span class="niveau">vakjargon</span></td>
+                <td>Software waarvan iedereen de binnenkant mag inzien en controleren. In het Engels: open source</td>
+                <td>Een slot waarvan de tekening openbaar is</td>
+              </tr>
+              <tr id="woord-openbare-wifi" data-niveau="1">
+                <td>Openbare wifi <span class="niveau">makkelijk</span></td>
+                <td>Gratis wifi in een cafe, hotel of trein, gedeeld met onbekenden</td>
+                <td><a href="plattegrond.html#de-overdekte-gang-de-vpn">Een gang waar iedereen in loopt</a></td>
+              </tr>
+              <tr id="woord-passkey" data-niveau="2">
+                <td>Passkey <span class="niveau">gemiddeld</span></td>
+                <td>Inloggen met je toestel plus je vinger, gezicht of pincode: twee stappen in één handeling, dus een vorm van 2FA. Op deze site ook de zegelring</td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">De sleutel die niet te kopiëren is</a></td>
+              </tr>
+              <tr id="woord-phishing" data-niveau="1">
+                <td>Phishing <span class="niveau">makkelijk</span></td>
+                <td>Nepbericht dat je laat klikken, inloggen of betalen</td>
+                <td><a href="plattegrond.html#de-brievenbus-e-mail-sms-en-whatsapp">De babbeltruc aan de deur</a></td>
+              </tr>
+              <tr id="woord-post-kwantumcryptografie" data-niveau="3">
+                <td>Post-kwantumcryptografie <span class="niveau">vakjargon</span></td>
+                <td>Nieuwe versleuteling die bestand is tegen kwantumcomputers</td>
+                <td>De nieuwe generatie sloten</td>
+              </tr>
+              <tr id="woord-publieke-en-private-sleutel" data-niveau="3">
+                <td>Publieke en private sleutel <span class="niveau">vakjargon</span></td>
+                <td>Een paar sleutels dat bij elkaar hoort: de ene mag iedereen hebben, de andere blijft bij jou en verlaat je toestel nooit. Zo werkt een passkey</td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">Een brievenbus waar iedereen iets in kan doen, met een sleutel om hem te legen</a></td>
+              </tr>
+              <tr id="woord-qr-phishing" data-niveau="2">
+                <td>QR-phishing<span class="voluit"> (quick response)</span> <span class="niveau">gemiddeld</span></td>
+                <td>Een valse QR-code, vaak als sticker over de echte heen, die je naar een nep-betaalpagina stuurt. In het jargon: quishing</td>
+                <td><a href="plattegrond.html#de-brievenbus-e-mail-sms-en-whatsapp">Een vals bordje bij de voordeur</a></td>
+              </tr>
+              <tr id="woord-ransomware" data-niveau="2">
+                <td>Ransomware <span class="niveau">gemiddeld</span></td>
+                <td>Software die je bestanden gijzelt voor losgeld</td>
+                <td><a href="plattegrond.html#de-brandkast-buiten-de-deur-back-ups">Gijzeling van je inboedel</a></td>
+              </tr>
+              <tr id="woord-router" data-niveau="1">
+                <td>Router <span class="niveau">makkelijk</span></td>
+                <td>Het kastje dat je huis met internet verbindt</td>
+                <td><a href="plattegrond.html#tuinhek-en-meterkast-router-en-wifi">Tuinhek en meterkast</a></td>
+              </tr>
+              <tr id="woord-schijfversleuteling" data-niveau="2">
+                <td>Schijfversleuteling <span class="niveau">gemiddeld</span></td>
+                <td>Alles op je laptop onleesbaar maken zonder jouw wachtwoord. Heet FileVault op een Mac en BitLocker op Windows</td>
+                <td><a href="plattegrond.html#de-tweede-voordeur-het-account-van-je-telefoon-of-computer">Een kluisdeur om je hele huis</a></td>
+              </tr>
+              <tr id="woord-secure-element" data-niveau="3">
+                <td>Secure element <span class="niveau">vakjargon</span></td>
+                <td>Een apart, afgeschermd chipje in je telefoon of laptop waar sleutels in blijven en niet uit komen</td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">De kluis in de muur van het huis</a></td>
+              </tr>
+              <tr id="woord-sextortion" data-niveau="2">
+                <td>Sextortion <span class="niveau">gemiddeld</span></td>
+                <td>Chantage met echte of verzonnen naaktbeelden. Betalen helpt niet: bewaar het bericht, betaal niets en doe aangifte</td>
+                <td>Afpersing aan de voordeur</td>
+              </tr>
+              <tr id="woord-sim-swapping" data-niveau="3">
+                <td>Sim-swapping<span class="voluit"> (subscriber identity module)</span> <span class="niveau">vakjargon</span></td>
+                <td>Je telefoonnummer laten overzetten naar een oplichter, waarna sms-codes bij hém aankomen</td>
+                <td><a href="plattegrond.html#de-brievenbus-e-mail-sms-en-whatsapp">Iemand laat je post omleiden</a></td>
+              </tr>
+              <tr id="woord-social-engineering" data-niveau="3">
+                <td>Social engineering <span class="niveau">vakjargon</span></td>
+                <td>Mensen manipuleren in plaats van systemen hacken</td>
+                <td>De inbreker die aanbelt in een net pak</td>
+              </tr>
+              <tr id="woord-spoofing" data-niveau="2">
+                <td>Spoofing <span class="niveau">gemiddeld</span></td>
+                <td>Een afzender, telefoonnummer of webadres namaken zodat het bekend lijkt</td>
+                <td><a href="plattegrond.html#de-brievenbus-e-mail-sms-en-whatsapp">Een naambordje van de buren op je eigen deur</a></td>
+              </tr>
+              <tr id="woord-statelijke-actor" data-niveau="3">
+                <td>Statelijke actor <span class="niveau">vakjargon</span></td>
+                <td>Een land dat hackt: voor spionage, sabotage of beïnvloeding</td>
+                <td>De inbreker met een leger achter zich</td>
+              </tr>
+              <tr id="woord-tracking" data-niveau="2">
+                <td>Tracking <span class="niveau">gemiddeld</span></td>
+                <td>Volgen wat je online doet om een profiel op te bouwen</td>
+                <td><a href="plattegrond.html#de-ramen-je-browser">Meekijkers door het raam</a></td>
+              </tr>
+              <tr id="woord-update" data-niveau="1">
+                <td>Update <span class="niveau">makkelijk</span></td>
+                <td>Reparatie van fouten in software</td>
+                <td><a href="plattegrond.html#het-onderhoud-updates">De timmerman die scheuren dicht</a></td>
+              </tr>
+              <tr id="woord-vpn" data-niveau="2">
+                <td>VPN<span class="voluit"> (virtual private network)</span> <span class="niveau">gemiddeld</span></td>
+                <td>Een afgeschermde verbinding tussen jou en het internet</td>
+                <td><a href="plattegrond.html#de-overdekte-gang-de-vpn">De overdekte gang naar buiten</a></td>
+              </tr>
+              <tr id="woord-wachtwoordmanager" data-niveau="1">
+                <td>Wachtwoordmanager <span class="niveau">makkelijk</span></td>
+                <td>Programma dat al je wachtwoorden maakt en bewaart. In het Engels: password manager</td>
+                <td><a href="plattegrond.html#de-sleutelkluis-de-wachtwoordmanager">De sleutelkluis</a></td>
+              </tr>
+              <tr id="woord-wachtwoordzin" data-niveau="1">
+                <td>Wachtwoordzin <span class="niveau">makkelijk</span></td>
+                <td>Een wachtwoord van meerdere gewone woorden achter elkaar. Lang, makkelijk te onthouden en juist daardoor sterk. In het Engels: passphrase</td>
+                <td><a href="plattegrond.html#de-sleutels-wachtwoorden">Een sleutel met een heel lange baard</a></td>
+              </tr>
+              <tr id="woord-wifi-versleuteling" data-niveau="2">
+                <td>Wifi-versleuteling <span class="niveau">gemiddeld</span></td>
+                <td>
+                  Het slot op je wifi-netwerk. WPA3 (Wi-Fi Protected Access 3) is de nieuwste, WPA2 is nog goed. Staat er WEP (wired equivalent privacy) of niets, zet het dan om
+                </td>
+                <td><a href="plattegrond.html#tuinhek-en-meterkast-router-en-wifi">Het slot op het tuinhek</a></td>
+              </tr>
+              <tr id="woord-zegelring" data-niveau="1">
+                <td>Zegelring <span class="niveau">makkelijk</span></td>
+                <td>Het beeld dat deze site gebruikt voor de passkey: een sleutel die alleen in jouw hand werkt en die niemand kan namaken</td>
+                <td><a href="plattegrond.html#de-sleutel-die-niemand-kan-namaken-de-passkey">De ring die je niet uitleent</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <nav class="buren" aria-label="Vorige en volgende"><a href="geld-terug.html">← Krijg je je geld terug?</a><a href="bronnen.html">De bronnen →</a></nav>
+    </main>
+    <footer class="paginavoet">
+      <p>
+        Bronnen bij deze pagina staan <a href="bronnen.html">in de bronnenlijst</a>. De tekst komt van <a href="https://digi-fort.nl/">digi-fort.nl</a>, van dezelfde maker, en is
+        daar op 30 september 2026 nagelopen. Telefoonnummers en cijfers zijn opnieuw bekeken op 22 december 2026, waar dat erbij staat. Tekst:
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a>.
+      </p>
+      <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
+    </footer>
+    <script src="gegevens.js?v=1"></script>
+    <script src="onderdelen.js?v=1"></script>
+    <script src="proeven.js?v=1"></script>
+  </body>
+</html>
