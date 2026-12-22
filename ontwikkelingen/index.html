@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat komt eraan? Vanaf de basis</title>
+<meta name="description" content="Zes technologische ontwikkelingen die je de komende tien jaar gaat merken: AI, het volle stroomnet, batterijen, afslankmedicijnen, quantumcomputers en digitaal geld. In gewone taal, met wat zeker is en wat niet.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ontwikkelingen.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Zes ontwikkelingen die je gaat merken, en hoe zeker dat is</h1>
+    <p class="lede">Er is elke dag nieuws over techniek. Het probleem: een wet die al vaststaat klinkt daarin net zo zeker als een gok over 2035. Hier zie je het verschil. Schuif door de jaren.</p>
+
+    <svg id="tijdlijn" role="img" aria-label="Tijdlijn van 2026 tot en met 2035 met zes ontwikkelingen. Onder de schuif staat per jaar wat er gebeurt."></svg>
+    <label class="schuif" for="jaar">Kies een jaar <output id="o-jaar" for="jaar"></output></label>
+    <input type="range" id="jaar" min="2026" max="2035" step="1" value="2027">
+    <ul class="legenda">
+      <li><i class="teken vast"></i>Staat vast: het is al zo, of het staat in de wet</li>
+      <li><i class="teken plan"></i>Gepland: kan nog verschuiven</li>
+      <li><i class="teken gok"></i>Schatting: kan anders lopen</li>
+    </ul>
+    <div class="dit-jaar" aria-live="polite"><ul id="gebeurt"></ul></div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section>
+    <h2>Waarom deze zes?</h2>
+    <p>Ze voldoen alle zes aan drie eisen. Veel mensen in Nederland krijgen ermee te maken. Het gebeurt binnen ongeveer tien jaar. En er ligt al iets concreets: een meting, een product, een wet of een akkoord.</p>
+    <p>Dat blijft een keuze. Onderaan lees je <a href="#net-niet">wat de lijst net niet haalde</a>.</p>
+  </section>
+
+  <section id="ai">
+    <h2>1. AI gaat zelf klussen afmaken</h2>
+    <p>Een chatbot geeft antwoord, maar het werk doe je daarna nog zelf. Dat is het probleem dat een <b>AI-agent</b> oplost. Die krijgt een opdracht, zet zelf de stappen, controleert het resultaat en gaat door tot het af is. Een chatbot is een kookboek. Een agent staat in de keuken.</p>
+    <p>Onderzoeksbureau METR meet hoe lang zo'n klus mag zijn. Ze kijken hoeveel uur een mens over een taak doet, vooral bij programmeerwerk. Begin 2025 lukte AI een klus van ongeveer één uur in de helft van de gevallen. In november 2026 was dat ongeveer 40 uur: een hele werkweek.</p>
+    <p>Dat gaat snel omdat het steeds verdubbelt. Hoe snel het verder gaat, weet niemand. Probeer het zelf.</p>
+
+    <div class="lab" role="group" aria-labelledby="lab-ai">
+      <h3 id="lab-ai">Zelf proberen: hoe groot wordt de klus?</h3>
+      <label for="dubbel">De klus wordt twee keer zo lang in <output id="o-dubbel" for="dubbel"></output></label>
+      <input type="range" id="dubbel" min="2" max="12" step="0.5" value="3.5">
+      <label for="houdt">Die groei houdt nog aan <output id="o-houdt" for="houdt"></output></label>
+      <input type="range" id="houdt" min="0" max="25" step="1" value="25">
+      <svg id="groei" role="img" aria-label="Grafiek van de lengte van een klus die AI in de helft van de gevallen afmaakt, van begin 2025 tot eind 2028."></svg>
+      <p class="uitkomst" id="groei-tekst" aria-live="polite"></p>
+      <p class="bij">Elke lijn omhoog is een veel grotere stap dan de vorige. De verticale streep bij november 2026 is de onzekerheid van METR zelf: ergens tussen 13 en ruim 2.600 uur.</p>
+      <p><b>Opdracht.</b> Zet de verdubbeling op 3,5 maand en laat de groei na 6 maanden stoppen. Hoeveel scheelt dat eind 2028?</p>
+      <details><summary>Wat je zou moeten zien</summary><p>Met doorgaande groei kom je op jaren werk uit. Stopt het na een half jaar, dan blijft het bij ongeveer drieënhalve werkweek. De meting van nu is hetzelfde. Alleen de aanname over de toekomst verschilt.</p></details>
+    </div>
+
+    <p><b>Wat merk jij ervan?</b> In 2026 gebruikte 54 procent van de Nederlanders vanaf 12 jaar AI, een jaar eerder 41 procent. Bij bedrijven ging het van 18 naar 41 procent. Voor AI die meebeslist over bijvoorbeeld sollicitaties gelden vanaf 2 december 2027 strenge Europese regels. Dat zou eerst al in 2026 ingaan, maar is uitgesteld.</p>
+    <p class="onzeker"><b>Wat we niet weten.</b> Een test is geen kantoor. Een klus die in de helft van de gevallen lukt, moet je nog steeds nakijken. Hoeveel banen erdoor veranderen, valt uit deze meting niet af te leiden.</p>
+    <p class="bron">Bronnen: <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, november 2026</a>, <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1">METR, januari 2026</a>, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/49/meer-mensen-gebruiken-ai-ook-populariteit-slimme-apparaten-gegroeid">CBS over mensen</a>, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/48/ai-gebruik-bedrijven-ruim-verdubbeld-sterkste-toename-in-mkb">CBS over bedrijven</a> en <a href="https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act">White &amp; Case over de AI-wet</a>.</p>
+  </section>
+
+  <section id="stroom">
+    <h2>2. Stroom is er genoeg, maar de weg is vol</h2>
+    <p>Een stroomnet lijkt op een snelweg. Meestal kun je doorrijden, maar tussen 16 en 21 uur staat het vast. Dan komen mensen thuis, gaan ze koken en laden ze de auto op. Omdat het net op dat drukste moment niet mag bezwijken, mag er bijna niemand meer bij. Dat heet <b>netcongestie</b>.</p>
+    <p>Halverwege 2026 stonden er bij de regionale netbeheerders 15.498 aanvragen voor stroom in de wachtrij. In Utrecht geldt sinds 1 juli 2026 een stop op nieuwe en zwaardere aansluitingen, ook voor woningen.</p>
+    <p>Intussen komen er grote verbruikers bij. Datacenters zijn gebouwen vol computers waar websites en AI op draaien. Hun deel van de Nederlandse stroom groeit elk jaar:</p>
+    <figure>
+      <ol class="staven" id="staven"></ol>
+      <figcaption>Deel van alle stroom in Nederland dat naar datacenters gaat, in procenten. Het cijfer over 2025 is voorlopig.</figcaption>
+    </figure>
+    <p>Wereldwijd verwacht het Internationaal Energieagentschap een verdubbeling: van 485 terawattuur in 2025 naar ongeveer 950 in 2030. Dat is ruim acht keer zoveel als heel Nederland nu verbruikt.</p>
+    <p><b>Wat merk jij ervan?</b> Een bedrijf, school of nieuwe wijk moet soms jaren wachten. En er wordt gewerkt aan tarieven waarmee stroom buiten de drukke uren goedkoper wordt.</p>
+    <p class="onzeker"><b>Wat we niet weten.</b> Wanneer de file oplost. In Utrecht verwacht de gemeente dat tussen 2033 en 2035, terwijl eerder 2029 de planning was. Een nieuw hoogspanningsstation bouwen duurt gemiddeld zo'n tien jaar.</p>
+    <p class="bron">Bronnen: <a href="https://omgevingsweb.nl/wp-content/uploads/2026/10/108251533-Bijlage-Actualisatie-van-de-voortgang-LAN-najaar-2026.pdf">Netbeheer Nederland, oktober 2026</a>, <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/duurzame-energie/kabinet-neemt-maatregelen-tegen-vol-elektriciteitsnet-netcongestie">Rijksoverheid</a>, <a href="https://energieloketondernemers.utrecht.nl/inzicht-krijgen/vol-stroomnet">gemeente Utrecht</a>, <a href="https://www.binnenlandsbestuur.nl/ruimte-en-milieu/gemeente-utrecht-aan-vooravond-van-volledige-aansluitstop">Binnenlands Bestuur</a>, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/47/datacenters-verbruiken-5-0-procent-van-de-elektriciteit">CBS over datacenters</a> en <a href="https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary">IEA, 2026</a>.</p>
+  </section>
+
+  <section id="batterijen">
+    <h2>3. Batterijen maken van zonnestroom avondstroom</h2>
+    <p>Zonnepanelen leveren midden op de dag, terwijl je de meeste stroom 's avonds gebruikt. Een batterij is een voorraadkast: je vult hem als er veel is en haalt eruit als er weinig is. Dat idee is oud. Het was alleen veel te duur.</p>
+    <p>Dat is veranderd. Tussen 2010 en 2025 werden batterijpakketten 93 procent goedkoper, als je de inflatie meetelt. In 2026 kostte een pakket gemiddeld 117 dollar per kilowattuur. Eén kilowattuur is genoeg om ongeveer een uur te stofzuigen.</p>
+    <p><b>Wat merk jij ervan?</b> Elektrische auto's en thuisbatterijen worden voor meer mensen betaalbaar. En vanaf 1 januari 2027 stopt salderen. Dan loont het meer om je eigen zonnestroom te bewaren. Hoe dat zit, lees je op de pagina over <a href="../saldering/">saldering</a>.</p>
+    <p class="onzeker"><b>Wat we niet weten.</b> Of de prijs blijft dalen. In 2026 steeg hij juist met 5 procent, pas voor de tweede keer sinds 2010. Onderzoeksbureau BloombergNEF verwacht voor 2027 weer een daling. De genoemde prijs is ook niet wat jij betaalt: kast, elektronica en installatie komen erbij.</p>
+    <p class="bron">Bronnen: BloombergNEF, <a href="https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/">december 2026</a> en <a href="https://about.bnef.com/insights/clean-transport/new-record-lows-for-battery-prices/">december 2025</a>.</p>
+  </section>
+
+  <section id="afslanken">
+    <h2>4. Medicijnen die de honger zachter zetten</h2>
+    <p>Afvallen lukt veel mensen wel, maar op gewicht blijven bijna niet. Je lichaam vecht terug met meer honger. Nieuwe medicijnen doen een stofje na dat je darmen maken na het eten. Je hersenen krijgen daardoor het seintje "ik zit vol". Het is alsof iemand de volumeknop van je honger zachter draait.</p>
+    <p>Dat kon met een prik, en er komt nu ook een pil. In mei 2026 gaf het Europees Geneesmiddelenbureau een positief oordeel over Wegovy als tablet. In het onderzoek verloren mensen daarmee gemiddeld 13,6 procent van hun gewicht. Met een neppil was dat 2,2 procent.</p>
+    <p><b>Wat merk jij ervan?</b> Begin 2026 gebruikten naar schatting ruim 80.000 mensen in Nederland een middel om af te vallen. De bekendste twee, Wegovy en Mounjaro, worden voor overgewicht nog niet vergoed. Het Zorginstituut onderzoekt of dat moet veranderen. Die beoordeling ligt sinds eind november 2026 maximaal drie maanden stil.</p>
+    <p class="onzeker"><b>Wat we niet weten.</b> Of je ze je leven lang moet slikken. Wie stopt, komt weer aan: onderzoekers uit Oxford berekenen dat je na ongeveer anderhalf jaar terug bent bij af. Ook de rekening is onzeker. Als iedereen die ervoor in aanmerking komt ze krijgt, kan dat in theorie oplopen tot 10 miljard euro per jaar.</p>
+    <p class="bron">Bronnen: <a href="https://www.ema.europa.eu/nl/news/first-oral-glp-1-treatment-weight-management">Europees Geneesmiddelenbureau</a>, <a href="https://nos.nl/l/2600122">NOS, januari 2026</a>, <a href="https://www.zorginstituutnederland.nl/werkagenda/stofwisseling-en-hormoonhuishouding/gvs-advies-semaglutide-wegovy-voor-de-behandeling-van-obesitas">Zorginstituut</a>, <a href="https://nvdietist.nl/nieuws/obesitasmedicatie-voorlopig-alleen-voor-patienten-met-hoogste-ziektelast/">Vereniging van Diëtisten</a> en <a href="https://ox.ac.uk/news/2026-01-08-new-study-finds-stopping-weight-loss-drugs-linked-faster-regain-ending-diet">Universiteit van Oxford</a>.</p>
+  </section>
+
+  <section id="quantum">
+    <h2>5. Alle digitale sloten moeten worden vervangen</h2>
+    <p>Je bankapp en je berichten zitten op slot met een som die voor gewone computers onbegonnen werk is. Een <b>quantumcomputer</b> rekent op een heel andere manier en kan juist dat soort sommen wel aan. Zo'n computer die groot genoeg is, bestaat nog niet. Maar de schattingen van wat ervoor nodig is, dalen snel. In 2019 dachten onderzoekers aan 20 miljoen rekendeeltjes, in 2025 aan minder dan 1 miljoen. Een voorstel uit 2026 komt op minder dan 100.000. De machines van nu hebben er honderd tot een paar honderd.</p>
+    <p>Waarom dan nu al haast? Omdat dieven je versleutelde gegevens vandaag kunnen stelen en bewaren tot de sleutel er is. Of je op tijd bent, hangt af van drie getallen:</p>
+
+    <div class="lab" role="group" aria-labelledby="lab-slot">
+      <h3 id="lab-slot">Zelf proberen: ben je op tijd?</h3>
+      <label for="geheim">Je gegevens moeten geheim blijven <output id="o-geheim" for="geheim"></output></label>
+      <input type="range" id="geheim" min="0" max="30" step="1" value="10">
+      <label for="overstap">Nieuwe sloten plaatsen duurt nog <output id="o-overstap" for="overstap"></output></label>
+      <input type="range" id="overstap" min="0" max="15" step="1" value="4">
+      <label for="komst">De quantumcomputer die het slot breekt komt over <output id="o-komst" for="komst"></output></label>
+      <input type="range" id="komst" min="1" max="30" step="1" value="12">
+      <div class="race" id="race" aria-hidden="true">
+        <p>Jouw geheim</p>
+        <div class="baan"><span class="b-overstap"></span><span class="b-geheim"></span></div>
+        <p>Tot het slot breekt</p>
+        <div class="baan"><span class="b-komst"></span></div>
+      </div>
+      <ul class="legenda"><li><i class="blok b-overstap"></i>nog met oude sloten</li><li><i class="blok b-geheim"></i>moet daarna nog geheim blijven</li></ul>
+      <p class="uitkomst" id="slot-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Een medisch dossier moet misschien wel 30 jaar geheim blijven, een pincode maar kort. Voor welke van de twee is er nu al haast?</p>
+      <details><summary>Wat je zou moeten zien</summary><p>Voor het dossier. Een code kun je veranderen zodra het nodig is. Een gestolen dossier kun je niet meer terughalen, dus dat had je vooraf goed op slot moeten doen.</p></details>
+    </div>
+
+    <p><b>Wat merk jij ervan?</b> Als het goed gaat bijna niets: de nieuwe sloten komen mee met updates van je telefoon en apps. De Europese planning is dat landen uiterlijk eind 2026 beginnen, dat vitale diensten zoals energie en zorg eind 2030 over zijn, en de rest eind 2035.</p>
+    <p class="onzeker"><b>Wat we niet weten.</b> Wanneer die computer er is, en of hij er komt. Het voorstel uit 2026 is alleen doorgerekend, niet gebouwd. Niemand kan een jaartal garanderen.</p>
+    <p class="bron">Bronnen: <a href="https://digital-strategy.ec.europa.eu/nl/policies/post-quantum-cryptography">Europese Commissie</a>, <a href="https://www.enisa.europa.eu/sites/default/files/2026-04/NEW-Fabiana_Da_Pieve_EC-for-sharing.pdf">planning tot 2035 bij ENISA</a>, <a href="https://thequantuminsider.com/2026/03/31/q-day-just-got-closer-three-papers-in-three-months-are-rewriting-the-quantum-threat-timeline/">The Quantum Insider</a> en <a href="https://scottaaronson.blog/?p=9564">Scott Aaronson</a>.</p>
+  </section>
+
+  <section id="portemonnee">
+    <h2>6. Je paspoort en je geld in een Europese app</h2>
+    <p>Koop je online iets voor boven de 18, dan stuur je al snel een kopie van je paspoort. Daar staat veel meer op dan nodig is. En betaal je met een pas, dan loopt dat vaak via een Amerikaans bedrijf. Europa wil voor beide een eigen oplossing.</p>
+    <p><b>De digitale portemonnee</b> bewaart je gegevens op je telefoon en geeft alleen het antwoord dat nodig is. Zoals een portier die "ja, boven de 18" doorgeeft zonder je geboortedatum te noemen. <b>De digitale euro</b> is contant geld in digitale vorm, van de centrale bank zelf. Je kunt er straks ook zonder internet mee betalen.</p>
+    <p><b>Wat merk jij ervan?</b> Voorlopig weinig. Alle EU-landen moeten eind 2026 een portemonnee aanbieden, maar Nederland haalt dat niet. Het wetsvoorstel gaat volgens de laatste planning pas vóór de zomer van 2027 langs het publiek. De overheid streeft ernaar dat je er in 2028 mee kunt inloggen. Het gebruik is vrijwillig en DigiD blijft bestaan.</p>
+    <p>Over de digitale euro bereikten het Europees Parlement en de lidstaten op 10 december 2026 een voorlopig akkoord. Daarna volgen een proef in 2027 en mogelijk de invoering in 2029. Contant geld blijft.</p>
+    <p class="onzeker"><b>Wat we niet weten.</b> Of mensen het gaan gebruiken. Het akkoord over de digitale euro moet nog officieel worden goedgekeurd. Hoeveel digitale euro's je mag hebben, is nog niet bepaald.</p>
+    <p class="bron">Bronnen: <a href="https://www.nldigitalgovernment.nl/overview/identity/id-wallet/">Digitale Overheid</a>, <a href="https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?did=2026D67993&amp;id=2026Z29155">Kamerbrief van 18 december 2026</a>, <a href="https://aiwereld.nl/nieuws/nederlandse-edi-wallet-kamerbrief-consultatie-zomer-2027">samenvatting daarvan bij AI Wereld</a>, <a href="https://ikregeer.nl/tweede-kamer/document/2026D57537">Kamerbrief van 12 november 2026</a>, <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/">Raad van de EU</a>, <a href="https://vleva.eu/nieuws/financieel-beleid/europees-akkoord-over-digitale-euro-en-contant-geld">VLEVA</a> en <a href="https://ecb.europa.eu/euro/digital_euro/progress/html/index.nl.html">Europese Centrale Bank</a>.</p>
+  </section>
+
+  <section id="net-niet">
+    <h2>Wat de lijst net niet haalde</h2>
+    <p>Deze drie kunnen groot worden. In Nederland merk je er de komende jaren waarschijnlijk minder van.</p>
+    <ul>
+      <li><b>Taxi's die zelf rijden.</b> In Londen kun je er sinds 3 september 2026 een nemen. Het zijn er 15, en er zit nog een mens achter het stuur om in te grijpen. (<a href="https://www.itv.com/news/2026-09-03/uber-launches-first-self-driving-taxis-in-london">ITV</a>)</li>
+      <li><b>Robots in mensvorm.</b> In 2025 werden er naar schatting 16.000 geplaatst, vooral voor eenvoudig sjouwwerk. Van gewone fabrieksrobots staan er ruim 4 miljoen. (<a href="https://www.industrialroboticshub.com/articles/humanoid-robots-factory-floor-2026/">Industrial Robotics Hub</a>)</li>
+      <li><b>Ziektes repareren in het DNA.</b> Voor twee erfelijke bloedziektes is er al een behandeling, Casgevy. Die kan veel betekenen, maar voor een kleine groep. (<a href="https://www.zorginstituutnederland.nl/documenten/2026/07/06/weesgeneesmiddelenarrangement-exagamglogene-autotemcel-casgevy">Zorginstituut</a>)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Overhoor jezelf</h2>
+    <p>Geef eerst zelf antwoord en klik dan pas.</p>
+    <details><summary>Wat kan een AI-agent wat een chatbot niet doet?</summary><p>Zelf stappen zetten tot de klus af is. Een chatbot geeft alleen antwoord, daarna moet jij aan het werk.</p></details>
+    <details><summary>Waarom sta je in de wachtrij voor stroom als er genoeg stroom is?</summary><p>Omdat de kabels en stations op het drukste moment vol zitten. Het is een file, geen tekort aan auto's.</p></details>
+    <details><summary>Waarom is er nu al haast met een computer die nog niet bestaat?</summary><p>Omdat gegevens die vandaag worden gestolen later alsnog open kunnen. Wat lang geheim moet blijven, heeft nu al een nieuw slot nodig.</p></details>
+    <details><summary>Iemand zegt: "In 2029 betalen we met de digitale euro." Wat vraag je?</summary><p>Is dat een wet, een planning of een schatting? Hier is het een planning. Het akkoord is voorlopig en de invoering in 2029 heet "mogelijk".</p></details>
+  </section>
+
+  <footer>
+    <p>Geschreven op 22 december 2026, met de cijfers van dat moment. Planningen verschuiven, dus kijk bij de bron voor de laatste stand. Dit is uitleg, geen medisch of financieel advies.</p>
+  </footer>
+</main>
+<script src="ontwikkelingen.js?v=1"></script>
+</body>
+</html>
