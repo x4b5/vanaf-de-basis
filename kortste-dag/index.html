@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De kortste dag vanaf de basis</title>
+<meta name="description" content="Waarom wordt het 's avonds al vóór de kortste dag langer licht, en 's ochtends pas erna? Je ziet het in grafieken waar je zelf doorheen schuift.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kortste-dag.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>De avond wint al licht vóór de kortste dag</h1>
+    <p class="lede">De zon gaat het vroegst onder rond 13 december. De kortste dag is pas op 21 december. En de donkerste ochtend komt nog later, vlak voor de jaarwisseling.</p>
+
+    <div class="plaatsen" role="group" aria-label="Kies een plaats">
+      <button type="button" data-plaats="maastricht">Maastricht</button>
+      <button type="button" data-plaats="utrecht">Utrecht</button>
+      <button type="button" data-plaats="groningen">Groningen</button>
+    </div>
+    <svg id="licht" class="grafiek" role="img" aria-label="Zonsopkomst en zonsondergang van 1 december tot en met 10 januari. De zonsondergang is het vroegst rond 13 december, de dag is het kortst op 21 december, de zonsopkomst is het laatst rond 30 december."></svg>
+    <label class="schuif" for="dag">Schuif door de dagen <input type="range" id="dag" min="1" max="40" step="1" value="16"></label>
+    <div class="stand">
+      <p class="datum" id="datum"></p>
+      <p><span>Zon op</span><b id="op"></b><i id="op-dag"></i></p>
+      <p><span>Zon onder</span><b id="onder"></b><i id="onder-dag"></i></p>
+      <p><span>Daglicht</span><b id="duur"></b><i id="duur-dag"></i></p>
+    </div>
+    <p class="bewijs" id="bewijs" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="kolom">
+  <section id="elastiek">
+    <h2>Zie het daglicht als een elastiekje</h2>
+    <p>Links zit de zonsopkomst, rechts de zonsondergang. Er gebeuren twee dingen tegelijk: het elastiekje <b class="kort">krimpt en rekt</b>, en het <b class="later">schuift</b> elke dag een stukje op naar later. Zet er een uit en kijk wat er overblijft.</p>
+    <div class="keuzes">
+      <label><input type="checkbox" id="krimp" checked> Krimpen en rekken</label>
+      <label><input type="checkbox" id="schuiven" checked> Schuiven</label>
+      <button type="button" id="speel">Speel december af</button>
+    </div>
+    <svg id="band" class="grafiek" role="img" aria-label="Het daglicht als elastiekje dat krimpt, rekt en opschuift, vergeleken met 1 december."></svg>
+    <p id="band-tekst"></p>
+    <p class="bij">De verschuiving is sterk vergroot ten opzichte van de lengte van de dag. Anders zou je haar niet zien.</p>
+  </section>
+
+  <section id="wedstrijd">
+    <h2>Zolang het schuiven wint, wordt alles later</h2>
+    <p>Dit is dezelfde wedstrijd, maar dan in seconden per dag. Rond de kortste dag verandert de lengte van de dag bijna niet. Het schuiven gaat dan gewoon door.</p>
+    <svg id="strijd" class="grafiek" role="img" aria-label="Twee lijnen in seconden per dag. Het schuiven blijft rond 29 seconden. Het krimpen zakt tot bijna nul op 21 december en gaat daarna over in rekken, dat weer oploopt. Tussen ongeveer 13 en 30 december is het schuiven het sterkst."></svg>
+    <ul class="fasen">
+      <li><b>Tot rond 13 december wint het krimpen.</b> De zon gaat elke dag eerder onder.</li>
+      <li><b>Daartussen wint het schuiven.</b> De zon komt later op én gaat later onder.</li>
+      <li><b>Vanaf de jaarwisseling wint het rekken.</b> De zon komt weer eerder op.</li>
+    </ul>
+    <p class="bij" id="grens"></p>
+  </section>
+
+  <section id="waarom">
+    <h2>Waarom schuift het daglicht op?</h2>
+    <p>Je klok telt dagen van precies 24 uur. De zon doet dat niet. Terwijl de aarde één keer om haar as draait, reist ze ook een stukje om de zon. Ze moet daarna nog even doordraaien voordat de zon weer op dezelfde plek staat.</p>
+    <svg class="baan" viewBox="0 0 640 300" role="img" aria-label="De aarde op twee opeenvolgende dagen. Na één hele draai wijst de pijl nog niet naar de zon. De aarde moet nog een stukje doordraaien.">
+      <path class="spoor" d="M70 215 Q320 325 570 215"/>
+      <circle class="zonbol" cx="320" cy="50" r="34"/>
+      <path class="straal" d="M168 236 L293 73 M472 236 L347 73"/>
+      <circle class="aarde" cx="150" cy="246" r="26"/><circle class="aarde" cx="490" cy="246" r="26"/>
+      <path class="wijzer" d="M150 246 L188 197"/><path class="wijzer" d="M490 246 L528 197"/>
+      <path class="extra" d="M521 206 A50 50 0 0 0 459 206"/><path class="extra-punt" d="M452 212 L456 197 L466 208 Z"/>
+      <text x="320" y="55" text-anchor="middle" class="op-zon">zon</text>
+      <text x="150" y="294" text-anchor="middle">vandaag 12:37</text>
+      <text x="490" y="294" text-anchor="middle">na één hele draai</text>
+      <text x="490" y="176" text-anchor="middle">nog even doordraaien</text>
+    </svg>
+    <p class="bij">Niet op schaal: in het echt is het stukje extra ongeveer één graad.</p>
+    <p>Dat doordraaien zit al in onze 24 uur, maar als gemiddelde over het hele jaar. Eind december is er meer nodig dan gemiddeld, ongeveer 30 seconden per dag. Dat heeft twee oorzaken:</p>
+    <div class="oorzaken">
+      <p class="scheef"><b>21 seconden</b> De aardas staat scheef</p>
+      <p class="snel"><b>9 seconden</b> De aarde gaat sneller</p>
+    </div>
+    <p>De scheve as telt het zwaarst rond de kortste en de langste dag. En begin januari staat de aarde het dichtst bij de zon, waardoor ze dan het snelst om de zon beweegt.</p>
+  </section>
+
+  <section>
+    <h2>Overhoor jezelf</h2>
+    <p>Geef eerst zelf antwoord en klik dan pas.</p>
+    <details><summary>Waarom gaat de zon al later onder terwijl de dagen nog korter worden?</summary><p>Het daglicht krimpt dan nog maar heel weinig, terwijl het elke dag bijna 30 seconden opschuift naar later. Het schuiven wint.</p></details>
+    <details><summary>Waarom blijft het na de kortste dag 's ochtends nog donker?</summary><p>De dag wordt eerst maar een paar tellen langer. Ook dan wint het schuiven nog, dus de zon komt nog iets later op.</p></details>
+    <details><summary>Wat gebeurt er als het daglicht niet zou schuiven?</summary><p>Dan vallen de vroegste zonsondergang, de kortste dag en de laatste zonsopkomst alle drie op 21 december. Probeer het met het elastiekje.</p></details>
+    <details><summary>Alle tijden in een tabel</summary>
+      <table><caption id="tabel-kop"></caption><thead><tr><th scope="col">Dag</th><th scope="col">Zon op</th><th scope="col">Zon onder</th><th scope="col">Daglicht</th></tr></thead><tbody id="tabel"></tbody></table>
+    </details>
+  </section>
+
+  <footer>
+    <p>Geschreven in december 2026. De tijden zijn berekend voor de winter van 2026 op 2027, met de <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">rekenwijze van NOAA</a> (Engels). Weer en gebouwen aan de horizon tellen niet mee. Per jaar kunnen de data een dag schuiven.</p>
+  </footer>
+</main>
+<script src="zon.js?v=1"></script>
+<script src="kortste-dag.js?v=1"></script>
+</body>
+</html>

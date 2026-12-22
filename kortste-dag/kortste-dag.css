@@ -1,0 +1,113 @@
+/* Nachtblauw voor het donker, perzik voor het daglicht. Oranje is krimpen en rekken, blauw is schuiven. */
+:root {
+  --page: #ffffff; --ink: #171a33; --muted: #575b75; --lijn: #d9dbe6;
+  --nacht: #262a63; --op-nacht: #f1f1fb; --nacht-lijn: #5b60a3; --licht: #ffc48a; --op-licht: #171a33;
+  --kort: #d9541e; --later: #3f51c9; --wint: #e6e9fa;
+  --display: "Familjen Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #10131f; --ink: #e9eaf4; --muted: #a8acc4; --lijn: #30354c; --nacht: #1e2150; --kort: #e8703a; --later: #7285ee; --wint: #20264a; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--body); }
+h1, h2, p, ul { margin: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.kolom { max-width: 768px; margin: 0 auto; padding-inline: 24px; }
+.kop { background: var(--nacht); color: var(--op-nacht); padding: 28px 0 40px; }
+.kop .kolom { max-width: 960px; }
+.terug { color: inherit; text-decoration: none; font-size: .9375rem; }
+.terug:hover { text-decoration: underline; }
+h1 { font: 700 clamp(2.1rem, 6vw, 3.4rem)/1.05 var(--display); letter-spacing: -.02em; margin: 28px 0 16px; text-wrap: balance; }
+h2 { font: 700 1.75rem/1.2 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.lede { font-size: 1.1875rem; line-height: 1.55; max-width: 60ch; }
+main section { display: flex; flex-direction: column; gap: 16px; padding: 56px 0 0; }
+.bij, footer { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+
+button { min-height: 44px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: 600 1rem var(--body); cursor: pointer; }
+.plaatsen { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; }
+.plaatsen button { border-color: var(--nacht-lijn); }
+.plaatsen [aria-pressed=true] { background: var(--op-nacht); color: #262a63; }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--licht); }
+.schuif { display: block; margin-top: 8px; font-size: .9375rem; }
+
+svg { display: block; width: 100%; }
+svg text { font: 400 14px var(--body); fill: var(--ink); }
+svg .vet { font-weight: 600; }
+.grafiek { touch-action: pan-y; }
+#licht { height: 460px; cursor: ew-resize; }
+#licht text { fill: var(--op-nacht); stroke: var(--nacht); stroke-width: 5; paint-order: stroke; }
+#licht .op-licht { fill: var(--op-licht); stroke: var(--licht); }
+#licht .dag { fill: var(--licht); }
+#licht .rooster { stroke: var(--nacht-lijn); stroke-width: 1; }
+#licht .kortst { stroke: var(--op-licht); stroke-width: 1.5; stroke-dasharray: 4 4; }
+#licht .knip { fill: none; stroke: var(--op-licht); stroke-opacity: .45; stroke-width: 1.5; }
+#licht .punt { fill: #fff; stroke: #262a63; stroke-width: 3; }
+#licht .haar { stroke: #fff; stroke-width: 2; }
+#licht .haar-dag { stroke: var(--op-licht); stroke-width: 2; }
+#licht .grijp { fill: var(--op-licht); stroke: #fff; stroke-width: 2; }
+
+.stand { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1.2fr; gap: 16px; align-items: end; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--nacht-lijn); font-variant-numeric: tabular-nums; }
+.stand span, .stand b, .stand i { display: block; font-style: normal; }
+.stand span, .stand i { font-size: .9375rem; line-height: 1.4; }
+.stand b { font: 700 1.75rem/1.2 var(--display); }
+.stand .datum { align-self: center; font: 700 1.5rem/1.2 var(--display); }
+.bewijs { margin-top: 16px; min-height: 3.3em; font-weight: 600; color: var(--licht); }
+
+.kort, .later { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 4px; }
+.kort { text-decoration-color: var(--kort); } .later { text-decoration-color: var(--later); }
+.keuzes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.keuzes label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.keuzes input { width: 20px; height: 20px; margin: 0; accent-color: var(--later); }
+#band { height: 190px; }
+#band .elastiek { fill: var(--licht); }
+#band .start { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+#band .as { stroke: var(--muted); stroke-width: 1.5; }
+#band .midden { stroke: var(--later); stroke-width: 3; }
+#band .op-licht { fill: var(--op-licht); }
+#band .stil, #strijd .stil { fill: var(--muted); }
+#band-tekst { min-height: 3.3em; }
+
+#strijd { height: 320px; cursor: ew-resize; }
+#strijd .wint { fill: var(--wint); }
+#strijd .rooster { stroke: var(--lijn); }
+#strijd .lijn-kort { fill: none; stroke: var(--kort); stroke-width: 2.5; }
+#strijd .lijn-later { fill: none; stroke: var(--later); stroke-width: 2.5; }
+#strijd .haar { stroke: var(--muted); }
+#strijd .p-kort { fill: var(--kort); stroke: var(--page); stroke-width: 2; }
+#strijd .p-later { fill: var(--later); stroke: var(--page); stroke-width: 2; }
+.fasen { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 1rem; line-height: 1.5; }
+.fasen b { display: block; }
+
+.baan .spoor { fill: none; stroke: var(--lijn); stroke-width: 2; }
+.baan .zonbol { fill: var(--licht); }
+.baan .op-zon { stroke: none; fill: var(--op-licht); font-weight: 600; }
+.baan .straal { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.baan .aarde { fill: var(--muted); }
+.baan text { stroke: var(--page); stroke-width: 6; paint-order: stroke; }
+.baan .wijzer { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.baan .extra { fill: none; stroke: var(--later); stroke-width: 3; }
+.baan .extra-punt { fill: var(--later); }
+/* de balk is 30 seconden breed */
+.oorzaken { display: grid; grid-template-columns: 21fr 9fr; gap: 2px; line-height: 1.4; }
+.oorzaken p { border-top: 28px solid var(--later); padding: 8px 8px 0 0; }
+.oorzaken .snel { border-color: color-mix(in srgb, var(--later) 55%, var(--page)); }
+.oorzaken b { display: block; font: 700 1.375rem/1.3 var(--display); }
+
+details { border-top: 1px solid var(--lijn); padding: 12px 0; }
+details + details { margin-top: -16px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 8px; }
+table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+th, td { padding: 6px 8px 6px 0; text-align: left; border-bottom: 1px solid var(--lijn); }
+footer { margin: 56px 0 48px; padding-top: 20px; border-top: 1px solid var(--lijn); }
+footer a { color: inherit; }
+
+@media (max-width: 600px) {
+  .stand { grid-template-columns: 1fr 1fr; }
+  .fasen { grid-template-columns: 1fr; gap: 12px; }
+  .baan text { font-size: 25px; }
+  .oorzaken b { font-size: 1.0625rem; white-space: nowrap; }
+}
