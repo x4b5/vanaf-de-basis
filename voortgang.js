@@ -1,4 +1,4 @@
-/* Leest hoever iemand is op beide sites. Dat kan omdat ze onder hetzelfde hoofdadres staan
+/* Leest hoever iemand is op de sites met hoofdstukken. Dat kan omdat ze onder hetzelfde hoofdadres staan
    (x4b5.github.io) en dus dezelfde browseropslag delen. Hier wordt alleen gelezen, nooit geschreven. */
 (function () {
   'use strict';
@@ -16,6 +16,12 @@
       vragen: { geld: 4, prijzen: 4, inflatie: 4, rente: 4, banken: 4, crises: 4, aandeel: 4, koers: 4, risico: 4, 'rente-op-rente': 4,
         spreiden: 4, gedrag: 4, 'digitaal-geld': 4, blockchain: 4, mining: 4, 'crypto-risico': 4, 'sparen-beleggen': 4, box3: 4,
         pensioen: 4, lenen: 4, overzicht: 4 }
+    },
+    cs: {
+      opslag: 'computerscience-vanaf-de-basis-v1',
+      adres: 'computerscience/',
+      vragen: { bits: 3, poorten: 3, processor: 3, planner: 3, programma: 3, zoeken: 3, sorteren: 3, kluisjes: 3, route: 3, internet: 3,
+        database: 3, grenzen: 3 }
     }
   };
 
