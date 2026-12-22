@@ -1,64 +1,63 @@
-/* De getekende taart, de aanklikbare doorsneden en drie oefeningen: versies bewaren, waar staat je werk, samenvoegen.
-   Daarna een nagebouwde GitHub en een oefenterminal. Er gaat niets echt naar internet. */
+/* De platen met cijfers en de oefeningen: versies bewaren, waar staat je werk, samenvoegen.
+   Daarna een nagebouwde GitHub en een oefenterminal. Er gaat niets echt naar internet. De tekeningen staan in platen.js. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
   const op = (id, f) => $(id).addEventListener('click', f);
   const el = (naam, tekst) => { const e = document.createElement(naam); e.textContent = tekst; return e; };
 
-  /* De taart in doorsnede: meer appels is een hogere taart, meer suiker meer korrels, een hetere oven een donkerder korst */
-  const KORST = [[140, 246, 222, 176], [180, 221, 159, 75], [210, 160, 92, 38], [240, 62, 36, 24]];
-  function korst(oven) {
-    const i = Math.max(1, KORST.findIndex(k => oven <= k[0])), [a, b] = [KORST[i - 1], KORST[i]], f = (oven - a[0]) / (b[0] - a[0]);
-    return `rgb(${[1, 2, 3].map(n => Math.round(a[n] + (b[n] - a[n]) * f)).join()})`;
-  }
-  function taart({ appels, suiker, oven }) {
-    const top = 62 - appels * 3.5, k = korst(oven), rand = '#1c2708';
-    let o = `<ellipse cx="100" cy="121" rx="92" ry="6" fill="${rand}" opacity=".18"/>`;
-    o += `<path d="M10 ${top + 6}L28 118H172L190 ${top + 6}Z" fill="${k}" stroke="${rand}" stroke-width="2" stroke-linejoin="round"/>`;
-    o += `<path d="M23 ${top + 8}L37 108H163L177 ${top + 8}Z" fill="#f2b75c"/>`;
-    // appelpartjes: eerst de onderste laag, dan de bovenste
-    for (let i = 0; i < appels; i++) {
-      const laag = i >= 4 ? 1 : 0, x = 52 + (i % 4) * 31 + laag * 3, y = laag ? 72 - (appels - 4) * 1.5 : 96;
-      o += `<g transform="translate(${x} ${y}) rotate(${[-14, 9, -6, 16][(i + laag) % 4]})"><path d="M-15 -5A15 13 0 0 0 15 -5Q0 1 -15 -5Z" fill="#fff3c9" stroke="#c8402f" stroke-width="2.5" stroke-linejoin="round"/></g>`;
-    }
-    for (let i = 0; i < 7; i++) o += `<rect x="${7 + i * 27}" y="${top - 6 + (i % 2) * 3}" width="25" height="15" rx="6" fill="${k}" stroke="${rand}" stroke-width="2"/>`;
-    for (let i = 0; i < suiker / 6; i++) o += `<rect x="${12 + (i * 47) % 176}" y="${top - 10 + (i * 7) % 11}" width="3.4" height="3.4" fill="#fff" stroke="${rand}" stroke-width=".6"/>`;
-    if (oven >= 220) for (const x of [60, 100, 140]) o += `<path d="M${x} ${top - 14}q-8 -7 0 -13t0 -12" fill="none" stroke="#868d79" stroke-width="3" stroke-linecap="round"/>`;
-    return o;
-  }
-  const taartSvg = v => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '0 0 200 130'); e.setAttribute('aria-hidden', 'true'); e.innerHTML = taart(v); return e; };
-  document.querySelectorAll('[data-taart]').forEach(e => { const [appels, suiker, oven] = e.dataset.taart.split(',').map(Number); e.innerHTML = taart({ appels, suiker, oven }); });
+  const { taart, foto, oven, commit, repo, plek: tekenKast } = window.Tekening;
+  const maakSvg = (inhoud, vak = '0 0 200 130') => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', vak); e.setAttribute('aria-hidden', 'true'); e.innerHTML = inhoud; return e; };
+  document.querySelectorAll('[data-taart]').forEach(e => { const [appels, suiker, oven] = e.dataset.taart.split(',').map(Number); e.innerHTML = taart({ appels, suiker, oven }, 0.9); });
 
-  /* Doorsneden: tik een onderdeel aan en de rest wordt donker */
-  document.querySelectorAll('.anatomie').forEach(a => {
-    let gekozen = null;
-    a.addEventListener('click', e => {
-      const doel = e.target.closest('[data-kies], [data-deel]');
-      if (!doel) return;
-      const n = doel.dataset.kies || doel.dataset.deel;
-      gekozen = gekozen === n ? null : n;
-      a.classList.toggle('kiest', gekozen !== null);
-      a.querySelectorAll('[data-deel]').forEach(g => g.classList.toggle('aan', g.dataset.deel === gekozen));
-      a.querySelectorAll('[data-kies]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kies === gekozen)));
-    });
-  });
+  /* De platen met cijfers: klik op een cijfer, een onderdeel of een naam eronder en je leest wat het is */
+  const PLATEN = {
+    commit: [commit, [
+      ['De foto', 'Alle bestanden, precies zoals ze toen waren.'],
+      ['Het bericht', 'Wat je veranderde. Over een jaar weet je nog waarom.'],
+      ['Maker en datum', 'Wie het deed en wanneer.'],
+      ['Het nummer', 'Een code die Git uitrekent uit de hele inhoud. Zo is elke commit uniek.'],
+      ['De vorige foto', 'Elke commit wijst terug naar de vorige. Daardoor ontstaat een ketting: de geschiedenis.']]],
+    repo: [repo, [
+      ['Je werkmap', 'De bestanden die je ziet en bewerkt. Dit is altijd maar één versie.'],
+      ['README', 'Het voorblad. Hier leg je uit wat er in de map zit.'],
+      ['De klaarzetplank', 'Hier leg je neer wat op de volgende foto moet. In het Engels: staging area.'],
+      ['De kelder', 'Een verborgen map met de naam .git. Hier ligt de hele geschiedenis. Gooi je die weg, dan houd je een gewone map over.'],
+      ['Commits op main', "De foto's van het hoofdspoor, van oud naar nieuw."],
+      ['Een branch', 'Een zijspoor waarop je iets uitprobeert. Main merkt er niets van.'],
+      ['Je bent hier', 'Git onthoudt bij welke foto je werkmap hoort. Dat heet HEAD.']]]
+  };
+  for (const [naam, [teken, delen]] of Object.entries(PLATEN)) {
+    const svg = $('plaat-' + naam), lijst = $('lijst-' + naam);
+    let gekozen = 1;
+    const kies = n => {
+      gekozen = n;
+      teken(svg, n);
+      lijst.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === n)));
+      $('tekst-' + naam).textContent = delen[n - 1][1];
+    };
+    lijst.append(...delen.map(([titel], i) => { const b = el('button', titel); b.type = 'button'; b.prepend(el('b', i + 1)); b.addEventListener('click', () => kies(i + 1)); return b; }));
+    svg.addEventListener('click', e => { const g = e.target.closest('[data-cijfer], [data-deel]'); if (g) kies(Number(g.dataset.cijfer || g.dataset.deel)); });
+    kies(1);
+    new ResizeObserver(() => teken(svg, gekozen)).observe(svg);
+  }
 
   /* 1. Versies bewaren en terughalen */
   const DELEN = [
-    { k: 'appels', naam: 'Appels', eenheid: 'stuks', stap: 1, min: 1, max: 8 },
-    { k: 'suiker', naam: 'Suiker', eenheid: 'gram', stap: 25, min: 0, max: 300 },
-    { k: 'oven', naam: 'Oven', eenheid: 'graden', stap: 10, min: 140, max: 240 }];
+    { k: 'appels', naam: 'Appels', eenheid: 'stuks', stap: 1, min: 1, max: 8, uitleg: 'Meer appels maken de taart hoger.' },
+    { k: 'suiker', naam: 'Suiker', eenheid: 'gram', stap: 25, min: 0, max: 300, uitleg: 'Meer suiker geeft meer korrels op de korst.' },
+    { k: 'oven', naam: 'Oven', eenheid: 'graden', stap: 10, min: 140, max: 240, uitleg: 'Een hetere oven geeft hogere vlammen en een donkerder korst. Vanaf 220 graden gaat het roken.' }];
   const versies = [
     { bericht: 'Recept van oma overgetypt', appels: 3, suiker: 200, oven: 160 },
     { bericht: 'Meer appels, minder suiker', appels: 6, suiker: 100, oven: 180 }];
   // kijk: index van de oude versie die je bekijkt, of null als je in het heden werkt
-  let nu = { ...versies[1] }, kijk = null;
+  let nu = { ...versies[1] }, kijk = null, gekozen = 0;
   const laatste = () => versies[versies.length - 1];
   const anders = (a, b) => DELEN.filter(d => a[d.k] !== b[d.k]);
   const verschil = (van, naar) => anders(van, naar).map(d => `${d.naam} van ${van[d.k]} naar ${naar[d.k]} ${d.eenheid}`).join(', ');
 
-  const regels = DELEN.map(d => {
+  const kiesDeel = n => { gekozen = n; tekenTijd(DELEN[n - 1].uitleg); };
+  const regels = DELEN.map((d, i) => {
     const rij = document.createElement('div');
     rij.className = 'regel';
     const min = el('button', '−'), waarde = el('span', ''), plus = el('button', '+');
@@ -66,16 +65,21 @@
     min.ariaLabel = d.naam + ' minder'; plus.ariaLabel = d.naam + ' meer';
     min.addEventListener('click', () => { nu[d.k] -= d.stap; tekenTijd(); });
     plus.addEventListener('click', () => { nu[d.k] += d.stap; tekenTijd(); });
-    rij.append(el('span', d.naam), min, waarde, plus);
+    const naam = el('button', d.naam);
+    naam.type = 'button';
+    naam.prepend(el('b', i + 1));
+    naam.addEventListener('click', () => kiesDeel(i + 1));
+    rij.append(naam, min, waarde, plus);
     $('t-regels').append(rij);
-    return { d, min, waarde, plus };
+    return { d, naam, min, waarde, plus };
   });
 
   function tekenTijd(status) {
     const oud = kijk !== null, toon = oud ? versies[kijk] : nu, open = anders(laatste(), nu);
-    $('t-taart').innerHTML = taart(toon);
+    oven($('t-taart'), toon, gekozen);
     $('t-naam').textContent = oud ? `appeltaart.txt, versie ${kijk + 1}` : 'appeltaart.txt';
-    for (const { d, min, waarde, plus } of regels) {
+    for (const { d, naam, min, waarde, plus } of regels) {
+      naam.setAttribute('aria-pressed', String(DELEN[gekozen - 1] === d));
       waarde.textContent = `${toon[d.k]} ${d.eenheid}`;
       waarde.className = toon[d.k] !== laatste()[d.k] ? 'anders' : '';
       min.disabled = oud || toon[d.k] <= d.min;
@@ -91,7 +95,7 @@
       const li = document.createElement('li'), b = el('button', v.bericht);
       b.type = 'button';
       if (i === actief) b.setAttribute('aria-current', 'true');
-      b.prepend(taartSvg(v));
+      b.prepend(maakSvg(taart(v, 0.72)));
       b.addEventListener('click', () => bekijk(i));
       li.append(b);
       return li;
@@ -131,7 +135,9 @@
     tekenTijd(`Versie ${n} is terug, als nieuwe versie ${versies.length}. Wat je daartussen deed, is niet gewist.`);
     toonNieuwste();
   });
+  $('t-taart').addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) kiesDeel(Number(g.dataset.cijfer)); });
   tekenTijd();
+  new ResizeObserver(() => oven($('t-taart'), kijk === null ? nu : versies[kijk], gekozen)).observe($('t-taart'));
 
   /* 2. Waar staat je werk? Per plek het aantal commits; jij is null als de laptop stuk is */
   const VOL = 6;
@@ -144,15 +150,7 @@
     for (const k of ['jij', 'hub', 'anna']) {
       const n = plek[k];
       // GitHub is een kast met planken, de andere twee zijn laptops
-      let o = k === 'hub'
-        ? '<rect class="rand" x="22" y="4" width="156" height="196" rx="8"/><rect class="glas" x="30" y="12" width="140" height="180" rx="3"/><path class="rand" d="M30 68H170V74H30ZM30 130H170V136H30Z"/>'
-        : '<rect class="rand" x="18" y="4" width="164" height="182" rx="10"/><rect class="glas" x="26" y="12" width="148" height="166" rx="3"/><path class="rand" d="M2 186H198L190 202H10Z"/>';
-      for (let i = 0; i < n; i++) {
-        const x = 38 + (i % 2) * 66, y = (k === 'hub' ? 15 : 16) + Math.floor(i / 2) * (k === 'hub' ? 62 : 54);
-        o += `<g class="${i >= (vorig[k] ?? n) ? 'kom' : ''}"><rect class="papier" x="${x}" y="${y}" width="58" height="50" rx="3"/><svg x="${x + 4}" y="${y + 3}" width="38" height="25" viewBox="0 0 200 130">${taart(TAARTEN[i])}</svg><text x="${x + 52}" y="${y + 45}" text-anchor="end">${i + 1}</text></g>`;
-      }
-      if (n === null) o += '<path class="koffie" d="M18 30C40 10 70 44 96 26S150 8 182 40V120C176 150 164 128 158 112S138 104 134 140 116 176 108 146 92 104 78 122 62 172 50 150 40 108 30 126 18 132 18 120Z"/><circle class="koffie" cx="66" cy="180" r="7"/><circle class="koffie" cx="146" cy="172" r="9"/>';
-      $('p-' + k).innerHTML = o;
+      tekenKast($('p-' + k), k, n, TAARTEN, vorig[k] ?? n);
       $('p-' + k).setAttribute('aria-label', `${WAAR[k]}: ${n === null ? 'kapot' : 'versie 1 tot en met ' + n}`);
       vorig[k] = n ?? 0;
     }
@@ -182,6 +180,7 @@
     $('k-commit').focus();
   });
   tekenPlek('Alle drie hebben nu dezelfde twee versies.');
+  new ResizeObserver(() => { for (const k of ['jij', 'hub', 'anna']) tekenKast($('p-' + k), k, plek[k], TAARTEN, VOL); }).observe($('p-hub'));
 
   /* 3. Samenvoegen. NIEUW: wat ieder ervan maakt; op dezelfde regel botst het */
   const NIEUW = { jij: { suiker: 200, oven: 200 }, anna: { suiker: 100, oven: 160 } };
@@ -191,23 +190,26 @@
   const keuze = wie => document.querySelector(`input[name=${wie}]:checked`).value;
   const regel = (k, v) => k === 'suiker' ? `Suiker: ${v} gram` : `Oven: ${v} graden`;
 
+  // jouw spoor heeft bielzen, dat van Anna is gestreept, main is dik; wat nog komt is gestippeld
   function tekenSporen() {
     const svg = $('sporen'), W = svg.clientWidth;
     if (!W) return;
-    const M = 165, b = Math.min(104, W * .27), links = b / 2, midden = W / 2, rechts = W - b / 2, straks = stand === 'klaar' ? '' : ' straks';
+    const b = Math.min(150, W * .28), h = b * window.Tekening.HOOG, yj = 26 + h / 2, M = yj + Math.max(h + 6, 118), ya = 2 * M - yj, links = b / 2 + 2, midden = W / 2, rechts = W - b / 2 - 6;
+    svg.setAttribute('height', ya + h / 2 + 32);
     const basis = { appels: 5, ...OUD };
-    // foto van een taart, met het midden op (x, y); zonder taart is het een lege plek
-    const foto = (x, y, v, kleur, teken) => `<rect x="${x - b / 2}" y="${y - b * .37}" width="${b}" height="${b * .74}" rx="5" fill="${v ? '#fff' : 'var(--vlak)'}" stroke="${kleur}" stroke-width="3"/>` +
-      (v ? `<svg x="${x - b * .42}" y="${y - b * .3}" width="${b * .84}" height="${b * .56}" viewBox="0 0 200 130">${taart(v)}</svg>` : `<text x="${x}" y="${y + 12}" text-anchor="middle" style="font-size:34px">${teken}</text>`);
-    const tak = (wie, y) => `<path class="${wie}" d="M${links} ${M}C${links + 30} ${y} ${midden - 60} ${y} ${midden} ${y}"/><path class="${wie}${straks}" d="M${midden} ${y}C${midden + 60} ${y} ${rechts - 30} ${y} ${rechts} ${M}"/>`;
+    const leeg = teken => `<rect class="leeg" x="${rechts - b / 2}" y="${M - h / 2}" width="${b}" height="${h}"/><text class="vraag" x="${rechts}" y="${M + 18}" text-anchor="middle">${teken}</text>`;
+    const beeld = (x, y, v) => foto(x - b / 2, y - h / 2, b, v, 1);
+    const spoor = (wie, d) => (wie === 'jij' ? `<path class="biels" d="${d}"/>` : '') + `<path class="rail ${wie}" d="${d}"/><path class="tussen ${wie}" d="${d}"/>`;
+    const deel = (wie, d) => stand === 'klaar' ? spoor(wie, d) : `<path class="straks" d="${d}"/>`;
+    const bocht = W * .14, hoek = wie => wie === 'jij' ? yj : ya;
+    const tak = wie => spoor(wie, `M${links} ${M}C${links + bocht} ${hoek(wie)} ${midden - bocht * 1.4} ${hoek(wie)} ${midden} ${hoek(wie)}`) + deel(wie, `M${midden} ${hoek(wie)}C${midden + bocht * 1.4} ${hoek(wie)} ${rechts - bocht} ${hoek(wie)} ${rechts} ${M}`);
     const k = { jij: keuze('jij'), anna: keuze('anna') };
-    const van = wie => foto(midden, wie === 'jij' ? 62 : 268, { ...basis, [k[wie]]: NIEUW[wie][k[wie]] }, `var(--${wie})`);
-    svg.innerHTML = `<path class="main${straks}" d="M${links} ${M}H${rechts}"/>` + tak('jij', 62) + tak('anna', 268) +
-      foto(links, M, basis, 'var(--ink)') + van('jij') + van('anna') +
-      foto(rechts, M, stand === 'klaar' ? { ...basis, ...uitkomst } : null, 'var(--ink)', stand === 'conflict' ? '!' : '?') +
-      `<text class="jij" x="${midden}" y="15" text-anchor="middle">jij: ${regel(k.jij, NIEUW.jij[k.jij]).toLowerCase()}</text>` +
-      `<text class="anna" x="${midden}" y="326" text-anchor="middle">Anna: ${regel(k.anna, NIEUW.anna[k.anna]).toLowerCase()}</text>` +
-      `<text x="${midden}" y="${M - 8}" text-anchor="middle">main</text>`;
+    const van = wie => beeld(midden, hoek(wie), { ...basis, [k[wie]]: NIEUW[wie][k[wie]] });
+    svg.innerHTML = deel('main', `M${links} ${M}H${rechts}`) + tak('jij') + tak('anna') + beeld(links, M, basis) + van('jij') + van('anna') +
+      (stand === 'klaar' ? beeld(rechts, M, { ...basis, ...uitkomst }) : leeg(stand === 'conflict' ? '!' : '?')) +
+      `<text x="${midden}" y="16" text-anchor="middle">Jij: ${regel(k.jij, NIEUW.jij[k.jij]).toLowerCase()}</text>` +
+      `<text x="${midden}" y="${ya + h / 2 + 24}" text-anchor="middle">Anna: ${regel(k.anna, NIEUW.anna[k.anna]).toLowerCase()}</text>` +
+      `<rect x="${midden - 26}" y="${M - 13}" width="52" height="26" fill="var(--papier)"/><text class="vet" x="${midden}" y="${M + 6}" text-anchor="middle">main</text>`;
   }
   function tekenSamen(status) {
     const j = keuze('jij'), n = keuze('anna'), uit = [];
@@ -286,7 +288,7 @@
     $('g-bron').value = 'actions';
     $('g-readme').checked = false;
     document.querySelector('input[name=g-zicht][value=prive]').checked = true;
-    zeg(1, 'Vul het formulier in en klik op de groene knop.');
+    zeg(1, 'Vul het formulier in en klik op Create repository.');
     zeg(2, 'Maak eerst in stap 1 een repository.');
     zeg(3, 'Hier verschijnt straks je voorstel.');
     zeg(4, 'Hier zet je straks je site aan.');
@@ -338,7 +340,7 @@
   op('g-pr', () => {
     if (!g.tak || g.regels.length === g.main.length) return zeg(3, 'Er is geen verschil met main, dus er valt niets voor te stellen. Maak in stap 2 een branch en doe daar een commit.', 'fout');
     g.pr = true;
-    zeg(3, 'Je voorstel staat open. Groen komt erbij. Op main is nog steeds niets veranderd.', 'goed');
+    zeg(3, 'Je voorstel staat open. Achter het plusje staat wat erbij komt. Op main is nog steeds niets veranderd.', 'goed');
     tekenHub();
   });
   op('g-merge', () => {
