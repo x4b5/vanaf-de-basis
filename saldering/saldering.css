@@ -48,6 +48,15 @@ svg .uur { font-weight: 400; fill: var(--muted); }
 .prijzen .stroom { background: var(--groen); color: var(--page); }
 .prijzen .belasting { background: var(--belasting); color: var(--page); }
 
+/* kopen en verkopen naast elkaar, elk in de kleur van zijn balk hierboven */
+.sommen { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.sommen table { width: 100%; border-collapse: collapse; border-top: 6px solid var(--groen); font-variant-numeric: tabular-nums; }
+.sommen table + table { border-top-color: var(--zon); }
+.sommen caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+.sommen td { width: 6.5em; padding: 6px 16px 6px 0; text-align: right; white-space: nowrap; }
+.sommen th { padding: 6px 0; text-align: left; font-weight: 400; }
+.sommen .uitkomst > * { border-top: 2px solid var(--ink); font-weight: 600; }
+
 .lab { margin-top: 48px; padding: 28px !important; background: var(--vlak); border-radius: 8px; }
 form { display: grid; gap: 4px; }
 label { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; }
@@ -66,6 +75,7 @@ footer a { color: inherit; }
 @media (max-width: 600px) {
   .som { grid-template-columns: 1fr; gap: 6px; }
   .prijzen div { grid-template-columns: 1fr; gap: 4px; }
+  .sommen { grid-template-columns: 1fr; gap: 24px; }
   .prijzen dd span { padding-inline: 6px; font-size: .875rem; }
   .lab { padding: 20px !important; margin-inline: -8px; }
   svg text { font-size: 21px; }
