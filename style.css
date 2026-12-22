@@ -1,149 +1,66 @@
-/* De voordeur zelf is rustig (Inter, zwart op wit); elke deur draagt de kleuren en koppen van de site erachter. */
-:root {
-  --page: #ffffff; --ink: #14181f; --muted: #545b66; --line: #d9dce1;
-  --ai-vlak: #f4f4f6; --ai-ink: #14110f; --ai-muted: #5c5853; --ai-knop: #1d2bd8; --ai-op-knop: #ffffff; --ai-lijn: #d3d0cb;
-  --eco-vlak: #4fb3e8; --eco-ink: #10223a; --eco-knop: #10223a; --eco-op-knop: #ffffff; --eco-lijn: #2f8dc0;
-  --marker: #ffd84a; --on-marker: #14110f;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --zij: clamp(20px, 3vw, 48px);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #0c0f15; --ink: #ebedf0; --muted: #a5acb8; --line: #2a303a;
-    --ai-vlak: #191b2b; --ai-ink: #ecebe7; --ai-muted: #b3b1c0; --ai-knop: #ecebe7; --ai-op-knop: #0d0e18; --ai-lijn: #3a3d56;
-    --eco-vlak: #123a57; --eco-ink: #e8eef6; --eco-knop: #e8eef6; --eco-op-knop: #0b1726; --eco-lijn: #35617f;
-    --marker: #f5cf3d;
-  }
-  .deuren .deur-saldering { --vlak: #3a2f0f; --tekst: #f6ecd0; --zacht: #f6ecd0; --knop: #f6ecd0; --op-knop: #1d2a1f; --lijn: #7a6424; }
-  .deuren .deur-mcp { --vlak: #0b3d2a; --tekst: #dff5ea; --zacht: #dff5ea; --knop: #dff5ea; --op-knop: #04140d; --lijn: #2c7455; }
-  .deuren .deur-batterij { --vlak: #0d3f3b; --tekst: #dcf5f1; --zacht: #dcf5f1; --knop: #dcf5f1; --op-knop: #06302f; --lijn: #3d7f78; }
-  .deuren .deur-cs { --vlak: #571a37; --tekst: #ffe6ef; --zacht: #ffe6ef; --knop: #ffe6ef; --op-knop: #2b0718; --lijn: #95506f; }
-  .deuren .deur-straks { --vlak: #4f2013; --tekst: #ffe9e2; --zacht: #ffe9e2; --knop: #ffe9e2; --op-knop: #2a120b; --lijn: #8d4a37; }
-  .deuren .deur-toepassen { --vlak: #35215e; --tekst: #efe7ff; --zacht: #efe7ff; --knop: #efe7ff; --op-knop: #1f1235; --lijn: #6a4fa3; }
-  .deuren .deur-git { --vlak: #33450f; --tekst: #f0f8d8; --zacht: #f0f8d8; --knop: #f0f8d8; --op-knop: #1c2708; --lijn: #66802c; }
-}
-*, *::before, *::after { box-sizing: border-box; }
+/* De voorpagina: de plaat met het huis en de deuren naar de onderwerpen. De stijl zelf staat in stijl/plaat.css. */
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.6 var(--body); }
-h1, h2, p, ul { margin: 0; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.merk { font: 700 1.375rem/1.2 var(--titel); }
+.kop .opening { margin-top: 30px; } .kop h1 { font-size: clamp(2.6rem, 5.3vw, 4.25rem); }
 
-.kop, .onder { padding: 32px var(--zij); }
-.merk { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.125rem; }
-.kop h1 { margin-top: 40px; max-width: 20ch; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
-.lede { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: 1.125rem; }
+.plaat { margin-bottom: 18px; }
+#huis { height: auto; }
+#huis .ding, #huis .plek { cursor: pointer; }
+/* het gekozen ding krijgt de kleur van zijn onderwerp */
+#huis .ding.aan { --ding: color-mix(in srgb, var(--accent) 45%, var(--papier)); }
+#huis .plek { outline: none; } #huis .plek:focus-visible .rondje { stroke-width: 5; }
+#huis .plek:hover .rondje { fill: var(--accent-licht); } #huis .plek:hover .aan .rondje { fill: var(--accent); }
+/* de stroom loopt van het dak naar de mast als de zon schijnt, en andersom als het donker is */
+.baan { fill: none; stroke: var(--papier); stroke-width: 13; stroke-linejoin: round; }
+.stroom { fill: none; stroke: var(--inkt); stroke-width: 6.5; stroke-linejoin: round; animation: loop .9s linear infinite; pointer-events: none; }
+.baan { pointer-events: none; }
+.stroom.zon { stroke-dasharray: .1 12; stroke-linecap: round; }
+.stroom.net { stroke-dasharray: 5 3; }
+@keyframes loop { to { stroke-dashoffset: -24; } }
 
-/* tegels van drie naast elkaar op een raster van zes; blijven er een of twee over, dan vullen die samen de laatste rij */
-.deuren { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.huis-onder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; align-items: start; margin-top: 26px; }
+#huis-tekst { min-height: 3em; }
+.huis-kaart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 28px; align-items: center; padding-top: 14px; border-top: 3px solid var(--accent); min-height: 7.5em; align-content: start; }
+.hk-naam { color: var(--zacht); }
+.hk-vraag { grid-column: 1; font: 400 1.75rem/1.15 var(--titel); text-wrap: balance; }
+.huis-kaart .knop { grid-column: 2; grid-row: 1 / span 2; }
+.knop { display: inline-block; padding: 10px 18px; border-radius: 2px; background: var(--accent); color: var(--op-accent); text-decoration: none; }
+.knop:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* deuren: drie naast elkaar op een raster van zes; blijven er een of twee over, dan vullen die samen de laatste rij */
+.deuren { counter-reset: deur; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 64px 40px; margin-top: 72px; }
 /* subgrid: foto, titel, slagzin, vragen en knop staan in deuren naast elkaar op dezelfde hoogte */
-.deur { grid-column: span 2; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 20px; padding: 0 var(--zij) 40px; background: var(--vlak); color: var(--tekst); }
+.deur { counter-increment: deur; grid-column: span 2; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; padding-top: 14px; border-top: 1px solid var(--inkt); }
 .deur:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .deur:last-child:nth-child(3n + 2), .deur:nth-last-child(2):nth-child(3n + 1) { grid-column: span 3; }
 /* een deur zonder foto laat die rij leeg, zodat de rest gelijk blijft staan */
 .deur .beeld { grid-row: 1; } .deur h2 { grid-row: 2; } .idee { grid-row: 3; } .vragen { grid-row: 4; } .voet { grid-row: 5; }
-.beeld { position: relative; margin: 0 calc(var(--zij) * -1) 8px; }
-.beeld img { display: block; width: 100%; height: clamp(200px, 20vw, 300px); object-fit: cover; }
-.beeld figcaption { position: absolute; right: 0; bottom: 0; max-width: 100%; padding: 3px 8px; background: rgb(12 15 21 / .78); color: #fff; font-size: .75rem; line-height: 1.4; }
-.beeld a { color: inherit; }
-.deur-ai, .kleur-ai { --vlak: var(--ai-vlak); --tekst: var(--ai-ink); --zacht: var(--ai-muted); --knop: var(--ai-knop); --op-knop: var(--ai-op-knop); --lijn: var(--ai-lijn); --display: "Spectral", Georgia, serif; }
-.deur-economie, .kleur-economie { --vlak: var(--eco-vlak); --tekst: var(--eco-ink); --zacht: var(--eco-ink); --knop: var(--eco-knop); --op-knop: var(--eco-op-knop); --lijn: var(--eco-lijn); --display: "Outfit", "Segoe UI", sans-serif; }
-.deur-saldering, .kleur-saldering { --vlak: #ffc83d; --tekst: #1d2a1f; --zacht: #1d2a1f; --knop: #1d2a1f; --op-knop: #ffffff; --lijn: #c4921a; --display: "Bricolage Grotesque", "Segoe UI", sans-serif; }
-.deur-mcp, .kleur-mcp { --vlak: #00a86b; --tekst: #04140d; --zacht: #04140d; --knop: #04140d; --op-knop: #ffffff; --lijn: #007a4e; --display: "Schibsted Grotesk", "Segoe UI", sans-serif; }
-.deur-dag, .kleur-dag { --vlak: #262a63; --tekst: #f1f1fb; --zacht: #f1f1fb; --knop: #ffc48a; --op-knop: #171a33; --lijn: #5b60a3; --display: "Familjen Grotesk", "Segoe UI", sans-serif; }
-.deur-straks, .kleur-straks { --vlak: #ff7a59; --tekst: #2a120b; --zacht: #2a120b; --knop: #2a120b; --op-knop: #ffffff; --lijn: #c9553a; --display: "Gabarito", "Segoe UI", sans-serif; }
-.deur-batterij, .kleur-batterij { --vlak: #8fe0d6; --tekst: #06302f; --zacht: #06302f; --knop: #06302f; --op-knop: #ffffff; --lijn: #4fa79c; --display: "Red Hat Display", "Segoe UI", sans-serif; }
-.deur-toepassen, .kleur-toepassen { --vlak: #c3a6ff; --tekst: #1f1235; --zacht: #1f1235; --knop: #1f1235; --op-knop: #ffffff; --lijn: #9673dd; --display: "Funnel Display", "Segoe UI", sans-serif; }
-.deur-cs, .kleur-cs { --vlak: #f78fb9; --tekst: #2b0718; --zacht: #2b0718; --knop: #2b0718; --op-knop: #ffffff; --lijn: #c75f89; --display: "Handjet", "Segoe UI", sans-serif; }
-.deur-git, .kleur-git { --vlak: #c9ea6b; --tekst: #1c2708; --zacht: #1c2708; --knop: #1c2708; --op-knop: #ffffff; --lijn: #8fae35; --display: "Lexend", "Segoe UI", sans-serif; }
-.deur-veilig, .kleur-veilig { --vlak: #07414c; --tekst: #dff6f9; --zacht: #dff6f9; --knop: #57cfdc; --op-knop: #062a30; --lijn: #36808c; --display: "Zilla Slab", Rockwell, serif; }
-.deur h2 { font: 600 clamp(2.5rem, 3.7vw, 3.5rem)/1 var(--display); letter-spacing: -0.02em; }
-.idee { font: 600 1.5rem/1.3 var(--display); text-wrap: balance; }
-.idee mark { background: var(--marker); color: var(--on-marker); padding: 0 .15em; }
-
-.vragen { list-style: none; padding: 0; border-top: 1px solid var(--lijn); }
+.beeld img { display: block; width: 100%; height: clamp(200px, 20vw, 270px); object-fit: cover; filter: grayscale(1) sepia(.28) contrast(1.06); }
+.beeld figcaption { margin-top: 6px; font-size: .9375rem; line-height: 1.35; }
+/* het cijfer is hetzelfde als in de plaat */
+.deur h2 { display: flex; align-items: center; gap: 14px; font-size: clamp(1.9rem, 2.7vw, 2.5rem); line-height: 1.05; }
+.deur h2::before { content: counter(deur); flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: var(--op-accent); font: 700 1.375rem/1 var(--titel); font-variant-numeric: lining-nums; }
+.idee { font-size: 1.3125rem; line-height: 1.35; text-wrap: balance; }
+.vragen { list-style: none; padding: 0 !important; display: block !important; border-top: 1px solid var(--lijn); }
 .vragen li { border-bottom: 1px solid var(--lijn); }
-.vragen a { display: block; padding: 12px 0; color: inherit; text-decoration: none; }
-.vragen a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.vragen a { display: block; padding: 10px 0; text-decoration: none; }
+.vragen a:hover { text-decoration: underline var(--accent); text-underline-offset: 4px; }
+.voet { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 10px 18px; }
+.stand { color: var(--zacht); font-size: 1.0625rem; }
+.balk { flex-basis: 100%; height: 10px; padding: 2px; border: 1px solid var(--inkt); overflow: hidden; }
+.balk span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 
-.voet { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 12px 20px; }
-.knop { padding: 12px 20px; border-radius: 6px; background: var(--knop); color: var(--op-knop); font-weight: 600; text-decoration: none; }
-.knop:hover { text-decoration: underline; text-underline-offset: 4px; }
-.stand { color: var(--zacht); font-size: 0.9375rem; }
-.balk { flex-basis: 100%; height: 6px; border-radius: 3px; background: var(--lijn); overflow: hidden; }
-.balk span { display: block; height: 100%; background: var(--tekst); transform-origin: left; transform: scaleX(0); }
-.onder { color: var(--muted); font-size: 0.9375rem; }
-
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
   .deur, .deur:nth-last-child(n):nth-child(n) { grid-column: span 3; }
   .deur:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-@media (max-width: 700px) {
-  .deuren { display: block; }
-  .deur { display: grid; grid-template-rows: none; row-gap: 18px; }
-}
 @media (max-width: 760px) {
-  .kop h1 { margin-top: 28px; }
-}
-
-/* Het opengewerkte huis. De tekening heeft eigen kleuren: de schuif met de tijd bepaalt licht en donker, niet het thema. */
-.kop { padding-bottom: 28px; }
-.intro { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px 48px; align-items: end; margin-top: 32px; }
-.kop .intro h1 { margin-top: 0; font-size: clamp(2.25rem, 5.4vw, 4rem); }
-.kop .intro .lede { margin: 0; }
-.huisvak { background: #14173a; color: #f3f2fb; }
-.huis-kop { padding: 18px var(--zij); font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
-.opzij { display: none; }
-.huis-rand { overflow-x: auto; overscroll-behavior-x: contain; }
-#huis { display: block; width: 100%; height: min(51.6vw, 660px); --lamp: 0; --nacht: 0; --lucht: #8fcdf0; --horizon: #def1fa; }
-#huis .h-lucht { stop-color: var(--lucht); } #huis .h-horizon { stop-color: var(--horizon); }
-#huis .h-zon { fill: #fff0b8; stroke: #ffd257; stroke-width: 10; stroke-opacity: .55; }
-#huis .h-maan { fill: #f4efd8; }
-#huis .h-ver { fill: #5d7f86; } #huis .h-gras { fill: #3f7d55; } #huis .h-grond { fill: #4a3230; } #huis .h-steen { stroke: #77554c; stroke-width: 6; stroke-linecap: round; }
-#huis .h-mast path { fill: none; stroke: #23304f; stroke-width: 4; stroke-linejoin: round; }
-#huis .h-draad { fill: none; stroke: #23304f; stroke-width: 2; }
-/* 's nachts wordt het landschap donker en licht de mast juist op, anders verdwijnt hij in de lucht */
-#huis .h-ver, #huis .h-gras, #huis .h-grond { filter: brightness(calc(1 - var(--nacht) * .5)); }
-#huis .h-mast path, #huis .h-draad { stroke: color-mix(in srgb, #8f97c4 calc(var(--nacht) * 100%), #23304f); }
-#huis .h-snee, #huis .h-schoor { fill: #8d3b2c; } #huis .h-dak path { fill: none; stroke: #3b2230; stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
-#huis .h-zolder { fill: #e9c9a0; }
-#huis .h-paneel path { fill: #1d3f8f; stroke: #a9c4ff; stroke-width: 2; }
-#huis .h-paneel { transform: translate(-7px, -13px); }
-#huis .h-kamer-a { fill: #f6d9b8; } #huis .h-kamer-b { fill: #c9d3f2; } #huis .h-kamer-c { fill: #f7c9b6; } #huis .h-kamer-d { fill: #cfe6d3; }
-#huis .h-kamer-a, #huis .h-kamer-b, #huis .h-kamer-c, #huis .h-kamer-d, #huis .h-zolder { filter: brightness(calc(1 - var(--lamp) * .24)); transition: filter .3s; }
-#huis .h-licht { fill: url(#g-lamp); opacity: var(--lamp); transition: opacity .3s; }
-#huis .h-kap { fill: #ffc83d; } #huis .h-hout { fill: #8a5a3c; } #huis .h-donker { fill: #1e2440; } #huis .h-wit { fill: #fbfaf5; }
-#huis .h-net { fill: none; stroke: #8f9bff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-#huis .h-boek1 { fill: #d9502c; } #huis .h-boek2 { fill: #0f6b75; } #huis .h-stof { fill: #4a5fae; } #huis .h-stof2 { fill: #2f7d6a; }
-#huis .h-raam { fill: var(--lucht); stroke: #fbfaf5; stroke-width: 5; }
-#huis .h-lijn { fill: none; stroke: #3b2230; stroke-width: 3; stroke-linecap: round; } #huis .h-lijn-op { stroke: #7a2340; stroke-width: 3; }
-#huis .h-dozen path { fill: #c98f5a; } #huis .h-dozen .h-tape { fill: #f3dcb8; }
-#huis .h-varken { fill: #f08aa9; } #huis .h-munt { fill: #ffc83d; stroke: #a86f10; stroke-width: 2; }
-#huis .h-snoer { fill: none; stroke: #1e2440; stroke-width: 3; } #huis .h-deur { fill: #14606b; }
-#huis .h-accu rect { fill: #f2f5f3; stroke: #23304f; stroke-width: 2; } #huis .h-accu .h-cel { fill: #27a08e; stroke: none; }
-/* de stroom loopt van het dak naar buiten als de zon schijnt, en andersom als het donker is */
-#huis .h-stroom { fill: none; stroke: #ffd84a; stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; animation: loop 1s linear infinite reverse; }
-#huis.vraagt .h-stroom { animation-direction: normal; }
-@keyframes loop { to { stroke-dashoffset: -15; } }
-#huis .plek { cursor: pointer; outline: none; }
-#huis .raak { fill: transparent; } #huis .stip { fill: var(--vlak); stroke: #14173a; stroke-width: 3; } #huis .plus { stroke: var(--tekst); stroke-width: 3; stroke-linecap: round; transition: transform .2s; }
-#huis .golf { fill: none; stroke: #fff; stroke-width: 3; transition: r .2s; }
-#huis .plek:hover .golf, #huis .plek[aria-pressed=true] .golf { r: 25px; }
-#huis .plek[aria-pressed=true] .plus { transform: rotate(45deg) scale(1.15); }
-#huis .plek:focus-visible .golf { r: 28px; stroke-width: 6; }
-.huis-onder { padding: 20px var(--zij) 32px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px 40px; align-items: stretch; }
-.huis-uur label { display: block; font-weight: 600; } .huis-uur output { font-variant-numeric: tabular-nums; }
-.huis-uur input { width: 100%; height: 44px; margin: 0; accent-color: #ffd84a; }
-#huis-tekst { min-height: 3.2em; color: #c9cbe6; }
-.huis-kaart { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: center; padding: 18px 22px; border-radius: 8px; background: var(--vlak); color: var(--tekst); }
-.hk-naam { font-size: .9375rem; } .hk-vraag { grid-column: 1; font: 600 1.375rem/1.25 var(--display); text-wrap: balance; }
-.huis-kaart .knop { grid-column: 2; grid-row: 1 / span 2; }
-@media (max-width: 760px) {
-  .intro, .huis-onder { grid-template-columns: minmax(0, 1fr); }
-  #huis { width: 900px; height: 465px; }
-  .opzij { display: inline; }
-  .huis-kaart { grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 176px; align-content: center; }
+  .huis-onder { grid-template-columns: minmax(0, 1fr); }
+  .huis-kaart { order: -1; grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 12.5em; }
   .huis-kaart .knop { grid-column: 1; grid-row: auto; justify-self: start; }
 }
-@media (prefers-reduced-motion: reduce) { #huis .h-stroom { animation: none; } }
+@media (max-width: 640px) {
+  .deuren { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 52px; }
+  .deur, .deur:nth-last-child(n):nth-child(n) { grid-column: 1; grid-row: auto; grid-template-rows: none; }
+}
+@media (prefers-reduced-motion: reduce) { .stroom { animation: none; } }
