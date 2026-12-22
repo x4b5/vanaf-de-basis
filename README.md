@@ -12,6 +12,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
 - Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
+- Digitale veiligheid: een site met twintig hoofdstukken, staat in deze repo in `digitale-veiligheid/`
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -38,3 +39,9 @@ opengewerkte tekeningen, `lampen.js` de lampenwand en de plaatjes van stippen, e
 Wikimedia Commons; maker en licentie staan in het onderschrift.
 
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
+
+De tekst van `digitale-veiligheid/` komt van [digi-fort.nl](https://digi-fort.nl/) en is daarna losgeknipt: een wijziging daar
+komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee plekken. Ze staan in `noodgeval.html` en
+`geld-terug.html`, de bronnen in `bronnen.html`. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
+`onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
+`gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
