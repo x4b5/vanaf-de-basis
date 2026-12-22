@@ -8,6 +8,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
+- Thuisbatterij: één pagina, staat in deze repo in `thuisbatterij/`
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -20,3 +21,6 @@ de nieuwe tekst met de oude, bewaarde opmaak.
 
 De cijfers en datums in `ontwikkelingen/` zijn van december 2026. Verschuift er een, pas dan de tekst in `index.html` én het
 lijstje `SPOREN` in `ontwikkelingen.js` aan.
+
+De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
+van de schuiven staan in `index.html`.
