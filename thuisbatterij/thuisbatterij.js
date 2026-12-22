@@ -1,4 +1,4 @@
-/* Tekent de dag met de regenton en de rekenhulp. Het rekenwerk zelf staat in model.js. */
+/* Stuurt het huis, de daggrafiek en de rekenhulp aan. Het rekenwerk zelf staat in model.js. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -8,7 +8,7 @@
   const prijs = x => (x < 0 ? '−' : '') + '€\u00a0' + getal(Math.abs(x), 2);
   const kwh = x => getal(x, 1) + '\u00a0kWh';
 
-  /* ---- 1. Eén dag, met de batterij als regenton ---- */
+  /* ---- 1. Eén dag, in het opengewerkte huis ---- */
   const HUIS = { opwek: 3500, verbruik: 3000 };
   const DAGEN = { juni: [5, 1.7], grijs: [5, 0.35], maart: [2, 1.4], december: [11, 1] };
   let dag = 'juni';
@@ -16,7 +16,7 @@
   function dagUren(grootte) {
     const zon = B.zonDag(HUIS.opwek, ...DAGEN[dag]), gebruik = B.gebruikDag(HUIS.verbruik, DAGEN[dag][0]);
     let uren, vol = 0;
-    for (let i = 0; i < 4; i++) { uren = B.loopDag(zon, gebruik, grootte, vol); vol = uren[23].vol; } // een paar dezelfde dagen achter elkaar, zodat de ton niet leeg begint
+    for (let i = 0; i < 4; i++) { uren = B.loopDag(zon, gebruik, grootte, vol); vol = uren[23].vol; } // een paar dezelfde dagen achter elkaar, zodat de batterij niet leeg begint
     return uren;
   }
 
@@ -35,27 +35,14 @@
       [0, 6, 12, 18, 24].map(u => `<text x="${x(u)}" y="${h - 8}" text-anchor="${u === 0 ? 'start' : u === 24 ? 'end' : 'middle'}">${u} uur</text>`).join('');
   }
 
-  function tekenTon(q, grootte) {
-    // de ton zelf loopt van y 60 (rand) tot y 220 (bodem)
-    const deel = grootte ? q.vol / grootte : 0, peil = 218 - deel * 154;
-    $('ton').innerHTML =
-      '<path class="leiding" d="M20 14H92V44H80V26H20Z"/>' +
-      (q.erin > 0.01 ? `<rect class="straal" x="82" y="44" width="8" height="${Math.max(0, peil - 44)}"/>` : '') +
-      `<rect class="water" x="42" y="${peil}" width="96" height="${218 - peil}"/>` +
-      '<path class="hout" d="M40 58V220H140V58"/>' +
-      '<path class="leiding" d="M140 190H162V206H152V200H140Z"/>' +
-      (q.eruit > 0.01 ? '<rect class="straal" x="153" y="206" width="8" height="34"/>' : '') +
-      (q.naarNet > 0.01 && deel > 0.98 ? '<path class="straal" d="M28 58H42V64H34V240H28Z"/>' : '') +
-      `<text class="vet" x="90" y="262" text-anchor="middle">${grootte ? getal(q.vol, 1) + ' van ' + grootte + ' kWh' : 'geen batterij'}</text>`;
-  }
-
   function toonDag() {
     const grootte = Number($('ton-grootte').value), uur = Number($('uur').value);
     const uren = dagUren(grootte), q = uren[uur], som = k => uren.reduce((t, v) => t + v[k], 0);
     $('o-ton').textContent = grootte + ' kWh';
     $('o-uur').textContent = uur + ':00 – ' + (uur + 1) + ':00';
     tekenDag(uren, uur);
-    tekenTon(q, grootte);
+    const [maand, weer] = DAGEN[dag];
+    window.tekenHuis($('huis'), { q, uur, grootte, op: B.ZON_OP[maand], onder: B.ZON_ONDER[maand], grijs: weer < 1.2, schaal: $('huis').clientWidth / 760 });
     const zinnen = [`De panelen maken dit uur ${kwh(q.zon)}, het huis gebruikt ${kwh(q.gebruik)}.`];
     if (q.erin >= 0.05) zinnen.push(`Wat over is, gaat de batterij in: ${kwh(q.erin)}.`);
     if (q.naarNet >= 0.05) zinnen.push(`${grootte && q.vol / grootte > 0.98 ? 'De batterij is vol. ' : ''}Naar het stroomnet gaat ${kwh(q.naarNet)}.`);
@@ -65,15 +52,23 @@
     $('lees-dag').textContent = `De hele dag: ${getal((1 - som('vanNet') / som('gebruik')) * 100)}% van je verbruik komt van je eigen dak, en ${kwh(som('naarNet'))} zonnestroom gaat naar het net.`;
   }
 
-  document.querySelectorAll('.dagen button').forEach(knop => knop.addEventListener('click', () => {
+  document.querySelectorAll('[data-dag]').forEach(knop => knop.addEventListener('click', () => {
     dag = knop.dataset.dag;
-    document.querySelectorAll('.dagen button').forEach(k => k.setAttribute('aria-pressed', k === knop));
+    document.querySelectorAll('[data-dag]').forEach(k => k.setAttribute('aria-pressed', k === knop));
     toonDag();
   }));
-  $('uur').addEventListener('input', toonDag);
+  let klok = null;
+  function speel(aan) {
+    clearInterval(klok); klok = null;
+    $('speel').textContent = aan ? 'Stop' : 'Speel de dag af';
+    if (aan) klok = setInterval(() => { $('uur').value = (Number($('uur').value) + 1) % 24; toonDag(); }, 700);
+  }
+  $('speel').addEventListener('click', () => speel(!klok));
+  $('uur').addEventListener('input', () => { speel(false); toonDag(); });
   $('ton-grootte').addEventListener('input', toonDag);
   function wijs(e) {
     if (e.type === 'pointermove' && !e.buttons) return;
+    speel(false);
     const vak = $('dag').getBoundingClientRect();
     $('uur').value = Math.floor((e.clientX - vak.left) / vak.width * 24);
     toonDag();

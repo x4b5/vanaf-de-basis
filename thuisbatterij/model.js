@@ -70,5 +70,5 @@
     };
   }
 
-  wereld.Batterij = { zonDag, gebruikDag, loopDag, loopJaar, bespaar, RENDEMENT };
+  wereld.Batterij = { zonDag, gebruikDag, loopDag, loopJaar, bespaar, RENDEMENT, ZON_OP, ZON_ONDER };
 })(typeof window === 'undefined' ? globalThis : window);
