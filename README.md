@@ -1,0 +1,11 @@
+# Vanaf de basis
+
+De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/vanaf-de-basis/**
+
+- [AI vanaf de basis](https://github.com/x4b5/ai-vanaf-de-basis)
+- [Economie vanaf de basis](https://github.com/x4b5/economie-vanaf-de-basis)
+
+Geen bouwstap: `index.html`, `style.css` en `voortgang.js` zijn de bron.
+
+`voortgang.js` leest de voortgang die de sites zelf in de browser bewaren. Komt er in een site een hoofdstuk of
+toetsvraag bij, pas dan ook het lijstje `vragen` in dat bestand aan.
