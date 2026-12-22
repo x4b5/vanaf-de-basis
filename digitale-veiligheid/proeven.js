@@ -45,7 +45,7 @@
       { naam: 'De dubbelganger', doet: 'sluit een abonnement af met jouw kopie-ID', stopt: ['schild'], mis: 'De rekening komt op jouw naam.' },
     ];
     // waar de inbreker stopt, per deel van het fort
-    const PLEK = { hek: 14, gracht: 190, brug: 190, muur: 340, toren: 180, poort: 340, sloten: 345, luiken: 345, schild: 345 };
+    const PLEK = { hek: -2, gracht: 66, brug: 66, muur: 166, toren: 66, poort: 166, sloten: 216, luiken: 216, schild: 216 };
     const gebouwd = new Set(['muur', 'poort', 'toren']); // een begin, bewust niet het slimste
     let bezig = false;
     let beste = -1;
@@ -95,7 +95,7 @@
     }
     const loop = async (x, ms) => {
       dief.style.transitionDuration = (rustig ? 0 : ms) + 'ms';
-      dief.style.transform = 'translate(' + x + 'px, 478px)';
+      dief.style.transform = 'translate(' + x + 'px, 418px)';
       await wacht(ms);
     };
 
@@ -113,9 +113,9 @@
       for (const a of AANVALLEN) {
         const door = a.stopt.find((id) => gebouwd.has(id));
         const gered = !door && a.redt && a.redt.some((id) => gebouwd.has(id));
-        await loop(-40, 0);
+        await loop(-60, 0);
         await wacht(30);
-        await loop(door ? PLEK[door] : 660, door ? 420 : 760);
+        await loop(door ? PLEK[door] : 350, door ? 420 : 760);
         const li = maak('li', door ? 'buiten' : gered ? 'half' : 'binnen');
         li.append(maak('b', '', a.naam + ' ' + a.doet + '. '));
         if (door) {
@@ -230,6 +230,13 @@
 
   /* ---- De ladder ---- */
   proef('ladder', (el, $) => {
+    // twee woorden komen onder elkaar, dan past de naam op een telefoon boven zijn staaf
+    const naam = (x, y, woorden) => {
+      const el = teken('text', { x, y, 'text-anchor': 'middle' });
+      const delen = woorden.split(' ');
+      delen.forEach((w, i) => el.append(teken('tspan', { x, dy: i ? '1.05em' : (1 - delen.length) * 1.05 + 'em' }, w)));
+      return el;
+    };
     const TREDEN = ['Eén wachtwoord voor alles', 'Een ander wachtwoord per site', 'Een wachtwoordmanager', 'Een code per sms', 'Een code uit een app', 'Een passkey', 'Een sleutel in je hand', 'Twee sleutels en herstelcodes'];
     // `reikt`: de hoogste trede waarop deze aanval nog werkt
     const AANVALLEN = [
@@ -243,7 +250,7 @@
     AANVALLEN.forEach((a, i) => {
       const x = 250 + i * 122;
       const g = teken('g', { 'data-reikt': a.reikt });
-      g.append(teken('rect', { x, y: y(a.reikt) - 14, width: 86, height: 460 - (y(a.reikt) - 14) }), teken('text', { x: x + 43, y: y(a.reikt) - 24, 'text-anchor': 'middle' }, a.naam));
+      g.append(teken('rect', { x, y: y(a.reikt) - 14, width: 86, height: 460 - (y(a.reikt) - 14) }), naam(x + 43, y(a.reikt) - 24, a.naam));
       $('[data-aanvallen]').append(g);
     });
     TREDEN.forEach((naam, i) => $('[data-treden]').append(teken('path', { class: 'sport', d: 'M92 ' + y(i + 1) + ' H188' }), teken('text', { class: 'nr', x: 62, y: y(i + 1) + 6, 'text-anchor': 'middle' }, String(i + 1))));
@@ -366,11 +373,11 @@
       ctx.fillStyle = kleur('--inkt');
       ctx.fillRect(DEUR, 0, 18, h / 2 - gat / 2);
       ctx.fillRect(DEUR, h / 2 + gat / 2, 18, h / 2 - gat / 2);
-      ctx.font = '600 30px Inter, sans-serif';
+      ctx.font = '700 30px \"Alegreya Sans\", sans-serif';
       ctx.fillText('de website', DEUR + 60, 50);
-      if ($('#filter').checked) { ctx.fillStyle = kleur('--groen'); ctx.fillRect(560, 20, 10, h - 40); ctx.fillText('portier', 584, 50); }
+      if ($('#filter').checked) { ctx.fillStyle = kleur('--inkt'); ctx.fillRect(560, 20, 10, h - 40); ctx.fillText('portier', 584, 50); }
       bezoekers.forEach((p) => {
-        ctx.fillStyle = kleur(p.nep ? '--rood' : '--accent');
+        ctx.fillStyle = kleur(p.nep ? '--accent' : '--inkt');
         ctx.beginPath();
         if (p.nep) ctx.rect(p.x - 8, p.y - 8, 16, 16); else ctx.arc(p.x, p.y, 11, 0, 7);
         ctx.fill();
@@ -477,11 +484,19 @@
     const DEUREN = ['Bank', 'E-mail', 'WhatsApp', 'Foto’s', 'Webwinkel', 'Zorg', 'Muziek', 'Werk', 'Forum', 'Spelletjes', 'Energie', 'Reisbureau'];
     const DICHT = [true, false, false, false, false, false, false, false, false, false, false, false];
     let bezig = false;
+    // een deur in de tekenstijl: dicht met een hangslot, of op een kier met het donker erachter
+    const { pad, vak, rond } = window.Plaat;
+    const kier = (d, vul, dik) => pad(d, vul, dik).replace('var(--inkt)', 'var(--accent)');
+    const DEUR = '<svg viewBox="0 0 74 104" aria-hidden="true">' + pad('M2 98H72', 'none', 1.8) + vak(10, 6, 54, 92, 'var(--papier)', 1.8)
+      + '<g class="op-slot">' + vak(15, 11, 44, 87, 'var(--papier)', 1.4) + vak(21, 18, 32, 28, 'url(#ets-licht)', 1) + vak(21, 54, 32, 36, 'url(#ets-licht)', 1)
+      + pad('M41 62v-5a6 6 0 0 1 12 0v5', 'none', 3) + vak(37, 61, 20, 16, 'var(--papier)', 1.6, 2) + rond(47, 67, 2, 'var(--inkt)', 0.5) + pad('M47 68v5', 'none', 1.8) + '</g>'
+      + '<g class="op-een-kier">' + vak(15, 11, 44, 87, 'url(#ets-diep)', 1.4) + kier('M15 98V11L42 20V103Z', 'var(--papier)', 1.8) + kier('M21 48V21L36 26V51Z', 'url(#ets-accent)', 1) + kier('M21 91V58L36 60V94Z', 'url(#ets-accent)', 1) + '</g></svg>';
     const rij = $('[data-deuren]');
     DEUREN.forEach((naam, i) => {
       const knop = maak('button', 'deurtje');
       knop.type = 'button';
-      knop.append(maak('i'), maak('span', '', naam));
+      knop.innerHTML = DEUR;
+      knop.append(maak('span', '', naam));
       knop.addEventListener('click', () => { if (bezig) return; DICHT[i] = !DICHT[i]; toon(); });
       rij.append(knop);
     });
