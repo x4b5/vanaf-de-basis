@@ -30,17 +30,17 @@
   function toon() {
     const starts = invoer.map(i => Number(i.value)), r = reken(starts);
     APPARATEN.forEach((a, i) => { document.getElementById('o-' + a.id).textContent = `${starts[i]} tot ${(starts[i] + a.duur) % 24} uur`; });
-    const B = 640, H = 250, x = u => 28 + u * 24.6, y = v => 212 - v * 48;
-    let s = '';
+    const B = svg.clientWidth, H = svg.clientHeight, x = u => 2 + u * (B - 4) / 24, stap = (B - 4) / 24, hoogte = (H - 40) / 4.6, y = v => H - 32 - v * hoogte;
+    let s = [1, 2, 3, 4].map(v => `<path class="rooster" d="M0 ${y(v)}H${B}"/><text x="2" y="${y(v) - 5}">${v} kWh</text>`).join('');
     s += `<path class="d-zon" d="M${x(0)} ${y(0)}${ZON.map((v, u) => `L${x(u + .5)} ${y(v)}`).join('')}L${x(24)} ${y(0)}Z"/>`;
     for (let u = 0; u < 24; u++) {
       let v = 0;
       [['d-basis', BASIS[u]], ...APPARATEN.map((a, i) => ['d-' + a.id, r.los[i][u]])].forEach(([k, w]) => {
-        if (w > 0) { s += `<rect class="${k}" x="${x(u) + 2}" y="${y(v + w)}" width="20.6" height="${w * 48}"/>`; v += w; }
+        if (w > 0) { s += `<rect class="${k}" x="${x(u) + stap * .1}" y="${y(v + w)}" width="${stap * .8}" height="${w * hoogte}"/>`; v += w; }
       });
     }
-    s += `<path class="as" d="M${x(0)} ${y(0)}H${x(24)}"/>`;
-    [0, 6, 12, 18, 24].forEach(u => { s += `<text class="uur" x="${x(u)}" y="236" text-anchor="middle">${u}</text>`; });
+    s += `<path class="as" d="M0 ${y(0)}H${B}"/>`;
+    [0, 6, 12, 18, 24].forEach(u => { s += `<text x="${x(u)}" y="${H - 8}" text-anchor="${u === 0 ? 'start' : u === 24 ? 'end' : 'middle'}">${u} uur</text>`; });
     svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
     svg.innerHTML = s;
     document.getElementById('d-zelf').textContent = kwh(r.zelf) + '\u00a0kWh';
@@ -53,5 +53,6 @@
       : `Het kan nog ${euro(over)} goedkoper. ${over > 1 ? 'Kijk vooral naar de auto: die gebruikt het meest.' : 'Je bent er bijna.'}`;
   }
   invoer.forEach(i => i.addEventListener('input', toon));
+  addEventListener('resize', toon);
   toon();
 })();
