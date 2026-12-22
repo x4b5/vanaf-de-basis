@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP vanaf de basis</title>
+<meta name="description" content="Wat is MCP, het Model Context Protocol? Uitleg in gewone taal over de standaard die AI-apps verbindt met je mail, bestanden en andere diensten.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mcp.css?v=1">
+</head>
+<body>
+<header>
+<a class="terug" href="../">← Alle onderwerpen</a>
+<h1>MCP is USB-C voor AI</h1>
+<p><span>Het Model Context Protocol is een open standaard waarmee AI-apps verbinding maken met je mail, bestanden, databases en andere systemen. Een dienst bouwt één MCP-server, en elke AI-app die MCP spreekt kan die gebruiken.</span></p>
+<div class="demo">
+<svg id="net" role="img" aria-label="Koppelingen tussen AI-apps en diensten"></svg>
+<div class="ctl">
+<div class="mode"><button id="zonder">Zonder MCP</button><button id="met">Met MCP</button></div>
+<div class="row"><button id="a-min" aria-label="Minder AI-apps">−</button><span id="a-t"></span><button id="a-plus" aria-label="Meer AI-apps">+</button></div>
+<div class="row"><button id="d-min" aria-label="Minder diensten">−</button><span id="d-t"></span><button id="d-plus" aria-label="Meer diensten">+</button></div>
+<div class="num" aria-live="polite"><b id="n"></b><span id="som"></span></div>
+</div></div>
+</header>
+<section id="rollen"><h2>Drie rollen, zoals in een restaurant</h2>
+<div class="g3">
+<div><h3>Host: de eetzaal</h3><p>De AI-app waarin jij werkt, zoals Claude.</p></div>
+<div><h3>Client: de ober</h3><p>Zit in de host en onderhoudt de verbinding met één server.</p></div>
+<div><h3>Server: de keuken</h3><p>Geeft toegang tot een dienst of gegevensbron.</p></div>
+</div></section>
+<section class="pink" id="vraag"><h2>Zo loopt een vraag door MCP</h2>
+<p class="ask">“Zoek de laatste mail van Anna en vat hem samen.”</p>
+<ol class="g4">
+<li><h3>App kent de tools</h3><p>De Gmail-server heeft verteld wat hij kan, zoals mail zoeken.</p></li>
+<li><h3>Model kiest</h3><p>Het AI-model kiest de passende tool. De app roept die aan.</p></li>
+<li><h3>Server haalt op</h3><p>De server vraagt de mail op bij Gmail en stuurt hem terug.</p></li>
+<li><h3>Model antwoordt</h3><p>Het model leest het resultaat en schrijft de samenvatting.</p></li>
+</ol></section>
+<section><h2>Wat een server kan aanbieden</h2>
+<div class="g3">
+<div><h3>Tools</h3><p>Acties die de AI kan uitvoeren, zoals een bericht versturen.</p></div>
+<div><h3>Resources</h3><p>Gegevens om te lezen, zoals een document.</p></div>
+<div><h3>Prompts</h3><p>Kant-en-klare instructies voor veelvoorkomende taken.</p></div>
+</div></section>
+<section class="pink" id="letop"><h2>Let op voordat je iets koppelt</h2>
+<div class="g3">
+<div><h3>Geef weinig rechten</h3><p>Een server kan soms ook gegevens wijzigen of verwijderen.</p></div>
+<div><h3>Ken de bron</h3><p>Installeer alleen servers van een maker die je vertrouwt.</p></div>
+<div><h3>Controleer acties</h3><p>In een mail of webpagina kan tekst staan die de AI misleidt. Dat heet prompt injection.</p></div>
+</div></section>
+<section class="end"><p>Een taalmodel is een brein zonder handen. Tools geven het handen, en MCP is de standaardaansluiting waarmee je ze vastklikt.</p></section>
+<footer><p>Geschreven in december 2026. Meer weten? Lees de <a href="https://modelcontextprotocol.io/">documentatie van MCP</a> (Engels).</p></footer>
+<script src="mcp.js?v=1"></script>
+</body>
+</html>

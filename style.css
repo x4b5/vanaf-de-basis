@@ -15,6 +15,7 @@
     --marker: #f5cf3d;
   }
   .deuren .deur-saldering { --vlak: #3a2f0f; --tekst: #f6ecd0; --zacht: #f6ecd0; --knop: #f6ecd0; --op-knop: #1d2a1f; --lijn: #7a6424; }
+  .deuren .deur-mcp { --vlak: #0b3d2a; --tekst: #dff5ea; --zacht: #dff5ea; --knop: #dff5ea; --op-knop: #04140d; --lijn: #2c7455; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -28,18 +29,18 @@ h1, h2, p, ul { margin: 0; }
 .kop h1 { margin-top: 40px; max-width: 20ch; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
 .lede { margin-top: 16px; max-width: 60ch; color: var(--muted); font-size: 1.125rem; }
 
-/* drie even brede tegels binnen de 1200 van de kop; de buitenste kleuren lopen door tot de schermrand */
-.deuren { --marge: max(0px, calc((100vw - 1200px) / 2)); --tegel: calc((100vw - 2 * var(--marge)) / 3);
-  display: grid; grid-template-columns: calc(var(--marge) + var(--tegel)) var(--tegel) minmax(0, 1fr); grid-template-rows: repeat(4, auto); }
-/* subgrid: titel, slagzin, vragen en knop staan in beide deuren op dezelfde hoogte */
+/* vier tegels, twee aan twee; de kleuren lopen door tot de schermrand */
+.deuren { --marge: max(0px, calc((100vw - 1200px) / 2)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* subgrid: titel, slagzin, vragen en knop staan in deuren naast elkaar op dezelfde hoogte */
 .deur { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 24px; padding: 48px 32px; background: var(--vlak); color: var(--tekst); }
-/* de linkerdeur begint op dezelfde lijn als de kop erboven, ook op een breed scherm */
+/* de linkerdeuren beginnen op dezelfde lijn als de kop erboven, ook op een breed scherm */
 .deur > * { max-width: 552px; }
-.deur:first-child { padding-left: calc(var(--marge) + clamp(20px, 4vw, 48px)); }
-.deur:last-child { padding-right: calc(var(--marge) + 32px); }
+.deur:nth-child(odd) { padding-left: calc(var(--marge) + clamp(20px, 4vw, 48px)); }
+.deur:nth-child(even) { padding-right: calc(var(--marge) + 32px); }
 .deur-ai { --vlak: var(--ai-vlak); --tekst: var(--ai-ink); --zacht: var(--ai-muted); --knop: var(--ai-knop); --op-knop: var(--ai-op-knop); --lijn: var(--ai-lijn); --display: "Spectral", Georgia, serif; }
 .deur-economie { --vlak: var(--eco-vlak); --tekst: var(--eco-ink); --zacht: var(--eco-ink); --knop: var(--eco-knop); --op-knop: var(--eco-op-knop); --lijn: var(--eco-lijn); --display: "Outfit", "Segoe UI", sans-serif; }
 .deur-saldering { --vlak: #ffc83d; --tekst: #1d2a1f; --zacht: #1d2a1f; --knop: #1d2a1f; --op-knop: #ffffff; --lijn: #c4921a; --display: "Bricolage Grotesque", "Segoe UI", sans-serif; }
+.deur-mcp { --vlak: #00a86b; --tekst: #04140d; --zacht: #04140d; --knop: #04140d; --op-knop: #ffffff; --lijn: #007a4e; --display: "Schibsted Grotesk", "Segoe UI", sans-serif; }
 .deur h2 { font: 600 clamp(2.75rem, 4.6vw, 3.75rem)/1 var(--display); letter-spacing: -0.02em; }
 .idee { font: 600 1.5rem/1.3 var(--display); text-wrap: balance; }
 .idee mark { background: var(--marker); color: var(--on-marker); padding: 0 .15em; }
@@ -59,7 +60,7 @@ h1, h2, p, ul { margin: 0; }
 
 @media (max-width: 960px) {
   .deuren { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .deur, .deur:first-child, .deur:last-child { padding: 36px clamp(20px, 4vw, 48px); }
+  .deur, .deur:nth-child(odd), .deur:nth-child(even) { padding: 36px clamp(20px, 4vw, 48px); }
 }
 @media (max-width: 760px) {
   .kop h1 { margin-top: 28px; }
