@@ -45,3 +45,9 @@ komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee plekken
 `geld-terug.html`, de bronnen in `bronnen.html`. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
+
+Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
+een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
+
+Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
+licentie in het onderschrift.

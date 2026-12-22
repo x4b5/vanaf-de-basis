@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kortste-dag.css?v=1">
+<link rel="stylesheet" href="kortste-dag.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -82,7 +82,30 @@
       <p class="scheef"><b>21 seconden</b> De aardas staat scheef</p>
       <p class="snel"><b>9 seconden</b> De aarde gaat sneller</p>
     </div>
+    <figure class="foto"><img src="foto/analemma.jpg" width="330" height="267" alt="Een montage van de lucht waarop de zon tientallen keren staat, in de vorm van een langgerekte acht." loading="lazy"><figcaption>Zo zou de zon eruitzien als je een jaar lang elke dag om negen uur ’s ochtends dezelfde plek fotografeert. Het is een montage. Stond de zon elke dag precies op tijd, dan was dit een rechte streep. Het schuiven maakt er een acht van. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Analemma_pattern_in_the_sky.jpg">jailbird</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.nl">CC BY-SA 2.0 de</a>, bewerkt.</figcaption></figure>
     <p>De scheve as telt het zwaarst rond de kortste en de langste dag. En begin januari staat de aarde het dichtst bij de zon, waardoor ze dan het snelst om de zon beweegt.</p>
+  </section>
+
+  <section id="scheef">
+    <h2>Zelf proberen: zet de aarde rechtop</h2>
+    <p>De aarde staat 23,4 graden scheef. Wat gebeurt er met de kortste dag als je haar rechtop zet, of juist nog schever? De zon schijnt van links. De gekleurde cirkel is de weg die jouw plek in een etmaal aflegt: geel is dag, blauw is nacht.</p>
+    <svg id="bol" class="grafiek" role="img" aria-label="De aarde op de kortste dag, van opzij gezien. De linkerhelft is verlicht."></svg>
+    <label class="schuif" for="hoek">Zo scheef staat de aarde <output id="o-hoek" for="hoek"></output> <input type="range" id="hoek" min="0" max="60" step="0.2" value="23.4"></label>
+    <label class="schuif" for="breedte">Jouw plek <output id="o-breedte" for="breedte"></output> <input type="range" id="breedte" min="0" max="90" step="1" value="52"></label>
+    <div class="uitkomsten" aria-live="polite">
+      <p><span>Kortste dag</span><b id="b-kort"></b></p>
+      <p><span>Langste dag</span><b id="b-lang"></b></p>
+    </div>
+    <p id="bol-tekst" class="bewaar" aria-live="polite"></p>
+    <div class="keuzes"><button type="button" id="echt">Zet terug naar het echt</button></div>
+    <p><b>Opdracht.</b> Zoek de plek waar het op de kortste dag nét niet meer licht wordt. Zet de aarde daarna rechtop. Hoe lang duurt de dag daar dan?</p>
+    <details><summary>Wat je zou moeten zien</summary><p>Vanaf ongeveer 68 graden, net boven de poolcirkel, komt de zon op de kortste dag niet meer op. Staat de aarde rechtop, dan duurt de dag bijna overal ongeveer 12 uur, het hele jaar door. Dan bestaan er geen kortste dag en geen seizoenen.</p></details>
+  </section>
+
+  <section>
+    <h2>Mensen letten hier al duizenden jaren op</h2>
+    <figure class="foto"><img src="foto/stonehenge.jpg" width="1400" height="981" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Zonsopkomst bij Stonehenge rond de kortste dag van 1985. Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, bewerkt.</figcaption></figure>
+    <p>Wie geen kalender heeft, wil toch weten wanneer het omslaat. De stenen van Stonehenge staan in de lijn van de zon op de langste en de kortste dag.</p>
   </section>
 
   <section>
@@ -102,5 +125,6 @@
 </main>
 <script src="zon.js?v=1"></script>
 <script src="kortste-dag.js?v=1"></script>
+<script src="scheef.js?v=1"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mcp.css?v=1">
+<link rel="stylesheet" href="mcp.css?v=2">
 </head>
 <body>
 <header>
@@ -25,6 +25,18 @@
 <div class="num" aria-live="polite"><b id="n"></b><span id="som"></span></div>
 </div></div>
 </header>
+<section id="waarom"><h2>Weet je nog, die la vol opladers?</h2>
+<div class="naast"><div><p>Elk merk telefoon had zijn eigen stekker. Kocht je een andere telefoon, dan kon je opnieuw beginnen. Tot iedereen dezelfde stekker ging gebruiken.</p>
+<p>Met AI-apps ging het net zo. Voor elke combinatie van app en dienst moest iemand een eigen koppeling bouwen. Speel hierboven met de aantallen en zie hoe snel dat uit de hand loopt.</p></div>
+<figure class="foto"><img src="foto/laders.jpg" width="830" height="1100" alt="Een kast in een winkelcentrum met twintig telefoonladers, elk met een eigen label." loading="lazy"><figcaption>Een oplaadkast in een Thais winkelcentrum, 2006. Voor elk soort telefoon hangt er een andere lader. Beeld: <a href="https://commons.wikimedia.org/wiki/File:ArrayOfPhoneChargers.jpg">Ewlyahoocom</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt.</figcaption></figure>
+</div></section>
+<section class="pink" id="binnen"><h2>Kijk in de stekker</h2>
+<p class="kort">Zo ziet een USB-C-stekker er vanbinnen uit, vereenvoudigd. Elk onderdeel heeft een tegenhanger in MCP. Tik erop.</p>
+<svg id="stekker" viewBox="20 40 620 236" role="img" aria-label="Een opengewerkte USB-C-stekker met vijf genummerde onderdelen."></svg>
+<div class="kies" id="st-knoppen" role="group" aria-label="Kies een onderdeel"></div>
+<div class="paar" aria-live="polite"><h3 id="st-naam"></h3><p><b>In de stekker</b><span id="st-stekker"></span></p><p><b>In MCP</b><span id="st-mcp"></span></p></div>
+<figure class="foto"><img src="foto/doorsnede.jpg" width="1200" height="630" alt="Een doorgezaagde USB-C-stekker die in een aansluiting zit. De koperen contactjes zijn goed te zien." loading="lazy"><figcaption>En in het echt: een USB-C-stekker in zijn aansluiting, doorgezaagd en uitvergroot. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Cross_section_of_a_USB-C_mated_pair.jpg">TubeTimeUS</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt.</figcaption></figure>
+</section>
 <section id="rollen"><h2>Drie rollen, zoals in een restaurant</h2>
 <div class="g3">
 <div><h3>Host: de eetzaal</h3><p>De AI-app waarin jij werkt, zoals Claude.</p></div>
@@ -51,8 +63,20 @@
 <div><h3>Ken de bron</h3><p>Installeer alleen servers van een maker die je vertrouwt.</p></div>
 <div><h3>Controleer acties</h3><p>In een mail of webpagina kan tekst staan die de AI misleidt. Dat heet prompt injection.</p></div>
 </div></section>
+<section id="proef"><h2>Zelf proberen: hoeveel mag de AI?</h2>
+<p class="kort">Geef een opdracht en kijk of het lukt. Zo niet, dan geef je meer rechten. Probeer als laatste de mail van een onbekende, met alle rechten aan.</p>
+<div class="kies" id="taken" role="group" aria-label="Kies een opdracht"></div>
+<div class="proefvak">
+<div class="contacten">
+<div class="stopcontact" data-dienst="mail"><h3>Mail</h3><div class="standen" role="group" aria-label="Rechten voor mail"></div></div>
+<div class="stopcontact" data-dienst="agenda"><h3>Agenda</h3><div class="standen" role="group" aria-label="Rechten voor agenda"></div></div>
+<div class="stopcontact" data-dienst="bestanden"><h3>Bestanden</h3><div class="standen" role="group" aria-label="Rechten voor bestanden"></div></div>
+</div>
+<ol id="verloop" aria-live="polite"></ol>
+</div></section>
 <section class="end"><p>Een taalmodel is een brein zonder handen. Tools geven het handen, en MCP is de standaardaansluiting waarmee je ze vastklikt.</p></section>
 <footer><p>Geschreven in december 2026. Meer weten? Lees de <a href="https://modelcontextprotocol.io/">documentatie van MCP</a> (Engels).</p></footer>
 <script src="mcp.js?v=1"></script>
+<script src="stekker.js?v=1"></script>
 </body>
 </html>
