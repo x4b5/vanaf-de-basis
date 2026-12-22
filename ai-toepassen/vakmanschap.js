@@ -50,16 +50,15 @@
   }
 
   /* ---------- de woordenkaart ---------- */
-  // elke laag heeft een tekeningetje dat op de plaat staat; het nulpunt is het midden van de plaat
-  const robot = (x, y, m) => `<g transform="translate(${x} ${y}) scale(${m})"><path d="M-17 0v-9a11 11 0 0 1 11-11h12a11 11 0 0 1 11 11v9z"/><rect x="-12" y="-42" width="24" height="20" rx="7"/><rect x="-8" y="-37" width="16" height="9" rx="4" class="open"/></g>`;
+  // de tekening van elke laag staat in tekeningen.js, in dezelfde volgorde
   const LAGEN = [
-    { id: 'resultaat', naam: 'Het resultaat', zin: 'Wat eruit komt, en hoe je weet dat het klopt.', beeld: '<rect x="-25" y="-46" width="50" height="46" rx="3"/><rect x="-20" y="-41" width="40" height="36" class="open"/><path d="M-12-9v-10M-3-9v-22M6-9v-15M15-9v-26" class="streep"/>' },
-    { id: 'grenzen', naam: 'De grenzen', zin: 'Wat Claude mag, en wat hem tegenhoudt.', beeld: '<path d="M-26 0v-44h52v44h-9v-34h-34v34z"/><circle cx="0" cy="-51" r="5"/>' },
-    { id: 'ploeg', naam: 'De ploeg', zin: 'Meer handen, en werk dat doorloopt als jij weg bent.', beeld: robot(-30, 2, .72) + robot(30, 2, .72) + robot(0, 7, .95) },
-    { id: 'handen', naam: 'De handen', zin: 'Waarmee Claude iets kan doen, en hoe hij weet hoe dat moet.', beeld: '<path d="M-22-30h26a15 15 0 0 1 0 30h-26z"/><path d="M-22-23h-14M-22-8h-14" class="lijntje"/><path d="M19-15h16" class="lijntje"/>' },
-    { id: 'geheugen', naam: 'Het geheugen', zin: 'Wat Claude de volgende keer nog weet.', beeld: '<rect x="-32" y="-40" width="13" height="40" rx="2"/><rect x="-16" y="-44" width="13" height="44" rx="2"/><rect x="0" y="-38" width="13" height="38" rx="2"/><rect x="17" y="-43" width="13" height="43" rx="2" transform="rotate(10 24 0)"/>' },
-    { id: 'gesprek', naam: 'Het gesprek', zin: 'Wat er nu op zijn bureau ligt.', beeld: '<path d="M-38-12h76v6h-76zM-32-6h6V6h-6zM26-6h6V6h-6z"/><rect x="-22" y="-34" width="16" height="21" rx="1"/><rect x="-2" y="-39" width="16" height="26" rx="1"/>' },
-    { id: 'model', naam: 'Het model', zin: 'De motor. Leest tekst en schrijft tekst, meer niet.', beeld: '<circle cx="0" cy="-22" r="22"/><path d="M0-36v28M-14-22h28M-10-32l20 20M10-32l-20 20" class="ster"/>' }
+    { id: 'resultaat', naam: 'Het resultaat', zin: 'Wat eruit komt, en hoe je weet dat het klopt.' },
+    { id: 'grenzen', naam: 'De grenzen', zin: 'Wat Claude mag, en wat hem tegenhoudt.' },
+    { id: 'ploeg', naam: 'De ploeg', zin: 'Meer handen, en werk dat doorloopt als jij weg bent.' },
+    { id: 'handen', naam: 'De handen', zin: 'Waarmee Claude iets kan doen, en hoe hij weet hoe dat moet.' },
+    { id: 'geheugen', naam: 'Het geheugen', zin: 'Wat Claude de volgende keer nog weet.' },
+    { id: 'gesprek', naam: 'Het gesprek', zin: 'Wat er nu op zijn bureau ligt.' },
+    { id: 'model', naam: 'Het model', zin: 'De motor. Leest tekst en schrijft tekst, meer niet.' }
   ];
   // w: wat het is, v: vergelijk het met, g: gebruik het als. plek: app, code of beide. a: deel op deze pagina
   const T = (laag, n, w, v, g, plek, a) => ({ laag, n, w, v, g, plek, a });
@@ -114,7 +113,13 @@
   const PLAATS = { app: 'In de Claude-app', code: 'In Claude Code', beide: 'In de app en in Claude Code' };
   let laag = 'geheugen';
 
-  $('lagen').innerHTML = LAGEN.map(l => `<button type="button" data-laag="${l.id}" aria-pressed="false"><svg viewBox="-110 -62 220 108" aria-hidden="true"><path d="M-100 8L0 38L100 8v8L0 46L-100 16z" class="rand"/><path d="M0-22L100 8L0 38L-100 8z" class="vlak"/><g class="beeld" transform="translate(0 10)">${l.beeld}</g></svg><span>${l.naam}</span></button>`).join('');
+  $('lagenlijst').innerHTML = LAGEN.map((l, i) => `<button type="button" data-laag="${l.id}" aria-pressed="false"><b>${i + 1}</b>${l.naam}</button>`).join('');
+  let licht = []; // de lagen die oplichten
+  function lichtOp(ids) {
+    licht = ids;
+    [...$('lagenlijst').children].forEach(b => b.setAttribute('aria-pressed', String(ids.includes(b.dataset.laag))));
+    window.Tekening.lagen($('lagen'), LAGEN.map(l => l.id), ids);
+  }
 
   function toonTerm(t) {
     [...$('termen').children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === t.n)));
@@ -124,16 +129,16 @@
   function kiesLaag(id, term) {
     laag = id;
     const l = LAGEN.find(x => x.id === id), lijst = TERMEN.filter(t => t.laag === id);
-    document.querySelectorAll('[data-laag]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.laag === id)));
+    lichtOp([id]);
     $('laag-naam').textContent = l.naam;
     $('laag-zin').textContent = l.zin;
     knopjes(lijst);
     toonTerm(term || lijst[0]);
   }
-  $('lagen').addEventListener('click', e => {
-    const b = e.target.closest('button');
+  ['lagen', 'lagenlijst'].forEach(id => $(id).addEventListener('click', e => {
+    const b = e.target.closest('[data-laag]');
     if (b) { $('zoekwoord').value = ''; kiesLaag(b.dataset.laag); }
-  });
+  }));
   $('termen').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (b) toonTerm(TERMEN.find(t => t.n === b.textContent));
@@ -143,9 +148,9 @@
     if (!z) { kiesLaag(laag); return; }
     const rang = t => t.n.toLowerCase().includes(z) ? 0 : 1;
     const hits = TERMEN.filter(t => (t.n + ' ' + t.w + ' ' + t.v + ' ' + LAGEN.find(l => l.id === t.laag).naam).toLowerCase().includes(z)).sort((a, b) => rang(a) - rang(b));
-    document.querySelectorAll('[data-laag]').forEach(b => b.setAttribute('aria-pressed', String(hits.some(t => t.laag === b.dataset.laag))));
+    lichtOp(LAGEN.map(l => l.id).filter(id => hits.some(t => t.laag === id)));
     $('laag-naam').textContent = hits.length ? (hits.length === 1 ? 'Eén woord gevonden' : hits.length + ' woorden gevonden') : 'Niets gevonden';
-    $('laag-zin').textContent = hits.length ? 'De paarse platen laten zien in welke laag ze zitten.' : 'Probeer een korter woord, of klik een laag open.';
+    $('laag-zin').textContent = hits.length ? 'De gekleurde platen laten zien in welke laag ze zitten.' : 'Probeer een korter woord, of klik een laag open.';
     knopjes(hits);
     if (hits.length) toonTerm(hits[0]); else $('term').innerHTML = '';
   });
@@ -169,16 +174,7 @@
     { n: 'Opus 5.6', in: 4, uit: 20, m: .84, v: '', t: 'Voor lange klussen en kenniswerk. Volgens Anthropic een goed begin als je twijfelt.' },
     { n: 'Fable 5.2', in: 8, uit: 40, m: 1, v: '', t: 'Voor het zwaarste denkwerk, als Opus er niet uitkomt.' }
   ];
-  // een motorblok in doorsnede: hoe groter het model, hoe meer cilinders
-  $('maten').innerHTML = MATEN.map((q, i) => {
-    const n = i + 1, b = 26 * n + 14, x0 = 70 - b / 2;
-    let c = '';
-    for (let k = 0; k < n; k++) {
-      const x = x0 + 10 + k * 26, y = 34 + (k % 2) * 14;
-      c += `<rect x="${x}" y="24" width="20" height="46" class="gat"/><rect x="${x + 1}" y="${y}" width="18" height="13" rx="2" class="zuiger"/><path d="M${x + 10} ${y + 13}L70 88" class="stang"/>`;
-    }
-    return `<div><svg viewBox="0 0 140 112" aria-hidden="true"><rect x="${x0}" y="16" width="${b}" height="58" rx="5" class="blok"/>${c}<path d="M${70 - b / 2} 74h${b}l-8 28h-${b - 16}z" class="blok"/><circle cx="70" cy="88" r="9" class="as"/></svg><h3>${q.n}</h3><p>${q.t}</p></div>`;
-  }).join('');
+  $('maten').innerHTML = MATEN.map((q, i) => '<div>' + window.Tekening.motor(i + 1) + '<h3>' + q.n + '</h3><p>' + q.t + '</p></div>').join('');
   const dollar = n => '$ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: n < .1 ? 3 : 2 });
   function kosten() {
     const mails = Number($('k-mails').value), woorden = Number($('k-woorden').value);
@@ -316,23 +312,25 @@
 
   /* ---------- MCP: de stekker in doorsnede ---------- */
   const PEN = ['Lezen', 'Concept', 'Versturen', 'Wissen'];
-  (function tekenStekker() {
-    const r = (x, y, b, h, k, s) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${s || 0}" class="${k}"/>`;
-    const lijn = (x, y1, y2) => `<path d="M${x} ${y1}V${y2}" class="wijzer"/>`;
-    $('stekker').innerHTML =
-      r(4, 62, 172, 150, 'huis', 10) + r(16, 74, 148, 126, 'binnen', 5) + '<g transform="translate(90 176) scale(1.9)" class="robot">' + robot(0, 0, 1) + '</g>'
-      + '<path d="M176 137h50" class="kabel"/>' + r(226, 74, 84, 126, 'huis', 10) + r(236, 84, 64, 106, 'binnen', 4)
-      + PEN.map((p, i) => `<g id="pen-${i}" class="pen"><path d="M244 ${97 + i * 27}h${142}" class="draad"/>` + r(306, 90 + i * 27, 62, 14, 'staaf', 3) + `<text x="400" y="${102 + i * 27}">${p}</text></g>`).join('')
-      + r(346, 62, 176, 150, 'huis achter', 10) + '<path d="M522 137h44" class="kabel"/>'
-      + '<path d="M566 200v-86a34 34 0 0 1 34-34h78a34 34 0 0 1 34 34v86z" class="huis"/><path d="M578 188v-72a24 24 0 0 1 48 0v72z" class="binnen"/>' + r(640, 118, 58, 8, 'binnen', 4) + '<path d="M584 152l18 14 18-14M584 152h36v26h-36z" class="wijzer"/>'
-      + '<path d="M600 200v34h76v-34" class="huis"/>'
-      + lijn(90, 34, 58) + lijn(268, 34, 70) + lijn(434, 34, 58) + lijn(640, 34, 76)
-      + '<text x="90" y="24" text-anchor="middle" class="kopje">Programma</text><text x="268" y="24" text-anchor="middle" class="kopje">Stekker</text><text x="434" y="24" text-anchor="middle" class="kopje">MCP-server</text><text x="640" y="24" text-anchor="middle" class="kopje">Dienst</text>'
-      + '<text x="90" y="244" text-anchor="middle">Claude zit hierin</text><text x="268" y="244" text-anchor="middle">de client</text><text x="434" y="244" text-anchor="middle">met vier tools</text><text x="640" y="262" text-anchor="middle">je mailbox</text>';
-    // de server is doorzichtig opengezaagd: pennen boven de kast tekenen
-    const svg = $('stekker'), kast = svg.querySelector('.achter');
-    svg.insertBefore(kast, svg.querySelector('.pen'));
-  })();
+  const STEKKER = [
+    ['Programma', 'De Claude-app of Claude Code, met Claude erin. In de taal van MCP heet dit de host.'],
+    ['Client', 'Het stekkerhuis. Voor elke dienst zet het programma er een klaar, die de verbinding openhoudt.'],
+    ['MCP-server', 'Een programma dat de dienst kent. Het vertelt welke tools er zijn en voert ze uit.'],
+    ['Tools', 'Elke pen is één ding dat Claude kan doen. Een pen die er niet is, kan ook niet misgaan.'],
+    ['Dienst', 'Waar het om te doen is: je mailbox, je agenda of je bestanden.']
+  ];
+  let onderdeel = 4;
+  $('stekker-lijst').innerHTML = STEKKER.map((q, i) => '<button type="button" data-cijfer="' + (i + 1) + '"><b>' + (i + 1) + '</b>' + q[0] + '</button>').join('');
+  function toonOnderdeel() {
+    document.querySelectorAll('#stekker .cijfer').forEach(c => c.classList.toggle('aan', Number(c.dataset.cijfer) === onderdeel));
+    [...$('stekker-lijst').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === onderdeel)));
+    $('stekker-tekst').textContent = STEKKER[onderdeel - 1][1];
+  }
+  ['stekker', 'stekker-lijst'].forEach(id => $(id).addEventListener('click', e => {
+    const c = e.target.closest('[data-cijfer]');
+    if (c) { onderdeel = Number(c.dataset.cijfer); toonOnderdeel(); }
+  }));
+  function tekenStekker() { window.Tekening.stekker($('stekker'), PEN); toonOnderdeel(); sleutels(); }
   function sleutels() {
     const [lees, concept, stuur, wis] = [...document.querySelectorAll('[data-pen]')].map(b => b.checked), eerst = $('vraag-eerst').checked;
     [lees, concept, stuur, wis].forEach((aan, i) => $('pen-' + i).classList.toggle('uit', !aan));
@@ -422,5 +420,8 @@
     gilde();
   });
 
-  kiesLaag('geheugen'); kosten(); prompt(); beginBureau(); mdBlad(); sleutels(); vitrine(); modus(1); gilde();
+  kiesLaag('geheugen'); kosten(); prompt(); beginBureau(); mdBlad(); tekenStekker(); vitrine(); modus(1); gilde();
+  // de cijfers in de tekeningen groeien mee, dus opnieuw tekenen als de breedte verandert
+  let breed = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== breed) { breed = innerWidth; lichtOp(licht); tekenStekker(); } });
 })();

@@ -6,62 +6,18 @@
   const vellen = (n, soort) => ('<i' + (soort ? ' class="' + soort + '"' : '') + '></i>').repeat(n);
 
   /* ---------- de doorsnede ---------- */
-  const HULP = ['regels', 'koppeling', 'skill', 'sub', 'hook', 'artifact'];
+  const HULP = ['regels', 'koppeling', 'skill', 'sub', 'hook', 'artifact']; // in de volgorde van de cijfers
   const NAAM = { regels: 'CLAUDE.md', koppeling: 'MCP', skill: 'skill', sub: 'subagent', hook: 'hook', artifact: 'artifact' };
   const stil = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const rect = (x, y, b, h, k, r) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${r || 0}" class="${k}"/>`;
-  const blad = (x, y, b = 26, h = 34) => rect(x, y, b, h, 'blad', 2)
-    + `<path d="M${x + 5} ${y + 9}h${b - 10}M${x + 5} ${y + 16}h${b - 10}M${x + 5} ${y + 23}h${b - 16}" class="lijn" style="stroke-width:1.5"/>`;
-  // een poppetje achter een bureau; x is het midden, y de bovenkant van het bureaublad
-  const pop = (x, y, kleur, id) => `<g id="${id}"><path d="M${x - 34} ${y}v-18a22 22 0 0 1 22-22h24a22 22 0 0 1 22 22v18z" class="${kleur}"/>`
-    + rect(x - 24, y - 88, 48, 42, kleur, 14) + rect(x - 16, y - 78, 32, 20, 'kamer', 8)
-    + `<circle cx="${x - 7}" cy="${y - 68}" r="3.5" class="inkt"/><circle cx="${x + 7}" cy="${y - 68}" r="3.5" class="inkt"/><path d="M${x} ${y - 88}v-10" class="lijn"/><circle cx="${x}" cy="${y - 101}" r="5" class="${kleur}"/></g>`;
-  const badge = (nr, x, y, id, kleur, naam, nx, anker) => `<g class="badge" id="d-n-${id}"><circle cx="${x}" cy="${y}" r="17" class="${kleur}"/><text x="${x}" y="${y + 7}">${nr}</text></g>`
-    + `<text x="${nx}" y="${y + 6}" class="naam${id === 'koppeling' || id === 'artifact' ? ' buiten' : ''}" text-anchor="${anker || 'start'}">${naam}</text>`;
-
-  function tekenGebouw() {
-    let mappen = '';
-    [146, 206, 266].forEach((y, r) => { for (let i = 0; i < 5; i++) mappen += rect(521 + i * 18, y, 14, 42, (i + r) % 3 ? 'lila' : 'paars', 2); });
-    let arcering = '';
-    for (let x = 136; x < 634; x += 14) arcering += `<path d="M${x} 340l12-12M${x} 564l12-12" class="arcering"/>`;
-    $('doorsnede').innerHTML =
-      // buitenkant: grond, dak, muren in doorsnede
-      '<path d="M0 566H720" class="grond"/><path d="M116 96L386 22L656 96z" class="muur"/><path d="M196 86L386 36L576 86z" class="kamer2"/><text x="386" y="80" text-anchor="middle" style="fill:var(--d-inkt);font-size:14px">DE WERKPLEK VAN CLAUDE</text>'
-      + rect(130, 96, 512, 470, 'muur') + rect(142, 104, 488, 222, 'kamer') + rect(142, 340, 262, 212, 'kamer2') + rect(414, 340, 216, 212, 'kamer2') + arcering
-      // luik naar de hal en deur naar buiten
-      + rect(446, 322, 44, 22, 'kamer') + rect(628, 446, 16, 106, 'kamer2') + '<path d="M642 446l34 14v106" class="lijn rand"/>'
-      // 2: mailbox en koker
-      + '<path d="M48 566V470" class="lijn rand"/>' + '<path d="M18 470v-34a20 20 0 0 1 20-20h40v54z" class="lila"/><path d="M32 444h22" class="lijn"/><path d="M78 416v-16h-10" class="lijn rand"/>'
-      + '<g class="deel" id="d-koppeling">' + rect(78, 428, 92, 32, 'lila') + rect(146, 140, 32, 404, 'lila') + '<path d="M162 160v70M162 250v60M162 370v40M90 444h42" class="lijn weg" style="stroke-dasharray:2 9"/></g>'
-      // 1: briefje aan de muur
-      + '<g class="deel" id="d-regels"><g transform="rotate(-3 246 150)">' + rect(208, 118, 80, 62, 'blad', 2) + '<path d="M218 134h58M218 147h50M218 160h56" class="lijn weg" style="stroke-width:2"/><circle cx="248" cy="118" r="5" class="paars weg"/></g></g>'
-      // 3: kast
-      + rect(510, 132, 108, 194, 'hout') + rect(517, 140, 94, 50, 'kamer') + rect(517, 200, 94, 50, 'kamer') + rect(517, 260, 94, 50, 'kamer')
-      + '<g class="deel" id="d-skill">' + mappen + '</g>'
-      // de AI en zijn bureau
-      + pop(340, 262, 'paars', 'd-ai') + '<g id="d-stapel"></g><g id="d-open" hidden><path d="M392 262l4-14h26l5 5 5-5h26l4 14z" class="paars"/><path d="M398 258h22M434 258h22" class="lijn" style="stroke:var(--d-papier);stroke-width:2"/></g>'
-      + rect(196, 262, 286, 12, 'hout', 2) + '<path d="M212 274v52M466 274v52" class="lijn" style="stroke-width:6"/>'
-      // 4: subagent met eigen bureau
-      + '<g class="deel" id="d-sub">' + pop(300, 494, 'groen', 'd-hulp') + rect(204, 494, 184, 12, 'hout', 2) + '<path d="M218 506v46M374 506v46" class="lijn" style="stroke-width:6"/></g><g id="d-stapel2"></g>'
-      // 5: poortje
-      + '<g class="deel" id="d-hook">' + rect(520, 440, 12, 112, 'groen', 5) + rect(584, 440, 12, 112, 'groen', 5) + rect(520, 432, 76, 12, 'groen', 5) + '<circle cx="558" cy="426" r="9" class="groen" id="d-lamp"/></g>'
-      // 6: vitrine aan de buitenmuur, met een gleuf erheen boven de kast
-      + rect(628, 106, 16, 20, 'kamer')
-      + '<g class="deel" id="d-artifact">' + rect(642, 200, 74, 100, 'groen', 4) + rect(650, 208, 58, 84, 'blad', 2)
-      + '<path d="M656 220h30M656 229h20" class="lijn weg" style="stroke-width:2.5"/><path d="M660 282v-18M671 282v-34M682 282v-24M693 282v-42" class="lijn weg" style="stroke:var(--d-groen);stroke-width:7;stroke-linecap:butt"/></g>'
-      // wat er rondgaat
-      + '<g id="d-vel" hidden>' + blad(-13, -17) + '</g>'
-      + badge(1, 304, 126, 'regels', 'paars', 'CLAUDE.md', 328) + badge(2, 104, 378, 'koppeling', 'paars', 'MCP', 80, 'end')
-      + badge(3, 488, 194, 'skill', 'paars', 'Skill', 464, 'end') + badge(4, 228, 366, 'sub', 'groen', 'Subagent', 252) + badge(5, 500, 396, 'hook', 'groen', 'Hook', 524)
-      + badge(6, 680, 182, 'artifact', 'groen', 'Artifact', 680, 'middle').replace('y="188" class="naam', 'y="154" class="naam');
-  }
+  const smal = matchMedia('(max-width: 700px)');
+  const tekenGebouw = () => window.Tekening.werkplek($('doorsnede'), smal.matches);
 
   const stapel = (id, n, x, y, breed) => { // n blaadjes, verdeeld over torens van hooguit twintig
     let uit = '';
     for (let i = 0; i < n; i++) {
       const t = Math.floor(i / 20);
-      uit += `<rect x="${x + t * (breed + 4) + (i * 7) % 5}" y="${y - 5 - (i % 20) * 5}" width="${breed}" height="5" class="blad"/>`;
+      uit += `<rect x="${x + t * (breed + 4) + (i * 7) % 5}" y="${y - 5 - (i % 20) * 5}" width="${breed}" height="5" fill="var(--papier)" stroke="var(--inkt)" stroke-width=".9"/>`;
     }
     $(id).innerHTML = uit;
   };
@@ -69,13 +25,14 @@
 
   function zetGebouw() {
     const aan = stand();
-    HULP.forEach(h => { $('d-' + h).classList.toggle('uit', !aan[h]); $('d-n-' + h).classList.toggle('uit', !aan[h]); });
+    HULP.forEach(h => { $('d-' + h).classList.toggle('uit', !aan[h]); $('d-n-' + h).classList.toggle('aan', aan[h]); });
   }
+  function alarm(aan) { $('d-lamp').classList.toggle('alarm', aan); $('d-alarm').toggleAttribute('hidden', !aan); }
   function ruimOp() {
     $('d-stapel').innerHTML = $('d-stapel2').innerHTML = '';
     for (const id of ['d-vel', 'd-open']) $(id).setAttribute('hidden', '');
     for (const id of ['d-ai', 'd-hulp']) $(id).classList.remove('bezig');
-    $('d-lamp').setAttribute('class', 'groen');
+    alarm(false);
   }
 
   /* ---------- de klussen ---------- */
@@ -163,8 +120,8 @@
       : ['Klaar. Maar het rooster blijft hier op het bureau liggen.', { bezig: 'd-ai' }]);
     else if (aan.hook && klus === 'brief' && aan.koppeling) {
       S.push(['Klaar. De brief gaat naar de uitgang.', vel('luik', 'hal', 'poort')]);
-      S.push(['Het poortje slaat alarm: een telefoonnummer. Terug naar het bureau.', { ...vel('poort', 'hal', 'luik'), voor: () => $('d-lamp').setAttribute('class', 'alarm') }]);
-      S.push(['Aangepast. Nu mag hij erdoor.', { ...vel('luik', 'hal', 'buiten'), voor: () => $('d-lamp').setAttribute('class', 'groen') }]);
+      S.push(['Het poortje slaat alarm: een telefoonnummer. Terug naar het bureau.', { ...vel('poort', 'hal', 'luik'), voor: () => alarm(true) }]);
+      S.push(['Aangepast. Nu mag hij erdoor.', { ...vel('luik', 'hal', 'buiten'), voor: () => alarm(false) }]);
     } else S.push([aan.hook ? 'Klaar. Het poortje vindt niets en laat het door.' : 'Klaar. Het gaat zo de deur uit.', vel('luik', 'hal', 'buiten')]);
     return S;
   }
@@ -236,6 +193,11 @@
   document.querySelectorAll('[data-klus]').forEach(b => b.addEventListener('click', () => kiesKlus(b.dataset.klus)));
   HULP.forEach(h => $('z-' + h).addEventListener('change', () => wis('Klaar om te werken.')));
   $('werk').addEventListener('click', werk);
+  $('doorsnede').addEventListener('click', e => { // het cijfer in de tekening is dezelfde schakelaar
+    const c = e.target.closest('[data-cijfer]');
+    if (c) $('z-' + HULP[c.dataset.cijfer - 1]).click();
+  });
+  smal.addEventListener('change', () => { tekenGebouw(); wis('Klaar om te werken.'); });
 
   /* ---------- skills: de rug van de map ---------- */
   // pakt: met welk stukje de AI de map kiest; hoort: of dat ook de bedoeling is
