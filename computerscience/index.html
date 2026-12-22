@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer science vanaf de basis</title>
+<meta name="description" content="Hoe werkt een computer, en hoe denk je ermee? Twaalf korte hoofdstukken in gewone taal, van schakelaar tot internet, met proefjes die je zelf bedient. Geen voorkennis nodig.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="computerscience.css?v=1">
+</head>
+<body>
+
+<div class="blad" id="start">
+  <header class="kop"><div class="kolom">
+    <nav class="balk" aria-label="Site"><a href="../">← Alle onderwerpen</a></nav>
+    <h1>Een computer kent maar twee dingen: aan en uit</h1>
+    <p class="lede">Toch laat hij je foto's zien, vindt hij de snelste weg naar oma en stuurt hij berichten de wereld rond. Hoe kan dat? Typ een woord en kijk hoe een computer het bewaart. Klik daarna op een lampje.</p>
+    <div class="woord">
+      <label for="woord">Jouw woord, hooguit zes letters</label>
+      <input type="text" id="woord" maxlength="6" value="hallo" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="letters" id="letters"></div>
+      <p class="bij">Elke letter is een rijtje van acht lampjes. Het getal erachter hoort bij dat rijtje.</p>
+    </div>
+    <a class="knop" id="begin" href="#bits">Begin bij hoofdstuk 1</a>
+  </div></header>
+  <main class="kolom">
+    <section class="deel">
+      <h2>Wat is computer science?</h2>
+      <p>In het Nederlands heet het <b>informatica</b>. Het gaat over twee vragen. Hoe bouw je een machine die elke klus aankan? En hoe leg je een klus zo precies uit dat een machine hem kan doen?</p>
+      <p>Je hoeft niets te installeren en je leert hier geen programmeertaal. Je leert wel hoe programmeurs een probleem aanpakken.</p>
+    </section>
+    <section class="deel breed">
+      <h2>Kijk eerst eens binnenin</h2>
+      <p>Van buiten is een laptop een plat doosje. Trek hem uit elkaar en klik op een onderdeel. Bijna alles komt terug in een hoofdstuk.</p>
+      <div class="anatomie" id="d-laptop"></div>
+      <p class="bij">Vereenvoudigde tekening. In een echte laptop liggen de onderdelen per merk anders, en zitten er ook ventilatoren en luidsprekers in.</p>
+    </section>
+    <section class="deel tegels"><h2>Deel 1. De machine</h2><p>Van één schakelaar naar een apparaat dat alles tegelijk lijkt te doen.</p><ul class="inhoud" data-deel="1"></ul></section>
+    <section class="deel tegels"><h2>Deel 2. Het denkwerk</h2><p>Hoe je een klus opknipt, en waarom een slimme aanpak wint van een snelle computer.</p><ul class="inhoud" data-deel="2"></ul></section>
+    <section class="deel tegels"><h2>Deel 3. Alles aan elkaar</h2><p>Routes, berichten en kaartverkoop. En klussen die geen computer aankan.</p><ul class="inhoud" data-deel="3"></ul></section>
+  </main>
+</div>
+
+<!-- ==================== DEEL 1 ==================== -->
+<article class="blad hoofdstuk" id="bits" data-deel="1" data-naam="Bits" data-kort="Hoe maak je van aan en uit een letter, een getal of een kleur?">
+  <header class="kop"><div class="kolom"><h1>Alles is een rij schakelaars</h1>
+  <p class="lede">Een draad heeft stroom of geen stroom. Meer kan een computer niet voelen. Hoe bewaar je dan een foto van je vakantie?</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Je zou een letter kunnen bewaren als een beetje stroom, en een andere letter als iets meer stroom. Dat gaat mis. Een draad wordt warm, een batterij raakt leeg, en ineens is de A een B geworden.</p>
+      <p>Met alleen <b>aan</b> en <b>uit</b> vergis je je bijna nooit. Zo'n keuze uit twee heet een <b>bit</b>. Eén bit zegt weinig. Maar zet er meer op een rij, en elk rijtje kan iets anders betekenen.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: iedere schakelaar telt dubbel</h2>
+      <p>Geef de rechterschakelaar de waarde 1. De volgende is 2 waard, dan 4, dan 8. Steeds twee keer zoveel. Tel de waarden op van alles wat aan staat, en je hebt een getal. Acht bits samen heten een <b>byte</b>.</p>
+      <p>Wat dat getal betekent, is een afspraak. In een tekst is 65 de letter A. In een foto is 65 een donkere tint. De schakelaars zelf weten het verschil niet.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een lichtslinger met acht lampjes. Hang er een lijstje naast met wat elk patroon betekent, en je buren kunnen vanaf de overkant lezen wat je zegt. Zonder lijstje zien ze alleen lampjes.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-bits">
+      <h3 id="l-bits">Zelf proberen: zet de schakelaars om</h3>
+      <div class="byte" id="byte"></div>
+      <dl class="drie"><div><dt>Getal</dt><dd id="b-getal"></dd></div><div><dt>Letter</dt><dd id="b-letter"></dd></div><div><dt>Grijstint</dt><dd><div class="grijs" id="b-grijs"></div></dd></div></dl>
+      <p class="uitkomst" id="b-som" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Maak de letter M. Die heeft nummer 77.</p>
+      <details><summary>Hoe pak je dat aan?</summary><p>Begin links en neem steeds de grootste waarde die nog past. 64 past, dan blijft er 13 over. 8 past, dan 4, dan 1. Dus 64 + 8 + 4 + 1 = 77.</p></details>
+      <label class="schuif" for="nbits">Aantal schakelaars <output id="o-nbits"></output></label>
+      <input type="range" id="nbits" min="1" max="32" value="8">
+      <p class="uitkomst" id="nbits-tekst" aria-live="polite"></p>
+    </div></section>
+    <section class="deel">
+      <h2>Uit de praktijk</h2>
+      <p>Acht bits geven 256 mogelijkheden. Genoeg voor ons alfabet, maar niet voor Chinees, Arabisch en emoji. Daarom is er één wereldwijde lijst, <b>Unicode</b>. Sinds september 2026 staan daar 172.808 tekens in, elk met een eigen nummer. Zo komt een emoji van jouw telefoon goed aan op die van een ander.</p>
+      <p>Een foto is een raster van puntjes. Elk puntje is drie getallen: hoeveel rood, groen en blauw. Een foto van 12 miljoen puntjes is dus een lijst van 36 miljoen getallen. Meestal wordt die lijst daarna slim ingekort.</p>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://blog.unicode.org/2026/09/announcing-unicode-standard-version-180.html">Unicode, versie 18.0</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="poorten" data-deel="1" data-naam="Poorten" data-kort="Hoe kan een schakelaar optellen?">
+  <header class="kop"><div class="kolom"><h1>Schakelaars die rekenen</h1>
+  <p class="lede">Je kunt een getal nu bewaren. Maar een rij lampjes telt niets op. Wie doet het rekenwerk?</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Een lamp in huis doet wat jouw vinger zegt. Voor rekenen heb je een lamp nodig die reageert op <em>andere schakelaars</em>. Dan kan de ene uitkomst de volgende in gang zetten, zonder dat er een mens aan te pas komt.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: een poort is een kleine regel</h2>
+      <p>Een <b>poort</b> kijkt naar twee schakelaars en zet er één uitkomst achter. Elke poort volgt één regel:</p>
+      <ul>
+        <li><b>En</b>: aan als ze allebei aan zijn.</li>
+        <li><b>Of</b>: aan als er minstens één aan is.</li>
+        <li><b>Precies één</b>: aan als er één aan is, en niet allebei.</li>
+      </ul>
+      <p>Hiermee kun je rekenen. In een wereld met alleen 0 en 1 is er geen cijfer 2. Eén plus één schrijf je daar als 10: nul, één onthouden. "Precies één" geeft het rechtercijfer. "En" geeft wat je moet onthouden.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een auto. Hij rijdt pas weg als de motor draait <b>en</b> de rem los is. Het lampje in de auto brandt als de linkerdeur <b>of</b> de rechterdeur open is.</p>
+    </section>
+    <section class="deel">
+      <h2>Een schakelaar doormidden gezaagd</h2>
+      <p>Een poort bestaat uit een paar <b>transistors</b>: schakelaars zonder bewegende delen. Dit is er een van opzij. Zet er spanning op en kijk wat er onder het stuurplaatje gebeurt.</p>
+      <div class="lab"><svg id="d-transistor" class="transistor" viewBox="0 0 420 200" role="img" aria-label="Doorsnede van een transistor met bron, afvoer, stuurplaatje, isolatie en silicium"></svg>
+      <div class="rij"><button class="knop" id="d-spanning"></button></div><p class="uitkomst" id="d-ttekst" aria-live="polite"></p>
+      <p class="bij">Vereenvoudigde tekening. In moderne chips staat het kanaal rechtop of ligt het in laagjes, maar het idee is gelijk.</p></div>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-poorten">
+      <h3 id="l-poorten">Zelf proberen: één plus één</h3>
+      <div class="rij"><button class="knop licht" id="p-a" aria-pressed="false">Schakelaar A</button><button class="knop licht" id="p-b" aria-pressed="false">Schakelaar B</button></div>
+      <svg id="p-teken" viewBox="0 0 340 170" role="img" aria-label="Twee schakelaars lopen naar een poort Precies één en een poort En. De uitkomst staat eronder in tekst."></svg>
+      <p class="uitkomst" id="p-tekst" aria-live="polite"></p>
+    </div></section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-puzzel">
+      <h3 id="l-puzzel">Puzzel: bouw zelf een schakeling</h3>
+      <p id="u-vraag"></p>
+      <div class="twee">
+        <div class="stuk"><label for="u-1">Eerste poort: A en B gaan in</label><select id="u-1"></select></div>
+        <div class="stuk"><label for="u-2">Tweede poort: die uitkomst en C gaan in</label><select id="u-2"></select></div>
+      </div>
+      <table class="puzzel" id="u-tabel"></table>
+      <p class="uitkomst" id="u-tekst" aria-live="polite"></p>
+      <div class="rij"><button class="knop" id="u-verder">Volgende puzzel</button></div>
+    </div></section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-optel">
+      <h3 id="l-optel">Zet er vier achter elkaar</h3>
+      <p>Met één paar poorten per kolom tel je grotere getallen op. Net als op school schuift wat je onthoudt één kolom naar links.</p>
+      <label class="schuif" for="o-a">Eerste getal <output id="o-oa"></output></label><input type="range" id="o-a" min="0" max="15" value="6">
+      <label class="schuif" for="o-b">Tweede getal <output id="o-ob"></output></label><input type="range" id="o-b" min="0" max="15" value="3">
+      <table class="som" id="som"></table>
+      <p class="uitkomst" id="som-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Zoek een som waarbij je in alle vier de kolommen iets moet onthouden.</p>
+      <details><summary>Een antwoord</summary><p>15 + 1. Elke kolom loopt over en duwt een 1 naar links, als een rij dominostenen. Zo springt een teller ook van 1999 naar 2000.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>In 1937 leverde <b>Claude Shannon</b> zijn afstudeerwerk in aan de universiteit MIT. Hij zag dat de regels met "en" en "of" uit de wiskunde precies passen op elektrische schakelaars. Een schakeling kon je voortaan eerst op papier uitrekenen, en daarna bouwen.</p>
+      <p>Tegenwoordig heten die schakelaars transistors en zie je ze niet meer. Op de M4-chip van Apple uit 2024 zitten er 28 miljard.</p>
+      <figure class="foto"><img src="foto/relais.jpg" width="1440" height="907" loading="lazy" alt="Een relais met spoel, anker en contacten. De onderdelen zijn in het Engels benoemd."><figcaption>Een relais: een schakelaar die door stroom wordt omgezet. Loopt er stroom door de spoel (coil), dan trekt die het anker (armature) aan en gaan de contacten om. Foto: <a href="https://commons.wikimedia.org/wiki/File:Relay_Parts.jpg">David Boettcher</a>, publiek domein, verkleind.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bronnen: <a href="https://historyofinformation.com/detail.php?id=622">History of Information over Shannon</a> en <a href="https://apple.com/newsroom/2024/05/apple-introduces-m4-chip">Apple over de M4</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="processor" data-deel="1" data-naam="De processor" data-kort="Hoe doet één machine steeds een andere klus?">
+  <header class="kop"><div class="kolom"><h1>Een machine die een lijstje afwerkt</h1>
+  <p class="lede">Een optelmachine kan optellen. Een wekker kan wekken. Waarom kan je telefoon allebei, en nog duizend dingen meer?</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>De eerste elektronische rekenmachines deden één soort klus. Wilde je iets anders, dan moesten er kabels om en knoppen worden verzet. Dat kon dagen duren. Mensen zochten een machine die je kunt veranderen <em>zonder hem te verbouwen</em>.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: de opdrachten staan in het geheugen</h2>
+      <p>Een getal in het geheugen kan een letter zijn, of een kleur. Waarom dan niet ook een <b>opdracht</b>? Zet de opdrachten gewoon tussen de andere getallen. Een andere klus is dan een andere rij getallen.</p>
+      <p>De <b>processor</b> doet steeds hetzelfde: haal de volgende opdracht op, voer hem uit, ga naar de volgende. Dat rondje draait hij miljarden keren per seconde.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een kok die maar één regel van een recept tegelijk leest. Hij weet niet wat hij maakt. Geef hem een ander kaartje en er komt soep uit in plaats van taart.</p>
+    </section>
+    <section class="deel breed">
+      <h2>Een processor van binnen</h2>
+      <p>Til het deksel op. Onder het metaal ligt een plaatje silicium, vaak niet groter dan een postzegel.</p>
+      <div class="anatomie" id="d-chip"></div>
+      <p class="bij">Vereenvoudigde tekening van één rekenkern. Een echte chip heeft er vaak acht of meer, en veel kleinere onderdelen.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-cpu">
+      <h3 id="l-cpu">Zelf proberen: wees de klok</h3>
+      <label for="c-prog">Kies een programma</label>
+      <select id="c-prog"><option value="0">Tel twee getallen op</option><option value="1">Tel steeds verder</option><option value="2">Schrijf zelf een programma</option></select>
+      <div class="stuk" id="c-eigen" hidden>
+        <p><b>Jouw klus.</b> In vakje 7 staat een 5. Zorg dat er in vakje 9 drie keer zoveel komt te staan. De processor kan niet vermenigvuldigen, alleen optellen. Fouten maken mag: probeer het en kijk waar het misgaat.</p>
+        <div class="schrijf" id="c-schrijf"></div>
+      </div>
+      <ol class="geheugen" id="c-geheugen" start="0"></ol>
+      <p>In de hand van de processor: <output id="c-hand"></output></p>
+      <div class="rij"><button class="knop" id="c-stap">Volgende stap</button><button class="knop licht" id="c-opnieuw">Opnieuw</button></div>
+      <p class="uitkomst" id="c-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Kies "Tel steeds verder" en stap twee keer rond. Welke opdracht zorgt dat het nooit stopt?</p>
+      <details><summary>Antwoord</summary><p>"Spring naar vakje 0". Zonder die opdracht loopt de processor door naar het einde. Met een sprong terug doet een kort lijstje eindeloos werk. Daar draait elk programma op dat openblijft tot jij het sluit.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>Op 21 juni 1948 draaide in Manchester voor het eerst een programma dat in het elektronische geheugen van de machine zelf stond. De computer had de bijnaam <b>Baby</b>. Hij deed 52 minuten over de klus, met 3,5 miljoen rekenstappen. Het antwoord klopte.</p>
+      <figure class="foto"><img src="foto/baby.jpg" width="1024" height="734" loading="lazy" alt="Een rij hoge metalen rekken vol elektronica en draden."><figcaption>De nagebouwde Baby in het museum in Manchester. Al deze rekken samen vormen één kleine computer. Foto: <a href="https://commons.wikimedia.org/wiki/File:SSEM_Replica.jpg">Ian Dunster en Racklever</a>, publiek domein.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://www.manchester.ac.uk/about/news/how-a-70-year-old-baby-changed-the-face-of-modern-computing/">University of Manchester</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="planner" data-deel="1" data-naam="Het besturingssysteem" data-kort="Hoe doet een computer tien dingen tegelijk?">
+  <header class="kop"><div class="kolom"><h1>Tien dingen tegelijk, om de beurt</h1>
+  <p class="lede">Je luistert muziek, typt een bericht en er loopt een update. Toch doet een rekenkern maar één opdracht na de andere.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Stel dat een programma de processor pas loslaat als het klaar is. Een update van vijf minuten zet dan alles stil. Geen muziek, geen muis, geen toetsen. En een programma dat vastloopt, geeft de processor nooit meer terug.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: iedereen krijgt een heel korte beurt</h2>
+      <p>Het <b>besturingssysteem</b> is de baas over de processor. Windows, macOS, Android en iOS zijn er voorbeelden van. Het geeft elk programma een paar duizendsten van een seconde. Dan is de volgende aan de beurt, of je nu klaar bent of niet. Dat gaat zo snel dat jij alleen ziet dat alles doorloopt.</p>
+      <p>Moderne chips hebben meerdere rekenkernen. Er kunnen dus echt een paar dingen tegelijk. Maar er draaien al gauw honderden programma's, dus de beurten blijven nodig.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> iemand die tien borden draaiend houdt op stokjes. Elk bord krijgt even een zwiep. Kom je op tijd terug, dan valt er niets. Blijf je te lang bij één bord, dan hoor je de rest kletteren.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-plan">
+      <h3 id="l-plan">Zelf proberen: hoe lang mag een beurt duren?</h3>
+      <label class="schuif" for="s-n">Aantal programma's <output id="o-sn"></output></label><input type="range" id="s-n" min="2" max="8" value="4">
+      <label class="schuif" for="s-d">Lengte van een beurt <output id="o-sd"></output></label><input type="range" id="s-d" min="0" max="9" value="7">
+      <svg id="s-teken" role="img" aria-label="Tijdlijn van één seconde. Elke regel is een programma, een gevuld blokje is een beurt."></svg>
+      <p class="uitkomst" id="s-tekst" aria-live="polite"></p>
+      <p class="bij">We rekenen hier met 0,1 milliseconde om van programma te wisselen. Dat is een ruim gekozen voorbeeld. Een wachttijd tot ongeveer 100 milliseconden voelt voor mensen als meteen.</p>
+      <p><b>Opdracht.</b> Zoek met acht programma's een beurt waarbij niemand het wachten merkt en er toch bijna geen tijd verloren gaat.</p>
+      <details><summary>Antwoord</summary><p>Ongeveer 5 of 10 milliseconden. Veel korter, en de computer is vooral bezig met wisselen. Veel langer, en je voelt het haperen.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>Tijdens de landing van Apollo 11 in 1969 sloeg de boordcomputer alarm: code 1202. Er begonnen meer taken dan er klaar kwamen. De computer viel niet uit. Hij gooide zijn hele planning weg, bouwde hem opnieuw op en ging door. Er kwam genoeg stuurwerk doorheen om op koers te blijven.</p>
+      <figure class="foto smal"><img src="foto/hamilton.jpg" width="840" height="1045" loading="lazy" alt="Een vrouw staat naast een stapel uitgeprinte code die even hoog is als zijzelf."><figcaption>Margaret Hamilton in 1969, naast de code die zij en haar team bij MIT schreven voor de Apollo-vluchten. Foto: <a href="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg">Draper Laboratory, restauratie Adam Cuerden</a>, publiek domein, verkleind.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bronnen: <a href="https://news.mit.edu/2009/apollo-eyles-0717">MIT News over Apollo 11</a> en <a href="https://www.nngroup.com/videos/3-response-time-limits-interaction-design/">Nielsen Norman Group over wachttijden</a>.</p>
+  </div>
+</article>
+
+<!-- ==================== DEEL 2 ==================== -->
+<article class="blad hoofdstuk" id="programma" data-deel="2" data-naam="Programmeren" data-kort="Hoe zeg je tegen een machine wat je bedoelt?">
+  <header class="kop"><div class="kolom"><h1>Zeg precies wat je bedoelt</h1>
+  <p class="lede">"Pak even een glas water." Een mens snapt dat. Een computer vraagt: welk glas, hoe vol, en wat is even?</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Een processor kent alleen piepkleine opdrachten, zoals "tel vakje 8 op". Een kaartspel bouwen met die stapjes is om gek van te worden. Gewone taal kan ook niet, want die laat te veel open. Je zoekt iets ertussenin: leesbaar voor mensen, zonder twijfel voor de machine. Dat is een <b>programmeertaal</b>.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: drie bouwstenen</h2>
+      <p>Bijna elk programma bestaat uit deze drie:</p>
+      <ul>
+        <li><b>Na elkaar.</b> Doe eerst dit, dan dat.</li>
+        <li><b>Herhalen.</b> Doe dit tien keer, of tot het af is.</li>
+        <li><b>Kiezen.</b> <em>Als</em> het regent, neem een paraplu. <em>Anders</em> niet.</li>
+      </ul>
+      <p>Daarbij heb je vakjes met een naam nodig om iets in te onthouden, zoals <code>stap</code> of <code>score</code>. Zo'n vakje heet een <b>variabele</b>.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een breipatroon. "Brei 2 recht, 2 averecht, herhaal tot het einde van de naald. Is de naald oneven, begin dan averecht." Dat is een compleet programma, met een herhaling en een keuze.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-prog">
+      <h3 id="l-prog">Zelf proberen: stuur een potlood</h3>
+      <div class="twee">
+        <div class="stuk">
+          <label class="schuif" for="t-n">Herhaal <output id="o-tn"></output></label><input type="range" id="t-n" min="1" max="60" value="4">
+          <label class="schuif" for="t-h">Draai <output id="o-th"></output></label><input type="range" id="t-h" min="1" max="179" value="100">
+          <label class="vink"><input type="checkbox" id="t-als">Maak elke tweede streep half zo lang</label>
+          <pre class="code" id="t-code" aria-live="polite"></pre>
+        </div>
+        <canvas id="tekening" role="img" aria-label="De tekening die het programma maakt"></canvas>
+      </div>
+      <p class="uitkomst" id="t-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Teken eerst een vierkant en daarna een ster met vijf punten. Je hoeft alleen twee getallen te veranderen.</p>
+      <details><summary>Antwoord</summary><p>Een vierkant is 4 keer herhalen en 90 graden draaien. Een ster is 5 keer herhalen en 144 graden draaien. Het programma blijft gelijk, alleen de getallen veranderen. Daarom gebruiken programmeurs herhalingen: je schrijft één keer op wat er zestig keer gebeurt.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>In 1952 maakte <b>Grace Hopper</b> de A-0. Dat was een programma dat wiskundige code vertaalde naar opdrachten voor de machine. Een jaar later stelde ze voor om programma's in gewone woorden te schrijven. Ze kreeg te horen dat dat niet kon. In 1956 draaide haar taal FLOW-MATIC, met Engelse woorden.</p>
+      <p>Zo'n vertaler heet een <b>compiler</b>. Vrijwel alles op je telefoon is door zo'n vertaler gegaan.</p>
+      <figure class="foto smal"><img src="foto/hopper.jpg" width="513" height="450" loading="lazy" alt="Een vrouw met bril zit achter het bedieningspaneel van een grote computer. Drie mannen kijken mee."><figcaption>Grace Hopper achter de UNIVAC, in juni 1957. Foto: <a href="https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg">Smithsonian Institution</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://president.yale.edu/biography-grace-murray-hopper">Yale over Grace Hopper</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="zoeken" data-deel="2" data-naam="Zoeken" data-kort="Hoe vind je één naam tussen acht miljard?">
+  <header class="kop"><div class="kolom"><h1>Gooi steeds de helft weg</h1>
+  <p class="lede">Je zoekt één naam in een lijst van acht miljard mensen. Met de goede aanpak hoef je hooguit 33 keer te kijken.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Vooraan beginnen en alles bekijken werkt altijd. Bij tien namen is dat prima. Bij een miljoen namen kijk je in het slechtste geval een miljoen keer. Wordt de lijst twee keer zo lang, dan ben je ook twee keer zo lang bezig.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: begin in het midden</h2>
+      <p>Staat de lijst op volgorde, dan kun je iets slims doen. Kijk naar de middelste naam. Komt jouw naam daarna? Dan mag de hele eerste helft weg. Kijk weer in het midden van wat over is. Dit heet <b>binair zoeken</b>.</p>
+      <p>Een vast stappenplan dat altijd een antwoord geeft, heet een <b>algoritme</b>. Dit is er een van de mooiste: wordt de lijst twee keer zo lang, dan kost het maar <em>één stap extra</em>.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een papieren woordenboek. Voor "olifant" begin je niet bij de A. Je slaat het ergens halverwege open, ziet de M, en bladert alleen nog in het achterste stuk.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-zoek">
+      <h3 id="l-zoek">Zelf proberen: raad het getal</h3>
+      <p>Ik heb een getal in mijn hoofd van 1 tot en met 100. Het gekleurde stuk is waar het nog kan zitten.</p>
+      <div class="getallen" aria-hidden="true"><i id="z-balk"></i></div>
+      <form class="rij" id="z-form"><label for="z-gok">Jouw gok</label><input type="number" id="z-gok" min="1" max="100" inputmode="numeric" required><button class="knop">Raad</button><button class="knop licht" type="button" id="z-nieuw">Nieuw getal</button></form>
+      <p class="uitkomst" id="z-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Kies steeds het midden van het gekleurde stuk. Lukt het altijd binnen zeven keer?</p>
+      <details><summary>Antwoord</summary><p>Ja. Van 100 ga je naar hooguit 50, 25, 12, 6, 3 en 1. Na zes keer halveren blijft er één over, en de zevende gok is raak.</p></details>
+    </div></section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-lang">
+      <h3 id="l-lang">En als de lijst langer wordt?</h3>
+      <label class="schuif" for="z-n">Namen op de lijst <output id="o-zn"></output></label><input type="range" id="z-n" min="0" max="9" value="3">
+      <dl class="twee"><div><dt>Alles nalopen</dt><dd class="uitkomst" id="z-lang"></dd></div><div><dt>Steeds halveren</dt><dd class="uitkomst" id="z-kort"></dd></div></dl>
+      <p class="bij">Het hoogste aantal keren dat je moet kijken.</p>
+    </div></section>
+    <section class="deel">
+      <h2>Let op: het moet gesorteerd zijn</h2>
+      <p>In een lijst zonder volgorde zegt de middelste naam je niets. Dan kun je geen helft weggooien. Sorteren kost dus tijd vooraf, die je bij elke zoekvraag terugverdient. Hoe je snel sorteert, lees je in het volgende hoofdstuk.</p>
+      <figure class="foto"><img src="foto/telefoonboek.jpg" width="800" height="513" loading="lazy" alt="Een opengeslagen telefoonboek met kolommen vol namen en nummers."><figcaption>Een telefoonboek werkt alleen omdat het op alfabet staat. Zoek hierin maar eens op nummer. Foto: <a href="https://commons.wikimedia.org/wiki/File:Telefonbog_ubt-1.JPG">Tomasz Sienicki</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="sorteren" data-deel="2" data-naam="Sorteren" data-kort="Waarom wint een slim plan van een snelle computer?">
+  <header class="kop"><div class="kolom"><h1>Een slim plan wint van een snelle computer</h1>
+  <p class="lede">Twee manieren om te sorteren, allebei goed. Toch is de ene na een seconde klaar en de andere pas na uren.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Je mail op datum, een winkel op prijs, een klassenlijst op naam. Overal wordt gesorteerd. De aanpak die je zelf zou bedenken, loopt bij grote aantallen vast. Een nieuwe computer helpt dan maar een beetje. Een beter plan helpt echt.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: twee plannen</h2>
+      <p><b>Buren ruilen.</b> Loop langs de rij. Staan twee buren verkeerd, wissel ze om. Begin opnieuw tot alles goed staat. Bij twee keer zoveel kaarten doe je ongeveer <em>vier keer</em> zoveel werk.</p>
+      <p><b>Samenvoegen.</b> Knip de rij in kleine stukjes die al goed staan. Voeg steeds twee gesorteerde stapeltjes samen: je hoeft alleen de bovenste kaarten te vergelijken. Bij twee keer zoveel kaarten doe je maar <em>iets meer dan twee keer</em> zoveel werk.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een stapel van dertig toetsen op alfabet leggen. Alleen ben je lang bezig. Geef je drie vrienden elk een stapeltje, dan hoef je daarna alleen nog gesorteerde stapeltjes in elkaar te schuiven. Dat gaat vlot, ook als je alle stapeltjes zelf doet.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-sort">
+      <h3 id="l-sort">Zelf proberen: de race</h3>
+      <label class="schuif" for="r-n">Aantal staven <output id="o-rn"></output></label><input type="range" id="r-n" min="8" max="96" step="8" value="32">
+      <div class="twee">
+        <div><p><b>Buren ruilen</b></p><canvas class="staven" id="r-a" role="img" aria-label="Staven die gesorteerd worden door buren te ruilen"></canvas><p id="r-ta"></p></div>
+        <div><p><b>Samenvoegen</b></p><canvas class="staven" id="r-b" role="img" aria-label="Staven die gesorteerd worden door samenvoegen"></canvas><p id="r-tb"></p></div>
+      </div>
+      <div class="rij"><button class="knop" id="r-start">Start de race</button><button class="knop licht" id="r-schud">Schud opnieuw</button></div>
+      <p class="uitkomst" id="r-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Doe de race met 8 staven en daarna met 96. Wat gebeurt er met het verschil?</p>
+      <details><summary>Wat je zou moeten zien</summary><p>Bij 8 staven scheelt het weinig. Bij 96 staven heeft buren ruilen ongeveer acht keer zoveel vergelijkingen nodig. Bij een miljoen loopt dat op tot tienduizenden keren.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>Samenvoegen is ouder dan de computers waarop het nu draait. <b>John von Neumann</b> schreef het in 1945 met de hand op, voor de EDVAC. Die machine moest toen nog gebouwd worden. Het is waarschijnlijk het oudste bewaarde programma voor een computer die zijn opdrachten in het geheugen bewaart.</p>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://fermatslibrary.com/s/von-neumanns-first-computer-program">Knuth, Von Neumann's First Computer Program</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="kluisjes" data-deel="2" data-naam="Opbergen" data-kort="Hoe weet je meteen waar iets ligt?">
+  <header class="kop"><div class="kolom"><h1>Reken uit waar iets ligt</h1>
+  <p class="lede">Halveren is snel. Maar het kan nog sneller: niet zoeken, maar meteen het goede kluisje openen.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Een gesorteerde lijst bijhouden is lastig. Komt er een naam bij, dan moet er van alles opschuiven. En bij miljoenen mensen die tegelijk inloggen, telt elke stap. Kun je iets opbergen zodat je het in <em>één keer</em> terugvindt?</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: laat de naam zelf het kluisje aanwijzen</h2>
+      <p>Neem een naam en maak er met een vaste som een getal van. Dat getal is het nummer van het kluisje. Bij het opbergen reken je het uit, en bij het zoeken weer. Zelfde naam, zelfde som, zelfde kluisje.</p>
+      <p>De som heet een <b>hashfunctie</b>, de kast een <b>hashtabel</b>. Soms komen twee namen in hetzelfde kluisje. Dat mag. Je kijkt dan in dat ene kluisje even wie je moet hebben.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een garderobe die werkt met de laatste twee cijfers van je telefoonnummer. Je hoeft geen bonnetje te bewaren en niemand hoeft te zoeken. Je weet het haakje al.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-hash">
+      <h3 id="l-hash">Zelf proberen: berg een naam op</h3>
+      <form class="rij" id="h-form"><label for="h-naam">Naam</label><input type="text" id="h-naam" maxlength="12" value="Oma" autocomplete="off" required><button class="knop">Berg op</button></form>
+      <label class="schuif" for="h-n">Aantal kluisjes <output id="o-hn"></output></label><input type="range" id="h-n" min="1" max="20" value="8">
+      <p id="h-som" class="uitkomst" aria-live="polite"></p>
+      <ol class="kluisjes" id="h-kast"></ol>
+      <p id="h-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Schuif naar 1 kluisje en dan langzaam omhoog. Wat gebeurt er met het aantal keren kijken?</p>
+      <details><summary>Wat je zou moeten zien</summary><p>Met één kluisje ligt alles op een hoop en zoek je weer gewoon door een lijst. Met genoeg kluisjes ligt er meestal één naam in, en is het bijna altijd meteen raak. Je ruilt dus ruimte voor tijd.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>In 1953 schreef <b>Hans Peter Luhn</b> bij IBM een notitie over "emmertjes". Zijn voorbeeld was een telefoonnummer: tel de cijfers twee aan twee bij elkaar op, houd van elke uitkomst het laatste cijfer over, en je hebt het nummer van de emmer.</p>
+      <p>Bij wachtwoorden wordt een strengere soort hashfunctie gebruikt. Daar moet je van de uitkomst juist niet terug kunnen naar het begin.</p>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://spectrum.ieee.org/tech-history/silicon-revolution/hans-peter-luhn-and-the-birth-of-the-hashing-algorithm">IEEE Spectrum over Luhn</a>.</p>
+  </div>
+</article>
+
+<!-- ==================== DEEL 3 ==================== -->
+<article class="blad hoofdstuk" id="route" data-deel="3" data-naam="Routes" data-kort="Hoe weet je telefoon wat de snelste weg is?">
+  <header class="kop"><div class="kolom"><h1>De snelste weg, als een olievlek</h1>
+  <p class="lede">Van Maastricht naar Groningen kun je op ontelbaar veel manieren rijden. Je telefoon kiest er in een tel een uit. Hij probeert ze niet allemaal.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Bij elk kruispunt kun je twee of drie kanten op. Na twintig kruispunten zijn er al meer dan een miljoen routes. Alles nalopen kan niet. Steeds in de goede richting rijden ook niet, want dan sta je zo voor een rivier zonder brug.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: werk van dichtbij naar ver weg</h2>
+      <p>Begin bij het vertrekpunt. Zoek de plek die je het <em>snelst</em> kunt bereiken en zet die vast. Kijk dan naar de plekken ernaast, en neem weer de snelste. Zo groeit er een vlek om je heen. Raakt die vlek de bestemming, dan weet je zeker dat er geen kortere weg bestaat. Die had je anders al gevonden.</p>
+      <p>Plekken met verbindingen ertussen heten samen een <b>netwerk</b> of <b>graaf</b>. Dat hoeven geen wegen te zijn. Vrienden, stroomkabels en vliegvelden werken net zo.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een omgevallen glas limonade op een tegelvloer. De plas zoekt niet, hij loopt gewoon alle kanten op. Het eerste straaltje dat de deur haalt, liep de snelste weg.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-route">
+      <h3 id="l-route">Zelf proberen: verzin een obstakel</h3>
+      <p>Klik op een tegel. Eén keer klikken maakt er zand van: dat kost 4 minuten in plaats van 1. Nog een keer klikken maakt een muur.</p>
+      <div class="kaart" id="k-kaart"></div>
+      <label class="schuif" for="k-tijd">Zo ver is de vlek <output id="o-kt"></output></label><input type="range" id="k-tijd" min="0" max="30" value="30">
+      <div class="rij"><button class="knop licht" id="k-leeg">Lege kaart</button><button class="knop licht" id="k-terug">Zet de rivier terug</button></div>
+      <p class="uitkomst" id="k-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Maak de brug van zand. Rijdt de route nog steeds over de brug?</p>
+      <details><summary>Antwoord</summary><p>Ja, zolang er geen andere oversteek is. Haal je ergens anders een stuk rivier weg, dan rekent het algoritme uit of omrijden sneller is dan ploeteren door het zand. Zo leidt navigatie je ook om een file heen.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>De Nederlander <b>Edsger Dijkstra</b> bedacht dit in ongeveer twintig minuten, op een terras met een kop koffie en zijn verloofde Ria naast zich. Hij gebruikte het in 1956 om de nieuwe Amsterdamse computer ARMAC te laten zien. In 1959 verscheen het, in een artikel van drie bladzijden. Het heet nog steeds het algoritme van Dijkstra.</p>
+      <figure class="foto smal"><img src="foto/dijkstra.jpg" width="825" height="1100" loading="lazy" alt="Portret van een oudere man met baard en bril."><figcaption>Edsger Dijkstra in 2002. Foto: <a href="https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg">Hamilton Richards</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://www.cwi.nl/about/history/e-w-dijkstra-brilliant-colourful-and-opinionated">CWI over Dijkstra</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="internet" data-deel="3" data-naam="Internet" data-kort="Hoe komt een bericht heel aan als er onderweg iets kwijtraakt?">
+  <header class="kop"><div class="kolom"><h1>In stukjes de wereld over</h1>
+  <p class="lede">Onderweg raakt er van alles kwijt. Toch mist jouw bericht nooit een letter.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Bij de oude telefoon had je samen één lijn, van begin tot eind. Zolang jij belde, kon niemand anders erop. En ging er één kabel stuk, dan was je gesprek weg. Voor miljarden apparaten tegelijk werkt dat niet.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: knip het op en nummer de stukjes</h2>
+      <p>Je bericht wordt in <b>pakketjes</b> geknipt. Elk pakketje krijgt een adres en een volgnummer, en reist zelf. Onderweg geven computers het door, steeds een stukje dichter bij het doel.</p>
+      <p>De ontvanger legt alles op volgorde en meldt wat er binnen is. Blijft zo'n melding uit, dan stuurt de afzender dat pakketje nog eens. Die afspraken heten samen <b>TCP/IP</b>. IP regelt het adres. TCP regelt dat het compleet is.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een boek versturen op losse ansichtkaarten. Ze komen door elkaar aan en eentje raakt zoek. Geen ramp: er staan nummers op, dus je ziet wat er mist en vraagt alleen kaart 7 opnieuw.</p>
+    </section>
+    <section class="deel breed">
+      <h2>Een pakketje van binnen</h2>
+      <p>Een pakketje is een envelop in een envelop in een envelop. Elke laag is voor iemand anders bedoeld.</p>
+      <div class="anatomie" id="d-pakket"></div>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-net">
+      <h3 id="l-net">Zelf proberen: verstuur een bericht</h3>
+      <label class="schuif" for="i-v">Kans dat een pakketje kwijtraakt <output id="o-iv"></output></label><input type="range" id="i-v" min="0" max="80" step="10" value="30">
+      <ol class="pakjes" id="i-pak"></ol>
+      <div class="rij"><button class="knop" id="i-stuur">Verstuur</button><button class="knop licht" id="i-opnieuw">Opnieuw</button></div>
+      <p class="uitkomst" id="i-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Zet het verlies op 80 procent. Komt het bericht nog aan?</p>
+      <details><summary>Antwoord</summary><p>Ja, het duurt alleen veel langer. Zo merk je slechte wifi ook: een pagina komt niet kapot aan, maar traag. Bij videobellen kan wachten niet. Daar slaat men kwijtgeraakte stukjes vaak over, en zie je blokjes in beeld.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>Op 29 oktober 1969 om half elf 's avonds probeerde student Charley Kline vanuit Los Angeles in te loggen op een computer bij Stanford. Hij typte "login". De L en de O kwamen aan, toen liep het systeem vast. Het eerste bericht op de voorloper van internet was dus "lo". Een uur later lukte het wel.</p>
+      <figure class="foto smal"><img src="foto/logboek.jpg" width="504" height="281" loading="lazy" alt="Een handgeschreven logboek met tijden en korte notities."><figcaption>Het logboek van die avond. Bij 22:30 staat: talked to SRI, host to host. Foto: <a href="https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg">Charles S. Kline</a>, publiek domein.</figcaption></figure>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://www.lk.cs.ucla.edu/internet_first_words.html">Leonard Kleinrock, UCLA</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="database" data-deel="3" data-naam="Databases" data-kort="Hoe voorkom je dat het laatste kaartje twee keer wordt verkocht?">
+  <header class="kop"><div class="kolom"><h1>Het laatste kaartje, twee kopers</h1>
+  <p class="lede">Anna en Bram klikken op hetzelfde moment op "koop". Er is nog één kaartje. Wie krijgt het?</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Een lijst in een bestand werkt prima zolang jij de enige bent. Zodra duizend mensen er tegelijk in schrijven, gaat het mis. De een overschrijft de ander. En valt de stroom halverwege uit, dan is er wel betaald maar geen kaartje.</p>
+    </section>
+    <section class="deel">
+      <h2>Het idee: tabellen, en alles of niets</h2>
+      <p>Een <b>database</b> bewaart gegevens in tabellen die naar elkaar verwijzen. Je adres staat op één plek, en elke bestelling wijst ernaar. Verhuis je, dan pas je het één keer aan.</p>
+      <p>Stappen die bij elkaar horen, bundel je in een <b>transactie</b>. Die gebeurt helemaal, of helemaal niet. En zolang de ene transactie met een regel bezig is, wacht de andere op zijn beurt.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een paskamer. Zolang het slot erop zit, wacht de volgende voor de deur. Dat is geen pesterij. Zonder slot heb je een probleem.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-db">
+      <h3 id="l-db">Zelf proberen: laat het misgaan</h3>
+      <label class="vink"><input type="checkbox" id="d-slot">Gebruik een transactie met slot</label>
+      <div class="twee">
+        <div class="stuk"><b>Anna</b><button class="knop" data-wie="Anna" data-doe="kijk">Kijk hoeveel er zijn</button><button class="knop" data-wie="Anna" data-doe="koop">Koop</button></div>
+        <div class="stuk"><b>Bram</b><button class="knop" data-wie="Bram" data-doe="kijk">Kijk hoeveel er zijn</button><button class="knop" data-wie="Bram" data-doe="koop">Koop</button></div>
+      </div>
+      <p>Voorraad volgens de database: <output id="d-over"></output>. Verkocht: <output id="d-verkocht"></output>.</p>
+      <ol class="log" id="d-log"></ol>
+      <p class="uitkomst" id="d-tekst" aria-live="polite"></p>
+      <div class="rij"><button class="knop licht" id="d-opnieuw">Opnieuw</button></div>
+      <p><b>Opdracht.</b> Verkoop zonder slot twee kaartjes terwijl er maar één is. Zet daarna het slot aan en probeer het nog eens.</p>
+      <details><summary>Hoe het misgaat</summary><p>Laat eerst Anna kijken en dan Bram. Ze zien allebei "1". Laat ze daarna allebei kopen. Tussen kijken en kopen zat een gaatje, en daar is Bram doorheen geglipt. Met een slot moet Bram wachten tot Anna klaar is, en ziet hij "0".</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>In de jaren zestig moest je voor één vraag aan een database vaak een heel programma schrijven. Je moest precies weten hoe alles op de band stond. In 1970 stelde <b>Edgar Codd</b> van IBM voor om alles in tabellen te zetten. Je zegt dan alleen nog <em>wat</em> je wilt weten. Hoe het gevonden wordt, zoekt de database zelf uit. Veel databases werken nog steeds zo.</p>
+    </section>
+    <section class="deel toets"></section>
+    <p class="bron deel">Bron: <a href="https://www.ibm.com/history/relational-database">IBM over de relationele database</a>.</p>
+  </div>
+</article>
+
+<article class="blad hoofdstuk" id="grenzen" data-deel="3" data-naam="Grenzen" data-kort="Wat kan een computer nooit?">
+  <header class="kop"><div class="kolom"><h1>Wat geen computer kan</h1>
+  <p class="lede">Er zijn klussen die te lang duren, ook over miljoenen jaren. En er zijn vragen waarop geen enkel programma altijd antwoord kan geven.</p></div></header>
+  <div class="kolom">
+    <section class="deel">
+      <h2>Voor welk probleem is dit de oplossing?</h2>
+      <p>Lukt iets niet, dan denk je al snel: er moet een snellere computer komen. Soms klopt dat. Maar soms is dat weggegooid geld. Wie de grenzen kent, zoekt niet jaren naar iets wat niet bestaat, maar kiest op tijd voor een antwoord dat <em>goed genoeg</em> is.</p>
+    </section>
+    <section class="deel">
+      <h2>Grens 1: het duurt te lang</h2>
+      <p>Een bezorger moet langs een aantal adressen en weer terug. Welke volgorde is het kortst? Dit heet het <b>handelsreizigersprobleem</b>. Bij vijf adressen probeer je ze gewoon allemaal. Maar elk adres erbij vermenigvuldigt het aantal rondjes.</p>
+      <p>Er zijn slimmere manieren dan alles proberen. Alleen kent niemand er een die ook bij grote aantallen <em>altijd</em> snel het beste rondje vindt. Of zo'n manier kan bestaan, weet ook niemand. Het is een van de bekendste open vragen in de wiskunde.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-tsp">
+      <h3 id="l-tsp">Zelf proberen: nog één adres erbij</h3>
+      <label class="schuif" for="g-n">Aantal adressen <output id="o-gn"></output></label><input type="range" id="g-n" min="4" max="30" value="7">
+      <svg id="g-teken" viewBox="0 0 320 200" role="img" aria-label="Kaart met adressen en een rondje erlangs"></svg>
+      <div class="rij"><button class="knop licht" id="g-nieuw">Andere adressen</button></div>
+      <dl class="twee"><div><dt>Mogelijke rondjes</dt><dd class="uitkomst" id="g-aantal"></dd></div><div><dt>Alles proberen, een miljard per seconde</dt><dd class="uitkomst" id="g-tijd"></dd></div></dl>
+      <p id="g-tekst" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Bij hoeveel adressen duurt alles proberen langer dan een mensenleven?</p>
+      <details><summary>Antwoord</summary><p>Bij 22 adressen is het ongeveer 800 jaar. Bij 21 nog bijna 39 jaar. Eén adres erbij maakt het verschil tussen een half leven en acht eeuwen.</p></details>
+    </div></section>
+    <section class="deel">
+      <h2>Grens 2: het kan gewoon niet</h2>
+      <p>Soms blijft een programma hangen. Zou het niet handig zijn om vooraf te weten of een programma ooit stopt? Je zou een controleur willen die elk programma bekijkt en altijd zegt: "dit stopt" of "dit stopt nooit".</p>
+      <p>Die controleur kan niet bestaan. Stel dat je hem had. Dan maak ik een dwars programma dat hem vraagt wat het zelf gaat doen, en dan het omgekeerde doet. Zegt hij "stopt", dan gaat het eeuwig door. Zegt hij "stopt nooit", dan stopt het meteen. Hij heeft het dus altijd mis. Dit heet het <b>stopprobleem</b>.</p>
+      <p class="vergelijk"><b>Vergelijk het met</b> een waarzegger die moet voorspellen of jij zo ja of nee zegt, terwijl jij de voorspelling eerst mag horen. Jij kunt altijd het andere zeggen.</p>
+    </section>
+    <section class="deel"><div class="lab" role="group" aria-labelledby="l-stop">
+      <h3 id="l-stop">Zelf proberen: stopt dit altijd?</h3>
+      <p>Neem een getal. Is het even, deel het door 2. Is het oneven, doe keer 3 plus 1. Ga door tot je bij 1 komt.</p>
+      <form class="rij" id="q-form"><label for="q-n">Begin met</label><input type="number" id="q-n" min="1" max="1000000" value="27" inputmode="numeric" required><button class="knop">Reken</button></form>
+      <canvas class="staven" id="q-graf" role="img" aria-label="Verloop van de getallen tot en met 1"></canvas>
+      <p class="uitkomst" id="q-tekst" aria-live="polite"></p>
+      <p class="bij">Tot nu toe kwam elk getal dat mensen probeerden uit bij 1. Of dat voor alle getallen geldt, heeft nog niemand kunnen bewijzen. Zo lastig kan een programma van drie regels zijn.</p>
+    </div></section>
+    <section class="deel">
+      <h2>Hoe het zo gekomen is</h2>
+      <p>In 1936 beschreef <b>Alan Turing</b> een denkbeeldige machine die symbolen leest en schrijft op een strook papier. Hij liet ermee zien dat sommige vragen door geen enkele machine te beantwoorden zijn. Dat was nog vóór de eerste elektronische computers. Het stopprobleem in de vorm van hierboven is een latere, nauw verwante versie.</p>
+      <p>Opgeven hoeft niet. Onderzoekers losten in 2006 een rondje langs 85.900 punten helemaal op. Dat was een speciaal geval, met heel veel slim rekenwerk. En je bezorger is allang blij met een route die bijna de kortste is.</p>
+    </section>
+    <section class="deel toets"></section>
+    <section class="deel">
+      <h2>Dit weet je nu</h2>
+      <p>Je begon met één schakelaar. Daarvan maakte je getallen, rekenpoorten, een processor en een planner. Je leerde klussen opknippen, slim zoeken en opbergen. En je zag waar het ophoudt.</p>
+      <p>Verder lezen? Bij <a href="https://x4b5.github.io/ai-vanaf-de-basis/">AI vanaf de basis</a> zie je wat er gebeurt als je de regels niet meer zelf opschrijft, maar een machine laat leren.</p>
+    </section>
+    <p class="bron deel">Bronnen: <a href="https://plato.stanford.edu/archives/fall2025/entries/turing-machine/">Stanford Encyclopedia over Turing</a> en <a href="https://math.uwaterloo.ca/tsp/pla85900/index.html">University of Waterloo over 85.900 punten</a>.</p>
+  </div>
+</article>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. Je voortgang blijft in je eigen browser staan.</p>
+</footer>
+<script src="toets.js?v=1"></script>
+<script src="lampen.js?v=1"></script>
+<script src="kern.js?v=1"></script>
+<script src="doorsnede.js?v=1"></script>
+<script src="proefjes.js?v=1"></script>
+</body>
+</html>
