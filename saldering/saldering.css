@@ -1,12 +1,12 @@
 /* Zonnegeel voor wat de panelen leveren, donkergroen voor wat het huis gebruikt. */
 :root {
   --page: #ffffff; --ink: #1d2a1f; --muted: #56615a; --lijn: #d8ddd8; --vlak: #f3f6f2;
-  --zon: #ffc83d; --op-zon: #1d2a1f; --groen: #22693f; --band: #ffc83d; --op-band: #1d2a1f;
+  --zon: #ffc83d; --op-zon: #1d2a1f; --groen: #22693f; --belasting: #a63d22; --band: #ffc83d; --op-band: #1d2a1f;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #0f1511; --ink: #e9eeea; --muted: #a6b1a9; --lijn: #2c362f; --vlak: #18211b; --zon: #e9b32f; --groen: #79c796; --band: #3a2f0f; --op-band: #f6ecd0; }
+  :root { --page: #0f1511; --ink: #e9eeea; --muted: #a6b1a9; --lijn: #2c362f; --vlak: #18211b; --zon: #e9b32f; --groen: #79c796; --belasting: #f0977c; --band: #3a2f0f; --op-band: #f6ecd0; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -39,8 +39,13 @@ svg .uur { font-weight: 400; fill: var(--muted); }
 
 .prijzen { display: grid; gap: 12px; }
 .prijzen div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; }
-.prijzen dd { width: var(--deel); min-width: 88px; padding: 8px 12px; border-radius: 4px; background: var(--groen); color: var(--page); }
-.prijzen div:first-child dd { background: var(--zon); color: #1d2a1f; }
+/* de balk is 25 cent breed; elk stuk krijgt zijn aandeel */
+.prijzen dd { display: flex; gap: 2px; }
+.prijzen dt b { white-space: nowrap; }
+.prijzen dd span { width: calc(var(--cent) / 25 * 100%); padding: 10px 12px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+.prijzen .zonstroom { background: var(--zon); color: #1d2a1f; }
+.prijzen .stroom { background: var(--groen); color: var(--page); }
+.prijzen .belasting { background: var(--belasting); color: var(--page); }
 
 .lab { margin-top: 48px; padding: 28px !important; background: var(--vlak); border-radius: 8px; }
 form { display: grid; gap: 4px; }
@@ -60,6 +65,7 @@ footer a { color: inherit; }
 @media (max-width: 600px) {
   .som { grid-template-columns: 1fr; gap: 6px; }
   .prijzen div { grid-template-columns: 1fr; gap: 4px; }
+  .prijzen dd span { padding-inline: 6px; min-width: max-content; }
   .lab { padding: 20px !important; margin-inline: -8px; }
   svg text { font-size: 21px; }
 }
