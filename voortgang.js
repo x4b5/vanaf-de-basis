@@ -41,5 +41,5 @@
     }
   }
 
-  document.querySelectorAll('.deur').forEach(deur => toon(deur, SITES[deur.dataset.site]));
+  document.querySelectorAll('.deur[data-site]').forEach(deur => toon(deur, SITES[deur.dataset.site]));
 })();
