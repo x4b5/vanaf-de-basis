@@ -39,6 +39,7 @@ Titels, cijfers in labels en grote uitkomsten staan in Old Standard TT (`--titel
 - Schaduw is arcering: `ets-licht`, `ets-half`, `ets-diep`. Materiaal ook: `ets-steen`, `ets-aarde`, `ets-zand`, `ets-vlak`.
   Gebruik ze als `fill="url(#ets-half)"`. `ets-accent` en `ets-accent-diep` zijn voor het onderdeel waar het om gaat.
 - `window.Plaat` heeft hulpjes: `pad`, `vak`, `rond`, `doos` (schuine doos), `label` en `dobbel` (vast toeval).
+- `huisraad.js` heeft wat in meer platen terugkomt: `lucht` (dag en nacht), `mast`, `boom`, `kamer`, `raam` en `hanglamp`.
 - Zet een grote tekening in `<figure class="plaat">` met een `<figcaption>`.
 
 ## Genummerde labels

@@ -8,86 +8,40 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=Outfit:wght@600&family=Bricolage+Grotesque:wght@700&family=Schibsted+Grotesk:wght@600&family=Familjen+Grotesk:wght@700&family=Gabarito:wght@700&family=Handjet:wght@600&family=Red+Hat+Display:wght@800&family=Funnel+Display:wght@700&family=Lexend:wght@600&family=Zilla+Slab:wght@700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stijl/plaat.css?v=1">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header class="kop">
-  <p class="merk"><img src="favicon.svg" alt="" width="34" height="34">Vanaf de basis</p>
-  <div class="intro">
-    <h1>Voor welk probleem is dit de oplossing?</h1>
-    <p class="lede">Met die vraag begint hier elke uitleg. Je leest wat er misging, wat iemand bedacht, en daarna draai je zelf aan de knoppen. Voorkennis heb je niet nodig.</p>
+  <div class="kolom">
+    <p class="merk">Vanaf de basis</p>
+    <div class="opening">
+      <h1>Voor welk probleem is dit de oplossing?</h1>
+      <p class="lede">Met die vraag begint hier elke uitleg. Je leest wat er misging, wat iemand bedacht, en daarna draai je zelf aan de knoppen. Voorkennis heb je niet nodig.</p>
+    </div>
+    <figure class="plaat">
+      <svg id="huis" viewBox="0 0 1180 600" role="group" aria-label="Een opengewerkt huis op 21 december, met een schuur ernaast en een hoogspanningsmast. De cijfers horen bij de onderwerpen."></svg>
+      <figcaption>Elk onderwerp zit ergens in huis. Klik op een cijfer of op het ding zelf.</figcaption>
+    </figure>
+    <div class="cijferlijst" id="huis-lijst" role="group" aria-label="Kies een onderwerp"></div>
+    <div class="huis-onder">
+      <div class="huis-uur">
+        <label for="uur">21 december <output id="o-uur" for="uur"></output></label>
+        <input type="range" id="uur" min="0" max="23.75" step="0.25" value="13">
+        <p id="huis-tekst" aria-live="polite"></p>
+      </div>
+      <div class="huis-kaart" id="huis-kaart" aria-live="polite"></div>
+    </div>
   </div>
 </header>
 
-<section class="huisvak" aria-labelledby="huis-kop">
-  <h2 id="huis-kop" class="huis-kop">Elk onderwerp zit ergens in huis. Tik op een stip.<span class="opzij"> De tekening kun je opzij schuiven.</span></h2>
-  <div class="huis-rand">
-    <svg id="huis" viewBox="0 20 1200 620" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Een opengewerkt huis op 21 december, met een schuur ernaast en een hoogspanningsmast op de achtergrond. De stippen horen bij de onderwerpen.">
-      <defs>
-        <linearGradient id="g-lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="h-lucht"/><stop offset="1" class="h-horizon"/></linearGradient>
-        <radialGradient id="g-lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffdf8f" stop-opacity=".75"/><stop offset="1" stop-color="#ffdf8f" stop-opacity="0"/></radialGradient>
-        <clipPath id="k-lucht"><rect width="1200" height="560"/></clipPath>
-      </defs>
-      <rect x="-1200" width="3600" height="640" fill="url(#g-lucht)"/>
-      <g id="maan" class="h-maan"><path d="M196 74a30 30 0 1 0 26 44a24 24 0 1 1 -26 -44z"/><circle cx="96" cy="150" r="2"/><circle cx="292" cy="58" r="2"/><circle cx="330" cy="150" r="1.6"/><circle cx="800" cy="52" r="2"/><circle cx="936" cy="122" r="1.8"/><circle cx="1130" cy="70" r="2"/><circle cx="60" cy="286" r="1.6"/><circle cx="880" cy="200" r="1.6"/></g>
-      <g clip-path="url(#k-lucht)"><circle id="zon" class="h-zon" r="34"/></g>
-      <!-- verte: heuvels, mast en leiding -->
-      <path class="h-ver" d="M-1200 480Q-900 430 -600 484T0 500Q160 452 330 490T700 476T1000 486T1200 462Q1500 420 1800 480T2400 470V640H-1200Z"/>
-      <g class="h-mast"><path d="M1020 536L1046 214H1058L1084 536M1030 420L1078 474M1074 420L1026 474M1037 330L1072 420M1067 330L1032 420M1042 262L1067 330M1062 262L1037 330M1002 262H1102L1052 240ZM990 330H1114L1052 306Z"/></g>
-      <path class="h-draad" d="M1002 270Q900 356 806 372M990 338Q900 410 806 392M1102 270Q1400 420 1800 270M1114 338Q1400 480 1800 338"/>
-      <path class="h-stroom" d="M990 338Q900 410 806 392"/>
-      <!-- grond, in doorsnede -->
-      <path class="h-gras" d="M-1200 540H2400V562H-1200Z"/><path class="h-grond" d="M-1200 558H2400V640H-1200Z"/>
-      <path class="h-steen" d="M52 598h34M150 616h22M250 590h28M900 604h30M1010 622h24M1110 594h36"/>
-      <!-- schuur met batterij en fiets -->
-      <path class="h-snee" d="M90 392L190 340L300 392V548H90Z"/><path class="h-kamer-c" d="M102 398L190 354L288 398V536H102Z"/>
-      <g class="h-accu"><rect x="118" y="428" width="50" height="96" rx="6"/><rect class="h-cel" x="126" y="438" width="34" height="12" rx="2"/><rect class="h-cel" x="126" y="456" width="34" height="12" rx="2"/><rect class="h-cel" x="126" y="474" width="34" height="12" rx="2"/><rect class="h-cel" x="126" y="492" width="34" height="12" rx="2"/></g>
-      <g class="h-lijn"><circle cx="206" cy="512" r="22"/><circle cx="262" cy="512" r="22"/><path d="M206 512L222 478H250L262 512M222 478L234 512H206M250 478L234 512M216 472H230M250 478L246 464H258"/></g>
-      <!-- huis: snijvlak donker, kamers licht -->
-      <path class="h-snee" d="M330 214L570 62L810 214V560H330Z"/>
-      <path class="h-schoor" d="M690 88h38v66l-38 -24z"/>
-      <path class="h-zolder" d="M392 214L570 100L748 214Z"/>
-      <g class="h-dozen"><path d="M492 176h46v38h-46zM544 186h38v28h-38zM588 170h52v44h-52z"/><path class="h-tape" d="M511 176h8v38h-8zM560 186h7v28h-7zM610 170h8v44h-8z"/></g>
-      <g class="h-dak"><path d="M318 222L570 62L822 222" /></g>
-      <g class="h-paneel"><path d="M368 178L444 130L452 142L376 190ZM450 126L526 78L534 90L458 138Z"/><path class="h-naad" d="M393 162l8 12M418 146l8 12M475 110l8 12M500 94l8 12"/></g>
-      <path class="h-stroom" d="M452 142L470 168V214"/>
-      <!-- kamers -->
-      <rect class="h-kamer-a" x="344" y="228" width="222" height="146"/><rect class="h-kamer-b" x="578" y="228" width="218" height="146"/>
-      <rect class="h-kamer-c" x="344" y="388" width="222" height="154"/><rect class="h-kamer-d" x="578" y="388" width="218" height="154"/>
-      <g class="h-licht"><path d="M455 236L386 374H524Z"/><path d="M640 236L590 374H690Z"/><path d="M455 396L380 542H530Z"/><path d="M650 396L590 542H710Z"/></g>
-      <path class="h-lijn" d="M455 228v10M640 228v10M455 388v16M650 388v12"/><path class="h-kap" d="M443 238h24l6 12h-36zM628 238h24l6 12h-36zM438 404h34l8 14h-50zM636 400h28l6 14h-40z"/>
-      <!-- werkkamer: bureau, scherm, boeken -->
-      <g><path class="h-hout" d="M388 326h120v8H388zM394 334h7v40h-7zM495 334h7v40h-7z"/><rect class="h-donker" x="408" y="276" width="62" height="42" rx="3"/><path class="h-net" d="M420 286L438 297L420 308M438 297L456 286M438 297L456 308"/><path class="h-donker" d="M436 318h8v8h-8z"/>
-        <path class="h-hout" d="M514 262h46v5h-46zM514 298h46v5h-46z"/><path class="h-boek1" d="M518 240h8v22h-8zM538 244h7v18h-7zM520 276h7v22h-7z"/><path class="h-boek2" d="M527 236h9v26h-9zM529 272h8v26h-8zM547 278h9v20h-9z"/>
-        <path class="h-stof" d="M362 336h20v10h-20zM358 304h7v42h-7zM368 346h5v28h-5z"/></g>
-      <!-- slaapkamer: bed en raam -->
-      <g><rect class="h-raam" x="722" y="250" width="54" height="62"/><path class="h-lijn" d="M749 250v62M722 281h54"/><path class="h-hout" d="M586 326h8v48h-8zM706 344h7v30h-7z"/><path class="h-stof" d="M594 340h112v22H594z"/><path class="h-wit" d="M596 328h30v14h-30z"/><path class="h-hout" d="M664 262h34v5h-34z"/><path class="h-donker" d="M670 248h22v14h-22z"/></g>
-      <!-- keuken: tafel, spaarpot -->
-      <g><path class="h-hout" d="M398 490h118v8H398zM406 498h7v44h-7zM500 498h7v44h-7z"/><path class="h-varken" d="M452 462q18 -13 38 -1l9 -5l-1 11q4 5 4 8h5v8h-7q-3 5 -8 7h-7v-3h-14v3h-9q-10 -6 -14 -13q-5 -10 4 -15z"/><path class="h-lijn-op" d="M468 460h12"/>
-        <circle class="h-munt" cx="432" cy="484" r="6"/><circle class="h-munt" cx="420" cy="484" r="6"/><path class="h-stof" d="M366 506h22v8h-22zM362 470h7v44h-7zM374 514h5v28h-5z"/><path class="h-wit" d="M524 440h36v102h-36z"/><path class="h-lijn" d="M524 474h36M530 462v8M530 480v16"/></g>
-      <!-- woonkamer: bank, telefoon aan de lader, voordeur met slot -->
-      <g><path class="h-stof2" d="M592 492q0 -10 10 -10h70q10 0 10 10v16h8v28h-106v-28h8z"/><path class="h-hout" d="M706 502h42v6h-42zM722 508h9v34h-9z"/><rect class="h-donker" x="714" y="472" width="17" height="30" rx="3"/><path class="h-snoer" d="M722 502q0 20 22 18t18 -26"/><path class="h-wit" d="M756 482h12v14h-12z"/>
-        <path class="h-deur" d="M782 440h14v102h-14z"/></g>
-      <path class="h-deur" d="M810 446h10v114h-10z"/><circle class="h-munt" cx="815" cy="506" r="4"/>
-    </svg>
-  </div>
-  <div class="huis-onder">
-    <div class="huis-uur">
-      <label for="uur">21 december, <output id="o-uur" for="uur"></output></label>
-      <input type="range" id="uur" min="0" max="23.75" step="0.25" value="13">
-      <p id="huis-tekst" aria-live="polite"></p>
-    </div>
-    <div class="huis-kaart" id="huis-kaart" aria-live="polite"></div>
-  </div>
-</section>
-
-
-<main class="deuren">
-  <section class="deur deur-ai" data-site="ai" aria-labelledby="ai-titel">
-    <figure class="beeld"><img src="foto/ai.jpg" width="1100" height="861" alt="Een man bedient een machine met lampen die een grote letter C leest." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg">National Museum of the U.S. Navy</a>, publiek domein, bewerkt</figcaption></figure>
+<main class="kolom">
+<div class="deuren">
+  <section class="deur" data-onderwerp="ai" data-site="ai" aria-labelledby="ai-titel">
+    <figure class="beeld"><img src="foto/ai.jpg" width="1100" height="861" alt="Een man bedient een machine met lampen die een grote letter C leest." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg">National Museum of the U.S. Navy</a>, publiek domein, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="ai-titel">AI</h2>
-    <p class="idee">Een machine met <mark>knoppen</mark> die zichzelf afstelt.</p>
+    <p class="idee">Een machine met knoppen die zichzelf afstelt.</p>
     <ul class="vragen">
       <li><a href="https://x4b5.github.io/ai-vanaf-de-basis/#regels-of-leren">Wat doe je als je de regels niet kunt opschrijven?</a></li>
       <li><a href="https://x4b5.github.io/ai-vanaf-de-basis/#tokens">Hoe reken je met woorden?</a></li>
@@ -100,8 +54,8 @@
     </div>
   </section>
 
-  <section class="deur deur-economie" data-site="economie" aria-labelledby="eco-titel">
-    <figure class="beeld"><img src="foto/economie.jpg" width="1100" height="923" alt="Schilderij van een groot zeilschip van de VOC bij Hoorn." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:A_Castro,_Lorenzo_-_A_Dutch_East-Indiaman_off_Hoorn_-_Google_Art_Project.jpg">Lorenzo a Castro</a>, publiek domein, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="economie" data-site="economie" aria-labelledby="eco-titel">
+    <figure class="beeld"><img src="foto/economie.jpg" width="1100" height="923" alt="Schilderij van een groot zeilschip van de VOC bij Hoorn." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:A_Castro,_Lorenzo_-_A_Dutch_East-Indiaman_off_Hoorn_-_Google_Art_Project.jpg">Lorenzo a Castro</a>, publiek domein, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="eco-titel">Economie</h2>
     <p class="idee">Geld is een afspraak die iedereen nakomt.</p>
     <ul class="vragen">
@@ -116,8 +70,8 @@
     </div>
   </section>
 
-  <section class="deur deur-saldering" aria-labelledby="sal-titel">
-    <figure class="beeld"><img src="foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="saldering" aria-labelledby="sal-titel">
+    <figure class="beeld"><img src="foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="sal-titel">Saldering</h2>
     <p class="idee">Het stroomnet was een gratis batterij. In 2027 wordt het een winkel.</p>
     <ul class="vragen">
@@ -131,8 +85,8 @@
     </div>
   </section>
 
-  <section class="deur deur-mcp" aria-labelledby="mcp-titel">
-    <figure class="beeld"><img src="foto/mcp.jpg" width="830" height="1100" alt="Een kast met twintig verschillende telefoonladers." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:ArrayOfPhoneChargers.jpg">Ewlyahoocom</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="mcp" aria-labelledby="mcp-titel">
+    <figure class="beeld"><img src="foto/mcp.jpg" width="830" height="1100" alt="Een kast met twintig verschillende telefoonladers." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:ArrayOfPhoneChargers.jpg">Ewlyahoocom</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="mcp-titel">MCP</h2>
     <p class="idee">Eén stekker tussen AI en je mail, bestanden en apps.</p>
     <ul class="vragen">
@@ -146,8 +100,8 @@
     </div>
   </section>
 
-  <section class="deur deur-dag" aria-labelledby="dag-titel">
-    <figure class="beeld"><img src="foto/dag.jpg" width="1100" height="771" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="kortste-dag" aria-labelledby="dag-titel">
+    <figure class="beeld"><img src="foto/dag.jpg" width="1100" height="771" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="dag-titel">De kortste dag</h2>
     <p class="idee">De avond wint al licht terwijl de dagen nog korter worden.</p>
     <ul class="vragen">
@@ -161,8 +115,8 @@
     </div>
   </section>
 
-  <section class="deur deur-straks" aria-labelledby="straks-titel">
-    <figure class="beeld"><img src="foto/straks.jpg" width="1100" height="733" alt="Een lange rij hoogspanningsmasten in een vlak landschap." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Onder_hoogspanning_(32242390415).jpg">m66roepers</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="ontwikkelingen" aria-labelledby="straks-titel">
+    <figure class="beeld"><img src="foto/straks.jpg" width="1100" height="733" alt="Een lange rij hoogspanningsmasten in een vlak landschap." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Onder_hoogspanning_(32242390415).jpg">m66roepers</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="straks-titel">Wat komt eraan?</h2>
     <p class="idee">Zes ontwikkelingen die je gaat merken, en hoe zeker dat is.</p>
     <ul class="vragen">
@@ -176,8 +130,8 @@
     </div>
   </section>
 
-  <section class="deur deur-batterij" aria-labelledby="bat-titel">
-    <figure class="beeld"><img src="foto/batterij.jpg" width="1100" height="693" alt="Een muur in een kelder met omvormers en een thuisbatterij." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="thuisbatterij" aria-labelledby="bat-titel">
+    <figure class="beeld"><img src="foto/batterij.jpg" width="1100" height="693" alt="Een muur in een kelder met omvormers en een thuisbatterij." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="bat-titel">Thuisbatterij</h2>
     <p class="idee">Een regenton voor zonnestroom. Hij is alleen niet goedkoop.</p>
     <ul class="vragen">
@@ -191,8 +145,8 @@
     </div>
   </section>
 
-  <section class="deur deur-toepassen" aria-labelledby="toe-titel">
-    <figure class="beeld"><img src="foto/toepassen.jpg" width="1094" height="1100" alt="Twee vrouwen zitten elk aan een eigen bureau te typen." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="ai-toepassen" aria-labelledby="toe-titel">
+    <figure class="beeld"><img src="foto/toepassen.jpg" width="1094" height="1100" alt="Twee vrouwen zitten elk aan een eigen bureau te typen." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="toe-titel">Werken met Claude</h2>
     <p class="idee">Claude is een nieuwe collega. Zo werk je hem in.</p>
     <ul class="vragen">
@@ -206,8 +160,8 @@
     </div>
   </section>
 
-  <section class="deur deur-cs" data-site="cs" aria-labelledby="cs-titel">
-    <figure class="beeld"><img src="foto/cs.jpg" width="513" height="450" alt="Grace Hopper achter het bedieningspaneel van een grote computer." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg">Smithsonian Institution</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="computerscience" data-site="cs" aria-labelledby="cs-titel">
+    <figure class="beeld"><img src="foto/cs.jpg" width="513" height="450" alt="Grace Hopper achter het bedieningspaneel van een grote computer." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg">Smithsonian Institution</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="cs-titel">Computer science</h2>
     <p class="idee">Een computer kent maar twee dingen: aan en uit.</p>
     <ul class="vragen">
@@ -222,8 +176,8 @@
     </div>
   </section>
 
-  <section class="deur deur-git" aria-labelledby="git-titel">
-    <figure class="beeld"><img src="foto/git.jpg" width="960" height="520" alt="Een spoorwissel: één spoor splitst zich in twee." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Rails_de_trains.jpg">Houaito Affo Daniel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="git" aria-labelledby="git-titel">
+    <figure class="beeld"><img src="foto/git.jpg" width="960" height="520" alt="Een spoorwissel: één spoor splitst zich in twee." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Rails_de_trains.jpg">Houaito Affo Daniel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="git-titel">Git en GitHub</h2>
     <p class="idee">Eén bestand, met alle oude versies erachter.</p>
     <ul class="vragen">
@@ -237,8 +191,8 @@
     </div>
   </section>
 
-  <section class="deur deur-veilig" aria-labelledby="veilig-titel">
-    <figure class="beeld"><img src="foto/veilig.jpg" width="960" height="640" alt="Een sleutelbos in het slot van een voordeur." loading="lazy"><figcaption>Beeld: <a href="https://stocksnap.io/photo/keys-door-Z1TKDI29FZ">WDnet Studio</a>, CC0, bewerkt</figcaption></figure>
+  <section class="deur" data-onderwerp="digitale-veiligheid" aria-labelledby="veilig-titel">
+    <figure class="beeld"><img src="foto/veilig.jpg" width="960" height="640" alt="Een sleutelbos in het slot van een voordeur." loading="lazy"><figcaption>Beeld: <a href="https://stocksnap.io/photo/keys-door-Z1TKDI29FZ">WDnet Studio</a>, CC0, bewerkt en in één kleur getoond</figcaption></figure>
     <h2 id="veilig-titel">Digitale veiligheid</h2>
     <p class="idee">Elk account is een deur. Welke staan er bij jou open?</p>
     <ul class="vragen">
@@ -251,12 +205,14 @@
       <p class="stand">20 hoofdstukken, de eerste check kost 2 minuten</p>
     </div>
   </section>
-</main>
-
-<footer class="onder">
+</div>
+<footer>
   <p>Je voortgang blijft in je eigen browser staan. De economiesite geeft uitleg, geen beleggingsadvies.</p>
 </footer>
-<script src="huis.js?v=1"></script>
+</main>
+<script src="stijl/plaat.js?v=1"></script>
+<script src="stijl/huisraad.js?v=1"></script>
+<script src="huis.js?v=2"></script>
 <script src="voortgang.js?v=3"></script>
 </body>
 </html>
