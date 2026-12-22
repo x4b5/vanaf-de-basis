@@ -103,3 +103,23 @@ footer { margin: 56px 0 48px; padding-top: 20px; border-top: 1px solid var(--lij
   .staven li, .staven b { font-size: .8125rem; }
   .dit-jaar { min-height: 20em; }
 }
+
+/* Foto's, met de maker eronder */
+.foto img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 8px; }
+.foto a { color: inherit; }
+@media (min-width: 1000px) { .foto.uit { margin-inline: -96px; } }
+
+/* De koelkast van de quantumcomputer */
+.koelvak { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; }
+#koelkast { cursor: pointer; max-height: 520px; }
+#koelkast .vat { fill: color-mix(in srgb, var(--straks) 14%, var(--page)); stroke: var(--straks); stroke-width: 3; }
+#koelkast .vat2 { fill: none; stroke: var(--straks); stroke-width: 3; stroke-dasharray: 5 6; }
+#koelkast .etage { transition: opacity .25s; }
+#koelkast .zij { filter: brightness(.68); } #koelkast .plaat { stroke: #fff6e0; stroke-width: 1.5; } #koelkast .plaat.aan { stroke: var(--ink); stroke-width: 4; }
+#koelkast .draad { fill: none; stroke: #d6a43c; stroke-width: 3; } #koelkast .stang { stroke: #8d7a5c; stroke-width: 6; }
+#koelkast .chip { fill: #171f33; stroke: #d6a43c; stroke-width: 3; } #koelkast .raster { fill: none; stroke: #7fb4ff; stroke-width: 2; }
+#koelkast .buis { stroke: var(--lijn); stroke-width: 12; stroke-linecap: round; } #koelkast .kwik { stroke-width: 7; stroke-linecap: round; }
+#koelkast .maat { stroke: var(--vlak); stroke-width: 3; } #koelkast .wijs { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 4; }
+.koeltekst { display: grid; gap: 8px; } .graden { font: 700 2.25rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+#koel-tekst { min-height: 9.5em; }
+@media (max-width: 600px) { .koelvak { grid-template-columns: minmax(0, 1fr); } #koelkast { max-height: 380px; } #koel-tekst { min-height: 6.6em; } }
