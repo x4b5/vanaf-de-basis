@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git en GitHub vanaf de basis</title>
+<meta name="description" content="Wat is Git, wat is GitHub en hoe gebruik je het? Uitleg in gewone taal, met drie oefeningen en een stappenplan voor je eerste repository, pull request en website.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="git.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Nooit meer verslag_definitief_v2_echt.docx</h1>
+    <p class="lede">Je past iets aan en later wil je de oude versie terug. Dus bewaar je kopieën, tot niemand meer weet welke de goede is. Git lost dat op: één bestand, met alle oude versies erachter. Probeer het met het appeltaartrecept van oma.</p>
+
+    <div class="tijd" role="group" aria-label="Zelf proberen: versies bewaren en terughalen">
+      <div class="recept">
+        <p class="naam" id="t-naam"></p>
+        <div id="t-regels"></div>
+        <label for="t-bericht">Wat heb je veranderd?</label>
+        <input type="text" id="t-bericht" maxlength="50" autocomplete="off">
+        <div class="knoppen"><button type="button" class="vol" id="t-bewaar">Bewaar deze versie</button><button type="button" id="t-zet" hidden>Zet deze versie terug</button><button type="button" id="t-nu" hidden>Terug naar nu</button></div>
+      </div>
+      <div class="verleden">
+        <p class="naam">Bewaarde versies</p>
+        <ol id="t-lijst"></ol>
+      </div>
+      <p class="status" id="t-status" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section id="git">
+    <h2>Git: een fotoalbum van je map</h2>
+    <p>Wat je hierboven deed, heet een <b>commit</b>. Git maakt dan een foto van alle bestanden in je map. Jij schrijft erbij wat er veranderde. Alle foto's samen zijn de geschiedenis.</p>
+    <p>Een map die Git zo bijhoudt, heet een <b>repository</b>, vaak afgekort tot repo. Drie dingen zijn anders dan bij gewoon opslaan:</p>
+    <ul>
+      <li><b>Jij kiest het moment.</b> Opslaan doe je de hele dag. Een commit maak je als er iets af is.</li>
+      <li><b>Er staat een reden bij.</b> Over een jaar lees je nog waarom er minder suiker in ging.</li>
+      <li><b>Terugzetten wist niets.</b> Zet je een oude versie terug, dan wordt dat een nieuwe foto. De tussenliggende versies blijven bestaan.</li>
+    </ul>
+    <p>Git is een gratis programma op je eigen computer. Linus Torvalds en andere makers van Linux bouwden het in 2005, toen ze het programma dat ze daarvoor gebruikten niet meer gratis kregen. Git werkt het best met tekst: code, webpagina's, notities. Van een Word-bestand of foto bewaart het ook elke versie, maar het kan daarin niet per regel laten zien wat er veranderde.</p>
+  </section>
+
+  <section id="github">
+    <h2>GitHub: de plek waar je het deelt</h2>
+    <p>Git heeft zelf ook een probleem. De geschiedenis staat op jouw computer. Gaat die stuk, dan ben je alles kwijt. En een ander kan er niet bij.</p>
+    <p><b>GitHub</b> is een website die een kopie van je repository bewaart, met de hele geschiedenis erbij. Git is het fotoalbum, GitHub is de kast waar iedereen die mag, een kopie uit kan halen. Er zijn ook andere kasten, zoals GitLab. GitHub telt meer dan 225 miljoen ontwikkelaars en is van Microsoft.</p>
+    <p>Wat je op je laptop bewaart, staat niet vanzelf op GitHub. Je stuurt het erheen met <b>push</b>. Een ander haalt het op met <b>pull</b>. Een hele repository voor het eerst ophalen heet <b>clone</b>.</p>
+
+    <div class="lab" role="group" aria-labelledby="lab-plek">
+      <h3 id="lab-plek">Zelf proberen: waar staat je werk?</h3>
+      <div class="plekken">
+        <div><p class="naam">Jouw laptop</p><ol id="p-jij"></ol></div>
+        <div><p class="naam">GitHub</p><ol id="p-hub"></ol></div>
+        <div><p class="naam">Laptop van Anna</p><ol id="p-anna"></ol></div>
+      </div>
+      <div class="knoppen">
+        <button type="button" id="k-commit">Jij: commit</button>
+        <button type="button" id="k-push">Jij: push</button>
+        <button type="button" id="k-pull">Anna: pull</button>
+        <button type="button" id="k-stuk">Koffie over je laptop</button>
+        <button type="button" id="k-clone" hidden>Nieuwe laptop: clone</button>
+      </div>
+      <p class="status" id="p-status" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Maak twee commits, push er maar één en gooi dan koffie over je laptop. Wat krijg je terug?</p>
+      <details><summary>Wat je zou moeten zien</summary><p>Alleen wat je had gepusht. Maak dus één commit, push, maak de tweede en gooi dan pas. De tweede stond alleen op je laptop en is weg.</p></details>
+    </div>
+  </section>
+
+  <section id="samen">
+    <h2>Met z'n tweeën aan hetzelfde bestand</h2>
+    <p>Stel dat jij en Anna allebei het recept aanpassen. Mail je het bestand heen en weer, dan overschrijft de een het werk van de ander. Of je moet op elkaar wachten.</p>
+    <p>Met Git krijgt ieder een eigen spoor, een <b>branch</b>. Je werkt daar rustig door, terwijl het echte recept op het hoofdspoor, <b>main</b>, blijft zoals het was. Ben je klaar, dan voeg je de sporen samen. Dat heet een <b>merge</b>. Git legt de versies regel voor regel naast elkaar.</p>
+
+    <div class="lab" role="group" aria-labelledby="lab-samen">
+      <h3 id="lab-samen">Zelf proberen: gaat het samen?</h3>
+      <div class="keuzes">
+        <fieldset class="jij"><legend>Jij verandert</legend>
+          <label><input type="radio" name="jij" value="suiker" checked> Suiker naar 200 gram</label>
+          <label><input type="radio" name="jij" value="oven"> Oven naar 200 graden</label>
+        </fieldset>
+        <fieldset class="anna"><legend>Anna verandert</legend>
+          <label><input type="radio" name="anna" value="suiker"> Suiker naar 100 gram</label>
+          <label><input type="radio" name="anna" value="oven" checked> Oven naar 160 graden</label>
+        </fieldset>
+      </div>
+      <svg id="sporen" role="img" aria-label="Twee sporen die van main aftakken, een van jou en een van Anna, en weer bij main uitkomen."></svg>
+      <div class="knoppen"><button type="button" class="vol" id="s-merge">Voeg samen</button></div>
+      <pre id="s-bestand" tabindex="0" aria-label="Het recept op main"></pre>
+      <div class="knoppen" id="s-kies" hidden><button type="button" data-suiker="200" data-oven="200">Houd die van jou</button><button type="button" data-suiker="100" data-oven="160">Houd die van Anna</button><button type="button" data-suiker="150" data-oven="180">Kies het midden</button></div>
+      <p class="status" id="s-status" aria-live="polite"></p>
+      <p><b>Opdracht.</b> Zorg dat Git er zelf niet uitkomt. Wat moeten jij en Anna daarvoor doen?</p>
+      <details><summary>Wat je zou moeten zien</summary><p>Jullie moeten allebei dezelfde regel veranderen, elk op een andere manier. Dan stopt Git en vraagt het aan jou. Dat heet een <b>merge conflict</b>. Het is geen fout: Git weigert alleen om te gokken.</p></details>
+    </div>
+  </section>
+
+  <section id="doen">
+    <h2>Zo gebruik je GitHub: je eerste keer</h2>
+    <p>Dit kan helemaal in je browser. Je hoeft niets te installeren. De knoppen op GitHub zijn in het Engels, daarom staan ze hier ook zo.</p>
+
+    <h3>1. Maak een repository</h3>
+    <ol>
+      <li>Maak een gratis account op <a href="https://github.com/signup">github.com</a> en zet inloggen in twee stappen aan.</li>
+      <li>Klik rechtsboven op het plusje en dan op <kbd>New repository</kbd>.</li>
+      <li>Geef een naam zonder spaties, bijvoorbeeld <code>recepten</code>.</li>
+      <li>Kies <kbd>Public</kbd> als iedereen mag meekijken, of <kbd>Private</kbd> als alleen jij en wie je uitnodigt erbij mogen.</li>
+      <li>Zet <kbd>Add a README file</kbd> aan. De README is het voorblad: daar leg je uit wat er in de map zit.</li>
+      <li>Klik op <kbd>Create repository</kbd>.</li>
+    </ol>
+
+    <h3>2. Verander iets op een eigen spoor</h3>
+    <ol>
+      <li>Klik boven de lijst met bestanden op <kbd>main</kbd>. Typ een naam, zoals <code>minder-suiker</code>, en kies <kbd>Create branch</kbd>.</li>
+      <li>Open <code>README.md</code> en klik op het potlood. Schrijf er een regel bij.</li>
+      <li>Klik op <kbd>Commit changes</kbd>, schrijf kort op wat je deed en bevestig.</li>
+    </ol>
+
+    <h3>3. Stel de verandering voor</h3>
+    <p>Je wijziging staat nu op je eigen spoor. Met een <b>pull request</b> vraag je: mag dit bij het echte werk? Anderen zien precies welke regels anders zijn en kunnen reageren voordat er iets verandert.</p>
+    <ol>
+      <li>Ga naar <kbd>Pull requests</kbd> en klik op <kbd>New pull request</kbd>.</li>
+      <li>Kies je branch. Rood is wat weggaat, groen is wat erbij komt.</li>
+      <li>Klik op <kbd>Create pull request</kbd>, geef een titel en uitleg, en klik nog een keer.</li>
+      <li>Is het goed? Klik op <kbd>Merge pull request</kbd> en dan op <kbd>Confirm merge</kbd>. Je wijziging staat op main.</li>
+    </ol>
+    <p>Werk je alleen, dan mag je dit overslaan en direct op main een commit maken. Een pull request geeft je wel een moment om alles nog eens na te kijken.</p>
+
+    <h3>4. Zet er een website mee online</h3>
+    <p>Staat er een bestand <code>index.html</code> in je repository, dan kan GitHub er gratis een website van maken. Dat heet <b>GitHub Pages</b>. Met een gratis account moet de repository daarvoor openbaar zijn.</p>
+    <ol>
+      <li>Klik op <kbd>Settings</kbd> en links op <kbd>Pages</kbd>.</li>
+      <li>Kies bij <kbd>Source</kbd> voor <kbd>Deploy from a branch</kbd>.</li>
+      <li>Kies <kbd>main</kbd> en klik op <kbd>Save</kbd>. Het kan tot tien minuten duren voor je site er staat.</li>
+    </ol>
+    <p class="kijk"><b>Kijk mee.</b> De site die je nu leest, staat zelf op GitHub. Bekijk <a href="https://github.com/x4b5/vanaf-de-basis">de bestanden</a>, <a href="https://github.com/x4b5/vanaf-de-basis/commits/main/">alle commits</a> en <a href="https://github.com/x4b5/vanaf-de-basis/pull/3">een pull request</a> waarmee er een pagina bij kwam.</p>
+  </section>
+
+  <section id="computer">
+    <h2>Werken vanaf je eigen computer</h2>
+    <p>Voor een paar regels is de browser prima. Verander je vaak iets of veel bestanden tegelijk, dan werkt het fijner op je eigen computer. Je kunt kiezen:</p>
+    <ul>
+      <li><b>Met knoppen.</b> <a href="https://desktop.github.com/">GitHub Desktop</a> is een gratis programma voor Windows en Mac. Begin hier als je nog nooit met Git werkte.</li>
+      <li><b>Met getypte opdrachten.</b> Dat gaat in een terminal, een venster waarin je opdrachten typt. Dit is een gewone werkdag:</li>
+    </ul>
+    <div class="tabel"><table>
+      <tr><th scope="col">Je typt</th><th scope="col">Wat er gebeurt</th></tr>
+      <tr><td><code>git clone <i>adres</i></code></td><td>Haalt de hele repository op. Eén keer nodig.</td></tr>
+      <tr><td><code>git pull</code></td><td>Haalt op wat anderen intussen deden.</td></tr>
+      <tr><td><code>git switch -c <i>naam</i></code></td><td>Maakt een branch en gaat erheen.</td></tr>
+      <tr><td><code>git status</code></td><td>Laat zien wat er veranderd is.</td></tr>
+      <tr><td><code>git add .</code></td><td>Zet alle wijzigingen klaar voor de foto.</td></tr>
+      <tr><td><code>git commit -m "<i>uitleg</i>"</code></td><td>Maakt de foto, met je uitleg erbij.</td></tr>
+      <tr><td><code>git push -u origin <i>naam</i></code></td><td>Stuurt je branch naar GitHub.</td></tr>
+    </table></div>
+    <p>Daarna open je op GitHub de pull request.</p>
+  </section>
+
+  <section id="letop">
+    <h2>Let op voordat je iets online zet</h2>
+    <ul>
+      <li><b>Zet er nooit wachtwoorden of sleutels in.</b> Weghalen helpt niet genoeg, want in de oude versies staan ze nog. Ging het toch mis? Maak het wachtwoord dan eerst ongeldig en neem een nieuw.</li>
+      <li><b>Openbaar is echt openbaar.</b> Iedereen kan alles lezen en kopiëren, ook de geschiedenis. Een kopie bij een ander krijg je niet meer terug.</li>
+      <li><b>Een website via Pages is altijd zichtbaar.</b> Zet er dus geen persoonlijke gegevens op.</li>
+    </ul>
+  </section>
+
+  <section id="woorden">
+    <h2>Woorden die je op GitHub tegenkomt</h2>
+    <dl>
+      <div><dt>Issue</dt><dd>Een briefje op het prikbord: iets is stuk, of iemand heeft een idee.</dd></div>
+      <div><dt>Fork</dt><dd>Je eigen kopie van andermans repository. Zo kun je een verbetering voorstellen zonder dat je daar iets mag wijzigen.</dd></div>
+      <div><dt>Diff</dt><dd>Het verschil tussen twee versies, regel voor regel.</dd></div>
+      <div><dt>Open source</dt><dd>Software waarvan je de code mag bekijken, gebruiken en aanpassen. In de licentie staan de voorwaarden. Zonder licentie mag je openbare code wel lezen, maar niet zomaar gebruiken.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Overhoor jezelf</h2>
+    <p>Geef eerst zelf antwoord en klik dan pas.</p>
+    <details><summary>Wat is het verschil tussen Git en GitHub?</summary><p>Git is het programma dat versies bijhoudt, op je eigen computer. GitHub is een website waar je die versies bewaart en met anderen deelt. Git werkt ook zonder GitHub.</p></details>
+    <details><summary>Je maakte een commit, maar Anna ziet niets. Hoe kan dat?</summary><p>De commit staat alleen op jouw laptop. Jij moet nog pushen en Anna moet daarna pullen.</p></details>
+    <details><summary>Waarom zou je een pull request maken als je ook direct kunt wijzigen?</summary><p>Omdat iemand dan eerst kan meekijken. Het echte werk op main verandert pas als het voorstel is goedgekeurd en samengevoegd.</p></details>
+    <details><summary>Je haalt een wachtwoord weg en maakt een nieuwe commit. Is het probleem opgelost?</summary><p>Nee. In de vorige versie staat het nog. Maak het wachtwoord ongeldig.</p></details>
+  </section>
+
+  <footer>
+    <p>Geschreven op 22 december 2026. GitHub verandert zijn knoppen soms, dus het kan er bij jou iets anders uitzien.</p>
+    <p>Bronnen: GitHub Docs over <a href="https://docs.github.com/en/get-started/using-github/hello-world">je eerste repository</a>, <a href="https://docs.github.com/en/get-started/learning-about-github/githubs-plans">gratis en betaald</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages instellen</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">een site maken</a>, <a href="https://docs.github.com/articles/resolving-a-merge-conflict-on-github/">conflicten oplossen</a>, <a href="https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop">GitHub Desktop</a> en <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">gelekte gegevens</a>. Verder <a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git">de geschiedenis van Git</a> en het <a href="https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/">jaaroverzicht van GitHub uit oktober 2026</a>. Allemaal in het Engels.</p>
+  </footer>
+</main>
+<script src="git.js?v=1"></script>
+</body>
+</html>

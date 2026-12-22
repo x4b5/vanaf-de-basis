@@ -1,0 +1,124 @@
+/* Lila voor de kop. Paars is overal van jou, oranje van Anna. */
+:root {
+  --page: #ffffff; --ink: #1f1235; --muted: #615a6e; --lijn: #dfdae8; --vlak: #f6f3fb;
+  --jij: #5b2bd0; --anna: #b3470a; --rand: #857a99;
+  --band: #c4a8ff; --op-band: #1f1235; --band-lijn: #9470dc; --kaart: #ffffff; --op-kaart: #1f1235;
+  --display: "Lexend", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --code: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #120d1b; --ink: #ece8f4; --muted: #b0a7c0; --lijn: #352b47; --vlak: #1d162b;
+    --jij: #b79bff; --anna: #ffab73; --rand: #83759c;
+    --band: #37225f; --op-band: #efe6ff; --band-lijn: #6b4da6; --kaart: #1f1235; --op-kaart: #efe6ff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--body); }
+h1, h2, h3, p, ul, ol, dl, dd, pre, fieldset { margin: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.kolom { max-width: 768px; margin: 0 auto; padding-inline: 24px; }
+.kop { background: var(--band); color: var(--op-band); padding: 28px 0 40px; }
+.kop .kolom { max-width: 960px; }
+.terug { color: inherit; text-decoration: none; font-size: .9375rem; }
+.terug:hover { text-decoration: underline; }
+h1 { font: 600 clamp(1.75rem, 5.2vw, 3rem)/1.12 var(--display); letter-spacing: -.02em; margin: 28px 0 16px; overflow-wrap: anywhere; }
+h2 { font: 600 1.625rem/1.25 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+h3 { font: 600 1.1875rem/1.3 var(--display); }
+main ol + h3 { margin-top: 12px; }
+main p + h3 { margin-top: 12px; }
+.lede { font-size: 1.1875rem; line-height: 1.55; max-width: 60ch; }
+main section { display: flex; flex-direction: column; gap: 16px; padding: 56px 0 0; }
+main section > ul, main section > ol { padding-left: 1.4em; display: grid; gap: 8px; }
+main a, footer a { color: inherit; }
+footer { color: var(--muted); font-size: .9375rem; line-height: 1.5; margin: 56px 0 48px; padding-top: 20px; border-top: 1px solid var(--lijn); display: grid; gap: 8px; }
+
+code, kbd, pre { font-family: var(--code); font-size: .9em; }
+kbd { white-space: nowrap; font-family: inherit; font-weight: 600; font-size: .9375em; padding: 1px 6px; border: 1px solid var(--rand); border-radius: 4px; }
+code i { color: var(--muted); }
+
+button { font: 600 1rem/1.3 var(--body); min-height: 44px; padding: 8px 16px; border: 2px solid currentColor; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 10px; }
+.naam { font-weight: 600; }
+
+/* kop: het recept links, de bewaarde versies rechts */
+.tijd { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin-top: 28px; padding: 24px; border-radius: 8px; background: var(--kaart); color: var(--op-kaart); }
+.tijd .vol { background: var(--op-kaart); color: var(--kaart); border-color: var(--op-kaart); }
+.regel { display: grid; grid-template-columns: 1fr 44px 6.5em 44px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--lijn); text-align: center; font-variant-numeric: tabular-nums; }
+.regel > :first-child { text-align: left; }
+.regel button { padding: 0; font-size: 1.25rem; border-color: var(--rand); }
+.regel .anders { font-weight: 600; color: var(--jij); }
+.recept label { display: block; margin-top: 14px; font-size: .9375rem; }
+input[type=text] { width: 100%; min-height: 44px; margin: 4px 0 12px; padding: 8px 12px; font: 1rem/1.3 var(--body); color: inherit; background: transparent; border: 1px solid var(--rand); border-radius: 6px; }
+input[type=text]::placeholder { color: var(--muted); opacity: 1; }
+#t-lijst { list-style: none; padding: 0; margin-top: 6px; max-height: 330px; overflow-y: auto; }
+#t-lijst li { position: relative; }
+/* de lijn die de foto's aan elkaar rijgt */
+#t-lijst li + li::before { content: ""; position: absolute; left: 14px; top: -14px; height: 28px; border-left: 2px solid var(--rand); }
+#t-lijst button { display: grid; grid-template-columns: 14px 1fr; gap: 12px; align-items: center; width: 100%; padding: 8px; border: 0; text-align: left; font-weight: 400; font-size: .9375rem; }
+#t-lijst button::before { content: ""; position: relative; width: 14px; height: 14px; border: 2.5px solid var(--jij); border-radius: 50%; background: var(--kaart); }
+#t-lijst button[aria-current]::before { background: var(--jij); }
+#t-lijst button[aria-current] { font-weight: 600; }
+#t-lijst button:hover { text-decoration: underline; text-underline-offset: 4px; }
+#t-lijst button:focus-visible { outline-offset: -3px; }
+.tijd .status { grid-column: 1 / -1; }
+.status { font-weight: 600; min-height: 3.3em; }
+
+.lab { display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--vlak); border-radius: 8px; }
+.lab .vol { background: var(--jij); color: var(--page); border-color: var(--jij); }
+.plekken { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.plekken > div { border-top: 3px solid var(--ink); padding-top: 8px; }
+.plekken .naam { font-size: .9375rem; line-height: 1.35; min-height: 2.7em; }
+.plekken ol { list-style: none; padding: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; height: 212px; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.plekken li { height: 32px; padding: 0 10px; line-height: 32px; border-radius: 4px; background: var(--jij); color: var(--page); white-space: nowrap; }
+.plekken .leeg { order: 1; background: none; color: var(--muted); padding: 0; white-space: normal; line-height: 1.4; }
+
+.keuzes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+fieldset { border: 0; border-top: 3px solid var(--jij); padding: 8px 0 0; min-width: 0; }
+fieldset.anna { border-color: var(--anna); }
+legend { float: left; width: 100%; font-weight: 600; padding: 0; }
+fieldset label { clear: both; display: flex; align-items: center; gap: 10px; min-height: 44px; }
+input[type=radio] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--jij); }
+.anna input { accent-color: var(--anna); }
+#sporen { display: block; width: 100%; height: 190px; }
+#sporen text { font: 600 14px var(--body); fill: var(--ink); }
+#sporen path { fill: none; stroke-width: 3; }
+#sporen .main { stroke: var(--ink); } #sporen .jij { stroke: var(--jij); } #sporen .anna { stroke: var(--anna); }
+#sporen circle { stroke-width: 3; fill: var(--vlak); }
+#sporen .straks { stroke-dasharray: 5 6; }
+#sporen .dicht { fill: var(--ink); }
+#sporen text.jij { fill: var(--jij); stroke: none; } #sporen text.anna { fill: var(--anna); stroke: none; }
+pre { padding: 14px 16px; border: 1px solid var(--lijn); border-radius: 6px; background: var(--page); line-height: 1.6; overflow-x: auto; min-height: 15em; }
+pre .jij { color: var(--jij); font-weight: 600; } pre .anna { color: var(--anna); font-weight: 600; }
+
+.kijk { padding: 14px 0; border-block: 1px solid var(--lijn); }
+.tabel { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--lijn); }
+td code { white-space: nowrap; }
+dl { display: grid; }
+dl div { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--lijn); }
+dt { font-weight: 600; }
+details { border-top: 1px solid var(--lijn); padding: 12px 0; }
+details + details { margin-top: -16px; }
+.lab details { padding-bottom: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 8px; }
+
+@media (max-width: 700px) {
+  .tijd { grid-template-columns: minmax(0, 1fr); padding: 20px; margin-inline: -8px; }
+  #t-lijst { max-height: 240px; }
+  .status { min-height: 5em; }
+}
+@media (max-width: 600px) {
+  .lab { padding: 20px; margin-inline: -8px; }
+  .plekken { gap: 10px; }
+  .plekken li { padding: 0 6px; font-size: .8125rem; }
+  .keuzes { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  td code { white-space: normal; }
+}
