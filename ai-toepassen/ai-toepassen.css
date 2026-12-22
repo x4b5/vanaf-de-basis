@@ -215,3 +215,149 @@ footer { margin: 56px 0 48px; padding-top: 20px; border-top: 1px solid var(--lij
   th, td { padding-right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .poort span, #doorsnede .deel { transition: none; } #doorsnede .bezig { animation: none; } }
+
+/* ---------- de woordenkaart en de proefjes over het vak ---------- */
+h4 { margin: 0; font: 700 1.1875rem/1.3 var(--display); }
+main [aria-pressed=true] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+button:disabled { opacity: .55; cursor: default; }
+@media (min-width: 1000px) { .breed { margin-inline: -120px; } .breed > h2, .breed > p { padding-inline: 120px; } }
+
+/* zeven platen boven elkaar, uit elkaar getrokken langs één as */
+.ontleed { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.lagen { position: relative; display: grid; padding-top: 6px; }
+.lagen::before { content: ""; position: absolute; left: 110px; top: 40px; bottom: 40px; border-left: 2px dashed var(--muted); }
+.lagen button { position: relative; display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; width: 100%; padding: 0; margin-bottom: -22px; border: 0; background: none !important; color: var(--ink) !important; text-align: left; font: 700 1.1875rem/1.25 var(--display); pointer-events: none; }
+.lagen svg { width: 220px; height: 108px; overflow: visible; transition: transform .25s ease-out; }
+.lagen svg .vlak, .lagen span { pointer-events: auto; cursor: pointer; }
+.lagen span { padding: 12px 0; }
+.lagen .vlak { fill: var(--vlak); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.lagen .rand { fill: var(--ink); }
+.lagen .beeld { fill: var(--ink); pointer-events: auto; cursor: pointer; }
+.lagen .open, .robot .open { fill: var(--vlak); }
+.lagen .streep { fill: none; stroke: var(--ink); stroke-width: 5; }
+.lagen .lijntje { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.lagen .ster { fill: none; stroke: var(--vlak); stroke-width: 4; stroke-linecap: round; }
+.lagen button:hover svg { transform: translateX(6px); }
+.lagen [aria-pressed=true] svg { transform: translateX(18px); }
+.lagen [aria-pressed=true] .vlak, .lagen [aria-pressed=true] .open { fill: color-mix(in srgb, var(--paars) 42%, var(--page)); }
+.lagen [aria-pressed=true] .vlak { stroke: var(--paars); }
+.lagen [aria-pressed=true] .rand { fill: var(--paars); }
+.lagen [aria-pressed=true] span { color: var(--paars); }
+.lade { display: flex; flex-direction: column; gap: 12px; padding-top: 28px; }
+.lade h3 { font-size: 1.5rem; }
+.termen { display: flex; flex-wrap: wrap; gap: 8px; }
+.termen button { padding: 6px 12px; border-width: 1.5px; font-size: .9375rem; }
+.term { display: grid; gap: 12px; margin-top: 8px; padding-top: 18px; border-top: 3px solid var(--paars); min-height: 21rem; align-content: start; }
+.term h4 { font-size: 1.75rem; line-height: 1.15; }
+.term dl { display: grid; gap: 10px; }
+.term dt { color: var(--muted); font-size: .9375rem; }
+
+.twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+.twee > div { border-top: 3px solid var(--paars); padding-top: 10px; }
+.twee dt { font: 700 1.1875rem/1.3 var(--display); }
+
+.maten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; font-size: .9375rem; line-height: 1.5; align-items: start; }
+.maten svg { width: 100%; max-width: 170px; }
+.maten h3 { font-size: 1.1875rem; margin: 6px 0 4px; }
+.maten .blok { fill: var(--d-lila); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.maten .gat { fill: var(--d-papier); stroke: var(--d-inkt); stroke-width: 1.5; }
+.maten .zuiger, .maten .as { fill: var(--d-paars); }
+.maten .stang { stroke: var(--d-inkt); stroke-width: 3; stroke-linecap: round; }
+
+.stukjes label { line-height: 1.45; }
+.gesprek { display: grid; gap: 12px; margin: 12px 0; }
+.ballon { max-width: 90%; padding: 14px 18px; border-radius: 16px; }
+.ballon > b { display: block; font-size: .9375rem; margin-bottom: 4px; }
+.ballon p + p { margin-top: 8px; }
+.ballon.jij { justify-self: end; background: var(--paars); color: var(--page); border-bottom-right-radius: 3px; }
+.ballon.claude { background: var(--page); border: 1px solid var(--lijn); border-bottom-left-radius: 3px; }
+.ballon .fout { text-decoration: underline wavy var(--gevaar); text-underline-offset: 4px; }
+.lab .gesprek .claude { width: 90%; }
+
+/* het bureau: breedte is het aantal tokens */
+.bureaublad { display: flex; gap: 3px; height: 132px; margin-top: 12px; padding: 0 6px; align-items: end; border-bottom: 10px solid var(--d-hout); border-radius: 0 0 4px 4px; overflow: hidden; }
+.bureaublad span { min-width: 0; height: 120px; padding: 8px 6px; overflow: hidden; background: var(--paars); color: var(--page); border-radius: 3px 3px 0 0; font-size: .8125rem; line-height: 1.25; }
+.bureaublad b { display: block; margin-inline: auto; writing-mode: vertical-rl; white-space: nowrap; }
+.bureaublad .vast { background: var(--ink); }
+.bureaublad .kort { height: 100px; background: var(--groen); }
+.bureaublad .vrij { background: none; padding: 0; }
+.maat { font-weight: 600; font-variant-numeric: tabular-nums; }
+.weet { list-style: none; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 6px 20px !important; margin-top: 10px; font-size: .9375rem; }
+.weet li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border: 2px solid var(--muted); border-radius: 50%; vertical-align: -1px; }
+.weet .ja::before { background: var(--groen); border-color: var(--groen); }
+
+.mdlab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px); gap: 24px; align-items: start; }
+.briefje { background: var(--d-papier); color: var(--d-inkt); padding: 18px; border-radius: 2px; transform: rotate(1.2deg); min-height: 14rem; }
+.briefje b { font-family: var(--display); }
+.briefje pre { background: none; padding: 10px 0 0; }
+.briefje code { font-size: .875rem; }
+
+.tekening { margin: 8px 0; }
+.tekening figcaption { margin-top: 8px; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+@media (min-width: 1000px) { .tekening { margin-inline: -96px; } .tekening figcaption { padding-inline: 96px; } }
+.smal { display: none; }
+#stekker text { font: 600 15px var(--body); fill: var(--ink); }
+#stekker .kopje { font: 700 18px var(--display); }
+#stekker .huis { fill: var(--paars); }
+#stekker .huis.achter { fill: color-mix(in srgb, var(--paars) 22%, var(--page)); stroke: var(--paars); stroke-width: 3; }
+#stekker .binnen { fill: var(--vlak); }
+#stekker .robot { fill: var(--ink); }
+#stekker .kabel { stroke: var(--ink); stroke-width: 9; fill: none; }
+#stekker .wijzer { stroke: var(--ink); stroke-width: 2; fill: none; }
+#stekker .draad { stroke: var(--groen); stroke-width: 4; fill: none; }
+#stekker .staaf { fill: var(--groen); stroke: var(--ink); stroke-width: 1.5; }
+#stekker .pen.uit .draad { stroke-dasharray: 3 7; stroke: var(--muted); }
+#stekker .pen.uit .staaf { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
+#stekker .pen.uit text { text-decoration: line-through; fill: var(--muted); }
+
+.pagina { background: var(--page); border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; margin: 12px 0; padding-bottom: 18px; }
+.pagina .balk { display: flex; justify-content: space-between; padding: 8px 18px; background: var(--ink); color: var(--page); font-size: .9375rem; }
+.pagina h4, .pagina > p { padding: 16px 18px 0; }
+.pagina > p { padding-top: 6px; font-size: .9375rem; }
+.pagina ul { list-style: none; padding: 8px 18px !important; gap: 6px !important; }
+.pagina li { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 2px 14px; background: color-mix(in srgb, var(--groen) 16%, var(--page)); border-radius: 4px; }
+.pagina li.open { background: none; outline: 2px dashed var(--muted); outline-offset: -2px; }
+.pagina li button { min-height: 44px; border: 0; background: var(--groen); color: var(--page); padding: 6px 14px; align-self: center; }
+.tabel th code { white-space: nowrap; }
+.breed > .onder-elkaar { margin-top: 28px; }
+.meter { height: 10px; margin: 8px 18px 0; background: var(--lijn); border-radius: 5px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--groen); transition: width .3s; }
+
+.modus-zin { font: 700 1.1875rem/1.35 var(--display); margin-top: 10px; min-height: 2.7em; }
+.vragenlijst small { display: block; color: var(--muted); font-size: .875rem; }
+
+.trap { counter-reset: trap; list-style: none; padding: 0 !important; gap: 10px !important; }
+.trap li { counter-increment: trap; padding: 14px 18px; background: var(--vlak); border-left: 6px solid var(--groen); }
+.trap li:nth-child(2) { margin-left: 5%; } .trap li:nth-child(3) { margin-left: 10%; } .trap li:nth-child(4) { margin-left: 15%; }
+.trap b { display: block; font: 700 1.1875rem/1.3 var(--display); }
+
+/* drie treden naast elkaar, elke trede hoger */
+.gilde { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.trede { background: var(--vlak); border-top: 8px solid var(--paars); padding: 18px; font-size: .9375rem; }
+.trede:nth-child(2) { padding-bottom: 58px; } .trede:nth-child(3) { padding-bottom: 98px; }
+.trede .stukjes { margin-top: 10px; }
+.trede .stukjes label { align-items: start; }
+.trede.af { border-top-color: var(--groen); }
+.brief table td { padding: 6px 12px 6px 0; border-color: var(--lijn); }
+@media (min-width: 1000px) { .gilde, .maten { margin-inline: -96px; } }
+
+@media (max-width: 760px) {
+  .ontleed { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lagen button { grid-template-columns: 170px 1fr; margin-bottom: -14px; }
+  .lagen svg { width: 170px; height: 84px; }
+  .lagen::before { left: 85px; }
+  .term { min-height: 0; }
+  .maten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mdlab, .gilde { grid-template-columns: minmax(0, 1fr); }
+  .trede:nth-child(n) { padding-bottom: 18px; }
+}
+@media (max-width: 600px) {
+  .twee { grid-template-columns: minmax(0, 1fr); }
+  .trap li:nth-child(n) { margin-left: 0; }
+  .bureaublad span { padding: 6px 0; }
+  .tekening { overflow-x: auto; margin-inline: -24px; padding-inline: 24px; }
+  #stekker { width: 640px; }
+  .smal { display: inline; }
+  .situatie { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .lagen svg, .meter i { transition: none; } }
