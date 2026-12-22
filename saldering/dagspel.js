@@ -11,7 +11,7 @@
   const ZON = Array.from({ length: 24 }, (_, u) => { const t = (u + .5 - 6) / 15; return t > 0 && t < 1 ? 2.6 * Math.sin(Math.PI * t) ** 1.6 : 0; });
   const BASIS = Array.from({ length: 24 }, (_, u) => u < 6 ? .15 : u < 9 ? .4 : u < 17 ? .25 : u < 19 ? 1 : u < 23 ? .5 : .2);
   const svg = document.getElementById('dagspel');
-  const euro = n => (n < 0 ? '−' : '') + '€\u00a0' + Math.abs(n).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const euro = n => (n < 0 ? '-' : '') + '€\u00a0' + Math.abs(n).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const kwh = n => n.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
 
   function reken(starts) {
