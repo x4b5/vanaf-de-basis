@@ -11,6 +11,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Thuisbatterij: één pagina, staat in deze repo in `thuisbatterij/`
 - AI toepassen: één pagina over skills, hooks, agents en subagents, staat in deze repo in `ai-toepassen/`
 - Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
+- Git en GitHub: één pagina, staat in deze repo in `git/`
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -34,3 +35,5 @@ snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De foto's
 In `computerscience/` staan alle teksten in `index.html`. `toets.js` heeft de vragen, `proefjes.js` de proefjes, `doorsnede.js` de
 opengewerkte tekeningen, `lampen.js` de lampenwand en de plaatjes van stippen, en `kern.js` de navigatie en de voortgang. De foto's in `foto/` komen van
 Wikimedia Commons; maker en licentie staan in het onderschrift.
+
+De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
