@@ -14,6 +14,9 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een site met twintig hoofdstukken, staat in deze repo in `digitale-veiligheid/`
 
+Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
+accentkleur in `stijl/plaat.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
+
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
 
@@ -30,7 +33,8 @@ De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmo
 van de schuiven staan in `index.html`.
 
 De gedeelde stijl staat in `stijl/`: papier, letters, accentkleur per onderwerp, arceringen en genummerde labels. De tekenregels staan in
-`stijl/README.md`. `thuisbatterij/` gebruikt hem al; de andere pagina's volgen.
+`stijl/README.md`. De voorpagina en
+`thuisbatterij/` gebruiken hem al; de andere pagina's volgen.
 
 De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen, prijzen en mogelijkheden van Claude veranderen
 snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorden van de kaart en de prijzen per model staan in
