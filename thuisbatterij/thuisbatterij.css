@@ -1,0 +1,101 @@
+/* Water als beeld voor stroom: turquoise is wat er in de batterij zit, geel is zon, donker is wat het huis gebruikt. */
+:root {
+  --page: #ffffff; --ink: #06302f; --muted: #4d6463; --lijn: #d3dfde; --vlak: #eff7f6;
+  --water: #0f8a80; --zon: #f2b01e; --fout: #a63d22;
+  --band: #8fe0d6; --op-band: #06302f; --band-lijn: #4fa79c; --band-water: #0b7a71; --band-zon: #ffd34d;
+  --display: "Red Hat Display", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b1615; --ink: #e4f0ee; --muted: #a0b6b3; --lijn: #263a38; --vlak: #12211f;
+    --water: #4cc7ba; --zon: #e3a92b; --fout: #f0977c;
+    --band: #0d3f3b; --op-band: #dcf5f1; --band-lijn: #3d7f78; --band-water: #4cc7ba; --band-zon: #d9a32a;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--body); }
+h1, h2, p, ul, ol, figure { margin: 0; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.kolom { max-width: 768px; margin: 0 auto; padding-inline: 24px; }
+.kop { background: var(--band); color: var(--op-band); padding: 28px 0 40px; }
+.kop .kolom { max-width: 960px; }
+.terug { color: inherit; text-decoration: none; font-size: .9375rem; }
+.terug:hover { text-decoration: underline; }
+h1 { font: 800 clamp(2.1rem, 6vw, 3.4rem)/1.05 var(--display); letter-spacing: -.02em; margin: 28px 0 16px; max-width: 18ch; text-wrap: balance; }
+h2 { font: 800 1.6875rem/1.2 var(--display); letter-spacing: -.01em; text-wrap: balance; }
+.lede { font-size: 1.1875rem; line-height: 1.55; max-width: 60ch; }
+main section { display: flex; flex-direction: column; gap: 16px; padding: 56px 0 0; }
+main ul, main ol { padding-left: 1.3em; display: grid; gap: 8px; }
+main a { color: inherit; }
+.bij, .bron, figcaption, footer { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+
+button { min-height: 44px; padding: 8px 16px; border: 1px solid currentColor; border-radius: 6px; background: none; color: inherit; font: 600 1rem var(--body); cursor: pointer; }
+label { display: flex; justify-content: space-between; gap: 16px; }
+output { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+input[type=range] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--water); }
+svg { display: block; width: 100%; }
+svg text { font: 400 14px var(--body); fill: var(--ink); }
+svg .vet { font-weight: 600; }
+
+/* de dag en de regenton */
+.dagen { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 16px; }
+.dagen button { border-color: var(--band-lijn); }
+.dagen [aria-pressed=true] { background: var(--op-band); color: var(--band); }
+.kop input[type=range] { accent-color: var(--op-band); }
+.proef { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 8px 32px; }
+.proef svg text { fill: var(--op-band); }
+#dag, #ton { height: 280px; }
+#dag { cursor: ew-resize; touch-action: pan-y; }
+#dag .zon { fill: var(--band-zon); }
+#dag .gebruik { fill: none; stroke: var(--op-band); stroke-width: 3; }
+#dag .as { stroke: var(--band-lijn); }
+#dag .nu { stroke: var(--op-band); stroke-width: 2; stroke-dasharray: 4 4; }
+#ton .hout { fill: none; stroke: var(--op-band); stroke-width: 4; }
+#ton .water, #ton .straal { fill: var(--band-water); }
+#ton .leiding { fill: var(--op-band); }
+.schuiven { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.lees { min-height: 6.6em; padding-top: 12px; border-top: 1px solid var(--band-lijn); }
+
+.kwh { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.kwh caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+.kwh td { width: 6em; padding: 8px 16px 8px 0; text-align: right; white-space: nowrap; }
+.kwh th { padding: 8px 0; text-align: left; font-weight: 400; }
+.kwh tr { border-top: 1px solid var(--lijn); }
+.kwh .uitkomst { border-top: 2px solid var(--ink); }
+.kwh .uitkomst > * { font-weight: 600; }
+
+.lab { margin-top: 56px; padding: 28px !important; background: var(--vlak); border-radius: 8px; }
+form { display: grid; }
+form button { justify-self: start; margin-top: 8px; }
+.uitslag { border-top: 2px solid var(--ink); }
+.uitslag p { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--lijn); font-variant-numeric: tabular-nums; }
+.uitslag b { white-space: nowrap; }
+.uitslag .groot { font: 800 1.375rem/1.3 var(--display); }
+#jaren { height: 280px; }
+#jaren .leeftijd { fill: var(--zon); fill-opacity: .3; }
+#jaren .nul { stroke: var(--ink); stroke-width: 2; }
+#jaren .stand { fill: none; stroke: var(--water); stroke-width: 4; }
+#jaren .punt { fill: var(--water); }
+#oordeel { font-weight: 600; min-height: 3.3em; }
+
+/* foto's uit Wikimedia Commons */
+.foto img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.foto figcaption { margin-top: 8px; }
+
+details { border-top: 1px solid var(--lijn); padding: 12px 0; }
+details + details { margin-top: -16px; }
+.lab details { padding-bottom: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: 8px; }
+footer { margin: 56px 0 48px; padding-top: 20px; border-top: 1px solid var(--lijn); display: grid; gap: 8px; }
+
+@media (max-width: 700px) {
+  .proef { grid-template-columns: 1fr; }
+  .schuiven { grid-template-columns: 1fr; }
+  #dag { height: 230px; }
+  #ton { height: 190px; max-width: 200px; margin: 0 auto; }
+  .lees { min-height: 10em; }
+  .lab { padding: 20px !important; margin-inline: -8px; }
+}
