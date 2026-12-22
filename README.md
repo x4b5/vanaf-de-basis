@@ -9,6 +9,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
 - Thuisbatterij: één pagina, staat in deze repo in `thuisbatterij/`
+- Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -24,3 +25,7 @@ lijstje `SPOREN` in `ontwikkelingen.js` aan.
 
 De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
 van de schuiven staan in `index.html`.
+
+In `computerscience/` staan alle teksten in `index.html`. `toets.js` heeft de vragen, `proefjes.js` de proefjes, `doorsnede.js` de
+opengewerkte tekeningen, `lampen.js` de lampenwand en de plaatjes van stippen, en `kern.js` de navigatie en de voortgang. De foto's in `foto/` komen van
+Wikimedia Commons; maker en licentie staan in het onderschrift.
