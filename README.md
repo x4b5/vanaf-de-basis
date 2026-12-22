@@ -9,6 +9,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
 - Thuisbatterij: één pagina, staat in deze repo in `thuisbatterij/`
+- AI toepassen: één pagina over skills, hooks, agents en subagents, staat in deze repo in `ai-toepassen/`
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -24,3 +25,7 @@ lijstje `SPOREN` in `ontwikkelingen.js` aan.
 
 De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
 van de schuiven staan in `index.html`.
+
+De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen en mogelijkheden van zulke programma's veranderen
+snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De foto's in
+`ai-toepassen/beeld/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto en moeten daar blijven staan.
