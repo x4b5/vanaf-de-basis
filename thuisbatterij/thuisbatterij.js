@@ -11,7 +11,16 @@
   /* ---- 1. Eén dag, in het opengewerkte huis ---- */
   const HUIS = { opwek: 3500, verbruik: 3000 };
   const DAGEN = { juni: [5, 1.7], grijs: [5, 0.35], maart: [2, 1.4], december: [11, 1] };
-  let dag = 'juni';
+  let dag = 'juni', cijfer = 4;
+  // De verklaring van de cijfers in de plaat
+  const ONDERDELEN = [
+    ['Zonnepanelen', 'Ze maken stroom zodra er licht op valt. Het getal erbij is wat ze dit uur leveren.'],
+    ['Omvormer', 'Panelen geven gelijkstroom, je stopcontacten werken op wisselstroom. De omvormer vertaalt.'],
+    ['Meterkast', 'Hier komen de zon, de batterij en het stroomnet samen. De meter telt wat je koopt en wat je teruggeeft.'],
+    ['Batterij', 'Hij bewaart wat je over hebt. Het getal is hoeveel er nu in zit, en hoeveel erin past.'],
+    ['Stroomnet', 'Het neemt op wat jij niet kwijt kunt en levert wat je tekortkomt. Het getal is wat er dit uur over de kabel gaat.'],
+    ['Apparaten', 'De wasmachine, de lampen en alles wat verder aanstaat. Het getal is wat ze samen dit uur gebruiken.']
+  ];
 
   function dagUren(grootte) {
     const zon = B.zonDag(HUIS.opwek, ...DAGEN[dag]), gebruik = B.gebruikDag(HUIS.verbruik, DAGEN[dag][0]);
@@ -30,8 +39,8 @@
       `<path class="gebruik" d="M${lijn('gebruik')}"/>` +
       `<path class="as" d="M${l} ${onder}H${r}"/>` +
       `<path class="nu" d="M${x(uur + 0.5)} ${boven - 8}V${onder}"/>` +
-      `<rect x="${l}" y="5" width="14" height="14" class="zon"/><text x="${l + 20}" y="17">zonnestroom</text>` +
-      `<path class="gebruik" d="M${l + 122} 12h16"/><text x="${l + 145}" y="17">verbruik van het huis</text>` +
+      `<rect x="${l}" y="4" width="22" height="15" class="zon"/><text x="${l + 29}" y="17">zonnestroom</text>` +
+      `<path class="gebruik" d="M${l + 130} 12h22"/><text x="${l + 159}" y="17">verbruik van het huis</text>` +
       [0, 6, 12, 18, 24].map(u => `<text x="${x(u)}" y="${h - 8}" text-anchor="${u === 0 ? 'start' : u === 24 ? 'end' : 'middle'}">${u} uur</text>`).join('');
   }
 
@@ -42,7 +51,7 @@
     $('o-uur').textContent = uur + ':00 – ' + (uur + 1) + ':00';
     tekenDag(uren, uur);
     const [maand, weer] = DAGEN[dag];
-    window.tekenHuis($('huis'), { q, uur, grootte, op: B.ZON_OP[maand], onder: B.ZON_ONDER[maand], grijs: weer < 1.2, schaal: $('huis').clientWidth / 760 });
+    window.tekenHuis($('huis'), { q, uur, grootte, op: B.ZON_OP[maand], onder: B.ZON_ONDER[maand], grijs: weer < 1.2, winter: maand > 10 || maand < 3, gekozen: cijfer });
     const zinnen = [`De panelen maken dit uur ${kwh(q.zon)}, het huis gebruikt ${kwh(q.gebruik)}.`];
     if (q.erin >= 0.05) zinnen.push(`Wat over is, gaat de batterij in: ${kwh(q.erin)}.`);
     if (q.naarNet >= 0.05) zinnen.push(`${grootte && q.vol / grootte > 0.98 ? 'De batterij is vol. ' : ''}Naar het stroomnet gaat ${kwh(q.naarNet)}.`);
@@ -57,6 +66,15 @@
     document.querySelectorAll('[data-dag]').forEach(k => k.setAttribute('aria-pressed', k === knop));
     toonDag();
   }));
+  function kiesCijfer(n) {
+    cijfer = n;
+    document.querySelectorAll('#verklaring button').forEach((k, i) => k.setAttribute('aria-pressed', i + 1 === n));
+    $('cijfer-tekst').textContent = ONDERDELEN[n - 1][1];
+    toonDag();
+  }
+  $('verklaring').innerHTML = ONDERDELEN.map((o, i) => `<button type="button" data-n="${i + 1}"><b>${i + 1}</b>${o[0]}</button>`).join('');
+  $('verklaring').addEventListener('click', e => { const k = e.target.closest('button'); if (k) kiesCijfer(Number(k.dataset.n)); });
+  $('huis').addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) kiesCijfer(Number(g.dataset.cijfer)); });
   let klok = null;
   function speel(aan) {
     clearInterval(klok); klok = null;
@@ -92,7 +110,7 @@
       `<text x="${x(12.5)}" y="20" text-anchor="middle">batterij is op</text>` +
       `<path class="nul" d="M${l} ${y(0)}H${r}"/><text class="vet" x="${l}" y="${y(0) - 8}">terugverdiend</text>` +
       `<path class="stand" d="M${x(0)} ${y(-aanschaf)}L${x(EIND)} ${y(perJaar * EIND - aanschaf)}"/>` +
-      (terug <= EIND ? `<circle class="punt" cx="${x(terug)}" cy="${y(0)}" r="8"/>` : '') +
+      (terug <= EIND ? `<circle class="punt" cx="${x(terug)}" cy="${y(0)}" r="7"/>` : '') +
       [0, 5, 10, 15, 20, 25].map(j => `<text x="${x(j)}" y="${h - 8}" text-anchor="${j === 0 ? 'start' : j === EIND ? 'end' : 'middle'}">${j === 0 ? 'nu' : j + ' jaar'}</text>`).join('');
   }
 
@@ -119,7 +137,9 @@
   $('lab').addEventListener('submit', e => e.preventDefault());
   $('proef-knop').addEventListener('click', () => { VELDEN.forEach(id => { $(id).value = PROEF[id]; }); toonSom(); });
 
-  function alles() { toonDag(); toonSom(); }
+  function alles() { kiesCijfer(cijfer); toonSom(); }
   window.addEventListener('resize', alles);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', toonDag);
+  new MutationObserver(toonDag).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   alles();
 })();

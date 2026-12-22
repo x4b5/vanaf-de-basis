@@ -44,7 +44,7 @@
     const zonTop = Math.max(...bl.map(b => b.zon), 1);
     $('spelbord').innerHTML = bl.map((b, i) => `<button type="button" class="blok s${plan[i]}" data-i="${i}" aria-label="${i * 3} tot ${i * 3 + 3} uur, stroom kost ${cent(b.koop)} cent, nu: ${STANDEN[plan[i]]}. Klik om te wisselen.">
       <span class="tijd">${i * 3}–${i * 3 + 3}</span>
-      <span class="zonvak"><i style="transform:scale(${(b.zon / zonTop).toFixed(2)})"></i></span>
+      <span class="zonvak"><i style="transform:scale(${Math.sqrt(b.zon / zonTop).toFixed(2)})"></i></span>
       <span class="prijs"><i style="height:${Math.max(4, b.koop / 0.45 * 100).toFixed(0)}%"></i></span>
       <span class="cent">${cent(b.koop)} ct</span>
       <span class="accu"><i style="height:${uit.loop[i] / GROOTTE * 100}%"></i></span>
