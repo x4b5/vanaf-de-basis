@@ -10,3 +10,6 @@ Geen bouwstap: `index.html`, `style.css` en `voortgang.js` zijn de bron.
 
 `voortgang.js` leest de voortgang die de sites zelf in de browser bewaren. Komt er in een site een hoofdstuk of
 toetsvraag bij, pas dan ook het lijstje `vragen` in dat bestand aan.
+
+Verandert een `.css` of `.js`? Hoog dan het nummer achter `?v=` op in de pagina die hem laadt. Anders tonen browsers
+de nieuwe tekst met de oude, bewaarde opmaak.
