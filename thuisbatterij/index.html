@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-onderwerp="thuisbatterij">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="plaat.css?v=1">
+<link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="thuisbatterij.css?v=2">
 </head>
 <body>
@@ -28,7 +28,7 @@
     </div>
     <figure class="plaat"><svg id="huis" viewBox="0 0 1180 590" role="img" aria-label="Opengewerkt huis met zonnepanelen op het dak, kamers met apparaten, een batterij in de schuur en een stroommast. Bewegende lijnen laten zien waar de stroom heen gaat. Onder de schuiven staat hetzelfde in woorden."></svg>
     <figcaption>Klik op een cijfer. De getallen zijn kWh per uur, bij de batterij kWh.</figcaption></figure>
-    <div class="verklaring"><div id="verklaring" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></div>
+    <div class="verklaring"><div id="verklaring" class="cijferlijst" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></div>
     <ul class="kleuren"><li><svg viewBox="0 0 44 12"><path class="stroom zon" d="M4 6H40"/></svg>zonnestroom</li><li><svg viewBox="0 0 44 12"><path class="stroom accu" d="M2 6H42"/></svg>batterij</li><li><svg viewBox="0 0 44 12"><path class="stroom net" d="M2 6H42"/></svg>gekocht van het net</li><li><svg viewBox="0 0 44 12"><path class="stroom huis" d="M2 6H42"/></svg>naar het huis</li></ul>
     <svg id="dag" role="img" aria-label="Grafiek van een dag: hoeveel stroom de zonnepanelen maken en hoeveel het huis gebruikt. Onder de schuiven staat per uur wat er gebeurt."></svg>
     <div class="schuiven">
@@ -61,7 +61,7 @@
     <svg id="lagen" viewBox="0 18 760 402" role="img" aria-label="Opengewerkte thuisbatterij in vijf lagen: kap, bewaker, cellen, omvormer en achterplaat. De knoppen eronder geven bij elke laag uitleg."></svg>
     <label for="open">Trek hem uit elkaar <output id="o-open" for="open"></output></label>
     <input type="range" id="open" min="0" max="100" value="100">
-    <div id="delen" role="group" aria-label="Kies een onderdeel"></div>
+    <div id="delen" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
     <div class="uitleg" aria-live="polite"><h3 id="deel-naam"></h3><p id="deel-tekst"></p></div>
     <h3>En in één zo'n cel?</h3>
     <p>Daar wordt geen stroom gemaakt. Er verhuist lithium. Laad de cel en maak hem weer leeg.</p>
@@ -190,7 +190,7 @@
   </footer>
 </main>
 <script src="model.js?v=1"></script>
-<script src="plaat.js?v=1"></script>
+<script src="../stijl/plaat.js?v=1"></script>
 <script src="huis.js?v=2"></script>
 <script src="binnenkant.js?v=2"></script>
 <script src="spel.js?v=2"></script>

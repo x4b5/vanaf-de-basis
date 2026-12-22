@@ -29,9 +29,8 @@ lijstje `SPOREN` in `ontwikkelingen.js` aan.
 De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
 van de schuiven staan in `index.html`.
 
-De stijl van `thuisbatterij/` staat los van het onderwerp: `plaat.css` heeft het papier, de letters en de accentkleur, `plaat.js` de
-arceringen en de genummerde labels. Een ander onderwerp hoeft alleen `--accent` en `--accent-licht` om te zetten. De foto's worden
-in de browser in één kleur getoond; de bestanden zelf zijn in kleur.
+De gedeelde stijl staat in `stijl/`: papier, letters, accentkleur per onderwerp, arceringen en genummerde labels. De tekenregels staan in
+`stijl/README.md`. `thuisbatterij/` gebruikt hem al; de andere pagina's volgen.
 
 De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen, prijzen en mogelijkheden van Claude veranderen
 snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorden van de kaart en de prijzen per model staan in

@@ -1,5 +1,6 @@
 /* De tekenstijl: fijne lijnen, arcering en genummerde labels, zoals in een oude encyclopedie.
-   Staat los van het onderwerp. De kleuren komen uit plaat.css: papier, inkt en één accent. */
+   Staat los van het onderwerp. De kleuren komen uit plaat.css: papier, inkt en één accent.
+   Laad dit bestand vóór het script dat tekent. */
 (function () {
   'use strict';
   const tegel = (id, b, h, lijnen, draai = 0, grond = 'var(--papier)') =>

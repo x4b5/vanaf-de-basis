@@ -1,15 +1,7 @@
-/* Alleen wat bij de thuisbatterij hoort. De stijl zelf staat in plaat.css. */
-.kolom { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
-.kop { padding: 24px 0 0; }
-.terug { font-size: 1.0625rem; text-decoration: none; } .terug:hover { text-decoration: underline; }
-.opening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; align-items: end; margin: 36px 0 30px; }
-.lede { font-size: 1.25rem; line-height: 1.45; max-width: 34em; }
-
+/* Alleen wat bij de thuisbatterij hoort. De stijl zelf staat in ../stijl/plaat.css. */
 .dagen { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 #speel { margin-left: auto; background: var(--accent); border-color: var(--accent); color: var(--op-accent); }
-.plaat { border: 1px solid var(--inkt); outline: 3px solid var(--inkt); outline-offset: 4px; margin: 7px; }
 #huis { height: auto; }
-.plaat figcaption { padding: 6px 12px; border-top: 1px solid var(--inkt); }
 /* elke stroom heeft een eigen streep; hij loopt in de richting waarin de stroom gaat */
 .baan { fill: none; stroke: var(--papier); stroke-width: 15; stroke-linejoin: round; }
 .stroom { --dik: 7; fill: none; stroke: var(--inkt); stroke-width: var(--dik); stroke-linejoin: round; animation: loop .9s linear infinite; }
@@ -29,16 +21,7 @@
 .schuiven { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 10px; }
 .lees { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 48px; min-height: 5.5em; padding-top: 4px; }
 
-/* links de titel, rechts de tekst */
-main > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 56px; align-content: start; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--inkt); }
-main > section > * { grid-column: 2; margin-top: 16px; max-width: 44rem; }
-main > section > h2, main > section > .kant { grid-column: 1; grid-row: 1 / span 30; margin-top: 0; }
-main > section > h2 + *, main > section > .kant + * { margin-top: 2px; }
 .lab > h2 + p { margin-top: 10px !important; }
-main ul, main ol { padding-left: 1.2em; display: grid; gap: 10px; }
-main li::marker { color: var(--accent); font-family: var(--titel); font-weight: 700; }
-.kant .foto { margin-top: 24px; }
-
 .kwh { width: 100%; border-collapse: collapse; }
 .kwh caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
 .kwh td { width: 5.2em; padding: 8px 16px 8px 0; font: 400 1.875rem/1.1 var(--titel); white-space: nowrap; vertical-align: baseline; }
@@ -47,11 +30,6 @@ main li::marker { color: var(--accent); font-family: var(--titel); font-weight: 
 .kwh .uitkomst { border-top: 2px solid var(--inkt); } .kwh .uitkomst td { color: var(--accent); font-weight: 700; } .kwh .uitkomst th { font-weight: 700; }
 
 /* de opengewerkte batterij over de volle breedte */
-main > .breed { grid-template-columns: minmax(0, 1fr); }
-main > .breed > *, main > .breed > h2 { grid-column: 1; grid-row: auto; }
-main > .breed > h2 + * { margin-top: 12px; }
-main > .breed > svg, main > .breed > input, main > .breed > label, main > .breed > .foto, main > .breed > .onderschrift, main > .breed > #delen { max-width: none; }
-main > .breed > h3 { margin-top: 48px; }
 #lagen { height: auto; max-height: 82vh; }
 .laag { --laagvlak: var(--papier); cursor: pointer; } .laag.aan { --laagvlak: var(--accent-licht); }
 .laag:hover { --laagvlak: var(--papier-diep); } .laag.aan:hover { --laagvlak: var(--accent-licht); }
@@ -105,25 +83,15 @@ main > section > .spel { display: flex; flex-direction: column; gap: 12px; max-w
 .stand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; } .stand b { font: 700 1.375rem/1.2 var(--titel); }
 #spel-tekst { font-weight: 700; min-height: 3em; } .sleutel { font-size: 1.0625rem; color: var(--zacht); }
 
-details { border-top: 1px solid var(--lijn); padding: 12px 0; margin-top: 0 !important; }
 .lab details { margin-top: 12px !important; }
-summary { cursor: pointer; font-weight: 700; } summary::marker { color: var(--accent); }
-details p { margin-top: 8px; }
-footer { margin: 72px 0 48px; padding-top: 24px; border-top: 1px solid var(--inkt); display: grid; gap: 10px; } footer p { max-width: 52rem; }
 
 @media (max-width: 860px) {
-  .opening { grid-template-columns: minmax(0, 1fr); margin: 24px 0 22px; }
-  main > section, .lab { grid-template-columns: minmax(0, 1fr) !important; margin-top: 52px; }
-  main > section > *, .lab > * { grid-column: 1 !important; }
-  main > section > h2, main > section > .kant { grid-row: auto !important; margin-bottom: 12px; }
+  .lab { grid-template-columns: minmax(0, 1fr) !important; } .lab > * { grid-column: 1 !important; }
 }
 @media (max-width: 700px) {
   .schuiven, .lees { grid-template-columns: minmax(0, 1fr); }
   .lees { min-height: 9.5em; }
   #speel { margin-left: 0; }
-  .plaat { margin-inline: -16px; border-inline: 0; outline: 0; }
-  .plaat figcaption { padding-inline: 16px; }
-  #verklaring, #delen { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; } #verklaring button, #delen button { text-align: left; }
   #cijfer-tekst { min-height: 4.5em; }
   #lagen, #cel { width: calc(100% + 24px); margin-inline: -12px; }
   .foto.staand img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; }
