@@ -31,12 +31,13 @@
     const alle = maak('a', '', '← Alle onderwerpen'), inhoud = maak('a', '', 'Inhoud');
     alle.href = '../'; inhoud.href = '#start';
     nav.append(alle, inhoud);
-    kop.prepend(nav, maak('p', 'nr', 'Hoofdstuk ' + (i + 1) + ' van ' + ids.length));
+    kop.prepend(nav);
+    b.querySelector('h1').before(maak('p', 'hoofdnr', 'Hoofdstuk ' + (i + 1) + ' van ' + ids.length));
 
-    const verg = b.querySelector('.vergelijk');
-    const vak = maak('div', 'vergelijkvak');
-    verg.before(vak);
-    vak.append(window.PLAATJE(b.id), verg);
+    // de plaat naast de titel: het voorwerp uit de vergelijking
+    const plaat = maak('figure', 'plaat');
+    plaat.append(window.PLAATJE(b.id), maak('figcaption', '', window.BIJSCHRIFT[b.id]));
+    b.querySelector('.opening').append(plaat);
 
     const toets = b.querySelector('.toets');
     toets.append(maak('h2', '', 'Overhoor jezelf'));
@@ -64,9 +65,9 @@
     const verder = maak('nav', 'verder');
     verder.setAttribute('aria-label', 'Hoofdstukken');
     const link = (naar, tekst, klas) => { const a = maak('a', klas, tekst); a.href = '#' + naar; verder.append(a); };
-    if (i) link(ids[i - 1], '← ' + hoofdstukken[i - 1].dataset.naam, 'knop licht'); else link('start', '← Inhoud', 'knop licht');
-    if (i < ids.length - 1) link(ids[i + 1], 'Verder: ' + hoofdstukken[i + 1].dataset.naam + ' →', 'knop'); else link('start', 'Terug naar de inhoud', 'knop');
-    b.querySelector(':scope > .kolom').append(verder);
+    if (i) link(ids[i - 1], '← ' + hoofdstukken[i - 1].dataset.naam, 'knop'); else link('start', '← Inhoud', 'knop');
+    if (i < ids.length - 1) link(ids[i + 1], 'Verder: ' + hoofdstukken[i + 1].dataset.naam + ' →', 'knop hoofd'); else link('start', 'Terug naar de inhoud', 'knop hoofd');
+    b.querySelector('main').append(verder);
   });
 
   function toonVoortgang() {
