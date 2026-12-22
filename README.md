@@ -9,7 +9,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
 - Thuisbatterij: één pagina, staat in deze repo in `thuisbatterij/`
-- AI toepassen: één pagina over skills, hooks, agents en subagents, staat in deze repo in `ai-toepassen/`
+- Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
 - Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een site met twintig hoofdstukken, staat in deze repo in `digitale-veiligheid/`
@@ -29,8 +29,9 @@ lijstje `SPOREN` in `ontwikkelingen.js` aan.
 De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
 van de schuiven staan in `index.html`.
 
-De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen en mogelijkheden van zulke programma's veranderen
-snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De foto's in
+De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen, prijzen en mogelijkheden van Claude veranderen
+snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorden van de kaart en de prijzen per model staan in
+`vakmanschap.js`, de werkplek in de kop staat in `ai-toepassen.js`. De foto's in
 `ai-toepassen/beeld/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto en moeten daar blijven staan.
 
 In `computerscience/` staan alle teksten in `index.html`. `toets.js` heeft de vragen, `proefjes.js` de proefjes, `doorsnede.js` de
