@@ -21,3 +21,5 @@ de nieuwe tekst met de oude, bewaarde opmaak.
 
 De cijfers en datums in `ontwikkelingen/` zijn van december 2026. Verschuift er een, pas dan de tekst in `index.html` én het
 lijstje `SPOREN` in `ontwikkelingen.js` aan.
+
+De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
