@@ -40,7 +40,7 @@
       `<path class="as" d="M${l} ${onder}H${r}"/>` +
       `<path class="nu" d="M${x(uur + 0.5)} ${boven - 8}V${onder}"/>` +
       `<rect x="${l}" y="4" width="22" height="15" class="zon"/><text x="${l + 29}" y="17">zonnestroom</text>` +
-      `<path class="gebruik" d="M${l + 130} 12h22"/><text x="${l + 159}" y="17">verbruik van het huis</text>` +
+      `<path class="gebruik" d="M${l + 150} 12h22"/><text x="${l + 179}" y="17">verbruik van het huis</text>` +
       [0, 6, 12, 18, 24].map(u => `<text x="${x(u)}" y="${h - 8}" text-anchor="${u === 0 ? 'start' : u === 24 ? 'end' : 'middle'}">${u} uur</text>`).join('');
   }
 
@@ -111,7 +111,7 @@
       `<path class="nul" d="M${l} ${y(0)}H${r}"/><text class="vet" x="${l}" y="${y(0) - 8}">terugverdiend</text>` +
       `<path class="stand" d="M${x(0)} ${y(-aanschaf)}L${x(EIND)} ${y(perJaar * EIND - aanschaf)}"/>` +
       (terug <= EIND ? `<circle class="punt" cx="${x(terug)}" cy="${y(0)}" r="7"/>` : '') +
-      [0, 5, 10, 15, 20, 25].map(j => `<text x="${x(j)}" y="${h - 8}" text-anchor="${j === 0 ? 'start' : j === EIND ? 'end' : 'middle'}">${j === 0 ? 'nu' : j + ' jaar'}</text>`).join('');
+      [0, 5, 10, 15, 20, 25].map(j => `<text x="${x(j)}" y="${h - 8}" text-anchor="${j === 0 ? 'start' : j === EIND ? 'end' : 'middle'}">${j === 0 ? 'nu' : w < 500 && j < EIND ? j : j + ' jaar'}</text>`).join('');
   }
 
   function toonSom() {
