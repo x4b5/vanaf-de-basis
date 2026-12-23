@@ -14,7 +14,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Digitale veiligheid: een site met twintig hoofdstukken, staat in deze repo in `digitale-veiligheid/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
-accentkleur in `stijl/plaat.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
+kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
 Hoort een onderwerp bij een bestaand thema, zoals energie, dan krijgt het geen eigen deur maar een plek op de themapagina.
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
@@ -36,9 +36,8 @@ De drie pagina's over energie rekenen met dezelfde stroomprijzen: 30 cent kopen 
 (8 min 5 kosten). Verandert dat, pas dan `energie/index.html`, `saldering/index.html`, `saldering/dagspel.js` en `thuisbatterij/index.html`
 samen aan. `energie/` gebruikt ook het rekenmodel uit `thuisbatterij/model.js`.
 
-De gedeelde stijl staat in `stijl/`: papier, letters, accentkleur per onderwerp, arceringen en genummerde labels. De tekenregels staan in
-`stijl/README.md`. De voorpagina en
-`thuisbatterij/` gebruiken hem al; de andere pagina's volgen.
+Elk thema heeft een eigen gezicht: eigen kleuren, letter en tekenstijl. Welke dat zijn en hoe je tekent staat in `stijl/README.md`.
+De voorpagina, `thuisbatterij/` en `git/` zijn de voorbeelden; de andere pagina's volgen.
 
 De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen, prijzen en mogelijkheden van Claude veranderen
 snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorden van de kaart en de prijzen per model staan in
