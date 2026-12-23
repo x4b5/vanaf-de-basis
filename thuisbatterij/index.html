@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-onderwerp="thuisbatterij">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,15 +8,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="thuisbatterij.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=1">
+<link rel="stylesheet" href="thuisbatterij.css?v=2">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
-    <h1>Een regenton voor zonnestroom</h1>
-    <p class="lede">Je panelen maken stroom als de zon schijnt. Jij hebt hem vooral 's avonds nodig. Een thuisbatterij vangt op wat je overdag over hebt, zoals een regenton regen opvangt voor een droge dag. Hier zie je zo'n huis opengewerkt. Kies een dag en laat hem lopen.</p>
+    <div class="opening"><h1>Een regenton voor zonnestroom</h1>
+    <p class="lede">Je panelen maken stroom als de zon schijnt. Jij hebt hem vooral 's avonds nodig. Een thuisbatterij vangt op wat je overdag over hebt, zoals een regenton regen opvangt voor een droge dag. Hier zie je zo'n huis opengewerkt. Kies een dag en laat hem lopen.</p></div>
 
     <div class="dagen" role="group" aria-label="Kies een dag">
       <button type="button" data-dag="juni" aria-pressed="true">Zonnig in juni</button>
@@ -25,9 +26,11 @@
       <button type="button" data-dag="december" aria-pressed="false">December</button>
       <button type="button" id="speel">Speel de dag af</button>
     </div>
-    <svg id="huis" viewBox="0 0 760 440" role="img" aria-label="Opengewerkt huis met zonnepanelen op het dak, kamers met apparaten, een batterij in de schuur en een stroommast. Bewegende lijnen laten zien waar de stroom heen gaat. Onder de schuiven staat hetzelfde in woorden."></svg>
-    <ul class="kleuren"><li class="geel">zonnestroom</li><li class="groen">batterij</li><li class="rood">gekocht van het net</li><li class="donker">naar het huis</li><li class="geen">getallen in kWh per uur</li></ul>
-      <svg id="dag" role="img" aria-label="Grafiek van een dag: hoeveel stroom de zonnepanelen maken en hoeveel het huis gebruikt. Onder de schuiven staat per uur wat er gebeurt."></svg>
+    <figure class="plaat"><svg id="huis" viewBox="0 0 1180 590" role="img" aria-label="Opengewerkt huis met zonnepanelen op het dak, kamers met apparaten, een batterij in de schuur en een stroommast. Bewegende lijnen laten zien waar de stroom heen gaat. Onder de schuiven staat hetzelfde in woorden."></svg>
+    <figcaption>Klik op een cijfer. De getallen zijn kWh per uur, bij de batterij kWh.</figcaption></figure>
+    <div class="verklaring"><div id="verklaring" class="cijferlijst" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></div>
+    <ul class="kleuren"><li><svg viewBox="0 0 44 12"><path class="stroom zon" d="M4 6H40"/></svg>zonnestroom</li><li><svg viewBox="0 0 44 12"><path class="stroom accu" d="M2 6H42"/></svg>batterij</li><li><svg viewBox="0 0 44 12"><path class="stroom net" d="M2 6H42"/></svg>gekocht van het net</li><li><svg viewBox="0 0 44 12"><path class="stroom huis" d="M2 6H42"/></svg>naar het huis</li></ul>
+    <svg id="dag" role="img" aria-label="Grafiek van een dag: hoeveel stroom de zonnepanelen maken en hoeveel het huis gebruikt. Onder de schuiven staat per uur wat er gebeurt."></svg>
     <div class="schuiven">
       <div><label for="uur">Het is <output id="o-uur" for="uur"></output></label>
       <input type="range" id="uur" min="0" max="23" step="1" value="8"></div>
@@ -40,8 +43,8 @@
 
 <main class="kolom">
   <section id="ton-uitleg">
-    <h2>Wat je net zag</h2>
-    <figure class="foto staand"><img src="regenton.jpg" width="960" height="1280" alt="Een rode regenton op een gemetselde voet. Een slang loopt van de regenpijp naar de ton, onderaan zit een kraan." loading="lazy"><figcaption>Zelfde idee, ander spul: de regenpijp is je dak, de ton is de batterij, de kraan is je stopcontact. Foto: <a href="https://commons.wikimedia.org/wiki/File:Red_rain_barrel.jpg">Cornellrockey</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    <div class="kant"><h2>Wat je net zag</h2>
+    <figure class="foto staand"><img src="regenton.jpg" width="960" height="1280" alt="Een regenton op een gemetselde voet. Een slang loopt van de regenpijp naar de ton, onderaan zit een kraan." loading="lazy"><figcaption>Zelfde idee, ander spul: de regenpijp is je dak, de ton is de batterij, de kraan is je stopcontact. Foto: <a href="https://commons.wikimedia.org/wiki/File:Red_rain_barrel.jpg">Cornellrockey</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
     <p>Een regenton heeft drie beperkingen, en een thuisbatterij heeft ze ook.</p>
     <ul>
       <li><b>In de zomer loopt hij over.</b> Op een zonnige dag in juni is hij halverwege de ochtend al vol. De rest gaat alsnog naar het stroomnet.</li>
@@ -52,25 +55,25 @@
     <p class="bij">Eén kWh (kilowattuur) is genoeg om ongeveer een uur te stofzuigen. Het voorbeeldhuis maakt 3.500 kWh per jaar met zo'n tien panelen en gebruikt er 3.000.</p>
   </section>
 
-  <section id="binnenkant" class="donkerband" aria-labelledby="binnen-kop">
+  <section id="binnenkant" class="breed" aria-labelledby="binnen-kop">
     <h2 id="binnen-kop">Wat zit erin?</h2>
     <p>Van buiten is het een witte kast. Trek hem uit elkaar en klik op een laag.</p>
-    <svg id="lagen" viewBox="0 0 760 440" role="img" aria-label="Opengewerkte thuisbatterij in vijf lagen: kap, bewaker, cellen, omvormer en achterplaat. De knoppen eronder geven bij elke laag uitleg."></svg>
+    <svg id="lagen" viewBox="0 18 760 402" role="img" aria-label="Opengewerkte thuisbatterij in vijf lagen: kap, bewaker, cellen, omvormer en achterplaat. De knoppen eronder geven bij elke laag uitleg."></svg>
     <label for="open">Trek hem uit elkaar <output id="o-open" for="open"></output></label>
     <input type="range" id="open" min="0" max="100" value="100">
-    <div id="delen" role="group" aria-label="Kies een onderdeel"></div>
+    <div id="delen" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
     <div class="uitleg" aria-live="polite"><h3 id="deel-naam"></h3><p id="deel-tekst"></p></div>
     <h3>En in één zo'n cel?</h3>
     <p>Daar wordt geen stroom gemaakt. Er verhuist lithium. Laad de cel en maak hem weer leeg.</p>
-    <svg id="cel" viewBox="0 0 736 280" role="img" aria-label="Doorsnede van een batterijcel. Links grafiet, rechts ijzerfosfaat, daartussen vloeistof met een scheidingswand. Bolletjes lithium verhuizen als je de schuif beweegt."></svg>
+    <svg id="cel" viewBox="20 -14 696 282" role="img" aria-label="Doorsnede van een batterijcel. Links grafiet, rechts ijzerfosfaat, daartussen vloeistof met een scheidingswand. Bolletjes lithium verhuizen als je de schuif beweegt."></svg>
     <div class="onderschrift"><span>grafiet (min)</span><span>vloeistof</span><span>ijzerfosfaat (plus)</span></div>
     <label for="lading">De cel is <output id="o-lading" for="lading"></output></label>
     <input type="range" id="lading" min="0" max="100" step="5" value="50">
     <p id="cel-tekst" aria-live="polite"></p>
     <p class="bij">Vereenvoudigde tekening, niet op schaal. De indeling verschilt per merk. De meeste thuisbatterijen gebruiken lithium met ijzerfosfaat, afgekort LFP.</p>
     <h3>Herken jij hem in het echt?</h3>
-    <figure class="foto"><div class="prik"><img src="installatie.jpg" width="1280" height="806" alt="Een muur in een kelder met twee rode kasten, een witte kast, een grijze kast met schakelaars en een stapel van witte blokken op de vloer." loading="lazy"><div id="stippen"></div></div>
-    <figcaption>Techniekruimte van een huis met zonnepanelen. Foto: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    <figure class="foto"><div class="prik"><img src="installatie.jpg" width="1280" height="806" alt="Een muur in een kelder met twee grote kasten, een witte kast, een grijze kast met schakelaars en een stapel van witte blokken op de vloer." loading="lazy"><div id="stippen"></div></div>
+    <figcaption>Techniekruimte van een huis met zonnepanelen. Foto: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en in één kleur getoond.</figcaption></figure>
     <p id="foto-tekst" aria-live="polite">Welk nummer is de batterij? Klik op een cijfer.</p>
   </section>
 
@@ -113,7 +116,7 @@
       <p class="groot"><span>Terugverdiend na</span><b id="terug"></b></p>
     </div>
     <p id="oordeel" aria-live="polite"></p>
-    <svg id="jaren" role="img" aria-label="Lijn die laat zien hoe je geld in de loop van 25 jaar terugkomt. Een gekleurde strook tussen 10 en 15 jaar geeft aan wanneer de batterij op is."></svg>
+    <svg id="jaren" role="img" aria-label="Lijn die laat zien hoe je geld in de loop van 25 jaar terugkomt. Een gearceerde strook tussen 10 en 15 jaar geeft aan wanneer de batterij op is."></svg>
     <p><b>Opdracht.</b> Zet de batterij van 5 op 10 kWh. De prijs verdubbelt. Verdubbelt de besparing ook?</p>
     <details><summary>Wat je zou moeten zien</summary><p>Nee. De tweede 5 kWh voegt weinig toe, want die raakt alleen op zonnige dagen vol. Een te grote ton staat meestal halfleeg, maar je hebt hem wel helemaal betaald. Kijk dus hoeveel stroom je op een avond en nacht gebruikt, en kies niet groter dan dat.</p></details>
     <p class="bij">Een schatting met een nagemaakt jaar en vaste prijzen. Een batterij wordt met de jaren iets kleiner. Dat telt hier niet mee, net als rente en reparaties.</p>
@@ -161,8 +164,8 @@
   </section>
 
   <section id="eerst">
-    <h2>Begin met wat niets kost</h2>
-    <figure class="foto"><img src="dak.jpg" width="1200" height="795" alt="Een Nederlands rijtjeshuis met blauwe zonnepanelen tussen de dakramen." loading="lazy"><figcaption>Een Nederlands dak. Foto: <a href="https://commons.wikimedia.org/wiki/File:Solar_panel_on_a_roof_The_Netherlands_2.JPG">Steven Lek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    <div class="kant"><h2>Begin met wat niets kost</h2>
+    <figure class="foto"><img src="dak.jpg" width="1200" height="795" alt="Een Nederlands rijtjeshuis met blauwe zonnepanelen tussen de dakramen." loading="lazy"><figcaption>Een Nederlands dak. Foto: <a href="https://commons.wikimedia.org/wiki/File:Solar_panel_on_a_roof_The_Netherlands_2.JPG">Steven Lek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
     <p>De goedkoopste batterij is geen batterij. Elke kWh die je gebruikt terwijl de zon schijnt, hoef je niet te bewaren.</p>
     <ol>
       <li><b>Was en vaat overdag.</b> Je gebruikt dan ongeveer 35 procent van je zonnestroom zelf in plaats van 30.</li>
@@ -187,9 +190,11 @@
   </footer>
 </main>
 <script src="model.js?v=1"></script>
-<script src="huis.js?v=1"></script>
-<script src="binnenkant.js?v=1"></script>
-<script src="spel.js?v=1"></script>
-<script src="thuisbatterij.js?v=1"></script>
+<script src="../stijl/plaat.js?v=1"></script>
+<script src="../stijl/huisraad.js?v=1"></script>
+<script src="huis.js?v=2"></script>
+<script src="binnenkant.js?v=2"></script>
+<script src="spel.js?v=2"></script>
+<script src="thuisbatterij.js?v=2"></script>
 </body>
 </html>

@@ -13,25 +13,31 @@
 
   // Een vlak dat schuin naar rechts wegloopt. (u, v) ligt op het vlak, d is de diepte.
   const P = (u, v, d = 0) => [u * 0.8 + d, 78 + v + u * 0.3 - d * 0.2];
-  const vlak = (pts, attr) => `<path d="M${pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}Z" ${attr}/>`;
-  function blok(u, v, b, h, dik, d, voor, boven, zij, lijn = '#06302f') {
-    const s = `stroke="${lijn}" stroke-width="1.6" stroke-linejoin="round"`;
-    return vlak([P(u + b, v, d), P(u + b, v, d + dik), P(u + b, v + h, d + dik), P(u + b, v + h, d)], `fill="${zij}" ${s}`) +
-      vlak([P(u, v, d), P(u, v, d + dik), P(u + b, v, d + dik), P(u + b, v, d)], `fill="${boven}" ${s}`) +
-      vlak([P(u, v, d), P(u + b, v, d), P(u + b, v + h, d), P(u, v + h, d)], `fill="${voor}" ${s}`);
+  const PAPIER = 'var(--papier)', LICHT = 'url(#ets-licht)', HALF = 'url(#ets-half)', DIEP = 'url(#ets-diep)', VLAK = 'var(--laagvlak)';
+  const vlak = (pts, vul, dik = 1.4) => `<path d="M${pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}Z" fill="${vul}" stroke="var(--inkt)" stroke-width="${dik}" stroke-linejoin="round"/>`;
+  function blok(u, v, b, h, dik, d, voor = VLAK, boven = PAPIER, zij = HALF, lijn = 1.4) {
+    return vlak([P(u + b, v, d), P(u + b, v, d + dik), P(u + b, v + h, d + dik), P(u + b, v + h, d)], zij, lijn) +
+      vlak([P(u, v, d), P(u, v, d + dik), P(u + b, v, d + dik), P(u + b, v, d)], boven, lijn) +
+      vlak([P(u, v, d), P(u + b, v, d), P(u + b, v + h, d), P(u, v + h, d)], voor, lijn);
   }
-  const punt = (u, v, r, k) => { const [x, y] = P(u, v); return `<ellipse cx="${x}" cy="${y}" rx="${r * 0.8}" ry="${r}" fill="${k}"/>`; };
+  const punt = (u, v, r, vul = PAPIER) => { const [x, y] = P(u, v); return `<ellipse cx="${x}" cy="${y}" rx="${r * 0.8}" ry="${r}" fill="${vul}" stroke="var(--inkt)" stroke-width="1.3"/>`; };
+  const lijn = (pts, dik = 1) => `<path d="M${pts.map(([u, v]) => P(u, v).map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="var(--inkt)" stroke-width="${dik}" stroke-linecap="round"/>`;
+  const reeks = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
   const LAGEN = [
-    () => blok(0, 0, 200, 240, 10, 0, '#f4fbfa', '#ffffff', '#c3d6d3') + blok(84, 200, 32, 5, 1, -1, '#0f8a80', '#0f8a80', '#0f8a80', 'none'),
-    () => blok(10, 14, 180, 212, 5, 0, '#176b4a', '#2c8f66', '#0f4a33') +
-      blok(26, 34, 56, 44, 6, -6, '#22282b', '#444c50', '#111') + blok(104, 34, 66, 26, 6, -6, '#22282b', '#444c50', '#111') +
-      [0, 1, 2, 3, 4].map(i => blok(106 + i * 13, 76, 7, 18, 5, -5, '#d6a63c', '#f0cf7d', '#94701f')).join('') +
-      blok(28, 156, 60, 46, 14, -14, '#d95f35', '#f08a62', '#9a3d1d') + blok(112, 150, 52, 52, 10, -10, '#d9dfe0', '#fff', '#a5b0b2') +
-      [[34, 104, 60], [34, 116, 84], [34, 128, 50]].map(([u, v, b]) => vlak([P(u, v), P(u + b, v), P(u + b, v + 3), P(u, v + 3)], 'fill="#8fe0b8"')).join(''),
-    () => { let s = ''; for (let r = 3; r >= 0; r--) for (let k = 0; k < 4; k++) s += blok(6 + k * 48, 8 + r * 57, 44, 53, 46, 0, '#2aa79b', '#9fe9df', '#12695f') + blok(12 + k * 48, 14 + r * 57, 12, 5, 2, -2, '#d6a63c', '#f0cf7d', '#94701f') + blok(32 + k * 48, 14 + r * 57, 12, 5, 2, -2, '#444c50', '#777', '#222'); return s; },
-    () => { let s = blok(10, 20, 180, 200, 12, 0, '#8c9a9d', '#c7d1d3', '#5d6a6d'); for (let i = 0; i < 12; i++) s += blok(18 + i * 14, 28, 5, 120, 12, -12, '#aebabd', '#e2e9ea', '#6d7a7d'); return s + blok(26, 162, 70, 44, 14, -14, '#c2542b', '#e8835c', '#87330f') + blok(116, 162, 54, 44, 8, -8, '#22282b', '#444', '#111'); },
-    () => blok(0, 0, 200, 240, 8, 0, '#d2dedc', '#eef5f4', '#9db0ad') + [[20, 20], [170, 20], [20, 214], [170, 214]].map(([u, v]) => punt(u + 5, v + 3, 6, '#4d6463')).join('')
+    () => blok(0, 0, 200, 240, 12, 0) + lijn([[8, 8], [192, 8], [192, 232], [8, 232], [8, 8]], 0.8) + blok(76, 200, 48, 6, 2, -2, 'var(--accent)') +
+      reeks(7, i => lijn([[70, 26 + i * 5], [130, 26 + i * 5]], 1.6)) + [[14, 14], [186, 14], [14, 226], [186, 226]].map(([u, v]) => punt(u, v, 3)).join(''),
+    () => blok(10, 14, 180, 212, 5, 0) +
+      reeks(6, i => lijn([[30 + i * 9, 80], [30 + i * 9, 96 + i * 5], [104 + i * 6, 96 + i * 5], [104 + i * 6, 146]], 0.9)) +
+      blok(26, 34, 56, 44, 8, -8, DIEP) + reeks(6, i => lijn([[30 + i * 9, 79], [30 + i * 9, 86]], 2)) + blok(104, 34, 66, 26, 8, -8, HALF) +
+      reeks(5, i => blok(106 + i * 13, 72, 8, 20, 6, -6, LICHT)) +
+      blok(28, 156, 60, 46, 14, -14, LICHT) + lijn([[38, 160], [38, 186]], 2.4) + lijn([[60, 160], [60, 186]], 2.4) +
+      blok(112, 150, 52, 52, 12, -12, 'url(#ets-vlak)') + [[18, 22], [182, 22], [18, 218], [182, 218]].map(([u, v]) => punt(u, v, 4)).join(''),
+    () => { let s = ''; for (let r = 3; r >= 0; r--) for (let k = 0; k < 4; k++) { const u = 6 + k * 48, v = 8 + r * 57; s += blok(u, v, 44, 53, 46, 0, 'url(#ets-accent)', PAPIER, 'url(#ets-accent-diep)') + blok(u + 6, v + 8, 11, 6, 3, -3, PAPIER) + blok(u + 26, v + 8, 11, 6, 3, -3, DIEP) + vlak([P(u + 7, v + 24), P(u + 37, v + 24), P(u + 37, v + 44), P(u + 7, v + 44)], PAPIER, 0.9) + lijn([[u + 12, v + 31], [u + 32, v + 31]], 0.8) + lijn([[u + 12, v + 37], [u + 26, v + 37]], 0.8); } return s; },
+    () => blok(10, 20, 180, 200, 12, 0) + reeks(12, i => blok(18 + i * 14, 28, 5, 120, 14, -14, PAPIER, PAPIER, HALF, 1)) +
+      blok(26, 162, 70, 44, 14, -14, LICHT) + lijn([[34, 178], [42, 168], [52, 178], [62, 188], [72, 178]], 2) + blok(116, 162, 54, 44, 8, -8, DIEP) + punt(128, 214, 4) + punt(144, 214, 4) + punt(160, 214, 4),
+    () => blok(0, 0, 200, 240, 8, 0) + blok(24, 60, 152, 12, 6, -6, LICHT) + blok(24, 168, 152, 12, 6, -6, LICHT) + reeks(3, i => punt(50 + i * 50, 66, 4, DIEP) + punt(50 + i * 50, 174, 4, DIEP)) +
+      [[20, 20], [180, 20], [20, 220], [180, 220]].map(([u, v]) => punt(u, v, 6, DIEP)).join('')
   ];
 
   function teken() {
@@ -42,9 +48,9 @@
     let uit = '';
     for (let i = 4; i >= 0; i--) {
       const d = dicht[i] + (ver[i] - dicht[i]) * t;
-      const [mx, my] = P(100, -14);
+      const [mx, my] = P(100, [0, 14, 8, 20, 0][i], i === 2 ? 22 : 3);
       uit += `<g class="laag${i === gekozen ? ' aan' : ''}" data-deel="${i}" transform="translate(${(x0 + d).toFixed(1)} ${(44 - d * 0.06 - 8 * t).toFixed(1)})">${LAGEN[i]()}` +
-        (t > 0.45 ? `<g class="nummer"><circle cx="${mx + 14}" cy="${my - r - 6}" r="${r}"/><text x="${mx + 14}" y="${my - r - 6}" dy=".36em" text-anchor="middle" style="font-size:${r * 1.15}px">${i + 1}</text></g>` : '') + '</g>';
+        (t > 0.45 ? window.Plaat.label({ x: mx + 6, y: my - r - 26, n: i + 1, naar: [mx, my], maat: r * 1.15, aan: i === gekozen }) : '') + '</g>';
     }
     svg.innerHTML = uit;
     svg.classList.toggle('open', t > 0.45);
@@ -63,12 +69,16 @@
   /* ---- Eén cel: lithium verhuist van rechts (ijzerfosfaat) naar links (grafiet) als je laadt ---- */
   const N = 24;
   const thuisL = i => [66 + (i % 6) * 34, 92 + Math.floor(i / 6) * 48], thuisR = i => [492 + (i % 6) * 34, 92 + Math.floor(i / 6) * 48];
+  const { pad, vak } = window.Plaat;
+  const zeshoek = (x, y) => `M${x} ${y}l8.5 -5l8.5 5v0l8.5 -5l8.5 5`;
   $('cel').innerHTML =
-    '<rect class="grafiet" x="40" y="60" width="230" height="200" rx="6"/>' + [0, 1, 2, 3, 4].map(i => `<path class="gl" d="M46 ${68 + i * 48}H264"/>`).join('') +
-    '<rect class="vloeistof" x="270" y="60" width="196" height="200"/><path class="scheiding" d="M368 60V260"/>' +
-    '<rect class="ijzer" x="466" y="60" width="230" height="200" rx="6"/>' + [0, 1, 2, 3, 4].map(i => `<path class="ijl" d="${Array.from({ length: 11 }, (_, k) => `${k ? 'L' : 'M'}${474 + k * 21} ${(k % 2 ? 62 : 72) + i * 47}`).join('')}"/>`).join('') +
-    '<path class="draad" d="M155 60V24H581V60"/><circle class="lampje" cx="368" cy="24" r="16"/>' +
-    Array.from({ length: N }, (_, i) => `<circle class="ion" r="9" style="transition-delay:${(i % 6) * 50}ms"/>`).join('');
+    vak(40, 60, 230, 200, 'url(#ets-half)', 2) + [0, 1, 2, 3].map(i => vak(46, 74 + i * 48, 218, 36, 'var(--papier)', 1)).join('') + pad([0, 1, 2, 3, 4].map(i => [0, 1, 2, 3, 4, 5].map(k => zeshoek(52 + k * 34, 67 + i * 47.4)).join('')).join(''), 'none', 2.4) +
+    vak(270, 60, 196, 200, 'var(--papier)', 2) + pad(Array.from({ length: 12 }, (_, i) => `M280 ${74 + i * 16}q10 -6 20 0t20 0t20 0M392 ${74 + i * 16}q10 -6 20 0t20 0t20 0`).join(''), 'none', 0.8) +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => vak(362, 62 + i * 22, 12, 15, 'url(#ets-diep)', 1.2)).join('') +
+    vak(466, 60, 230, 200, 'url(#ets-licht)', 2) + pad([0, 1, 2, 3, 4].map(i => `M${Array.from({ length: 11 }, (_, k) => `${474 + k * 21} ${(k % 2 ? 63 : 72) + i * 46.5}`).join('L')}`).join(''), 'none', 2.4) +
+    vak(28, 60, 12, 200, 'url(#ets-diep)', 1.6) + vak(696, 60, 12, 200, 'url(#ets-diep)', 1.6) +
+    pad('M34 60V24H350M386 24H702V60', 'none', 2) + '<g class="stralen"><path d="M368 -3v-7M346 5l-6 -6M390 5l6 -6M341 38l-7 5M395 38l7 5"/></g><circle class="lampje" cx="368" cy="24" r="18"/><path d="M360 30l4 -12l4 9l4 -9l4 12" fill="none" stroke="var(--inkt)" stroke-width="1.6"/>' +
+    Array.from({ length: N }, (_, i) => `<circle class="ion" r="9.5" style="transition-delay:${(i % 6) * 50}ms"/>`).join('');
   const ionen = [...document.querySelectorAll('#cel .ion')];
   let vorig = 50;
   function tekenCel() {

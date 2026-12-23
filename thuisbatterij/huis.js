@@ -1,77 +1,97 @@
-/* Tekent het opengewerkte huis bovenaan: zon, dak, kamers, batterij in de schuur en de stroom die ertussen loopt. */
+/* Tekent het opengewerkte huis bovenaan. De lucht en de stroom veranderen per uur, het huis zelf blijft staan. */
 (function () {
   'use strict';
-  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  const rgb = k => `rgb(${k.join(',')})`;
-  const NACHT = [[13, 27, 52], [35, 52, 86]], DAG = [[116, 196, 232], [205, 236, 240]], GRIJS = [[150, 170, 180], [205, 214, 216]], SCHEMER = [[72, 84, 140], [246, 170, 120]];
+  const { pad, vak, rond, doos, label } = window.Plaat;
+  const { kamer, raam, hanglamp, mast, draden, boom, lucht } = window.Huisraad;
+  const GROND = 470, H = 590;
+  const P = 'var(--papier)', LICHT = 'url(#ets-licht)', HALF = 'url(#ets-half)', DIEP = 'url(#ets-diep)', STEEN = 'url(#ets-steen)';
 
-  function lucht(uur, op, onder, grijs) {
-    const t = uur + 0.5, dag = grijs ? GRIJS : DAG;
-    const d = Math.min(t - op, onder - t); // uren sinds zonsopkomst of tot zonsondergang; negatief is nacht
-    if (d <= -1.5) return NACHT;
-    if (d <= 0) return [0, 1].map(i => mix(SCHEMER[i], NACHT[i], -d / 1.5));
-    if (d < 1.5) return [0, 1].map(i => mix(SCHEMER[i], dag[i], d / 1.5));
-    return dag;
+  // Op een telefoon staan mast, huis en schuur dichter bij elkaar, zodat alles groot genoeg blijft.
+  const RUIM = { b: 1180, mast: 130, huis: 330, schuur: 880, boom: 1100 }, SMAL = { b: 730, mast: 44, huis: 118, schuur: 580, boom: 0 };
+
+  function woning(x) {
+    let s = `<g transform="translate(${x})">`;
+    // fundering en muren in doorsnede
+    s += pad('M-8 476H18V520H28V534H-18V520H-8Z', STEEN, 1.6) + pad('M422 476H448V520H458V534H412V520H422Z', STEEN, 1.6);
+    s += pad('M220 82L440 246H0Z', P, 1.2); // zolder
+    for (let i = 0; i < 5; i++) { const a = 62 + i * 34; s += pad(`M${a} 240V${246 - a * 0.7}M${440 - a} 240V${246 - a * 0.7}`, 'none', 0.8) + pad(`M${a + 5} 240V${242 - a * 0.7}M${435 - a} 240V${242 - a * 0.7}`, 'none', 0.8); }
+    s += pad('M128 158H312V167H128Z', LICHT, 1.3);
+    s += doos(300, 212, 40, 24, 16) + pad('M320 212v24M312 218h16', 'none', 1) + doos(312, 194, 28, 18, 12, LICHT) + pad('M92 236v-24q0 -8 8 -8h30q8 0 8 8v24Z', P) + pad('M92 216h46M110 204v32M120 204v32', 'none', 1);
+    s += kamer(14, 248, 172, 102) + kamer(254, 248, 172, 102) + kamer(14, 362, 172, 102) + kamer(254, 362, 172, 102);
+    s += vak(192, 248, 56, 102, P, 1) + vak(192, 362, 56, 102, P, 1) + vak(202, 270, 36, 80, LICHT, 1.3) + pad('M208 276h24v30h-24ZM208 312h24v32h-24Z', P, 1) + rond(233, 310, 2, P, 1);
+    s += vak(0, 246, 14, 224, STEEN, 1.8) + vak(426, 246, 14, 224, STEEN, 1.8) + vak(186, 248, 6, 216, DIEP, 1) + vak(248, 248, 6, 216, DIEP, 1);
+    for (const y of [237, 350]) { s += vak(0, y, 440, 11, P, 1.8); for (let i = 0; i < 18; i++) s += vak(10 + i * 24, y + 2, 10, 7, HALF, 0.8); }
+    s += vak(-8, 464, 456, 13, 'url(#ets-zand)', 1.8);
+
+    // slaapkamer
+    s += raam(116, 270, 36, 34) + hanglamp(74, 257) + vak(43, 284, 7, 58, HALF) + doos(48, 318, 104, 20, 18) + pad('M50 318q-2 -14 10 -13h20q8 1 7 13Z', P) + pad('M88 318q6 -9 16 -8h56v20h-6v8h-66Z', P) + pad('M96 318l-4 18M108 312l-3 24M122 311v25M138 311l2 24', 'none', 0.8) + pad('M50 338v7M150 338v7', 'none', 3);
+    // badkamer: wasmachine en bad
+    s += doos(270, 296, 42, 46, 14) + rond(291, 323, 14, HALF, 1.8) + rond(291, 323, 8.5, P, 1.1) + pad('M270 305h42M275 301h12', 'none', 1) + rond(304, 301, 2, P, 1);
+    s += pad('M326 312H414Q413 338 396 339H344Q328 338 326 312Z', P, 1.6) + pad('M340 336Q330 330 329 316M398 336q9 -6 11 -20M390 337q12 -6 14 -20M382 337q14 -6 17 -20', 'none', 0.8) + pad('M322 312H418', 'none', 3) + pad('M344 339l-4 7M396 339l4 7M408 312v-16q0 -6 -8 -6v5', 'none', 2) + rond(362, 280, 13, 'url(#ets-licht)', 1.6);
+    // woonkamer
+    s += hanglamp(108, 371) + vak(60, 384, 38, 27, P, 2) + pad('M63 405l9 -11l7 7l6 -9l10 13', LICHT, 1) + pad('M50 428q0 -13 12 -13h68q12 0 12 13v12H50Z', LICHT) + pad('M96 415v22', 'none', 1) + pad('M42 432q0 -8 8 -8t8 8v6h76v-6q0 -8 8 -8t8 8v22H42Z', P) + pad('M58 438h76M58 445h76M134 438v14', 'none', 0.9) + pad('M48 454v5M144 454v5', 'none', 3);
+    s += pad('M164 459l-2 -13h14l-2 13Z', HALF) + pad('M169 446q-14 -14 -11 -28q10 8 11 28q-2 -22 6 -34q6 14 -6 34q2 -14 14 -18q0 12 -14 18', P, 1);
+    // keuken: fornuis en koelkast
+    s += pad('M288 372h22v12l12 12h-46l12 -12Z', P) + pad('M300 372h10v12l12 12h-12Z', HALF, 0.8) + doos(268, 424, 62, 32, 14) + vak(275, 434, 30, 17, DIEP) + pad('M275 430h30', 'none', 2) + rond(314, 432, 2.4) + rond(322, 432, 2.4) + pad('M282 415h24v-10h-24ZM306 407h13', HALF, 1.4) + pad('M284 401q3 -5 0 -9M294 401q3 -5 0 -9', 'none', 0.8);
+    s += doos(372, 390, 36, 66, 14) + pad('M372 412h36M378 397v9M378 418v14', 'none', 1.6);
+    // meterkast
+    s += vak(203, 392, 34, 66, P, 1.8) + rond(220, 408, 10, P, 1.5) + pad('M220 408l5 -5M213 404l1 1M220 400v2M227 412h-2', 'none', 1.1) + [0, 1, 2, 3].map(i => vak(207 + i * 7, 426, 5, 10, i % 2 ? HALF : P, 0.9)).join('') + pad('M207 444h26M207 449h26', 'none', 0.8);
+
+    // dak in doorsnede: beschot, isolatie en pannen
+    s += pad('M-28 252L220 66L468 252L456 262L220 84L-16 262Z', HALF, 1.8);
+    for (let i = 0; i < 24; i++) { const a = 220 + i * 10.3, b = 66 + i * 7.73; s += pad(`M${a.toFixed(1)} ${(b - 5).toFixed(1)}l11 8.2l-3 5`, P, 1.2); }
+    s += pad('M212 62q8 -9 16 0l3 7h-22Z', P, 1.6);
+    s += vak(322, 62, 30, 78, STEEN, 1.6) + pad('M318 62h38v-7h-38Z', P, 1.6) + pad('M327 55v-9h8v9M340 55v-9h8v9', P, 1.4);
+    s += pad('M322 143l30 22v-20h-30Z', HALF, 0.1);
+    // panelen op de linkerkant
+    s += '<g transform="translate(-6 222) rotate(-36.9)">' + [0, 1, 2, 3].map(i => pad(`M${6 + i * 62} 0v10M${50 + i * 62} 0v10`, 'none', 2) + vak(i * 62, -11, 58, 12, DIEP, 1.8) + pad(`M${i * 62 + 14.5} -11v12M${i * 62 + 29} -11v12M${i * 62 + 43.5} -11v12`, 'none', 2)).join('') + '</g>';
+    // omvormer op zolder
+    s += doos(198, 176, 42, 46, 10) + pad('M204 184h30v14h-30Z', P, 1) + pad('M207 191q6 -9 12 0t12 0', 'none', 1.6) + pad('M206 206v10M212 206v10M218 206v10M224 206v10M230 206v10', 'none', 1.2);
+    return s + '</g>';
   }
 
-  const stroom = (d, klasse, kracht, terug) => kracht < 0.03 ? '' :
-    `<path class="baan" d="${d}"/><path class="stroom ${klasse}${terug ? ' terug' : ''}" d="${d}" style="stroke-width:${(4 + Math.min(kracht, 3) * 3).toFixed(1)}"/>`;
+  function schuur(x, grootte) {
+    let s = `<g transform="translate(${x})">` + pad('M-2 476H12V506H-2ZM128 476H142V506H128Z', STEEN, 1.5);
+    s += pad('M8 330L70 296L132 330V464H8Z', P, 1.4);
+    for (let i = 1; i < 9; i++) s += pad(`M${8 + i * 13.8} ${330 - Math.min(i, 9 - i) * 7.2}V452`, 'none', 0.7);
+    s += pad('M0 464L16 450H124L140 464Z', LICHT, 1) + vak(0, 328, 9, 136, HALF, 1.6) + vak(131, 328, 9, 136, HALF, 1.6) + vak(-4, 464, 148, 13, 'url(#ets-zand)', 1.8);
+    s += pad('M-18 332L70 282L158 332L152 340L70 294L-12 340Z', HALF, 1.7) + pad('M18 350v78M13 350h10M13 350v-12M18 350v-12M23 350v-12', 'none', 1.8);
+    if (grootte) s += doos(38, 358, 62, 92, 16) + vak(43, 364, 52, 80, P, 1.1) + pad('M44 450v5M94 450v5', 'none', 4);
+    return s + '</g>';
+  }
 
-  /* q: het uur uit het model; schaal: hoeveel schermpixels één tekeneenheid is, zodat letters overal leesbaar blijven */
-  window.tekenHuis = function (svg, { q, uur, grootte, op, onder, grijs, schaal }) {
-    const [boven, laag] = lucht(uur, op, onder, grijs);
-    const t = (uur + 0.5 - op) / (onder - op), isDag = t > 0 && t < 1, donker = !isDag;
-    const zx = 60 + t * 640, zy = 170 - Math.sin(Math.PI * t) * 125;
-    const fs = Math.max(15, 14 / schaal), deel = grootte ? q.vol / grootte : 0;
-    const licht = donker || t > 0.93 || t < 0.07 ? '#ffe39a' : '#f6efe2';
+  const stroom = (d, soort, kracht) => kracht < 0.03 ? '' : `<path class="baan" d="${d}"/><path class="stroom ${soort}" d="${d}" style="--dik:${(4 + Math.min(kracht, 3) * 2).toFixed(1)}"/>`;
+  let vast = '';
+
+  /* q: het uur uit het model; gekozen: welk cijfer is aangeklikt */
+  window.tekenHuis = function (svg, { q, uur, grootte, op, onder, grijs, winter, gekozen }) {
+    const breed = svg.clientWidth, S = breed > 700 ? RUIM : SMAL, schaal = breed / S.b;
+    const sleutel = [S.b, winter, !!grootte].join();
+    if (vast !== sleutel) {
+      vast = sleutel;
+      svg.setAttribute('viewBox', `0 0 ${S.b} ${H}`);
+      svg.innerHTML = '<g id="h-lucht"></g>' +
+        draden(S.mast, S.b + 20) + (S.boom ? boom(S.boom, GROND, !winter) : '') +
+        vak(-5, GROND, S.b + 10, H, 'url(#ets-aarde)', 2.4) + `<path d="M-5 ${GROND + 82}Q${S.b * 0.3} ${GROND + 66} ${S.b * 0.55} ${GROND + 84}T${S.b + 5} ${GROND + 76}V${H + 5}H-5Z" fill="url(#ets-zand)" stroke="var(--inkt)" stroke-width="1.4"/>` +
+        pad(Array.from({ length: Math.floor(S.b / 9) }, (_, i) => `M${i * 9} ${GROND}l${i % 3 - 1} ${-4 - (i * 7) % 5}`).join(''), 'none', 1) +
+        mast(S.mast, GROND) + woning(S.huis) + schuur(S.schuur, grootte) + '<g id="h-nu"></g>';
+    }
+    svg.querySelector('#h-lucht').innerHTML = lucht({ b: S.b, grond: GROND, t: uur + 0.5, op, onder, grijs });
+
+    const h = S.huis, kast = h + 220, sx = S.schuur + 69, onderin = 502, maat = Math.max(16, 15 / schaal);
+    const deel = grootte ? q.vol / grootte : 0, top = 443 - 78 * deel;
     const kw = x => x.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const label = (x, y, tekst, anker = 'middle') => {
-      const b = tekst.length * fs * 0.56 + fs, x0 = anker === 'middle' ? x - b / 2 : anker === 'start' ? x : x - b;
-      return `<g class="label"><rect x="${x0}" y="${y - fs * 1.05}" width="${b}" height="${fs * 1.6}" rx="${fs * 0.4}"/><text x="${x0 + b / 2}" y="${y + fs * 0.1}" text-anchor="middle" style="font-size:${fs}px">${tekst}</text></g>`;
-    };
-    const sterren = donker ? [[90, 50], [150, 95], [230, 38], [500, 60], [560, 28], [680, 80], [720, 40], [300, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#fff" opacity=".8"/>`).join('') : '';
-    svg.innerHTML = `
-      <defs><linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${rgb(boven)}"/><stop offset="1" stop-color="${rgb(laag)}"/></linearGradient>
-      <clipPath id="rand"><rect width="760" height="440" rx="14"/></clipPath></defs>
-      <g clip-path="url(#rand)">
-      <rect width="760" height="440" fill="url(#lucht)"/>${sterren}
-      ${isDag ? `<circle cx="${zx}" cy="${zy}" r="${grijs ? 24 : 58}" fill="#ffd34d" opacity="${grijs ? 0.45 : 0.25}"/><circle cx="${zx}" cy="${zy}" r="30" fill="${grijs ? '#f0e6c0' : '#ffd34d'}"/>` : ''}
-      ${grijs ? [[130, 80], [330, 50], [560, 85]].map(([x, y]) => `<g fill="${donker ? '#46566e' : '#eef1f1'}"><circle cx="${x}" cy="${y}" r="26"/><circle cx="${x + 32}" cy="${y - 12}" r="32"/><circle cx="${x + 66}" cy="${y}" r="24"/><rect x="${x}" y="${y}" width="68" height="25" rx="10"/></g>`).join('') : ''}
-      <path d="M0 372H760V440H0Z" fill="#6d5a48"/><path d="M0 366H760V380H0Z" fill="${donker ? '#2f5a45' : '#5fa06a'}"/>
-
-      <path d="M66 366V168M36 192H96M44 216H88" stroke="#3b2f28" stroke-width="7" fill="none"/>
-      <path d="M96 192C130 236 160 250 190 252" stroke="#3b2f28" stroke-width="2.5" fill="none"/>
-
-      <path d="M190 212H560V372H190Z" fill="${licht}"/>
-      <path d="M176 220 375 76 574 220Z" fill="${donker ? '#d9b98a' : '#ead9bd'}"/>
-      <path d="M190 290H560M375 212V372M190 212H560" stroke="#8a6f57" stroke-width="7"/>
-      <path d="M190 208V372H560V208" fill="none" stroke="#5a4334" stroke-width="12"/>
-      <path d="M160 226 375 70 590 226" fill="none" stroke="#8b3f2c" stroke-width="16" stroke-linejoin="round"/>
-      <g transform="translate(176 196) rotate(-36)">${[0, 1, 2, 3].map(i => `<rect x="${i * 53}" y="-14" width="50" height="14" rx="2" fill="#12305c" stroke="#a9c4e8" stroke-width="2"/><path d="M${i * 53 + 17} -14v14M${i * 53 + 33} -14v14" stroke="#a9c4e8" stroke-width="1.5"/>`).join('')}</g>
-
-      <rect x="349" y="140" width="52" height="40" rx="5" fill="#fff" stroke="#5a4334" stroke-width="3"/><path d="M357 160q9-14 18 0t18 0" fill="none" stroke="#0f8a80" stroke-width="3.5"/>
-      <g fill="#8aa6c9"><rect x="222" y="262" width="104" height="18" rx="4"/><rect x="222" y="246" width="30" height="18" rx="6" fill="#fff"/><path d="M222 244V286M326 262V286" stroke="#5a4334" stroke-width="5"/></g>
-      <rect x="428" y="238" width="44" height="48" rx="4" fill="#fff" stroke="#8a9aa0" stroke-width="3"/><circle cx="450" cy="265" r="13" fill="#cfe4ea" stroke="#8a9aa0" stroke-width="3"/>
-      <g fill="#c96f4a"><rect x="232" y="338" width="88" height="28" rx="6"/><rect x="232" y="318" width="88" height="24" rx="8"/></g>
-      <rect x="506" y="304" width="36" height="64" rx="4" fill="#e8eef0" stroke="#8a9aa0" stroke-width="3"/><path d="M506 326h36M513 312v8M513 334v12" stroke="#8a9aa0" stroke-width="3"/>
-      <rect x="430" y="332" width="66" height="36" fill="#fff" stroke="#8a9aa0" stroke-width="3"/><path d="M440 328h16M470 328h16" stroke="#333" stroke-width="5"/>
-      ${[[275, 212], [470, 212], [275, 294], [470, 294]].map(([x, y]) => `<path d="M${x} ${y}v14" stroke="#5a4334" stroke-width="3"/><circle cx="${x}" cy="${y + 20}" r="8" fill="${licht === '#ffe39a' ? '#ffc21f' : '#fff'}" stroke="#5a4334" stroke-width="2"/>`).join('')}
-
-      <path d="M590 262 652 236 730 262V372H590Z" fill="${donker ? '#c9a87a' : '#e5d3b3'}" stroke="#5a4334" stroke-width="8" stroke-linejoin="round"/>
-      <path d="M580 264 655 232 740 264" fill="none" stroke="#8b3f2c" stroke-width="12" stroke-linejoin="round"/>
-      ${grootte ? `<rect x="630" y="280" width="56" height="82" rx="8" fill="#fff" stroke="#06302f" stroke-width="5"/><rect x="636" y="${286 + 70 * (1 - deel)}" width="44" height="${70 * deel}" rx="3" fill="#0f8a80"/><path d="M636 309h44M636 333h44" stroke="#fff" stroke-width="2.5"/>` : ''}
-
-      <rect x="357" y="316" width="36" height="46" rx="4" fill="#fff" stroke="#5a4334" stroke-width="3"/><circle cx="375" cy="333" r="8" fill="none" stroke="#0f8a80" stroke-width="3"/>
-      ${stroom('M284 132 V160 H375 V400', 'geel', q.zon)}
-      ${stroom('M375 400 H415 V212 H470', 'donker', q.gebruik)}
-      ${stroom('M375 400 H658 V362', 'groen', q.erin)}
-      ${stroom('M658 362 V400 H375', 'groen', q.eruit)}
-      ${stroom('M66 192 V400 H375', 'rood', q.vanNet)}
-      ${stroom('M375 400 H66 V192', 'geel', q.naarNet)}
-      ${label(375, 50, `dak ${kw(q.zon)}`)}
-      ${label(375, 440 - fs * 0.8, `huis ${kw(q.gebruik)}`)}
-      ${label(10, 150, q.naarNet >= 0.05 ? `net krijgt ${kw(q.naarNet)}` : `net geeft ${kw(q.vanNet)}`, 'start')}
-      ${label(750, 216, grootte ? `${kw(q.vol)} van ${grootte}` : 'geen batterij', 'end')}
-      </g>`;
+    const golf = `M${S.schuur + 44} ${top.toFixed(1)}q6 -4 12.5 0t12.5 0t12.5 0t12.5 0V443h-50Z`;
+    const cel = grootte ? (deel > 0.02 ? `<path d="${golf}" fill="var(--accent)"/>` : '') + pad([1, 2, 3].map(i => `M${S.schuur + 43} ${364 + i * 20}h52`).join(''), 'none', 1.1) : '';
+    const L = (n, x, y, tekst, naar, links) => label({ n, x, y, tekst, naar, links, maat, aan: gekozen === n });
+    svg.querySelector('#h-nu').innerHTML = cel +
+      stroom(`M${h + 122} 150V199H${kast}V500`, 'zon', q.zon) +
+      stroom(`M${kast} 440V${onderin}H${sx}V450`, 'accu', q.erin) + stroom(`M${sx} 450V${onderin}H${kast}V440`, 'accu', q.eruit) +
+      stroom(`M${S.mast} 330V${onderin}H${kast}V440`, 'net', q.vanNet) + stroom(`M${kast} 440V${onderin}H${S.mast}V330`, 'zon', q.naarNet) +
+      stroom(`M${kast + 17} 420H${h + 262}V326H${h + 276}`, 'huis', q.gebruik) + stroom(`M${kast - 17} 420H${h + 180}V376H${h + 112}`, 'huis', q.gebruik) +
+      L(1, h + 40, 92, kw(q.zon), [h + 98, 140], true) + L(2, h + 268, 194, '', [h + 240, 198]) + L(3, kast, 556 - maat * 0.1, '', [kast, 460]) +
+      L(4, S === SMAL ? S.b - maat : sx, S === SMAL ? 222 : 246, grootte ? `${kw(q.vol)} van ${grootte}` : 'geen', [sx, 362], S === SMAL) +
+      L(5, S.mast, S === SMAL ? 42 : 92, kw(Math.max(q.naarNet, q.vanNet)), [S.mast, 122]) +
+      L(6, h + 390, 556 - maat * 0.1, kw(q.gebruik), [h + 390, 436]);
   };
 })();
