@@ -6,7 +6,7 @@
     <title>Digitale veiligheid | Vanaf de basis</title>
     <meta
       name="description"
-      content="Bouw zelf een digitaal fort en laat de inbrekers komen. Daarna doe je het echt: hoe oplichting werkt, welke sloten helpen en wat je doet als het misgaat. In gewone taal."
+      content="Je bank belt. Of niet? Beslis zelf wat er gebeurt, kijk aan de andere kant van de lijn en zet daarna je eigen deuren dicht. Met noodnummers als het echt misgaat."
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,30 +14,103 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=1" />
-    <link rel="stylesheet" href="veilig.css?v=3" />
-    <link rel="stylesheet" href="onderdelen.css?v=3" />
+    <link rel="stylesheet" href="veilig.css?v=4" />
+    <link rel="stylesheet" href="onderdelen.css?v=4" />
   </head>
   <body>
     <a class="overslaan" href="#inhoud">Naar de inhoud</a>
     <header class="kop voorkant">
-      <nav aria-label="Terug en hulp"><a class="terug" href="../">← Alle onderwerpen</a><a class="nood" href="noodgeval.html">Net opgelicht of gehackt?</a></nav>
+      <nav aria-label="Terug"><a class="terug" href="../">← Alle onderwerpen</a><a href="#alles">Alle hoofdstukken</a></nav>
+      <section class="noodstrook" aria-labelledby="nood-kop">
+        <h2 id="nood-kop">Overkomt dit je nu echt? Hang op en bel je bank.</h2>
+        <details>
+          <summary>Noodnummers van de banken</summary>
+          <ul class="banken" aria-label="Noodnummers van de banken">
+              <li>
+                <a class="bel bank" href="tel:0202288800"><span class="naam">ING</span><span class="wanneer">dag en nacht</span><span class="nr">Bel 020 22 888 00</span></a>
+              </li>
+              <li>
+                <a class="bel bank" href="tel:0887226600"><span class="naam">Rabobank</span><span class="wanneer">dag en nacht</span><span class="nr">Bel 088 722 66 00</span></a>
+              </li>
+              <li>
+                <a class="bel bank" href="tel:09000024"
+                  ><span class="naam">ABN AMRO</span><span class="wanneer">werkdagen 9 tot 17 uur</span><span class="nr">Bel 0900 00 24</span></a
+                >
+              </li>
+              <li>
+                <a class="bel bank" href="tel:0882262630"
+                  ><span class="naam">ABN AMRO</span><span class="wanneer">avond, nacht en weekend</span><span class="nr">Bel 088 22 62 630</span></a
+                >
+              </li>
+              <li>
+                <a class="bel bank" href="tel:0703569335"><span class="naam">ASN Bank (ook SNS, RegioBank)</span><span class="nr">Bel 070 35 69 335</span></a>
+              </li>
+              <li>
+                <a class="bel bank" href="tel:0203031659"><span class="naam">Knab</span><span class="nr">Bel 020 303 16 59</span></a>
+              </li>
+            </ul>
+          <p>Andere bank? Het nummer staat op je pas, of bij de <a href="https://www.fraudehelpdesk.nl/bank/">noodnummers van alle banken</a>. Bij bunq meld je het in de app. Direct gevaar? Bel <a href="tel:112">112</a>.</p>
+        </details>
+        <p class="noodlinks"><a href="noodgeval.html#het-eerste-uur">Wat doe je in het eerste uur?</a><a href="noodgeval.html#iemand-zit-in-je-account">Iemand zit in je account</a><a href="geld-terug.html">Krijg je je geld terug?</a></p>
+      </section>
       <div class="opening">
-        <h1>Van open huis naar fort</h1>
-        <div>
-          <p class="lede">
-          Elke app, elk account en elk apparaat is een deur in je digitale huis. Het probleem: je ziet niet welke openstaan. Hier zie je het fort van binnen, met alle onderdelen
-          los.
-        </p>
-          <h2 id="fort-kop">Bouw je fort. Laat ze dan komen.</h2>
-        <p>
-          Je hebt één avond: genoeg voor <b>vijf</b> onderdelen. Drie staan er al, maar misschien niet de slimste. Tik ze aan in de tekening of in de lijst. Stuur daarna de acht
-          inbrekers eropaf en kijk wie er binnenkomt. Mislukt? Bouw om en probeer het opnieuw.
-        </p>
-        </div>
+        <h1>Je bank belt</h1>
+        <p class="lede">Of niet? Jij zit thuis en beslist wat er gebeurt. Het verhaal is verzonnen, de trucs zijn echt.</p>
       </div>
+      <div class="spel" id="spel">
+        <figure class="huis plaat"><svg id="thuis" viewBox="0 0 460 430" role="img" aria-label="Jouw huis, opengewerkt. Je ziet je geld, je laptop, je pas en op zolder je e-mail. Wat Mark in handen krijgt, wordt rood."></svg><figcaption>Bij jou thuis</figcaption></figure>
+        <div class="scherm-verhaal" id="scherm">
+          <p class="belbalk"><b id="klok">19:38</b><span id="lijn"></span></p>
+          <div aria-live="polite"><h2 id="kop" tabindex="-1">De telefoon gaat</h2><div id="gesprek"></div></div>
+          <noscript><p>Dit verhaal heeft JavaScript nodig. Alle uitleg staat ook in de <a href="#alles">hoofdstukken</a>.</p></noscript>
+          <div id="keuzes" class="keuzes"></div>
+          <details id="waarom" class="waarom" hidden></details>
+        </div>
+        <figure class="overkant plaat"><svg id="daar" viewBox="0 0 460 430" role="img" aria-label="De kamer van de beller. Op het bord staan zijn trucs, op tafel ligt wat hij van je heeft."></svg><figcaption id="daar-tekst"></figcaption><button type="button" class="knop licht" id="daar-knop">Kijk aan de andere kant van de lijn</button></figure>
+      </div>
+      
+      <section id="terugblik" class="terugblik" hidden>
+        <div>
+          <h2>Jouw avond</h2>
+          <ul id="avond" class="avond"></ul>
+        </div>
+        <div class="klaarzetten">
+          <h2>Zet er een slot bij en laat Mark nog eens bellen</h2>
+          <label><input type="checkbox" data-bij="mail"> <span><b>Een tweede slot op je e-mail</b> Mark heeft dan niet genoeg aan de code. <a href="een-avond.html">Zo doe je dat</a></span></label>
+          <label><input type="checkbox" data-bij="limiet"> <span><b>Een daglimiet van € 1.000</b> Meer kun je op één dag niet overmaken. Verhogen kost tijd: <a href="https://www.abnamro.nl/nl/prive/abnamro/veilig-bankieren/fraude-voorkomen/hulpmiddelen.html">bij ABN AMRO vier uur</a>. Je stelt dit in je bankapp in.</span></label>
+          <label><input type="checkbox" data-bij="briefje"> <span><b>Een briefje bij de telefoon</b> “Haast? Hang op. Bel zelf.” Je ziet dan ook welke truc Mark gebruikt.</span></label>
+          <button type="button" class="knop" id="opnieuw">Laat de telefoon weer gaan</button>
+        </div>
+      </section>
+      <nav id="spoor" class="spoor" aria-label="Terug naar een eerdere keuze" hidden><p>Spijt? Tik op de keuze die je anders wilt maken.</p><ol id="spoor-lijst"></ol></nav>
     </header>
     <main id="inhoud" class="vol">
+      <section class="eerst">
+        <div>
+          <p class="groot">1 op 10</p>
+          <svg viewBox="0 0 440 96" role="img" aria-label="Tien mensen, één is aangewezen."><g transform="translate(22 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#d7372a" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#d7372a"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="#d7372a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="#d7372a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="#d7372a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(66 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(110 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#8d5a3b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#1f1a19"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(154 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#efb68c" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#d9a13b"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(198 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(242 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(286 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#8d5a3b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#1f1a19"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(330 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#efb68c" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#d9a13b"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(374 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(418 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        </div>
+        <div>
+          <h2>De meeste inbrekers bellen gewoon aan</h2>
+          <p>
+            Van de Nederlanders vanaf 15 jaar werd in 2025 ongeveer 10 procent online opgelicht. Gehackt worden gebeurde minder vaak: 6 op de 100. Je hoeft dus geen computerkenner
+            te worden. Je moet vooral de trucs kennen en een paar deuren dichtdoen.
+          </p>
+          <p>De Fraudehelpdesk kreeg in de eerste helft van 2026 ruim 53.000 meldingen, met bijna 50 miljoen euro schade.</p>
+          <p class="bij">
+            Bronnen: <a href="https://www.cbs.nl/nl-nl/longread/rapportages/2026/veiligheidsmonitor-2025/6-online-criminaliteit">CBS, Veiligheidsmonitor 2025</a> en
+            <a href="https://www.welingelichtekringen.nl/samenleving/oplichters-spelen-in-op-einde-saldering-fraude-rond-zonnepanelen-en-thuisbatterijen-verviervoudigd"
+              >halfjaarcijfers van de Fraudehelpdesk</a
+            >.
+          </p>
+          <p><a class="knop" href="huischeck.html">Welke deuren staan bij jou open?</a></p>
+        </div>
+      </section>
       <section class="toneel" id="fort" data-fort aria-labelledby="fort-kop">
+        <div class="toneel-kop">
+          <h2 id="fort-kop">Mark is niet de enige die aan je deur voelt</h2>
+          <p>Elke app, elk account en elk apparaat is een deur in je digitale huis. Bouw er een fort van. Je hebt één avond: genoeg voor <b>vijf</b> onderdelen. Drie staan er al, maar misschien niet de slimste. Tik ze aan in de tekening of in de lijst, en stuur dan acht inbrekers langs. Mislukt? Bouw om en probeer het opnieuw.</p>
+        </div>
         <figure class="plaat doorsnede">
           <svg viewBox="-30 0 810 592" role="group" aria-label="Een opengewerkt fort, van opzij gezien. Tien onderdelen kun je aan- en uitzetten.">
             <rect x="-30" y="0" width="810" height="592" fill="#cdf1f7"/><circle cx="668" cy="92" r="46" fill="#ffe9a8"/><circle cx="668" cy="92" r="31" fill="#ffc23d"/><g transform="translate(-12 150)"><g transform="translate(0 0) scale(0.9166666666666666)"><path d="M22 60a20 20 0 0 1 2 -40a28 28 0 0 1 52 -6a22 22 0 0 1 26 20a14 14 0 0 1 -4 26Z" fill="#fff" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 58a18 18 0 0 1 -10 -5q40 6 94 -4a13 13 0 0 1 -9 9Z" fill="#d6e9f1"/></g></g><g transform="translate(672 84)"><g transform="translate(0 0) scale(0.8)"><path d="M22 60a20 20 0 0 1 2 -40a28 28 0 0 1 52 -6a22 22 0 0 1 26 20a14 14 0 0 1 -4 26Z" fill="#fff" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 58a18 18 0 0 1 -10 -5q40 6 94 -4a13 13 0 0 1 -9 9Z" fill="#d6e9f1"/></g></g><g transform="translate(330 40)"><g transform="translate(0 0) scale(0.6666666666666666)"><path d="M22 60a20 20 0 0 1 2 -40a28 28 0 0 1 52 -6a22 22 0 0 1 26 20a14 14 0 0 1 -4 26Z" fill="#fff" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 58a18 18 0 0 1 -10 -5q40 6 94 -4a13 13 0 0 1 -9 9Z" fill="#d6e9f1"/></g></g><path d="M-30 372Q60 318 190 366T430 340T640 356T780 330V420H-30Z" fill="#bfe6b4"/><path d="M-30 402Q80 372 180 396T520 390T780 384V420H-30Z" fill="#9bd68d"/><path d="M-30 420H78L88 512H164L172 420H780V592H-30Z" fill="#c99a68"/><path d="M-30 468Q20 458 82 472L88 512H164L170 470Q300 490 460 566T780 540V592H-30Z" fill="#b5834f"/><path d="M-30 420H78V433H-30ZM172 420H780V433H172Z" fill="#6cbf5a"/><path d="M-30 420H78L88 512H164L172 420H780" fill="none" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><g class="kamers"><rect x="268" y="182" width="378" height="362" fill="#ffffff" stroke="var(--ti)" stroke-width="2.3"/><rect x="276" y="190" width="121" height="108" fill="#f9c9bd" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M276 190L290 197V284L276 298Z" fill="#f0b3a4"/><path d="M397 190L383 197V284L397 298Z" fill="#f0b3a4"/><path class="wand" d="M290 197H383V284H290Z" fill="#ffe3dc"/><path d="M276 298L290 284H383L397 298Z" fill="#d9a56c"/><path d="M290 284H383" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><rect x="397" y="190" width="121" height="108" fill="#c4dcf8" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M397 190L411 197V284L397 298Z" fill="#adc9ee"/><path d="M518 190L504 197V284L518 298Z" fill="#adc9ee"/><path class="wand" d="M411 197H504V284H411Z" fill="#e3f0ff"/><path d="M397 298L411 284H504L518 298Z" fill="#d9a56c"/><path d="M411 284H504" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><rect x="518" y="190" width="122" height="108" fill="#f7e1a0" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M518 190L532 197V284L518 298Z" fill="#ebd083"/><path d="M640 190L626 197V284L640 298Z" fill="#ebd083"/><path class="wand" d="M532 197H626V284H532Z" fill="#fff3cf"/><path d="M518 298L532 284H626L640 298Z" fill="#d9a56c"/><path d="M532 284H626" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><rect x="276" y="310" width="182" height="108" fill="#bfe2f7" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M276 310L290 317V404L276 418Z" fill="#a4d1ec"/><path d="M458 310L444 317V404L458 418Z" fill="#a4d1ec"/><path class="wand" d="M290 317H444V404H290Z" fill="#dff3ff"/><path d="M276 418L290 404H444L458 418Z" fill="#d9a56c"/><path d="M290 404H444" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><rect x="458" y="310" width="182" height="108" fill="#c0e8c9" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M458 310L472 317V404L458 418Z" fill="#a4d8b0"/><path d="M640 310L626 317V404L640 418Z" fill="#a4d8b0"/><path class="wand" d="M472 317H626V404H472Z" fill="#e2f7e6"/><path d="M458 418L472 404H626L640 418Z" fill="#d9a56c"/><path d="M472 404H626" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><rect x="276" y="432" width="182" height="104" fill="#dacbf7" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M276 432L290 439V522L276 536Z" fill="#c5b2ec"/><path d="M458 432L444 439V522L458 536Z" fill="#c5b2ec"/><path class="wand" d="M290 439H444V522H290Z" fill="#f0e8ff"/><path d="M276 536L290 522H444L458 536Z" fill="#d9a56c"/><path d="M290 522H444" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><rect x="458" y="432" width="182" height="104" fill="#f8d9b0" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M458 432L472 439V522L458 536Z" fill="#edc793"/><path d="M640 432L626 439V522L640 536Z" fill="#edc793"/><path class="wand" d="M472 439H626V522H472Z" fill="#ffeed9"/><path d="M458 536L472 522H626L640 536Z" fill="#d9a56c"/><path d="M472 522H626" fill="none" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/></g><rect x="268" y="299" width="378" height="12" fill="#d58a3c" stroke="var(--ti)" stroke-width="2"/><rect x="268" y="419" width="378" height="12" fill="#d58a3c" stroke="var(--ti)" stroke-width="2"/><path d="M262 544H652V556H262Z" fill="#dcbc7c" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><text x="336.5" y="219" text-anchor="middle" class="kamernaam">foto’s</text><text x="469.5" y="219" text-anchor="middle" class="kamernaam">berichten</text><text x="591" y="219" text-anchor="middle" class="kamernaam">papieren</text><text x="367" y="339" text-anchor="middle" class="kamernaam">e-mail</text><text x="549" y="339" text-anchor="middle" class="kamernaam">geld</text><text x="367" y="461" text-anchor="middle" class="kamernaam">wachtwoorden</text><text x="549" y="461" text-anchor="middle" class="kamernaam">apparaten</text><g transform="translate(302 232)"><rect x="0" y="0" width="34" height="30" fill="#d58a3c" stroke="var(--ti)" stroke-width="2.3"/><path d="M4 4H30V26H4Z" fill="#bfe9f7"/><circle cx="23.8" cy="10.2" r="2.7" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M4 26L11.9 13.5L18.7 21L23.8 16.5L30 26Z" fill="#4fb36d"/></g><g transform="translate(344 240)"><rect x="0" y="0" width="28" height="36" fill="#d58a3c" stroke="var(--ti)" stroke-width="2.3"/><path d="M4 4H24V32H4Z" fill="#bfe9f7"/><circle cx="19.6" cy="12.2" r="3.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M4 32L9.8 16.2L15.4 25.2L19.6 19.8L24 32Z" fill="#4fb36d"/></g><path d="M319 232l4 -7M358 240l4 -7" fill="none" stroke="var(--ti)" stroke-width="0.8" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><path d="M560 266l8.4 -5.4h56l-8.4 5.4Z" fill="#f0c48d" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M616 266l8.4 -5.4v20l-8.4 5.4Z" fill="#b27434" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="560" y="266" width="56" height="20" fill="#e3a662" stroke="var(--ti)" stroke-width="2"/><path d="M588 266v20" fill="none" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(566 226)"><path d="M0 0H19L28 9V36H0Z" fill="#ffffff" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 0V9H28Z" fill="#c6d9df" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 13.7H22" fill="none" stroke="#7ea3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.4H22" fill="none" stroke="#7ea3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 25.2H22" fill="none" stroke="#7ea3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(602 238) scale(0.8)"><path d="M0 0H15L24 9V28H0Z" fill="#ffffff" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 0V9H24Z" fill="#c6d9df" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 10.6H18" fill="none" stroke="#7ea3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.1H18" fill="none" stroke="#7ea3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.6H18" fill="none" stroke="#7ea3b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M330 380l11.2 -7.2h70l-11.2 7.2Z" fill="#f0c48d" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M400 380l11.2 -7.2v26l-11.2 7.2Z" fill="#b27434" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="330" y="380" width="70" height="26" fill="#e3a662" stroke="var(--ti)" stroke-width="2"/><path d="M330 393H400" fill="none" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(338 344)"><rect x="0" y="0" width="50" height="32" rx="2" fill="#ffffff" stroke="var(--ti)" stroke-width="2.3"/><path d="M0 32L19 15.36M50 32L31 15.36" fill="none" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 1L25 19.84L50 1Z" fill="#e9f3f6" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(396 356) scale(0.62)"><rect x="0" y="0" width="50" height="32" rx="2" fill="#ffffff" stroke="var(--ti)" stroke-width="2.3"/><path d="M0 32L19 15.36M50 32L31 15.36" fill="none" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 1L25 19.84L50 1Z" fill="#e9f3f6" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(0 0)"><path d="M504 398v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M504 392v6a16 5 0 0 0 32 0v-6" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M504 386v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M504 380v6a16 5 0 0 0 32 0v-6" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="520" cy="380" rx="16" ry="5" fill="#ffdc8a" stroke="var(--ti)" stroke-width="1.7"/><path d="M540 402v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540 396v6a16 5 0 0 0 32 0v-6" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540 390v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540 384v6a16 5 0 0 0 32 0v-6" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540 378v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540 372v6a16 5 0 0 0 32 0v-6" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M540 366v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="556" cy="366" rx="16" ry="5" fill="#ffdc8a" stroke="var(--ti)" stroke-width="1.7"/><path d="M574 398v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M574 392v6a16 5 0 0 0 32 0v-6" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M574 386v6a16 5 0 0 0 32 0v-6" fill="#e0921a" stroke="var(--ti)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="590" cy="386" rx="16" ry="5" fill="#ffdc8a" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M300 494H434" fill="none" stroke="var(--ti)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M312 494v5" fill="none" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(312 508) rotate(90) scale(0.62)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M344 494v5" fill="none" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(344 508) rotate(90) scale(0.62)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M376 494v5" fill="none" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(376 508) rotate(90) scale(0.62)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M408 494v5" fill="none" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(408 508) rotate(90) scale(0.62)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(520 524)"><rect x="-26" y="-38" width="52" height="32" rx="3" fill="#9db4bd" stroke="var(--ti)" stroke-width="2.3"/><path d="M-22 -34H22V-10H-22Z" fill="#a9def5"/><path d="M-22 -34H-2L-14 -10H-22Z" fill="#d6f1fb"/><path d="M-30 -6H30L36 0H-36Z" fill="#e6eef1" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(578 482) scale(1.05)"><rect x="0" y="0" width="20" height="36" rx="3.4" fill="#3f5f77" stroke="var(--ti)" stroke-width="2.2"/><rect x="2.4" y="3.2" width="15.2" height="27.4" rx="1.5" fill="#a9def5"/><path d="M8 33.3h4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="608" y="498" width="20" height="26" rx="2" fill="#9db4bd" stroke="var(--ti)" stroke-width="2"/><circle cx="618" cy="508" r="5" fill="#fff" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5"/>
@@ -145,30 +218,61 @@
         </div>
       </section>
 
-      <section class="eerst">
-        <div>
-          <p class="groot">1 op 10</p>
-          <svg viewBox="0 0 440 96" role="img" aria-label="Tien mensen, één is aangewezen."><g transform="translate(22 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#d7372a" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#d7372a"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="#d7372a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="#d7372a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="#d7372a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(66 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(110 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#8d5a3b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#1f1a19"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(154 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#efb68c" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#d9a13b"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(198 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(242 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(286 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#8d5a3b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#1f1a19"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(330 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#efb68c" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#d9a13b"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(374 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(418 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-        </div>
-        <div>
-          <h2>De meeste inbrekers bellen gewoon aan</h2>
-          <p>
-            Van de Nederlanders vanaf 15 jaar werd in 2025 ongeveer 10 procent online opgelicht. Gehackt worden gebeurde minder vaak: 6 op de 100. Je hoeft dus geen computerkenner
-            te worden. Je moet vooral de trucs kennen en een paar deuren dichtdoen.
-          </p>
-          <p>De Fraudehelpdesk kreeg in de eerste helft van 2026 ruim 53.000 meldingen, met bijna 50 miljoen euro schade.</p>
-          <p class="bij">
-            Bronnen: <a href="https://www.cbs.nl/nl-nl/longread/rapportages/2026/veiligheidsmonitor-2025/6-online-criminaliteit">CBS, Veiligheidsmonitor 2025</a> en
-            <a href="https://www.welingelichtekringen.nl/samenleving/oplichters-spelen-in-op-einde-saldering-fraude-rond-zonnepanelen-en-thuisbatterijen-verviervoudigd"
-              >halfjaarcijfers van de Fraudehelpdesk</a
-            >.
-          </p>
-          <p><a class="knop" href="huischeck.html">Welke deuren staan bij jou open?</a></p>
-        </div>
+      
+      <div id="alles">
+<section class="tegelgroep" id="trucs">
+        <h2>Toen de telefoon ging</h2>
+        <p>Hoe Mark en zijn collega’s werken, en waarom iedereen erin kan trappen.</p>
+        <ul class="tegels">
+          <li>
+            <a href="oplichting.html"
+              ><span class="beeld"><img src="foto/ouder-met-telefoon.jpg" alt="" loading="lazy" /></span><b>De inbrekers van nu</b
+              ><span>Nepberichten uit elkaar gehaald, babbeltrucs, datalekken en gekaapte nummers.</span></a
+            >
+          </li>
+          <li>
+            <a href="inbraakspel.html"
+              ><span class="beeld"><img src="foto/telefoon-in-hand.jpg" alt="" loading="lazy" /></span><b>Het inbraakspel</b
+              ><span>Speel de oplichter en probeer geld los te krijgen bij Ria.</span></a
+            >
+          </li>
+          <li>
+            <a href="morgen.html"
+              ><span class="beeld"><img src="foto/kwantumcomputer.jpg" alt="" loading="lazy" /></span><b>De inbrekers van morgen</b
+              ><span>Nagemaakte stemmen, en computers die oude sloten openen.</span></a
+            >
+          </li>
+          <li>
+            <a href="waarom-saai.html"
+              ><span class="beeld"
+                ><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M-20 -40H220V101H-20Z" fill="#ffe9c2"/><path d="M-20 100H220V160H-20Z" fill="#c99a68"/><path d="M-20 100H220" fill="none" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="15" y="34" width="30" height="66" fill="#3dbf88" stroke="var(--ti)" stroke-width="1.7"/><rect x="19" y="39" width="22" height="22.4" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="19" y="67" width="22" height="23.8" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="39" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="58" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="61" y="34" width="30" height="66" fill="#44626d" stroke="var(--ti)" stroke-width="1.7"/><path d="M61 100V34L79.6 43.6V109.6Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.2 68.7V41.9L75.4 47.9V72.9Z" fill="#ffb3a8"/><rect x="104" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="107" y="34" width="30" height="66" fill="#57b1f2" stroke="var(--ti)" stroke-width="1.7"/><rect x="111" y="39" width="22" height="22.4" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="111" y="67" width="22" height="23.8" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="131" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="150" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="153" y="34" width="30" height="66" fill="#a78bea" stroke="var(--ti)" stroke-width="1.7"/><rect x="157" y="39" width="22" height="22.4" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="157" y="67" width="22" height="23.8" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="177" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/></svg></span
+              ><b>Waarom dit saai voelt</b><span>De helft van Nederland maakt zich geen zorgen. Zie met twaalf deuren waarom.</span></a
+            >
+          </li>
+        </ul>
       </section>
-      <section class="tegelgroep" id="begrijpen">
-        <h2>Begrijpen</h2>
-        <p>Hoe je huis in elkaar zit, wie er binnen wil en welke sloten echt werken.</p>
+<section class="tegelgroep" id="nood">
+        <h2>Als het misging</h2>
+        <p>Begin hier als er net iets gebeurd is. Lezen kan straks.</p>
+        <ul class="tegels">
+          <li>
+            <a href="noodgeval.html"
+              ><span class="beeld"
+                ><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="64" y="4" width="64" height="112" rx="10" fill="#44626d" stroke="var(--ti)" stroke-width="2.6"/><rect x="70" y="14" width="52" height="84" rx="4" fill="#ff7564"/><text x="96" y="66" text-anchor="middle" style="font:700 32px var(--titel);fill:var(--ti)">112</text><path d="M90 107h12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 38a40 40 0 0 0 0 46M32 28a60 60 0 0 0 0 66M150 38a40 40 0 0 1 0 46M164 28a60 60 0 0 1 0 66" fill="none" stroke="#d7372a" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span
+              ><b>Als er toch is ingebroken</b><span>Wie je belt, het eerste uur, je telefoon kwijt, en het noodpakket.</span></a
+            >
+          </li>
+          <li>
+            <a href="geld-terug.html"
+              ><span class="beeld"><img src="foto/euro.jpg" alt="" loading="lazy" /></span><b>Krijg je je geld terug?</b
+              ><span>Eén vraag bepaalt bijna alles: heb jij zelf op akkoord gedrukt, of iemand anders?</span></a
+            >
+          </li>
+        </ul>
+      </section>
+<section class="tegelgroep" id="deuren">
+        <h2>Wat er bij jou openstaat</h2>
+        <p>Kijk eerst welke deuren er zijn en welk slot erop zit.</p>
         <ul class="tegels">
           <li>
             <a href="huischeck.html"
@@ -189,47 +293,16 @@
             >
           </li>
           <li>
-            <a href="oplichting.html"
-              ><span class="beeld"><img src="foto/ouder-met-telefoon.jpg" alt="" loading="lazy" /></span><b>De inbrekers van nu</b
-              ><span>Nepberichten uit elkaar gehaald, babbeltrucs, datalekken en gekaapte nummers.</span></a
-            >
-          </li>
-          <li>
-            <a href="inbraakspel.html"
-              ><span class="beeld"><img src="foto/telefoon-in-hand.jpg" alt="" loading="lazy" /></span><b>Het inbraakspel</b
-              ><span>Speel de oplichter en probeer geld los te krijgen bij Ria.</span></a
-            >
-          </li>
-          <li>
-            <a href="morgen.html"
-              ><span class="beeld"><img src="foto/kwantumcomputer.jpg" alt="" loading="lazy" /></span><b>De inbrekers van morgen</b
-              ><span>Nagemaakte stemmen, en computers die oude sloten openen.</span></a
-            >
-          </li>
-          <li>
-            <a href="storm.html"
-              ><span class="beeld"><img src="foto/netwerkkern.jpg" alt="" loading="lazy" /></span><b>De storm om het huis</b
-              ><span>Staten, hackers en oorlog op afstand, en wat dat met jouw voordeur te maken heeft.</span></a
-            >
-          </li>
-          <li>
             <a href="wie-bewaart-je-sleutel.html"
               ><span class="beeld"
                 ><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M18 22l15.4 -9.9h96l-15.4 9.9Z" fill="#cfdce1" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M114 22l15.4 -9.9v84l-15.4 9.9Z" fill="#9db4bd" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="22" width="96" height="84" fill="#e6eef1" stroke="var(--ti)" stroke-width="2"/><path d="M26 30H106V98H26Z" fill="#0f6d7b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 30H106V36H26Z" fill="#0a525e"/><path d="M26 53H106M26 76H106" fill="none" stroke="var(--ti)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(36 43) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#ffc23d"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(70 43) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ff7564" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ff7564" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#ff7564"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(36 66) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#57b1f2" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#57b1f2"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(70 66) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#3dbf88" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#3dbf88" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#3dbf88"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(52 89) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#a78bea" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#a78bea" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#a78bea"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M114 22L170 34V112L114 106Z" fill="#e6eef1" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M170 34l6 -3v76l-6 5Z" fill="#9db4bd" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M122 32L162 40V104L122 99Z" fill="#cfdce1" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="142" cy="70" r="14" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><circle cx="142" cy="70" r="5" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/><path d="M142 50V90M122 70H162" fill="none" stroke="var(--ti)" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 106v6M106 106v6" fill="none" stroke="var(--ti)" stroke-width="5.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span
               ><b>Bij wie liggen je sleutels veilig?</b><span>De kluis in je telefoon, een boekje of een aparte app: wat is goed genoeg?</span></a
             >
           </li>
-          <li>
-            <a href="waarom-saai.html"
-              ><span class="beeld"
-                ><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M-20 -40H220V101H-20Z" fill="#ffe9c2"/><path d="M-20 100H220V160H-20Z" fill="#c99a68"/><path d="M-20 100H220" fill="none" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="15" y="34" width="30" height="66" fill="#3dbf88" stroke="var(--ti)" stroke-width="1.7"/><rect x="19" y="39" width="22" height="22.4" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="19" y="67" width="22" height="23.8" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="39" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="58" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="61" y="34" width="30" height="66" fill="#44626d" stroke="var(--ti)" stroke-width="1.7"/><path d="M61 100V34L79.6 43.6V109.6Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.2 68.7V41.9L75.4 47.9V72.9Z" fill="#ffb3a8"/><rect x="104" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="107" y="34" width="30" height="66" fill="#57b1f2" stroke="var(--ti)" stroke-width="1.7"/><rect x="111" y="39" width="22" height="22.4" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="111" y="67" width="22" height="23.8" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="131" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="150" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="153" y="34" width="30" height="66" fill="#a78bea" stroke="var(--ti)" stroke-width="1.7"/><rect x="157" y="39" width="22" height="22.4" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="157" y="67" width="22" height="23.8" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="177" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/></svg></span
-              ><b>Waarom dit saai voelt</b><span>De helft van Nederland maakt zich geen zorgen. Zie met twaalf deuren waarom.</span></a
-            >
-          </li>
         </ul>
       </section>
-      <section class="tegelgroep" id="doen">
-        <h2>Doen</h2>
+<section class="tegelgroep" id="sloten">
+        <h2>De sloten erop</h2>
         <p>Pak je telefoon erbij. Na elke pagina is je huis een stukje dichter.</p>
         <ul class="tegels">
           <li>
@@ -263,6 +336,12 @@
               ><span>Reservekopieën, herstelcodes, je nalatenschap, en daarna de zwaarste sloten.</span></a
             >
           </li>
+        </ul>
+      </section>
+<section class="tegelgroep" id="anderen">
+        <h2>Niet alleen jouw huis</h2>
+        <p>Je ouders, je kinderen, je oude telefoon en de rest van de wereld.</p>
+        <ul class="tegels">
           <li>
             <a href="mensen-om-je-heen.html"
               ><span class="beeld"><img src="foto/ouder-met-telefoon.jpg" alt="" loading="lazy" /></span><b>Voor de mensen om je heen</b
@@ -275,28 +354,15 @@
               ><span>Klussen per maand, per half jaar en per jaar, en oude apparaten wegdoen.</span></a
             >
           </li>
-        </ul>
-      </section>
-      <section class="tegelgroep" id="nood">
-        <h2>Als het misging</h2>
-        <p>Begin hier als er net iets gebeurd is. Lezen kan straks.</p>
-        <ul class="tegels">
           <li>
-            <a href="noodgeval.html"
-              ><span class="beeld"
-                ><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="64" y="4" width="64" height="112" rx="10" fill="#44626d" stroke="var(--ti)" stroke-width="2.6"/><rect x="70" y="14" width="52" height="84" rx="4" fill="#ff7564"/><text x="96" y="66" text-anchor="middle" style="font:700 32px var(--titel);fill:var(--ti)">112</text><path d="M90 107h12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 38a40 40 0 0 0 0 46M32 28a60 60 0 0 0 0 66M150 38a40 40 0 0 1 0 46M164 28a60 60 0 0 1 0 66" fill="none" stroke="#d7372a" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/></svg></span
-              ><b>Als er toch is ingebroken</b><span>Wie je belt, het eerste uur, je telefoon kwijt, en het noodpakket.</span></a
-            >
-          </li>
-          <li>
-            <a href="geld-terug.html"
-              ><span class="beeld"><img src="foto/euro.jpg" alt="" loading="lazy" /></span><b>Krijg je je geld terug?</b
-              ><span>Eén vraag bepaalt bijna alles: heb jij zelf op akkoord gedrukt, of iemand anders?</span></a
+            <a href="storm.html"
+              ><span class="beeld"><img src="foto/netwerkkern.jpg" alt="" loading="lazy" /></span><b>De storm om het huis</b
+              ><span>Staten, hackers en oorlog op afstand, en wat dat met jouw voordeur te maken heeft.</span></a
             >
           </li>
         </ul>
       </section>
-      <section class="tegelgroep" id="naslag">
+<section class="tegelgroep" id="naslag">
         <h2>Opzoeken</h2>
         <p>Voor als je een woord niet kent of iets niet gelooft.</p>
         <ul class="tegels">
@@ -313,6 +379,7 @@
           </li>
         </ul>
       </section>
+</div>
       <section class="goed-om" id="over">
         <h2>Goed om te weten</h2>
         <p>
@@ -394,7 +461,8 @@
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
     <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=3"></script>
+    <script src="onderdelen.js?v=4"></script>
+    <script src="verhaal.js?v=1"></script>
     <script src="proeven.js?v=3"></script>
   </body>
 </html>
