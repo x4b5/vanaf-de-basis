@@ -45,7 +45,7 @@
       { naam: 'De dubbelganger', doet: 'sluit een abonnement af met jouw kopie-ID', stopt: ['schild'], mis: 'De rekening komt op jouw naam.' },
     ];
     // waar de inbreker stopt, per deel van het fort
-    const PLEK = { hek: 14, gracht: 190, brug: 190, muur: 340, toren: 180, poort: 340, sloten: 345, luiken: 345, schild: 345 };
+    const PLEK = { hek: -2, gracht: 66, brug: 66, muur: 166, toren: 66, poort: 166, sloten: 216, luiken: 216, schild: 216 };
     const gebouwd = new Set(['muur', 'poort', 'toren']); // een begin, bewust niet het slimste
     let bezig = false;
     let beste = -1;
@@ -95,7 +95,7 @@
     }
     const loop = async (x, ms) => {
       dief.style.transitionDuration = (rustig ? 0 : ms) + 'ms';
-      dief.style.transform = 'translate(' + x + 'px, 478px)';
+      dief.style.transform = 'translate(' + x + 'px, 418px)';
       await wacht(ms);
     };
 
@@ -113,9 +113,9 @@
       for (const a of AANVALLEN) {
         const door = a.stopt.find((id) => gebouwd.has(id));
         const gered = !door && a.redt && a.redt.some((id) => gebouwd.has(id));
-        await loop(-40, 0);
+        await loop(-60, 0);
         await wacht(30);
-        await loop(door ? PLEK[door] : 660, door ? 420 : 760);
+        await loop(door ? PLEK[door] : 350, door ? 420 : 760);
         const li = maak('li', door ? 'buiten' : gered ? 'half' : 'binnen');
         li.append(maak('b', '', a.naam + ' ' + a.doet + '. '));
         if (door) {
@@ -230,6 +230,13 @@
 
   /* ---- De ladder ---- */
   proef('ladder', (el, $) => {
+    // twee woorden komen onder elkaar, dan past de naam op een telefoon boven zijn staaf
+    const naam = (x, y, woorden) => {
+      const el = teken('text', { x, y, 'text-anchor': 'middle' });
+      const delen = woorden.split(' ');
+      delen.forEach((w, i) => el.append(teken('tspan', { x, dy: i ? '1.05em' : (1 - delen.length) * 1.05 + 'em' }, w)));
+      return el;
+    };
     const TREDEN = ['Eén wachtwoord voor alles', 'Een ander wachtwoord per site', 'Een wachtwoordmanager', 'Een code per sms', 'Een code uit een app', 'Een passkey', 'Een sleutel in je hand', 'Twee sleutels en herstelcodes'];
     // `reikt`: de hoogste trede waarop deze aanval nog werkt
     const AANVALLEN = [
@@ -243,7 +250,7 @@
     AANVALLEN.forEach((a, i) => {
       const x = 250 + i * 122;
       const g = teken('g', { 'data-reikt': a.reikt });
-      g.append(teken('rect', { x, y: y(a.reikt) - 14, width: 86, height: 460 - (y(a.reikt) - 14) }), teken('text', { x: x + 43, y: y(a.reikt) - 24, 'text-anchor': 'middle' }, a.naam));
+      g.append(teken('rect', { x, y: y(a.reikt) - 14, width: 86, height: 460 - (y(a.reikt) - 14) }), naam(x + 43, y(a.reikt) - 24, a.naam));
       $('[data-aanvallen]').append(g);
     });
     TREDEN.forEach((naam, i) => $('[data-treden]').append(teken('path', { class: 'sport', d: 'M92 ' + y(i + 1) + ' H188' }), teken('text', { class: 'nr', x: 62, y: y(i + 1) + 6, 'text-anchor': 'middle' }, String(i + 1))));
@@ -259,6 +266,143 @@
     }
     schuif.addEventListener('input', toon);
     toon();
+  });
+
+  /* ---- Het doorgezaagde slot ---- */
+  proef('slot', (el, $, $$) => {
+    const KLEUREN = [['blauw', '#57b1f2'], ['paars', '#a78bea'], ['roze', '#f58fb4'], ['oranje', '#ff9a5c'], ['cyaan', '#2fb5c4']];
+    const HOOGTES = 6;
+    const STAP = 14;
+    const LIJN = 190; // hoogte van de scheidslijn in de tekening
+    const x = (i) => 306 + i * 92;
+    const tand = (h) => 312 - h * STAP; // bovenkant van de sleutel bij hoogte h
+    const ONDERDELEN = [
+      ['Veer', 'De veer duwt alles naar beneden, zodat de pinnen altijd op de sleutel rusten.', 128, 26, x(0), 66],
+      ['Stalen pin', 'Boven elke gekleurde pin zit een stalen pin. Steekt die door de rode lijn, dan zit de binnenkant vast en draait er niets.', 128, 84, x(0) - 14, 128],
+      ['Rode lijn', 'Hier zit de snede tussen de vaste buitenkant en het draaibare binnenste. Alleen als geen enkele pin hier doorheen steekt, kan het slot draaien.', 128, 142, 250, LIJN],
+      ['Gekleurde pin', 'Elke gekleurde pin heeft een andere lengte. Dat verschil is het geheim van dit slot.', 690, 392, x(4) + 8, 250],
+      ['Sleutel', 'Elke tand tilt één pin op. Een klein beetje te hoog of te laag is al genoeg om vast te zitten.', 128, 392, 180, 322],
+    ];
+    const tekening = $('[data-snede]');
+    const smal = matchMedia('(max-width: 700px)');
+    // op een telefoon vallen het oog van de sleutel en de namen weg, zodat de pinnen groter worden
+    const SMAL = [[196, 60], [196, 112], [196, LIJN], [724, 326], [196, 356]];
+    const dicht = $('[data-dekplaat]');
+    let geheim = [];
+    let tanden = [];
+    let open = false;
+    let pogingen = 0;
+    let gekozen = 0;
+
+    function vorm() {
+      const punten = tanden.map((h, i) => 'L' + (x(i) - 14) + ' ' + tand(h) + 'H' + (x(i) + 14)).join('');
+      return 'M150 306H252' + punten + 'L' + (x(4) + 44) + ' 318L' + (x(4) + 30) + ' 336H150Z';
+    }
+    const vak = (vx, vy, b, h, kleur, extra) => '<rect x="' + vx + '" y="' + vy + '" width="' + b + '" height="' + h + '" fill="' + kleur + '" stroke="var(--ti)" stroke-width="2.6" ' + (extra || '') + '/>';
+    function teken() {
+      tekening.setAttribute('viewBox', smal.matches ? '156 10 624 382' : '0 0 800 420');
+      let s = '<path d="M236 24H770V376H236Z" fill="#9db4bd"/><path d="M236 24H770V44H236Z" fill="#cfdce1"/>'
+        + '<path d="M236 ' + LIJN + 'H770V352H236Z" fill="#ffdc8a"/><path d="M236 296H770V352H236Z" fill="#e0921a"/><path d="M236 300H752V342H236Z" fill="#7a4a12"/>';
+      tanden.forEach((h, i) => {
+        const top = tand(h) - (tand(geheim[i]) - LIJN); // bovenkant van de gekleurde pin
+        s += '<path d="M' + (x(i) - 20) + ' 44H' + (x(i) + 20) + 'V300H' + (x(i) - 20) + 'Z" fill="#f4f8f9"/>';
+        const onder = open ? LIJN : top;
+        const veerlengte = onder - 50 - 44;
+        const slag = Array.from({ length: 6 }, (_, k) => 'L' + (x(i) + (k % 2 ? -12 : 12)) + ' ' + (44 + veerlengte * (k + 0.5) / 6).toFixed(1)).join('');
+        s += '<path d="M' + x(i) + ' 44' + slag + 'L' + x(i) + ' ' + (onder - 50) + '" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linejoin="round"/>';
+        s += vak(x(i) - 16, onder - 50, 32, 50, '#cfdce1');
+        s += '<path d="M' + (x(i) - 16) + ' ' + top + 'h32V' + (tand(h) - 10) + 'l-10 10h-12l-10 -10Z" fill="' + KLEUREN[i][1] + '" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round"/>';
+        if (top - LIJN === 0) s += '<path d="M' + (x(i) - 6) + ' ' + (LIJN + 14) + 'l5 6l9 -11" fill="none" stroke="var(--ti)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
+      });
+      s += '<path d="' + vorm() + '" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round"/>';
+      s += '<path d="M236 ' + LIJN + 'H770" stroke="#d7372a" stroke-width="4" stroke-dasharray="' + (open ? 'none' : '12 7') + '"/>';
+      s += '<path d="M236 24H770V376H236Z" fill="none" stroke="var(--ti)" stroke-width="3.4" stroke-linejoin="round"/>';
+      if (dicht.checked && !open) s += '<path d="M236 24H770V376H236Z" fill="#cfdce1" stroke="var(--ti)" stroke-width="3.4"/><path d="M236 24H770V44H236Z" fill="#e6eef1"/><circle cx="503" cy="200" r="62" fill="#ffc23d" stroke="var(--ti)" stroke-width="3"/><text x="503" y="222" text-anchor="middle" class="vraagteken">?</text>';
+      // het oog van de sleutel; is het slot open, dan is hij gedraaid en zie je hem van opzij
+      s += open
+        ? '<path d="M74 312H150V330H74Z" fill="#e0921a" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round"/>'
+        : '<circle cx="104" cy="318" r="52" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.6"/><path d="M56 334a52 52 0 0 0 96 0a60 60 0 0 1 -96 0Z" fill="#e0921a"/><circle cx="92" cy="318" r="17" fill="#fff" stroke="var(--ti)" stroke-width="2.6"/>';
+      // voorkant van het slot: het binnenste draait echt
+      s += '<g transform="translate(60 208)"><circle r="40" fill="#9db4bd" stroke="var(--ti)" stroke-width="2.6"/><g transform="rotate(' + (open ? 90 : 0) + ')"><circle r="26" fill="#ffdc8a" stroke="var(--ti)" stroke-width="2.6"/><path d="M0 -14V14" stroke="var(--ti)" stroke-width="7" stroke-linecap="round"/></g></g>';
+      if (!dicht.checked || open) {
+        ONDERDELEN.forEach(([naam, , ox, oy, nx, ny], i) => {
+          const [bx, by] = smal.matches ? SMAL[i] : [ox, oy];
+          const breed = naam.length * 8.2 + 46;
+          s += '<g data-cijfer="' + i + '" class="' + (i === gekozen ? 'aan' : '') + '"><path class="wijzer" d="M' + bx + ' ' + by + 'L' + nx + ' ' + ny + '"/><circle class="wijzer-punt" cx="' + nx + '" cy="' + ny + '" r="4"/>'
+            + '<g class="nummer" transform="translate(' + bx + ' ' + by + ')"><g class="schaal"><g class="naambord"><rect x="' + (14 - breed) + '" y="-14" width="' + breed + '" height="28" rx="14"/><text x="-20" dy=".35em" text-anchor="end">' + naam + '</text></g><circle class="rondje" r="14"/><text class="nr" dy=".35em" text-anchor="middle">' + (i + 1) + '</text></g></g></g>';
+        });
+      }
+      tekening.innerHTML = s;
+    }
+    function kies(i) {
+      gekozen = i;
+      $$('[data-uitlegknoppen] button').forEach((k, j) => k.setAttribute('aria-pressed', String(j === i)));
+      $('[data-uitlegtekst]').textContent = ONDERDELEN[i][1];
+      teken();
+    }
+    function toon() {
+      $$('[data-hoogte]').forEach((o, i) => { o.textContent = tanden[i]; });
+      $$('.tand button').forEach((k) => {
+        const h = tanden[Number(k.dataset.pin)] + Number(k.dataset.stap);
+        k.disabled = h < 1 || h > HOOGTES;
+      });
+      teken();
+    }
+    function begin() {
+      geheim = KLEUREN.map(() => 1 + Math.floor(Math.random() * HOOGTES));
+      // alle tanden beginnen gelijk; past dat toevallig al ergens, dan is dat mooi meegenomen
+      tanden = KLEUREN.map(() => 3);
+      if (geheim.every((g) => g === 3)) geheim[0] = 5;
+      open = false;
+      pogingen = 0;
+      $('[data-uit]').textContent = 'De sleutel zit erin, maar draait nog niet.';
+      toon();
+    }
+    KLEUREN.forEach(([naam, kleur], i) => {
+      const vakje = maak('div', 'tand');
+      vakje.style.setProperty('--pin', kleur);
+      [['hoger', 1, '▲'], ['lager', -1, '▼']].forEach(([woord, stap, teken_], k) => {
+        const knop = maak('button', '', teken_);
+        knop.type = 'button';
+        knop.dataset.pin = i;
+        knop.dataset.stap = stap;
+        knop.setAttribute('aria-label', 'Tand onder de pin ' + naam + ' ' + woord);
+        knop.addEventListener('click', () => {
+          tanden[i] += stap;
+          if (open) $('[data-uit]').textContent = 'Een andere tand: het slot zit weer vast.';
+          open = false;
+          toon();
+        });
+        if (k) { const stand = maak('output', ''); stand.dataset.hoogte = ''; vakje.append(stand); }
+        vakje.append(knop);
+      });
+      vakje.append(maak('span', '', naam));
+      $('[data-tanden]').append(vakje);
+    });
+    ONDERDELEN.forEach(([naam], i) => {
+      const knop = maak('button');
+      knop.type = 'button';
+      knop.append(maak('b', '', String(i + 1)), naam);
+      knop.addEventListener('click', () => kies(i));
+      $('[data-uitlegknoppen]').append(knop);
+    });
+    tekening.addEventListener('click', (e) => { const g = e.target.closest('[data-cijfer]'); if (g) kies(Number(g.dataset.cijfer)); });
+    $('[data-draai]').addEventListener('click', () => {
+      if (open) return;
+      pogingen += 1;
+      const mis = geheim.filter((g, i) => g !== tanden[i]).length;
+      open = !mis;
+      const keer = pogingen === 1 ? 'in één poging' : 'na ' + getal(pogingen) + ' pogingen';
+      $('[data-uit]').textContent = open ? 'Klik. Alle pinnen staan op de rode lijn en het slot draait, ' + keer + '. Er waren 7.776 sleutels mogelijk.'
+        : dicht.checked ? 'Hij draait niet. Poging ' + getal(pogingen) + ' van hooguit 7.776. Welke tand er fout is, zegt het slot niet.'
+        : 'Hij draait niet: ' + (mis === 1 ? 'één pin staat' : mis + ' pinnen staan') + ' niet op de rode lijn. Zoek de pinnen zonder vinkje.';
+      toon();
+    });
+    $('[data-nieuw]').addEventListener('click', begin);
+    dicht.addEventListener('change', toon);
+    smal.addEventListener('change', teken);
+    begin();
+    kies(0);
   });
 
   /* ---- Hoe lang raadt een computer? ---- */
@@ -363,14 +507,14 @@
       const { width: b, height: h } = doek;
       const gat = 40 + stand.deur * 1.4;
       ctx.clearRect(0, 0, b, h);
-      ctx.fillStyle = kleur('--inkt');
+      ctx.fillStyle = kleur('--ti');
       ctx.fillRect(DEUR, 0, 18, h / 2 - gat / 2);
       ctx.fillRect(DEUR, h / 2 + gat / 2, 18, h / 2 - gat / 2);
-      ctx.font = '600 30px Inter, sans-serif';
-      ctx.fillText('de website', DEUR + 60, 50);
-      if ($('#filter').checked) { ctx.fillStyle = kleur('--groen'); ctx.fillRect(560, 20, 10, h - 40); ctx.fillText('portier', 584, 50); }
+      ctx.font = '600 ' + Math.max(28, 13 * b / (doek.clientWidth || b)) + 'px Inter, sans-serif';
+      ctx.fillText('de website', DEUR + 34, 54);
+      if ($('#filter').checked) { ctx.fillStyle = '#e0921a'; ctx.fillRect(556, 20, 16, h - 40); ctx.fillStyle = kleur('--ti'); ctx.fillText('portier', 584, 50); }
       bezoekers.forEach((p) => {
-        ctx.fillStyle = kleur(p.nep ? '--rood' : '--accent');
+        ctx.fillStyle = p.nep ? '#ff7564' : '#1f8f61';
         ctx.beginPath();
         if (p.nep) ctx.rect(p.x - 8, p.y - 8, 16, 16); else ctx.arc(p.x, p.y, 11, 0, 7);
         ctx.fill();
@@ -477,11 +621,19 @@
     const DEUREN = ['Bank', 'E-mail', 'WhatsApp', 'Foto’s', 'Webwinkel', 'Zorg', 'Muziek', 'Werk', 'Forum', 'Spelletjes', 'Energie', 'Reisbureau'];
     const DICHT = [true, false, false, false, false, false, false, false, false, false, false, false];
     let bezig = false;
+    // een deur in de tekenstijl: dicht met een hangslot, of op een kier met het donker erachter
+    const lijn = 'stroke="var(--ti)" stroke-width="2.4" stroke-linejoin="round"';
+    const DEUR = '<svg viewBox="0 0 74 104" aria-hidden="true"><path d="M2 98H72" ' + lijn + '/><rect x="10" y="6" width="54" height="92" fill="#fff" ' + lijn + '/>'
+      + '<g class="op-slot"><rect x="15" y="11" width="44" height="87" fill="#3dbf88" ' + lijn + '/><path d="M21 18H53V46H21ZM21 54H53V90H21Z" fill="#9fe0c2"/>'
+      + '<path d="M40 63v-6a7 7 0 0 1 14 0v6" fill="none" stroke="var(--ti)" stroke-width="6"/><path d="M40 63v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#9db4bd" stroke-width="2.6"/>'
+      + '<rect x="35" y="62" width="24" height="19" rx="3" fill="#ffc23d" ' + lijn + '/><path d="M47 69v5" stroke="var(--ti)" stroke-width="4" stroke-linecap="round"/></g>'
+      + '<g class="op-een-kier"><rect x="15" y="11" width="44" height="87" fill="#44626d" ' + lijn + '/><path d="M15 98V11L42 20V103Z" fill="#ff7564" ' + lijn + '/><path d="M21 48V21L36 26V51ZM21 91V58L36 60V94Z" fill="#ffb3a8"/><circle cx="37" cy="55.5" r="2.6" fill="#ffc23d"/></g></svg>';
     const rij = $('[data-deuren]');
     DEUREN.forEach((naam, i) => {
       const knop = maak('button', 'deurtje');
       knop.type = 'button';
-      knop.append(maak('i'), maak('span', '', naam));
+      knop.innerHTML = DEUR;
+      knop.append(maak('span', '', naam));
       knop.addEventListener('click', () => { if (bezig) return; DICHT[i] = !DICHT[i]; toon(); });
       rij.append(knop);
     });

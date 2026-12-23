@@ -1388,7 +1388,7 @@ function koppelLegenda(fig, attribuut) {
     }),
   );
   document.querySelectorAll('main svg[viewBox]').forEach((svg) => {
-    if (svg.querySelector('text, [data-lagen]')) meet.observe(svg);
+    if (svg.matches('[data-snede]') || svg.querySelector('text, [data-lagen], [data-treden]')) meet.observe(svg);
   });
 
   // alles wissen wat deze browser over dit onderwerp onthoudt
