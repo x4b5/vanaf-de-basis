@@ -1,69 +1,78 @@
-/* Opengewerkte tekeningen: een laptop, een processor en een pakketje die je met een schuif uit elkaar trekt,
-   en een transistor in doorsnede. Elk ding bestaat uit platte lagen die schuin naar rechts weglopen. */
+/* Opengewerkte tekeningen in pixels: een laptop, een processor en een pakketje die je met een schuif uit elkaar trekt,
+   en een transistor in doorsnede. Elk onderdeel is een plat velletje pixels dat dikte krijgt en schuin wordt weggezet. */
 (function () {
   'use strict';
-  const { pad, vak, rond, label } = window.Plaat;
+  const { Vel, K, bordje } = window.Pixel;
   const $ = id => document.getElementById(id);
-  const PAPIER = 'var(--papier)', VOOR = 'var(--vlak)', LICHT = 'url(#ets-licht)', HALF = 'url(#ets-half)', DIEP = 'url(#ets-diep)', LIGGEND = 'url(#ets-vlak)', ACC = 'url(#ets-accent)', ACCD = 'url(#ets-accent-diep)';
-  const reeks = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const EENHEID = 4; // de cijfers liggen in een svg over het canvas: vier eenheden per pixel
+  const vel = (b, h, f, grond) => { const v = new Vel(b, h, grond); f(v); return v; };
+  const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // (u, v) ligt op een laag, d is de diepte. Een negatieve d steekt naar voren uit.
-  const P = (u, v, d = 0) => [u * 0.86 + d, v + u * 0.26 - d * 0.2];
-  const weg = pts => 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L');
-  const veel = (pts, vul, dik = 1) => pad(weg(pts.map(([u, v, d]) => P(u, v, d))) + 'Z', vul, dik);
-  const lijn = (pts, dik = 1, extra = '') => pad(weg(pts.map(([u, v, d]) => P(u, v, d))), 'none', dik, extra);
-  const vlak = (u, v, b, h, vul, dik = 1, d = 0) => veel([[u, v, d], [u + b, v, d], [u + b, v + h, d], [u, v + h, d]], vul, dik);
-  const schijf = (u, v, r, vul = PAPIER, dik = 1.2, d = 0) => veel(Array.from({ length: 24 }, (_, i) => [u + Math.cos(i / 24 * 6.283) * r, v + Math.sin(i / 24 * 6.283) * r, d]), vul, dik);
-  function blok(u, v, b, h, dik, d, voor = VOOR, zij = HALF, rand = 1.4) {
-    return veel([[u + b, v, d], [u + b, v, d + dik], [u + b, v + h, d + dik], [u + b, v + h, d]], zij, rand) +
-      veel([[u, v, d], [u, v, d + dik], [u + b, v, d + dik], [u + b, v, d]], PAPIER, rand) + vlak(u, v, b, h, voor, rand, d);
+  /* Zet een onderdeel schuin neer: per vier pixels naar rechts zakt het er één, en de dikte loopt naar rechtsboven.
+     diep: hoe dik het is. steekt: hoe ver het uit de laag naar voren komt. */
+  function zetNeer(doel, wie, X, Y, { v, x, y, diep, boven, zij }, steekt, nr) {
+    const vorm = new Vel(doel.b, doel.h);
+    for (let z = diep; z >= 0; z--) v.p.forEach((c, i) => {
+      if (!c) return;
+      const a = i % v.b, b = Math.floor(i / v.b), d = z - steekt;
+      vorm.zet(X + x + a + d, Y + y + b + Math.floor((x + a) / 4) - Math.floor(d / 2), z ? (v.pak(a + 1, b) ? boven : zij) : c);
+    });
+    vorm.rand().p.forEach((c, i) => { if (c) { doel.p[i] = c; wie[i] = nr; } });
   }
-  const op = (u, v, s, maat, d = 0, extra = '') => { const [x, y] = P(u, v, d); return `<text transform="matrix(.86 .26 0 1 ${x.toFixed(1)} ${y.toFixed(1)})" style="font:700 ${maat}px var(--titel)" ${extra}>${s}</text>`; };
 
-  /* o.lagen loopt van voor naar achter. teken(aan) geeft een lijst van [id, tekening, anker (u, v), waar het cijfer hangt (dx, dy)].
-     o.ruim en o.smal zeggen waar elke laag ligt als alles open is, op een breed scherm en op een telefoon. */
+  /* o.lagen loopt van voor naar achter; elke laag heeft delen: { id, v, x, y, diep, boven, zij, steekt, punt: [x, y], cijfer: [dx, dy], links }.
+     Zonder cijfer hoort het bij het onderdeel met hetzelfde id. o.ruim en o.smal: hoe groot het veld is en waar elke laag ligt als alles open is. */
   function opengewerkt(doel, o) {
-    const vakje = $(doel); let gekozen = o.eerst;
-    vakje.innerHTML = `<svg role="img" aria-label="${o.label}"></svg><label for="${doel}-open">${o.schuif} <output for="${doel}-open"></output></label><input type="range" id="${doel}-open" min="0" max="100" value="100">` +
+    const vakje = $(doel); let gekozen = o.eerst, wie = [], plek = o.ruim, tel = 0;
+    vakje.innerHTML = `<div class="plaat veld"><canvas role="img" aria-label="${o.label}"></canvas><svg aria-hidden="true"></svg></div><label for="${doel}-open">${o.schuif} <output for="${doel}-open"></output></label><input type="range" id="${doel}-open" min="0" max="100" value="100">` +
       `<div class="cijferlijst" role="group" aria-label="Kies een onderdeel">${o.delen.map((d, i) => `<button type="button" data-id="${d.id}"><b>${i + 1}</b>${d.naam}</button>`).join('')}</div><div class="uitleg" aria-live="polite"></div>`;
-    const svg = vakje.querySelector('svg'), schuif = vakje.querySelector('input'), uitleg = vakje.querySelector('.uitleg');
+    const canvas = vakje.querySelector('canvas'), svg = vakje.querySelector('svg'), schuif = vakje.querySelector('input'), uitleg = vakje.querySelector('.uitleg');
     const nr = id => o.delen.findIndex(d => d.id === id) + 1;
     function teken() {
-      if (!svg.clientWidth) return;
-      const t = schuif.value / 100, plek = innerWidth <= 700 ? o.smal : o.ruim, schaal = svg.clientWidth / plek.vb[2], maat = Math.max(16, 15 / schaal);
-      svg.setAttribute('viewBox', plek.vb.join(' '));
-      let lagen = '', cijfers = '';
+      if (!vakje.clientWidth) return;
+      const smal = innerWidth <= 700, t = schuif.value / 100; plek = smal ? o.smal : o.ruim;
+      const [B, H] = plek.veld, beeld = new Vel(B, H); wie = [];
+      let cijfers = '';
+      const maat = Math.max(16, 14.5 / (vakje.clientWidth / (B * EENHEID)));
       for (let i = o.lagen.length - 1; i >= 0; i--) {
-        const [ox, oy] = plek.open[i], d = o.lagen[i].dicht, x = plek.dicht[0] + d + (ox - plek.dicht[0] - d) * t, y = plek.dicht[1] - d * 0.2 + (oy - plek.dicht[1] + d * 0.2) * t;
-        lagen += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
-        o.lagen[i].teken(id => id === gekozen).forEach(([id, s, [u, v, diep], [dx, dy]]) => {
-          lagen += `<g class="onderdeel${id === gekozen ? ' aan' : ''}" data-id="${id}">${s}</g>`;
-          const [ax, ay] = P(u, v, diep);
-          if (t > 0.7) cijfers += `<g data-id="${id}">${label({ x: x + ax + dx, y: y + ay + dy, n: nr(id), naar: [x + ax, y + ay], maat, aan: id === gekozen })}</g>`;
+        const { dicht, delen } = o.lagen[i], [ox, oy] = plek.open[i], [mx, my] = plek.dicht;
+        const X = Math.round(mx + dicht + (ox - mx - dicht) * t), Y = Math.round(my - Math.floor(dicht / 2) + (oy - my + Math.floor(dicht / 2)) * t);
+        delen.forEach(d => {
+          const aan = d.id === gekozen, steekt = (d.steekt || 0) + (aan && d.steekt ? 4 : 0);
+          zetNeer(beeld, wie, X, Y, d, steekt, nr(d.id));
+          if (!d.punt || t < 0.7) return;
+          const px = X + d.punt[0] - steekt, py = Y + d.punt[1] + Math.floor(d.punt[0] / 4) + Math.floor(steekt / 2), [dx, dy] = (smal && d.smal) || d.cijfer;
+          cijfers += bordje({ x: (px + dx) * EENHEID, y: (py + dy) * EENHEID, n: nr(d.id), naam: smal ? '' : o.delen[nr(d.id) - 1].naam, naar: [px * EENHEID, py * EENHEID], maat, aan, links: d.links });
         });
-        lagen += '</g>';
       }
-      svg.innerHTML = lagen + cijfers;
+      const k = Math.min(8, Math.ceil(vakje.clientWidth * Math.min(2, devicePixelRatio || 1) / B));
+      beeld.op(canvas, k); svg.setAttribute('viewBox', `0 0 ${B * EENHEID} ${H * EENHEID}`); svg.innerHTML = cijfers;
       vakje.querySelector('output').textContent = t < 0.05 ? 'dicht' : t > 0.95 ? 'helemaal open' : Math.round(t * 100) + '% open';
     }
+    const straks = () => { cancelAnimationFrame(tel); tel = requestAnimationFrame(teken); };
     function kies(id) {
       gekozen = id; if (schuif.value < 70) schuif.value = 100;
       const d = o.delen.find(q => q.id === id), naar = d.naar ? `<p><a href="#${d.naar}">Lees verder: ${$(d.naar).dataset.naam}</a></p>` : '';
       vakje.querySelectorAll('.cijferlijst button').forEach(k => k.setAttribute('aria-pressed', String(k.dataset.id === id)));
       uitleg.innerHTML = `<h3>${nr(id)}. ${d.naam}</h3><p>${d.tekst}</p>${naar}`; teken();
     }
-    vakje.addEventListener('click', e => { const g = e.target.closest('[data-id]'); if (g) kies(g.dataset.id); });
-    schuif.addEventListener('input', teken); window.addEventListener('resize', teken); window.addEventListener('blad', teken);
+    vakje.querySelector('.cijferlijst').addEventListener('click', e => { const k = e.target.closest('button'); if (k) kies(k.dataset.id); });
+    vakje.querySelector('.veld').addEventListener('click', e => {
+      const g = e.target.closest('[data-cijfer]'); if (g) return kies(o.delen[g.dataset.cijfer - 1].id);
+      const r = canvas.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * plek.veld[0]), y = Math.floor((e.clientY - r.top) / r.height * plek.veld[1]), n = wie[y * plek.veld[0] + x];
+      if (n) kies(o.delen[n - 1].id);
+    });
+    schuif.addEventListener('input', straks); window.addEventListener('resize', straks); window.addEventListener('blad', teken);
     kies(gekozen);
   }
 
-  const schroef = (u, v) => schijf(u, v, 4, PAPIER, 1.1) + lijn([[u - 2.6, v - 2.6], [u + 2.6, v + 2.6]], 1);
+  const schroeven = (v, pts) => pts.forEach(([x, y]) => v.r(x, y, 3, 3, K.g3).r(x, y + 1, 3, 1, K.g4));
 
   /* ---------- een laptop, laag voor laag ---------- */
   opengewerkt('d-laptop', {
     label: 'Opengewerkte laptop met acht genummerde onderdelen. De knoppen eronder geven bij elk onderdeel uitleg.', schuif: 'Trek de laptop uit elkaar', eerst: 'processor',
-    ruim: { vb: [0, -44, 1064, 400], dicht: [370, 30], open: [[4, 38], [264, 30], [524, 20], [790, 14]] },
-    smal: { vb: [0, 0, 620, 790], dicht: [150, 220], open: [[16, 62], [330, 24], [16, 452], [330, 424]] },
+    ruim: { veld: [400, 142], dicht: [136, 38], open: [[6, 44], [102, 38], [200, 38], [300, 30]] },
+    smal: { veld: [204, 236], dicht: [44, 70], open: [[4, 28], [106, 26], [4, 146], [106, 134]] },
     delen: [
       { id: 'scherm', naam: 'Scherm', tekst: 'Miljoenen puntjes, elk met een beetje rood, groen en blauw. Voor de computer is het een lange lijst getallen.', naar: 'bits' },
       { id: 'toetsen', naam: 'Toetsenbord', tekst: 'Een toets is een schakelaar. Druk je erop, dan krijgt jouw programma meteen een beurt van de processor.', naar: 'planner' },
@@ -75,39 +84,36 @@
       { id: 'accu', naam: 'Accu', tekst: 'Neemt vaak de meeste ruimte in. Elke schakelaar die omgaat, kost een beetje stroom.' }
     ],
     lagen: [
-      { dicht: 0, teken: aan => [['scherm',
-        blok(0, 0, 300, 200, 7, 0, VOOR, aan('scherm') ? ACCD : HALF, 1.8) + vlak(5, 5, 290, 190, 'none', 0.7) + schijf(150, 7.5, 1.8, DIEP, 0.8) +
-        vlak(12, 14, 276, 168, LIGGEND, 1.6) + schijf(216, 56, 21, aan('scherm') ? ACC : PAPIER, 1.4) + reeks(12, i => { const h = i / 12 * 6.283; return lijn([[216 + Math.cos(h) * 26, 56 + Math.sin(h) * 26], [216 + Math.cos(h) * 34, 56 + Math.sin(h) * 34]], 1.2); }) +
-        veel([[12, 140], [58, 74], [84, 104], [118, 52], [164, 112], [186, 92], [232, 146], [232, 182], [12, 182]], PAPIER, 1.4) + veel([[118, 52], [164, 112], [186, 92], [232, 146], [160, 150], [128, 108]], HALF, 0.8) + veel([[58, 74], [84, 104], [104, 146], [70, 118]], HALF, 0.8) +
-        veel([[12, 152], [70, 138], [150, 158], [220, 140], [288, 156], [288, 182], [12, 182]], LICHT, 1.2) + reeks(5, i => { const u = 214 + i * 15, v = 150 - (i % 2) * 5; return veel([[u, v - 22], [u + 7, v + 4], [u - 7, v + 4]], DIEP, 1); }) +
-        vlak(12, 182, 276, 9, PAPIER, 1) + reeks(6, i => vlak(112 + i * 13, 184, 7, 5, i === 2 ? DIEP : LICHT, 0.7)), [150, 0], [14, -26]]] },
-      { dicht: 12, teken: aan => [['toetsen',
-        blok(0, 0, 300, 200, 9, 0, VOOR, aan('toetsen') ? ACCD : HALF, 1.8) + vlak(24, 12, 252, 104, DIEP, 1.2) +
-        reeks(5, r => reeks(14, k => r === 4 && k > 3 && k < 9 ? (k === 4 ? blok(27 + 4 * 17.7, 14.5 + r * 20, 85, 16, 3, -3, PAPIER, HALF, 0.9) : '') : blok(27 + k * 17.7, 14.5 + r * 20, 14.5, 16, 3, -3, aan('toetsen') && (r + k * 3) % 11 === 5 ? ACC : PAPIER, HALF, 0.9))) +
-        vlak(98, 128, 104, 60, PAPIER, 1.4) + vlak(101, 131, 98, 54, 'none', 0.6) + [6, 282].map(u => reeks(16, r => reeks(3, k => schijf(u + 1 + k * 5, 18 + r * 6, 1, DIEP, 0.6)))).join(''), [150, 0], [14, -26]]] },
-      { dicht: 26, teken: aan => [
-        ['bord', veel([[6, 10, 5], [294, 10, 5], [294, 10], [6, 10]], PAPIER, 1.2) + veel([[294, 10], [294, 10, 5], [294, 126, 5], [294, 126]], aan('bord') ? ACCD : HALF, 1.4) +
-          veel([[6, 10], [294, 10], [294, 126], [196, 126], [184, 142], [110, 142], [98, 126], [6, 126]], VOOR, 1.8) +
-          reeks(7, i => lijn([[96, 62 + i * 5], [108 - i, 62 + i * 5], [118, 62 + i * 4]], aan('bord') ? 1.6 : 0.9) + lijn([[172, 40 + i * 6], [184 + i, 40 + i * 6], [198, 34 + i * 10]], aan('bord') ? 1.6 : 0.9) + lijn([[126 + i * 6, 88], [126 + i * 6, 104 + i * 3], [116 + i * 9, 132]], aan('bord') ? 1.6 : 0.9)) +
-          reeks(5, i => lijn([[62, 26 + i * 4], [84 + i * 3, 26 + i * 4], [104, 38 + i * 4], [118, 38 + i * 4]], 0.9)) +
-          reeks(6, i => blok(18 + i * 13, 108, 8, 10, 6, -6, LICHT, DIEP, 1)) + reeks(5, i => blok(206 + i * 15, 106, 10, 12, 8, -8, PAPIER, HALF, 1)) + [[14, 17], [286, 17], [14, 100], [286, 92]].map(([u, v]) => schroef(u, v)).join('') +
-          blok(120, 122, 54, 12, 7, -7, HALF, DIEP, 1.1), [147, 141], [10, 40]],
-        ['opslag', blok(16, 60, 80, 30, 6, -6, aan('opslag') ? ACC : VOOR, aan('opslag') ? ACCD : HALF) + reeks(3, i => vlak(22 + i * 22, 65, 18, 20, i === 2 ? PAPIER : DIEP, 1, -6)) + lijn([[88, 64, -6], [88, 87, -6]], 3), [34, 90, -6], [-6, 74]],
-        ['wifi', blok(22, 22, 40, 26, 6, -6, aan('wifi') ? ACC : VOOR, aan('wifi') ? ACCD : HALF) + vlak(27, 26, 20, 17, LICHT, 0.9, -6) + schijf(54, 29, 2.4, DIEP, 0.9, -6) + schijf(54, 40, 2.4, DIEP, 0.9, -6) + lijn([[54, 29, -6], [70, 8, -10], [58, -6, 0], [20, -4, 0]], 1.6) + lijn([[54, 40, -6], [78, 14, -10], [66, -10, 0], [20, -9, 0]], 1.6), [32, 22, -6], [-14, -52]],
-        ['processor', blok(114, 28, 62, 62, 5, -5, PAPIER, HALF) + reeks(8, i => vlak(118 + i * 7, 30.5, 4, 3, DIEP, 0.5, -5) + vlak(118 + i * 7, 84.5, 4, 3, DIEP, 0.5, -5)) + blok(125, 39, 40, 40, 9, -14, aan('processor') ? ACC : LICHT, aan('processor') ? ACCD : DIEP, 1.6) + vlak(132, 46, 26, 26, 'none', 1, -14), [145, 39, -14], [12, -76]],
-        ['geheugen', [30, 64].map(v => blok(200, v, 84, 24, 6, -6, aan('geheugen') ? ACC : VOOR, aan('geheugen') ? ACCD : HALF) + reeks(4, i => vlak(205 + i * 19, v + 4, 14, 12, DIEP, 0.9, -6)) + reeks(16, i => lijn([[203 + i * 5, v + 19, -6], [203 + i * 5, v + 23, -6]], 1.2))).join(''), [246, 30, -6], [12, -88]]] },
-      { dicht: 44, teken: aan => [['accu',
-        blok(0, 0, 300, 200, 9, 0, VOOR, HALF, 1.8) + vlak(7, 7, 286, 186, 'none', 0.8) + reeks(9, i => vlak(74 + i * 17, 16, 11, 5, DIEP, 0.8) + vlak(74 + i * 17, 26, 11, 5, DIEP, 0.8)) + lijn([[14, 118], [286, 118]], 2.4) + lijn([[60, 44], [60, 112]], 0.9) + lijn([[240, 44], [240, 112]], 0.9) + lijn([[60, 78], [240, 78]], 0.9) +
-        [[14, 14], [286, 14], [14, 186], [286, 186], [150, 110]].map(([u, v]) => schroef(u, v)).join('') +
-        reeks(3, i => blok(24 + i * 86, 126, 80, 56, 12, -12, aan('accu') ? ACC : VOOR, aan('accu') ? ACCD : HALF, 1.6) + vlak(32 + i * 86, 138, 52, 26, PAPIER, 0.9, -12) + op(37 + i * 86, 156, i % 2 ? '+  −' : 'accu', 16, -12)) + lijn([[150, 126, -12], [150, 112, -6], [168, 96, 0], [168, 78, 0]], 2.4), [235, 182, -12], [10, 34]]] }
+      { dicht: 0, delen: [{ id: 'scherm', x: 0, y: 0, diep: 3, boven: K.g3, zij: K.g3, punt: [40, 1], cijfer: [-12, -26], v: vel(88, 60, v => {
+        v.r(4, 4, 80, 50, K.lucht).o(66, 15, 6, 6, K.geel).r(18, 11, 14, 4, K.wit).r(21, 9, 7, 2, K.wit).v([[4, 46], [24, 20], [38, 38], [48, 26], [66, 46]], K.paars).v([[24, 20], [38, 38], [40, 46], [28, 46]], K.paarsdiep).v([[48, 26], [66, 46], [54, 46]], K.paarsdiep).v([[20, 25], [24, 20], [28, 25]], K.wit);
+        v.o(20, 56, 26, 12, K.groen).o(68, 58, 30, 13, K.groendiep).r(4, 48, 80, 6, K.wit); [K.roze, K.blauw, K.geel, K.muntmid, K.oranje].forEach((c, i) => v.r(28 + i * 7, 49, 4, 4, c));
+        v.r(0, 0, 88, 4, K.g4).r(0, 54, 88, 6, K.g4).r(0, 0, 4, 60, K.g4).r(84, 0, 4, 60, K.g4).r(43, 1, 2, 2, K.munt).r(38, 56, 12, 2, K.g3);
+      }) }] },
+      { dicht: 5, delen: [{ id: 'toetsen', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.g3, punt: [40, 1], cijfer: [-12, -26], v: vel(88, 60, v => {
+        v.r(4, 4, 80, 32, K.g3); for (let r = 0; r < 5; r++) for (let k = 0; k < 13; k++) if (r < 4 || k < 3 || k > 9) v.r(5 + k * 6, 5 + r * 6, 5, 5, r === 1 && k === 12 ? K.roze : r === 0 ? K.blauw : K.wit).r(5 + k * 6, 9 + r * 6, 5, 1, r === 1 && k === 12 ? K.rozediep : r === 0 ? K.blauwdiep : K.g2);
+        v.r(23, 29, 41, 5, K.wit).r(23, 33, 41, 1, K.g2).k(28, 40, 32, 17, K.wit, K.g3); for (let y = 42; y < 56; y += 3) for (const x of [6, 10, 14, 70, 74, 78]) v.zet(x, y, K.g4);
+      }, K.g1) }] },
+      { dicht: 10, delen: [
+        { id: 'bord', x: 0, y: 4, diep: 2, boven: K.munt, zij: K.muntdiep, punt: [58, 41], cijfer: [2, 26], v: vel(88, 42, v => {
+          v.r(0, 0, 88, 36, K.muntmid).r(26, 36, 30, 6, K.muntmid); for (let i = 0; i < 5; i++) v.r(24, 12 + i * 3, 12, 1, K.geel).r(52, 8 + i * 4, 10, 1, K.geel).r(37 + i * 3, 26, 1, 12, K.geel); v.r(16, 6, 1, 4, K.geel).r(16, 6, 16, 1, K.geel).r(32, 6, 1, 6, K.geel);
+          for (let i = 0; i < 5; i++) v.r(4 + i * 5, 31, 3, 3, K.wit).r(4 + i * 5, 33, 3, 1, K.g3); for (let i = 0; i < 4; i++) v.r(64 + i * 6, 29, 4, 5, K.g4).r(64 + i * 6, 29, 4, 1, K.wit); v.r(32, 38, 20, 3, K.ti).r(33, 39, 18, 1, K.geel); schroeven(v, [[1, 1], [84, 1], [84, 32], [1, 24]]);
+        }) },
+        { id: 'opslag', x: 3, y: 20, diep: 2, steekt: 2, boven: K.creme, zij: K.oranje, punt: [10, 28], cijfer: [-3, 32], v: vel(24, 9, v => { v.r(2, 2, 6, 5, K.ti).r(10, 2, 6, 5, K.ti).r(18, 2, 4, 5, K.wit); }, K.geel) },
+        { id: 'wifi', x: 5, y: 8, diep: 2, steekt: 2, boven: K.creme, zij: K.blauwdiep, punt: [9, 9], cijfer: [-13, -20], smal: [1, -20], v: vel(13, 9, v => { v.r(2, 2, 9, 1, K.wit).r(4, 4, 5, 1, K.wit).r(6, 6, 1, 1, K.wit); }, K.blauw) },
+        { id: 'processor', x: 35, y: 9, diep: 4, steekt: 4, boven: K.rozelicht, zij: K.rozediep, punt: [44, 11], cijfer: [-6, -47], smal: [-4, -38], v: vel(19, 19, v => { v.k(3, 3, 13, 13, K.rozelicht, K.rozediep).r(5, 5, 6, 2, K.wit); for (let i = 0; i < 6; i++) v.r(2 + i * 3, 0, 1, 2, K.geel).r(2 + i * 3, 17, 1, 2, K.geel); }, K.roze) },
+        { id: 'geheugen', x: 61, y: 9, diep: 2, steekt: 2, boven: K.creme, zij: K.paarsdiep, v: vel(24, 8, v => { for (let i = 0; i < 4; i++) v.r(2 + i * 6, 1, 4, 4, K.ti); for (let i = 0; i < 11; i++) v.r(1 + i * 2, 7, 1, 1, K.geel); }, K.paars) },
+        { id: 'geheugen', x: 61, y: 20, diep: 2, steekt: 2, boven: K.creme, zij: K.paarsdiep, punt: [72, 10], cijfer: [-3, -37], smal: [4, -26], v: vel(24, 8, v => { for (let i = 0; i < 4; i++) v.r(2 + i * 6, 1, 4, 4, K.ti); for (let i = 0; i < 11; i++) v.r(1 + i * 2, 7, 1, 1, K.geel); }, K.paars) }] },
+      { dicht: 16, delen: [
+        { id: 'accu', x: 0, y: 0, diep: 4, boven: K.wit, zij: K.g3, v: vel(88, 60, v => { v.k(3, 3, 82, 54, K.wit, K.g2); for (let i = 0; i < 9; i++) v.r(22 + i * 5, 7, 3, 3, K.g3).r(22 + i * 5, 12, 3, 3, K.g3); v.r(43, 20, 2, 14, K.roze).r(34, 20, 9, 2, K.roze); schroeven(v, [[5, 5], [80, 5], [5, 52], [80, 52]]); }, K.g1) },
+        { id: 'accu', x: 6, y: 33, diep: 5, steekt: 5, boven: K.creme, zij: K.groendiep, punt: [52, 50], cijfer: [-24, 18], v: vel(76, 20, v => { v.r(25, 0, 1, 20, K.groendiep).r(50, 0, 1, 20, K.groendiep); for (let i = 0; i < 3; i++) v.k(4 + i * 25, 5, 18, 10, K.wit, K.groendiep); v.r(9, 9, 7, 2, K.ti).r(34, 9, 7, 2, K.ti).r(59, 9, 7, 2, K.ti).r(11, 7, 3, 6, K.ti).r(61, 7, 3, 6, K.ti).r(12, 8, 1, 4, K.ti); }, K.groen) }] }
     ]
   });
 
   /* ---------- een processor met het deksel eraf ---------- */
   opengewerkt('d-chip', {
     label: 'Opengewerkte processor met zes genummerde onderdelen. De knoppen eronder geven bij elk onderdeel uitleg.', schuif: 'Til het deksel op', eerst: 'besturing',
-    ruim: { vb: [0, -46, 940, 420], dicht: [330, 20], open: [[20, 26], [336, 22], [664, 14]] },
-    smal: { vb: [0, 0, 566, 810], dicht: [150, 230], open: [[8, 76], [272, 66], [150, 470]] },
+    ruim: { veld: [340, 140], dicht: [114, 32], open: [[12, 40], [122, 34], [238, 26]] },
+    smal: { veld: [204, 262], dicht: [60, 80], open: [[6, 30], [108, 28], [56, 154]] },
     delen: [
       { id: 'besturing', naam: 'Besturing', tekst: 'Leest de volgende opdracht en zet de juiste schakelaars om. De kok die het recept volgt.' },
       { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de optelpoorten uit het vorige hoofdstuk, met tientallen naast elkaar.', naar: 'poorten' },
@@ -117,70 +123,78 @@
       { id: 'voet', naam: 'Contactpunten', tekst: 'Honderden aansluitingen aan de onderkant. Hier komen stroom en getallen binnen.' }
     ],
     lagen: [
-      { dicht: 0, teken: aan => [['deksel', blok(0, 0, 270, 230, 8, 0, VOOR, aan('deksel') ? ACCD : HALF, 1.8) + blok(18, 16, 234, 198, 12, -12, aan('deksel') ? ACC : LICHT, aan('deksel') ? ACCD : DIEP, 1.8) + vlak(62, 78, 146, 74, PAPIER, 1, -12) + op(74, 112, 'PROCESSOR', 21, -12) + lijn([[74, 124, -12], [196, 124, -12]], 1) + lijn([[74, 134, -12], [160, 134, -12]], 1) +
-        veel([[26, 206, -12], [44, 206, -12], [26, 188, -12]], DIEP, 1) + [[8, 8], [262, 8], [8, 222], [262, 222]].map(([u, v]) => schijf(u, v, 3, DIEP, 1)).join(''), [135, 16, -12], [14, -44]]] },
-      { dicht: 16, teken: aan => [
-        ['cache', blok(0, 0, 270, 230, 7, 0, PAPIER, HALF, 1.8) + vlak(6, 6, 258, 218, 'none', 0.7) + reeks(4, r => reeks(9, k => blok(14 + k * 27.2, 132 + r * 22, 23, 17, 5, -5, aan('cache') ? ACC : LICHT, aan('cache') ? ACCD : HALF, 1) + lijn([[18 + k * 27.2, 140 + r * 22, -5], [33 + k * 27.2, 140 + r * 22, -5]], 0.8))) + reeks(6, i => lijn([[60 + i * 5, 104], [60 + i * 5, 132]], 0.9) + lijn([[180 + i * 5, 110], [180 + i * 5, 132]], 0.9)), [190, 215, -5], [12, 50]],
-        ['besturing', blok(14, 14, 104, 92, 9, -9, aan('besturing') ? 'var(--vlak)' : PAPIER, aan('besturing') ? ACCD : HALF, 1.6) + reeks(6, i => vlak(22, 22 + i * 13, 88, 8, i === 1 ? (aan('besturing') ? ACC : DIEP) : LICHT, 0.9, -9)) + reeks(5, i => lijn([[30 + i * 18, 22, -9], [30 + i * 18, 95, -9]], 0.7)), [52, 14, -9], [6, -52]],
-        ['reken', blok(134, 14, 122, 52, 14, -14, aan('reken') ? 'var(--vlak)' : PAPIER, aan('reken') ? ACCD : HALF, 1.6) + reeks(6, i => veel([[141 + i * 18.5, 20, -14], [155 + i * 18.5, 20, -14], [151 + i * 18.5, 56, -14], [145 + i * 18.5, 56, -14]], aan('reken') ? ACC : DIEP, 1)), [206, 14, -14], [16, -78]],
-        ['hand', reeks(4, i => blok(134 + i * 32, 80, 26, 30, 9, -9, aan('hand') ? ACC : VOOR, aan('hand') ? ACCD : HALF, 1.3) + reeks(3, k => lijn([[139 + i * 32, 88 + k * 7, -9], [154 + i * 32, 88 + k * 7, -9]], 1.1))), [252, 95, -9], [44, 46]]] },
-      { dicht: 28, teken: aan => [['voet', reeks(13, i => blok(8 + i * 20, 3, 6, 6, 14, 10, PAPIER, aan('voet') ? ACCD : DIEP, 1)) + reeks(11, i => blok(261, 6 + i * 20, 6, 6, 16, 9, PAPIER, aan('voet') ? ACCD : DIEP, 1)) + blok(0, 0, 270, 230, 9, 0, VOOR, HALF, 1.8) +
-        reeks(16, i => vlak(10 + i * 16, 8, 9, 11, aan('voet') ? ACC : DIEP, 0.8) + vlak(10 + i * 16, 211, 9, 11, aan('voet') ? ACC : DIEP, 0.8)) + reeks(11, i => vlak(8, 28 + i * 16.5, 11, 9, aan('voet') ? ACC : DIEP, 0.8) + vlak(251, 28 + i * 16.5, 11, 9, aan('voet') ? ACC : DIEP, 0.8)) +
-        vlak(62, 52, 146, 126, LICHT, 1.4) + vlak(68, 58, 134, 114, PAPIER, 1) + reeks(9, i => reeks(8, k => schijf(80 + i * 13.7, 69 + k * 13.2, 2.8, DIEP, 0.8))) +
-        reeks(12, i => lijn([[14 + i * 21, 20], [70 + i * 12, 52]], 0.8) + lijn([[14 + i * 21, 210], [70 + i * 12, 178]], 0.8)) + reeks(8, i => lijn([[20, 34 + i * 23], [62, 60 + i * 15]], 0.8) + lijn([[250, 34 + i * 23], [208, 60 + i * 15]], 0.8)), [130, 0, 12], [10, -34]]] }
+      { dicht: 0, delen: [
+        { id: 'deksel', x: 0, y: 0, diep: 2, boven: K.wit, zij: K.g3, v: vel(82, 74, () => {}, K.g2) },
+        { id: 'deksel', x: 6, y: 5, diep: 5, steekt: 5, boven: K.wit, zij: K.g3, punt: [40, 7], cijfer: [-10, -28], v: vel(70, 64, v => { v.r(2, 2, 66, 1, K.wit).r(2, 2, 1, 60, K.wit).k(14, 20, 42, 23, K.wit, K.g3).t(21, 25, 'CPU', K.ti, 2).r(21, 38, 26, 1, K.g3).v([[4, 60], [4, 50], [14, 60]], K.geel); }, K.g1) }] },
+      { dicht: 7, delen: [
+        { id: 'cache', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.blauwdiep, v: vel(82, 74, v => { v.k(2, 2, 78, 70, '#e4f6ff', K.blauw); for (let i = 0; i < 4; i++) v.r(18 + i * 3, 34, 1, 10, K.geel).r(52 + i * 3, 34, 1, 10, K.geel); v.r(36, 14, 4, 1, K.geel).r(36, 18, 4, 1, K.geel).r(36, 22, 4, 1, K.geel); }, K.lucht) },
+        { id: 'cache', x: 5, y: 43, diep: 3, steekt: 3, boven: K.wit, zij: K.blauwdiep, punt: [56, 66], cijfer: [-12, 21], v: vel(72, 26, v => { for (let r = 0; r < 4; r++) for (let k = 0; k < 10; k++) v.r(2 + k * 7, 2 + r * 6, 5, 4, (k * 3 + r * 5) % 4 ? K.lucht : K.wit); }, K.blauw) },
+        { id: 'besturing', x: 5, y: 6, diep: 4, steekt: 4, boven: K.creme, zij: K.oranjediep, punt: [14, 8], cijfer: [-4, -23], v: vel(31, 29, v => { v.k(3, 3, 25, 23, K.creme, K.oranjediep); for (let i = 0; i < 5; i++) v.r(6, 6 + i * 4, i === 1 ? 19 : 10 + (i * 5) % 9, 2, i === 1 ? K.roze : K.oranje); }, K.oranje) },
+        { id: 'reken', x: 40, y: 6, diep: 4, steekt: 4, boven: K.creme, zij: K.muntdiep, punt: [62, 8], cijfer: [-2, -34], v: vel(37, 16, v => { for (let i = 0; i < 4; i++) v.r(3 + i * 8, 3, 7, 10, K.wit).r(4 + i * 8 + 2, 5, 1, 5, K.ti).r(4 + i * 8, 7, 5, 1, K.ti); }, K.muntmid) },
+        ...[0, 1, 2, 3].map(i => ({ id: 'hand', x: 40 + i * 9, y: 26, diep: 2, steekt: 2, boven: K.wit, zij: K.paarsdiep, punt: i === 3 && [73, 30], cijfer: [18, 9], smal: [13, 14], v: vel(8, 10, v => { v.r(2, 2, 4, 6, i === 1 ? K.roze : K.wit); }, K.paars) }))] },
+      { dicht: 14, delen: [
+        ...Array.from({ length: 8 }, (_, i) => ({ id: 'voet', x: 6 + i * 10, y: -1, diep: 5, steekt: -5, boven: K.geel, zij: K.oranje, v: vel(3, 3, () => {}, K.geel) })), ...Array.from({ length: 7 }, (_, i) => ({ id: 'voet', x: 80, y: 4 + i * 10, diep: 5, steekt: -4, boven: K.creme, zij: K.oranje, v: vel(3, 3, () => {}, K.geel) })),
+        { id: 'voet', x: 0, y: 0, diep: 3, boven: K.munt, zij: K.muntdiep, punt: [44, 3], cijfer: [-16, -20], v: vel(82, 74, v => {
+          for (let i = 0; i < 12; i++) v.r(5 + i * 6, 3, 4, 4, K.geel).r(5 + i * 6, 67, 4, 4, K.geel); for (let i = 0; i < 9; i++) v.r(3, 11 + i * 6, 4, 4, K.geel).r(75, 11 + i * 6, 4, 4, K.geel);
+          for (let i = 0; i < 9; i++) v.l(10 + i * 7.5, 8, 24 + i * 4, 20, K.munt).l(10 + i * 7.5, 65, 24 + i * 4, 54, K.munt); for (let i = 0; i < 7; i++) v.l(8, 14 + i * 7, 20, 22 + i * 5, K.munt).l(73, 14 + i * 7, 61, 22 + i * 5, K.munt);
+          v.k(20, 18, 42, 38, K.wit, K.muntdiep); for (let y = 0; y < 7; y++) for (let x = 0; x < 8; x++) v.r(23 + x * 5, 21 + y * 5, 2, 2, K.oranje);
+        }, K.muntmid) }] }
     ]
   });
 
   /* ---------- een pakketje: envelop in envelop in envelop ---------- */
   opengewerkt('d-pakket', {
     label: 'Opengewerkt pakketje met vier genummerde lagen. De knoppen eronder geven bij elke laag uitleg.', schuif: 'Pak het pakketje uit', eerst: 'tcp',
-    ruim: { vb: [0, -46, 1060, 352], dicht: [390, 20], open: [[8, 26], [272, 22], [536, 18], [810, 20]] },
-    smal: { vb: [0, 0, 550, 700], dicht: [140, 220], open: [[12, 60], [294, 30], [12, 412], [298, 396]] },
+    ruim: { veld: [392, 124], dicht: [140, 34], open: [[8, 40], [106, 36], [204, 32], [302, 28]] },
+    smal: { veld: [200, 216], dicht: [50, 70], open: [[4, 28], [106, 22], [4, 130], [106, 124]] },
     delen: [
-      { id: 'inhoud', naam: 'Inhoud', tekst: 'Een klein stukje van jouw bericht, hooguit zo’n 1.5 tekens. Als je veilig verbonden bent, is dit versleuteld.' },
+      { id: 'inhoud', naam: 'Inhoud', tekst: 'Een klein stukje van jouw bericht, hooguit zo’n 1.500 tekens. Als je veilig verbonden bent, is dit versleuteld.' },
       { id: 'tcp', naam: 'Volgnummer', tekst: 'Hoort bij TCP. Het nummer zegt waar dit stukje in het geheel past. Er staat ook een controlegetal op, om schade te ontdekken.' },
       { id: 'ip', naam: 'Adressen', tekst: 'Hoort bij IP. Van welk apparaat komt dit, en waar moet het heen? Elke tussenstop leest alleen dit.' },
       { id: 'lokaal', naam: 'Eerstvolgende stop', tekst: 'De buitenste envelop geldt alleen voor het eerste stuk, zoals de wifi tot je router. Bij elke tussenstop komt er een nieuwe omheen.' }
     ],
     lagen: [
-      { dicht: 0, teken: aan => [['lokaal', blok(0, 0, 276, 180, 9, 0, VOOR, aan('lokaal') ? ACCD : HALF, 1.8) + lijn([[0, 180], [112, 92]], 1.2) + lijn([[276, 180], [164, 92]], 1.2) + veel([[0, 0], [276, 0], [150, 104], [138, 110], [126, 104]], VOOR, 1.8) + veel([[276, 0], [150, 104], [138, 110], [138, 98], [262, 0]], HALF, 0.8) +
-        schijf(138, 98, 17, aan('lokaal') ? ACC : LICHT, 1.6) + schijf(138, 98, 11, PAPIER, 1) + op(80, 160, 'naar de router', 20), [138, 0], [12, -30]]] },
-      { dicht: 14, teken: aan => [['ip', blok(0, 0, 276, 180, 9, 0, VOOR, aan('ip') ? ACCD : HALF, 1.8) + vlak(7, 7, 262, 166, 'none', 0.8) + op(18, 32, 'van', 16) + op(18, 54, '192.0.2.7', 22) + vlak(208, 16, 50, 58, aan('ip') ? ACC : LICHT, 1.6) + vlak(215, 23, 36, 44, PAPIER, 1) + op(222, 55, 'IP', 25) +
-        reeks(3, i => lijn([[150, 30 + i * 9], [166, 26 + i * 9], [182, 33 + i * 9], [198, 27 + i * 9]], 1)) + op(70, 108, 'naar', 16) + op(70, 138, '198.51.100.4', 27) + lijn([[70, 148], [250, 148]], aan('ip') ? 4 : 1.6, aan('ip') ? 'style="stroke:var(--accent)"' : ''), [138, 0], [12, -30]]] },
-      { dicht: 28, teken: aan => [['tcp', blok(0, 0, 276, 180, 9, 0, VOOR, aan('tcp') ? ACCD : HALF, 1.8) + vlak(7, 7, 262, 166, 'none', 0.8) + vlak(16, 18, 116, 92, aan('tcp') ? ACC : LICHT, 1.6) + vlak(24, 26, 100, 76, PAPIER, 1.1) + op(34, 46, 'nummer', 16) + op(58, 93, '3', 50) +
-        op(146, 38, 'controlegetal', 16) + reeks(12, i => vlak(146 + i * 9, 48, i % 3 ? 3 : 6, 56, DIEP, 0.8)) + reeks(10, i => vlak(16 + i * 24.6, 128, 20, 32, i === 2 ? (aan('tcp') ? ACC : DIEP) : PAPIER, 1.1)), [138, 0], [12, -30]]] },
-      { dicht: 42, teken: aan => [['inhoud', blok(0, 14, 250, 140, 34, 0, VOOR, aan('inhoud') ? ACCD : HALF, 1.8) + vlak(8, 22, 234, 124, aan('inhoud') ? ACC : LICHT, 1.1) + vlak(20, 46, 210, 74, PAPIER, 1.2) + op(66, 98, '␣mij', 46) + lijn([[0, 14, 17], [250, 14, 17], [250, 154, 17]], 2), [130, 14, 20], [12, -40]]] }
+      { dicht: 0, delen: [{ id: 'lokaal', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.oranje, punt: [42, 1], cijfer: [-24, -24], v: vel(86, 56, v => { v.l(0, 55, 34, 28, K.oranje).l(85, 55, 51, 28, K.oranje).v([[0, 0], [86, 0], [43, 34]], '#ffe58a').l(0, 0, 43, 33, K.oranje, 2).l(85, 0, 43, 33, K.oranje, 2).o(43, 32, 6, 6, K.roze).o(42, 31, 3, 3, K.rozelicht).t(19, 46, 'NAAR ROUTER', K.ti); }, K.geel) }] },
+      { dicht: 6, delen: [{ id: 'ip', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.blauwdiep, punt: [42, 1], cijfer: [-24, -24], v: vel(86, 56, v => { v.r(3, 3, 80, 50, K.wit).t(7, 7, 'VAN', K.blauwdiep).t(7, 15, '192.0.2.7', K.ti).k(66, 7, 13, 15, K.roze).r(69, 10, 7, 9, K.rozelicht).r(50, 9, 13, 1, K.g3).r(50, 12, 13, 1, K.g3).r(50, 15, 13, 1, K.g3).t(20, 30, 'NAAR', K.blauwdiep).t(20, 39, '198.51.100.4', K.ti).r(20, 46, 50, 2, K.roze); }, K.blauw) }] },
+      { dicht: 12, delen: [{ id: 'tcp', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.muntdiep, punt: [42, 1], cijfer: [-24, -24], v: vel(86, 56, v => { v.r(3, 3, 80, 50, K.muntlicht).k(7, 7, 30, 28, K.wit).t(11, 10, 'NR', K.ti).t(18, 17, '3', K.rozediep, 3).t(43, 8, 'CONTROLE', K.ti); for (let i = 0; i < 12; i++) v.r(43 + i * 3, 16, i % 3 ? 1 : 2, 19, K.ti); for (let i = 0; i < 10; i++) v.k(7 + i * 7, 40, 6, 9, i === 2 ? K.roze : K.wit); }, K.muntmid) }] },
+      { dicht: 18, delen: [{ id: 'inhoud', x: 0, y: 6, diep: 12, boven: K.rozelicht, zij: K.rozediep, punt: [40, 7], cijfer: [-24, -30], v: vel(72, 42, v => { v.k(6, 8, 60, 26, K.wit, K.rozediep).t(17, 14, 'MIJ', K.ti, 3); }, K.roze) }] }
     ]
   });
 
   /* ---------- doorsnede van een transistor ---------- */
   const t = $('d-transistor'), knop = $('d-spanning'), tekst = $('d-ttekst');
   const TDEEL = [['Bron', 'Hier komt de stroom binnen. In dit stukje silicium zitten met opzet andere stofjes, zodat het wel geleidt.'], ['Afvoer', 'Hier gaat de stroom er weer uit, naar de volgende schakelaar.'], ['Stuurplaatje', 'De knop van de schakelaar. Hij wordt niet ingedrukt, er komt alleen spanning op.'], ['Isolatie', 'Een heel dun laagje dat geen stroom doorlaat. De spanning werkt er wel doorheen.'], ['Silicium', 'Gemaakt van zand. Uit zichzelf geleidt het nauwelijks. Met spanning erboven ontstaat er een bruggetje.']];
-  let aan = false, deel = 2;
+  // de weg van de stroom, in pixels: vanaf de bron door het kanaal en via de lamp terug
+  const WEG = []; { const h = [[37, 16], [37, 71], [153, 71], [153, 16], [37, 16]]; for (let i = 0; i < 4; i++) { const [a, b] = h[i], [c, d] = h[i + 1], n = Math.abs(c - a) + Math.abs(d - b); for (let k = 0; k < n; k++) WEG.push([a + Math.sign(c - a) * k, b + Math.sign(d - b) * k]); } }
+  let aan = false, deel = 2, stap = 0, klok = 0;
+  function beeldT() {
+    const v = new Vel(190, 112, K.muntlicht), kies = i => deel === i;
+    v.k(4, 66, 182, 42, '#ffe9c4'); for (let i = 0; i < 90; i++) v.r(6 + (i * 37) % 178, 69 + (i * 23) % 36, 1, 1, K.hout);
+    for (const [x, i] of [[14, 0], [130, 1]]) v.los(q => q.r(x, 67, 46, 14, kies(i) ? K.blauwdiep : K.blauw).r(x + 3, 81, 40, 3, kies(i) ? K.blauwdiep : K.blauw)).r(x, 67, 46, 1, K.ti);
+    if (aan) v.r(60, 67, 70, 7, K.roze).r(60, 74, 70, 1, K.rozediep); else for (let x = 62; x < 128; x += 6) v.r(x, 73, 3, 1, K.hout);
+    v.k(4, 60, 23, 7, K.wit).k(47, 60, 96, 7, kies(3) ? K.munt : K.wit).k(163, 60, 23, 7, K.wit);
+    v.k(62, 42, 66, 19, aan ? K.roze : K.g3).r(63, 43, 64, 3, aan ? K.rozelicht : K.g2).r(94, 33, 2, 9, K.ti).k(89, 26, 12, 9, aan ? K.roze : K.wit).r(92, 30, 6, 1, aan ? K.wit : K.ti); if (aan) v.r(94, 28, 2, 5, K.wit);
+    for (const x of [27, 143]) v.los(q => q.r(x, 46, 20, 8, K.geel).r(x + 4, 54, 12, 13, K.geel)).r(x, 52, 20, 2, K.oranje).r(x + 13, 54, 3, 13, K.oranje);
+    v.r(36, 15, 118, 3, K.ti).r(36, 15, 3, 31, K.ti).r(152, 15, 3, 31, K.ti).r(56, 14, 8, 5, K.muntlicht).r(55, 8, 3, 17, K.ti).r(63, 12, 3, 9, K.ti);
+    v.los(q => q.o(95, 12, 10, 9, aan ? K.geel : K.wit).r(90, 19, 11, 4, K.g3)).l(91, 15, 94, 9, K.ti).l(94, 9, 97, 15, K.ti).l(97, 15, 100, 9, K.ti); if (aan) for (const [x, y] of [[78, 6], [78, 14], [109, 6], [109, 14]]) v.r(x, y, 4, 2, K.oranje);
+    if (aan) for (let i = stap % 8; i < WEG.length; i += 8) { const [x, y] = WEG[i]; if (Math.abs(x - 95) < 13 && y < 30) continue; if (x > 56 && x < 64 && y < 30) continue; v.r(x - 1, y - 1, 3, 3, K.ti).zet(x, y, K.wit).r(x, y - 1, 1, 3, K.wit).r(x - 1, y, 3, 1, K.wit); }
+    return v;
+  }
+  const verf = () => { const c = t.querySelector('canvas'); beeldT().op(c, Math.min(8, Math.ceil(t.clientWidth * Math.min(2, devicePixelRatio || 1) / 190))); };
   function tekenT() {
     if (!t.clientWidth) return;
-    const maat = Math.max(16, 15 / (t.clientWidth / 760)), W = n => deel === n;
-    const put = x => `M${x} 236h190v44q0 34 -34 34h-122q-34 0 -34 -34Z`;
-    t.classList.toggle('open', aan);
-    t.innerHTML = vak(20, 236, 720, 150, W(4) ? 'var(--accent-licht)' : 'url(#ets-zand)', 2) + (W(4) ? vak(20, 236, 720, 150, 'none', 2) : '') + pad(`M20 236l22 -16H762`, 'none', 0) +
-      pad(put(66), W(0) ? ACC : HALF, 1.8) + pad(put(504), W(1) ? ACC : HALF, 1.8) + (aan ? vak(254, 236, 252, 20, ACCD, 1.4) : '') +
-      vak(20, 214, 92, 22, LIGGEND, 1.4) + vak(196, 214, 368, 22, W(3) ? ACC : LIGGEND, 1.6) + vak(648, 214, 92, 22, LIGGEND, 1.4) +
-      vak(252, 148, 256, 66, aan || W(2) ? ACCD : DIEP, 1.8) + vak(266, 136, 228, 12, PAPIER, 1.4) +
-      // metalen aansluitingen en de draad met batterij en lamp
-      [[112, 0], [564, 1]].map(([x]) => pad(`M${x} 236V176h-16V152h116v24h-16v60Z`, LICHT, 1.8)).join('') +
-      pad('M154 152V46H232M258 46H344M416 46H606V152', 'none', 3) + pad('M232 24v44M258 34v24', 'none', 4) + pad('M380 136V108', 'none', 3) + rond(380, 100, 9, aan ? 'var(--accent)' : PAPIER, 2) + pad('M375 100h10' + (aan ? 'M380 95v10' : ''), 'none', 1.6, aan ? 'style="stroke:var(--op-accent)"' : '') +
-      `<path class="stroomlijn" d="M154 46V246H606V46H416M344 46H258M232 46H154"/>` +
-      (aan ? `<path d="M380 -2v-10M346 16l-9 -8M414 16l9 -8M340 72l-8 6M420 72l8 6" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>` : '') + rond(380, 40, 33, aan ? 'var(--accent-licht)' : PAPIER, 2) + pad('M352 56l16 -26l8 20l8 -20l8 20l16 -26', 'none', 1.8) +
-      [[0, 60, 290, 112, 276], [1, 700, 290, 650, 276], [2, 566, 122, 490, 168], [3, 214, 178, 232, 224], [4, 380, 336, 380, 300]].map(([i, x, y, a, b]) => label({ x, y, n: i + 1, naar: i === 4 ? null : [a, b], maat, aan: W(i) })).join('');
+    const maat = Math.max(16, 14.5 / (t.clientWidth / 760)), smal = innerWidth <= 700;
+    verf();
+    t.querySelector('svg').innerHTML = [[76, 372, 100, 310], [660, 372, 640, 310], [470, 140, 440, 184, true], [226, 138, 214, 252], [380, 392]].map(([x, y, a, b], i) => bordje({ x, y, n: i + 1, naam: smal ? '' : TDEEL[i][0], naar: a && [a, b], maat, aan: deel === i, links: i === 1 })).join('');
     knop.setAttribute('aria-pressed', String(aan)); knop.textContent = aan ? 'Haal de spanning eraf' : 'Zet spanning op het stuurplaatje';
     tekst.textContent = aan ? 'Aan. De spanning trekt ladingen naar boven. Er ontstaat een bruggetje en de stroom loopt van bron naar afvoer. De lamp brandt.' : 'Uit. Tussen bron en afvoer zit silicium dat niet geleidt. Er loopt geen stroom.';
     $('d-tdeel').textContent = TDEEL[deel][1];
-    [...$('d-tdelen').children].forEach((k, i) => k.setAttribute('aria-pressed', String(W(i))));
+    [...$('d-tdelen').children].forEach((k, i) => k.setAttribute('aria-pressed', String(deel === i)));
   }
+  function loop() { clearInterval(klok); if (aan && !stil()) klok = setInterval(() => { if (t.clientWidth && !document.hidden) { stap++; verf(); } }, 90); }
   $('d-tdelen').innerHTML = TDEEL.map((d, i) => `<button type="button"><b>${i + 1}</b>${d[0]}</button>`).join('');
   [...$('d-tdelen').children].forEach((k, i) => k.addEventListener('click', () => { deel = i; tekenT(); }));
   t.addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) { deel = g.dataset.cijfer - 1; tekenT(); } });
-  t.setAttribute('viewBox', '0 -18 760 412');
-  knop.addEventListener('click', () => { aan = !aan; tekenT(); });
+  knop.addEventListener('click', () => { aan = !aan; tekenT(); loop(); });
   window.addEventListener('blad', tekenT); window.addEventListener('resize', tekenT);
 })();

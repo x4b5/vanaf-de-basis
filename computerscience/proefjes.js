@@ -14,12 +14,12 @@
     c.width = Math.round(b * s); c.height = Math.round(h * s);
     const g = c.getContext('2d'); g.setTransform(s, 0, 0, s, 0, 0); return [g, b, h];
   }
-  const PEER = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="straal" d="M24 1v5M8 7l3 4M40 7l-3 4M1 21h5M42 21h5M6 35l4-3M42 35l-4-3"/><path class="glas" d="M19 36Q19 31 15.5 28A12 12 0 1 1 32.5 28Q29 31 29 36Z"/><path class="gloei" d="M21 35L18.5 21l3 4l2.5-5l2.5 5l3-4L27 35"/><path class="voet" d="M19 36h10v8l-3 3h-4l-3-3ZM19 40h10M19 44h10"/></svg>';
-  function arceer(g) { // fijne schuine lijnen, zoals in de tekeningen
-    const t = document.createElement('canvas'); t.width = t.height = 8; const p = t.getContext('2d');
-    p.strokeStyle = kleur('--inkt'); p.lineWidth = 1.6; p.beginPath(); p.moveTo(-2, 10); p.lineTo(10, -2); p.moveTo(-2, 2); p.lineTo(2, -2); p.moveTo(6, 10); p.lineTo(10, 6); p.stroke();
-    const s = g.createPattern(t, 'repeat'); s.setTransform(new DOMMatrix().scale(0.5)); return s;
-  }
+  // een lampje van pixels: per cijfer een rijtje vierkantjes
+  const PEER = (() => {
+    const rij = ['.s.....s.....s.', '..s.........s..', '.....ttttt.....', '....tggggggt...', '...tgwwggggdt..', '...tgwgggggdt..', '...tgggggggdt..', 'ss.tgggggggdt.s', '...tggggggdt...', '....tggggdt....', '.s...tgggt...s.', '.....tfffft....', '.....tfffft....', '......tttt.....']; let o = '';
+    rij.forEach((r, y) => { for (let x = 0; x < r.length;) { const c = r[x]; let n = 1; while (r[x + n] === c) n++; if (c !== '.') o += '<path class="p-' + c + '" d="M' + x + ' ' + y + 'h' + n + 'v1h-' + n + 'z"/>'; x += n; } });
+    return '<svg viewBox="0 0 15 14" shape-rendering="crispEdges" aria-hidden="true">' + o + '</svg>';
+  })();
   const lampje = (aan, label, klik) => { const k = maak('button', 'lamp'); k.innerHTML = PEER; k.type = 'button'; k.setAttribute('aria-pressed', String(!!aan)); k.setAttribute('aria-label', label); k.addEventListener('click', klik); return k; };
   const zichtbaarTeken = n => n > 32 && (n < 127 || n > 160) && n !== 173 ? String.fromCharCode(n) : n === 32 ? 'spatie' : '·';
 
@@ -73,8 +73,8 @@
         `<path class="draad${s(x)}" d="M230 56H285"/><path class="draad${s(e)}" d="M230 132H285"/>` +
         `<rect class="kast" x="126" y="26" width="108" height="60"/><rect class="kast" x="126" y="102" width="108" height="60"/><rect class="etiket" x="136" y="43" width="88" height="26"/><rect class="etiket" x="156" y="119" width="48" height="26"/>` +
         `<text x="180" y="61" text-anchor="middle">Precies één</text><text x="180" y="137" text-anchor="middle">En</text>` +
-        `<circle class="${l(a)}" cx="24" cy="40" r="13"/><circle class="${l(b)}" cx="24" cy="72" r="13"/><text x="24" y="20" text-anchor="middle">A</text><text x="24" y="104" text-anchor="middle">B</text>` +
-        `<circle class="${l(x)}" cx="298" cy="56" r="16"/><circle class="${l(e)}" cx="298" cy="132" r="16"/><text x="298" y="30" text-anchor="middle">enen</text><text x="298" y="106" text-anchor="middle">tweeën</text>`;
+        `<rect class="bit ${l(a)}" x="11" y="27" width="26" height="26"/><rect class="bit ${l(b)}" x="11" y="59" width="26" height="26"/><text x="24" y="20" text-anchor="middle">A</text><text x="24" y="104" text-anchor="middle">B</text>` +
+        `<rect class="bit ${l(x)}" x="282" y="40" width="32" height="32"/><rect class="bit ${l(e)}" x="282" y="116" width="32" height="32"/><text x="298" y="30" text-anchor="middle">enen</text><text x="298" y="106" text-anchor="middle">tweeën</text>`;
       $('p-tekst').textContent = a + ' + ' + b + ' = ' + e + x + ' in nullen en enen. Dat is gewoon ' + (a + b) + '.';
     };
     $('p-a').addEventListener('click', () => { a ^= 1; toon(); }); $('p-b').addEventListener('click', () => { b ^= 1; toon(); }); toon();
@@ -180,8 +180,8 @@
       if ($('tekening').clientWidth) {
         const [g, W, H] = doek($('tekening')), s = Math.min((W - 40) / Math.max(b, 100), (H - 40) / Math.max(d, 100));
         const px = q => [(W - b * s) / 2 + (q[0] - l) * s, (H - d * s) / 2 + (q[1] - t) * s];
-        g.strokeStyle = kleur('--accent'); g.lineWidth = n > 30 ? 1.5 : 3; g.lineJoin = 'round'; g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...px(q))); g.stroke();
-        g.fillStyle = kleur('--inkt'); g.beginPath(); g.arc(...px(p[p.length - 1]), 5, 0, 7); g.fill();
+        g.strokeStyle = kleur('--aan'); g.lineWidth = n > 30 ? 1.5 : 3; g.lineJoin = 'miter'; g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...px(q))); g.stroke();
+        const [ex, ey] = px(p[p.length - 1]); g.fillStyle = kleur('--ti'); g.fillRect(ex - 6, ey - 6, 12, 12);
       }
       $('t-tekst').textContent = !als && n === 4 && h === 90 ? 'Een vierkant. Gelukt!' : !als && n === 5 && h === 144 ? 'Een ster met vijf punten. Gelukt!' : dicht ? 'Het potlood is precies terug bij het begin.' : 'Het potlood is nog niet terug bij het begin.';
     };
@@ -212,7 +212,7 @@
     // elke aanpak levert een lijst momentopnames op, één per vergelijking
     const ruilen = a => { a = a.slice(); const f = []; for (let e = a.length - 1, w = true; w; e--) { w = false; for (let i = 0; i < e; i++) { if (a[i] > a[i + 1]) { [a[i], a[i + 1]] = [a[i + 1], a[i]]; w = true; } f.push([a.slice(), i, i + 1]); } } return f; };
     const voegen = a => { a = a.slice(); const f = []; for (let k = 1; k < a.length; k *= 2) for (let l = 0; l + k < a.length; l += 2 * k) { const x = a.slice(l, l + k), y = a.slice(l + k, l + 2 * k); let i = 0, j = 0; while (i < x.length && j < y.length) { a[l + i + j] = x[i] <= y[j] ? x[i++] : y[j++]; const p = l + i + j; const over = [...x.slice(i), ...y.slice(j)]; over.forEach((v, q) => { a[p + q] = v; }); f.push([a.slice(), p - 1, p]); } } return f; };
-    const beeld = (id, a, p, q) => { const c = $(id); if (!c.clientWidth) return; const [g, W, H] = doek(c), b = W / a.length, streep = arceer(g), vol = kleur('--accent'); g.strokeStyle = kleur('--inkt'); g.lineWidth = 1; a.forEach((v, i) => { g.fillStyle = i === p || i === q ? vol : streep; const h = v / a.length * H; g.fillRect(i * b, H - h, Math.max(1, b - (b > 4 ? 1.5 : .5)), h); if (b > 4) g.strokeRect(i * b + .5, H - h + .5, b - 2.5, h); }); };
+    const beeld = (id, a, p, q) => { const c = $(id); if (!c.clientWidth) return; const [g, W, H] = doek(c), b = W / a.length, vol = kleur('--aan'), rust = kleur('--rust'); a.forEach((v, i) => { g.fillStyle = i === p || i === q ? vol : rust; const h = v / a.length * H; g.fillRect(i * b, H - h, Math.max(1, b - (b > 4 ? 1.5 : .5)), h); }); };
     const nul = () => { loopt++; beeld('r-a', start, -1, -1); beeld('r-b', start, -1, -1); $('r-ta').textContent = $('r-tb').textContent = '0 vergelijkingen'; $('r-tekst').textContent = ''; $('r-start').disabled = false; };
     const schud = () => { const n = +$('r-n').value; $('o-rn').textContent = n; start = Array.from({ length: n }, (_, i) => i + 1); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [start[i], start[j]] = [start[j], start[i]]; } A = ruilen(start); B = voegen(start); nul(); };
     $('r-start').addEventListener('click', () => {
@@ -249,8 +249,8 @@
 
   /* ---- route ---- */
   {
-    const B = 10, H = 8, VAN = 41, NAAR = 38, RIVIER = [5, 15, 25, 35, 45, 55, 75]; let kaart; // 0 weg, 1 zand, 2 muur
-    const PRIJS = [1, 4], SOORT = ['weg', 'zand', 'muur'], vakjes = [];
+    const B = 10, H = 8, VAN = 41, NAAR = 38, RIVIER = [5, 15, 25, 35, 45, 55, 75]; let kaart; // 0 weg, 1 zand, 2 water
+    const PRIJS = [1, 4], SOORT = ['weg', 'zand', 'water'], vakjes = [];
     const buren = i => [i % B ? i - 1 : -1, i % B < B - 1 ? i + 1 : -1, i - B, i + B].filter(j => j >= 0 && j < B * H);
     const reken = () => {
       const t = Array(B * H).fill(Infinity), uit = Array(B * H).fill(-1), vast = new Set(); t[VAN] = 0;
@@ -334,13 +334,13 @@
     const toon = () => {
       const n = +$('g-n').value, o = rondje(punten(n)); let r = 1; for (let i = 3; i < n; i++) r *= i; // (n - 1)! / 2
       $('o-gn').textContent = n; $('g-aantal').textContent = groot(r); $('g-tijd').textContent = tijd(r / 1e9);
-      $('g-teken').innerHTML = '<path class="ronde" d="M' + o.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z"/>' + o.map(p => `<circle class="uit" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5"/>`).join('');
+      $('g-teken').innerHTML = '<path class="ronde" d="M' + o.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z"/>' + o.map(p => `<rect class="stad" x="${(p[0] - 6).toFixed(1)}" y="${(p[1] - 6).toFixed(1)}" width="12" height="12"/>`).join('');
       $('g-tekst').textContent = 'De lijn is een vlotte benadering, in een oogwenk gemaakt. Meestal is die goed, maar je weet niet zeker of het de kortste is.';
     };
     bij('g-n', toon); $('g-nieuw').addEventListener('click', () => { zaad++; toon(); }); toon();
     const reken = () => {
       let n = Math.floor(+$('q-n').value); if (!(n >= 1 && n <= 1e6)) return; const v = [n], eerst = n; while (n !== 1 && v.length < 5000) { n = n % 2 ? 3 * n + 1 : n / 2; v.push(n); }
-      const c = $('q-graf'); if (c.clientWidth) { const [g, W, H] = doek(c), top = Math.log(Math.max(...v, 2)); g.strokeStyle = kleur('--accent'); g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); v.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](3 + i / Math.max(1, v.length - 1) * (W - 6), H - 4 - Math.log(q) / top * (H - 8))); g.stroke(); }
+      const c = $('q-graf'); if (c.clientWidth) { const [g, W, H] = doek(c), top = Math.log(Math.max(...v, 2)); g.strokeStyle = kleur('--aan'); g.lineWidth = 2; g.lineJoin = 'miter'; g.beginPath(); v.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](3 + i / Math.max(1, v.length - 1) * (W - 6), H - 4 - Math.log(q) / top * (H - 8))); g.stroke(); }
       $('q-tekst').textContent = 'Vanaf ' + nl(eerst) + ' ben je na ' + nl(v.length - 1) + ' stappen bij 1. Het hoogste punt was ' + nl(Math.max(...v)) + '.';
     };
     $('q-form').addEventListener('submit', e => { e.preventDefault(); reken(); }); reken(); teken.grenzen = reken;

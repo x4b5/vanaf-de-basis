@@ -17,7 +17,7 @@
   hoofdstukken.forEach((b, i) => {
     const li = maak('li'), a = maak('a');
     a.href = '#' + b.id;
-    a.append(window.PLAATJE(b.id), maak('b', '', i + 1 + '. ' + b.dataset.naam), maak('span', '', b.dataset.kort), maak('small', 'klaar', 'Toets goed'));
+    a.append(window.PLAATJE(b.id, 4), maak('b', '', i + 1 + '. ' + b.dataset.naam), maak('span', '', b.dataset.kort), maak('small', 'klaar', 'Toets goed'));
     li.append(a);
     document.querySelector('.inhoud[data-deel="' + b.dataset.deel + '"]').append(li);
     tegels[b.id] = li;
@@ -36,7 +36,7 @@
 
     // de plaat naast de titel: het voorwerp uit de vergelijking
     const plaat = maak('figure', 'plaat');
-    plaat.append(window.PLAATJE(b.id), maak('figcaption', '', window.BIJSCHRIFT[b.id]));
+    plaat.append(window.PLAATJE(b.id, 7), maak('figcaption', '', window.BIJSCHRIFT[b.id]));
     b.querySelector('.opening').append(plaat);
 
     const toets = b.querySelector('.toets');

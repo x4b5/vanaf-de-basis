@@ -1,150 +1,176 @@
-/* De plaat bij elk hoofdstuk: het voorwerp uit de vergelijking, getekend als in een oude encyclopedie.
-   PLAATJE(id) geeft een svg van 400 bij 300. BIJSCHRIFT[id] is de regel die eronder hoort. */
+/* De plaat bij elk hoofdstuk: het voorwerp uit de vergelijking, in pixels van 160 bij 120.
+   PLAATJE(id, vergroting) geeft een canvas. BIJSCHRIFT[id] is de regel die eronder hoort. */
 (function () {
   'use strict';
-  const { pad, vak, rond } = window.Plaat;
-  const P = 'var(--papier)', INKT = 'var(--inkt)', LICHT = 'url(#ets-licht)', HALF = 'url(#ets-half)', DIEP = 'url(#ets-diep)', VLAK = 'url(#ets-vlak)', STEEN = 'url(#ets-steen)', ZAND = 'url(#ets-zand)', ACC = 'url(#ets-accent)', ACCD = 'url(#ets-accent-diep)', KLEUR = 'var(--accent)';
-  const reeks = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const ovaal = (x, y, a, b, vul = P, dik = 1.4) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${vul}" stroke="var(--inkt)" stroke-width="${dik}"/>`;
-  const draai = (x, y, h, s) => `<g transform="translate(${x} ${y}) rotate(${h})">${s}</g>`;
-  const tekst = (x, y, s, maat = 16, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" style="font:700 ${maat}px var(--titel)" ${extra}>${s}</text>`;
-  const stralen = (x, y, r1, r2, n = 12) => `<path d="${reeks(n, i => { const h = i / n * 6.283; return `M${(x + Math.cos(h) * r1).toFixed(1)} ${(y + Math.sin(h) * r1).toFixed(1)}L${(x + Math.cos(h) * r2).toFixed(1)} ${(y + Math.sin(h) * r2).toFixed(1)}`; })}" stroke="${KLEUR}" stroke-width="2" stroke-linecap="round"/>`;
-  const regels = (x, y, b, n, stap, dik = 0.8) => pad(reeks(n, i => `M${x} ${y + i * stap}h${b * (i % 4 === 3 ? 0.6 : 1)}`), 'none', dik);
+  const { Vel, K } = window.Pixel;
 
-  /* Een gloeilamp met fitting en draad, hangend aan (x, y). */
-  const lamp = (x, y, aan) => vak(x - 6, y, 12, 13, DIEP, 1.3, 2) + (aan ? stralen(x, y + 30, 21, 29) : '') +
-    pad(`M${x - 5} ${y + 13}q-11 7 -11 18a16 16 0 0 0 32 0q0 -11 -11 -18Z`, aan ? 'var(--accent-licht)' : P, 1.6) +
-    pad(`M${x - 3} ${y + 14}l-3 14l4 -6l2 8l2 -8l4 6l-3 -14`, 'none', aan ? 1.8 : 0.9) + (aan ? '' : pad(`M${x + 7} ${y + 38}q5 -5 4 -11`, 'none', 0.8));
-
-  const gevel = (x, kant) => vak(x, 0, 62, 236, STEEN, 1.8) + vak(x + 12, 30, 38, 58, P, 1.8) + vak(x + 16, 34, 30, 50, DIEP, 1.1) + pad(`M${x + 31} 34v50M${x + 16} 54h30`, 'none', 2.4) + vak(x + 8, 88, 46, 7, P, 1.4) + vak(x + 12, 132, 38, 58, P, 1.8) + vak(x + 16, 136, 30, 50, VLAK, 1.1) + pad(`M${x + 31} 136v50M${x + 16} 156h30`, 'none', 2.4) + vak(x + 8, 190, 46, 7, P, 1.4) + rond(kant, 74, 4, DIEP, 1.2);
+  /* Een poppetje van voren, 22 breed en 58 hoog. */
+  function mens(s, x, y, { haar = K.bruin, trui = K.blauw, truidiep = K.blauwdiep, broek = K.g4, mond = 'recht' } = {}) {
+    s.los(v => {
+      v.r(x + 5, y, 12, 5, haar).r(x + 4, y + 2, 14, 6, haar).r(x + 5, y + 5, 12, 11, K.huid).r(x + 5, y + 5, 3, 3, haar).r(x + 15, y + 8, 2, 8, K.huiddiep).r(x + 9, y + 16, 4, 3, K.huiddiep);
+      v.r(x + 2, y + 19, 18, 20, trui).r(x + 16, y + 19, 4, 20, truidiep).r(x, y + 21, 3, 15, trui).r(x + 19, y + 21, 3, 15, truidiep).r(x, y + 36, 3, 3, K.huid).r(x + 19, y + 36, 3, 3, K.huiddiep);
+      v.r(x + 4, y + 39, 6, 17, broek).r(x + 12, y + 39, 6, 17, broek).r(x + 3, y + 55, 7, 3, K.ti).r(x + 12, y + 55, 7, 3, K.ti);
+    });
+    s.r(x + 8, y + 9, 2, 2, K.ti).r(x + 13, y + 9, 2, 2, K.ti);
+    if (mond === 'lach') s.r(x + 8, y + 12, 1, 1, K.ti).r(x + 9, y + 13, 4, 1, K.ti).r(x + 13, y + 12, 1, 1, K.ti); else s.r(x + 9, y + 13, 4, 1, K.ti);
+  }
 
   const TEKEN = {
-    bits() {
-      const k = i => { const f = (i + 0.5) / 8, x = 62 + f * 276; return [x, 74 + 44 * (1 - (2 * f - 1) ** 2)]; };
-      const abc = [['H', 72], ['A', 65], ['M', 77], ['N', 78]];
-      return `<rect width="400" height="236" fill="${VLAK}"/>` + gevel(0, 58) + gevel(338, 342) + pad('M58 74Q200 162 342 74', 'none', 2.2) + [0, 1, 0, 0, 1, 1, 0, 1].map((a, i) => lamp(...k(i), a)).join('') +
-        `<rect y="236" width="400" height="64" fill="${ZAND}"/>` + pad('M0 236H400', 'none', 1.8) +
-        pad('M112 292L122 182H278L288 292Z', P, 1.8) + pad('M278 182l9 5l9 105h-8Z', HALF, 1.2) +
-        abc.map(([l, n], r) => { const y = 206 + r * 24; return (l === 'M' ? `<rect x="121" y="${y - 15}" width="158" height="21" fill="var(--accent-licht)"/>` : '') + tekst(138, y, l, 19) + reeks(8, b => rond(166 + b * 14, y - 6, 4.6, n >> 7 - b & 1 ? (l === 'M' ? KLEUR : INKT) : P, 1.1)); }).join('');
+    bits(s) {
+      s.r(0, 0, 160, 120, K.lucht).r(0, 96, 160, 24, K.groen).r(0, 96, 160, 2, K.groendiep);
+      s.o(38, 14, 9, 4, K.wit).o(46, 11, 7, 5, K.wit).o(112, 18, 10, 4, K.wit).o(104, 15, 6, 4, K.wit);
+      for (const x of [0, 132]) {
+        s.r(x, 0, 28, 97, K.steen); for (let y = 0; y < 97; y += 4) { s.r(x, y, 28, 1, K.steendiep); for (let i = 0; i < 4; i++) s.r(x + i * 8 + (y / 4 % 2) * 4, y, 1, 4, K.steendiep); }
+        s.r(x ? x - 1 : 27, 0, 1, 97, K.ti);
+        for (const y of [10, 60]) s.k(x + 6, y, 16, 20, K.geel).r(x + 7, y + 1, 14, 6, K.creme).r(x + 13, y, 2, 20, K.ti).r(x + 6, y + 9, 16, 2, K.ti).k(x + 4, y + 20, 20, 3, K.wit);
+      }
+      const h = x => Math.round(38 + 12 * (1 - ((x - 80) / 52) ** 2));
+      for (let x = 28; x < 132; x++) s.r(x, h(x), 1, 2, K.ti);
+      [0, 1, 0, 0, 1, 1, 0, 1].forEach((aan, i) => {
+        const x = 37 + i * 12, y = h(x) + 2;
+        s.los(v => v.r(x - 1, y, 4, 3, K.g3).r(x - 2, y + 3, 6, 2, aan ? K.roze : K.wit).r(x - 3, y + 5, 8, 6, aan ? K.roze : K.wit).r(x - 2, y + 11, 6, 1, aan ? K.roze : K.wit));
+        if (aan) s.r(x - 2, y + 5, 2, 3, K.rozelicht).r(x - 6, y + 7, 2, 2, K.geel).r(x + 6, y + 7, 2, 2, K.geel).r(x, y + 14, 2, 2, K.geel).r(x - 5, y + 12, 1, 1, K.geel).r(x + 6, y + 12, 1, 1, K.geel); else s.r(x - 2, y + 5, 1, 3, K.g1).r(x + 3, y + 5, 1, 5, K.g2);
+      });
+      s.k(38, 70, 84, 46, K.wit).r(121, 72, 3, 46, K.ti).r(40, 116, 84, 2, K.ti);
+      [['H', 72], ['A', 65], ['M', 77], ['N', 78]].forEach(([l, n], r) => {
+        const y = 74 + r * 10; if (l === 'M') s.r(39, y - 1, 82, 10, K.munt);
+        s.r(43, y, 0, 0, K.ti).t(44, y + 1, l, K.ti); for (let b = 0; b < 8; b++) s.k(56 + b * 8, y + 1, 6, 6, n >> 7 - b & 1 ? K.roze : K.wit);
+      });
     },
-    poorten() {
-      const wiel = x => rond(x, 226, 36, DIEP, 2) + rond(x, 226, 25, P, 1.6) + rond(x, 226, 17, LICHT, 1.2) + pad(reeks(5, i => { const h = i * 1.2566; return `M${x} 226L${x + Math.cos(h) * 25} ${226 + Math.sin(h) * 25}`; }), 'none', 2) + rond(x, 226, 5, DIEP, 1.2);
-      return `<rect width="400" height="250" fill="${VLAK}"/>` + `<rect y="250" width="400" height="50" fill="${ZAND}"/>` + pad('M0 262H400', 'none', 1.8) +
-        pad('M14 214Q8 168 40 160L92 150Q128 88 170 82H262Q292 84 318 146L372 162Q392 168 390 214L384 226H20Z', P, 2.2) +
-        pad('M104 150Q134 98 172 92H206V150Z', P, 1.4) + pad('M216 92H258Q282 94 304 150H216Z', P, 1.4) + pad('M118 140l30 -40M130 146l36 -46M236 144l30 -44M250 146l26 -36', 'none', 0.8) +
-        // binnenwerk: motor rechts, stoelen, stuur, tank
-        pad('M312 158L366 170Q380 176 380 206H306Z', LICHT, 1.3) + vak(318, 172, 44, 34, ACC, 1.6, 3) + reeks(4, i => vak(321 + i * 10.5, 160, 7, 13, ACCD, 1.2)) + rond(322, 206, 9, P, 1.4) + rond(350, 206, 6, P, 1.4) + pad('M313 206a9 9 0 0 1 9 -9L350 200', 'none', 1.2) +
-        [120, 212].map(x => pad(`M${x} 122q-4 -14 8 -14q10 0 10 14l6 52h38q10 0 8 14h-56q-8 0 -9 -10Z`, HALF, 1.5) + pad(`M${x + 6} 126q12 4 16 0M${x + 18} 176v12`, 'none', 0.8)).join('') +
-        pad('M296 150l-16 14M282 150q-12 12 -4 26', 'none', 3) + pad('M296 172l-10 22l-10 2', 'none', 2.4) + vak(268, 192, 12, 8, ACC, 1.2, 1) +
-        pad('M48 176h50v26H48Z', LICHT, 1.3) + pad('M54 176v-12l-24 4', 'none', 1.6) + pad('M98 206H306', 'none', 5) + pad('M98 206H306', 'none', 1.4, 'style="stroke:var(--papier)"') +
-        stralen(211, 97, 11, 19, 10) + pad('M200 91h22a11 9 0 0 1 -22 0Z', 'var(--accent-licht)', 1.5) + pad('M209 150V214M104 152V212', 'none', 1.2) + pad('M176 162h16', 'none', 2.6) +
-        wiel(86) + wiel(318) + pad('M390 184l-9 -3v14l9 3', P, 1.2) + pad('M12 184l10 -3v14l-11 2', ACC, 1.2);
+    poorten(s) {
+      s.r(0, 0, 160, 120, K.lucht).r(0, 74, 160, 26, K.groen).r(0, 100, 160, 20, K.g2).r(0, 100, 160, 2, K.g3); for (let i = 0; i < 6; i++) s.r(6 + i * 28, 111, 16, 2, K.wit);
+      s.o(30, 18, 12, 5, K.wit).o(40, 14, 8, 6, K.wit).o(130, 24, 11, 4, K.wit);
+      s.los(v => { v.v([[4, 92], [4, 66], [18, 60], [36, 57], [54, 32], [62, 28], [106, 28], [114, 32], [130, 56], [148, 61], [156, 69], [156, 92]], K.blauw).v([[4, 92], [4, 84], [156, 84], [156, 92]], K.blauwdiep); });
+      s.v([[42, 57], [58, 34], [64, 31], [104, 31], [111, 35], [125, 57], [125, 84], [42, 84]], K.creme).r(42, 57, 83, 1, K.hout);
+      s.v([[45, 56], [59, 36], [65, 33], [79, 33], [79, 56]], K.wit).v([[86, 56], [86, 33], [103, 33], [109, 36], [122, 56]], K.wit).r(80, 31, 5, 53, K.blauw).r(80, 31, 1, 53, K.ti).r(84, 31, 1, 53, K.ti);
+      for (const x of [50, 90]) s.los(v => v.v([[x, 48], [x + 8, 48], [x + 12, 70], [x + 26, 70], [x + 27, 79], [x + 5, 79]], K.oranje).r(x + 2, 42, 7, 6, K.oranje)).v([[x + 7, 72], [x + 25, 72], [x + 26, 77], [x + 8, 77]], K.oranjediep);
+      s.l(114, 54, 107, 64, K.ti, 2).l(113, 60, 122, 66, K.ti, 2).r(112, 74, 3, 8, K.ti).r(108, 80, 7, 3, K.ti); // stuur en rempedaal
+      s.r(76, 34, 13, 3, K.ti).r(77, 34, 11, 2, K.geel).r(74, 40, 2, 2, K.geel).r(82, 41, 2, 3, K.geel).r(90, 40, 2, 2, K.geel); // het lampje
+      s.k(127, 63, 25, 21, K.g1); s.los(v => v.r(130, 70, 19, 12, K.roze).r(131, 66, 3, 4, K.rozediep).r(136, 66, 3, 4, K.rozediep).r(141, 66, 3, 4, K.rozediep)).r(132, 73, 15, 2, K.rozelicht).r(132, 78, 15, 1, K.rozediep); // de motor draait
+      s.k(152, 70, 5, 7, K.geel).k(3, 70, 4, 8, K.roze).k(12, 66, 20, 13, K.hout);
+      for (const x of [34, 128]) { s.o(x, 92, 13, 13, K.ti).o(x, 92, 8, 8, K.g2).o(x, 92, 5, 5, K.wit).r(x - 1, 86, 2, 13, K.g3).r(x - 6, 91, 13, 2, K.g3).r(x - 1, 91, 2, 2, K.ti); }
     },
-    processor() {
-      return pad('M0 34H400M0 40H400', 'none', 1) + reeks(6, r => reeks(9, k => vak(k * 50 - (r % 2) * 25, 40 + r * 26, 50, 26, P, 0.6))) +
-        // de pan in doorsnede
-        pad('M150 158q8 -16 0 -30t0 -30M184 150q8 -16 0 -30t0 -30M218 158q8 -16 0 -30t0 -30', 'none', 1.6) +
-        pad('M108 170H262V232Q262 246 246 246H124Q108 246 108 232Z', P, 2.4) + pad('M115 192q12 -6 24 0t24 0t24 0t24 0t24 0t20 0V230Q255 239 244 239H126Q115 239 115 230Z', ACC, 1.2) +
-        pad('M130 218l20 -10l3 6l-19 11ZM196 230l22 -6l2 7l-21 5Z', P, 1.2) + rond(172, 222, 9, P, 1.2) + rond(172, 222, 5, P, 0.8) + rond(236, 214, 7, P, 1.2) +
-        vak(82, 182, 26, 10, HALF, 1.5, 3) + vak(262, 182, 26, 10, HALF, 1.5, 3) + pad('M232 236L276 128', 'none', 6) + pad('M232 236L276 128', 'none', 3, 'style="stroke:var(--papier)"') +
-        reeks(7, i => pad(`M${128 + i * 19} 266q-7 -8 0 -17q7 9 0 17Z`, 'var(--accent-licht)', 1.2)) + vak(96, 266, 180, 8, DIEP, 1.4) + vak(60, 274, 250, 26, LICHT, 1.8) + [88, 122, 240, 276].map(x => rond(x, 288, 7, P, 1.4) + pad(`M${x} 288v-6`, 'none', 1.6)).join('') +
-        // het receptkaartje met de regel die nu aan de beurt is
-        pad('M292 74L386 66L394 196L300 204Z', P, 1.8) + pad('M300 204l94 -8l3 5l-92 8Z', HALF, 1) + pad('M297 114L389 106L390 124L298 132Z', 'var(--accent-licht)', 0) + draai(341, 94, -5, tekst(0, 0, 'Recept', 19)) +
-        pad('M306 110l68 -6M307 125l76 -7M308 142l70 -6M309 158l74 -6M310 174l44 -4', 'none', 1.3) + pad('M266 134l24 -10l-3 -7l22 6l-16 16l-1 -7l-23 9Z', KLEUR, 1.2) + pad('M334 74l2 -16h12l2 14Z', DIEP, 1.4) +
-        // koksmuts aan de haak
-        pad('M46 40v14', 'none', 2) + pad('M20 96Q2 88 10 70Q18 56 32 62Q40 48 56 56Q74 50 80 66Q90 82 72 96L70 122H22Z', P, 1.8) + pad('M22 110h48M32 96v-14M46 96v-20M60 96v-14', 'none', 1) + pad('M70 96l10 -6q8 -10 2 -22l-4 -4q-2 20 -10 32Z', HALF, 0.8);
+    processor(s) {
+      s.r(0, 0, 160, 120, K.muntlicht); for (let y = 0; y < 84; y += 14) for (let x = 0; x < 160; x += 14) s.k(x - 1, y - 1, 15, 15, K.muntlicht, '#b9ecdc');
+      s.r(0, 98, 160, 22, K.hout).r(0, 98, 160, 2, K.houtdiep);
+      // de kok
+      s.los(v => { v.r(10, 40, 24, 8, K.wit).r(8, 28, 28, 13, K.wit).r(11, 24, 9, 6, K.wit).r(23, 24, 9, 6, K.wit).r(12, 48, 20, 17, K.huid).r(28, 50, 4, 15, K.huiddiep).r(6, 68, 34, 34, K.wit).r(33, 68, 7, 34, K.g1).r(16, 65, 12, 4, K.roze).v([[36, 70], [56, 62], [58, 67], [38, 80]], K.wit).r(56, 60, 6, 7, K.huid); });
+      s.r(10, 47, 24, 1, K.g2).r(17, 53, 2, 3, K.ti).r(26, 53, 2, 3, K.ti).r(21, 56, 4, 3, K.huiddiep).r(16, 59, 13, 2, K.bruin).r(15, 60, 2, 2, K.bruin).r(28, 60, 2, 2, K.bruin);
+      for (let i = 0; i < 3; i++) s.r(18, 74 + i * 8, 2, 2, K.ti).r(25, 74 + i * 8, 2, 2, K.ti);
+      // fornuis, vlam en pan in doorsnede
+      s.k(48, 100, 66, 20, K.g1).r(49, 101, 64, 2, K.wit); for (const x of [56, 66, 92, 102]) s.k(x, 107, 7, 7, K.g4);
+      for (let i = 0; i < 6; i++) s.r(58 + i * 8, 95, 4, 5, K.oranje).r(59 + i * 8, 93, 2, 3, K.oranje).r(59 + i * 8, 97, 2, 3, K.geel);
+      s.los(v => v.r(52, 58, 58, 34, K.g2).r(45, 64, 7, 5, K.g4).r(110, 64, 7, 5, K.g4)).r(55, 58, 52, 31, K.creme).r(55, 66, 52, 23, K.oranje);
+      for (let i = 0; i < 6; i++) s.r(56 + i * 9, 65, 5, 1, K.oranje); s.r(60, 74, 9, 4, K.geel).r(72, 82, 8, 4, K.groen).k(88, 72, 8, 8, K.geel, K.oranjediep).r(98, 82, 6, 4, K.groendiep).r(76, 70, 6, 4, K.groendiep);
+      s.l(60, 62, 84, 84, K.ti, 4).l(61, 63, 84, 84, K.hout, 2); for (const x of [66, 80, 94]) s.l(x, 54, x + 3, 49, K.wit, 2).l(x + 3, 49, x, 43, K.wit, 2).l(x, 43, x + 3, 38, K.wit, 2);
+      // het recept: de regel die nu aan de beurt is
+      s.k(118, 20, 38, 58, K.wit).r(156, 22, 2, 58, K.ti).r(120, 78, 38, 2, K.ti).k(132, 15, 10, 8, K.g3).t(124, 27, 'RECEPT', K.ti).r(119, 43, 36, 9, K.munt);
+      [[36, 24], [46, 28], [56, 22], [63, 27], [70, 16]].forEach(([y, b], i) => s.r(123, y, b, 2, i === 1 ? K.ti : K.g3)); s.v([[104, 44], [111, 44], [111, 40], [118, 47.5], [111, 55], [111, 51], [104, 51]], K.roze);
     },
-    planner() {
-      const bord = (x, y, h, a, aan) => pad(`M${x} ${y}Q${x + a * 0.35} ${(y + 250) / 2} ${x + a} 250`, 'none', 4) + draai(x, y, h, pad('M-40 -4Q-26 9 -8 10h16Q26 9 40 -4Z', aan ? ACCD : HALF, 1.6) + ovaal(0, -4, 40, 9, P, 1.8) + ovaal(0, -4, 25, 5, aan ? ACC : LICHT, 1.1)) +
-        (Math.abs(h) < 12 ? pad(`M${x - 50} ${y - 6}q-4 6 4 12M${x + 50} ${y + 6}q4 -6 -4 -12M${x - 57} ${y - 8}q-5 9 5 18`, 'none', 1) : '');
-      return `<rect width="400" height="250" fill="${LICHT}" opacity=".45"/>` + pad('M0 0H400V24Q380 44 360 24Q340 44 320 24Q300 44 280 24Q260 44 240 24Q220 44 200 24Q180 44 160 24Q140 44 120 24Q100 44 80 24Q60 44 40 24Q20 44 0 24Z', HALF, 1.6) +
-        bord(58, 112, 4, 4) + bord(136, 78, -5, -2) + bord(306, 86, 6, 2) + bord(356, 142, 24, -8) + pad('M330 108q8 -8 18 -6M388 178q8 2 12 -4', 'none', 1.4) + bord(222, 128, -3, 0, true) +
-        // de hand die een zwiep geeft
-        pad('M178 262L190 206Q188 192 198 188L216 182Q224 182 222 190L212 196L230 194Q238 196 234 203L229 206Q236 208 231 215L226 217Q232 220 226 227L214 238L206 268Z', P, 1.8) + pad('M206 268L214 238L226 227L222 246L216 268Z', HALF, 1) + pad('M212 206h17M210 217h16', 'none', 1.1) + pad('M172 262h50v-14h-46Z', DIEP, 1.4) +
-        pad('M0 250H400V268H0Z', P, 1.8) + pad('M0 268H400V300H0Z', HALF, 1.4) + [30, 110, 292, 370].map(x => rond(x, 259, 3, INKT, 0)).join('');
+    planner(s) {
+      s.r(0, 0, 160, 120, K.lucht).o(80, 104, 74, 66, '#e6f7ff');
+      s.r(0, 98, 160, 22, K.hout).r(0, 98, 160, 2, K.ti).r(0, 108, 160, 1, K.houtdiep); for (let i = 0; i < 6; i++) s.r(14 + i * 28, 100, 1, 20, K.houtdiep);
+      s.r(0, 0, 160, 9, K.steen).r(0, 9, 160, 1, K.ti); for (let i = 0; i < 10; i++) s.o(8 + i * 16, 9, 7, 5, i % 2 ? K.steen : K.creme); s.r(0, 0, 160, 5, K.steendiep);
+      const bord = (x, y, c, d, scheef = 0, voet = x) => {
+        s.l(x, y + 4, voet, 98, K.ti, 4).l(x + 1, y + 4, voet + 1, 98, K.hout, 2);
+        s.los(v => { for (let i = -17; i <= 17; i++) { const e = 1 - (i / 17.5) ** 2, dy = Math.round(i * scheef); v.r(x + 1 + i, y + dy, 1, Math.round(2 + 6 * e), d).r(x + 1 + i, y + dy - Math.round(3 * Math.sqrt(e)), 1, 1 + Math.round(6 * Math.sqrt(e)), c); } });
+        for (let i = -9; i <= 9; i++) s.zet(x + 1 + i, y + Math.round(i * scheef) + 1, d);
+        if (!scheef) s.r(x - 22, y - 2, 2, 5, K.g4).r(x + 22, y - 2, 2, 5, K.g4).r(x - 26, y - 1, 1, 3, K.g3).r(x + 27, y - 1, 1, 3, K.g3);
+      };
+      bord(27, 46, K.geel, K.oranje); bord(62, 28, K.muntmid, K.muntdiep); bord(118, 32, K.blauw, K.blauwdiep); bord(138, 62, K.paars, K.paarsdiep, 0.5, 130); bord(88, 58, K.roze, K.rozediep);
+      s.los(v => v.r(82, 80, 15, 12, K.huid).r(80, 82, 3, 7, K.huid).r(83, 92, 12, 28, K.huid).r(81, 106, 16, 14, K.blauw)).r(84, 83, 12, 1, K.huiddiep).r(84, 86, 12, 1, K.huiddiep).r(84, 89, 12, 1, K.huiddiep).r(91, 93, 4, 12, K.huiddiep);
     },
-    programma() {
-      const steek = (x, y, aan) => pad(`M${x} ${y}q-9 -7 -8 -15q6 2 8 9q2 -7 8 -9q1 8 -8 15Z`, aan ? KLEUR : P, 1.1);
-      const doekje = reeks(8, r => reeks(12, k => steek(96 + k * 17.4, 142 + r * 16, [2, 3, 6].includes(r) ? (k + r) % 3 !== 0 : false)));
-      return `<rect y="214" width="400" height="86" fill="${LICHT}"/>` + pad('M0 214H400', 'none', 1.4) +
-        pad('M82 118H298V266Q190 274 82 266Z', P, 1.8) + pad('M298 118l8 4v146l-8 -2Z', HALF, 1.2) + doekje +
-        draai(196, 112, -3, vak(-176, -5, 352, 10, HALF, 1.6, 5) + pad('M176 -5l22 5l-22 5Z', P, 1.4) + rond(-180, 0, 9, DIEP, 1.6)) + reeks(12, k => pad(`M${90 + k * 17.4} ${126 - k * 0.9}q-3 -20 7 -20q9 0 5 19`, P, 1.6)) +
-        draai(258, 78, 38, vak(-150, -5, 220, 10, P, 1.6, 5) + pad('M70 -5l22 5l-22 5Z', P, 1.4) + rond(-154, 0, 9, DIEP, 1.6) + pad('M-140 2H66', 'none', 0.8)) +
-        pad('M300 118Q350 130 340 170Q332 196 344 214', 'none', 3.4) + pad('M300 118Q350 130 340 170Q332 196 344 214', 'none', 1.6, `style="stroke:${KLEUR}"`) +
-        rond(346, 244, 42, P, 2) + pad('M306 232Q346 202 386 230M304 244Q346 214 388 242M306 256Q346 226 387 254M312 268Q346 240 382 266M324 208Q300 246 328 282M336 204Q312 246 342 286M350 202Q328 246 356 285', 'none', 1.3) + pad('M388 244a42 42 0 0 1 -62 37Q372 280 380 220Q388 230 388 244Z', HALF, 0.8);
+    programma(s) {
+      s.r(0, 0, 160, 120, K.lucht).r(0, 90, 160, 30, K.hout).r(0, 90, 160, 2, K.houtdiep);
+      const patroon = ['.................', '...##.......##...', '..####.....####..', '.######...######.', '.#######.#######.', '.###############.', '..#############..', '...###########...', '....#########....', '.....#######.....', '......#####......', '.......###.......', '........#........', '.................'];
+      s.los(v => v.r(18, 34, 87, 73, K.creme)); patroon.forEach((rij, y) => [...rij].forEach((c, x) => { const X = 20 + x * 5, Y = 36 + y * 5, k = c === '#' ? K.roze : y % 7 === 0 ? K.muntmid : K.wit, d = c === '#' ? K.rozediep : y % 7 === 0 ? K.muntdiep : K.g2; s.r(X, Y, 1, 3, k).r(X + 1, Y + 1, 1, 3, k).r(X + 2, Y + 2, 1, 2, d).r(X + 3, Y, 1, 4, k); }));
+      s.los(v => v.r(6, 28, 116, 4, K.oranje).r(122, 29, 6, 2, K.oranje).o(6, 30, 4, 4, K.steendiep)).r(8, 28, 112, 1, K.geel); for (let i = 0; i < 17; i++) s.los(v => v.r(21 + i * 5, 26, 2, 9, K.wit), K.g3);
+      s.los(v => { v.l(104, 34, 146, 4, K.blauw, 4); v.o(147, 5, 4, 4, K.blauwdiep); }).l(105, 34, 144, 6, K.lucht, 1);
+      s.l(105, 36, 112, 44, K.ti, 3).l(105, 36, 112, 44, K.roze, 2).l(112, 44, 116, 74, K.roze, 2).l(116, 74, 124, 82, K.roze, 2);
+      s.los(v => v.o(134, 92, 19, 19, K.roze)); for (const [a, b, c, d] of [[120, 84, 140, 75], [117, 91, 147, 79], [117, 98, 151, 86], [121, 105, 152, 93], [128, 109, 150, 101]]) s.l(a, b, c, d, K.rozediep, 1); for (const [a, b, c, d] of [[124, 78, 130, 108], [131, 74, 138, 109], [139, 74, 146, 105]]) s.l(a, b, c, d, K.rozelicht, 1);
     },
-    zoeken() {
-      const blad = (s) => reeks(5, i => { const d = i * 3; return pad(s > 0 ? `M200 ${88 + d}Q262 ${62 + d} 366 ${78 + d}V${242 + d}Q262 ${226 + d} 200 ${254 + d}Z` : `M200 ${88 + d}Q138 ${62 + d} 34 ${78 + d}V${242 + d}Q138 ${226 + d} 200 ${254 + d}Z`, P, 1); });
-      const kolom = (x, dy, scheef) => reeks(14, i => pad(`M${x} ${106 + dy + i * 9.5}l${i % 5 === 0 ? 34 : 56} ${(i % 5 === 0 ? 0.6 : 1) * scheef}`, 'none', i % 5 === 0 ? 2.4 : 0.8));
-      return `<rect y="150" width="400" height="150" fill="${VLAK}"/>` + pad('M0 150H400', 'none', 1.2) + pad('M22 92Q120 66 200 100Q280 66 378 92V268Q280 250 200 276Q120 250 22 268Z', DIEP, 1.8) + blad(-1) + blad(1) +
-        pad('M200 88Q138 62 34 78V242Q138 226 200 254Z', HALF, 1.6) + pad('M200 88Q262 62 366 78V242Q262 226 200 254Z', P, 1.6) + pad('M200 88Q214 80 232 76V238Q214 244 200 254Z', LICHT, 0) +
-        kolom(238, -10, -3) + kolom(304, -12, 4) + pad('M200 88V254', 'none', 2.4) +
-        `<circle cx="206" cy="58" r="33" fill="${P}"/>` + rond(206, 58, 30, KLEUR, 1.8) + tekst(206, 71, 'M', 38, 'class="op"') +
-        rond(110, 150, 24, P, 1.4) + tekst(110, 158, 'A–L', 20) + 'NPRTWZ'.split('').map((l, i) => pad(`M366 ${92 + i * 25}h20v20h-20Z`, i === 1 ? 'var(--accent-licht)' : P, 1.3) + tekst(376, 108 + i * 25, l, 15)).join('') +
-        pad('M238 141l56 -3v14l-56 3Z', 'none', 2.2, `style="stroke:${KLEUR}"`) + pad('M186 254l4 40l10 -9l9 10l1 -41Z', ACCD, 1.3);
+    zoeken(s) {
+      s.r(0, 0, 160, 120, K.muntlicht).r(0, 84, 160, 36, K.hout).r(0, 84, 160, 2, K.houtdiep);
+      s.los(v => v.r(8, 34, 144, 70, K.blauwdiep)); for (let i = 3; i >= 0; i--) s.los(v => v.r(13 - i, 32 + i, 66, 66, K.wit).r(81 + i, 32 + i, 66, 66, K.wit), K.g3);
+      s.r(13, 32, 66, 66, K.g2).r(82, 32, 65, 66, K.wit).r(76, 32, 3, 66, K.g3).r(82, 32, 3, 66, K.g1).r(79, 30, 3, 72, K.ti);
+      for (let k = 0; k < 2; k++) for (let i = 0; i < 9; i++) { const y = 38 + i * 6; s.r(19 + k * 29, y, i % 3 ? 22 : 14, 2, K.g3).r(89 + k * 29, y, i % 3 ? 22 : 14, 2, i % 3 ? K.g2 : K.g4); }
+      s.r(87, 66, 26, 8, K.munt).r(89, 69, 22, 2, K.ti); // weg met de linkerhelft
+      s.l(22, 42, 68, 88, K.wit, 5).l(68, 42, 22, 88, K.wit, 5).l(23, 43, 69, 89, K.g4, 3).l(69, 43, 23, 89, K.g4, 3);
+      [['N', K.geel], ['P', K.oranje], ['R', K.paars], ['T', K.blauw], ['W', K.groen], ['Z', K.steen]].forEach(([l, c], i) => s.k(146, 34 + i * 10, 11, 10, c).t(150, 37 + i * 10, l));
+      s.k(66, 4, 29, 29, K.roze).t(73, 11, 'M', K.wit, 3).r(68, 6, 25, 1, K.rozelicht); s.v([[74, 33], [87, 33], [80.5, 40]], K.ti).v([[76, 32], [85, 32], [80.5, 37]], K.roze); s.k(72, 100, 9, 16, K.roze);
     },
-    sorteren() {
-      const stapel = (x, y, letters, aan) => reeks(letters.length, i => { const k = letters.length - 1 - i, yy = y - i * 13; return pad(`M${x} ${yy}l22 -15h78l-22 15Z`, P, 1.2) + pad(`M${x} ${yy}h78v11h-78Z`, aan ? ACC : P, 1.3) + pad(`M${x + 78} ${yy}l22 -15v11l-22 15Z`, HALF, 1.2) + `<rect x="${x + 6}" y="${yy + 1}" width="16" height="9" fill="${P}"/>` + tekst(x + 14, yy + 9.5, letters[k], 11.5); });
-      return `<rect width="400" height="300" fill="${LICHT}" opacity=".5"/>` + pad('M0 120L60 84H400V300H0Z', P, 0) + pad('M0 120L60 84H400', 'none', 1.4) +
-        stapel(26, 138, ['E', 'K', 'P']) + stapel(150, 138, ['F', 'L', 'R']) + stapel(274, 138, ['M', 'S']) +
-        pad('M78 160Q80 194 132 206M200 160V188M326 160Q324 194 270 206', 'none', 2.4) + pad('M132 206l-10 -8l-1 12ZM200 194l-6 -11h12ZM270 206l10 -8l1 12Z', INKT, 1) +
-        stapel(150, 280, ['C', 'B', 'A'], true) + draai(214, 226, -7, pad('M-42 9l20 -14h76l-20 14Z', P, 1.4) + pad('M-42 9h76v9h-76Z', ACC, 1.2) + `<rect x="-36" y="10" width="15" height="8" fill="${P}"/>` + tekst(-28.5, 17.5, 'D', 10.5)) +
-        pad('M296 296q-6 -40 14 -54q30 -10 38 8q8 -4 14 6q10 0 12 10l8 30', P, 1.5) + pad('M250 262l54 -20l4 7l-52 20l-9 -1Z', HALF, 1.4) + pad('M340 252q-10 4 -22 2M354 262q-10 6 -28 4', 'none', 1.1);
+    sorteren(s) {
+      s.r(0, 0, 160, 120, K.creme).r(0, 50, 160, 70, '#ffe9c4').r(0, 50, 160, 1, K.hout);
+      const blad = (x, y, l, c, d) => s.k(x, y, 38, 11, c).r(x + 38, y + 2, 2, 11, K.ti).r(x + 2, y + 11, 38, 2, K.ti).r(x + 1, y + 8, 36, 2, d).k(x + 3, y + 1, 9, 9, K.wit, c).t(x + 6, y + 3, l).r(x + 16, y + 4, 16, 2, K.wit);
+      const A = [K.blauw, K.blauwdiep], B = [K.geel, K.oranje], C = [K.muntmid, K.muntdiep];
+      [['E', 'K', 'P'], ['F', 'L', 'R'], ['M', 'S', 'V']].forEach((p, i) => { for (let k = 2; k >= 0; k--) blad(8 + i * 52, 8 + k * 11, p[k], ...[A, B, C][i]); });
+      s.l(27, 47, 42, 62, K.ti, 3).r(38, 62, 9, 3, K.ti).r(44, 56, 3, 9, K.ti).l(79, 47, 79, 54, K.ti, 3).r(76, 53, 9, 3, K.ti).r(78, 56, 5, 2, K.ti).l(131, 47, 116, 62, K.ti, 3).r(113, 62, 9, 3, K.ti).r(113, 56, 3, 9, K.ti);
+      blad(60, 101, 'A', ...A); blad(60, 90, 'B', ...B); blad(60, 79, 'C', ...C); s.k(57, 59, 46, 17, K.rozelicht, K.roze); blad(61, 62, 'D', ...C);
+      s.los(v => v.r(112, 74, 20, 5, K.huid).r(118, 74, 28, 18, K.huid).r(140, 78, 20, 16, K.paars)).r(126, 80, 14, 1, K.huiddiep).r(126, 85, 14, 1, K.huiddiep);
     },
-    kluisjes() {
-      const jas = (x, aan, l) => pad(`M${x} 88q-3 -14 6 -13`, 'none', 2.2) + pad(`M${x} 90Q${x - 12} 96 ${x - 24} 106L${x - 34} ${196}L${x - 22} 199L${x - 19} 150V${l}H${x + 19}V150L${x + 22} 199L${x + 34} 196L${x + 24} 106Q${x + 12} 96 ${x} 90Z`, aan ? ACC : P, 1.7) +
-        pad(`M${x + 6} 94Q${x + 16} 100 ${x + 24} 106L${x + 34} 196L${x + 22} 199L${x + 19} 150V${l}H${x + 6}Z`, aan ? ACCD : HALF, 1) + pad(`M${x - 9} 95L${x} 118L${x + 9} 95M${x} 118V${l}M${x - 16} 178h10M${x + 6} 178h10`, aan ? 'none' : 'none', 1.2) + [134, 156, 178, 200].filter(y => y < l - 10).map(y => rond(x - 4, y, 1.8, INKT, 0)).join('');
-      return `<rect width="400" height="258" fill="${VLAK}" opacity=".55"/>` + `<rect y="258" width="400" height="42" fill="${P}"/>` + pad('M0 258H400M0 300L30 258M70 300L88 258M140 300L146 258M210 300L204 258M280 300L262 258M350 300L320 258M400 276L378 258', 'none', 1) +
-        vak(14, 34, 372, 40, P, 1.8) + pad('M14 34l8 -8h372l-8 8Z', LICHT, 1.2) + pad('M386 34l8 -8v40l-8 8Z', HALF, 1.2) + pad('M20 68h360M22 40h90M150 41h120M300 40h78', 'none', 0.7) +
-        ['41', '42', '43', '44', '45', '46'].map((n, i) => { const x = 48 + i * 61; return vak(x - 14, 40, 28, 19, i === 3 ? KLEUR : P, 1.4, 2) + tekst(x, 55, n, 16, i === 3 ? 'class="op"' : '') + pad(`M${x - 5} 64h10v6h-3v10q0 8 7 8t7 -7`, 'none', 2.4); }).join('') +
-        jas(48, false, 226) + jas(170, false, 208) + jas(231, true, 240) + jas(353, false, 218) + pad('M109 88v6q-16 0 -18 14h40q-2 -14 -18 -14M86 108h50q0 7 -25 7t-25 -7Z', HALF, 1.4) + pad('M292 88q-7 60 -3 124q5 6 9 0q4 -64 -2 -124', P, 1.4) + pad('M289 206v14M293 208v14M297 206v14', 'none', 1.2);
+    kluisjes(s) {
+      s.r(0, 0, 160, 120, K.lucht).r(0, 104, 160, 16, K.hout).r(0, 104, 160, 2, K.houtdiep); for (let i = 0; i < 5; i++) s.r(20 + i * 32, 106, 1, 14, K.houtdiep);
+      s.k(4, 10, 152, 20, K.hout).r(5, 11, 150, 2, '#f2c48c').r(5, 27, 150, 2, K.houtdiep);
+      const jas = (x, l, c, d) => { s.los(v => v.v([[x - 4, 36], [x + 4, 36], [x + 9, 42], [x + 9, l], [x - 9, l], [x - 9, 42]], c).v([[x - 7, 40], [x - 13, 70], [x - 8, 72], [x - 5, 50]], c).v([[x + 7, 40], [x + 13, 70], [x + 8, 72], [x + 5, 50]], d).r(x + 4, 42, 5, l - 42, d)).r(x, 42, 1, l - 42, K.ti).r(x - 3, 37, 6, 3, K.creme); for (let y = 48; y < l - 5; y += 9) s.r(x - 3, y, 2, 2, K.ti); };
+      jas(20, 86, K.geel, K.oranje); jas(68, 80, K.muntmid, K.muntdiep); jas(92, 98, K.roze, K.rozediep); jas(140, 90, K.paars, K.paarsdiep);
+      s.los(v => v.r(37, 44, 16, 3, K.steendiep).r(40, 37, 10, 8, K.steen)).r(40, 42, 10, 2, K.ti); s.los(v => v.r(113, 36, 5, 44, K.blauw)); for (let y = 40; y < 78; y += 8) s.r(113, y, 5, 3, K.wit); s.r(113, 81, 1, 4, K.blauwdiep).r(115, 81, 1, 4, K.blauwdiep).r(117, 81, 1, 4, K.blauwdiep);
+      [41, 42, 43, 44, 45, 46].forEach((n, i) => { const x = 20 + i * 24; s.k(x - 7, 13, 14, 12, n === 44 ? K.roze : K.wit).t(x - 3, 17, n, n === 44 ? K.wit : K.ti).r(x - 1, 27, 2, 9, K.ti).r(x - 1, 34, 5, 2, K.ti).r(x + 3, 31, 2, 5, K.ti); });
     },
-    route() {
-      const vx = 200, vy = 20; let vloer = '';
-      for (let i = -9; i <= 9; i++) vloer += `M${vx + i * 18} 92L${vx + i * 74} 300`;
-      [92, 104, 120, 142, 172, 212, 266].forEach(y => { vloer += `M0 ${y}H400`; });
-      return `<rect width="400" height="92" fill="${LICHT}" opacity=".7"/>` + vak(-4, 82, 408, 10, P, 1.4) + pad(vloer, 'none', 1) +
-        vak(300, 8, 60, 84, P, 1.8) + pad('M306 14h48v78h-48Z', DIEP, 1.2) + pad('M306 14L282 22V104L306 92Z', P, 1.6) + rond(288, 64, 2.6, INKT, 0) + vak(40, 24, 70, 44, P, 1.6) + pad('M46 62l16 -20l12 12l10 -8l20 16Z', HALF, 1.1) + rond(92, 36, 5, P, 1) +
-        // de plas, met ringen: hoe verder naar buiten, hoe later nat
-        pad('M118 232Q70 216 96 194Q128 176 168 184Q196 158 236 158Q246 138 270 134Q286 120 306 108Q318 96 336 96Q330 112 316 122Q306 140 292 148Q318 168 300 184Q338 200 316 226Q288 252 236 246Q172 262 118 232Z', 'var(--accent-licht)', 2) +
-        `<g style="--inkt:var(--accent)">` + pad('M136 226Q98 214 118 200Q150 188 182 194Q206 172 244 170Q282 172 282 188Q310 204 292 220Q262 238 222 234Q174 246 136 226Z', 'none', 1.8) + pad('M156 220Q130 210 148 204Q178 200 200 202Q220 186 248 186Q268 200 266 212Q240 226 208 222Q178 230 156 220Z', 'none', 1.8) + '</g>' +
-        draai(112, 214, 80, pad('M-25 -62L-19 6H19L25 -62Z', P, 2) + pad('M8 -62L6 6H19L25 -62Z', HALF, 1) + ovaal(0, -62, 25, 8, P, 1.8) + ovaal(0, 6, 19, 5, LICHT, 1.4) + pad('M-22 -30Q0 -22 23 -40', 'none', 1.2)) +
-        pad('M196 208l16 -9l14 6l-16 10ZM240 206l12 -7l12 6l-12 7Z', P, 1.4);
+    route(s) {
+      for (let y = 0; y < 9; y++) for (let x = 0; x < 14; x++) s.r(x * 12 - 4, 24 + y * 12, 12, 12, (x + y) % 2 ? K.wit : K.muntlicht);
+      s.r(0, 0, 160, 22, K.blauw).r(0, 20, 160, 4, K.wit).r(0, 24, 160, 1, K.ti).k(122, 1, 22, 24, K.hout).r(125, 4, 16, 8, K.houtdiep).r(125, 14, 16, 8, K.houtdiep).r(139, 12, 2, 3, K.geel).k(20, 3, 30, 14, K.creme).v([[23, 15], [31, 7], [38, 15]], K.groen).v([[32, 15], [40, 9], [47, 15]], K.groendiep);
+      // de plas: elke ring is een tel later
+      const px = 46, py = 80, muur = (x, y) => x >= 82 && x < 90 && y > 46; const t = new Map([[py * 160 + px, 0]]); let rand = [[px, py]];
+      s.k(82, 47, 8, 73, K.steen); for (let y = 52; y < 120; y += 6) s.r(83, y, 6, 1, K.steendiep);
+      for (let n = 1; n < 175; n++) { const nieuw = []; rand.forEach(([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { const X = x + a, Y = y + b, i = Y * 160 + X; if (X < 0 || Y < 25 || X > 159 || Y > 119 || muur(X, Y) || t.has(i) || n + ((X * 7 + Y * 13) % 5) > 150) return; t.set(i, n); nieuw.push([X, Y]); })); rand = nieuw; }
+      const klein = 134; t.forEach((n, i) => { if (n < klein) { const x = i % 160, y = Math.floor(i / 160); s.zet(x, y, n > klein - 4 ? K.oranje : Math.floor(n / 14) % 2 ? '#ffe27a' : K.geel); } });
+      const weg = [[52, 80], [52, 40], [132, 40], [132, 27]]; for (let i = 0; i < 3; i++) s.l(...weg[i], ...weg[i + 1], K.rozediep, 5); for (let i = 0; i < 3; i++) { const [a, b] = weg[i], [c, d] = weg[i + 1]; s.l(a + 1, b + 1, c + 1, d + 1, K.roze, 3); } s.v([[127, 32], [142, 32], [134.5, 25]], K.rozediep).v([[130, 31], [139, 31], [134.5, 27]], K.roze);
+      s.los(v => v.v([[14, 68], [44, 72], [44, 90], [14, 94]], '#e4f6ff').v([[14, 84], [44, 82], [44, 90], [14, 94]], K.geel)).r(41, 73, 3, 16, K.wit).r(18, 74, 16, 2, K.wit).k(60, 88, 8, 8, '#e4f6ff').k(64, 66, 7, 7, '#e4f6ff');
     },
-    internet() {
-      const kaart = (x, y, h, n, aan) => draai(x, y, h, pad('M-56 -34H56V38H-56Z', DIEP, 0, 'transform="translate(5 5)" opacity=".7"') + vak(-58, -37, 116, 74, P, 1.7) + pad('M2 -29V29', 'none', 1) + vak(34, -30, 18, 22, aan ? ACC : HALF, 1.1) + pad('M12 6h40M12 15h40M12 24h28', 'none', 1.1) + rond(28, -18, 9, 'none', 0.9) + pad('M14 -24q6 -3 12 0t12 0M14 -18q6 -3 12 0t12 0', 'none', 0.8) + regels(-50, 16, 44, 3, 6, 0.7) + tekst(-28, 6, n, 34));
-      return `<rect width="400" height="300" fill="${HALF}" opacity=".35"/>` + kaart(84, 62, -9, 4) + kaart(306, 54, 7, 2) + kaart(196, 96, 3, 9) + kaart(80, 160, 8, 1) + kaart(322, 146, -8, 5) + kaart(98, 250, -5, 8) + kaart(318, 244, 10, 3) +
-        draai(206, 200, -4, `<rect x="-58" y="-37" width="116" height="74" fill="var(--papier)" stroke="${KLEUR}" stroke-width="3" stroke-dasharray="9 7"/>` + tekst(0, 17, '7?', 48));
+    internet(s) {
+      s.r(0, 0, 160, 120, K.lucht); for (let i = 0; i < 12; i++) s.r(i * 16 - 6, 0, 1, 120, '#b9e2f7');
+      const plaatje = [(v, x, y) => v.r(x, y, 20, 14, K.blauw).r(x, y + 9, 20, 5, K.geel).r(x + 13, y + 2, 4, 4, K.geel).r(x + 4, y + 5, 2, 7, K.bruin).r(x + 1, y + 3, 8, 3, K.groendiep), (v, x, y) => v.r(x, y, 20, 14, K.lucht).v([[x, y + 14], [x + 8, y + 3], [x + 14, y + 14]], K.paars).v([[x + 8, y + 14], [x + 15, y + 6], [x + 20, y + 14]], K.paarsdiep), (v, x, y) => v.r(x, y, 20, 14, K.oranje).r(x, y + 8, 20, 6, K.blauwdiep).r(x + 7, y + 4, 6, 4, K.geel).r(x + 5, y + 9, 10, 1, K.geel), (v, x, y) => v.r(x, y, 20, 14, K.muntlicht).r(x + 3, y + 5, 4, 9, K.steen).r(x + 8, y + 2, 5, 12, K.geel).r(x + 14, y + 6, 4, 8, K.roze)];
+      const kaart = (x, y, n, w) => { s.r(x + 2, y + 2, 46, 30, '#9fcbe3').k(x, y, 46, 30, K.wit); plaatje[w](s, x + 3, y + 3); s.r(x + 25, y + 3, 1, 24, K.g2).k(x + 36, y + 3, 7, 8, [K.roze, K.muntmid, K.geel, K.oranje][w]).r(x + 29, y + 15, 14, 1, K.g3).r(x + 29, y + 19, 14, 1, K.g3).r(x + 29, y + 23, 9, 1, K.g3).k(x + 3, y + 19, 11, 9, K.ti).t(x + 7, y + 21, n, K.wit); };
+      kaart(4, 6, 4, 0); kaart(108, 4, 2, 1); kaart(56, 10, 9, 2); kaart(6, 45, 1, 3); kaart(110, 42, 5, 2); kaart(4, 84, 8, 1); kaart(108, 82, 3, 0);
+      s.r(57, 50, 46, 30, K.rozelicht); for (let i = 0; i < 46; i += 6) s.r(57 + i, 49, 4, 2, K.roze).r(57 + i, 80, 4, 2, K.roze); for (let i = 0; i < 30; i += 6) s.r(56, 50 + i, 2, 4, K.roze).r(102, 50 + i, 2, 4, K.roze);
+      s.t(69, 57, '7?', K.rozediep, 3); s.k(63, 92, 34, 14, K.roze).t(65, 97, 'OPNIEUW', K.wit);
     },
-    database() {
-      const hok = (x, dicht) => vak(x, 34, 116, 226, P, 1.8) + (dicht ? '' : pad(`M${x + 6} 40h104v214h-104Z`, LICHT, 1) + pad(`M${x + 24} 70h66v120h-66Z`, P, 1.6) + pad(`M${x + 34} 180l36 -90M${x + 48} 184l34 -84`, 'none', 0.8) + pad(`M${x + 16} 222h84v9h-84Z`, HALF, 1.4) + pad(`M${x + 24} 231v24M${x + 92} 231v24`, 'none', 2.4));
-      const deur = (x, y, b, h) => vak(x, y, b, h, P, 1.8) + vak(x + 9, y + 9, b - 18, h - 18, P, 1.1) + reeks(Math.floor((h - 26) / 8), i => pad(`M${x + 11} ${y + 14 + i * 8}h${b - 22}v4h${22 - b}Z`, HALF, 0.8));
-      return `<rect width="400" height="260" fill="${VLAK}" opacity=".5"/>` + pad('M0 260H400V300H0Z', ZAND, 1.6) + vak(18, 14, 252, 22, P, 1.8) + tekst(144, 30, 'PASKAMERS', 15, 'letter-spacing="3"') + hok(24, false) + hok(146, true) + vak(150, 38, 108, 216, DIEP, 1) +
-        // voeten onder de deur
-        pad('M186 214v26q-14 2 -16 12h24v-38ZM210 214v38h24q-2 -10 -16 -12v-26Z', P, 1.5) + deur(152, 52, 104, 158) + pad('M20 52l-10 14v160l14 -14', P, 1.5) +
-        vak(212, 118, 38, 26, P, 1.8, 3) + vak(217, 123, 28, 16, KLEUR, 1.2, 2) + rond(224, 131, 3.4, P, 0.8) + pad('M224 131h15', 'none', 3, 'style="stroke:var(--papier)"') +
-        // wie er wacht, met een kledinghanger over de arm
-        pad('M318 128Q296 134 296 160L300 212H308L312 286H332L336 222L342 286H362L366 212H372L376 160Q374 134 354 128Z', P, 1.8) + pad('M354 128Q374 134 376 160L372 212H366L362 286H352L350 160Z', HALF, 0.9) + pad('M322 104v24q14 14 28 0v-24Z', P, 1.4) + pad('M314 86q-2 -28 22 -28t22 28q0 28 -22 30q-22 -2 -22 -30Z', P, 1.8) + pad('M312 88q-4 -36 24 -36t24 36q-8 -14 -10 -20q-14 8 -30 4q-4 8 -8 16Z', DIEP, 1.3) + pad('M324 90h4M338 90h4M328 104q6 3 12 0', 'none', 1.6) +
-        pad('M296 178Q316 196 348 184', 'none', 1.6) + pad('M300 176q-6 -10 2 -14M300 176l-22 14h44Z', P, 1.6) + pad('M276 190h48l-4 70h-40Z', ACC, 1.5);
+    database(s) {
+      s.r(0, 0, 160, 120, K.creme); for (let x = 0; x < 160; x += 12) s.r(x, 0, 6, 104, '#ffeac2'); s.r(0, 104, 160, 16, K.muntmid).r(0, 104, 160, 2, K.muntdiep);
+      s.k(6, 6, 100, 12, K.blauwdiep).t(36, 10, 'PASKAMERS', K.wit);
+      s.k(6, 18, 50, 88, K.g1).k(56, 18, 50, 88, K.g1);
+      // links vrij: spiegel, krukje en een open gordijn
+      s.r(9, 21, 44, 82, K.lucht).k(22, 32, 20, 42, '#eefaff').l(26, 60, 38, 38, K.wit, 2).k(20, 86, 24, 5, K.hout).r(22, 91, 3, 12, K.ti).r(39, 91, 3, 12, K.ti).r(8, 21, 46, 2, K.ti).k(8, 22, 9, 76, K.muntmid).r(11, 23, 2, 74, K.muntdiep);
+      // rechts bezet: deur, voeten eronder, slot
+      s.r(59, 21, 44, 82, K.g3).los(v => v.r(70, 84, 6, 18, K.blauw).r(84, 84, 6, 18, K.blauw).r(66, 99, 10, 4, K.steen).r(84, 99, 10, 4, K.steen)).k(59, 26, 44, 60, K.hout); for (let i = 0; i < 6; i++) s.r(64, 32 + i * 8, 34, 4, K.houtdiep).r(64, 32 + i * 8, 34, 1, '#f2c48c');
+      s.k(76, 48, 25, 17, K.wit).k(79, 51, 19, 11, K.roze).r(82, 55, 13, 3, K.wit).r(82, 53, 3, 7, K.wit);
+      mens(s, 122, 44, { haar: K.oranjediep, trui: K.paars, truidiep: K.paarsdiep });
+      s.los(v => v.v([[108, 72], [128, 72], [131, 80], [126, 82], [126, 98], [110, 98], [110, 82], [105, 80]], K.geel)).r(115, 72, 6, 3, K.creme).r(111, 86, 15, 3, K.oranje).los(v => v.r(121, 74, 8, 4, K.huid));
+      s.o(134, 28, 0, 0, K.ti).k(120, 20, 34, 14, K.wit).r(126, 26, 3, 3, K.ti).r(135, 26, 3, 3, K.ti).r(144, 26, 3, 3, K.ti).r(133, 34, 5, 2, K.ti).r(134, 33, 3, 2, K.wit).r(134, 36, 2, 2, K.ti);
     },
-    grenzen() {
-      const kaart = (x, y, h, s, vul) => draai(x, y, h, vak(-34, -46, 68, 92, P, 1.8, 5) + vak(-28, -40, 56, 80, vul, 1, 3) + `<rect x="-26" y="-15" width="52" height="29" fill="${P}"/>` + tekst(0, 9, s, 27));
-      return `<rect width="400" height="214" fill="${HALF}" opacity=".5"/>` + pad('M0 214H400V300H0Z', P, 0) + pad('M0 214H400', 'none', 1.6) + pad('M0 214Q30 236 60 214Q90 238 120 214V214ZM280 214Q310 238 340 214Q370 236 400 214Z', LICHT, 1) +
-        `<circle cx="200" cy="124" r="101" fill="${P}"/>` + rond(200, 124, 96, P, 2.2) + pad('M296 124A96 96 0 0 1 132 192Q214 216 256 146Q282 98 262 51A96 96 0 0 1 296 124Z', HALF, 0) + pad('M292 150A96 96 0 0 1 158 210Q236 212 292 150Z', DIEP, 0) + pad('M122 104Q128 66 160 48Q138 80 134 112Z', 'none', 1.2) +
-        `<g style="--inkt:var(--accent)">` + pad('M136 150Q150 118 184 132T246 112M130 132Q152 92 192 108T256 88M150 168Q174 146 204 154T258 134', 'none', 2.2) + '</g>' + tekst(196, 146, '?', 74) +
-        pad('M130 214Q138 196 154 206Q200 232 246 206Q262 196 270 214L282 236H118Z', P, 1.8) + pad('M234 212Q246 206 252 202Q264 198 270 214L282 236H240Z', HALF, 1) + ovaal(200, 240, 92, 12, DIEP, 1.6) + ovaal(200, 236, 84, 9, P, 1.4) +
-        kaart(60, 232, -12, 'ja', LICHT) + kaart(340, 232, 12, 'nee', ACC) + pad('M34 120v-40q9 -5 18 0v40Z', P, 1.5) + pad('M43 78v-7', 'none', 1.6) + pad('M43 70q-9 -10 0 -26q9 16 0 26Z', 'var(--accent-licht)', 1.4) + pad('M22 120h42l-6 9h-30Z', DIEP, 1.4) + pad('M43 129V190', 'none', 5) + pad('M26 190h34', 'none', 4);
+    grenzen(s) {
+      s.r(0, 0, 160, 120, '#e9defd'); for (const [x, y] of [[12, 40], [30, 8], [88, 14], [96, 60], [6, 74], [148, 12], [102, 34]]) s.r(x, y - 2, 1, 5, K.geel).r(x - 2, y, 5, 1, K.geel);
+      s.r(0, 92, 160, 28, K.paars).r(0, 92, 160, 2, K.ti).r(0, 96, 160, 2, K.geel); for (let i = 0; i < 14; i++) s.r(i * 12 + 4, 98, 2, 5, K.geel);
+      s.los(v => v.o(52, 62, 27, 27, '#c9f1ff')).o(56, 66, 21, 21, '#a7e2fa').o(50, 60, 22, 22, '#d9f7ff'); s.r(34, 48, 4, 10, K.wit).r(38, 43, 5, 5, K.wit).r(43, 41, 5, 3, K.wit);
+      s.l(38, 70, 48, 64, K.roze, 2).l(48, 64, 58, 70, K.roze, 2).l(58, 70, 68, 62, K.roze, 2).l(42, 78, 52, 74, K.paars, 2).l(52, 74, 62, 79, K.paars, 2); s.t(47, 46, '?', K.paarsdiep, 3);
+      s.los(v => v.r(36, 88, 34, 6, K.geel).r(30, 94, 46, 7, K.oranje)).r(38, 89, 30, 2, K.creme);
+      const wolk = (x, y, b, t, c) => { s.los(v => v.r(x + 2, y, b - 4, 20, c).r(x, y + 2, b, 16, c)).t(x + 6, y + 5, t, c === K.wit ? K.ti : K.wit, 2); };
+      wolk(8, 12, 28, 'JA', K.wit); s.los(v => v.r(28, 32, 6, 3, K.wit).r(31, 34, 4, 3, K.wit)).r(28, 31, 6, 2, K.wit);
+      wolk(110, 14, 38, 'NEE', K.roze); s.los(v => v.r(121, 34, 6, 3, K.roze).r(121, 36, 3, 4, K.roze)).r(121, 33, 6, 2, K.roze);
+      const v = new Vel(160, 120); mens(v, 112, 53, { haar: K.ti, trui: K.muntmid, truidiep: K.muntdiep, mond: 'lach' }); s.plak(v); s.r(100, 92, 60, 28, K.paars).r(100, 92, 60, 2, K.ti).r(100, 96, 60, 2, K.geel); for (let i = 8; i < 14; i++) s.r(i * 12 + 4, 98, 2, 5, K.geel);
+      s.los(q => q.r(107, 87, 9, 6, K.huid).r(130, 87, 9, 6, K.huid));
     }
   };
   window.BIJSCHRIFT = {
     bits: 'Een lichtslinger met een lijstje. Welke letter hangt er?', poorten: 'De motor draait en de rem is los. Dan pas rijdt hij weg.', processor: 'De kok leest steeds één regel van het recept.', planner: 'Elk bord krijgt op tijd een zwiep.',
     programma: 'Een breipatroon herhaalt en kiest, net als een programma.', zoeken: 'Eén blik op de M, en de linkerhelft kan weg.', sorteren: 'Drie gesorteerde stapeltjes schuiven in elkaar.', kluisjes: 'Je telefoonnummer eindigt op 44. Je weet het haakje al.',
-    route: 'De plas zoekt niet. Hij loopt alle kanten op, ook naar de deur.', internet: 'Kaart 7 is er niet. Die vraag je opnieuw.', database: 'Bezet. De volgende wacht tot het slot eraf is.', grenzen: 'Wat de bol ook zegt, jij kiest het andere.'
+    route: 'De plas loopt alle kanten op. Het eerste straaltje bij de deur liep de snelste weg.', internet: 'Kaart 7 is er niet. Die vraag je opnieuw.', database: 'Bezet. De volgende wacht tot het slot eraf is.', grenzen: 'De bol voorspelt ja. Dan zeg jij gewoon nee.'
   };
-  window.PLAATJE = function (id) {
-    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('viewBox', '0 0 400 300'); s.setAttribute('class', 'plaatje'); s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = TEKEN[id]();
-    return s;
+  const vellen = {};
+  window.PLAATJE = function (id, k) {
+    if (!vellen[id]) { vellen[id] = new Vel(160, 120, K.wit); TEKEN[id](vellen[id]); }
+    const c = vellen[id].op(document.createElement('canvas'), k);
+    c.className = 'plaatje'; c.setAttribute('aria-hidden', 'true');
+    return c;
   };
 })();

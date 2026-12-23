@@ -42,7 +42,7 @@ snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorde
 `ai-toepassen/beeld/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto en moeten daar blijven staan.
 
 In `computerscience/` staan alle teksten in `index.html`. `toets.js` heeft de vragen, `proefjes.js` de proefjes, `doorsnede.js` de
-opengewerkte tekeningen, `platen.js` de getekende plaat bij elk hoofdstuk, en `kern.js` de navigatie en de voortgang. De foto's in `foto/` komen van
+opengewerkte tekeningen, `platen.js` de getekende plaat bij elk hoofdstuk, en `kern.js` de navigatie en de voortgang. Alle tekeningen zijn pixels: `pixels.js` bevat het raster, de vaste kleuren en de pixelletters. De foto's in `foto/` komen van
 Wikimedia Commons; maker en licentie staan in het onderschrift.
 
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.

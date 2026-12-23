@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer science vanaf de basis</title>
 <meta name="description" content="Hoe werkt een computer, en hoe denk je ermee? Twaalf korte hoofdstukken in gewone taal, van schakelaar tot internet, met proefjes die je zelf bedient. Geen voorkennis nodig.">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="computerscience.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=1">
+<link rel="stylesheet" href="computerscience.css?v=3">
 </head>
 <body>
 
@@ -28,7 +29,7 @@
   <main class="kolom">
     <section>
       <div class="kant"><h2>Wat is computer science?</h2>
-      <figure class="foto"><img src="foto/eniac.jpg" width="1280" height="878" loading="lazy" alt="Twee vrouwen staan voor een wand vol knoppen en kabels."><figcaption>Programmeren in 1946. Betty Jennings en Frances Bilas maken de ENIAC klaar voor een demonstratie. Een programma was toen een kwestie van kabels en knoppen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_%28full_resolution%29.jpg">U.S. Army</a>, publiek domein, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/eniac.jpg" width="1280" height="878" loading="lazy" alt="Twee vrouwen staan voor een wand vol knoppen en kabels."><figcaption>Programmeren in 1946. Betty Jennings en Frances Bilas maken de ENIAC klaar voor een demonstratie. Een programma was toen een kwestie van kabels en knoppen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_%28full_resolution%29.jpg">U.S. Army</a>, publiek domein, verkleind.</figcaption></figure></div>
       <p>In het Nederlands heet het <b>informatica</b>. Het gaat over twee vragen. Hoe bouw je een machine die elke klus aankan? En hoe leg je een klus zo precies uit dat een machine hem kan doen?</p>
       <p>Je hoeft niets te installeren en je leert hier geen programmeertaal. Je leert wel hoe programmeurs een probleem aanpakken.</p>
     </section>
@@ -77,7 +78,7 @@
     </section>
     <section>
       <div class="kant"><h2>Uit de praktijk</h2>
-      <figure class="foto"><img src="foto/ponskaart.jpg" width="1280" height="573" loading="lazy" alt="Een langwerpige kartonnen kaart met rijen cijfers en rechthoekige gaatjes."><figcaption>Aan en uit, maar dan in karton. Op zo’n ponskaart betekende een gaatje iets anders dan geen gaatje. Foto: <a href="https://commons.wikimedia.org/wiki/File:Punch_card_80_columns_%282%29.jpg">Harke</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/ponskaart.jpg" width="1280" height="573" loading="lazy" alt="Een langwerpige kartonnen kaart met rijen cijfers en rechthoekige gaatjes."><figcaption>Aan en uit, maar dan in karton. Op zo’n ponskaart betekende een gaatje iets anders dan geen gaatje. Foto: <a href="https://commons.wikimedia.org/wiki/File:Punch_card_80_columns_%282%29.jpg">Harke</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure></div>
       <p>Acht bits geven 256 mogelijkheden. Genoeg voor ons alfabet, maar niet voor Chinees, Arabisch en emoji. Daarom is er één wereldwijde lijst, <b>Unicode</b>. Sinds september 2026 staan daar 172.808 tekens in, elk met een eigen nummer. Zo komt een emoji van jouw telefoon goed aan op die van een ander.</p>
       <p>Een foto is een raster van puntjes. Elk puntje is drie getallen: hoeveel rood, groen en blauw. Een foto van 12 miljoen puntjes is dus een lijst van 36 miljoen getallen. Meestal wordt die lijst daarna slim ingekort.</p>
     </section>
@@ -108,7 +109,7 @@
     <section>
       <h2>Een schakelaar doormidden gezaagd</h2>
       <p>Een poort bestaat uit een paar <b>transistors</b>: schakelaars zonder bewegende delen. Dit is er een van opzij. Zet er spanning op en kijk wat er onder het stuurplaatje gebeurt.</p>
-      <div class="proef"><svg id="d-transistor" viewBox="0 0 760 400" role="img" aria-label="Doorsnede van een transistor met bron, afvoer, stuurplaatje, isolatie en silicium. De knoppen eronder leggen elk onderdeel uit."></svg>
+      <div class="proef"><div class="plaat veld" id="d-transistor"><canvas role="img" aria-label="Doorsnede van een transistor met bron, afvoer, stuurplaatje, isolatie en silicium. De knoppen eronder leggen elk onderdeel uit."></canvas><svg viewBox="0 0 760 448" aria-hidden="true"></svg></div>
       <div id="d-tdelen" class="cijferlijst" role="group" aria-label="Kies een onderdeel van de transistor"></div><p id="d-tdeel" aria-live="polite"></p>
       <div class="rij"><button class="knop hoofd" id="d-spanning"></button></div><p class="uitkomst" id="d-ttekst" aria-live="polite"></p>
       <p class="bij">Vereenvoudigde tekening. In moderne chips staat het kanaal rechtop of ligt het in laagjes, maar het idee is gelijk.</p></div>
@@ -154,7 +155,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/relais.jpg" width="1440" height="907" loading="lazy" alt="Een relais met spoel, anker en contacten. De onderdelen zijn in het Engels benoemd."><figcaption>Een relais: een schakelaar die door stroom wordt omgezet. Loopt er stroom door de spoel (coil), dan trekt die het anker (armature) aan en gaan de contacten om. Foto: <a href="https://commons.wikimedia.org/wiki/File:Relay_Parts.jpg">David Boettcher</a>, publiek domein, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/relais.jpg" width="1440" height="907" loading="lazy" alt="Een relais met spoel, anker en contacten. De onderdelen zijn in het Engels benoemd."><figcaption>Een relais: een schakelaar die door stroom wordt omgezet. Loopt er stroom door de spoel (coil), dan trekt die het anker (armature) aan en gaan de contacten om. Foto: <a href="https://commons.wikimedia.org/wiki/File:Relay_Parts.jpg">David Boettcher</a>, publiek domein, verkleind.</figcaption></figure></div>
       <p>In 1937 leverde <b>Claude Shannon</b> zijn afstudeerwerk in aan de universiteit MIT. Hij zag dat de regels met "en" en "of" uit de wiskunde precies passen op elektrische schakelaars. Een schakeling kon je voortaan eerst op papier uitrekenen, en daarna bouwen.</p>
       <p>Tegenwoordig heten die schakelaars transistors en zie je ze niet meer. Op de M4-chip van Apple uit 2024 zitten er 28 miljard.</p>
     </section>
@@ -204,7 +205,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/baby.jpg" width="1024" height="734" loading="lazy" alt="Een rij hoge metalen rekken vol elektronica en draden."><figcaption>De nagebouwde Baby in het museum in Manchester. Al deze rekken samen vormen één kleine computer. Foto: <a href="https://commons.wikimedia.org/wiki/File:SSEM_Replica.jpg">Ian Dunster en Racklever</a>, publiek domein, in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/baby.jpg" width="1024" height="734" loading="lazy" alt="Een rij hoge metalen rekken vol elektronica en draden."><figcaption>De nagebouwde Baby in het museum in Manchester. Al deze rekken samen vormen één kleine computer. Foto: <a href="https://commons.wikimedia.org/wiki/File:SSEM_Replica.jpg">Ian Dunster en Racklever</a>, publiek domein.</figcaption></figure></div>
       <p>Op 21 juni 1948 draaide in Manchester voor het eerst een programma dat in het elektronische geheugen van de machine zelf stond. De computer had de bijnaam <b>Baby</b>. Hij deed 52 minuten over de klus, met 3,5 miljoen rekenstappen. Het antwoord klopte.</p>
     </section>
     <section class="toets"></section>
@@ -242,7 +243,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/hamilton.jpg" width="840" height="1045" loading="lazy" alt="Een vrouw staat naast een stapel uitgeprinte code die even hoog is als zijzelf."><figcaption>Margaret Hamilton in 1969, naast de code die zij en haar team bij MIT schreven voor de Apollo-vluchten. Foto: <a href="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg">Draper Laboratory, restauratie Adam Cuerden</a>, publiek domein, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/hamilton.jpg" width="840" height="1045" loading="lazy" alt="Een vrouw staat naast een stapel uitgeprinte code die even hoog is als zijzelf."><figcaption>Margaret Hamilton in 1969, naast de code die zij en haar team bij MIT schreven voor de Apollo-vluchten. Foto: <a href="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg">Draper Laboratory, restauratie Adam Cuerden</a>, publiek domein, verkleind.</figcaption></figure></div>
       <p>Tijdens de landing van Apollo 11 in 1969 sloeg de boordcomputer alarm: code 1202. Er begonnen meer taken dan er klaar kwamen. De computer viel niet uit. Hij gooide zijn hele planning weg, bouwde hem opnieuw op en ging door. Er kwam genoeg stuurwerk doorheen om op koers te blijven.</p>
     </section>
     <section class="toets"></section>
@@ -291,7 +292,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/hopper.jpg" width="513" height="450" loading="lazy" alt="Een vrouw met bril zit achter het bedieningspaneel van een grote computer. Drie mannen kijken mee."><figcaption>Grace Hopper achter de UNIVAC, in juni 1957. Foto: <a href="https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg">Smithsonian Institution</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/hopper.jpg" width="513" height="450" loading="lazy" alt="Een vrouw met bril zit achter het bedieningspaneel van een grote computer. Drie mannen kijken mee."><figcaption>Grace Hopper achter de UNIVAC, in juni 1957. Foto: <a href="https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg">Smithsonian Institution</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>.</figcaption></figure></div>
       <p>In 1952 maakte <b>Grace Hopper</b> de A-0. Dat was een programma dat wiskundige code vertaalde naar opdrachten voor de machine. Een jaar later stelde ze voor om programma's in gewone woorden te schrijven. Ze kreeg te horen dat dat niet kon. In 1956 draaide haar taal FLOW-MATIC, met Engelse woorden.</p>
       <p>Zo'n vertaler heet een <b>compiler</b>. Vrijwel alles op je telefoon is door zo'n vertaler gegaan.</p>
     </section>
@@ -339,7 +340,7 @@
     </section>
     <section>
       <div class="kant"><h2>Let op: het moet gesorteerd zijn</h2>
-      <figure class="foto"><img src="foto/telefoonboek.jpg" width="800" height="513" loading="lazy" alt="Een opengeslagen telefoonboek met kolommen vol namen en nummers."><figcaption>Een telefoonboek werkt alleen omdat het op alfabet staat. Zoek hierin maar eens op nummer. Foto: <a href="https://commons.wikimedia.org/wiki/File:Telefonbog_ubt-1.JPG">Tomasz Sienicki</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/telefoonboek.jpg" width="800" height="513" loading="lazy" alt="Een opengeslagen telefoonboek met kolommen vol namen en nummers."><figcaption>Een telefoonboek werkt alleen omdat het op alfabet staat. Zoek hierin maar eens op nummer. Foto: <a href="https://commons.wikimedia.org/wiki/File:Telefonbog_ubt-1.JPG">Tomasz Sienicki</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>.</figcaption></figure></div>
       <p>In een lijst zonder volgorde zegt de middelste naam je niets. Dan kun je geen helft weggooien. Sorteren kost dus tijd vooraf, die je bij elke zoekvraag terugverdient. Hoe je snel sorteert, lees je in het volgende hoofdstuk.</p>
     </section>
     <section class="toets"></section>
@@ -378,7 +379,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/sorteermachine.jpg" width="1280" height="853" loading="lazy" alt="Een lange machine met een rij vakken waarin ponskaarten vallen."><figcaption>Sorteren vóór de computer: deze IBM-machine liet ponskaarten in het goede vak vallen. Foto: <a href="https://commons.wikimedia.org/wiki/File:IBM_80_Card_Sorter.jpg">leighklotz</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/sorteermachine.jpg" width="1280" height="853" loading="lazy" alt="Een lange machine met een rij vakken waarin ponskaarten vallen."><figcaption>Sorteren vóór de computer: deze IBM-machine liet ponskaarten in het goede vak vallen. Foto: <a href="https://commons.wikimedia.org/wiki/File:IBM_80_Card_Sorter.jpg">leighklotz</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure></div>
       <p>Samenvoegen is ouder dan de computers waarop het nu draait. <b>John von Neumann</b> schreef het in 1945 met de hand op, voor de EDVAC. Die machine moest toen nog gebouwd worden. Het is waarschijnlijk het oudste bewaarde programma voor een computer die zijn opdrachten in het geheugen bewaart.</p>
     </section>
     <section class="toets"></section>
@@ -416,7 +417,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/kaartenbak.jpg" width="1280" height="857" loading="lazy" alt="Een kast met rijen houten laatjes, elk met een etiket."><figcaption>Een kaartenbak in een bibliotheek. Het etiket vertelt welk laatje je moet hebben, dus de rest blijft dicht. Foto: <a href="https://commons.wikimedia.org/wiki/File:Card_catalogue_drawers.jpg">Carolina Prysyazhnyuk</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/kaartenbak.jpg" width="1280" height="857" loading="lazy" alt="Een kast met rijen houten laatjes, elk met een etiket."><figcaption>Een kaartenbak in een bibliotheek. Het etiket vertelt welk laatje je moet hebben, dus de rest blijft dicht. Foto: <a href="https://commons.wikimedia.org/wiki/File:Card_catalogue_drawers.jpg">Carolina Prysyazhnyuk</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind.</figcaption></figure></div>
       <p>In 1953 schreef <b>Hans Peter Luhn</b> bij IBM een notitie over "emmertjes". Zijn voorbeeld was een telefoonnummer: tel de cijfers twee aan twee bij elkaar op, houd van elke uitkomst het laatste cijfer over, en je hebt het nummer van de emmer.</p>
       <p>Bij wachtwoorden wordt een strengere soort hashfunctie gebruikt. Daar moet je van de uitkomst juist niet terug kunnen naar het begin.</p>
     </section>
@@ -443,7 +444,7 @@
     <section class="lab" role="group" aria-labelledby="l-route">
       <div class="kant">
       <h2 id="l-route">Zelf proberen: verzin een obstakel</h2>
-      <p>Klik op een tegel. Eén keer klikken maakt er zand van: dat kost 4 minuten in plaats van 1. Nog een keer klikken maakt een muur.</p>
+      <p>Klik op een tegel. Eén keer klikken maakt er zand van: dat kost 4 minuten in plaats van 1. Nog een keer klikken maakt er water van. Daar kun je niet door.</p>
       <p><b>Opdracht.</b> Maak de brug van zand. Rijdt de route nog steeds over de brug?</p>
       <details><summary>Antwoord</summary><p>Ja, zolang er geen andere oversteek is. Haal je ergens anders een stuk rivier weg, dan rekent het algoritme uit of omrijden sneller is dan ploeteren door het zand. Zo leidt navigatie je ook om een file heen.</p></details>
       </div>
@@ -456,7 +457,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/dijkstra.jpg" width="825" height="1100" loading="lazy" alt="Portret van een oudere man met baard en bril."><figcaption>Edsger Dijkstra in 2002. Foto: <a href="https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg">Hamilton Richards</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/dijkstra.jpg" width="825" height="1100" loading="lazy" alt="Portret van een oudere man met baard en bril."><figcaption>Edsger Dijkstra in 2002. Foto: <a href="https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg">Hamilton Richards</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure></div>
       <p>De Nederlander <b>Edsger Dijkstra</b> bedacht dit in ongeveer twintig minuten, op een terras met een kop koffie en zijn verloofde Ria naast zich. Hij gebruikte het in 1956 om de nieuwe Amsterdamse computer ARMAC te laten zien. In 1959 verscheen het, in een artikel van drie bladzijden. Het heet nog steeds het algoritme van Dijkstra.</p>
     </section>
     <section class="toets"></section>
@@ -498,9 +499,9 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/imp.jpg" width="1280" height="857" loading="lazy" alt="Een metalen bedieningspaneel met rijen lampjes en schakelaars."><figcaption>Het paneel van de eerste IMP, de voorloper van je router. Hiermee ging het eerste bericht de deur uit. Foto: <a href="https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg">FastLizard4</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/imp.jpg" width="1280" height="857" loading="lazy" alt="Een metalen bedieningspaneel met rijen lampjes en schakelaars."><figcaption>Het paneel van de eerste IMP, de voorloper van je router. Hiermee ging het eerste bericht de deur uit. Foto: <a href="https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg">FastLizard4</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure></div>
       <p>Op 29 oktober 1969 om half elf 's avonds probeerde student Charley Kline vanuit Los Angeles in te loggen op een computer bij Stanford. Hij typte "login". De L en de O kwamen aan, toen liep het systeem vast. Het eerste bericht op de voorloper van internet was dus "lo". Een uur later lukte het wel.</p>
-      <figure class="foto"><img src="foto/logboek.jpg" width="504" height="281" loading="lazy" alt="Een handgeschreven logboek met tijden en korte notities."><figcaption>Het logboek van die avond. Bij 22:30 staat: talked to SRI, host to host. Foto: <a href="https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg">Charles S. Kline</a>, publiek domein, in één kleur getoond.</figcaption></figure>
+      <figure class="foto"><img src="foto/logboek.jpg" width="504" height="281" loading="lazy" alt="Een handgeschreven logboek met tijden en korte notities."><figcaption>Het logboek van die avond. Bij 22:30 staat: talked to SRI, host to host. Foto: <a href="https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg">Charles S. Kline</a>, publiek domein.</figcaption></figure>
     </section>
     <section class="toets"></section>
     <p class="bron">Bron: <a href="https://www.lk.cs.ucla.edu/internet_first_words.html">Leonard Kleinrock, UCLA</a>.</p>
@@ -541,7 +542,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/tapes.jpg" width="1280" height="960" loading="lazy" alt="Een rij manshoge kasten met grote spoelen magneetband."><figcaption>Banden van IBM. Om iets achteraan te vinden, moest de band eerst helemaal doorspoelen. Foto: <a href="https://commons.wikimedia.org/wiki/File:IBM_729_tape_drives.agr.jpg">ArnoldReinhold</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/tapes.jpg" width="1280" height="960" loading="lazy" alt="Een rij manshoge kasten met grote spoelen magneetband."><figcaption>Banden van IBM. Om iets achteraan te vinden, moest de band eerst helemaal doorspoelen. Foto: <a href="https://commons.wikimedia.org/wiki/File:IBM_729_tape_drives.agr.jpg">ArnoldReinhold</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure></div>
       <p>In de jaren zestig moest je voor één vraag aan een database vaak een heel programma schrijven. Je moest precies weten hoe alles op de band stond. In 1970 stelde <b>Edgar Codd</b> van IBM voor om alles in tabellen te zetten. Je zegt dan alleen nog <em>wat</em> je wilt weten. Hoe het gevonden wordt, zoekt de database zelf uit. Veel databases werken nog steeds zo.</p>
     </section>
     <section class="toets"></section>
@@ -596,7 +597,7 @@
     </section>
     <section>
       <div class="kant"><h2>Hoe het zo gekomen is</h2>
-      <figure class="foto"><img src="foto/turing.jpg" width="500" height="666" loading="lazy" alt="Zwart-witportret van een jonge man in pak."><figcaption>Alan Turing in 1936, het jaar van zijn artikel. Foto: <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_%281912-1954%29_in_1936_at_Princeton_University_%28b%26w%29.jpg">onbekend</a>, publiek domein, verkleind en in één kleur getoond.</figcaption></figure></div>
+      <figure class="foto"><img src="foto/turing.jpg" width="500" height="666" loading="lazy" alt="Zwart-witportret van een jonge man in pak."><figcaption>Alan Turing in 1936, het jaar van zijn artikel. Foto: <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_%281912-1954%29_in_1936_at_Princeton_University_%28b%26w%29.jpg">onbekend</a>, publiek domein, verkleind.</figcaption></figure></div>
       <p>In 1936 beschreef <b>Alan Turing</b> een denkbeeldige machine die symbolen leest en schrijft op een strook papier. Hij liet ermee zien dat sommige vragen door geen enkele machine te beantwoorden zijn. Dat was nog vóór de eerste elektronische computers. Het stopprobleem in de vorm van hierboven is een latere, nauw verwante versie.</p>
       <p>Opgeven hoeft niet. Onderzoekers losten in 2006 een rondje langs 85.900 punten helemaal op. Dat was een speciaal geval, met heel veel slim rekenwerk. En je bezorger is allang blij met een route die bijna de kortste is.</p>
     </section>
@@ -613,11 +614,12 @@
 <footer class="kolom">
   <p>Geschreven in december 2026. Je voortgang blijft in je eigen browser staan.</p>
 </footer>
-<script src="../stijl/plaat.js?v=1"></script>
+<script src="../stijl/helder.js?v=1"></script>
 <script src="toets.js?v=1"></script>
-<script src="platen.js?v=1"></script>
-<script src="kern.js?v=2"></script>
-<script src="doorsnede.js?v=2"></script>
-<script src="proefjes.js?v=2"></script>
+<script src="pixels.js?v=1"></script>
+<script src="platen.js?v=2"></script>
+<script src="kern.js?v=3"></script>
+<script src="doorsnede.js?v=3"></script>
+<script src="proefjes.js?v=3"></script>
 </body>
 </html>
