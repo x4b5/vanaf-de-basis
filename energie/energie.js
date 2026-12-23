@@ -44,7 +44,7 @@
     window.tekenBrug($('brug'), { weg, kaartjes: w.kaartjes(p), gekozen: ding });
   }
 
-  $('wegen').innerHTML = WEGEN.map(w => `<button type="button" data-weg="${w.id}"><span>${w.naam}</span><b></b><i></i></button>`).join('');
+  $('wegen').innerHTML = WEGEN.map(w => `<button type="button" data-weg="${w.id}"><span>${w.naam}</span><b></b><i class="${w.id}"></i></button>`).join('');
   $('wegen').addEventListener('click', e => { const k = e.target.closest('button'); if (k) { weg = k.dataset.weg; ding = WEGEN.find(w => w.id === weg).ding; toonWeg(); } });
   $('dingen').innerHTML = DINGEN.map((d, i) => `<button type="button" data-n="${i + 1}"><b>${i + 1}</b>${d[0]}</button>`).join('');
   const kiesDing = n => { ding = n; toonWeg(); };
@@ -61,9 +61,9 @@
     const kaal = B.loopJaar({ opwek, verbruik, grootte: 0 }), vol = B.loopJaar({ opwek, verbruik, grootte });
     const reken = j => (j.vanNet * p.koop - j.naarNet * p.verkoop) / 100, over = kaal.vanNet - kaal.naarNet;
     const met = over * (over > 0 ? p.koop : p.verkoop) / 100, zonder = reken(kaal), accu = reken(vol);
-    const rijen = [['Met salderen (2026)', met], ['Zonder salderen (2027)', zonder], ['Zonder salderen, met batterij', accu]];
+    const rijen = [['Met salderen (2026)', met, 'salderen'], ['Zonder salderen (2027)', zonder, 'winkel'], ['Zonder salderen, met batterij', accu, 'batterij']];
     const hoogste = Math.max(1, ...rijen.map(r => Math.abs(r[1])));
-    $('staven').innerHTML = rijen.map(([naam, x]) => `<div><dt>${naam}</dt><dd><i class="${x < 0 ? 'terug' : ''}" style="width:${Math.abs(x) / hoogste * 100}%"></i><b>${Math.round(x) < 0 ? 'je krijgt ' + euro(-x) : euro(x)}</b></dd></div>`).join('');
+    $('staven').innerHTML = rijen.map(([naam, x, soort]) => `<div><dt>${naam}</dt><dd><i class="${soort}${x < 0 ? ' terug' : ''}" style="width:${Math.abs(x) / hoogste * 100}%"></i><b>${Math.round(x) < 0 ? 'je krijgt ' + euro(-x) : euro(x)}</b></dd></div>`).join('');
     const verschil = zonder - met, terug = zonder - accu;
     $('lab-tekst').textContent = Math.round(verschil) <= 0 ? 'Met deze getallen maakt het einde van salderen geen verschil.'
       : `Zonder salderen betaal je ${euro(verschil)} per jaar meer. ` + (Math.round(terug) > 0 ? `De batterij haalt daar ${euro(terug)} van terug.` : 'De batterij helpt hier niet.');
