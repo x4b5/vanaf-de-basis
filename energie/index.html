@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energie vanaf de basis</title>
-<meta name="description" content="Wat is je zonnestroom waard als de zon onder is? Eén thema met twee pagina's: de salderingsregeling die in 2027 stopt, en de thuisbatterij die het gat moet vullen.">
+<meta name="description" content="Je panelen maken om één uur 's middags één kilowattuur te veel. Waar stuur je hem heen, en wat is hij vanavond nog waard? Probeer de vier routes.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,63 +12,63 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=1">
 <link rel="stylesheet" href="papier.css?v=1">
-<link rel="stylesheet" href="energie.css?v=2">
+<link rel="stylesheet" href="energie.css?v=3">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
-    <a class="terug" href="../">← Alle onderwerpen</a>
-    <div class="opening"><h1>De zon schijnt overdag. Jij kookt 's avonds.</h1>
-    <p class="lede">Zonnepanelen leveren stroom op het verkeerde moment. Hoe krijg je hem van de middag naar de avond? Hier zie je twee keer hetzelfde huis: links om één uur 's middags, rechts om negen uur 's avonds. Kies een weg voor één kilowattuur.</p></div>
-    <div class="wegen" id="wegen" role="group" aria-label="Kies een weg voor één kilowattuur"></div>
-    <figure class="plaat"><svg id="brug" role="img" aria-label="Twee keer hetzelfde opengewerkte huis, links overdag en rechts 's avonds. Daartussen staan een hoogspanningsmast en een batterij. Een lijn laat zien welke weg de stroom neemt. Onder de tekening staat hetzelfde in woorden."></svg>
-    <figcaption>Eén kilowattuur (kWh) is genoeg om ongeveer een uur te stofzuigen.</figcaption></figure>
-    <div class="weg-uitleg" aria-live="polite"><p id="weg-tekst"></p><p class="weg-waarde"><span>Die kWh is jou waard</span><b id="weg-waarde"></b></p></div>
-    <div class="cijferlijst" id="dingen" role="group" aria-label="Kies een onderdeel van de tekening"></div>
-    <p id="ding-tekst" aria-live="polite"></p>
-    <div class="schuiven">
-      <div><label for="koop">Je koopt stroom voor <output id="o-koop" for="koop"></output></label>
-      <input type="range" id="koop" min="10" max="50" step="1" value="30"></div>
-      <div><label for="verkoop">Je houdt over als je verkoopt, na kosten <output id="o-verkoop" for="verkoop"></output></label>
-      <input type="range" id="verkoop" min="-5" max="20" step="1" value="3"></div>
-    </div>
-    <p class="bij">Voorbeeld met prijzen voor 2027. In 2026 rekenden veel leveranciers al terugleverkosten. Die tellen hier niet mee, dus salderen was in het echt iets minder waard.</p>
+    <p class="paden"><a class="terug" href="../">← Alle onderwerpen</a><span>Direct naar <a href="../saldering/">saldering</a> of <a href="../thuisbatterij/">de thuisbatterij</a></span></p>
+    <h1>Het is één uur 's middags en je hebt stroom over</h1>
+    <p class="lede">Eén kilowattuur, om precies te zijn. Genoeg om een uur te stofzuigen. Je hebt hem vanavond nodig, als je kookt en de zon weg is. Waar stuur je hem heen?</p>
+    <div class="wegen" id="wegen" role="group" aria-label="Stuur de kilowattuur ergens heen"></div>
+    <figure class="plaat"><svg id="brug" role="img" aria-label="Twee keer hetzelfde opengewerkte huis, links overdag en rechts 's avonds. Daartussen staan een hoogspanningsmast en een batterij. Een lijn laat zien welke weg de stroom neemt. Onder de tekening staat hetzelfde in woorden."></svg><figcaption id="ding-tekst" aria-live="polite"></figcaption></figure>
   </div>
 </header>
 
 <main class="kolom">
-  <section id="delen" class="breed">
-    <h2>Twee pagina's, één probleem</h2>
-    <p>De eerste legt uit wat er in 2027 verdwijnt. De tweede onderzoekt of je het gat zelf kunt vullen. Begin je bij nul, lees ze dan in deze volgorde.</p>
-    <div class="delen">
-      <article data-onderwerp="saldering">
-        <figure class="foto"><img src="../foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden</figcaption></figure>
-        <h3>1. Saldering</h3>
-        <p>Het stroomnet was een gratis batterij. In 2027 wordt het een winkel.</p>
-        <ul>
-          <li><a href="../saldering/#probleem">Waarom mocht je je stroom gratis terughalen?</a></li>
-          <li><a href="../saldering/#waarom">Waarom stopt dat in 2027?</a></li>
-          <li><a href="../saldering/#dag">Krijg jij een dag goedkoper door te schuiven?</a></li>
-        </ul>
-        <p class="onder"><a class="knop" href="../saldering/">Naar saldering</a> <span>ongeveer 10 minuten</span></p>
-      </article>
-      <article data-onderwerp="thuisbatterij">
-        <figure class="foto"><img src="../foto/batterij.jpg" width="1100" height="693" alt="Een muur in een kelder met omvormers en een thuisbatterij." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en bijgesneden</figcaption></figure>
-        <h3>2. Thuisbatterij</h3>
-        <p>Een regenton voor zonnestroom. Hij is alleen niet goedkoop.</p>
-        <ul>
-          <li><a href="../thuisbatterij/">Waarom is hij in de zomer te klein en in de winter leeg?</a></li>
-          <li><a href="../thuisbatterij/#binnenkant">Wat zit erin?</a></li>
-          <li><a href="../thuisbatterij/#rekenhulp">Verdient hij zich bij jou terug?</a></li>
-        </ul>
-        <p class="onder"><a class="knop" href="../thuisbatterij/">Naar de thuisbatterij</a> <span>ongeveer 10 minuten</span></p>
-      </article>
+  <div class="aankomst" id="aankomst">
+    <div class="verslag" aria-live="polite"><h2 id="weg-kop"></h2><p id="weg-tekst"></p><p id="stand"></p></div>
+    <p class="weg-waarde" id="waarde-vak" hidden><span>Die kWh was jou waard</span><b id="weg-waarde"></b></p>
+    <div class="verder" data-bij="meteen" hidden>
+      <h3>Hoe ver kom je met schuiven?</h3>
+      <p>Je kunt niet alles overdag doen. Zet wasmachine, vaatwasser en auto zelf op een ander uur en kijk wat een zonnige dag dan kost.</p>
+      <p><a class="knop" href="../saldering/#dag">Schuif met de apparaten</a></p>
     </div>
-  </section>
+    <div class="verder" data-bij="salderen" hidden data-onderwerp="saldering">
+      <figure class="foto"><img src="../foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden</figcaption></figure>
+      <div><h3>Te mooi om te blijven?</h3>
+      <p>Deze weg gaat dicht op 1 januari 2027. Waarom mocht het, en van wie moet het stoppen?</p>
+      <p><a class="knop" href="../saldering/">Leg twee rekeningen naast elkaar</a></p>
+      <p><a href="../saldering/#waarom">Waarom stopt het?</a></p></div>
+    </div>
+    <div class="verder" data-bij="winkel" hidden data-onderwerp="saldering">
+      <figure class="foto"><img src="../foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden</figcaption></figure>
+      <div><h3>Waar blijft de rest van het geld?</h3>
+      <p>Bijna de helft van wat je betaalt is belasting, en van wat je krijgt gaan weer kosten af.</p>
+      <p><a class="knop" href="../saldering/#koop">Bekijk hoe de prijs is opgebouwd</a></p>
+      <p><a href="../saldering/#verkoop">Wat houd je over als je verkoopt?</a></p></div>
+    </div>
+    <div class="verder" data-bij="batterij" hidden data-onderwerp="thuisbatterij">
+      <figure class="foto"><img src="../foto/batterij.jpg" width="1100" height="693" alt="Een muur in een kelder met omvormers en een thuisbatterij." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en bijgesneden</figcaption></figure>
+      <div><h3>Zo'n kast in de schuur dus?</h3>
+      <p>Per kWh klinkt het goed. Maar hij kost duizenden euro's, en in december is er weinig om erin te stoppen.</p>
+      <p><a class="knop" href="../thuisbatterij/">Loop een etmaal mee in zo'n huis</a></p>
+      <p><a href="../thuisbatterij/#rekenhulp">Verdient hij zich bij jou terug?</a> · <a href="../thuisbatterij/#binnenkant">Wat zit erin?</a></p></div>
+    </div>
+    <details class="prijs"><summary>Reken met andere prijzen</summary>
+      <div class="schuiven">
+        <div><label for="koop">Je koopt stroom voor <output id="o-koop" for="koop"></output></label>
+        <input type="range" id="koop" min="10" max="50" step="1" value="30"></div>
+        <div><label for="verkoop">Je houdt over als je verkoopt, na kosten <output id="o-verkoop" for="verkoop"></output></label>
+        <input type="range" id="verkoop" min="-5" max="20" step="1" value="3"></div>
+      </div>
+      <p class="bij">Dit zijn voorbeeldprijzen voor 2027. In 2026 rekenden veel leveranciers al terugleverkosten. Die tellen hier niet mee, dus salderen was in het echt iets minder waard.</p>
+    </details>
+  </div>
 
-  <section class="lab" id="rekeningen" aria-labelledby="lab-kop">
-    <h2 id="lab-kop">Zelf proberen: één huis, drie rekeningen</h2>
-    <p>Hetzelfde huis, hetzelfde weer, dezelfde stroomprijs. Alleen de regels verschillen, en of er een batterij hangt. Wat betaal je per jaar?</p>
+  <section id="rekeningen" class="jaar" aria-labelledby="lab-kop">
+    <h2 id="lab-kop">Dat was één kilowattuur. Nu een heel jaar.</h2>
+    <p>In een jaar gaan er duizenden. In de zomer heb je er veel te veel, in de winter te weinig. Hetzelfde huis krijgt hier drie rekeningen. Zet de panelen eens op 0, en schuif ze dan helemaal naar rechts.</p>
     <form id="lab">
       <label for="panelen">Op het dak liggen <output id="o-panelen" for="panelen"></output></label>
       <input type="range" id="panelen" min="0" max="24" step="1" value="10">
@@ -79,28 +79,20 @@
     </form>
     <dl class="staven" id="staven"></dl>
     <p id="lab-tekst" aria-live="polite"></p>
-    <p><b>Opdracht.</b> Zet de panelen op 0. Wat gebeurt er met de drie rekeningen? Schuif ze daarna helemaal naar rechts.</p>
-    <details><summary>Wat je zou moeten zien</summary><p>Zonder panelen zijn de rekeningen gelijk: er is niets om weg te strepen en niets om te bewaren. Met meer panelen lopen ze uiteen. De batterij haalt een deel van het verschil terug, maar nooit alles. In de winter is er te weinig zon om hem te vullen.</p></details>
-    <p class="bij">Een schatting met een nagemaakt jaar, 350 kWh per paneel en de stroomprijzen die je bovenaan hebt gekozen. De aanschaf van panelen en batterij, vaste kosten en netbeheer tellen niet mee. Of een batterij zich terugverdient, reken je uit op de <a href="../thuisbatterij/#rekenhulp">pagina over de thuisbatterij</a>.</p>
+    <p class="bij">Een schatting met een nagemaakt jaar, 350 kWh per paneel en de prijzen hierboven. De aanschaf van panelen en batterij, vaste kosten en netbeheer tellen niet mee.</p>
   </section>
 
-  <section>
-    <h2>Dit hoort er ook bij</h2>
-    <ul>
-      <li><a href="../ontwikkelingen/#stroom">Waarom sta je in de rij voor stroom?</a> Het stroomnet zelf raakt vol. Dat staat bij Wat komt eraan.</li>
-      <li><a href="../kortste-dag/">Waarom is er in december zo weinig zon?</a> Dat staat bij De kortste dag.</li>
-    </ul>
-  </section>
+  <p class="buren">Verderop in de stad: <a href="../ontwikkelingen/#stroom">waarom je soms in de rij staat voor stroom</a>. En hoger in de lucht: <a href="../kortste-dag/">waarom er in december zo weinig zon is</a>.</p>
 
   <footer>
     <p>Geschreven op 23 december 2026, met de prijzen en regels van dat moment. Dit is uitleg, geen financieel advies.</p>
     <p>Bronnen: <a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling">Rijksoverheid over salderen</a>, <a href="https://www.energievergelijk.nl/energieprijzen/stroomprijs">Energievergelijk over de stroomprijs</a> (ongeveer 30 cent per kWh) en <a href="https://www.salderingswijzer.nl/terugleverkosten-2027">Salderingswijzer over de vergoeding en kosten per leverancier in 2027</a> (meestal blijft er 0 tot 4 cent over). De laatste twee zijn vergelijkingssites. Dat een batterij ongeveer 15 procent verliest, komt uit <a href="https://www.duurzaam-ondernemen.nl/wordpress/wp-content/uploads/2026/02/20260206-VEH-Onderzoeksrapportage-thuisbatterij.pdf">een proef van CE Delft voor Vereniging Eigen Huis</a>.</p>
   </footer>
 </main>
-<script src="../thuisbatterij/model.js?v=1"></script>
+<script src="../thuisbatterij/model.js?v=12"></script>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="papier.js?v=1"></script>
-<script src="brug.js?v=2"></script>
-<script src="energie.js?v=2"></script>
+<script src="brug.js?v=3"></script>
+<script src="energie.js?v=3"></script>
 </body>
 </html>

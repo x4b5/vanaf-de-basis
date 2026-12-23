@@ -4,68 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De thuisbatterij vanaf de basis</title>
-<meta name="description" content="Wat doet een thuisbatterij, waarom wil ineens iedereen er een, en verdient hij zich terug? Uitleg in gewone taal, met een rekenhulp voor je eigen huis.">
+<meta name="description" content="Loop één etmaal mee in een huis met zonnepanelen en een thuisbatterij, van zonsopgang tot de volgende ochtend. Wat doet hij, wat kost hij en verdient hij zich terug?">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=1">
-<link rel="stylesheet" href="thuisbatterij.css?v=11">
+<link rel="stylesheet" href="thuisbatterij.css?v=12">
 </head>
 <body>
 <header class="kop">
-  <div class="kolom">
+  <div class="kolom boven">
     <a class="terug" href="../energie/">← Energie</a>
-    <div class="opening"><h1>Een regenton voor zonnestroom</h1>
-    <p class="lede">Je panelen maken stroom als de zon schijnt. Jij hebt hem vooral 's avonds nodig. Een thuisbatterij vangt op wat je overdag over hebt, zoals een regenton regen opvangt voor een droge dag. Hier zie je zo'n huis opengewerkt. Kies een dag en laat hem lopen.</p></div>
-
+    <h1>Eén etmaal met een thuisbatterij</h1>
     <div class="dagen" role="group" aria-label="Kies een dag">
       <button type="button" data-dag="juni" aria-pressed="true">Zonnig in juni</button>
       <button type="button" data-dag="grijs" aria-pressed="false">Grijs in juni</button>
       <button type="button" data-dag="maart" aria-pressed="false">Zonnig in maart</button>
       <button type="button" data-dag="december" aria-pressed="false">December</button>
-      <button type="button" id="speel">Speel de dag af</button>
     </div>
-    <figure class="plaat"><svg id="huis" viewBox="0 0 1160 560" role="img" aria-label="Opengewerkt huis met zonnepanelen op het dak, kamers met apparaten, een batterij in de schuur en een stroommast. Bewegende lijnen laten zien waar de stroom heen gaat. Onder de schuiven staat hetzelfde in woorden."></svg>
-    <figcaption>Klik op een cijfer. De getallen zijn kWh per uur, bij de batterij kWh.</figcaption></figure>
-    <div class="verklaring"><div id="verklaring" class="cijferlijst" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></div>
-    <ul class="kleuren"><li><svg viewBox="0 0 44 12"><path class="stroom zon" d="M4 6H40"/></svg>zonnestroom</li><li><svg viewBox="0 0 44 12"><path class="stroom accu" d="M2 6H42"/></svg>batterij</li><li><svg viewBox="0 0 44 12"><path class="stroom net" d="M2 6H42"/></svg>gekocht van het net</li><li><svg viewBox="0 0 44 12"><path class="stroom huis" d="M2 6H42"/></svg>naar het huis</li></ul>
-    <svg id="dag" role="img" aria-label="Grafiek van een dag: hoeveel stroom de zonnepanelen maken en hoeveel het huis gebruikt. Onder de schuiven staat per uur wat er gebeurt."></svg>
+  </div>
+  <figure class="plaat toneel" id="toneel"><svg id="huis" viewBox="0 0 1160 560" role="img" aria-label="Opengewerkt huis met zonnepanelen op het dak, kamers met apparaten, een batterij in de schuur en een stroommast. Bewegende lijnen laten zien waar de stroom heen gaat. Onder de schuiven staat hetzelfde in woorden."></svg>
+    <p class="klok" id="klok" aria-hidden="true"></p></figure>
+  <div class="kolom">
+    <div class="lint"><svg id="dag" role="img" aria-label="Grafiek van een etmaal, van 6 uur 's ochtends tot 6 uur de volgende ochtend: hoeveel stroom de zonnepanelen maken en hoeveel het huis gebruikt."></svg>
+    <div id="momenten" class="momenten" role="group" aria-label="Ga naar een moment"></div></div>
     <div class="schuiven">
       <div><label for="uur">Het is <output id="o-uur" for="uur"></output></label>
-      <input type="range" id="uur" min="0" max="23" step="1" value="8"></div>
+      <input type="range" id="uur" min="0" max="24" step="1" value="0"></div>
       <div><label for="ton-grootte">De batterij is <output id="o-ton" for="ton-grootte"></output></label>
       <input type="range" id="ton-grootte" min="0" max="15" step="1" value="5"></div>
     </div>
-    <div class="lees" aria-live="polite"><p id="lees-uur"></p><p id="lees-dag"></p></div>
+    <p id="lees-uur" class="lees" aria-live="polite"></p>
+    <ul class="kleuren"><li><svg viewBox="0 0 44 12"><path class="stroom zon" d="M4 6H40"/></svg>zonnestroom</li><li><svg viewBox="0 0 44 12"><path class="stroom accu" d="M2 6H42"/></svg>batterij</li><li><svg viewBox="0 0 44 12"><path class="stroom net" d="M2 6H42"/></svg>gekocht van het net</li><li><svg viewBox="0 0 44 12"><path class="stroom huis" d="M2 6H42"/></svg>naar het huis</li></ul>
+    <details class="wat"><summary>Wat zie je in de tekening?</summary><div id="verklaring" class="cijferlijst" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></details>
   </div>
 </header>
 
 <main class="kolom">
-  <section id="ton-uitleg">
-    <div class="kant"><h2>Wat je net zag</h2>
-    <figure class="foto staand"><img src="regenton.jpg" width="960" height="1280" alt="Een rode regenton op een gemetselde voet. Een slang loopt van de regenpijp naar de ton, onderaan zit een kraan." loading="lazy"><figcaption>Zelfde idee, ander spul: de regenpijp is je dak, de ton is de batterij, de kraan is je stopcontact. Foto: <a href="https://commons.wikimedia.org/wiki/File:Red_rain_barrel.jpg">Cornellrockey</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
-    <p>Een regenton heeft drie beperkingen, en een thuisbatterij heeft ze ook.</p>
-    <ul>
-      <li><b>In de zomer loopt hij over.</b> Op een zonnige dag in juni is hij halverwege de ochtend al vol. De rest gaat alsnog naar het stroomnet.</li>
-      <li><b>In de winter blijft hij leeg.</b> In december gebruikt je huis bijna alles meteen zelf. Er is niets over om te bewaren. Een grotere ton helpt dan niet.</li>
-      <li><b>Hij lekt een beetje.</b> Van elke 100 kWh die erin gaat, krijg je er ongeveer 85 terug. De rest gaat verloren.</li>
-    </ul>
-    <p>Zomerstroom bewaren voor de winter kan dus niet. Een thuisbatterij overbrugt een nacht, geen seizoen.</p>
-    <p class="bij">Eén kWh (kilowattuur) is genoeg om ongeveer een uur te stofzuigen. Het voorbeeldhuis maakt 3.500 kWh per jaar met zo'n tien panelen en gebruikt er 3.000.</p>
-  </section>
-
-  <section id="binnenkant" class="breed" aria-labelledby="binnen-kop">
-    <h2 id="binnen-kop">Wat zit erin?</h2>
-    <p>Van buiten is het een witte kast. Trek hem uit elkaar en klik op een laag.</p>
+  <article class="moment" id="zonsopgang" data-t="0" aria-labelledby="zonsopgang-kop">
+    <header><p class="tijd">6 uur</p><h2 id="zonsopgang-kop" tabindex="-1">Een nieuwe dag, en je hebt nu nog weinig stroom nodig</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Straks maken je panelen meer stroom dan je huis op kan. Vanavond is het andersom: dan kook je, brandt het licht en doen de panelen niets. Dat is het hele probleem.</p>
+    <p>Met regen ken je dat al. Op een natte dag heb je water te veel, in een droge week te weinig. Daarom staat er een regenton in de tuin. Een thuisbatterij is een regenton voor stroom.</p>
+    <p>Loop een etmaal mee en kijk wat die ton de hele dag doet. Schuif zelf aan de klok, of ga van moment naar moment.</p>
+    <p class="bij">Eén kWh (kilowattuur) is genoeg om ongeveer een uur te stofzuigen. Dit huis maakt 3.500 kWh per jaar met zo'n tien panelen en gebruikt er 3.000.</p>
+    </div>
+    <div class="doen">
+    <figure class="foto staand"><img src="regenton.jpg" width="960" height="1280" alt="Een rode regenton op een gemetselde voet. Een slang loopt van de regenpijp naar de ton, onderaan zit een kraan." loading="lazy"><figcaption>Zelfde idee, ander spul: de regenpijp is je dak, de ton is de batterij, de kraan is je stopcontact. Foto: <a href="https://commons.wikimedia.org/wiki/File:Red_rain_barrel.jpg">Cornellrockey</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    </div>
+  </article>
+  <article class="moment breed" id="binnenkant" data-t="2" aria-labelledby="binnenkant-kop">
+    <header><p class="tijd">8 uur</p><h2 id="binnenkant-kop" tabindex="-1">De kast in de schuur komt in beweging</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Van buiten zie je er weinig van. Trek de kast uit elkaar en klik op een laag.</p>
+    <div id="delen" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
+    <div class="uitleg" aria-live="polite"><h3 id="deel-naam"></h3><p id="deel-tekst"></p></div>
+    </div>
+    <div class="doen">
     <svg id="lagen" viewBox="0 18 760 402" role="img" aria-label="Opengewerkte thuisbatterij in vijf lagen: kap, bewaker, cellen, omvormer en achterplaat. De knoppen eronder geven bij elke laag uitleg."></svg>
     <label for="open">Trek hem uit elkaar <output id="o-open" for="open"></output></label>
     <input type="range" id="open" min="0" max="100" value="100">
-    <div id="delen" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
-    <div class="uitleg" aria-live="polite"><h3 id="deel-naam"></h3><p id="deel-tekst"></p></div>
     <h3>En in één zo'n cel?</h3>
-    <p>Daar wordt geen stroom gemaakt. Er verhuist lithium. Laad de cel en maak hem weer leeg.</p>
+    <p>Daar wordt geen stroom gemaakt. Er verhuist lithium. De cel hieronder is even vol als de batterij op dit uur. Laad hem verder, of maak hem leeg.</p>
     <svg id="cel" viewBox="0 -14 736 294" role="img" aria-label="Doorsnede van een batterijcel. Links grafiet, rechts ijzerfosfaat, daartussen vloeistof met een scheidingswand. Bolletjes lithium verhuizen als je de schuif beweegt."></svg>
     <div class="onderschrift"><span>grafiet (min)</span><span>vloeistof</span><span>ijzerfosfaat (plus)</span></div>
     <label for="lading">De cel is <output id="o-lading" for="lading"></output></label>
@@ -76,39 +78,84 @@
     <figure class="foto"><div class="prik"><img src="installatie.jpg" width="1280" height="806" alt="Een muur in een kelder met twee rode kasten, een witte kast, een grijze kast met schakelaars en een stapel van witte blokken op de vloer." loading="lazy"><div id="stippen"></div></div>
     <figcaption>Techniekruimte van een huis met zonnepanelen. Foto: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
     <p id="foto-tekst" aria-live="polite">Welk nummer is de batterij? Klik op een cijfer.</p>
-  </section>
-
-  <section id="waarom-nu">
-    <h2>Waarom wil ineens iedereen er een?</h2>
-    <p>Omdat het gratis alternatief verdwijnt. Tot en met 31 december 2026 mag je de stroom die je overdag weggeeft, 's avonds gratis terughalen. Dat heet <a href="../saldering/">salderen</a>. Zolang dat mag, heb je voor je eigen zonnestroom geen batterij nodig: het stroomnet is er al een.</p>
-    <p>Vanaf 1 januari 2027 verkoop je je overschot voor weinig en koop je stroom terug voor de volle prijs. Dan wordt bewaren ineens iets waard. In 2026 is het aantal huishoudens met een thuisbatterij meer dan verdubbeld, naar bijna 430.000.</p>
+    </div>
+  </article>
+  <article class="moment" id="vol" data-t="5" aria-labelledby="vol-kop">
+    <header><p class="tijd">11 uur</p><h2 id="vol-kop" tabindex="-1">Past alles erin?</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>De batterij in de tekening is zo groot als jij hem maakt. Hiernaast zie je vier dagen tegelijk. Sleep de grootte van klein naar groot en let op twee dingen: hoeveel stroom er wegloopt, en wat er in december gebeurt.</p>
+    <p id="vier-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Zomerstroom bewaren voor de winter lukt dus niet. Deze ton is er voor een nacht, niet voor een seizoen.</p>
+    </div>
+    <div class="doen">
+    <label for="ton-vier">De batterij is <output id="o-vier" for="ton-vier"></output></label>
+    <input type="range" id="ton-vier" min="0" max="15" step="1" value="5">
+    <dl id="vier" class="vier"></dl>
+    <ul class="kleuren"><li><i class="vlek direct"></i>meteen gebruikt</li><li><i class="vlek erin"></i>in de batterij</li><li><i class="vlek weg"></i>naar het net</li></ul>
+    </div>
+  </article>
+  <article class="moment" id="overschot" data-t="7" aria-labelledby="overschot-kop">
+    <header><p class="tijd">1 uur 's middags</p><h2 id="overschot-kop" tabindex="-1">Wat doe je met stroom die je over hebt?</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p><b>Weggeven.</b> Tot en met 31 december 2026 mag je die stroom 's avonds gratis terughalen. Dat heet <a href="../saldering/">salderen</a>. Zolang dat mag, is het stroomnet al je batterij, en één die niet lekt.</p>
+    <p>Vanaf 1 januari 2027 verkoop je hem voor weinig en koop je hem duur terug. Daarom wil nu ineens iedereen een batterij: in 2026 verdubbelde het aantal ruim, naar bijna 430.000 huishoudens.</p>
+    <p><b>Opmaken.</b> Dat kost niets. Draai je was en vaat overdag, dan gebruik je ongeveer 35 procent van je zonnestroom zelf in plaats van 30. Laad je een elektrische auto als de zon schijnt, dan kom je op ongeveer 50 procent. De auto is dan zelf de regenton.</p>
+    <label class="vink"><input type="checkbox" id="was"> Zet de wasmachine nu aan, en niet vanavond</label>
+    <p id="was-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <div class="doen">
+    <figure class="foto"><img src="dak.jpg" width="1200" height="795" alt="Een Nederlands rijtjeshuis met blauwe zonnepanelen tussen de dakramen." loading="lazy"><figcaption>Een Nederlands dak. Foto: <a href="https://commons.wikimedia.org/wiki/File:Solar_panel_on_a_roof_The_Netherlands_2.JPG">Steven Lek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    </div>
+  </article>
+  <article class="moment" id="verkoper" data-t="10" aria-labelledby="verkoper-kop">
+    <header><p class="tijd">4 uur 's middags</p><h2 id="verkoper-kop" tabindex="-1">Er staat een verkoper op de stoep</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Hij heeft een mooi verhaal over je dak. Wat hij zegt klinkt goed, en toch wil je bij elke zin iets weten. Klik op een zin.</p>
+    <div class="zinnen" id="zinnen" role="group" aria-label="Wat de verkoper zegt"></div>
+    </div>
+    <div class="doen">
+    <div class="antwoord" aria-live="polite"><p class="bij" id="antwoord-stand"></p><h3 id="antwoord-kop"></h3><p id="antwoord-tekst"></p></div>
+    </div>
+  </article>
+  <article class="moment" id="avond" data-t="13" aria-labelledby="avond-kop">
+    <header><p class="tijd">7 uur 's avonds</p><h2 id="avond-kop" tabindex="-1">Nu verdient hij zijn geld</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Je kookt, de lampen gaan aan en het dak levert bijna niets meer. Wat de batterij nu geeft, hoef je niet te kopen.</p>
+    <p>Je krijgt niet alles terug. Van elke 100 kWh die erin gaat, komen er ongeveer 85 uit. De rest wordt warmte.</p>
+    <p class="bij">Stroom kost eind december 2026 gemiddeld ongeveer 31 cent per kWh. We rekenen met 30 cent. Bij de meeste grote leveranciers houd je in 2027 tussen de 0 en 4 cent over voor een kWh die je verkoopt. Hier is dat 3 cent.</p>
+    </div>
+    <div class="doen">
+    <label for="kwh-in">Vanmiddag had je over <output id="o-kwh-in" for="kwh-in"></output></label>
+    <input type="range" id="kwh-in" min="1" max="10" step="1" value="1">
     <table class="kwh">
-      <caption>Je hebt één kWh zonnestroom over</caption>
-      <tr><td>3 cent</td><th scope="row">krijg je als je hem verkoopt, na aftrek van kosten</th></tr>
-      <tr><td>26 cent</td><th scope="row">hoef je 's avonds minder te betalen als je hem bewaart: 85% van 30 cent</th></tr>
-      <tr class="uitkomst"><td>23 cent</td><th scope="row">levert bewaren dus meer op</th></tr>
+      <tr><td id="k-weg"></td><th scope="row">had je gekregen door te verkopen</th></tr>
+      <tr><td id="k-houd"></td><th scope="row">hoef je nu niet te betalen, omdat je hem bewaarde</th></tr>
+      <tr class="uitkomst"><td id="k-meer"></td><th scope="row">levert bewaren meer op</th></tr>
     </table>
-    <p>Dat klinkt goed. Maar je verdient die 23 cent alleen op dagen dat de batterij vol én weer leeg raakt. En je moet er eerst duizenden euro's voor betalen.</p>
-    <p class="bij">Stroom kost eind december 2026 gemiddeld ongeveer 31 cent per kWh. Bij de meeste grote leveranciers houd je in 2027 tussen de 0 en 4 cent over voor een kWh die je verkoopt. De pagina over saldering rekent met dezelfde 30 en 3 cent.</p>
-  </section>
-
-  <section class="lab" id="rekenhulp" aria-labelledby="lab-kop">
-    <h2 id="lab-kop">Zelf proberen: verdient hij zich terug?</h2>
-    <p>Zet de schuiven op jouw getallen. Je opwek staat in de app van je panelen, de rest op je jaarrekening en de offerte.</p>
+    <p>Mooi, maar alleen op dagen dat de batterij vol én weer leeg raakt. En hij kost duizenden euro's.</p>
+    </div>
+  </article>
+  <article class="moment breed" id="rekenhulp" data-t="15" aria-labelledby="rekenhulp-kop">
+    <header><p class="tijd">9 uur 's avonds</p><h2 id="rekenhulp-kop" tabindex="-1">De offerte ligt op de keukentafel</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Tijd om te rekenen. Zet de schuiven op jouw getallen. Je opwek staat in de app van je panelen, de rest op je jaarrekening en de offerte.</p>
+    <p>Probeer vooral de grootte. Maak hem twee keer zo groot en kijk of de besparing meegaat.</p>
+    </div>
+    <div class="doen">
     <form id="lab">
-      <label for="opwek">Je panelen maken per jaar <output id="o-opwek" for="opwek"></output></label>
-      <input type="range" id="opwek" min="0" max="12000" step="100" value="3000">
-      <label for="verbruik">Je huis gebruikt per jaar <output id="o-verbruik" for="verbruik"></output></label>
-      <input type="range" id="verbruik" min="500" max="12000" step="100" value="3000">
-      <label for="grootte">De batterij is <output id="o-grootte" for="grootte"></output></label>
-      <input type="range" id="grootte" min="1" max="20" step="1" value="5">
-      <label for="perkwh">Hij kost per kWh grootte, met btw en installatie <output id="o-perkwh" for="perkwh"></output></label>
-      <input type="range" id="perkwh" min="200" max="1500" step="50" value="800">
-      <label for="koop">Je koopt stroom voor <output id="o-koop" for="koop"></output></label>
-      <input type="range" id="koop" min="0.1" max="0.5" step="0.01" value="0.3">
-      <label for="verkoop">Je houdt over voor verkochte stroom, na kosten <output id="o-verkoop" for="verkoop"></output></label>
-      <input type="range" id="verkoop" min="-0.05" max="0.2" step="0.01" value="0.03">
-      <button type="button" id="proef-knop">Neem het gemeten huis van hieronder</button>
+      <div><label for="opwek">Je panelen maken per jaar <output id="o-opwek" for="opwek"></output></label>
+      <input type="range" id="opwek" min="0" max="12000" step="100" value="3000"></div>
+      <div><label for="verbruik">Je huis gebruikt per jaar <output id="o-verbruik" for="verbruik"></output></label>
+      <input type="range" id="verbruik" min="500" max="12000" step="100" value="3000"></div>
+      <div><label for="grootte">De batterij is <output id="o-grootte" for="grootte"></output></label>
+      <input type="range" id="grootte" min="1" max="20" step="1" value="5"></div>
+      <div><label for="perkwh">Hij kost per kWh grootte, met btw en installatie <output id="o-perkwh" for="perkwh"></output></label>
+      <input type="range" id="perkwh" min="200" max="1500" step="50" value="800"></div>
+      <div><label for="koop">Je koopt stroom voor <output id="o-koop" for="koop"></output></label>
+      <input type="range" id="koop" min="0.1" max="0.5" step="0.01" value="0.3"></div>
+      <div><label for="verkoop">Je houdt over voor verkochte stroom, na kosten <output id="o-verkoop" for="verkoop"></output></label>
+      <input type="range" id="verkoop" min="-0.05" max="0.2" step="0.01" value="0.03"></div>
+      <button type="button" id="proef-knop">Neem het gemeten huis</button>
     </form>
     <div class="uitslag">
       <p><span>De batterij kost</span><b id="aanschaf"></b></p>
@@ -118,23 +165,36 @@
     </div>
     <p id="oordeel" aria-live="polite"></p>
     <svg id="jaren" role="img" aria-label="Lijn die laat zien hoe je geld in de loop van 25 jaar terugkomt. Een gekleurde strook tussen 10 en 15 jaar geeft aan wanneer de batterij op is."></svg>
-    <p><b>Opdracht.</b> Zet de batterij van 5 op 10 kWh. De prijs verdubbelt. Verdubbelt de besparing ook?</p>
-    <details><summary>Wat je zou moeten zien</summary><p>Nee. De tweede 5 kWh voegt weinig toe, want die raakt alleen op zonnige dagen vol. Een te grote ton staat meestal halfleeg, maar je hebt hem wel helemaal betaald. Kijk dus hoeveel stroom je op een avond en nacht gebruikt, en kies niet groter dan dat.</p></details>
     <p class="bij">Een schatting met een nagemaakt jaar en vaste prijzen. Een batterij wordt met de jaren iets kleiner. Dat telt hier niet mee, net als rente en reparaties.</p>
-  </section>
-
-  <section id="gemeten">
-    <h2>Klopt dat met echte huizen?</h2>
-    <p>Vereniging Eigen Huis liet een jaar lang meten bij 13 huishoudens. Onderzoeksbureau CE Delft rekende het door. Eén huis lijkt op een gewoon gezin: 12 panelen en een batterij van 5 kWh. Het gebruikte eerst 35 procent van zijn zonnestroom zelf, en met batterij 68 procent. Zonder salderen scheelt dat ongeveer € 350 per jaar.</p>
-    <p>De onderzoekers schatten dat dit huis de batterij in <b>10 tot 22 jaar</b> terugverdient. Zo'n batterij gaat 10 tot 15 jaar mee. De Consumentenbond komt voor een gemiddeld huishouden uit op ongeveer 15 jaar. Milieu Centraal verwacht dat je hem nu waarschijnlijk niet terugverdient.</p>
-    <p class="bij">Onze rekenhulp is voor dit huis voorzichtiger dan de meting en komt lager uit dan € 350. Dertien huizen zijn ook geen doorsnee van Nederland. Zie de uitkomst als een orde van grootte.</p>
-    <p><b>Wanneer pakt het beter uit?</b> Als je veel panelen hebt, 's avonds veel stroom gebruikt en een lage prijs voor de batterij krijgt. Een huis met 36 panelen en 10 kWh kwam in dezelfde proef uit op 6,5 tot 14 jaar.</p>
-  </section>
-
-  <section id="handelen">
-    <h2>Verdienen door te handelen: kan dat?</h2>
-    <p>Verkopers noemen vaak nog een tweede manier. Met een dynamisch contract verschilt de stroomprijs per uur. Je batterij koopt dan als stroom goedkoop is en verkoopt als hij duur is. Een computer regelt dat voor je.</p>
-    <p>Probeer het zelf. Je hebt een batterij van 5 kWh en acht blokken van drie uur. In elk blok laad je, geef je stroom, of wacht je. Hoe laag krijg je de rekening?</p>
+    <h3>Klopt dat met echte huizen?</h3>
+    <div class="kolommen"><p>Vereniging Eigen Huis liet een jaar lang meten bij 13 huishoudens. Onderzoeksbureau CE Delft rekende het door. Eén huis lijkt op een gewoon gezin: 12 panelen en een batterij van 5 kWh. Het gebruikte eerst 35 procent van zijn zonnestroom zelf, en met batterij 68 procent. Zonder salderen scheelt dat ongeveer € 350 per jaar.</p>
+    <p>Dat huis verdient de batterij naar schatting in <b>10 tot 22 jaar</b> terug, terwijl hij 10 tot 15 jaar meegaat. Een huis met 36 panelen en 10 kWh kwam uit op 6,5 tot 14 jaar. Veel panelen, veel verbruik in de avond en een lage prijs helpen dus.</p></div>
+    <p class="bij">Onze rekenhulp is voor het gemeten huis voorzichtiger en komt lager uit dan € 350. Dertien huizen zijn ook geen doorsnee van Nederland. Zie de uitkomst als een orde van grootte.</p>
+    </div>
+  </article>
+  <article class="moment" id="storing" data-t="17" aria-labelledby="storing-kop">
+    <header><p class="tijd">11 uur 's avonds</p><h2 id="storing-kop" tabindex="-1">Stel: nu valt in de straat de stroom uit</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <button type="button" id="storing-knop" aria-pressed="false">Laat de stroom uitvallen</button>
+    <p id="storing-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Wil je noodstroom, dan heb je extra apparatuur nodig. Vraag daar apart naar.</p>
+    </div>
+    <div class="doen">
+    <h3>En terwijl jij slaapt?</h3>
+    <ul>
+      <li><b>Zet hem op een veilige plek.</b> De brandweer raadt de schuur aan, en anders de garage of zolder. Nooit in je vluchtroute. Hang een rookmelder in dezelfde ruimte en laat een erkende installateur hem aansluiten.</li>
+      <li><b>Een batterij met stekker?</b> Steek hem direct in een geaard stopcontact, zonder verlengsnoer. Gebruik liefst een groep in de meterkast waar verder niets zwaars op zit.</li>
+      <li><b>Meld hem aan.</b> Dat is verplicht vanaf 0,8 kW en kan op <a href="https://www.energieleveren.nl/">energieleveren.nl</a>.</li>
+    </ul>
+    </div>
+  </article>
+  <article class="moment breed" id="handelen" data-t="21" aria-labelledby="handelen-kop">
+    <header><p class="tijd">3 uur 's nachts</p><h2 id="handelen-kop" tabindex="-1">Iedereen slaapt, behalve de stroomprijs</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Heb je een dynamisch contract, dan verschilt de stroomprijs per uur. Je batterij kan laden als stroom goedkoop is, en verkopen als hij duur is. In de winter is dat goedkope uur vaak nu, midden in de nacht. In de zomer is het vaker rond het middaguur. Een computer regelt het voor je.</p>
+    <p>Kun jij het ook? Je hebt een batterij van 5 kWh en acht blokken van drie uur. Klik een blok aan om te laden, stroom te geven of te wachten.</p>
+    </div>
+    <div class="doen">
     <div class="spel" role="group" aria-label="Spel: stuur de batterij">
       <div class="dagen"><button type="button" data-spel="zomer" aria-pressed="true">Zomerdag</button><button type="button" data-spel="winter" aria-pressed="false">Winterdag</button><button type="button" id="spel-wis">Begin opnieuw</button></div>
       <div id="spelbord"></div>
@@ -150,44 +210,27 @@
       <li><b>Je kunt twee keer belasting betalen.</b> Eén keer als jij de stroom van het net haalt, en nog een keer als iemand anders hem gebruikt nadat jij hem hebt teruggeleverd. Vanaf 1 januari 2027 mag je energieleverancier dat voorkomen, maar hij is het niet verplicht. Vraag ernaar.</li>
       <li><b>Alleen handelen loont niet.</b> Zonder salderen was een batterij die alleen op uurprijzen handelt in de proef niet terug te verdienen.</li>
     </ul>
-  </section>
+    </div>
+  </article>
+  <article class="moment" id="ochtend" data-t="24" aria-labelledby="ochtend-kop">
+    <header><p class="tijd">6 uur, de volgende dag</p><h2 id="ochtend-kop" tabindex="-1">Was het de moeite waard?</h2><p class="nu"></p></header>
+    <div class="tekst">
+    <p>Eén dag zegt weinig over een jaar. Hiernaast zie je per maand wat een batterij bij dit huis scheelt. Sleep aan de grootte.</p>
+    <label for="ton-jaar">De batterij is <output id="o-ton-jaar" for="ton-jaar"></output></label>
+    <input type="range" id="ton-jaar" min="1" max="15" step="1" value="5">
+    <p id="jaar-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Milieu Centraal verwacht dat je een batterij nu waarschijnlijk niet terugverdient, en vindt je geld vaak beter besteed aan isolatie of een warmtepomp. De Consumentenbond komt voor een gemiddeld huishouden uit op ongeveer 15 jaar. Voor het maken van een batterij zijn ook veel energie en schaarse grondstoffen nodig.</p>
+    <p>Begin dus met wat niets kost: je stroom gebruiken als de zon schijnt.</p>
+    </div>
+    <div class="doen">
+    <svg id="maanden" role="img" aria-label="Twaalf staven: wat de batterij per maand scheelt. In de zomer veel, in december en januari bijna niets."></svg>
+    <h3>Loop nog een dag mee</h3>
+    <div class="dagen" id="nog-een"><button type="button" data-dag="december">Een dag in december</button><button type="button" data-dag="grijs">Een grijze dag in juni</button><button type="button" data-dag="maart">Een zonnige dag in maart</button></div>
+    <p>Of kijk hoe de prijs van <a href="../saldering/">30 en 3 cent</a> is opgebouwd, en wat <a href="../energie/">één kWh</a> op elke route waard is.</p>
+    </div>
+  </article>
 
-  <section id="letop">
-    <h2>Waar let je op als je er toch een wilt?</h2>
-    <ul>
-      <li><b>Laat je niet opjagen.</b> Zeg nee tegen verkoop aan de deur of telefoon. Belooft iemand dat je hem in een paar jaar terugverdient, vraag dan om de som. Die belofte klopt volgens toezichthouder ACM vaak niet.</li>
-      <li><b>Vraag de prijs mét btw en installatie.</b> Verkopers adverteren vaak zonder btw. Die kun je soms terugvragen, maar alleen onder strenge voorwaarden. Rijkssubsidie is er niet.</li>
-      <li><b>Hij werkt meestal niet als de stroom uitvalt.</b> Wil je noodstroom, dan heb je extra apparatuur nodig.</li>
-      <li><b>Zet hem op een veilige plek.</b> De brandweer raadt de schuur aan, en anders de garage of zolder. Nooit in je vluchtroute. Hang een rookmelder in dezelfde ruimte en laat een erkende installateur hem aansluiten.</li>
-      <li><b>Een batterij met stekker?</b> Steek hem direct in een geaard stopcontact, zonder verlengsnoer. Gebruik liefst een groep in de meterkast waar verder niets zwaars op zit.</li>
-      <li><b>Meld hem aan.</b> Dat is verplicht vanaf 0,8 kW en kan op <a href="https://www.energieleveren.nl/">energieleveren.nl</a>.</li>
-    </ul>
-  </section>
-
-  <section id="eerst">
-    <div class="kant"><h2>Begin met wat niets kost</h2>
-    <figure class="foto"><img src="dak.jpg" width="1200" height="795" alt="Een Nederlands rijtjeshuis met blauwe zonnepanelen tussen de dakramen." loading="lazy"><figcaption>Een Nederlands dak. Foto: <a href="https://commons.wikimedia.org/wiki/File:Solar_panel_on_a_roof_The_Netherlands_2.JPG">Steven Lek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
-    <p>De goedkoopste batterij is geen batterij. Elke kWh die je gebruikt terwijl de zon schijnt, hoef je niet te bewaren.</p>
-    <ol>
-      <li><b>Was en vaat overdag.</b> Je gebruikt dan ongeveer 35 procent van je zonnestroom zelf in plaats van 30.</li>
-      <li><b>Laad je elektrische auto als de zon schijnt.</b> Dan kom je op ongeveer 50 procent. De auto is dan zelf de regenton.</li>
-      <li><b>Kijk daarna pas naar een batterij.</b> Volgens Milieu Centraal is je geld vaak beter besteed aan isolatie of een warmtepomp. Voor het maken van een batterij zijn ook veel energie en schaarse grondstoffen nodig.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Overhoor jezelf</h2>
-    <p>Geef eerst zelf antwoord en klik dan pas.</p>
-    <details><summary>Voor welk probleem is een thuisbatterij de oplossing?</summary><p>Zonnepanelen leveren overdag, terwijl je de meeste stroom 's avonds gebruikt. De batterij overbrugt die paar uur.</p></details>
-    <details><summary>Waarom had je er tot en met 2026 weinig aan?</summary><p>Door te salderen haalde je weggegeven stroom gratis terug. Het stroomnet was al een gratis batterij, en één die niet lekt.</p></details>
-    <details><summary>Waarom is twee keer zo groot niet twee keer zo goed?</summary><p>In de winter is er niets over om te bewaren, en in de zomer gebruik je 's nachts te weinig om een grote batterij leeg te maken. Het extra stuk staat vaak stil.</p></details>
-    <details><summary>Een verkoper zegt: "Terugverdiend in vijf jaar." Wat vraag je?</summary><p>Met welke stroomprijs, welke vergoeding en hoeveel volle dagen per jaar is gerekend? Zit de btw erin? En hoeveel van de winst komt uit handelen, dat onzeker is?</p></details>
-  </section>
-
-  <section>
-    <h2>Verder in Energie</h2>
-    <p>Wil je weten hoe die 30 en 3 cent zijn opgebouwd? Dat staat op de pagina over <a href="../saldering/">saldering</a>. Op <a href="../energie/">het overzicht</a> zie je de rekening met salderen, zonder salderen en met batterij naast elkaar.</p>
-  </section>
+  <nav class="route" aria-label="Door het etmaal"><button type="button" id="vorige"></button><button type="button" id="volgende"></button></nav>
 
   <footer>
     <p>Geschreven op 22 december 2026, met de prijzen en regels van dat moment. Dit is uitleg, geen financieel advies.</p>
@@ -195,11 +238,12 @@
     <p>De verdeling van zon en verbruik over de dag en het jaar is door ons nagemaakt. Ze sluit aan bij de voorbeelden van Milieu Centraal: 15 kWh op een dag in juni en 2,5 kWh op een dag in december.</p>
   </footer>
 </main>
-<script src="model.js?v=11"></script>
+<script src="model.js?v=12"></script>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="huis.js?v=11"></script>
-<script src="binnenkant.js?v=11"></script>
-<script src="spel.js?v=11"></script>
-<script src="thuisbatterij.js?v=11"></script>
+<script src="huis.js?v=12"></script>
+<script src="binnenkant.js?v=12"></script>
+<script src="spel.js?v=12"></script>
+<script src="rekenhulp.js?v=1"></script>
+<script src="thuisbatterij.js?v=12"></script>
 </body>
 </html>

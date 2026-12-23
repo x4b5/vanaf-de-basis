@@ -1,4 +1,4 @@
-/* De plaat bovenaan: een zonnige dag. Boven de grond de zonnestroom en het verbruik, op de grond hetzelfde huis op drie momenten. */
+/* De plaat bij de regels ‘het net op’ en ‘van het net’: een zonnige dag. Boven de grond de zonnestroom en het verbruik, op de grond hetzelfde huis op drie momenten. */
 (function () {
   'use strict';
   const { bordje, wijd } = window.Helder, { KLEUR, pad, vak, strook, knip, zon: zonnetje, maan, ster, wolk, huis: woning, mast } = window.Papier;
@@ -17,6 +17,7 @@
   const huis = t => 26 + 34 * bult(t, 7.6, 1.3) + 16 * bult(t, 12.5, 2.5) + 104 * bult(t, 19.6, 2.1);
 
   function teken() {
+    if (!$('etmaal').clientWidth) return; // de regel op de rekening staat dicht
     const svg = $('etmaal'), smal = svg.clientWidth < 640, B = smal ? 700 : 1180, schaal = svg.clientWidth / B, maat = Math.max(16, 15 / schaal);
     const x = t => t / 24 * B, y = v => AS - v;
     const reeks = f => { const r = []; for (let t = 0; t <= 24.01; t += .2) r.push([x(t), y(f(t))]); return r; };
