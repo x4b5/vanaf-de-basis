@@ -27,7 +27,7 @@ Verandert een `.css` of `.js`? Hoog dan het nummer achter `?v=` op in de pagina 
 de nieuwe tekst met de oude, bewaarde opmaak.
 
 De cijfers en datums in `ontwikkelingen/` zijn van december 2026. Verschuift er een, pas dan de tekst in `index.html` én het
-lijstje `SPOREN` in `ontwikkelingen.js` aan.
+lijstje `SPOREN` in `straat.js` aan.
 
 De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
 van de schuiven staan in `index.html`.

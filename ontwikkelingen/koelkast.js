@@ -82,6 +82,5 @@
     schuif.value = c ? c.dataset.cijfer - 1 : g.dataset.i;
     teken();
   });
-  addEventListener('resize', teken);
-  teken();
+  window.Koelkast = { teken };
 })();
