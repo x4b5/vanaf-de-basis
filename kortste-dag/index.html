@@ -8,9 +8,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="kortste-dag.css?v=3">
+<link rel="stylesheet" href="../stijl/helder.css?v=1">
+<link rel="stylesheet" href="kortste-dag.css?v=4">
 </head>
 <body>
 <header class="kop">
@@ -24,7 +25,7 @@
       <button type="button" data-plaats="utrecht">Utrecht</button>
       <button type="button" data-plaats="groningen">Groningen</button>
     </div>
-    <figure class="plaat"><svg id="licht" class="grafiek" role="img" aria-label="Zonsopkomst en zonsondergang van 1 december tot en met 10 januari. De zonsondergang is het vroegst rond 13 december, de dag is het kortst op 21 december, de zonsopkomst is het laatst rond 30 december."></svg><figcaption>Gearceerd is het donker, licht papier is de dag. Het midden van de dag is weggeknipt, zodat je de randen groot ziet.</figcaption></figure>
+    <figure class="plaat"><svg id="licht" class="grafiek" role="img" aria-label="Zonsopkomst en zonsondergang van 1 december tot en met 10 januari. De zonsondergang is het vroegst rond 13 december, de dag is het kortst op 21 december, de zonsopkomst is het laatst rond 30 december."></svg><figcaption>Blauw is het donker, geel is de dag. Het midden van de dag is weggeknipt, zodat je de randen groot ziet.</figcaption></figure>
     <div id="licht-lijst" class="cijferlijst" role="group" aria-label="Spring naar een bijzondere dag"></div>
     <label for="dag">Schuif door de dagen <output id="o-dag" for="dag"></output></label><input type="range" id="dag" min="1" max="40" step="1" value="16">
     <div class="stand">
@@ -64,18 +65,18 @@
   </section>
 
   <section id="waarom">
-    <div class="kant"><h2>Waarom schuift het daglicht op?</h2><figure class="foto"><img src="foto/analemma.jpg" width="330" height="267" alt="Een montage van de lucht waarop de zon tientallen keren staat, in de vorm van een langgerekte acht." loading="lazy"><figcaption>Zo zou de zon eruitzien als je een jaar lang elke dag om negen uur ’s ochtends dezelfde plek fotografeert. Het is een montage. Stond de zon elke dag precies op tijd, dan was dit een rechte streep. Het schuiven maakt er een acht van. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Analemma_pattern_in_the_sky.jpg">jailbird</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.nl">CC BY-SA 2.0 de</a>, bewerkt en in één kleur getoond.</figcaption></figure></div>
+    <div class="kant"><h2>Waarom schuift het daglicht op?</h2><figure class="foto"><img src="foto/analemma.jpg" width="330" height="267" alt="Een montage van de lucht waarop de zon tientallen keren staat, in de vorm van een langgerekte acht." loading="lazy"><figcaption>Zo zou de zon eruitzien als je een jaar lang elke dag om negen uur ’s ochtends dezelfde plek fotografeert. Het is een montage. Stond de zon elke dag precies op tijd, dan was dit een rechte streep. Het schuiven maakt er een acht van. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Analemma_pattern_in_the_sky.jpg">jailbird</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.nl">CC BY-SA 2.0 de</a>, verkleind.</figcaption></figure></div>
     <p>Je klok telt dagen van precies 24 uur. De zon doet dat niet. Terwijl de aarde één keer om haar as draait, reist ze ook een stukje om de zon. Ze moet daarna nog even doordraaien voordat de zon weer op dezelfde plek staat.</p>
-    <svg class="baan" viewBox="0 -10 640 330" role="img" aria-label="De aarde op twee opeenvolgende dagen. Na één hele draai wijst de pijl nog niet naar de zon. De aarde moet nog een stukje doordraaien.">
+    <svg class="baan" viewBox="0 -14 640 336" role="img" aria-label="De aarde op twee opeenvolgende dagen. Na één hele draai wijst de pijl nog niet naar de zon. De aarde moet nog een stukje doordraaien.">
       <path class="spoor" d="M50 222 Q320 330 590 222"/>
-      <path class="lijn" d="M360.0 54.0L382.0 54.0M358.6 64.4L370.2 67.5M354.6 74.0L373.7 85.0M348.3 82.3L356.8 90.8M340.0 88.6L351.0 107.7M330.4 92.6L333.5 104.2M320.0 94.0L320.0 116.0M309.6 92.6L306.5 104.2M300.0 88.6L289.0 107.7M291.7 82.3L283.2 90.8M285.4 74.0L266.3 85.0M281.4 64.4L269.8 67.5M280.0 54.0L258.0 54.0M281.4 43.6L269.8 40.5M285.4 34.0L266.3 23.0M291.7 25.7L283.2 17.2M300.0 19.4L289.0 0.3M309.6 15.4L306.5 3.8M320.0 14.0L320.0 -8.0M330.4 15.4L333.5 3.8M340.0 19.4L351.0 0.3M348.3 25.7L356.8 17.2M354.6 34.0L373.7 23.0M358.6 43.6L370.2 40.5"/><circle class="lijn" cx="320" cy="54" r="34"/><path class="schaduw" d="M332 22a34 34 0 0 1 -8 66a42 42 0 0 0 8 -66Z"/>
       <path class="straal" d="M172 222L290 92M468 222L350 92"/>
-      <circle cx="150" cy="246" r="28" class="lijn"/><path class="nacht" d="M128.8 227.7A28 28 0 0 0 171.2 264.3Z"/><circle cx="490" cy="246" r="28" class="lijn"/><path class="nacht" d="M468.8 264.3A28 28 0 0 0 511.2 227.7Z"/>
+      <circle class="gloed" cx="320" cy="54" r="62"/><path class="stralen" d="M366.0 54.0L377.0 54.0M359.8 77.0L369.4 82.5M343.0 93.8L348.5 103.4M320.0 100.0L320.0 111.0M297.0 93.8L291.5 103.4M280.2 77.0L270.6 82.5M274.0 54.0L263.0 54.0M280.2 31.0L270.6 25.5M297.0 14.2L291.5 4.6M320.0 8.0L320.0 -3.0M343.0 14.2L348.5 4.6M359.8 31.0L369.4 25.5"/><circle class="zonbol" cx="320" cy="54" r="37"/>
+      <circle cx="150" cy="246" r="30" class="zee"/><path class="land" d="M136 230q10 -8 20 -2q8 8 -2 14q4 12 -6 18q-10 -2 -8 -14q-10 -4 -4 -16Z"/><path class="nacht" d="M127.3 226.3A30 30 0 0 0 172.7 265.7Z"/><circle cx="490" cy="246" r="30" class="zee"/><path class="land" d="M476 230q10 -8 20 -2q8 8 -2 14q4 12 -6 18q-10 -2 -8 -14q-10 -4 -4 -16Z"/><path class="nacht" d="M467.3 265.7A30 30 0 0 0 512.7 226.3Z"/>
       <path class="wijzer" d="M150 246L188 202M188 202l-4 13M188 202l-13 3"/><path class="wijzer" d="M490 246L528 202M528 202l-4 13M528 202l-13 3"/>
-      <path class="extra" d="M522 205A52 52 0 0 0 460 204"/><path class="extra-punt" d="M451 211L456 196L467 208Z"/>
+      <path class="extra" d="M522 205A52 52 0 0 0 460 204"/><path class="extra-punt" d="M449 213L455 194L469 209Z"/>
       <text x="320" y="60" text-anchor="middle" class="vet">zon</text>
-      <text x="150" y="306" text-anchor="middle">vandaag 12:37</text>
-      <text x="490" y="306" text-anchor="middle">na één hele draai</text>
+      <text x="150" y="307" text-anchor="middle">vandaag 12:37</text>
+      <text x="490" y="307" text-anchor="middle">na één hele draai</text>
       <text x="500" y="172" text-anchor="middle">nog even doordraaien</text>
     </svg>
     <p class="bij">Niet op schaal: in het echt is het stukje extra ongeveer één graad.</p>
@@ -89,7 +90,7 @@
 
   <section class="breed" id="scheef">
     <h2>Zelf proberen: zet de aarde rechtop</h2>
-    <p>De aarde staat 23,4 graden scheef. Wat gebeurt er met de kortste dag als je haar rechtop zet, of juist nog schever? De zon schijnt van links. De band om de aarde is de weg die jouw plek in een etmaal aflegt: het lichte stuk is dag, het gekleurde stuk is nacht.</p>
+    <p>De aarde staat 23,4 graden scheef. Wat gebeurt er met de kortste dag als je haar rechtop zet, of juist nog schever? De zon schijnt van links. De band om de aarde is de weg die jouw plek in een etmaal aflegt: het gele stuk is dag, het donkerblauwe stuk is nacht.</p>
     <figure class="plaat"><svg id="bol" class="grafiek" role="img" aria-label="De aarde op de kortste dag, van opzij gezien. De linkerhelft is verlicht."></svg></figure>
     <div id="bol-lijst" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
     <p id="bol-uitleg" aria-live="polite"></p>
@@ -107,7 +108,7 @@
 
   <section>
     <h2>Mensen letten hier al duizenden jaren op</h2>
-    <figure class="foto"><img src="foto/stonehenge.jpg" width="1400" height="981" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Zonsopkomst bij Stonehenge rond de kortste dag van 1985. Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, bewerkt en in één kleur getoond.</figcaption></figure>
+    <figure class="foto"><img src="foto/stonehenge.jpg" width="1400" height="981" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Zonsopkomst bij Stonehenge rond de kortste dag van 1985. Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, verkleind.</figcaption></figure>
     <p>Wie geen kalender heeft, wil toch weten wanneer het omslaat. De stenen van Stonehenge staan in de lijn van de zon op de langste en de kortste dag.</p>
   </section>
 
@@ -126,9 +127,10 @@
     <p>Geschreven in december 2026. De tijden zijn berekend voor de winter van 2026 op 2027, met de <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">rekenwijze van NOAA</a> (Engels). Weer en gebouwen aan de horizon tellen niet mee. Per jaar kunnen de data een dag schuiven.</p>
   </footer>
 </main>
-<script src="../stijl/plaat.js?v=1"></script>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
 <script src="zon.js?v=1"></script>
-<script src="kortste-dag.js?v=2"></script>
-<script src="scheef.js?v=2"></script>
+<script src="kortste-dag.js?v=3"></script>
+<script src="scheef.js?v=3"></script>
 </body>
 </html>
