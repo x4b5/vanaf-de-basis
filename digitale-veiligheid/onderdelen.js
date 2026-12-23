@@ -1197,26 +1197,6 @@ function koppelLegenda(fig, attribuut) {
   });
 }
 
-/* ---- Quiz ---- */
-{
-  document.querySelectorAll('[data-quiz]').forEach((q) => {
-    const totaal = q.querySelectorAll('[data-vraagje]').length;
-    const score = q.querySelector('[data-quiz-score]');
-    // de score verschijnt pas als alle vragen beantwoord zijn; eerder is hij
-    // alleen een tussenstand die niets zegt
-    q.addEventListener('change', () => {
-      const gekozen = [...q.querySelectorAll('[data-vraagje] input:checked')];
-      if (gekozen.length < totaal) return;
-      const goed = gekozen.filter((i) => i.dataset.goed === '1').length;
-      score.hidden = false;
-      score.dataset.alles = goed === totaal ? '1' : '0';
-      score.textContent =
-        `${goed} van de ${totaal} goed. ` +
-        (goed === totaal ? 'Dit hoofdstuk zit erin.' : 'Lees de uitleg bij wat je miste; dat is het stuk dat blijft hangen.');
-    });
-  });
-}
-
 /* ---- Grafiek ---- */
 {
   // De balken vullen pas als de grafiek in beeld komt; bij het laden zou dat

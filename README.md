@@ -11,7 +11,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
 - Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
-- Digitale veiligheid: een site met twintig hoofdstukken, staat in deze repo in `digitale-veiligheid/`
+- Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -53,8 +53,9 @@ Wikimedia Commons; maker en licentie staan in het onderschrift.
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
 
 De tekst van `digitale-veiligheid/` komt van [digi-fort.nl](https://digi-fort.nl/) en is daarna losgeknipt: een wijziging daar
-komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee plekken. Ze staan in `noodgeval.html` en
-`geld-terug.html`, de bronnen in `bronnen.html`. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
+komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee sites. Hier staan ze in `noodgeval.html`,
+`geld-terug.html` en bovenaan `index.html`, de bronnen in `bronnen.html`. `verhaal.js` is het telefoontje op `index.html`: elke scène
+met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
 
