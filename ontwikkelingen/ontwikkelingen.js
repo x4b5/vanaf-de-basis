@@ -38,13 +38,13 @@
   function tekenTijdlijn() {
     const svg = $('tijdlijn'), w = svg.clientWidth, gekozen = Number($('jaar').value), stap = w / JAREN;
     const x = t => (t - EERSTE) * stap;
-    let s = `<rect class="kolomvlak" x="${x(gekozen)}" y="0" width="${stap}" height="372" rx="6"/>`;
+    let s = `<rect class="kolomvlak" x="${x(gekozen)}" y="0" width="${stap}" height="400"/>`;
     for (let j = EERSTE; j <= LAATSTE; j++) {
-      s += `<text x="${x(j + .5)}" y="22" text-anchor="middle"${j === gekozen ? ' class="vet"' : ''}>${w < 560 ? '’' + String(j).slice(2) : j}</text>`;
+      s += `<text x="${x(j + .5)}" y="24" text-anchor="middle"${j === gekozen ? ' class="vet"' : ''}>${w < 560 ? '’' + String(j).slice(2) : j}</text>`;
     }
     SPOREN.forEach((spoor, k) => {
-      const y = 78 + k * 55;
-      s += `<text class="vet" x="4" y="${y - 17}">${spoor.naam}</text><path class="spoor" d="M0 ${y}H${w}"/>`;
+      const y = 92 + k * 57;
+      s += window.Plaat.label({ x: 22, y: y - 25, n: k + 1, maat: 16 }) + `<text class="vet" x="44" y="${y - 20}">${spoor.naam}</text><path class="spoor" d="M0 ${y}H${w}"/>`;
       spoor.items.forEach(e => {
         s += e.tot
           ? `<rect class="${e.soort}" x="${x(e.t)}" y="${y - 7}" width="${x(e.tot) - x(e.t)}" height="14" rx="7"/>`
@@ -91,6 +91,7 @@
     svg.innerHTML =
       LIJNEN.map(([u, t]) => `<path class="rooster" d="M${l} ${y(u)}H${w - r}"/><text x="${l - 8}" y="${y(u) + 5}" text-anchor="end">${t}</text>`).join('') +
       [[-22, 'jan 2025', 'start'], [0, 'nov 2026', 'middle'], [EIND, 'dec 2028', 'end']].map(([m, t, a]) => `<text class="stil" x="${x(m)}" y="${h - 6}" text-anchor="${a}">${t}</text>`).join('') +
+      `<path class="onder" d="${lijn([[0, 40], [knik, top], [EIND, top]])}L${x(EIND)} ${h - 30}L${x(-21)} ${h - 30}L${x(-21)} ${y(1)}L${x(-12)} ${y(5.3)}Z"/>` +
       `<path class="twijfel" d="M${x(0)} ${y(TWIJFEL[0])}V${y(TWIJFEL[1])}M${x(0) - 6} ${y(TWIJFEL[0])}h12M${x(0) - 6} ${y(TWIJFEL[1])}h12"/>` +
       `<path class="gemeten" d="${lijn(GEMETEN)}"/>` +
       `<path class="verwacht" d="${lijn([[0, 40], [knik, top], [EIND, top]])}"/>` +
@@ -123,6 +124,8 @@
 
   $('jaar').addEventListener('input', e => kiesJaar(Number(e.target.value)));
   $('tijdlijn').addEventListener('click', e => {
+    const c = e.target.closest('.cijfer'); // een cijfer brengt je naar het verhaal erachter
+    if (c) { location.hash = SPOREN[c.dataset.cijfer - 1].id; return; }
     const vak = $('tijdlijn').getBoundingClientRect();
     kiesJaar(Math.max(EERSTE, Math.min(LAATSTE, EERSTE + Math.floor((e.clientX - vak.left) / vak.width * JAREN))));
   });

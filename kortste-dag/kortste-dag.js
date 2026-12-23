@@ -10,6 +10,8 @@
   const KORTST = 20; // 21 december, geteld vanaf 1 december = 0
   let plaats = 'utrecht', dagen = [], i = 16, timer = 0;
 
+  const { label, dobbel } = window.Plaat;
+
   const twee = n => String(n).padStart(2, '0');
   const klok = m => { const t = Math.round(m); return Math.floor(t / 60) + ':' + twee(t % 60); };
   const duur = m => { const t = Math.round(m); return Math.floor(t / 60) + ' u ' + twee(t % 60) + ' m'; };
@@ -36,20 +38,23 @@
     const x0 = RAND.links, x1 = w - RAND.rechts;
     let knip = ''; for (let x = x0, k = 0; x < x1; x += 10, k++) knip += (k ? 'L' : 'M') + x + ' ' + (k % 2 ? 248 : 240);
     const nr = d => dagen.indexOf(d), xi = xVan(i, w), d = dagen[i], xk = xVan(KORTST, w);
+    // de sterren staan alleen in de nacht: boven de zonsondergang en onder de zonsopkomst
+    const rnd = dobbel(11); let sterren = '';
+    for (let k = 0; k < w / 26; k++) {
+      const n = rnd() * 40, x = xVan(n, w), a = yA(dagen[Math.round(n)].onder), o = yO(dagen[Math.round(n)].op), y = k % 2 ? rnd() * (a - 24) : o + 20 + rnd() * (418 - o);
+      if (x > x0 + 6) sterren += `<path class="ster" d="M${x} ${y - 6}l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6Z"/>`;
+    }
+    const zonnetje = y => { let r = ''; for (let k = 0; k < 16; k++) { const h = k * Math.PI / 8, a = k % 2 ? 17 : 21; r += `M${xi + Math.cos(h) * 13} ${y + Math.sin(h) * 13}L${xi + Math.cos(h) * a} ${y + Math.sin(h) * a}`; } return `<circle class="halo" cx="${xi}" cy="${y}" r="22"/><path class="stralen" d="${r}"/><circle class="grijp" cx="${xi}" cy="${y}" r="10"/>`; };
+    const merk = [[vroeg, yA(vroeg.onder), -46], [kort, 244, 0], [laat, yO(laat.op), 46]];
     svg.innerHTML =
-      rooster(yA, avond0, avond0 + 38) + rooster(yO, ochtend1 - 31, ochtend1) +
+      `<rect class="nacht" x="${x0}" width="${x1 - x0}" height="432"/>${sterren}` +
       `<path class="dag" d="${lijn(boven.concat(onder.slice().reverse()))}Z"/>` +
+      rooster(yA, avond0, avond0 + 38) + rooster(yO, ochtend1 - 31, ochtend1) +
+      `<path class="rand" d="${lijn(boven)}M${lijn(onder).slice(1)}"/>` +
       `<path class="knip" d="${knip}"/>` +
       `<path class="kortst" d="M${xk} ${yA(kort.onder)}V${yO(kort.op)}"/>` +
-      `<path class="haar" d="M${xi} 14V${yA(d.onder)}M${xi} ${yO(d.op)}V432"/><path class="haar-dag" d="M${xi} ${yA(d.onder)}V${yO(d.op)}"/>` +
-      `<text class="op-licht vet" x="${xk + 10}" y="226">kortste dag${smal ? '' : ': ' + datum(kort, 'short')}</text>` +
-      `<text class="op-licht" x="${xk + 10}" y="272">${duur(kort.licht)} licht</text>` +
-      `<text class="vet" x="${xVan(nr(vroeg), w)}" y="${yA(vroeg.onder) - 34}" text-anchor="middle">${smal ? 'vroegst donker' : 'vroegste zonsondergang'}</text>` +
-      `<text x="${xVan(nr(vroeg), w)}" y="${yA(vroeg.onder) - 16}" text-anchor="middle">${datum(vroeg, 'short')}, ${klok(vroeg.onder)}</text>` +
-      `<text class="vet" x="${xVan(nr(laat), w)}" y="${yO(laat.op) + 28}" text-anchor="middle">${smal ? 'langst donker' : 'laatste zonsopkomst'}</text>` +
-      `<text x="${xVan(nr(laat), w)}" y="${yO(laat.op) + 46}" text-anchor="middle">${datum(laat, 'short')}, ${klok(laat.op)}</text>` +
-      [[vroeg, yA(vroeg.onder)], [laat, yO(laat.op)]].map(([p, y]) => `<circle class="punt" cx="${xVan(nr(p), w)}" cy="${y}" r="7"/>`).join('') +
-      `<circle class="grijp" cx="${xi}" cy="${yA(d.onder)}" r="5"/><circle class="grijp" cx="${xi}" cy="${yO(d.op)}" r="5"/>` +
+      `<path class="haar-om" d="M${xi} 0V432"/><path class="haar" d="M${xi} 0V432"/>` + zonnetje(yA(d.onder)) + zonnetje(yO(d.op)) +
+      merk.map(([p, y, op], k) => label({ x: xVan(nr(p), w), y: y + op, n: k + 1, naar: op ? [xVan(nr(p), w), y] : null, maat: 17, aan: p === d })).join('') +
       datumAs(w, 452);
   }
 
@@ -57,12 +62,14 @@
     const svg = $('band'), w = svg.clientWidth, a = dagen[0], d = dagen[i];
     const krimp = $('krimp').checked, schuif = $('schuiven').checked;
     const half = krimp ? (d.licht - a.licht) / 2 : 0, op = schuif ? d.midden - a.midden : 0;
-    const px = w * 0.0095, smal = w < 560, l0 = w * 0.13, r0 = w * 0.72, l = l0 + (op - half) * px, r = r0 + (op + half) * px, m = (l + r) / 2;
+    const px = w * 0.0095, l0 = w * 0.13, r0 = w * 0.72, l = l0 + (op - half) * px, r = r0 + (op + half) * px, m = (l + r) / 2;
     svg.innerHTML =
       `<text class="stil" x="${l0}" y="16" text-anchor="middle">1 dec</text><text class="stil" x="${r0}" y="16" text-anchor="middle">1 dec</text>` +
-      `<rect class="elastiek" x="${l}" y="52" width="${r - l}" height="64" rx="8"/>` +
-      `<path class="midden" d="M${m} 52V116"/>` +
-      `<text class="op-licht vet" x="${l + 12}" y="89">${smal ? 'op' : 'zon op'}</text><text class="op-licht vet" x="${r - 12}" y="89" text-anchor="end">${smal ? 'onder' : 'zon onder'}</text>` +
+      `<rect class="elastiek" x="${l}" y="50" width="${r - l}" height="68" rx="34"/><rect class="gat" x="${l + 13}" y="63" width="${r - l - 26}" height="42" rx="21"/>` +
+      [l + 26, r - 26].map(x => `<circle class="pen" cx="${x}" cy="84" r="13"/><circle class="kop-pen" cx="${x}" cy="84" r="4"/>`).join('') +
+      `<path class="midden" d="M${m} 42V126"/>` +
+      (r - l > 240 ? `<text class="vet" x="${l + 48}" y="89">zon op</text><text class="vet" x="${r - 48}" y="89" text-anchor="end">zon onder</text>`
+        : `<text class="vet" x="${l - 8}" y="89" text-anchor="end">op</text><text class="vet" x="${r + 8}" y="89">onder</text>`) +
       `<path class="start" d="M${l0} 24V140M${r0} 24V140"/>` +
       `<path class="as" d="M0 148H${w}"/><text class="stil" x="0" y="172">← vroeger</text><text class="stil" x="${w}" y="172" text-anchor="end">later →</text>` +
       `<text class="vet" x="${w / 2}" y="172" text-anchor="middle">${datum(d)}</text>`;
@@ -111,6 +118,9 @@
       op > 0 ? 'De dag wordt weer langer, maar de zon komt nog steeds later op dan de dag ervoor.' :
       'Nu wint het licht aan beide kanten: de zon komt eerder op en gaat later onder.';
     $('dag').value = i;
+    $('o-dag').textContent = datum(d);
+    const bijzonder = [['Vroegste zonsondergang', uiterste('onder', 1), 'onder'], ['Kortste dag', dagen[KORTST]], ['Laatste zonsopkomst', uiterste('op', -1), 'op']];
+    $('licht-lijst').innerHTML = bijzonder.map(([naam, b, s], k) => `<button type="button" data-n="${dagen.indexOf(b)}" aria-pressed="${b === d}"><b>${k + 1}</b><span>${naam}<br><small>${datum(b)}, ${s ? klok(b[s]) + ' uur' : duur(b.licht)}</small></span></button>`).join('');
     $('dag').setAttribute('aria-valuetext', datum(d));
   }
 
@@ -138,6 +148,11 @@
   $('krimp').addEventListener('change', tekenBand);
   $('schuiven').addEventListener('change', tekenBand);
   $('speel').addEventListener('click', speel);
+  $('licht-lijst').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    stop(); i = Number(b.dataset.n); toon();
+    $('licht-lijst').querySelector(`[data-n="${i}"]`).focus();
+  });
   ['licht', 'strijd'].forEach(id => {
     const wijs = e => {
       if (e.type === 'pointermove' && e.pointerType !== 'mouse' && !e.buttons) return;

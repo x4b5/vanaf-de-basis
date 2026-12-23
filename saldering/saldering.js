@@ -3,8 +3,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const getal = x => Math.round(x).toLocaleString('nl-NL');
-  const euro = x => (Math.round(x) < 0 ? '−' : '') + '€\u00a0' + getal(Math.abs(x));
-  const prijs = x => (x < 0 ? '−' : '') + '€\u00a0' + Math.abs(x).toFixed(2).replace('.', ',');
+  const euro = x => (Math.round(x) < 0 ? '-' : '') + '€\u00a0' + getal(Math.abs(x));
+  const prijs = x => (x < 0 ? '-' : '') + '€\u00a0' + Math.abs(x).toFixed(2).replace('.', ',');
 
   function bereken({ opwek, verbruik, zelf, koop, verkoop }) {
     const eigen = Math.min(opwek * zelf / 100, verbruik); // meer dan het huis gebruikt, kan niet
