@@ -12,6 +12,14 @@
   const duur = u => { const m = Math.round(u * 60); return Math.floor(m / 60) + ' uur' + (m % 60 ? ' en ' + m % 60 + ' min' : ''); };
   const PLEK = { 0: 'evenaar', 40: '40° · Madrid', 52: '52° · Utrecht', 60: '60° · Oslo', 71: '71° · Noordkaap', 90: 'noordpool' };
 
+  const DELEN = [
+    ['Noordpool', 'Hier steekt de aardas uit de aarde. De aarde draait elke dag één keer om die lijn. De stippellijn laat zien hoe rechtop zou zijn.'],
+    ['Jouw plek', 'Dit punt legt elke dag de hele band af. Hoe groter het gekleurde stuk, hoe langer de nacht.'],
+    ['Evenaar', 'De evenaar ligt altijd half in het licht. Daarom duurt de dag daar het hele jaar ongeveer 12 uur.'],
+    ['Nachtkant', 'De helft van de aarde die van de zon af staat, is donker. Welke plekken daar liggen, hangt af van de scheve stand.']
+  ];
+  let gekozen = 1;
+
   function teken() {
     const hoek = Number($('hoek').value), br = Number($('breedte').value);
     const kort = daglengte(br, -hoek), lang = daglengte(br, hoek);
@@ -25,7 +33,8 @@
           : `Tussen de kortste en de langste dag zit hier ${duur(lang - kort)}.`;
 
     /* bol met straal 1 om (0,0); het licht komt van links, de noordpool helt ervan weg, dus naar rechts */
-    const svg = $('bol'), B = 640, H = 340, R = 128, cx = 350, cy = 172, a = hoek * RAD;
+    const svg = $('bol'), smal = svg.clientWidth < 640, B = smal ? 520 : 1100, H = smal ? 400 : 440, R = smal ? 138 : 160, cx = smal ? 325 : 640, cy = H / 2, a = hoek * RAD;
+    const maat = Math.max(17, 15 / ((svg.clientWidth || B) / B)), { pad, rond, label } = window.Plaat;
     const as = [Math.sin(a), -Math.cos(a)]; // richting van de noordpool op het scherm
     const dwars = [Math.cos(a), Math.sin(a)];
     const h = Math.sin(br * RAD) * R, r = Math.cos(br * RAD) * R;
@@ -35,28 +44,52 @@
     const boog = (van, tot) => { let d = ''; for (let i = 0; i <= 40; i++) { const [x, y] = punt(van + (tot - van) * i / 40); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; };
     /* het deel met daglicht is de kant naar de zon: links, dus rond t = pi */
     const half = Math.PI * kort / 24;
-    const dag = kort > 0 ? `<path class="b-dag" d="${boog(Math.PI - half, Math.PI + half)}"/>` : '';
-    const nacht = kort < 24 ? `<path class="b-nacht" d="${boog(Math.PI + half, 3 * Math.PI - half)}"/>` : '';
-    const ev = t => { const p = Math.cos(t) * R, q = Math.sin(t) * R * .2; return [cx + dwars[0] * p - as[0] * q, cy + dwars[1] * p - as[1] * q]; };
-    let evd = ''; for (let i = 0; i <= 40; i++) { const [x, y] = ev(-Math.PI + Math.PI * i / 40); evd += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
-    const [px, py] = punt(Math.PI);
-    let stralen = '';
-    for (let i = 0; i < 6; i++) stralen += `<path class="b-straal" d="M96 ${62 + i * 44}H${190 + (i === 0 || i === 5 ? 34 : 0)}"/>`;
+    const band = (soort, d) => `<path class="b-omlijn" d="${d}"/><path class="${soort}" d="${d}"/>`;
+    const dag = kort > 0 ? band('b-dag', boog(Math.PI - half, Math.PI + half)) : '';
+    const nacht = kort < 24 ? band('b-nacht', boog(Math.PI + half, 3 * Math.PI - half)) : '';
+    /* de breedtelijnen, alleen de voorkant */
+    const lijn = graden => {
+      const h = Math.sin(graden * RAD) * R, r = Math.cos(graden * RAD) * R; let d = '';
+      for (let i = 0; i <= 40; i++) { const t = -Math.PI + Math.PI * i / 40, p = Math.cos(t) * r, q = Math.sin(t) * r * .2; d += `${i ? 'L' : 'M'}${(cx + as[0] * h + dwars[0] * p - as[0] * q).toFixed(1)} ${(cy + as[1] * h + dwars[1] * p - as[1] * q).toFixed(1)}`; }
+      return d;
+    };
+    const [px, py] = punt(Math.PI), zonR = smal ? 74 : 130, uit = R + 34;
+    const pool = [cx + as[0] * uit, cy + as[1] * uit], zuid = [cx - as[0] * uit, cy - as[1] * uit];
+    const ev = [cx - dwars[0] * R * .6 + as[0] * R * .16, cy - dwars[1] * R * .6 + as[1] * R * .16];
+    /* sterren achter de nachtkant, stralen van de zon naar de dagkant */
+    const rnd = window.Plaat.dobbel(5); let sterren = '', stralen = '', krans = '';
+    for (let i = 0; i < (smal ? 12 : 34); i++) { const x = cx + 40 + rnd() * (B - cx - 50), y = 14 + rnd() * (H - 28); if (Math.hypot(x - cx, y - cy) > R + 16) sterren += `<path class="ster" d="M${x} ${y - 6}l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6Z"/>`; }
+    for (let i = -3; i <= 3; i++) { const y = cy + i * R * .3, x = cx - Math.sqrt(R * R - (y - cy) ** 2) - 12; stralen += `M${zonR + 44} ${y}H${x}m-9 -5l9 5l-9 5`; }
+    for (let i = -11; i <= 11; i++) { const h = i * .13, u = i % 2 ? 18 : 30; krans += `M${Math.cos(h) * (zonR + 7)} ${cy + Math.sin(h) * (zonR + 7)}L${Math.cos(h) * (zonR + u)} ${cy + Math.sin(h) * (zonR + u)}`; }
     svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
-    svg.innerHTML = `<defs><clipPath id="k-bol"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>
-      <rect class="b-ruimte" width="${B}" height="${H}" rx="8"/>
-      <circle class="b-zon" cx="0" cy="${cy}" r="78"/>${stralen}
-      <path class="b-as" d="M${cx - as[0] * 162} ${cy - as[1] * 162}L${cx + as[0] * 162} ${cy + as[1] * 162}"/>
-      <path class="b-recht" d="M${cx} ${cy - 162}V${cy + 162}"/>
-      <circle class="b-zee" cx="${cx}" cy="${cy}" r="${R}"/>
-      <g clip-path="url(#k-bol)"><rect class="b-donker" x="${cx}" y="0" width="${R + 4}" height="${H}"/></g>
-      <path class="b-evenaar" d="${evd}"/>${nacht}${dag}
-      <circle class="b-jij" cx="${px}" cy="${py}" r="8"/>
-      <text x="${cx + as[0] * 162 + 12}" y="${cy + as[1] * 162 + 6}">noordpool</text>
-      <text class="b-op-zon" x="12" y="${cy + 5}">zon</text>
-      <text x="${B - 16}" y="${H - 18}" text-anchor="end">nachtkant</text>`;
+    svg.innerHTML = `<rect class="b-ruimte" x="${cx}" width="${B - cx}" height="${H}"/>${sterren}
+      ${rond(0, cy, zonR, 'var(--papier)', 1.8) + pad(`M0 ${cy + zonR}A${zonR} ${zonR} 0 0 0 ${zonR * .87} ${cy + zonR * .5}Q${zonR * .5} ${cy + zonR * .8} 0 ${cy + zonR * .82}Z`, 'url(#ets-licht)', .8) + pad(krans, 'none', 1.2)}
+      <path class="b-straal" d="${stralen}"/>
+      <path class="b-om" d="M${zuid}L${pool}"/><path class="b-as" d="M${zuid}L${pool}"/>
+      <path class="b-recht" d="M${cx} ${cy - uit}V${cy + uit}"/>
+      ${rond(cx, cy, R, 'var(--papier)', 1.8)}
+      ${[-60, -30, 30, 60].map(g => `<path class="b-lijn" d="${lijn(g)}"/>`).join('')}
+      ${pad(`M${cx} ${cy - R}Q${cx - R * .5} ${cy} ${cx} ${cy + R}Z`, 'url(#ets-licht)', .7)}
+      ${pad(`M${cx} ${cy - R}A${R} ${R} 0 0 1 ${cx} ${cy + R}Z`, 'url(#ets-diep)', 1.8)}
+      <path class="b-om" d="${lijn(0)}"/><path class="b-evenaar" d="${lijn(0)}"/>${nacht}${dag}
+      <circle class="b-jij" cx="${px}" cy="${py}" r="8"/>` +
+      [[pool[0] + as[0] * 14, Math.max(maat, pool[1] + as[1] * 2), null],
+        [px - (smal ? 46 : 70), py - (br > 60 ? 44 : 30), [px, py]],
+        [ev[0] - R * .05, ev[1] + R * .42, ev],
+        [cx + R * .62, cy + R * .45, null]
+      ].map(([x, y, naar], i) => label({ x, y, n: i + 1, naar, maat, aan: i === gekozen })).join('');
+    $('bol-uitleg').textContent = DELEN[gekozen][1];
+    $('bol-lijst').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === gekozen));
   }
   ['hoek', 'breedte'].forEach(id => $(id).addEventListener('input', teken));
+  DELEN.forEach(([naam], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.innerHTML = `<b>${i + 1}</b>${naam}`;
+    b.addEventListener('click', () => { gekozen = i; teken(); });
+    $('bol-lijst').append(b);
+  });
+  $('bol').addEventListener('click', e => { const g = e.target.closest('.cijfer'); if (g) { gekozen = g.dataset.cijfer - 1; teken(); } });
+  addEventListener('resize', teken);
   $('echt').addEventListener('click', () => { $('hoek').value = 23.4; $('breedte').value = 52; teken(); });
   teken();
 })();
