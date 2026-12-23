@@ -22,7 +22,7 @@
   }
   const punt = (u, v, r, vul = WIT) => { const [x, y] = P(u, v); return `<ellipse cx="${x}" cy="${y}" rx="${r * 0.8}" ry="${r}" fill="${vul}" stroke="${INKT}" stroke-width="1.6"/>`; };
   const lijn = (pts, dik = 1, kleur = INKT) => `<path d="M${pts.map(([u, v]) => P(u, v).map(n => n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${kleur}" stroke-width="${dik}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const reeks = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const { reeks } = window.Helder;
   // elk onderdeel zijn eigen kleur: voorkant, bovenkant, zijkant
   const KAP = ['#ffffff', '#ffffff', '#cfe3e4'], PRINT = ['#3fbf7a', '#7ee0a6', '#279257'], CHIP = ['#35545c', '#5b7f88', '#22393f'], GOUD = ['#ffc91f', '#ffe27a', '#d99a00'], ORANJE = ['#ff8a4c', '#ffb48a', '#d9602a'], CEL = ['#22b8a6', '#8ce8dc', '#0f8a80'], STAAL = ['#b9d2ea', '#dcebf8', '#86a9cc'], PLAAT = ['#ffe3b8', '#fff1d9', '#e0b679'];
 
@@ -36,7 +36,7 @@
   ];
   const KORT = ['Kap', 'Bewaker', 'Cellen', 'Omvormer', 'Achterplaat'];
 
-  const nummer = (x, y, i, naar, r) => `<g class="bordje${i === gekozen ? ' aan' : ''}"><path class="lijntje" d="M${x} ${y}L${naar.join(' ')}"/><circle cx="${naar[0]}" cy="${naar[1]}" r="3.6" fill="${INKT}"/>${r < 18 ? `<rect class="strook" x="${x - r}" y="${y - r}" width="${r * 2 + KORT[i].length * 8.9 + 17}" height="${r * 2}" rx="${r}"/>` : ''}<circle class="knop" cx="${x}" cy="${y}" r="${r}"/><text class="nr" x="${x}" y="${y}" dy=".35em" text-anchor="middle" style="font-size:${r * 1.15}px">${i + 1}</text>` + (r < 18 ? `<text class="naam" x="${x + r + 5}" y="${y}" dy=".35em" style="font-size:15px">${KORT[i]}</text>` : '') + '</g>';
+  const nummer = (x, y, i, naar, r) => window.Helder.bordje({ x, y, n: i + 1, naam: r < 18 ? KORT[i] : '', naar, maat: r, aan: i === gekozen });
 
   function teken() {
     const t = Number($('open').value) / 100, svg = $('lagen'), schaal = svg.clientWidth / 760, r = Math.max(15, 15 / schaal);

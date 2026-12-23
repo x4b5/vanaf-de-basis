@@ -3,8 +3,7 @@
 (function () {
   'use strict';
   const INKT = '#2b3010', WIT = '#ffffff', JIJ = '#4f8a10', ANNA = '#e2561f', GEEL = '#ffd23f', ROOD = '#e0342b', KIES = '#fff2a6';
-  const reeks = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const f1 = n => Number(n.toFixed(1));
+  const { bordje, reeks, f1 } = window.Helder;
   const pad = (d, vul = 'none', dik = 3, lijn = INKT) => `<path d="${d}" fill="${vul}" stroke="${lijn}" stroke-width="${f1(dik)}" stroke-linejoin="round" stroke-linecap="round"/>`;
   const vlek = (d, vul) => `<path d="${d}" fill="${vul}"/>`;
   const vak = (x, y, b, h, vul, dik = 3, r = 0, lijn = INKT) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(b)}" height="${f1(h)}" rx="${r}" fill="${vul}"${dik ? ` stroke="${lijn}" stroke-width="${f1(dik)}"` : ''}/>`;
@@ -15,19 +14,6 @@
   function korst(oven, licht = 1) {
     const i = Math.max(1, KORST.findIndex(k => oven <= k[0])), [a, b] = [KORST[i - 1], KORST[i]], t = (oven - a[0]) / (b[0] - a[0]);
     return 'rgb(' + [1, 2, 3].map(j => Math.min(255, Math.round((a[j] + (b[j] - a[j]) * t) * licht))).join(' ') + ')';
-  }
-
-  // breedte van een tekst bij lettergrootte 1, zodat het strookje eromheen past
-  const meter = document.createElement('canvas').getContext('2d');
-  const wijd = (t, vet) => { meter.font = `${vet} 100px Lexend, system-ui, sans-serif`; return meter.measureText(t).width / 100; };
-  /* Een label met cijfer en naam. Op een telefoon valt de naam weg; die staat in de lijst onder de tekening. */
-  function bordje({ x, y, n, naam = '', tekst = '', naar, maat, aan, links }) {
-    const r = maat * 0.9, wn = wijd(naam, 400) * maat, wt = wijd(tekst, 700) * maat, b = wn + wt + (naam && tekst ? maat * 0.45 : 0);
-    const l = links ? x - r - b - maat * 0.95 : x - r, tx = links ? l + maat * 0.6 : x + r + maat * 0.3, vet = `dy=".35em" style="font-size:${f1(maat)}px"`;
-    return `<g class="bordje${aan ? ' aan' : ''}" data-cijfer="${n}">` + (naar ? `<path class="lijntje" d="M${f1(x)} ${f1(y)}L${naar.map(f1).join(' ')}"/>` + rond(naar[0], naar[1], 5, INKT, 0) : '') +
-      (b ? `<rect class="strook" x="${f1(l)}" y="${f1(y - r)}" width="${f1(2 * r + b + maat * 0.95)}" height="${f1(2 * r)}" rx="${f1(r)}"/>` : '') +
-      (naam ? `<text x="${f1(tx)}" y="${f1(y)}" ${vet}>${naam}</text>` : '') + (tekst ? `<text class="waarde" x="${f1(tx + (naam ? wn + maat * 0.45 : 0))}" y="${f1(y)}" ${vet}>${tekst}</text>` : '') +
-      `<circle class="knop" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/><text class="nr" x="${f1(x)}" y="${f1(y)}" text-anchor="middle" ${vet}>${n}</text></g>`;
   }
 
   /* De taart in doorsnede, in een vlak van 200 bij 130. k is het aantal beeldpunten per tekeneenheid.

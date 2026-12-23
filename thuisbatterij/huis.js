@@ -6,7 +6,7 @@
   const pad = (d, vul = 'none', dik = 2, lijn = INKT) => `<path d="${d}" fill="${vul}" stroke="${lijn}" stroke-width="${dik}" stroke-linejoin="round" stroke-linecap="round"/>`;
   const vak = (x, y, b, h, vul, dik = 2, r = 0, lijn = INKT) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${r}" fill="${vul}" stroke="${lijn}" stroke-width="${dik}"/>`;
   const rond = (x, y, r, vul, dik = 2, lijn = INKT) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${vul}" stroke="${lijn}" stroke-width="${dik}"/>`;
-  const reeks = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const { bordje, reeks } = window.Helder;
   const kist = (x, y, b, h, d, [voor, boven, zij], dik = 2, lijn = INKT, r = 0) =>
     pad(`M${x} ${y}l${d * 0.7} ${-d * 0.45}h${b}l${-d * 0.7} ${d * 0.45}Z`, boven, dik, lijn) + pad(`M${x + b} ${y}l${d * 0.7} ${-d * 0.45}v${h}l${-d * 0.7} ${d * 0.45}Z`, zij, dik, lijn) + vak(x, y, b, h, voor, dik, r, lijn);
 
@@ -78,19 +78,6 @@
     } else s += [[0.05, 60], [0.15, 34], [0.2, 110], [0.62, 40], [0.72, 90], [0.93, 150]].map(([a, y], i) => `<circle cx="${a * b}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="#fff"/>`).join('') + `<path d="M${b * 0.86} 50a32 32 0 1 0 28 47a27 27 0 1 1 -28 -47Z" fill="#fff3bf"/>`;
     if (grijs) s += [[0.05, 90], [0.3, 56], [0.68, 80], [0.86, 150]].map(([a, y]) => `<g fill="#fff"><circle cx="${a * b}" cy="${y}" r="24"/><circle cx="${a * b + 32}" cy="${y - 12}" r="31"/><circle cx="${a * b + 66}" cy="${y}" r="24"/><rect x="${a * b}" y="${y}" width="66" height="24"/></g>`).join('');
     return s + `<path d="M0 ${GROND}V424Q${b * 0.2} 386 ${b * 0.42} 420T${b * 0.8} 408T${b} 418V${GROND}Z" fill="${d > 0 ? '#b5e29a' : '#7db59a'}"/>`;
-  }
-
-  // breedte van een tekst bij lettergrootte 1, zodat het strookje eromheen past
-  const meter = document.createElement('canvas').getContext('2d');
-  const wijd = (t, vet) => { meter.font = `${vet} 100px Inter, system-ui, sans-serif`; return meter.measureText(t).width / 100; };
-  /* Een label met cijfer, naam en getal. Op een telefoon valt de naam weg; die staat onder de tekening. */
-  function bordje({ x, y, n, naam, tekst, naar, maat, aan, links }) {
-    const r = maat * 0.95, wn = naam ? wijd(naam, 400) * maat : 0, wt = tekst ? wijd(tekst, 600) * maat : 0, b = wn + wt + (naam && tekst ? maat * 0.5 : 0);
-    const l = links ? x - r - b - maat * 0.9 : x - r, tx = links ? l + maat * 0.6 : x + r + maat * 0.35;
-    return `<g class="bordje${aan ? ' aan' : ''}" data-cijfer="${n}">` + (naar ? `<path class="lijntje" d="M${x} ${y}L${naar[0]} ${naar[1]}"/><circle cx="${naar[0]}" cy="${naar[1]}" r="4.500" fill="${INKT}"/>` : '') +
-      `<rect class="strook" x="${l}" y="${y - r}" width="${b ? 2 * r + b + maat * 0.9 : 2 * r}" height="${2 * r}" rx="${r}"/>` +
-      (naam ? `<text x="${tx}" y="${y}" dy=".35em" style="font-size:${maat}px">${naam}</text>` : '') + (tekst ? `<text class="waarde" x="${tx + (naam ? wn + maat * 0.5 : 0)}" y="${y}" dy=".35em" style="font-size:${maat}px">${tekst}</text>` : '') +
-      `<circle class="knop" cx="${x}" cy="${y}" r="${r}"/><text class="nr" x="${x}" y="${y}" dy=".35em" text-anchor="middle" style="font-size:${maat}px">${n}</text></g>`;
   }
 
   const stroom = (d, soort, kracht) => kracht < 0.03 ? '' : `<path class="baan" d="${d}"/><path class="stroom ${soort}" d="${d}" style="--dik:${(6 + Math.min(kracht, 3) * 2).toFixed(1)}"/>`;

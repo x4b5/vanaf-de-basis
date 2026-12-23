@@ -40,6 +40,7 @@
     svg.addEventListener('click', e => { const g = e.target.closest('[data-cijfer], [data-deel]'); if (g) kies(Number(g.dataset.cijfer || g.dataset.deel)); });
     kies(1);
     new ResizeObserver(() => teken(svg, gekozen)).observe(svg);
+    window.addEventListener('resize', () => teken(svg, gekozen));
   }
 
   /* 1. Versies bewaren en terughalen */
@@ -137,7 +138,9 @@
   });
   $('t-taart').addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) kiesDeel(Number(g.dataset.cijfer)); });
   tekenTijd();
-  new ResizeObserver(() => oven($('t-taart'), kijk === null ? nu : versies[kijk], gekozen)).observe($('t-taart'));
+  const tekenOven = () => oven($('t-taart'), kijk === null ? nu : versies[kijk], gekozen);
+  new ResizeObserver(tekenOven).observe($('t-taart'));
+  window.addEventListener('resize', tekenOven);
 
   /* 2. Waar staat je werk? Per plek het aantal commits; jij is null als de laptop stuk is */
   const VOL = 6;
