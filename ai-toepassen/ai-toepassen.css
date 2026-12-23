@@ -43,22 +43,23 @@ input[type=text]::placeholder { color: var(--zacht); font-style: italic; opacity
 #doorsnede #d-lamp.alarm { --lamp: #ff1f4b; }
 @keyframes knik { to { transform: translateY(6px); } }
 #stap { min-height: 2.2em; color: var(--inkt); font-weight: 600; font-size: 1.125rem; }
-.schakelaars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.schakelaars label { justify-content: start; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; border-left: 12px solid var(--hulp); background: var(--papier); cursor: pointer; line-height: 1.35; font-size: 1rem; }
-.schakelaars label:has(:checked) { box-shadow: var(--val); }
-.schakelaars label b { display: block; font: 700 1.125rem/1.25 var(--titel); }
-.schakelaars label i { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--inkt); color: var(--papier); font: 600 1rem/1 var(--tekst); }
-.schakelaars :checked + i { background: var(--fel); color: var(--ti); }
-#werk { margin-top: 18px; }
-.resultaat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; margin-top: 24px; align-items: start; }
-.brief { min-height: 13rem; padding: 24px 28px; background: var(--papier); border-radius: 6px; box-shadow: var(--val); display: flex; flex-direction: column; gap: 10px; }
-.brief h3 { margin-top: 6px; }
-.brief .leeg { margin: auto; text-align: center; max-width: 30ch; color: var(--zacht); }
+/* links de kamer, rechts wat hij inlevert en wat je hem kunt geven */
+.werkplek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
+#kamer { scroll-margin-top: 8px; }
+.vast, .deel { cursor: pointer; } .vast:hover, .deel:hover { filter: brightness(1.05); }
+.resultaat { display: grid; gap: 10px; min-width: 0; }
+.brief { display: flex; flex-direction: column; gap: 10px; min-height: 24.5rem; padding: 26px 30px; background: var(--papier); border-radius: 6px; box-shadow: var(--val); scroll-margin-top: 12px; }
+.brief h3 { margin-top: 4px; }
+.brief .leeg { margin: auto; text-align: center; color: var(--zacht); }
 .brief table { border-collapse: collapse; } .brief table td { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--lijn); }
-.uitslag { font: 500 1.75rem/1.2 var(--titel); }
+.brief .fout { cursor: pointer; padding: 2px 0; } .brief .fout:hover, .brief .gewezen { background: var(--fel); color: var(--ti); box-shadow: 0 0 0 4px var(--fel); border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.waarom { min-height: 4.8em; }
+.schakelaars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.schakelaars label { justify-content: start; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 12px; border-left: 12px solid var(--hulp); background: var(--papier); cursor: pointer; line-height: 1.3; font-size: .9375rem; }
+.schakelaars label:has(:checked) { box-shadow: var(--val); }
+.schakelaars label b { display: block; font: 700 1.0625rem/1.25 var(--titel); }
+.uitslag { margin-top: 10px; font: 700 1.5rem/1.2 var(--titel); }
 .fouten { margin-top: 10px; }
-.pogingen { list-style: none; margin-top: 16px; padding: 0; }
-.pogingen li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--lijn); }
 
 /* ---------- proefjes ---------- */
 /* een proefje is een map op het bureau, met een tab in de kleur van het hulpmiddel */
@@ -82,13 +83,6 @@ main > section > .tabel, main > section > .twee, main > section > .maten, main >
 .vragenlijst b { text-align: right; }
 .vragenlijst small { display: block; color: var(--zacht); font-size: 1rem; }
 .vragenlijst .mis b { text-decoration: underline wavy var(--foutlijn) 1.5px; text-underline-offset: 4px; }
-.teller { color: var(--zacht); }
-.situatie { font: 500 1.4375rem/1.35 var(--titel); min-height: 2.8em; margin-bottom: 10px; } .situatie:focus { outline: none; }
-.lab .keuzes .goed { background: #35bd79; border-color: #35bd79; color: #28164a; }
-.keuzes .goed::before { content: "✓ "; }
-.keuzes .mis { color: var(--zacht); border-color: var(--lijn); text-decoration: line-through; }
-.lab .uitkomst { margin-top: 6px; }
-#k-tekst { min-height: 4.5em; }
 
 /* ---------- Claude uit elkaar ---------- */
 .ontleed { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 24px 64px; align-items: start; max-width: none !important; }
@@ -203,31 +197,22 @@ main > section > .plaat { max-width: none; margin-top: 24px; }
 .pagina li button { align-self: center; min-height: 44px; background: var(--accent); border-color: var(--accent); color: var(--op-accent); }
 .meter { height: 16px; margin: 10px 18px 0; border-radius: 8px; overflow: hidden; background: var(--papier-diep); } .meter i { display: block; height: 100%; background: var(--artifact); transition: width .3s; }
 
-/* ---------- toestemming, controle, gilde ---------- */
+/* ---------- toestemming, controle ---------- */
 .modus-zin { font: 500 1.4375rem/1.3 var(--titel); margin-top: 10px; min-height: 2.6em; }
 main .trap { counter-reset: trap; list-style: none; padding: 0; gap: 0; }
 .trap li { counter-increment: trap; position: relative; padding: 14px 0 14px 58px; border-top: 1px solid var(--lijn); }
 .trap li::before { content: counter(trap); position: absolute; left: 0; top: 14px; font: 500 2.375rem/1 var(--titel); color: var(--accent); }
 .trap b { display: block; font: 700 1.1875rem/1.3 var(--titel); }
-.gilde { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; }
-.trede { --hulp: var(--sub); padding: 18px 18px 14px; border-radius: 14px 14px 0 0; border-top: 14px solid var(--hulp); background: var(--papier-diep); }
-.trede:nth-child(2) { --hulp: var(--artifact); padding-bottom: 60px; } .trede:nth-child(3) { --hulp: var(--claude); padding-bottom: 106px; }
-.trede .stukjes label { align-items: start; }
-.trede.af h3::after { content: " ✓"; }
 
-@media (max-width: 1000px) {
-  .schakelaars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gilde { grid-template-columns: minmax(0, 1fr); } .trede:nth-child(n) { padding-bottom: 14px; margin: 0; }
-}
 @media (max-width: 860px) {
   main > section > .lab { grid-column: 1; }
-  .ontleed, .resultaat { grid-template-columns: minmax(0, 1fr); }
+  .ontleed { grid-template-columns: minmax(0, 1fr); }
   .lade { position: static; padding-top: 0; } .term { min-height: 0; }
 }
 @media (max-width: 700px) {
   .vraag { font-size: 1.4375rem; min-height: 2.5em; }
   main > section > .lab, main > .breed > .lab { padding: 22px 16px 18px; margin-inline: -8px; }
-  .schakelaars, .mdlab, .twee, main .lus { grid-template-columns: minmax(0, 1fr); } .schakelaars { gap: 8px; }
+  .mdlab, .twee, main .lus { grid-template-columns: minmax(0, 1fr); }
   .maten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stippen { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; }
   .hulpen { gap: 10px; } .bureau i { width: 8px; height: 11px; }
@@ -239,5 +224,12 @@ main .trap { counter-reset: trap; list-style: none; padding: 0; gap: 0; }
 
 main > section > details { margin-top: 20px !important; }
 .foto img { border-radius: 6px; box-shadow: var(--val); }
-main > section > h2::before, main > section > .kant > h2::before { content: ""; display: block; width: 64px; height: 12px; margin-bottom: 14px; border-radius: 6px; background: var(--hulp); }
+/* de verklaring bij de kamer: elk cijfer opent zijn onderdeel, de rest blijft dicht */
+.wijzer { margin-top: 36px; padding: 22px 26px; border-radius: 18px; background: var(--papier-diep); display: grid; gap: 12px; }
+.wijzer p:first-child { font-weight: 600; }
+main > .onderdeel { margin-top: 40px; border-top: 0; padding-top: 0; scroll-margin-top: 20px; }
+h2 .nr { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 50%; background: var(--hulp); color: var(--ti); font: 700 1.5rem/1 var(--titel); }
+.terugkamer { font-weight: 600; }
+@media (max-width: 860px) { .werkplek { grid-template-columns: minmax(0, 1fr); } #kamer { width: 100%; max-width: 560px; margin-inline: auto; } .brief { min-height: 0; } }
+@media (max-width: 420px) { .schakelaars { gap: 8px; } .schakelaars label { padding: 8px; gap: 9px; border-left-width: 9px; font-size: .875rem; } }
 .klussen button { background: var(--papier); } .klussen [aria-pressed=true] { background: var(--inkt); color: var(--papier); }

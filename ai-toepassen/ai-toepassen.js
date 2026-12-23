@@ -1,4 +1,5 @@
-/* De werkplek in de kop met vier klussen, de proefjes bij skills, hooks en subagents en de keuzeoefening. Alles rekent in de browser, er draait geen AI mee. */
+/* De route van deze pagina: fouten in de brief aanwijzen, Claude iets geven, en onderdelen van de kamer openmaken.
+   Daarna de proefjes bij skills, hooks en subagents. Alles rekent in de browser, er draait geen AI mee. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -7,19 +8,18 @@
 
   /* ---------- de werkplek ---------- */
   const HULP = ['regels', 'koppeling', 'skill', 'sub', 'hook', 'artifact']; // in de volgorde van de cijfers
-  const NAAM = { regels: 'CLAUDE.md', koppeling: 'MCP', skill: 'skill', sub: 'subagent', hook: 'hook', artifact: 'artifact' };
+  const NAAM = { regels: 'CLAUDE.md', koppeling: 'MCP', skill: 'Een skill', sub: 'Een subagent', hook: 'Een hook', artifact: 'Een artifact' };
   const stil = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const smal = matchMedia('(max-width: 700px)');
-  let vloer; // waar alles ligt: op een telefoon is de kamer anders ingedeeld
-  const tekenGebouw = () => { vloer = window.Tekening.werkplek($('doorsnede'), smal.matches); };
+  let vloer; // waar alles in de kamer ligt
+  const tekenGebouw = () => { vloer = window.Tekening.werkplek($('doorsnede')); };
 
   const stapel = (id, n, waar) => { $(id).innerHTML = window.Tekening.rommel(n, vloer[waar]); };
   const stand = () => Object.fromEntries(HULP.map(h => [h, $('z-' + h).checked]));
 
   function zetGebouw() {
     const aan = stand();
-    HULP.forEach(h => { $('d-' + h).classList.toggle('uit', !aan[h]); $('d-n-' + h).classList.toggle('aan', aan[h]); });
+    HULP.forEach(h => $('d-' + h).classList.toggle('uit', !aan[h]));
   }
   function alarm(aan) { $('d-lamp').classList.toggle('alarm', aan); $('d-alarm').toggleAttribute('hidden', !aan); }
   function ruimOp() {
@@ -58,32 +58,42 @@
     },
     gedicht: { vraag: '"Schrijf vier regels voor het afscheid van trainer Joop."', mails: 0, nodig: {} }
   };
-  let klus = 'brief', pogingen = [], loop = 0, snel = null;
+  let klus = 'brief', loop = 0, snel = null;
+  let vorige = [], laatste = null, gewezen = null; // fouten van de vorige keer, wat je net gaf of weghaalde, en welke fout je aanwees
+  // wat een hulpmiddel doet, voor als het hier niets oplost
+  const DOET = {
+    regels: 'CLAUDE.md is voor afspraken die altijd gelden, zoals de toon of een naam.',
+    koppeling: 'MCP geeft Claude toegang tot iets waar hij nu niet bij kan.',
+    skill: 'Een skill is een draaiboek voor een klus die steeds terugkomt.',
+    sub: 'Een subagent neemt een berg leeswerk over en geeft een samenvatting terug.',
+    hook: 'Een hook controleert op een vast moment, of Claude eraan denkt of niet.',
+    artifact: 'Een artifact is een eigen pagina voor werk dat je wilt delen of bijwerken.'
+  };
 
   function uitvoer(aan) {
-    const fout = t => '<span class="fout">' + t + '</span>', p = t => '<p>' + t + '</p>';
+    const fout = (t, h) => '<span class="fout" role="button" tabindex="0" data-fout="' + h + '">' + t + '</span>', p = t => '<p>' + t + '</p>';
     if (klus === 'gedicht') return p('Vijftien jaar langs de lijn, in weer en wind,<br>een schouder voor elk hinkend kind.<br>Nu hangt je fluitje aan de haak.<br>Dag Joop. Kom kijken, en kom vaak.');
     if (klus === 'ouders') {
-      if (!aan.koppeling) return p(fout('De meeste ouders zijn waarschijnlijk tevreden.')) + p('Plak de mails hier, dan kijk ik preciezer.');
+      if (!aan.koppeling) return p(fout('De meeste ouders zijn waarschijnlijk tevreden.', 'koppeling')) + p('Plak de mails hier, dan kijk ik preciezer.');
       return aan.sub ? '<h3>60 mails gelezen</h3>' + p('38 ouders willen eerder beginnen.<br>15 vinden de tijden goed.<br>7 willen juist later.')
-        : '<h3>60 mails gelezen</h3>' + p(fout('Ongeveer de helft wil eerder beginnen.') + '<br>De rest vindt het goed.');
+        : '<h3>60 mails gelezen</h3>' + p(fout('Ongeveer de helft wil eerder beginnen.', 'sub') + '<br>De rest vindt het goed.');
     }
     if (klus === 'rooster') {
-      const wie = aan.koppeling ? ['Ans', 'Mo', 'Bea', 'Joris'] : ['', '', '', ''].map(() => fout('nog niemand'));
+      const wie = aan.koppeling ? ['Ans', 'Mo', 'Bea', 'Joris'] : ['', '', '', ''].map(() => fout('nog niemand', 'koppeling'));
       const tijd = ['9 tot 11 uur', '11 tot 13 uur', '13 tot 15 uur', '15 tot 17 uur'];
       return aan.artifact ? '<h3>Kantine, zaterdag</h3><table>' + tijd.map((t, i) => '<tr><td>' + t + '</td><td>' + wie[i] + '</td></tr>').join('') + '</table>' + p('Eigen pagina, klaar om te delen.')
-        : p(fout('Kantine zaterdag: ') + tijd.map((t, i) => t + ' ' + wie[i]).join(', ') + '.');
+        : p(fout('Kantine zaterdag:', 'artifact') + ' ' + tijd.map((t, i) => t + ' ' + wie[i]).join(', ') + '.');
     }
     const uitslag = 'De meisjes onder 13 wonnen met 4‑1.';
-    const kantine = 'Zaterdag zoeken we twee mensen voor de kantine. ' + (aan.hook ? 'Geef je op bij het bestuur.' : 'Bel Karin: ' + fout('06-00 00 00 00') + '.');
+    const kantine = 'Zaterdag zoeken we twee mensen voor de kantine. ' + (aan.hook ? 'Geef je op bij het bestuur.' : 'Bel Karin: ' + fout('06-00 00 00 00', 'hook') + '.');
     const agenda = aan.sub ? 'Dinsdag 12 januari is de ledenvergadering.' : '';
-    const gat = fout('[plak hier de berichten]');
-    let t = p(aan.regels ? 'Hoi allemaal,' : fout('Geachte leden,'));
+    const gat = fout('[plak hier de berichten]', 'koppeling');
+    let t = p(aan.regels ? 'Hoi allemaal,' : fout('Geachte leden,', 'regels'));
     if (aan.skill) {
-      const inhoud = aan.koppeling ? [uitslag, kantine, agenda || fout('Geen berichten.')] : [gat, gat, gat];
+      const inhoud = aan.koppeling ? [uitslag, kantine, agenda || fout('Geen berichten.', 'sub')] : [gat, gat, gat];
       t += ['Dit weekend', 'Hulp gevraagd', 'Agenda'].map((k, i) => '<h3>' + k + '</h3>' + p(inhoud[i])).join('');
-    } else t += p(aan.koppeling ? [kantine, agenda, fout('O ja, verder was het een mooie week.'), uitslag].filter(Boolean).join(' ') : 'Het was weer een mooie week. ' + gat);
-    return t + p(aan.regels ? 'Groetjes,<br>SV De Linde' : fout('Hoogachtend,<br>het bestuur'));
+    } else t += p(aan.koppeling ? [kantine, agenda, fout('O ja, het was een mooie week.', 'skill'), uitslag, aan.sub ? '' : fout('Verder zat er niets in de mail.', 'sub')].filter(Boolean).join(' ') : fout('Het was weer een mooie week. Van alles gebeurd.', 'skill') + ' ' + gat);
+    return t + p(aan.regels ? 'Groetjes,<br>SV De Linde' : fout('Hoogachtend,<br>het bestuur', 'regels'));
   }
 
   /* ---------- de klus laten lopen ---------- */
@@ -126,9 +136,10 @@
     const doorlopend = new Set();
     snel = () => { haast = true; doorlopend.forEach(a => a.finish()); };
     ruimOp();
-    $('brief').innerHTML = '<p class="leeg">Claude is bezig.</p>'; $('uitslag').textContent = ''; $('fouten').innerHTML = '';
-    $('werk').textContent = 'Meteen naar het einde';
-    if ($('doorsnede').getBoundingClientRect().top < 0) $('doorsnede').scrollIntoView({ block: 'start', behavior: haast ? 'auto' : 'smooth' }); // telefoon: de knop staat onder de tekening
+    $('brief').innerHTML = '<p class="leeg">Claude is bezig.</p>'; $('uitslag').textContent = $('waarom').innerHTML = '';
+    $('werk').hidden = false;
+    const onderElkaar = $('brief').getBoundingClientRect().top > $('kamer').getBoundingClientRect().bottom - 40; // telefoon: eerst naar de kamer kijken, straks terug naar de brief
+    if (onderElkaar) $('kamer').scrollIntoView({ block: 'start', behavior: haast ? 'auto' : 'smooth' });
     const wacht = async a => { doorlopend.add(a); if (haast) a.finish(); await a.finished.catch(() => {}); doorlopend.delete(a); };
     for (const [zin, d] of stappen(aan)) {
       if (ik !== loop) return;
@@ -148,49 +159,93 @@
     }
     snel = null;
     klaar(aan);
+    if (onderElkaar) $('brief').scrollIntoView({ block: 'start', behavior: stil.matches ? 'auto' : 'smooth' });
   }
 
+  const lijstje = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
   function klaar(aan) {
     const nodig = KLUS[klus].nodig;
     const fouten = Object.keys(nodig).filter(h => !aan[h]
       && !(klus === 'brief' && !aan.koppeling && (h === 'sub' || h === 'hook')) // zonder mails valt er niets te missen of te lekken
       && !(klus === 'ouders' && !aan.koppeling && h === 'sub'));
-    const over = HULP.filter(h => aan[h] && !(h in nodig));
+    const over = HULP.filter(h => aan[h] && !(h in nodig)), nieuw = fouten.filter(h => !vorige.includes(h));
     $('d-vel').setAttribute('hidden', '');
+    $('werk').hidden = true;
     $('brief').innerHTML = uitvoer(aan);
-    $('uitslag').textContent = fouten.length ? (fouten.length === 1 ? 'Eén fout.' : fouten.length + ' fouten.') + ' Probeer het nog eens.'
-      : over.length ? 'Foutloos, maar het kan met minder.' : 'Foutloos, en met niets te veel.';
-    $('fouten').innerHTML = fouten.map(h => '<li>' + nodig[h] + '</li>').join('')
-      + (!fouten.length && over.length ? '<li>Niet nodig voor deze klus: ' + over.map(h => NAAM[h]).join(', ') + '.</li>' : '');
-    $('stap').textContent = fouten.length ? 'Kijk wat er misging, zet iets anders aan en laat hem opnieuw werken.' : 'Probeer ook eens een andere klus. Heeft die dezelfde hulpmiddelen nodig?';
-    $('werk').textContent = 'Laat Claude werken';
-    pogingen.push({ met: HULP.filter(h => aan[h]).map(h => HULP.indexOf(h) + 1).join(' ') || 'geen', n: fouten.length });
-    $('pogingen').innerHTML = pogingen.slice(-5).map((q, i) => '<li><span>Poging ' + (Math.max(0, pogingen.length - 5) + i + 1) + ', met ' + q.met + '</span><b>' + (q.n === 1 ? '1 fout' : q.n ? q.n + ' fouten' : 'foutloos') + '</b></li>').join('');
+    $('uitslag').textContent = fouten.length ? (fouten.length === 1 ? 'Nog één ding mis.' : 'Nog ' + fouten.length + ' dingen mis.')
+      : over.length ? 'Dit klopt, maar het kan met minder.' : 'Dit klopt, met niets te veel.';
+    let zin = '';
+    if (laatste) {
+      const [h, gegeven] = laatste;
+      zin = !gegeven ? (nieuw.length ? 'Zonder kan hij niet. ' + nodig[nieuw[0]] : 'Je haalde iets weg, en hij mist het niet.')
+        : !(h in nodig) ? NAAM[h] + ' verandert hier niets. ' + DOET[h]
+        : vorige.includes(h) ? NAAM[h] + ' helpt.' + (nieuw.length ? ' Maar nu gaat er iets mis wat eerst niet kon.' : '')
+        : fouten.length ? NAAM[h] + ' heeft nu nog niets te doen. ' + DOET[h] : '';
+    }
+    zin += fouten.length ? ' Klik in de tekst aan wat er niet deugt.'
+      : over.length ? ' Niet nodig voor deze klus: ' + lijstje(over.map(h => h === 'regels' || h === 'koppeling' ? NAAM[h] : NAAM[h].toLowerCase())) + '.'
+      : klus === 'brief' ? ' Hij is ingewerkt voor de weekbrief. Geef hem nu een andere klus. Heeft hij dan hetzelfde nodig?' : klus === 'gedicht' ? ' Eenmalig werk heeft geen inrichting nodig. Gewoon vragen is genoeg.' : '';
+    $('waarom').textContent = zin.trim();
+    $('stap').textContent = 'Klik in de kamer op wat je wilt openmaken.' + (HULP.every(h => aan[h]) ? '' : ' Stippellijnen zijn plekken die nog leeg zijn.');
+    vorige = fouten; laatste = null; gewezen = null;
   }
+  function wijsAan(el) {
+    gewezen = el.dataset.fout;
+    document.querySelectorAll('.fout').forEach(f => f.classList.toggle('gewezen', f.dataset.fout === gewezen));
+    $('waarom').textContent = KLUS[klus].nodig[gewezen] + ' Wat geef je hem?';
+  }
+  $('brief').addEventListener('click', e => { const f = e.target.closest('[data-fout]'); if (f) wijsAan(f); });
+  $('brief').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.fout) { e.preventDefault(); wijsAan(e.target); } });
 
-  function wis(zin) { // stop een lopende klus en maak de tafel leeg
+  function wis() { // stop een lopende klus en maak de kamer leeg
     loop++; snel = null;
     $('d-vel').getAnimations().forEach(a => a.cancel());
     ruimOp(); zetGebouw();
-    $('stap').textContent = zin;
-    $('werk').textContent = 'Laat Claude werken';
-    $('uitslag').textContent = ''; $('fouten').innerHTML = '';
-    $('brief').innerHTML = '<p class="leeg">Hier komt het resultaat. Laat Claude eerst werken.</p>';
   }
   function kiesKlus(k) {
-    klus = k; pogingen = []; $('pogingen').innerHTML = '';
+    klus = k; vorige = []; laatste = null;
     document.querySelectorAll('[data-klus]').forEach(b => { b.ariaPressed = String(b.dataset.klus === k); });
     $('vraag').textContent = KLUS[k].vraag;
-    wis('Stippellijnen zijn onderdelen die nog uit staan.');
+    wis();
   }
-  document.querySelectorAll('[data-klus]').forEach(b => b.addEventListener('click', () => kiesKlus(b.dataset.klus)));
-  HULP.forEach(h => $('z-' + h).addEventListener('change', () => wis('Klaar om te werken.')));
+  document.querySelectorAll('[data-klus]').forEach(b => b.addEventListener('click', () => { kiesKlus(b.dataset.klus); werk(); }));
+  HULP.forEach((h, i) => $('z-' + h).addEventListener('change', e => {
+    laatste = [h, e.target.checked];
+    wis(); werk();
+    if (e.target.checked) maakOpen(DELEN[i][0]); // de uitleg ligt alvast klaar onder de kamer
+  }));
   $('werk').addEventListener('click', werk);
-  $('doorsnede').addEventListener('click', e => { // het cijfer in de tekening is dezelfde schakelaar
+
+  /* ---------- de onderdelen van de kamer ---------- */
+  // [id van de uitleg, naam], in de volgorde van de cijfers in de tekening
+  const DELEN = [['regels', 'CLAUDE.md'], ['koppelingen', 'MCP'], ['skills', 'Skill'], ['subagents', 'Subagent'], ['hooks', 'Hook'], ['artifacts', 'Artifact'], ['model', 'Claude zelf'], ['prompt', 'Jouw opdracht'], ['context', 'Het bureau'], ['toestemming', 'De deur'], ['controle', 'Het nakijken']];
+  let open = '';
+  $('wijzer').innerHTML = DELEN.map(([id, naam], i) => `<button type="button" data-cijfer="${i + 1}"><b>${i + 1}</b>${naam}</button>`).join('');
+  function maakOpen(id) {
+    open = id;
+    DELEN.forEach(([d], i) => {
+      $(d).hidden = d !== id;
+      $('wijzer').children[i].setAttribute('aria-pressed', String(d === id));
+    });
+    toonOpen();
+    document.dispatchEvent(new Event('onderdeel'));
+  }
+  const toonOpen = () => document.querySelectorAll('#doorsnede .bordje').forEach(b => b.classList.toggle('aan', DELEN[b.dataset.cijfer - 1][0] === open));
+  // een adres als #hooks opent dat onderdeel, ook als het van een andere pagina komt
+  function volgAdres() {
+    const doel = location.hash && $(decodeURIComponent(location.hash.slice(1))), deel = doel && doel.closest('.onderdeel');
+    if (deel) { maakOpen(deel.id); doel.scrollIntoView(); }
+  }
+  function ga(id) { if (location.hash === '#' + id) volgAdres(); else location.hash = id; }
+  addEventListener('hashchange', volgAdres);
+  ['doorsnede', 'wijzer'].forEach(id => $(id).addEventListener('click', e => {
     const c = e.target.closest('[data-cijfer]');
-    if (c) $('z-' + HULP[c.dataset.cijfer - 1]).click();
+    if (c) ga(DELEN[c.dataset.cijfer - 1][0]);
+  }));
+  document.addEventListener('click', e => { // een link naar het onderdeel waar je al was
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.hash === location.hash) volgAdres();
   });
-  smal.addEventListener('change', () => { tekenGebouw(); wis('Klaar om te werken.'); });
 
   /* ---------- skills: de rug van de map ---------- */
   // pakt: met welk stukje de AI de map kiest; hoort: of dat ook de bedoeling is
@@ -290,63 +345,6 @@
   }
   ['mails', 'hulpen'].forEach(id => $(id).addEventListener('input', subagents));
 
-  /* ---------- kies het hulpmiddel ---------- */
-  const KEUZES = { regels: 'CLAUDE.md', skill: 'Skill', hook: 'Hook', sub: 'Subagent', koppeling: 'MCP', artifact: 'Artifact', niets: 'Gewoon vragen' };
-  // wat je leest als je dit kiest terwijl iets anders beter past
-  const WAAROM_NIET = {
-    regels: 'CLAUDE.md ligt bij elk gesprek op het bureau, en wat erin staat is een verzoek. Past dat hier?',
-    skill: 'Een skill is een draaiboek voor werk dat terugkomt. Claude moet hem zelf pakken en volgen. Past dat hier?',
-    hook: 'Een hook start vanzelf op een vast moment en is bedoeld voor een vaste controle of handeling. Is dat hier nodig?',
-    sub: 'Een subagent neemt een grote zijklus over en geeft een samenvatting. Is dat hier het probleem?',
-    koppeling: 'MCP geeft toegang tot een dienst. Kan Claude hier ergens niet bij?',
-    artifact: 'Een artifact is een eigen pagina voor werk dat je wilt bewaren, delen of bijwerken. Gaat het hier om het resultaat?',
-    niets: 'Dat kan, maar dan doe je het volgende keer weer. Of je hoopt dat het goed gaat.'
-  };
-  const SITUATIES = [
-    { s: 'Je typt elke maandag dezelfde uitleg over hoe een weekverslag eruit moet zien.', g: 'skill', u: 'Een werkwijze die je steeds herhaalt, schrijf je één keer op. Claude pakt hem als je om het weekverslag vraagt.' },
-    { s: 'Claude mag nooit bestanden wissen in de map Boekhouding. Echt nooit.', g: 'hook', u: 'Bij "nooit" is een verzoek te zwak. Een hook houdt het wissen tegen voordat het gebeurt. Nog beter is het als je Claude ook geen rechten op die map geeft.' },
-    { s: 'Claude schrijft jullie bedrijfsnaam steeds verkeerd, in elk soort tekst.', g: 'regels', u: 'Dit geldt altijd en is in één zin gezegd. Precies goed voor het briefje boven het bureau.' },
-    { s: 'Je wilt weten welke van 200 klantreacties over de levertijd gaan. Daarna wil je in hetzelfde gesprek verder met een plan.', g: 'sub', u: 'De hulp leest alle 200 reacties. Jij houdt een kort lijstje over en een leeg bureau voor het plan.' },
-    { s: 'Je kopieert elke ochtend je afspraken uit je agenda naar de chat.', g: 'koppeling', u: 'Met MCP leest Claude je agenda zelf. Alleen leesrechten is hier genoeg.' },
-    { s: 'Je collega\'s moeten de stand van een actie kunnen openen, en die verandert elke dag.', g: 'artifact', u: 'Eén pagina met een eigen adres, die Claude bijwerkt. Niemand hoeft in jouw gesprek te zoeken.' },
-    { s: 'Je wilt één keer een gedicht voor het afscheid van een collega.', g: 'niets', u: 'Eenmalig werk heeft geen inrichting nodig. Vraag het gewoon.' },
-    { s: 'Na elke wijziging in een document moet er een reservekopie komen. Daar hoeft niemand over na te denken.', g: 'hook', u: 'Een vast moment, een vaste handeling, geen denkwerk. Een hook doet dat elke keer.' }
-  ];
-  let nr = 0, eersteKeer = 0, geprobeerd = false;
-
-  function toonSituatie() {
-    const klaar = nr >= SITUATIES.length;
-    geprobeerd = false;
-    $('k-teller').textContent = klaar ? 'Klaar' : 'Situatie ' + (nr + 1) + ' van ' + SITUATIES.length;
-    $('k-situatie').textContent = klaar
-      ? 'Je had er ' + eersteKeer + ' van de ' + SITUATIES.length + ' in één keer goed.'
-      : SITUATIES[nr].s;
-    $('k-tekst').textContent = klaar ? 'Kijk nu eens naar je eigen werk. Welke uitleg heb jij deze maand twee keer gegeven?' : '';
-    $('k-keuzes').innerHTML = klaar ? '' : Object.keys(KEUZES).map(k => '<button type="button" data-k="' + k + '">' + KEUZES[k] + '</button>').join('');
-    $('k-verder').hidden = !klaar;
-    $('k-verder').textContent = klaar ? 'Opnieuw' : 'Volgende';
-  }
-  $('k-keuzes').addEventListener('click', e => {
-    const knop = e.target.closest('button');
-    if (!knop || !$('k-verder').hidden) return;
-    const k = knop.dataset.k, hier = SITUATIES[nr];
-    if (k === hier.g) {
-      knop.className = 'goed';
-      if (!geprobeerd) eersteKeer++;
-      $('k-tekst').textContent = 'Klopt: ' + KEUZES[k] + '. ' + hier.u;
-      $('k-verder').hidden = false;
-    } else {
-      knop.className = 'mis';
-      geprobeerd = true;
-      $('k-tekst').textContent = 'Er past iets beter. ' + WAAROM_NIET[k];
-    }
-  });
-  $('k-verder').addEventListener('click', () => {
-    if (nr >= SITUATIES.length) { nr = 0; eersteKeer = 0; } else nr++;
-    toonSituatie();
-    $('k-situatie').focus();
-  });
-
   /* ---------- kopiëren ---------- */
   $('kopieer').addEventListener('click', async () => {
     try {
@@ -358,5 +356,14 @@
     }
   });
 
-  tekenGebouw(); kiesKlus('brief'); gooi(); rug(); skills(); hooks(); smokkel(); subagents(); toonSituatie();
+  let breed = innerWidth;
+  addEventListener('resize', () => { // de cijfers groeien mee; een lopende klus begint niet opnieuw, maar is meteen klaar
+    if (innerWidth === breed) return;
+    breed = innerWidth;
+    const bezig = snel; tekenGebouw(); wis(); toonOpen();
+    if (bezig) klaar(stand());
+  });
+  document.addEventListener('onderdeel', smokkel); // een dicht onderdeel heeft geen breedte
+
+  tekenGebouw(); kiesKlus('brief'); klaar(stand()); maakOpen('model'); volgAdres(); gooi(); rug(); skills(); hooks(); smokkel(); subagents();
 })();
