@@ -4,133 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De kortste dag vanaf de basis</title>
-<meta name="description" content="Waarom wordt het 's avonds al vóór de kortste dag langer licht, en 's ochtends pas erna? Je ziet het in grafieken waar je zelf doorheen schuift.">
+<meta name="description" content="Schuif dag voor dag door een heel jaar licht. Bij de kortste dag, de langste dag en het verzetten van de klok lees je wat er dan gebeurt.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=1">
-<link rel="stylesheet" href="kortste-dag.css?v=4">
+<link rel="stylesheet" href="kortste-dag.css?v=5">
 </head>
 <body>
-<header class="kop">
-  <div class="kolom">
+<header class="toneel">
+  <svg id="toneel" role="img" aria-label="Een landschap met de baan die de zon op de gekozen dag langs de hemel aflegt."></svg>
+  <div class="opschrift">
     <a class="terug" href="../">← Alle onderwerpen</a>
-    <div class="opening"><h1>De avond wint al licht vóór de kortste dag</h1>
-    <p class="lede">De zon gaat het vroegst onder rond 13 december. De kortste dag is pas op 21 december. En de donkerste ochtend komt nog later, vlak voor de jaarwisseling.</p></div>
-
-    <div class="plaatsen" role="group" aria-label="Kies een plaats">
-      <button type="button" data-plaats="maastricht">Maastricht</button>
-      <button type="button" data-plaats="utrecht">Utrecht</button>
-      <button type="button" data-plaats="groningen">Groningen</button>
-    </div>
-    <figure class="plaat"><svg id="licht" class="grafiek" role="img" aria-label="Zonsopkomst en zonsondergang van 1 december tot en met 10 januari. De zonsondergang is het vroegst rond 13 december, de dag is het kortst op 21 december, de zonsopkomst is het laatst rond 30 december."></svg><figcaption>Blauw is het donker, geel is de dag. Het midden van de dag is weggeknipt, zodat je de randen groot ziet.</figcaption></figure>
-    <div id="licht-lijst" class="cijferlijst" role="group" aria-label="Spring naar een bijzondere dag"></div>
-    <label for="dag">Schuif door de dagen <output id="o-dag" for="dag"></output></label><input type="range" id="dag" min="1" max="40" step="1" value="16">
-    <div class="stand">
-      <p class="datum" id="datum"></p>
-      <p><span>Zon op</span><b id="op"></b><i id="op-dag"></i></p>
-      <p><span>Zon onder</span><b id="onder"></b><i id="onder-dag"></i></p>
-      <p><span>Daglicht</span><b id="duur"></b><i id="duur-dag"></i></p>
-    </div>
-    <p class="bewijs" id="bewijs" aria-live="polite"></p>
+    <h1>Schuif door een jaar licht</h1>
+    <p id="datum" class="datum"></p>
   </div>
+  <input type="range" id="tijd" class="alleen-toets" min="0" max="1435" step="5" aria-label="Tijd van de dag">
 </header>
 
-<main class="kolom">
-  <section class="breed" id="elastiek">
-    <h2>Zie het daglicht als een elastiekje</h2>
-    <p>Links zit de zonsopkomst, rechts de zonsondergang. Er gebeuren twee dingen tegelijk: het elastiekje <b class="kort">krimpt en rekt</b>, en het <b class="later">schuift</b> elke dag een stukje op naar later. Zet er een uit en kijk wat er overblijft.</p>
-    <div class="keuzes">
-      <label><input type="checkbox" id="krimp" checked> Krimpen en rekken</label>
-      <label><input type="checkbox" id="schuiven" checked> Schuiven</label>
-      <button type="button" id="speel">Speel december af</button>
-    </div>
-    <svg id="band" class="grafiek" role="img" aria-label="Het daglicht als elastiekje dat krimpt, rekt en opschuift, vergeleken met 1 december."></svg>
-    <p id="band-tekst"></p>
-    <p class="bij">De verschuiving is sterk vergroot ten opzichte van de lengte van de dag. Anders zou je haar niet zien.</p>
-  </section>
+<div class="jaar">
+  <div id="lint" class="lint" tabindex="0" role="slider" aria-label="Dag van het jaar" aria-valuemin="0" aria-valuemax="395"><div id="rol"></div></div>
+  <svg id="naald" aria-hidden="true"></svg>
+</div>
 
-  <section class="breed" id="wedstrijd">
-    <h2>Zolang het schuiven wint, wordt alles later</h2>
-    <p>Dit is dezelfde wedstrijd, maar dan in seconden per dag. Rond de kortste dag verandert de lengte van de dag bijna niet. Het schuiven gaat dan gewoon door.</p>
-    <svg id="strijd" class="grafiek" role="img" aria-label="Twee lijnen in seconden per dag. Het schuiven blijft rond 29 seconden. Het krimpen zakt tot bijna nul op 21 december en gaat daarna over in rekken, dat weer oploopt. Tussen ongeveer 13 en 30 december is het schuiven het sterkst."></svg>
-    <ul class="fasen">
-      <li><b>Tot rond 13 december wint het krimpen.</b> De zon gaat elke dag eerder onder.</li>
-      <li><b>Daartussen wint het schuiven.</b> De zon komt later op én gaat later onder.</li>
-      <li><b>Vanaf de jaarwisseling wint het rekken.</b> De zon komt weer eerder op.</li>
-    </ul>
-    <p class="bij" id="grens"></p>
-  </section>
+<main>
+  <div class="stand">
+    <div class="stappen"><button type="button" id="terug" aria-label="Een dag terug">‹</button><button type="button" id="verder" aria-label="Een dag verder">›</button></div>
+    <p><span>Zon op</span><b id="op"></b><i id="op-dag"></i></p>
+    <p><span>Zon onder</span><b id="onder"></b><i id="onder-dag"></i></p>
+    <p><span>Daglicht</span><b id="duur"></b><i id="duur-dag"></i></p>
+    <label class="plek">Gezien vanuit <select id="plaats">
+      <option value="groningen">Groningen</option><option value="utrecht" selected>Utrecht</option><option value="maastricht">Maastricht</option>
+      <option value="noordkaap">de Noordkaap</option><option value="libreville">Libreville, op de evenaar</option></select></label>
+  </div>
 
-  <section id="waarom">
-    <div class="kant"><h2>Waarom schuift het daglicht op?</h2><figure class="foto"><img src="foto/analemma.jpg" width="330" height="267" alt="Een montage van de lucht waarop de zon tientallen keren staat, in de vorm van een langgerekte acht." loading="lazy"><figcaption>Zo zou de zon eruitzien als je een jaar lang elke dag om negen uur ’s ochtends dezelfde plek fotografeert. Het is een montage. Stond de zon elke dag precies op tijd, dan was dit een rechte streep. Het schuiven maakt er een acht van. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Analemma_pattern_in_the_sky.jpg">jailbird</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.nl">CC BY-SA 2.0 de</a>, verkleind.</figcaption></figure></div>
-    <p>Je klok telt dagen van precies 24 uur. De zon doet dat niet. Terwijl de aarde één keer om haar as draait, reist ze ook een stukje om de zon. Ze moet daarna nog even doordraaien voordat de zon weer op dezelfde plek staat.</p>
-    <svg class="baan" viewBox="0 -14 640 336" role="img" aria-label="De aarde op twee opeenvolgende dagen. Na één hele draai wijst de pijl nog niet naar de zon. De aarde moet nog een stukje doordraaien.">
-      <path class="spoor" d="M50 222 Q320 330 590 222"/>
-      <path class="straal" d="M172 222L290 92M468 222L350 92"/>
-      <circle class="gloed" cx="320" cy="54" r="62"/><path class="stralen" d="M366.0 54.0L377.0 54.0M359.8 77.0L369.4 82.5M343.0 93.8L348.5 103.4M320.0 100.0L320.0 111.0M297.0 93.8L291.5 103.4M280.2 77.0L270.6 82.5M274.0 54.0L263.0 54.0M280.2 31.0L270.6 25.5M297.0 14.2L291.5 4.6M320.0 8.0L320.0 -3.0M343.0 14.2L348.5 4.6M359.8 31.0L369.4 25.5"/><circle class="zonbol" cx="320" cy="54" r="37"/>
-      <circle cx="150" cy="246" r="30" class="zee"/><path class="land" d="M136 230q10 -8 20 -2q8 8 -2 14q4 12 -6 18q-10 -2 -8 -14q-10 -4 -4 -16Z"/><path class="nacht" d="M127.3 226.3A30 30 0 0 0 172.7 265.7Z"/><circle cx="490" cy="246" r="30" class="zee"/><path class="land" d="M476 230q10 -8 20 -2q8 8 -2 14q4 12 -6 18q-10 -2 -8 -14q-10 -4 -4 -16Z"/><path class="nacht" d="M467.3 265.7A30 30 0 0 0 512.7 226.3Z"/>
-      <path class="wijzer" d="M150 246L188 202M188 202l-4 13M188 202l-13 3"/><path class="wijzer" d="M490 246L528 202M528 202l-4 13M528 202l-13 3"/>
-      <path class="extra" d="M522 205A52 52 0 0 0 460 204"/><path class="extra-punt" d="M449 213L455 194L469 209Z"/>
-      <text x="320" y="60" text-anchor="middle" class="vet">zon</text>
-      <text x="150" y="307" text-anchor="middle">vandaag 12:37</text>
-      <text x="490" y="307" text-anchor="middle">na één hele draai</text>
-      <text x="500" y="172" text-anchor="middle">nog even doordraaien</text>
-    </svg>
-    <p class="bij">Niet op schaal: in het echt is het stukje extra ongeveer één graad.</p>
-    <p>Dat doordraaien zit al in onze 24 uur, maar als gemiddelde over het hele jaar. Eind december is er meer nodig dan gemiddeld, ongeveer 30 seconden per dag. Dat heeft twee oorzaken:</p>
-    <div class="oorzaken">
-      <p class="scheef"><b>21 seconden</b> De aardas staat scheef</p>
-      <p class="snel"><b>9 seconden</b> De aarde gaat sneller</p>
-    </div>
-    <p>De scheve as telt het zwaarst rond de kortste en de langste dag. En begin januari staat de aarde het dichtst bij de zon, waardoor ze dan het snelst om de zon beweegt.</p>
-  </section>
+  <div id="verhalen" class="verhalen">
+    <article id="onderweg"><div><h2 id="onderweg-kop"></h2><p id="onderweg-licht"></p><p id="onderweg-tekst"></p></div></article>
 
-  <section class="breed" id="scheef">
-    <h2>Zelf proberen: zet de aarde rechtop</h2>
-    <p>De aarde staat 23,4 graden scheef. Wat gebeurt er met de kortste dag als je haar rechtop zet, of juist nog schever? De zon schijnt van links. De band om de aarde is de weg die jouw plek in een etmaal aflegt: het gele stuk is dag, het donkerblauwe stuk is nacht.</p>
-    <figure class="plaat"><svg id="bol" class="grafiek" role="img" aria-label="De aarde op de kortste dag, van opzij gezien. De linkerhelft is verlicht."></svg></figure>
-    <div id="bol-lijst" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
-    <p id="bol-uitleg" aria-live="polite"></p>
-    <div class="lab"><div><label for="hoek">Zo scheef staat de aarde <output id="o-hoek" for="hoek"></output></label><input type="range" id="hoek" min="0" max="60" step="0.2" value="23.4">
-    <label for="breedte">Jouw plek <output id="o-breedte" for="breedte"></output></label><input type="range" id="breedte" min="0" max="90" step="1" value="52">
-    </div><div class="uitkomsten" aria-live="polite">
-      <p><span>Kortste dag</span><b id="b-kort"></b></p>
-      <p><span>Langste dag</span><b id="b-lang"></b></p>
-    </div></div>
-    <p id="bol-tekst" class="bewaar" aria-live="polite"></p>
-    <div class="keuzes"><button type="button" id="echt">Zet terug naar het echt</button></div>
-    <p><b>Opdracht.</b> Zoek de plek waar het op de kortste dag nét niet meer licht wordt. Zet de aarde daarna rechtop. Hoe lang duurt de dag daar dan?</p>
-    <details><summary>Wat je zou moeten zien</summary><p>Vanaf ongeveer 68 graden, net boven de poolcirkel, komt de zon op de kortste dag niet meer op. Staat de aarde rechtop, dan duurt de dag bijna overal ongeveer 12 uur, het hele jaar door. Dan bestaan er geen kortste dag en geen seizoenen.</p></details>
-  </section>
+    <article data-dag="12" data-van="4" data-tot="16" data-zon="onder">
+      <div><h2>Op welke avond gaat de zon het vroegst onder?</h2>
+      <p>De kortste dag is op 21 december. Dan zal ook wel de vroegste avond zijn, denk je misschien. Controleer het maar.</p>
+      <p>Schuif het gekleurde lint opzij of blader met de pijlen, dag voor dag. Houd <b>zon onder</b> en <b>daglicht</b> allebei in de gaten.</p>
+      <p id="p-avond-tekst" class="uitkomst" aria-live="polite"></p></div>
+      <figure><h3>Zoek zelf de vroegste avond</h3><svg id="p-avond" class="proef" role="img" aria-label="Zonsondergang in december. Alleen de dagen die je hebt bezocht staan erin."></svg>
+      <figcaption>Elke dag die je bezoekt krijgt een zonnetje. Je kunt ook in de tekening klikken.</figcaption></figure>
+    </article>
 
-  <section>
-    <h2>Mensen letten hier al duizenden jaren op</h2>
-    <figure class="foto"><img src="foto/stonehenge.jpg" width="1400" height="981" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Zonsopkomst bij Stonehenge rond de kortste dag van 1985. Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, verkleind.</figcaption></figure>
-    <p>Wie geen kalender heeft, wil toch weten wanneer het omslaat. De stenen van Stonehenge staan in de lijn van de zon op de langste en de kortste dag.</p>
-  </section>
+    <article data-dag="20" data-van="17" data-tot="25" data-zon="midden">
+      <div><h2>De kortste dag, maar de avond is al begonnen aan de weg terug</h2>
+      <p>Er gebeuren in december twee dingen tegelijk. Het daglicht <b class="kort">krimpt</b>: er gaat aan beide kanten een stukje af. En het daglicht <b class="later">schuift</b>: elke dag ligt het geheel bijna een halve minuut later op de klok.</p>
+      <p>Rond vandaag krimpt de dag bijna niet meer. Het schuiven gaat gewoon door. Daarom gaat de zon al later onder, en komt hij ook nog steeds later op.</p>
+      <p id="p-december-tekst" class="uitkomst" aria-live="polite"></p></div>
+      <figure><h3>Zet er een uit</h3><div class="keuzes"><label><input type="checkbox" id="krimp" checked> Krimpen en weer groeien</label><label><input type="checkbox" id="schuif" checked> Schuiven</label></div>
+      <svg id="p-december" class="proef" role="img" aria-label="De zonsondergang en de zonsopkomst in december en begin januari, met de vroegste avond en de laatste ochtend."></svg></figure>
+    </article>
 
-  <section>
-    <h2>Overhoor jezelf</h2>
-    <p>Geef eerst zelf antwoord en klik dan pas.</p>
-    <details><summary>Waarom gaat de zon al later onder terwijl de dagen nog korter worden?</summary><p>Het daglicht krimpt dan nog maar heel weinig, terwijl het elke dag bijna 30 seconden opschuift naar later. Het schuiven wint.</p></details>
-    <details><summary>Waarom blijft het na de kortste dag 's ochtends nog donker?</summary><p>De dag wordt eerst maar een paar tellen langer. Ook dan wint het schuiven nog, dus de zon komt nog iets later op.</p></details>
-    <details><summary>Wat gebeurt er als het daglicht niet zou schuiven?</summary><p>Dan vallen de vroegste zonsondergang, de kortste dag en de laatste zonsopkomst alle drie op 21 december. Probeer het met het elastiekje.</p></details>
-    <details><summary>Alle tijden in een tabel</summary>
-      <table><caption id="tabel-kop"></caption><thead><tr><th scope="col">Dag</th><th scope="col">Zon op</th><th scope="col">Zon onder</th><th scope="col">Daglicht</th></tr></thead><tbody id="tabel"></tbody></table>
-    </details>
-  </section>
+    <article data-dag="29" data-van="26" data-tot="31" data-zon="op">
+      <div><h2>De donkerste ochtend komt pas na de kerst</h2>
+      <p>De dagen worden al ruim een week langer, maar wie vroeg opstaat merkt er niets van. De zon komt rond vandaag het laatst op van het hele jaar. Dat komt nog steeds door het schuiven.</p>
+      <p>Waarom schuift het daglicht eigenlijk? Je klok telt van middag tot middag precies 24 uur. Maar terwijl de aarde een rondje om haar as draait, reist ze ook een stukje verder om de zon. Draai maar mee.</p>
+      <p id="p-draai-tekst" class="uitkomst" aria-live="polite"></p></div>
+      <figure><h3>Draai tot het bij jou weer middag is</h3><svg id="p-draai" class="proef" viewBox="0 0 560 330" role="img" aria-label="De aarde draait om haar as en reist tegelijk om de zon."></svg>
+      <label for="draai">Draai de aarde <output id="o-draai" for="draai"></output></label><input type="range" id="draai" min="0" max="430" step="2" value="0">
+      <figcaption>De stap om de zon is sterk vergroot. In het echt is het stukje extra ongeveer één graad, dat is een kleine vier minuten.</figcaption></figure>
+    </article>
+
+    <article data-dag="33" data-van="32" data-tot="37" data-zon="midden">
+      <div><h2>Vandaag staat de aarde het dichtst bij de zon</h2>
+      <p>En toch is het winter. De afstand maakt de seizoenen dus niet. Wat dan wel, zie je op 21 juni.</p>
+      <p>De afstand doet wel iets anders. Hoe dichter bij de zon, hoe harder de aarde vliegt. Ze komt in een etmaal dus verder, en moet daarna een groter stukje extra draaien. Zo helpt deze dag mee om de donkere ochtenden te rekken.</p></div>
+      <figure><h3>Stuur de aarde een jaar rond</h3><svg id="p-baan" class="proef" viewBox="0 0 560 300" role="img" aria-label="De baan van de aarde om de zon."></svg><p id="p-baan-tekst" class="uitkomst" aria-live="polite"></p>
+      <label for="baan">Dag van het jaar <output id="o-baan" for="baan"></output></label><input type="range" id="baan" min="0" max="364" step="1" value="2">
+      <figcaption>De baan is hier veel langgerekter getekend dan hij is. De getallen kloppen wel.</figcaption></figure>
+    </article>
+
+    <article data-dag="72" data-van="68" data-tot="77" data-zon="midden">
+      <div><h2>De zon loopt een kwartier achter</h2>
+      <p>Al die kleine beetjes schuiven tellen op. Rond vandaag staat de zon ruim 14 minuten later op zijn hoogste punt dan gemiddeld. Een zonnewijzer loopt nu dus een kwartier achter. Begin november loopt hij juist ruim 16 minuten voor.</p>
+      <p>Dat heeft twee oorzaken: de aarde staat scheef, en haar baan is niet helemaal rond. Haal ze om de beurt weg.</p>
+      <figure class="foto"><img src="foto/analemma.jpg" width="330" height="267" alt="Een montage van de lucht waarop de zon tientallen keren staat, in de vorm van een langgerekte acht."><figcaption>Fotografeer je een jaar lang elke dag op dezelfde kloktijd de zon, dan zie je het voor- en achterlopen als een acht. Dit is een montage. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Analemma_pattern_in_the_sky.jpg">jailbird</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.nl">CC BY-SA 2.0 de</a>, verkleind.</figcaption></figure></div>
+      <figure><h3>Zet de zon gelijk met de klok</h3><div class="keuzes"><label><input type="checkbox" id="m-scheef" checked> De aarde staat scheef</label><label><input type="checkbox" id="m-baan" checked> De baan is langgerekt</label></div>
+      <svg id="p-klok" class="proef" role="img" aria-label="Hoeveel minuten de zon in de loop van het jaar voor- of achterloopt op de klok."></svg><p id="p-klok-tekst" class="uitkomst" aria-live="polite"></p></figure>
+    </article>
+
+    <article data-dag="109" data-van="105" data-tot="114" data-zon="onder">
+      <div><h2>Nu gaat het hard: vier minuten per dag erbij</h2>
+      <p>In december merkte je dagenlang niets. Rond vandaag komt er elke dag vier minuten licht bij. Dat is in een week bijna een half uur.</p>
+      <p>Het gaat net als bij een schommel. Bij de uiteinden hangt hij bijna stil, en in het midden gaat hij het snelst. De kortste en de langste dag zijn de uiteinden. Vandaag zit je in het midden, en duren dag en nacht ongeveer even lang.</p></div>
+      <figure><h3>Hoeveel komt erbij, hoeveel gaat eraf?</h3><svg id="p-tempo" class="proef" role="img" aria-label="Het verschil in daglicht per dag, een jaar lang. Het meest erbij in maart, het meest eraf in september."></svg><figcaption>Klik op een dag om erheen te reizen.</figcaption></figure>
+    </article>
+
+    <article data-dag="117" data-van="115" data-tot="121" data-zon="onder">
+      <div><h2>De klok springt, de zon niet</h2>
+      <p>Vannacht ging de klok om twee uur ineens naar drie uur. In het gekleurde lint zie je een hap: alles ligt een uur later. Er komt geen licht bij. Een uur licht verhuist van de vroege ochtend, als veel mensen slapen, naar de avond.</p>
+      <p>Schakel de zomertijd uit en kijk wat er in juni met de vroege ochtend gebeurt.</p></div>
+      <figure class="zomertijd"></figure>
+    </article>
+
+    <article data-dag="202" data-van="197" data-tot="208" data-zon="midden">
+      <div><h2>De langste dag, omdat de aarde scheef staat</h2>
+      <p>De aarde helt nu met onze kant naar de zon toe. Jouw plek draait daardoor het grootste deel van het etmaal door het licht. Een half jaar later helt dezelfde kant van de zon af.</p>
+      <p>Ook hier vallen de uitersten niet samen. De vroegste ochtend was al rond 17 juni, de laatste avond komt pas rond 25 juni.</p>
+      <p>Zet de aarde rechtop en kijk omhoog naar de baan van de zon. Reis daarna naar het noorden.</p>
+      <div class="reis"><button type="button" data-plaats="noordkaap">Naar de Noordkaap</button><button type="button" data-plaats="libreville">Naar de evenaar</button><button type="button" data-plaats="utrecht">Naar Utrecht</button></div></div>
+      <figure><h3>Hoe scheef wil je de aarde?</h3><svg id="p-bol" class="proef" role="img" aria-label="De aarde op de langste dag, van opzij. De linkerhelft wordt door de zon verlicht."></svg>
+      <label for="hoek">Zo scheef staat de aarde <output id="o-hoek" for="hoek"></output></label><input type="range" id="hoek" min="0" max="60" step="0.2" value="23.4">
+      <p id="p-bol-tekst" class="uitkomst" aria-live="polite"></p><button type="button" id="echt">Zet terug naar het echt</button></figure>
+    </article>
+
+    <article data-dag="216" data-van="212" data-tot="221" data-zon="midden">
+      <div><h2>Hartje zomer, en de zon is op zijn verst</h2>
+      <p>Vandaag staat de aarde 5 miljoen kilometer verder van de zon dan begin januari. Je ziet er niets van en je voelt het ook niet. De zon staat nu hoog en schijnt lang, en dat telt veel zwaarder.</p></div>
+      <figure><h3>Zie jij het verschil?</h3><svg id="p-zonnen" class="proef" viewBox="0 0 560 260" role="img" aria-label="De zon zoals je hem in januari en in juli ziet, op dezelfde schaal. In januari is hij ruim drie procent breder."></svg>
+      <label for="over">Schuif juli over januari</label><input type="range" id="over" min="0" max="100" value="0"><figcaption>Kijk nooit rechtstreeks naar de echte zon.</figcaption></figure>
+    </article>
+
+    <article data-dag="296" data-van="292" data-tot="300" data-zon="op">
+      <div><h2>Even is de hele wereld het eens</h2>
+      <p>Op de Noordkaap, in Utrecht en op de evenaar duurt de dag vandaag bijna even lang: ongeveer twaalf uur. Daarna gaan ze weer uit elkaar. Hoe verder van de evenaar, hoe harder het gaat.</p>
+      <p>Bij ons gaat er nu elke dag vier minuten licht af. Zo hard ging het in maart ook, maar toen kwam het erbij.</p></div>
+      <figure><h3>Vergelijk vier plekken</h3><div id="p-plekken" class="plekken"></div>
+      <label for="plekdag">Kies een dag <output id="o-plekdag" for="plekdag"></output></label><input type="range" id="plekdag" min="31" max="395" step="1" value="296"></figure>
+    </article>
+
+    <article data-dag="334" data-van="330" data-tot="338" data-zon="onder">
+      <div><h2>Ineens een uur eerder donker</h2>
+      <p>De klok ging vannacht terug, van drie naar twee uur. Gisteren gaf de klok bij zonsondergang nog ruim zes uur aan, vandaag een uur minder. De ochtend krijgt dat uur licht terug.</p>
+      <p>Wat als we de klok met rust zouden laten?</p></div>
+      <figure class="zomertijd"></figure>
+    </article>
+
+    <article data-dag="386" data-van="380" data-tot="395" data-zon="midden">
+      <div><h2>Je bent rond, en toch niet precies</h2>
+      <p>De kortste dag valt nu op 22 december, vorig jaar was het de 21e. De aarde doet er bijna een kwart dag langer over dan 365 dagen. Daardoor schuift het moment elk jaar zo'n zes uur op, tot een schrikkeldag het weer terugzet.</p>
+      <p>De avond is ook dit jaar al ruim een week aan het winnen. Nu weet je waarom.</p>
+      <div class="reis"><button type="button" data-ga="12">Terug naar 13 december 2026</button></div></div>
+      <figure class="foto"><img src="foto/stonehenge.jpg" width="1400" height="981" alt="De zon komt op tussen de stenen van Stonehenge."><figcaption>Mensen letten hier al duizenden jaren op. De stenen van Stonehenge staan in de lijn van de zon op de langste en de kortste dag. Zonsopkomst rond de kortste dag van 1985. Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, verkleind.</figcaption></figure>
+    </article>
+  </div>
+
+  <nav class="route" aria-label="Reis door het jaar"><button type="button" id="vorige"></button><button type="button" id="volgende"></button><button type="button" id="vandaag">Naar vandaag</button></nav>
 
   <footer>
-    <p>Geschreven in december 2026. De tijden zijn berekend voor de winter van 2026 op 2027, met de <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">rekenwijze van NOAA</a> (Engels). Weer en gebouwen aan de horizon tellen niet mee. Per jaar kunnen de data een dag schuiven.</p>
+    <p>Geschreven in december 2026. De zonnetijden zijn berekend met de <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">rekenwijze van NOAA</a> (Engels). Weer en gebouwen aan de horizon tellen niet mee. Data van de <a href="https://www.weather.gov/dvn/Climate_Astronomical_Seasons">kortste dag</a> (National Weather Service), de dag <a href="https://earthsky.org/tonight/earth-comes-closest-to-sun-every-year-in-early-january/">dichtst bij</a> (EarthSky) en <a href="https://www.farmersalmanac.com/aphelion-and-perihelion">verst van de zon</a> (Farmers' Almanac), en het <a href="https://www.rijksoverheid.nl/onderwerpen/zomertijd-wintertijd/vraag-en-antwoord/klok-verzetten-nederland">verzetten van de klok</a> (Rijksoverheid).</p>
   </footer>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="teken.js?v=1"></script>
-<script src="zon.js?v=1"></script>
-<script src="kortste-dag.js?v=3"></script>
-<script src="scheef.js?v=3"></script>
+<script src="teken.js?v=2"></script>
+<script src="zon.js?v=2"></script>
+<script src="toneel.js?v=1"></script>
+<script src="proeven.js?v=1"></script>
+<script src="jaar.js?v=1"></script>
 </body>
 </html>
