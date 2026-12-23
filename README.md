@@ -9,7 +9,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
 - Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
-- Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
+- Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een site met twintig hoofdstukken, staat in deze repo in `digitale-veiligheid/`
 
@@ -46,8 +46,10 @@ snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorde
 `vakmanschap.js`, de proefjes van de werkplek in `ai-toepassen.js` en alle tekeningen in `tekeningen.js`. De foto's in
 `ai-toepassen/beeld/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto en moeten daar blijven staan.
 
-In `computerscience/` staan alle teksten in `index.html`. `toets.js` heeft de vragen, `proefjes.js` de proefjes, `doorsnede.js` de
-opengewerkte tekeningen, `platen.js` de getekende plaat bij elk hoofdstuk, en `kern.js` de navigatie en de voortgang. Alle tekeningen zijn pixels: `pixels.js` bevat het raster, de vaste kleuren en de pixelletters. De foto's in `foto/` komen van
+In `computerscience/` volgt de lezer één berichtje, van de eigen telefoon tot bij oma. Alle teksten staan in `index.html`. `reis.js`
+bewaart wat de lezer onderweg verandert (bericht, tekening, stoel) en laat dat bij oma terugkomen; ook de wegkaart, de balk en de
+voortgang staan daar. `proefjes.js` heeft de proefjes, `doorsnede.js` de opengewerkte tekeningen en `platen.js` de getekende platen.
+Alle tekeningen zijn pixels: `pixels.js` bevat het raster, de vaste kleuren en de pixelletters. De foto's in `foto/` komen van
 Wikimedia Commons; maker en licentie staan in het onderschrift.
 
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.

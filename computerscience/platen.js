@@ -1,4 +1,4 @@
-/* De plaat bij elk hoofdstuk: het voorwerp uit de vergelijking, in pixels van 160 bij 120.
+/* De platen: bij elke halte het voorwerp uit de vergelijking (160 bij 120 pixels), en vier plekken die samen één doorsnede van de reis vormen (TEGEL).
    PLAATJE(id, vergroting) geeft een canvas. BIJSCHRIFT[id] is de regel die eronder hoort. */
 (function () {
   'use strict';
@@ -166,6 +166,43 @@
     programma: 'Een breipatroon herhaalt en kiest, net als een programma.', zoeken: 'Eén blik op de M, en de linkerhelft kan weg.', sorteren: 'Drie gesorteerde stapeltjes schuiven in elkaar.', kluisjes: 'Je telefoonnummer eindigt op 44. Je weet het haakje al.',
     route: 'De plas loopt alle kanten op. Het eerste straaltje bij de deur liep de snelste weg.', internet: 'Kaart 7 is er niet. Die vraag je opnieuw.', database: 'Bezet. De volgende wacht tot het slot eraf is.', grenzen: 'De bol voorspelt ja. Dan zeg jij gewoon nee.'
   };
+
+  /* Vier plekken van 100 bij 84 pixels. Naast elkaar sluiten ze aan: de grond ligt op 60 en de kabel op 72.
+     De roze blokjes in de kabel zijn stukjes van het bericht. */
+  const grond = (s, lucht) => { s.r(0, 0, 100, 60, lucht).r(0, 60, 100, 24, K.hout).r(0, 60, 100, 2, K.groendiep); for (let i = 0; i < 30; i++) s.r((i * 37) % 98, 64 + (i * 11) % 18, 2, 1, K.houtdiep); };
+  const kabel = (s, van, tot) => { s.r(van, 71, tot - van, 5, K.ti).r(van, 72, tot - van, 3, K.g4); for (let x = van + 4; x < tot - 4; x += 14) s.r(x, 72, 6, 3, K.roze); };
+  const mast = (s, x) => { s.l(x, 60, x + 6, 22, K.ti, 2).l(x + 13, 60, x + 7, 22, K.ti, 2); for (let y = 30; y < 58; y += 8) s.r(x + 6 - Math.round((y - 22) / 6.4), y, 3 + Math.round((y - 22) / 3.1), 1, K.ti); s.r(x + 6, 14, 3, 9, K.roze); for (const d of [5, 9]) s.l(x + 7 - d, 12, x + 7 - d, 20, K.rozediep, 1).l(x + 7 + d, 12, x + 7 + d, 20, K.rozediep, 1); };
+  const TEGEL = [
+    s => { // jouw kamer, met je telefoon groot vooraan
+      grond(s, '#ffe3ee'); for (let x = 4; x < 100; x += 12) s.r(x, 0, 2, 60, '#ffd3e4'); s.r(0, 56, 100, 4, K.houtdiep);
+      s.k(5, 8, 22, 22, K.lucht).r(15, 9, 2, 20, K.ti).r(6, 18, 20, 2, K.ti).r(20, 11, 4, 4, K.geel); s.k(4, 38, 22, 18, K.hout).r(5, 46, 20, 1, K.ti).r(14, 42, 3, 1, K.ti).r(14, 50, 3, 1, K.ti).k(9, 31, 8, 7, K.muntmid).r(11, 26, 2, 5, K.groendiep).r(14, 24, 2, 7, K.groen);
+      s.los(v => v.r(40, 6, 34, 62, K.ti)).r(42, 9, 30, 54, K.lucht).r(42, 9, 30, 7, K.roze).t(45, 10, 'OMA', K.wit).k(45, 20, 18, 7, K.wit).k(51, 31, 19, 11, K.munt).r(54, 34, 12, 1, K.ti).r(54, 37, 9, 1, K.ti); for (let r = 0; r < 3; r++) for (let k = 0; k < 7; k++) s.r(43 + k * 4, 47 + r * 5, 3, 3, K.wit);
+      s.los(v => v.r(36, 34, 7, 8, K.huid).r(36, 44, 7, 7, K.huid).r(36, 53, 7, 7, K.huid).v([[72, 40], [80, 40], [88, 56], [88, 84], [62, 84], [62, 66], [74, 66]], K.huid).r(64, 78, 30, 6, K.blauw)); s.l(80, 48, 74, 60, K.huiddiep);
+      s.los(v => v.v([[82, 14], [94, 14], [94, 22], [82, 22]], K.wit)).l(83, 15, 88, 19, K.roze).l(93, 15, 88, 19, K.roze).r(76, 17, 4, 1, K.rozediep).r(77, 20, 3, 1, K.rozediep);
+    },
+    s => { // mast, zee en zeebodem in doorsnede
+      grond(s, K.lucht); s.o(60, 10, 9, 4, K.wit).o(68, 8, 7, 5, K.wit).o(90, 18, 6, 3, K.wit);
+      s.v([[30, 60], [97, 60], [90, 72], [86, 84], [44, 84], [38, 74]], K.blauw).r(31, 60, 65, 2, K.wit); for (let i = 0; i < 8; i++) s.r(36 + i * 8, 59, 4, 1, K.wit); s.v([[43, 84], [47, 79], [60, 78], [80, 80], [87, 79], [86, 84]], '#ffe08a');
+      s.l(17, 60, 17, 73, K.ti, 3); mast(s, 10); kabel(s, 16, 100);
+      s.los(v => v.v([[52, 50], [92, 50], [86, 60], [58, 60]], K.roze).r(74, 40, 12, 10, K.wit).r(78, 32, 5, 8, K.oranje).r(56, 44, 7, 6, K.muntmid).r(63, 44, 7, 6, K.geel)).r(76, 43, 3, 3, K.blauwdiep).r(81, 43, 3, 3, K.blauwdiep);
+      s.los(v => v.o(70, 66, 5, 2, K.oranje).v([[63, 63], [66, 66], [63, 69]], K.oranje)).r(72, 65, 1, 1, K.ti); s.o(83, 67, 1, 1, K.wit).r(86, 64, 1, 1, K.wit);
+      s.l(4, 14, 7, 11, K.roze).l(28, 11, 31, 14, K.roze).r(32, 14, 1, 5, K.roze);
+    },
+    s => { // een hal vol computers, opengezaagd
+      grond(s, K.lucht); s.o(14, 12, 9, 4, K.wit); s.k(8, 16, 84, 46, K.g1).r(9, 17, 82, 3, K.g3).r(9, 57, 82, 4, K.g2);
+      for (let i = 0; i < 6; i++) { const x = 12 + i * 13; s.k(x, 25, 11, 32, i === 3 ? K.rozediep : K.blauwdiep); for (let r = 0; r < 5; r++) s.r(x + 2, 28 + r * 6, 7, 4, i === 3 && r === 2 ? K.wit : K.ti).r(x + 3, 29 + r * 6, 1, 1, K.munt).r(x + 5, 29 + r * 6, 1, 1, (i + r) % 3 ? K.munt : K.geel).r(x + 7, 29 + r * 6, 1, 1, (i * r) % 4 ? K.munt : K.roze); }
+      for (const x of [24, 60]) s.k(x, 8, 16, 9, K.g2).r(x + 3, 11, 10, 1, K.ti).r(x + 3, 13, 10, 1, K.ti);
+      kabel(s, 0, 100); s.l(56, 58, 56, 72, K.ti, 3).r(57, 62, 1, 6, K.roze);
+    },
+    s => { // de keuken van oma
+      grond(s, '#fff4dc'); s.r(0, 0, 100, 60, K.lucht); s.k(6, 14, 88, 47, K.creme).v([[0, 15], [16, 2], [84, 2], [99, 15]], K.steendiep).r(0, 14, 100, 2, K.ti); for (let x = 12; x < 92; x += 10) s.r(x, 16, 4, 44, '#ffe9c4'); s.r(7, 55, 86, 5, K.muntmid);
+      s.k(12, 21, 18, 15, K.lucht).r(20, 22, 2, 13, K.ti).r(11, 36, 20, 2, K.ti).k(68, 20, 22, 8, K.hout).r(71, 16, 4, 4, K.roze).r(78, 15, 5, 5, K.blauw).r(71, 28, 1, 1, K.ti);
+      s.los(v => { v.r(43, 23, 14, 6, K.wit).r(47, 19, 7, 5, K.wit).r(44, 27, 12, 11, K.huid).r(42, 38, 17, 12, K.paars); }); s.r(46, 31, 4, 3, K.ti).r(51, 31, 4, 3, K.ti).r(47, 32, 2, 1, K.wit).r(52, 32, 2, 1, K.wit).r(48, 35, 5, 1, K.rozediep);
+      s.k(24, 48, 54, 4, K.hout).r(28, 52, 3, 9, K.ti).r(71, 52, 3, 9, K.ti); s.los(v => v.r(29, 41, 13, 7, K.roze).r(27, 42, 2, 2, K.g4).r(42, 42, 2, 2, K.g4)).r(33, 35, 1, 4, K.g3).r(37, 34, 1, 4, K.g3);
+      s.los(v => v.r(62, 38, 7, 10, K.ti)).r(63, 39, 5, 8, K.munt); s.r(59, 37, 2, 2, K.oranje).r(65, 33, 1, 3, K.oranje).r(71, 36, 2, 2, K.oranje);
+      s.k(82, 40, 9, 3, K.hout).r(83, 43, 2, 18, K.ti).r(89, 28, 2, 33, K.ti); kabel(s, 0, 66); s.l(64, 58, 64, 73, K.ti, 3).r(65, 61, 1, 7, K.roze);
+    }
+  ];
   const vellen = {};
   window.PLAATJE = function (id, k) {
     if (!vellen[id]) { vellen[id] = new Vel(160, 120, K.wit); TEKEN[id](vellen[id]); }
@@ -173,4 +210,16 @@
     c.className = 'plaatje'; c.setAttribute('aria-hidden', 'true');
     return c;
   };
+  /* Oma's tafel van opzij: drie bezette stoelen, één vrije. wie: ['Jij'], ['Bram'] of allebei. */
+  window.TAFEL = wie => {
+    const v = new Vel(200, 50, K.creme); v.r(0, 44, 200, 6, K.muntmid).r(0, 44, 200, 1, K.muntdiep);
+    const stoel = (x, c) => v.k(x, 14, 18, 18, c).r(x, 32, 2, 13, K.ti).r(x + 16, 32, 2, 13, K.ti);
+    const eter = (x, haar, trui, dy = 0) => v.los(q => q.r(x + 4, 5 + dy, 10, 12, K.huid).r(x + 3, 3 + dy, 12, 5, haar).r(x + 1, 17 + dy, 16, 14, trui)).r(x + 6, 11 + dy, 2, 2, K.ti).r(x + 11, 11 + dy, 2, 2, K.ti);
+    [[18, K.wit, K.paars], [62, K.bruin, K.muntmid], [106, K.oranjediep, K.blauw]].forEach(([x, h, t]) => { stoel(x, K.hout); eter(x, h, t); });
+    stoel(150, wie.length ? K.hout : K.rozelicht);
+    if (wie.length === 2) { eter(143, K.geel, K.roze, -1); eter(160, K.ti, K.oranje, 1); v.t(184, 6, '?', K.rozediep, 3); } else if (wie.length) eter(150, wie[0] === 'Jij' ? K.geel : K.ti, wie[0] === 'Jij' ? K.roze : K.oranje); else v.t(156, 20, '?', K.rozediep);
+    v.k(8, 29, 172, 5, K.houtdiep).r(16, 34, 3, 11, K.ti).r(168, 34, 3, 11, K.ti).los(q => q.r(88, 20, 14, 8, K.roze)).r(92, 14, 1, 4, K.g3).r(96, 13, 1, 4, K.g3); for (const x of [24, 68, 112, 156]) v.r(x, 27, 9, 2, K.wit).r(x, 28, 9, 1, K.g3);
+    const c = v.op(document.createElement('canvas'), 5); c.className = 'plaatje'; return c;
+  };
+  window.TEGELPLAAT = (n, k) => { const v = new Vel(100, 84, K.wit); TEGEL[n](v); const c = v.op(document.createElement('canvas'), k); c.className = 'plaatje'; c.setAttribute('aria-hidden', 'true'); return c; };
 })();

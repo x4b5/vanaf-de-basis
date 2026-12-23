@@ -20,6 +20,7 @@
     cs: {
       opslag: 'computerscience-vanaf-de-basis-v1',
       adres: 'computerscience/',
+      eenheid: 'haltes',
       vragen: { bits: 3, poorten: 3, processor: 3, planner: 3, programma: 3, zoeken: 3, sorteren: 3, kluisjes: 3, route: 3, internet: 3,
         database: 3, grenzen: 3 }
     }
@@ -37,7 +38,7 @@
     const af = ids.filter(id => Array.from({ length: site.vragen[id] }, (_, i) => stand.quiz[id + ':' + i]).every(Boolean)).length;
     const begonnen = ids.includes(stand.laatst);
     if (!af && !begonnen) return;
-    deur.querySelector('.stand').textContent = af + ' van ' + ids.length + ' hoofdstukken af';
+    deur.querySelector('.stand').textContent = af + ' van ' + ids.length + ' ' + (site.eenheid || 'hoofdstukken') + ' af';
     deur.querySelector('.balk').hidden = false;
     deur.querySelector('.balk span').style.transform = 'scaleX(' + af / ids.length + ')';
     if (begonnen) {
