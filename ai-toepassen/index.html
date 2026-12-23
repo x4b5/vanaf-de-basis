@@ -8,16 +8,17 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="ai-toepassen.css?v=3">
+<link rel="stylesheet" href="../stijl/helder.css?v=1">
+<link rel="stylesheet" href="ai-toepassen.css?v=4">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening"><h1>Claude is een nieuwe collega</h1>
-    <p class="lede">Claude, de AI van Anthropic, kan veel maar kent jouw werk niet. Je werkt hem in met zes hulpmiddelen. Hier zie je zijn werkplek opengezaagd. Kies een klus, zet aan wat je nodig denkt te hebben en laat hem werken. Fouten maken mag.</p></div>
+    <p class="lede">Claude, de AI van Anthropic, kan veel maar kent jouw werk niet. Je werkt hem in met zes hulpmiddelen. Hier zie je zijn werkplek van boven, met het dak eraf. Kies een klus, zet aan wat je nodig denkt te hebben en laat hem werken. Fouten maken mag.</p></div>
 
     <div class="klussen" role="group" aria-label="Kies een klus">
       <button type="button" data-klus="brief">Weekbrief van de club</button>
@@ -28,16 +29,16 @@
     <p class="vraag" id="vraag"></p>
 
     <figure class="plaat">
-    <svg id="doorsnede" viewBox="-230 -4 1180 630" role="img" aria-label="Doorsnede van een gebouw. Boven zit Claude aan een bureau, met het briefje CLAUDE.md aan de muur en een kast met skills. Links loopt een koker, MCP, vanaf de mailbox. Beneden zit de subagent aan een eigen bureau en staat bij de uitgang een poortje, de hook. Rechts hangt aan de buitenmuur een vitrine met een artifact."></svg>
+    <svg id="doorsnede" viewBox="0 0 1120 600" role="img" aria-label="Een werkkamer van boven gezien, zonder dak. In het midden zit Claude aan een bureau, met daarop het briefje CLAUDE.md. Ernaast staat een kast met skills. Links loopt een koker, MCP, vanaf de brievenbus buiten. Eronder zit de subagent aan een eigen bureau. Bij de deur staat een poortje, de hook. Buiten staat een vitrine met een artifact."></svg>
     <figcaption id="stap" aria-live="polite"></figcaption>
     </figure>
       <div class="schakelaars" role="group" aria-label="Hulpmiddelen">
-        <label><input type="checkbox" id="z-regels"><i>1</i><span><b>CLAUDE.md</b>het briefje boven het bureau</span></label>
-        <label><input type="checkbox" id="z-koppeling"><i>2</i><span><b>MCP</b>de koker vanaf de mailbox</span></label>
-        <label><input type="checkbox" id="z-skill"><i>3</i><span><b>Skill</b>het draaiboek uit de kast</span></label>
-        <label><input type="checkbox" id="z-sub"><i>4</i><span><b>Subagent</b>een hulp aan een eigen bureau</span></label>
-        <label><input type="checkbox" id="z-hook"><i>5</i><span><b>Hook</b>het poortje bij de uitgang</span></label>
-        <label><input type="checkbox" id="z-artifact"><i>6</i><span><b>Artifact</b>de vitrine aan de buitenmuur</span></label>
+        <label data-hulp="regels"><input type="checkbox" id="z-regels"><i>1</i><span><b>CLAUDE.md</b>het briefje op het bureau</span></label>
+        <label data-hulp="koppeling"><input type="checkbox" id="z-koppeling"><i>2</i><span><b>MCP</b>de koker vanaf de mailbox</span></label>
+        <label data-hulp="skill"><input type="checkbox" id="z-skill"><i>3</i><span><b>Skill</b>het draaiboek uit de kast</span></label>
+        <label data-hulp="sub"><input type="checkbox" id="z-sub"><i>4</i><span><b>Subagent</b>een hulp aan een eigen bureau</span></label>
+        <label data-hulp="hook"><input type="checkbox" id="z-hook"><i>5</i><span><b>Hook</b>het poortje bij de uitgang</span></label>
+        <label data-hulp="artifact"><input type="checkbox" id="z-artifact"><i>6</i><span><b>Artifact</b>de vitrine buiten</span></label>
       </div>
     <button type="button" id="werk" class="vol">Laat Claude werken</button>
 
@@ -139,7 +140,7 @@
     <div class="kant"><h2>Het vak, deel 3: houd het bureau leeg</h2>
     <figure class="foto">
       <img src="beeld/bureau.jpg" width="1152" height="820" loading="lazy" alt="Een man zit te schrijven aan een bureau. Achter en naast hem liggen hoge stapels papier.">
-      <figcaption>Een vol bureau, rond 1922. Hij moet het blad van nu zien te vinden tussen alles van gisteren. Foto: <a href="https://commons.wikimedia.org/wiki/File:Man_working_behind_a_desk._Desk_is_filled_with_stacks_of_paper,_NINO_F_Scholten_photographic_print_06_004.tiff">Frank Scholten</a>, publiek domein, bijgesneden en in één kleur getoond.</figcaption>
+      <figcaption>Een vol bureau, rond 1922. Hij moet het blad van nu zien te vinden tussen alles van gisteren. Foto: <a href="https://commons.wikimedia.org/wiki/File:Man_working_behind_a_desk._Desk_is_filled_with_stacks_of_paper,_NINO_F_Scholten_photographic_print_06_004.tiff">Frank Scholten</a>, publiek domein, bijgesneden.</figcaption>
     </figure></div>
     <p>Alles wat Claude op een moment weet, ligt op zijn bureau: jouw vraag, de regels, de mails die hij las, zijn eigen antwoorden. Dat bureau heet de <b>context window</b>. De maat is de <b>token</b>, een stukje woord. Op het bureau van de huidige modellen past 1 miljoen tokens, ruim een half miljoen Engelse woorden.</p>
     <p>Dat klinkt eindeloos, maar een vol bureau heeft nadelen. Claude ziet makkelijker iets over het hoofd, en bij elk bericht telt alles wat er ligt opnieuw mee. Raakt het vol, dan vat Claude het gesprek samen en gaat verder met de samenvatting. Dat heet <b>compaction</b>.</p>
@@ -166,7 +167,7 @@
   </section>
 
   <section id="regels">
-    <h2>1. CLAUDE.md: het briefje boven het bureau</h2>
+    <h2>1. CLAUDE.md: het briefje op het bureau</h2>
     <p>Je zegt voor de derde keer dat hij "je" moet schrijven en geen "u". De volgende dag begint hij weer met "Geachte leden". Elk gesprek begint met een leeg bureau.</p>
     <p><code>CLAUDE.md</code> is een gewoon tekstbestand in de map waar Claude Code werkt. Bij het begin van elke sessie komt het vanzelf op het bureau. Wat erin staat, hoef je niet meer te zeggen. Maar het ligt er dus ook <em>altijd</em>, bij elke vraag.</p>
     <div class="lab" role="group" aria-labelledby="lab-md">
@@ -202,11 +203,11 @@
     <div class="kant"><h2>2. MCP: de koker naar buiten</h2>
     <figure class="foto">
       <img src="beeld/sleutels.jpg" width="1280" height="960" loading="lazy" alt="Een sleutelbos hangt aan het slot van een groene metalen kast.">
-      <figcaption>Een sleutelbos in het slot. Wie de bos heeft, kan overal bij. Geef Claude dus alleen de sleutel die hij nodig heeft. Foto: <a href="https://commons.wikimedia.org/wiki/File:Keys-_bunch-Tamil_Nadu.JPG">Tha-uzhavan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, in één kleur getoond.</figcaption>
+      <figcaption>Een sleutelbos in het slot. Wie de bos heeft, kan overal bij. Geef Claude dus alleen de sleutel die hij nodig heeft. Foto: <a href="https://commons.wikimedia.org/wiki/File:Keys-_bunch-Tamil_Nadu.JPG">Tha-uzhavan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>.</figcaption>
     </figure></div>
     <p>Zonder toegang tot de mailbox moet jij elke mail zelf in het gesprek plakken. <b>MCP</b>, voluit Model Context Protocol, is een afspraak over de stekker tussen een AI en een dienst. Past de stekker, dan kan Claude zelf lezen en doen.</p>
     <figure class="plaat">
-      <svg id="stekker" viewBox="0 0 860 316" role="img" aria-label="Doorsnede van een MCP-verbinding. Links het programma met daarin Claude, dan de stekker, dan de MCP-server met vier tools, en rechts de mailbox."></svg>
+      <svg id="stekker" viewBox="0 0 860 330" role="img" aria-label="Doorsnede van een MCP-verbinding. Links het programma met daarin Claude, dan de stekker, dan de MCP-server met vier tools, en rechts de mailbox."></svg>
       <figcaption>Een MCP-verbinding in doorsnede. Klik op een cijfer. In het proefje hieronder zet je de pennen aan en uit.</figcaption>
     </figure>
     <div class="cijferlijst" id="stekker-lijst" role="group" aria-label="Kies een onderdeel van de verbinding"></div>
@@ -234,7 +235,7 @@
     <div class="kant"><h2>3. Skills: het draaiboek in de kast</h2>
     <figure class="foto">
       <img src="beeld/mappen.jpg" width="1280" height="854" loading="lazy" alt="Oranje en groene ordners op een plank, van opzij gezien. Op elke rug zit een etiket.">
-      <figcaption>Van een map in de kast zie je alleen de rug. Meer heb je niet nodig om de goede te pakken. Foto: <a href="https://commons.wikimedia.org/wiki/File:Collection_of_colorful_binders_on_a_shelf_for_storing_documents_in_an_office_setting.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, in één kleur getoond.</figcaption>
+      <figcaption>Van een map in de kast zie je alleen de rug. Meer heb je niet nodig om de goede te pakken. Foto: <a href="https://commons.wikimedia.org/wiki/File:Collection_of_colorful_binders_on_a_shelf_for_storing_documents_in_an_office_setting.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>.</figcaption>
     </figure></div>
     <p>Elke week plak je dezelfde uitleg in de chat: zoek eerst de mails, zet de wedstrijden bovenaan, sluit af met de agenda. Een <b>skill</b> is die uitleg, één keer opgeschreven en bewaard.</p>
     <p>Een skill is een map met een tekstbestand erin, <code>SKILL.md</code>. Zo zit die map in elkaar:</p>
@@ -288,7 +289,7 @@ logo.png</code></dd></div>
     <div class="kant"><h2>4. Subagents: een hulp aan een eigen bureau</h2>
     <figure class="foto">
       <img src="beeld/typekamer.jpg" width="1280" height="1287" loading="lazy" alt="Twee vrouwen zitten elk aan een eigen bureau met een typemachine. Een derde vrouw staat bij een van hen met papieren.">
-      <figcaption>Een typekamer in Den Haag, 1945. Ieder een eigen bureau en een eigen stapel. Alleen het werk dat af is, gaat door naar de volgende. Foto: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, in één kleur getoond.</figcaption>
+      <figcaption>Een typekamer in Den Haag, 1945. Ieder een eigen bureau en een eigen stapel. Alleen het werk dat af is, gaat door naar de volgende. Foto: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>.</figcaption>
     </figure></div>
     <p>Voor de weekbrief moeten zestig mails worden gelezen, en er staan maar drie berichten in die tellen. Leest Claude alles zelf, dan ligt zijn bureau vol met mails die hij nooit meer nodig heeft.</p>
     <p>Een <b>subagent</b> is een tweede Claude die een deel van de klus krijgt. Hij werkt aan een eigen, leeg bureau en levert alleen een samenvatting in. De rommel blijft bij hem. Je kunt er ook meer tegelijk laten werken.</p>
@@ -337,7 +338,7 @@ deze week. Geef per bericht één zin en de afzender.</code></pre>
     <div class="kant"><h2>5. Hooks: het poortje bij de deur</h2>
     <figure class="foto">
       <img src="beeld/label.jpg" width="1280" height="760" loading="lazy" alt="Een opengemaakt zwart beveiligingslabel in twee helften, naast de stekker waar het aan vastzat.">
-      <figcaption>Een beveiligingslabel uit de winkel, opengemaakt. In de bovenste helft zit het strookje waar het poortje op reageert. Zonder strookje gaat er niets af. Foto: <a href="https://commons.wikimedia.org/wiki/File:Emtag-removed.jpg">Zenhaus</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, in één kleur getoond.</figcaption>
+      <figcaption>Een beveiligingslabel uit de winkel, opengemaakt. In de bovenste helft zit het strookje waar het poortje op reageert. Zonder strookje gaat er niets af. Foto: <a href="https://commons.wikimedia.org/wiki/File:Emtag-removed.jpg">Zenhaus</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>.</figcaption>
     </figure></div>
     <p>In CLAUDE.md staat: "Zet nooit telefoonnummers in een brief." Meestal gaat dat goed. Maar een regel in tekst is een verzoek. Claude leest hem, weegt hem mee, en vergeet hem soms.</p>
     <p>Een <b>hook</b> is een klein programma dat vanzelf start op een vast moment, bijvoorbeeld vlak voordat Claude iets verstuurt. Claude beslist daar niet over. Het is het poortje in de winkel: dat gaat af bij een beveiligd label, hoe aardig je ook kijkt.</p>
@@ -517,9 +518,9 @@ exit 0</code></pre>
     <p>Geschreven op 22 december 2026. SV De Linde en de weekbrief zijn verzonnen. Claude verandert snel, dus kijk bij de bron voor de laatste stand. Deze site hoort niet bij Anthropic.</p>
   </footer>
 </main>
-<script src="../stijl/plaat.js?v=1"></script>
-<script src="tekeningen.js?v=1"></script>
-<script src="ai-toepassen.js?v=3"></script>
-<script src="vakmanschap.js?v=2"></script>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="tekeningen.js?v=2"></script>
+<script src="ai-toepassen.js?v=4"></script>
+<script src="vakmanschap.js?v=3"></script>
 </body>
 </html>

@@ -1,26 +1,20 @@
-/* De doorsnede in de kop met vier klussen, de proefjes bij skills, hooks en subagents en de keuzeoefening. Alles rekent in de browser, er draait geen AI mee. */
+/* De werkplek in de kop met vier klussen, de proefjes bij skills, hooks en subagents en de keuzeoefening. Alles rekent in de browser, er draait geen AI mee. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
   const getal = n => Math.round(n).toLocaleString('nl-NL');
   const vellen = (n, soort) => ('<i' + (soort ? ' class="' + soort + '"' : '') + '></i>').repeat(n);
 
-  /* ---------- de doorsnede ---------- */
+  /* ---------- de werkplek ---------- */
   const HULP = ['regels', 'koppeling', 'skill', 'sub', 'hook', 'artifact']; // in de volgorde van de cijfers
   const NAAM = { regels: 'CLAUDE.md', koppeling: 'MCP', skill: 'skill', sub: 'subagent', hook: 'hook', artifact: 'artifact' };
   const stil = matchMedia('(prefers-reduced-motion: reduce)');
 
   const smal = matchMedia('(max-width: 700px)');
-  const tekenGebouw = () => window.Tekening.werkplek($('doorsnede'), smal.matches);
+  let vloer; // waar alles ligt: op een telefoon is de kamer anders ingedeeld
+  const tekenGebouw = () => { vloer = window.Tekening.werkplek($('doorsnede'), smal.matches); };
 
-  const stapel = (id, n, x, y, breed) => { // n blaadjes, verdeeld over torens van hooguit twintig
-    let uit = '';
-    for (let i = 0; i < n; i++) {
-      const t = Math.floor(i / 20);
-      uit += `<rect x="${x + t * (breed + 4) + (i * 7) % 5}" y="${y - 5 - (i % 20) * 5}" width="${breed}" height="5" fill="var(--papier)" stroke="var(--inkt)" stroke-width=".9"/>`;
-    }
-    $(id).innerHTML = uit;
-  };
+  const stapel = (id, n, waar) => { $(id).innerHTML = window.Tekening.rommel(n, vloer[waar]); };
   const stand = () => Object.fromEntries(HULP.map(h => [h, $('z-' + h).checked]));
 
   function zetGebouw() {
@@ -93,21 +87,20 @@
   }
 
   /* ---------- de klus laten lopen ---------- */
-  // elke stap: [zin onder de tekening, wat er beweegt]; punten zijn plekken in de tekening
-  const PLEK = { mail: [48, 444], koker: [162, 444], boven: [162, 236], bureau: [240, 236], hulp: [240, 470], luik: [468, 240], hal: [468, 520], poort: [540, 520], buiten: [694, 520], gleuf: [600, 118], vitrine: [679, 250] };
+  // elke stap: [zin onder de tekening, wat er beweegt]; punten zijn plekken uit vloer.plek
   function stappen(aan) {
     const S = [], n = KLUS[klus].mails, heeftMail = n > 0;
     const vel = (...plekken) => ({ vel: plekken });
     S.push(['Denken: wat heb ik nodig?', { bezig: 'd-ai' }]);
-    if (aan.regels) S.push(['Eerst lees ik het briefje aan de muur.', { bezig: 'd-ai' }]);
+    if (aan.regels) S.push(['Eerst lees ik het briefje op mijn bureau.', { bezig: 'd-ai' }]);
     if (heeftMail) {
       if (!aan.koppeling) S.push(['Doen: de mails ophalen. Maar er is geen weg naar de mailbox.', { bezig: 'd-ai' }]);
       else if (aan.sub) {
-        S.push(['Doen: de ' + n + ' mails gaan naar de hulp beneden.', { ...vel('mail', 'koker', 'hulp'), na: () => stapel('d-stapel2', n, 208, 494, 18) }]);
+        S.push(['Doen: de ' + n + ' mails gaan naar de hulp.', { ...vel('mail', 'koker', 'onder', 'hulp'), na: () => stapel('d-stapel2', n, 'rommel2') }]);
         S.push(['De hulp leest alles en schrijft één blaadje.', { bezig: 'd-hulp' }]);
-        S.push(['Alleen dat blaadje gaat naar boven.', { ...vel('hulp', 'koker', 'boven', 'bureau'), na: () => stapel('d-stapel', 1, 230, 262, 40) }]);
+        S.push(['Alleen dat blaadje komt op mijn bureau.', { ...vel('hulp', 'onder', 'boven', 'bureau'), na: () => stapel('d-stapel', 1, 'een') }]);
       } else {
-        S.push(['Doen: alle ' + n + ' mails komen op mijn bureau.', { ...vel('mail', 'koker', 'boven', 'bureau'), na: () => stapel('d-stapel', n, 200, 262, 28) }]);
+        S.push(['Doen: alle ' + n + ' mails komen op mijn bureau.', { ...vel('mail', 'koker', 'boven', 'bureau'), na: () => stapel('d-stapel', n, 'rommel') }]);
         S.push(['Kijken: ik lees ze zelf. ' + (n > 20 ? 'Het wordt vol hier.' : 'Dat past makkelijk.'), { bezig: 'd-ai' }]);
       }
     } else if (aan.koppeling || aan.sub) S.push(['Ik kan bij de mail of een hulp vragen, maar dat hoeft hier niet.', { bezig: 'd-ai' }]);
@@ -145,7 +138,7 @@
       if (d.vel) {
         const vel = $('d-vel');
         vel.removeAttribute('hidden');
-        await wacht(vel.animate(d.vel.map(k => ({ transform: `translate(${PLEK[k][0]}px, ${PLEK[k][1]}px)` })), { duration: 420 * (d.vel.length - 1) + 200, easing: 'ease-in-out', fill: 'forwards' }));
+        await wacht(vel.animate(d.vel.map(k => ({ transform: `translate(${vloer.plek[k][0]}px, ${vloer.plek[k][1]}px)` })), { duration: 420 * (d.vel.length - 1) + 200, easing: 'ease-in-out', fill: 'forwards' }));
         if (ik !== loop) return;
         await wacht(vel.animate([], { duration: 500 }));
         if (d.na) { vel.setAttribute('hidden', ''); d.na(); }

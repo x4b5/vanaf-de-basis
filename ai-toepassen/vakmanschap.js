@@ -76,7 +76,7 @@
     T('gesprek', '/clear', 'Leegt het bureau en begint opnieuw. Het oude gesprek blijft bewaard.', 'het bureau leegvegen', 'Tussen twee klussen die niets met elkaar te maken hebben.', 'code', 'context'),
     T('gesprek', 'Compaction', 'Het gesprek wordt vervangen door een samenvatting. Gaat vanzelf als het vol raakt, of met /compact.', 'een stapel papier omruilen voor één blaadje notities', 'Midden in een lange klus. Zeg erbij wat zeker bewaard moet blijven.', 'code', 'context'),
     T('gesprek', 'Checkpoint', 'Een herstelpunt bij elke vraag die je stelt. Met /rewind ga je terug, met bestanden en al.', 'opslaan in een computerspel', 'Als Claude de verkeerde kant op ging. Teruggaan werkt vaak beter dan bijsturen.', 'code', 'toestemming'),
-    T('geheugen', 'CLAUDE.md', 'Een tekstbestand met jouw afspraken, dat elke sessie vanzelf wordt gelezen.', 'het briefje boven het bureau', 'Als Claude dezelfde fout een tweede keer maakt.', 'code', 'regels'),
+    T('geheugen', 'CLAUDE.md', 'Een tekstbestand met jouw afspraken, dat elke sessie vanzelf wordt gelezen.', 'het briefje op het bureau', 'Als Claude dezelfde fout een tweede keer maakt.', 'code', 'regels'),
     T('geheugen', 'AGENTS.md', 'Een bestand met afspraken dat ook andere AI-programma\'s lezen. Claude gebruikt het als er geen CLAUDE.md is.', 'hetzelfde briefje, in een taal die elke uitzendkracht leest', 'Als je naast Claude nog andere AI-programma\'s gebruikt.', 'code', 'regels'),
     T('geheugen', 'Rules', 'Losse regelbestanden in de map .claude/rules. Ze kunnen zo staan dat ze alleen meekomen bij bepaalde bestanden.', 'een bordje bij de oven in plaats van bij de voordeur', 'Als je briefje te lang wordt en een deel maar soms geldt.', 'code', 'regels'),
     T('geheugen', 'Memory', 'Aantekeningen die Claude zelf maakt over jou en je werk. In Claude Code heet het auto memory.', 'het notitieboekje van je collega', 'Kijk er af en toe in, en haal weg wat niet meer klopt.', 'beide', 'regels'),
@@ -123,6 +123,7 @@
 
   function toonTerm(t) {
     [...$('termen').children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === t.n)));
+    $('term').dataset.laag = t.laag; // kleur van de laag
     $('term').innerHTML = '<h4>' + t.n + '</h4><p>' + t.w + '</p><dl><div><dt>Vergelijk het met</dt><dd>' + t.v + '</dd></div><div><dt>Zo gebruik je het</dt><dd>' + t.g + '</dd></div><div><dt>Waar</dt><dd>' + PLAATS[t.plek] + '</dd></div></dl><a href="#' + t.a + '">Lees en probeer verder</a>';
   }
   const knopjes = lijst => { $('termen').innerHTML = lijst.map(t => '<button type="button">' + t.n + '</button>').join(''); };
@@ -322,7 +323,7 @@
   let onderdeel = 4;
   $('stekker-lijst').innerHTML = STEKKER.map((q, i) => '<button type="button" data-cijfer="' + (i + 1) + '"><b>' + (i + 1) + '</b>' + q[0] + '</button>').join('');
   function toonOnderdeel() {
-    document.querySelectorAll('#stekker .cijfer').forEach(c => c.classList.toggle('aan', Number(c.dataset.cijfer) === onderdeel));
+    document.querySelectorAll('#stekker .bordje').forEach(c => c.classList.toggle('aan', Number(c.dataset.cijfer) === onderdeel));
     [...$('stekker-lijst').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i + 1 === onderdeel)));
     $('stekker-tekst').textContent = STEKKER[onderdeel - 1][1];
   }
