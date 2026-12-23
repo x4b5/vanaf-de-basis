@@ -1,57 +1,87 @@
-# De stijl: een oude encyclopedie
+# De stijl
 
-Elke pagina ziet eruit als een plaat uit dezelfde encyclopedie. `thuisbatterij/` is het voorbeeld.
+Elk thema heeft een eigen gezicht: eigen kleuren, eigen titelletter en een eigen manier van tekenen. Wat overal hetzelfde blijft,
+is hoe een pagina werkt: de bladspiegel, de genummerde labels en de knoppen waar je aan draait.
+
+Voorbeelden: `thuisbatterij/` en `git/`. Leg ze naast elkaar en je ziet hoe ver twee thema's uit elkaar mogen liggen.
+
+## Wat staat waar
+
+| Bestand | Wat het doet |
+|---|---|
+| `plaat.css` | Bladspiegel, knoppen, schuiven, `.kolom`, `.opening`, `.breed`, `.cijferlijst`, `.foto` |
+| `helder.css` | Per thema vier kleuren en een titelletter, plus labels, foto's in kleur en de donkere stand |
+| `helder.js` | `window.Helder`: `bordje` (label), `wijd` (breedte van een tekst), `reeks` en `f1` |
+| `plaat.js`, `huisraad.js` | Van de oude, gearceerde stijl. Alleen nog voor pagina's die niet zijn omgezet. Verdwijnt daarna |
+
+De tekenstijl zelf staat in de map van het thema, niet hier.
 
 ## Aansluiten
 
 ```html
-<html lang="nl" data-onderwerp="saldering">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<html lang="nl" data-onderwerp="mcp">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="saldering.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=1">
+<link rel="stylesheet" href="mcp.css?v=3">
 ...
-<script src="../stijl/plaat.js?v=1"></script>
-<script src="saldering.js?v=2"></script>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="mcp.js?v=3"></script>
 ```
 
-`plaat.css` regelt papier, letters, knoppen, schuiven, labels, foto's en bladspiegel, ook voor donkere schermen. In het eigen
-css-bestand staat alleen wat bij dat onderwerp hoort. AI en Economie staan in een eigen repo: zet daar een kopie van `plaat.css`
-en `plaat.js` neer en verander die niet. Wijzigingen gebeuren hier.
+AI en Economie staan in een eigen repo: zet daar een kopie van `plaat.css`, `helder.css` en `helder.js` neer en verander die niet.
+Wijzigingen gebeuren hier.
 
-## Kleur
+## De thema's
 
-- De pagina bestaat uit papier en inkt. Gebruik `--papier`, `--papier-diep`, `--inkt`, `--zacht` en `--lijn`, nooit losse kleuren.
-- Eén accent, `--accent`, wijst aan waar de pagina over gaat. In de thuisbatterij is dat de batterij, en verder zo min mogelijk.
-- De accentkleuren per onderwerp staan boven in `plaat.css`. Een nieuw onderwerp krijgt daar een regel met `--al` (op licht papier)
-  en `--ad` (op donker papier). Beide moeten minstens 4,5:1 contrast hebben met het papier.
-- Moet je soorten uit elkaar houden, doe dat dan met streep, stip en arcering, en niet met een tweede kleur.
+Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspunt voor de tekeningen; werk het uit in de eigen map.
 
-## Letter
+| Thema | Kleur | Titelletter | Hoe je tekent |
+|---|---|---|---|
+| AI | lichtblauw met kobalt | Spectral | Werkplaats: machines van binnen, witte panelen, gekleurde knoppen en draden |
+| Economie | hemelsblauw met goud | Outfit | Reisaffiche: grote vlakken zonder omtrek, markt, haven, munten en fabriek |
+| Energie, saldering | zonnegeel met bosgroen | Bricolage Grotesque | Knipwerk: lagen gekleurd papier over elkaar, met een klein schaduwrandje en geen omtrek |
+| Thuisbatterij | aqua met zongeel | Red Hat Display | Opengewerkt huis: dunne donkere omtrek, felle techniek, bleke meubels |
+| MCP | mintgroen | Schibsted Grotesk | Metrokaart: dikke gekleurde lijnen, ronde haltes, stekkers en stopcontacten |
+| Kortste dag | lichtblauw met avondoranje | Familjen Grotesk | Landschap: kleurverlopen in de lucht, silhouetten, een grote zon |
+| Wat komt eraan? | koraal | Gabarito | Maquette: schuine blokken met drie tinten per blok, als speelgoed op tafel |
+| Werken met Claude | lila | Funnel Display | Bureau van boven: briefjes, mappen en potloden, los neergelegd |
+| Computer science | roze met munt | Handjet | Pixels: alles op een raster van vierkantjes, zonder ronde hoeken |
+| Git en GitHub | appelgroen | Lexend | Stickers: dikke ronde omtrek, taart, foto's en een map met kelder |
+| Digitale veiligheid | cyaan met geel | Zilla Slab | Slotenmaker: sloten en sleutels doorgezaagd, metaal in twee tinten, pinnen elk een kleur |
 
-Titels, cijfers in labels en grote uitkomsten staan in Old Standard TT (`--titel`), al het andere in Alegreya Sans (`--tekst`).
+Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
+
+- `--kleur` is de grote kleur, voor de kop van de pagina. Licht genoeg om donkere tekst op te lezen.
+- `--ti` is de donkere inkt, voor tekst en voor lijnen in tekeningen.
+- `--fel` laat zien wat gekozen is.
+- `--al` is voor links en knoppen, en haalt minstens 4,5:1 contrast op wit. Gebruik hem niet als tekst op `--kleur`.
+
+De rest volgt daaruit: `--band`, `--inkt`, `--zacht`, `--lijn`, `--papier`, `--papier-diep` en `--blad`, ook voor donkere schermen.
 
 ## Tekenen
 
-- Teken een doorsnede waarin elk onderdeel herkenbaar is, zo groot mogelijk. Op een telefoon komt hij tot de rand van het scherm.
-  Schuif onderdelen daar dichter bij elkaar in plaats van alles te verkleinen.
-- Fijne lijnen: omtrek 1,4 tot 1,8, details 0,7 tot 1.
-- Het licht komt van linksboven. De rechterkant van een voorwerp ligt dus in de schaduw.
-- Schaduw is arcering: `ets-licht`, `ets-half`, `ets-diep`. Materiaal ook: `ets-steen`, `ets-aarde`, `ets-zand`, `ets-vlak`.
-  Gebruik ze als `fill="url(#ets-half)"`. `ets-accent` en `ets-accent-diep` zijn voor het onderdeel waar het om gaat.
-- `window.Plaat` heeft hulpjes: `pad`, `vak`, `rond`, `doos` (schuine doos), `label` en `dobbel` (vast toeval).
-- `huisraad.js` heeft wat in meer platen terugkomt: `lucht` (dag en nacht), `mast`, `boom`, `kamer`, `raam` en `hanglamp`.
+- **In één oogopslag.** Wie nog niets leest, moet zien wat het is. Kijk er op armlengte naar.
+- Teken een doorsnede waarin alle onderdelen los te herkennen zijn, zo groot mogelijk. Laat weg wat niets uitlegt.
+- Wat telt krijgt een volle, felle kleur. Omgeving en meubels zijn bleek, met een dunnere of lichtere lijn.
+- Vlakke kleur, geen arcering. Schaduw is een tweede tint van dezelfde kleur.
+- Eén kleur betekent overal op de pagina hetzelfde. Bij de thuisbatterij is geel altijd zon. Laat kleur nooit het enige verschil
+  zijn: zet er ook een woord, een vorm of een plek bij.
+- De tekening ligt altijd op een licht vlak, ook op een donker scherm. Gebruik in de tekening dus vaste kleuren of `--ti`, en nooit
+  `--inkt` of `--papier`, want die draaien om. Nacht is middenblauw, geen zwart.
 - Zet een grote tekening in `<figure class="plaat">` met een `<figcaption>`.
 
 ## Genummerde labels
 
-- Elk onderdeel krijgt een cijfer in een rondje met een lijntje ernaartoe: `Plaat.label({ x, y, n, naar: [x, y], maat })`.
-- Kies `maat` zo dat een cijfer op een telefoon minstens 15 pixels groot is: `Math.max(16, 15 / schaal)`.
+- `Helder.bordje({ x, y, n, naam, tekst, naar: [x, y], maat, aan, links })` tekent een cijfer met een naam, zo nodig een getal en een
+  lijntje naar het onderdeel. Klikken vang je op met `[data-cijfer]`.
+- Kies `maat` zo dat een cijfer minstens 14,5 pixels groot is: `Math.max(16, 14.5 / schaal)`.
+- Op een breed scherm staat de naam in de tekening. Laat `naam` op een telefoon weg en schuif de onderdelen dichter bij elkaar.
 - Onder de tekening staat `<div class="cijferlijst">` met dezelfde cijfers en de namen. Klikken op cijfer of naam geeft uitleg.
 
 ## Foto's
 
-`<figure class="foto">` toont een foto in één kleur. Zet maker en licentie eronder, met "in één kleur getoond" erbij.
-Is kleur nodig om de foto te begrijpen, zet dan `filter: none` in het eigen css-bestand.
+`<figure class="foto">`, in kleur, met maker en licentie eronder. Schrijf erbij als de foto verkleind of bijgesneden is.
 
 ## Nakijken
 
