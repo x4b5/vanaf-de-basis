@@ -2,7 +2,7 @@
    Per uur gerekend: wat je tegelijk opwekt en gebruikt telt als zelf gebruikt. */
 (function () {
   'use strict';
-  const KOOP = .25, VERKOOP = .07;
+  const KOOP = .3, VERKOOP = .03;
   const APPARATEN = [
     { id: 'was', naam: 'Wasmachine', kwh: 1, duur: 2 },
     { id: 'vaat', naam: 'Vaatwasser', kwh: 1, duur: 2 },

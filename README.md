@@ -4,11 +4,10 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 
 - [AI vanaf de basis](https://github.com/x4b5/ai-vanaf-de-basis)
 - [Economie vanaf de basis](https://github.com/x4b5/economie-vanaf-de-basis)
-- Saldering: één pagina, staat in deze repo in `saldering/`
+- Energie: een thema met een overzicht in `energie/` en twee pagina's, Saldering in `saldering/` en Thuisbatterij in `thuisbatterij/`
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
-- Thuisbatterij: één pagina, staat in deze repo in `thuisbatterij/`
 - Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
 - Computer science: een leersite met twaalf hoofdstukken, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
@@ -16,6 +15,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 accentkleur in `stijl/plaat.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
+Hoort een onderwerp bij een bestaand thema, zoals energie, dan krijgt het geen eigen deur maar een plek op de themapagina.
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -31,6 +31,10 @@ lijstje `SPOREN` in `ontwikkelingen.js` aan.
 
 De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmodel staat apart in `model.js`; de beginstanden
 van de schuiven staan in `index.html`.
+
+De drie pagina's over energie rekenen met dezelfde stroomprijzen: 30 cent kopen (16 stroom, 14 belasting) en 3 cent overhouden bij verkopen
+(8 min 5 kosten). Verandert dat, pas dan `energie/index.html`, `saldering/index.html`, `saldering/dagspel.js` en `thuisbatterij/index.html`
+samen aan. `energie/` gebruikt ook het rekenmodel uit `thuisbatterij/model.js`.
 
 De gedeelde stijl staat in `stijl/`: papier, letters, accentkleur per onderwerp, arceringen en genummerde labels. De tekenregels staan in
 `stijl/README.md`. De voorpagina en
