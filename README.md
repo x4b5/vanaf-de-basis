@@ -36,6 +36,8 @@ De drie pagina's over energie rekenen met dezelfde stroomprijzen: 30 cent kopen 
 (8 min 5 kosten). Verandert dat, pas dan `energie/index.html`, `saldering/index.html`, `saldering/dagspel.js` en `thuisbatterij/index.html`
 samen aan. `energie/` gebruikt ook het rekenmodel uit `thuisbatterij/model.js`.
 
+De tekenstijl van `energie/` en `saldering/` is knipwerk en staat in `energie/papier.js` en `energie/papier.css`. Verandert een van die twee, verhoog dan `?v=` op beide pagina's.
+
 Elk thema heeft een eigen gezicht: eigen kleuren, letter en tekenstijl. Welke dat zijn en hoe je tekent staat in `stijl/README.md`.
 De voorpagina, `thuisbatterij/` en `git/` zijn de voorbeelden; de andere pagina's volgen.
 
