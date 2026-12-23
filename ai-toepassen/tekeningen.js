@@ -30,6 +30,7 @@
 
   const bureau = (b, h) => schaduw(-b / 2, 0, b, h, 14, 9) + vak(-b / 2, 0, b, h, HOUT2, 14) + vak(-b / 2, 0, b, h - 9, HOUT, 14) + lijn(`M${-b / 2 + 22} ${h - 30}h${b * 0.3}M${b * 0.12} ${h - 24}h${b * 0.24}`, '#efbf84', 3);
   const potlood = kleur => vak(-34, -5, 56, 10, kleur, 2) + vak(-40, -5, 9, 10, '#f58ac4', 3) + vlek('M22 -5L38 0L22 5Z', '#ffe6c4') + vlek('M32 -2L38 0L32 2Z', INKT);
+  const loep = () => lijn('M12 12L30 30', INKT, 10) + lijn('M14 14L28 28', KLEUR.gesprek[0], 5) + rond(0, 0, 20, INKT) + rond(0, 0, 14.5, '#d8f1ff') + lijn('M-8 -3a9 9 0 0 1 7 -6', WIT, 3.5);
   const briefje = () => schaduw(-36, -36, 72, 72, 3, 5) + vlek('M-36 -36H36V20L20 36H-36Z', KLEUR.regels[0]) + vlek('M36 20H20V36Z', KLEUR.regels[1]) + lijn('M-24 -20h34', INKT, 5) + lijn('M-24 -5h46M-24 7h38M-24 19h30', '#a87900', 3) + rond(0, -34, 7, KLEUR.hook[0]) + rond(-2, -36, 2.4, WIT);
   const map = (kleur, b = 112, h = 84) => vlek(`M0 8q0-8 8-8h30l9 11h${b - 55}q8 0 8 8v${h - 27}q0 8-8 8H8q-8 0-8-8Z`, kleur);
   const NAMEN = ['sponsors', 'jubileum', 'notulen', 'toernooi', 'weekbrief'];
@@ -48,48 +49,44 @@
   const koker = d => lijn(d, '#0b8c9e', 25) + lijn(d, KLEUR.koppeling[0], 19) + lijn(d, '#e2fafc', 9);
 
   /* ---------- 1. de werkplek zonder dak ---------- */
-  // alle plekken op een breed en op een smal scherm; onder plek staat waar een blaadje langskomt
-  const BREED = {
-    maat: [1120, 600], kamer: [160, 22, 742, 556], deur: [888, 424, 232, 116], claude: [500, 176, 380, 152], hulp: [420, 442, 240, 104], briefje: [352, 226], kast: [736, 62], poort: [826, 540], bord: [1012, 172], bus: [66, 306],
-    koker: 'M108 306H235M235 248V496M235 248H296M235 496H288', potlood: [604, 296, -14], boek: [622, 236], plant: [204, 80], mensen: [[985, 460], [1056, 500], [1068, 424]], struiken: [[40, 60, 34], [96, 96, 22], [60, 520, 38], [118, 556, 20], [946, 566, 24], [1090, 326, 24]],
-    een: [428, 268], rommel: [404, 196, 262, 108], rommel2: [312, 452, 200, 66],
-    plek: { mail: [66, 306], koker: [235, 306], boven: [235, 248], onder: [235, 496], bureau: [500, 262], hulp: [420, 496], luik: [500, 262], hal: [700, 480], poort: [826, 490], buiten: [985, 482], gleuf: [880, 172], vitrine: [1012, 180] },
-    cijfers: [[330, 122, 352, 196], [196, 190, 235, 268], [752, 350, 782, 296], [560, 404, 462, 386], [690, 546, 768, 512], [956, 310, 984, 262]]
-  };
-  const SMAL = {
+  // kamer, meubels en cijfers; onder plek staat waar een blaadje langskomt
+  const VLOER = {
     maat: [620, 846], kamer: [14, 14, 592, 632], deur: [434, 634, 126, 212], claude: [268, 170, 296, 142], hulp: [226, 462, 216, 104], briefje: [164, 216], kast: [448, 42], poort: [497, 634], bord: [262, 748], bus: [70, 748],
-    koker: 'M70 700V240M70 240H108M70 514H106', potlood: [350, 282, -14], boek: [352, 224], plant: [58, 62], mensen: [[470, 740], [540, 786], [440, 806]], struiken: [[592, 704, 26], [160, 822, 20], [376, 826, 18]],
+    koker: 'M70 700V240M70 240H108M70 514H106', loep: [368, 276], boek: [352, 222], plant: [58, 62], mensen: [[470, 740], [540, 786], [440, 806]], struiken: [[592, 704, 26], [160, 822, 20], [376, 826, 18]],
     een: [220, 280], rommel: [208, 184, 196, 104], rommel2: [130, 474, 180, 66],
-    plek: { mail: [70, 748], koker: [70, 640], boven: [70, 240], onder: [70, 514], bureau: [268, 256], hulp: [226, 516], luik: [268, 256], hal: [480, 420], poort: [497, 590], buiten: [470, 760], gleuf: [390, 560], vitrine: [262, 756] },
-    cijfers: [[116, 146, 150, 190], [120, 366, 70, 366], [446, 336, 478, 282], [350, 402, 268, 402], [398, 604, 446, 590], [356, 676, 326, 700]]
+    plek: { mail: [70, 748], koker: [70, 640], boven: [70, 240], onder: [70, 514], bureau: [268, 256], hulp: [226, 516], luik: [268, 256], hal: [480, 420], poort: [497, 590], buiten: [470, 760], gleuf: [390, 560], vitrine: [262, 756] }
   };
-  const HULP = [['regels', 'CLAUDE.md'], ['koppeling', 'MCP'], ['skill', 'Skill'], ['sub', 'Subagent'], ['hook', 'Hook'], ['artifact', 'Artifact']];
+  // [naam, x, y, waar het lijntje heen wijst, tekst links van het cijfer]
+  const CIJFERS = [['CLAUDE.md', 96, 134, [150, 190]], ['MCP', 112, 412, [70, 412]], ['Skill', 500, 330, [500, 276]], ['Subagent', 350, 412, [268, 402]], ['Hook', 398, 604, [446, 590], true], ['Artifact', 358, 682, [326, 706]],
+    ['Claude', 340, 54, [306, 84]], ['Opdracht', 232, 350, [264, 284]], ['Bureau', 104, 338, [150, 302]], ['Deur', 586, 678, [548, 644], true], ['Nakijken', 392, 372, [374, 290]]];
 
-  function werkplek(svg, smal) {
-    const o = smal ? SMAL : BREED, [B, H] = o.maat, schaal = (svg.clientWidth || (smal ? 358 : 1100)) / B, maat = Math.max(16, 14.5 / schaal);
-    const [kx, ky, kb, kh] = o.kamer, [cx, cy, cb, ch] = o.claude, [hx, hy, hb, hh] = o.hulp, los = (p, inhoud) => zet(p[0], p[1], inhoud, 1, p[2]);
+  function werkplek(svg) {
+    const o = VLOER, [B, H] = o.maat, schaal = (svg.clientWidth || 560) / B, maat = Math.max(16, 14.5 / schaal), namen = schaal > 0.75;
+    const [kx, ky, kb, kh] = o.kamer, [cx, cy, cb, ch] = o.claude, [hx, hy, hb, hh] = o.hulp;
     // aan: het ding zelf. uit: alleen de plek waar het hoort, als stippellijn
-    const deel = (id, inhoud, plek) => `<g class="deel uit" id="d-${id}"><g class="ding">${inhoud}</g><g class="plek">${plek}</g></g>`;
+    const NR = { regels: 1, koppeling: 2, skill: 3, sub: 4, hook: 5, artifact: 6 };
+    const deel = (id, inhoud, plek) => `<g class="deel uit" id="d-${id}" data-cijfer="${NR[id]}"><g class="ding">${inhoud}</g><g class="plek">${plek}</g></g>`;
+    const vast = (n, inhoud) => `<g class="vast" data-cijfer="${n}">${inhoud}</g>`; // wat er altijd is
     const stip = (x, y, b, h, r = 10) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${r}"/>`;
     svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
     svg.innerHTML =
       vak(0, 0, B, H, '#d3f0bd') + o.struiken.map(([x, y, r]) => zet(x, y, struik(r))).join('') +
       // de kamer: muur, vloer, kleed en de deur naar buiten
       schaduw(kx, ky, kb, kh, 16, 10) + vak(kx, ky, kb, kh, '#a889ea', 16) + vak(kx + 13, ky + 13, kb - 26, kh - 26, '#f3ecff', 6) +
-      lijn(reeks(Math.floor((kh - 40) / 46), i => `M${kx + 14} ${ky + 58 + i * 46}h${kb - 28}`), '#e8dcfd', 2) + vak(...o.deur, '#fbe7c6') + vak(cx - cb / 2 - 24, cy - 74, cb + 48, ch + 108, '#dccbff', 26) +
+      lijn(reeks(Math.floor((kh - 40) / 46), i => `M${kx + 14} ${ky + 58 + i * 46}h${kb - 28}`), '#e8dcfd', 2) + vast(10, vak(...o.deur, '#fbe7c6') + vak(o.deur[0] + o.deur[2] - 2, o.deur[1] + 8, 13, 92, HOUT2, 5) + rond(o.deur[0] + o.deur[2] + 4, o.deur[1] + 86, 4, INKT)) + vak(cx - cb / 2 - 24, cy - 74, cb + 48, ch + 108, '#dccbff', 26) +
       zet(o.plant[0], o.plant[1], rond(5, 6, 26, 'rgb(40 22 74 / .12)') + rond(0, 0, 25, '#ff9d76') + struik(20)) +
       o.mensen.map(([x, y], i) => zet(x, y, mens(['#ffb14a', '#7aa5ff', '#f58ac4'][i], ['#6b3f1d', '#2b2140', '#b8651f'][i]))).join('') +
       deel('koppeling', koker(o.koker), `<path d="${o.koker}"/>`) + zet(o.bus[0], o.bus[1], bus()) +
-      zet(cx, cy, bureau(cb, ch)) + `<g id="d-ai">${zet(cx, cy, robot(KLEUR.claude))}</g>` + zet(cx, cy + 74, blad(52, 64)) + los(o.potlood, potlood(KLEUR.artifact[0])) +
+      vast(9, zet(cx, cy, bureau(cb, ch))) + `<g id="d-ai" class="vast" data-cijfer="7">${zet(cx, cy, robot(KLEUR.claude))}</g>` + vast(8, zet(cx, cy + 74, blad(52, 64))) +
       deel('regels', zet(o.briefje[0], o.briefje[1], briefje(), 1, -6), stip(o.briefje[0] - 36, o.briefje[1] - 36, 72, 72, 4)) +
-      `<g id="d-stapel"></g><g id="d-open" hidden>${zet(o.boek[0], o.boek[1], openMap(), 1, 5)}</g>` +
-      zet(o.kast[0], o.kast[1], kastbak()) + deel('skill', zet(o.kast[0], o.kast[1], kast(!smal)), stip(o.kast[0] + 18, o.kast[1] + 18, 104, 192)) +
+      `<g id="d-stapel"></g><g id="d-open" hidden>${zet(o.boek[0], o.boek[1], openMap(), 0.9, 5)}</g>` + vast(11, zet(o.loep[0], o.loep[1], loep())) +
+      zet(o.kast[0], o.kast[1], kastbak()) + deel('skill', zet(o.kast[0], o.kast[1], kast(namen)), stip(o.kast[0] + 18, o.kast[1] + 18, 104, 192)) +
       deel('sub', zet(hx, hy, bureau(hb, hh)) + `<g id="d-hulp">${zet(hx, hy, robot(KLEUR.sub), 0.86)}</g>` + zet(hx, hy + 58, blad(44, 54)), stip(hx - hb / 2, hy, hb, hh, 14) + stip(hx - 36, hy - 98, 72, 90, 22)) + '<g id="d-stapel2"></g>' +
       '<g id="d-vel" hidden>' + blad(38, 48, KLEUR.claude[0]) + '</g>' +
       deel('hook', zet(o.poort[0], o.poort[1], poort() + `<g id="d-lamp">${lamp()}</g>`), stip(o.poort[0] - 60, o.poort[1] - 118, 120, 118, 8) + stip(o.poort[0] - 40, o.poort[1] - 96, 80, 96, 2)) +
       `<g id="d-alarm" hidden>${zet(o.poort[0], o.poort[1], lijn('M-30 -134l-14 -8M-20 -148l-8 -13M0 -153v-15M20 -148l8 -13M30 -134l14 -8', KLEUR.hook[0], 5))}</g>` +
       deel('artifact', zet(o.bord[0], o.bord[1], bord()), stip(o.bord[0] - 68, o.bord[1] - 84, 136, 160, 12)) +
-      HULP.map(([id, naam], i) => { const [x, y, nx, ny] = o.cijfers[i]; return bordje({ x, y, n: i + 1, naam: smal ? '' : naam, naar: [nx, ny], maat }).replace('<g ', `<g id="d-n-${id}" `); }).join('');
+      CIJFERS.map(([naam, x, y, naar, links], i) => bordje({ x, y, n: i + 1, naam: namen ? naam : '', naar, maat, links })).join('');
     return o;
   }
 

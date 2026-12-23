@@ -1,4 +1,4 @@
-/* De woordenkaart en de proefjes over het vak: model, prompt, context, CLAUDE.md, MCP, artifacts, toestemming en de gildetrap.
+/* De woordenkaart en de proefjes over het vak: model, prompt, context, CLAUDE.md, MCP, artifacts en toestemming.
    Alles rekent in de browser, er draait geen AI mee. */
 (function () {
   'use strict';
@@ -9,44 +9,6 @@
   async function kopieer(knop, tekst, bron) {
     try { await navigator.clipboard.writeText(tekst); knop.textContent = 'Gekopieerd'; }
     catch (e) { getSelection().selectAllChildren(bron); knop.textContent = 'Tekst geselecteerd, kopieer hem nu zelf'; }
-  }
-
-  /* Een meerkeuzeoefening. vragen: [{ s: situatie, o: [opties], g: goede optie, u: uitleg, niet: { optie: waarom niet } }] */
-  function oefening(doel, vragen, slot) {
-    let nr = 0, inEen = 0, gemist = false;
-    doel.innerHTML = '<p class="teller"></p><p class="situatie" tabindex="-1"></p><div class="keuzes"></div><p class="uitkomst" aria-live="polite"></p><button type="button" hidden>Volgende</button>';
-    const [teller, situatie, keuzes, tekst, verder] = doel.children;
-    function toon() {
-      const klaar = nr >= vragen.length, q = vragen[nr];
-      gemist = false;
-      teller.textContent = klaar ? 'Klaar' : 'Vraag ' + (nr + 1) + ' van ' + vragen.length;
-      situatie.textContent = klaar ? 'Je had er ' + inEen + ' van de ' + vragen.length + ' in één keer goed.' : q.s;
-      tekst.textContent = klaar ? slot : '';
-      keuzes.innerHTML = klaar ? '' : q.o.map(o => '<button type="button">' + o + '</button>').join('');
-      verder.hidden = !klaar;
-      verder.textContent = klaar ? 'Opnieuw' : 'Volgende';
-    }
-    keuzes.addEventListener('click', e => {
-      const knop = e.target.closest('button');
-      if (!knop || !verder.hidden) return;
-      const q = vragen[nr], k = knop.textContent;
-      if (k === q.g) {
-        knop.className = 'goed';
-        if (!gemist) inEen++;
-        tekst.textContent = 'Klopt. ' + q.u;
-        verder.hidden = false;
-      } else {
-        knop.className = 'mis';
-        gemist = true;
-        tekst.textContent = (q.niet && q.niet[k]) || 'Er past iets beter.';
-      }
-    });
-    verder.addEventListener('click', () => {
-      if (nr >= vragen.length) { nr = 0; inEen = 0; } else nr++;
-      toon();
-      situatie.focus();
-    });
-    toon();
   }
 
   /* ---------- de woordenkaart ---------- */
@@ -156,17 +118,6 @@
     if (hits.length) toonTerm(hits[0]); else $('term').innerHTML = '';
   });
 
-  const W = (s, g, fout, u) => ({ s, g, o: [g, ...fout].sort((a, b) => a.localeCompare(b, 'nl')), u,
-    niet: Object.fromEntries(fout.map(f => [f, f + ' is iets anders: ' + TERMEN.find(t => t.n === f).v + '.'])) });
-  oefening($('woordtoets'), [
-    W('Claude vergat na een lang gesprek wat je aan het begin had afgesproken.', 'Compaction', ['Checkpoint', 'Knowledge cutoff', 'Hook'], 'Het gesprek werd samengevat en de afspraak viel erbuiten.'),
-    W('Claude weet niet wie gisteren de wedstrijd won.', 'Knowledge cutoff', ['Hallucinatie', 'Compaction', 'Sandbox'], 'Het model leerde tot een vaste datum. Laat hem het opzoeken.'),
-    W('In een mail stond een zin die jij niet zag, en ineens wil Claude je adresboek doorsturen.', 'Prompt injection', ['Hallucinatie', 'System prompt', 'Auto mode'], 'Een opdracht van buiten deed zich voor als die van jou.'),
-    W('Je wilt dat Claude eerst vertelt wat hij gaat doen, en pas begint als jij ja zegt.', 'Plan mode', ['Extended thinking', 'Auto mode', 'Output style'], 'Eerst de bouwtekening, dan het werk.'),
-    W('Je wilt zijn laatste drie wijzigingen in één keer ongedaan maken.', 'Checkpoint', ['/clear', 'Compaction', 'Worktree'], 'Met /rewind kies je het herstelpunt van voor die wijzigingen.'),
-    W('Claude mag bij je agenda, zonder dat jij iets overtikt.', 'Connector', ['Plugin', 'Skill', 'Artifact'], 'Een connector is een kant-en-klare MCP-verbinding in je account.')
-  ], 'Een woord vergeten? Zoek het hierboven op en kijk in welke laag het zit.');
-
   /* ---------- model en kosten ---------- */
   // prijzen in dollar per miljoen tokens, platform.claude.com, 22 december 2026
   const MATEN = [
@@ -190,12 +141,6 @@
   ['k-mails', 'k-woorden'].forEach(id => $(id).addEventListener('input', kosten));
 
   const M = ['Haiku', 'Sonnet', 'Opus', 'Fable', 'Eerst effort hoger'];
-  oefening($('motortoets'), [
-    { s: '5.000 korte reacties sorteren: klacht, vraag of compliment.', o: M, g: 'Haiku', u: 'Veel, klein en steeds hetzelfde. Hier telt snelheid. Controleer wel een steekproef.', niet: { Sonnet: 'Kan, maar je betaalt veel meer voor hetzelfde lijstje. Begin klein.', Opus: 'Dat is een vrachtwagen voor een envelop.', Fable: 'Dat is een vrachtwagen voor een envelop.', 'Eerst effort hoger': 'Er valt hier weinig na te denken. Welk model is genoeg?' } },
-    { s: 'Een nette brief maken van je eigen aantekeningen.', o: M, g: 'Sonnet', u: 'Duidelijk omschreven werk. Snel genoeg om er een paar rondjes van te maken.', niet: { Haiku: 'Kan lukken, maar toon en opbouw vragen net wat meer. Eén maat groter.', Opus: 'Werkt prima, maar het kan met minder.', Fable: 'Veel te zwaar voor één brief.', 'Eerst effort hoger': 'Je hebt nog geen model gekozen. Welk past bij duidelijk omschreven werk?' } },
-    { s: 'Een jaar aan verslagen doorlezen, tegenstrijdigheden zoeken en er een plan van maken.', o: M, g: 'Opus', u: 'Lang, veel stappen, en onderweg wordt pas duidelijk wat telt.', niet: { Haiku: 'Voor een lange klus met veel samenhang is dit te licht.', Sonnet: 'Kan een eind komen. Maar bij lang werk met losse eindjes is één maat groter verstandig.', Fable: 'Bewaar die voor als dit niet lukt.', 'Eerst effort hoger': 'Goede gedachte voor daarna. Kies eerst een model om mee te beginnen.' } },
-    { s: 'Opus maakt een denkfout in een lastige planning. Wat probeer je als eerste?', o: M, g: 'Eerst effort hoger', u: 'Anthropic raadt aan eerst aan deze knop te draaien. Lukt het dan nog niet, dan is Fable aan de beurt.', niet: { Haiku: 'Een kleiner model lost een denkfout niet op.', Sonnet: 'Een kleiner model lost een denkfout niet op.', Opus: 'Die gebruik je al.', Fable: 'Kan, maar er is een goedkopere stap die vaak genoeg is.' } }
-  ], 'Weet je het niet zeker? Laat twee modellen dezelfde klus doen en vergelijk.');
 
   /* ---------- prompt bouwen ---------- */
   const STUKJES = [
@@ -400,29 +345,9 @@
   }
   [...$('modus').children].forEach((b, i) => b.addEventListener('click', () => modus(i)));
 
-  /* ---------- de gildetrap ---------- */
-  const TRAP = [
-    ['Leerling', 'Je vraagt goed.', ['Ik geef feiten en doel mee in mijn vraag', 'Ik open een nieuw gesprek bij een nieuwe klus', 'Ik vraag om bewijs, niet om "klopt het?"', 'Ik laat Claude vragen stellen als ik het zelf nog niet weet']],
-    ['Gezel', 'Je richt in.', ['Ik heb een CLAUDE.md of een Project met mijn afspraken', 'Ik maakte een skill van werk dat terugkomt', 'Ik heb één connector, met zo min mogelijk rechten', 'Ik bewaar iets als artifact en werk het bij']],
-    ['Meester', 'Je laat los.', ['Ik laat eerst een plan maken bij een grote klus', 'Ik stuur een subagent op pad voor leeswerk', 'Wat nooit mag, heb ik dichtgezet met een hook of rechten', 'Claude controleert zijn werk aan een proef die ik koos']]
-  ];
-  let gedaan = {};
-  try { gedaan = JSON.parse(localStorage.getItem('claude-gilde')) || {}; } catch (e) { /* geen opslag: dan alleen voor nu */ }
-  $('gilde').innerHTML = TRAP.map((t, i) => '<div class="trede"><h3>' + t[0] + '</h3><p>' + t[1] + '</p><div class="stukjes">' + t[2].map((z, k) => '<label><input type="checkbox" data-gilde="' + i + k + '"' + (gedaan['' + i + k] ? ' checked' : '') + '><span>' + z + '</span></label>').join('') + '</div></div>').join('');
-  function gilde() {
-    const open = TRAP.findIndex((t, i) => t[2].some((_, k) => !gedaan['' + i + k]));
-    [...$('gilde').children].forEach((d, i) => d.classList.toggle('af', TRAP[i][2].every((_, k) => gedaan['' + i + k])));
-    const volgende = open < 0 ? '' : TRAP[open][2].find((_, k) => !gedaan['' + open + k]);
-    $('gilde-tekst').textContent = open < 0 ? 'Alles afgevinkt. Een meester leidt ook leerlingen op: aan wie leg jij dit uit?' : 'Je volgende stap als ' + TRAP[open][0].toLowerCase() + ': "' + volgende + '".';
-  }
-  $('gilde').addEventListener('change', e => {
-    gedaan[e.target.dataset.gilde] = e.target.checked;
-    try { localStorage.setItem('claude-gilde', JSON.stringify(gedaan)); } catch (x) { /* idem */ }
-    gilde();
-  });
-
-  kiesLaag('geheugen'); kosten(); prompt(); beginBureau(); mdBlad(); tekenStekker(); vitrine(); modus(1); gilde();
+  kiesLaag('geheugen'); kosten(); prompt(); beginBureau(); mdBlad(); tekenStekker(); vitrine(); modus(1);
   // de cijfers in de tekeningen groeien mee, dus opnieuw tekenen als de breedte verandert
   let breed = innerWidth;
+  document.addEventListener('onderdeel', tekenStekker); // een dicht onderdeel heeft geen breedte
   addEventListener('resize', () => { if (innerWidth !== breed) { breed = innerWidth; lichtOp(licht); tekenStekker(); } });
 })();
