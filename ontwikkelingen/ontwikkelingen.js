@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  const { pad, vak, blok, licht, KLEUR, MODEL } = window.Teken, { bordje, wijd } = window.Helder;
   const komma = x => String(x).replace('.', ',');
 
   // t: moment als jaartal met breuk, tot: einde van een periode, soort: vast, plan of gok
@@ -35,20 +36,39 @@
   const SOORT = { vast: 'Staat vast', plan: 'Gepland', gok: 'Schatting' };
   const EERSTE = 2026, LAATSTE = 2035, JAREN = LAATSTE - EERSTE + 1;
 
+  /* De tafel met zes modellen. Wat in het gekozen jaar speelt, staat in volle kleur. */
+  const KORT = ['AI', 'Stroomnet', 'Batterijen', 'Afslankmedicijnen', 'Digitale sloten', 'Portemonnee en euro'];
+  const speelt = (spoor, jaar) => spoor.items.some(e => Math.floor(e.t) <= jaar && jaar <= Math.floor(e.tot || e.t));
+  function tekenTafel() {
+    const svg = $('tafel'), smal = svg.clientWidth < 640, B = smal ? 600 : 1180, H = smal ? 540 : 300, per = smal ? 3 : 6, maat = Math.max(16, 14.5 / ((svg.clientWidth || B) / B)), jaar = Number($('jaar').value);
+    let s = '';
+    for (let r = 0; r < 6 / per; r++) {
+      const y = 226 + r * 256;
+      s += pad(`M14 ${y}L64 ${y - 66}H${B - 6}L${B - 56} ${y}Z`, '#ffe3cf') + pad(`M${B - 56} ${y}L${B - 6} ${y - 66}v18L${B - 56} ${y + 20}Z`, '#d98f6a') + vak(14, y, B - 70, 20, '#f2b48f');
+      for (let k = 0; k < per; k++) {
+        const i = r * per + k, spoor = SPOREN[i], cx = (B - 60) / per * (k + .5) + 24, aan = speelt(spoor, jaar), naam = smal ? '' : KORT[i], b = naam ? wijd(naam, 600) * maat + maat * 1.2 : 0;
+        s += `<g class="model${aan ? ' aan' : ''}" data-cijfer="${i + 1}"><path d="M${cx - 62} ${y - 16}l22 -16h112l-22 16Z" fill="#e2a680" opacity=".45"/><g transform="translate(${cx} ${y - 20})"><g class="til">${MODEL[spoor.id]()}</g></g></g>` + bordje({ x: cx - b / 2, y: y + 44 - (smal ? 6 : 0), n: i + 1, naam, maat, aan });
+      }
+    }
+    svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
+    svg.innerHTML = s;
+  }
+
   function tekenTijdlijn() {
     const svg = $('tijdlijn'), w = svg.clientWidth, gekozen = Number($('jaar').value), stap = w / JAREN;
     const x = t => (t - EERSTE) * stap;
-    let s = `<rect class="kolomvlak" x="${x(gekozen)}" y="0" width="${stap}" height="400"/>`;
+    let s = `<rect class="kolomvlak" x="${x(gekozen)}" y="0" width="${stap}" height="400" rx="10"/>`;
     for (let j = EERSTE; j <= LAATSTE; j++) {
       s += `<text x="${x(j + .5)}" y="24" text-anchor="middle"${j === gekozen ? ' class="vet"' : ''}>${w < 560 ? '’' + String(j).slice(2) : j}</text>`;
     }
     SPOREN.forEach((spoor, k) => {
       const y = 92 + k * 57;
-      s += window.Plaat.label({ x: 22, y: y - 25, n: k + 1, maat: 16 }) + `<text class="vet" x="44" y="${y - 20}">${spoor.naam}</text><path class="spoor" d="M0 ${y}H${w}"/>`;
+      s += bordje({ x: 26, y: y - 25, n: k + 1, maat: 14.5 }) + `<text class="vet" x="48" y="${y - 20}">${spoor.naam}</text><rect x="8" y="${y - 3}" width="${w - 16}" height="6" rx="3" fill="${licht(KLEUR[spoor.id], .62)}"/>`;
       spoor.items.forEach(e => {
-        s += e.tot
-          ? `<rect class="${e.soort}" x="${x(e.t)}" y="${y - 7}" width="${x(e.tot) - x(e.t)}" height="14" rx="7"/>`
-          : `<circle class="${e.soort}" cx="${Math.min(x(e.t), w - 9)}" cy="${y}" r="${w < 560 ? 5.5 : 7}"/>`;
+        // een vol blok staat vast, een leeg blok is gepland, een stippellijn is een schatting
+        const k = KLEUR[spoor.id], g = w < 560 ? 12 : 15, a = Math.min(x(e.t), w - g - 8) - (e.tot ? 0 : g / 2);
+        s += e.soort === 'vast' ? blok(a, y - g / 2 - 1, g, g, g * .8, k)
+          : `<rect x="${a}" y="${y - g / 2 - 1}" width="${e.tot ? Math.min(x(e.tot), w - 8) - a : g}" height="${g}" rx="3" fill="${e.soort === 'plan' ? licht(k, .6) : '#ffffff'}" stroke="${e.soort === 'plan' ? k : window.Teken.INKT}" stroke-width="${e.soort === 'plan' ? 3 : 2.2}"${e.soort === 'gok' ? ' stroke-dasharray="3 3.4"' : ''}/>`;
       });
     });
     svg.innerHTML = s;
@@ -64,6 +84,7 @@
       ? raak.map(e => `<li><i class="teken ${e.soort}"></i><span><a href="#${e.spoor.id}">${e.spoor.naam}</a> (${SOORT[e.soort].toLowerCase()}). ${e.tekst}</span></li>`).join('')
       : '<li><i></i><span>Voor dit jaar staat er niets op de kaart. Dat betekent niet dat er niets gebeurt. Hoe verder weg, hoe minder er te plannen valt.</span></li>';
     tekenTijdlijn();
+    tekenTafel();
   }
 
   // Groei van AI-klussen, in uren mensenwerk. Maanden geteld vanaf november 2026.
@@ -82,7 +103,7 @@
     const top = 40 * 2 ** (houdt / dubbel);
     $('groei-tekst').textContent = `Eind 2028 maakt AI dan in de helft van de gevallen een klus af van ongeveer ${duur(top)} voor een mens.` + (top > 200000 ? ' Zo ver doortrekken zegt eigenlijk niets meer.' : '');
 
-    const svg = $('groei'), w = svg.clientWidth, h = 300, l = 66, r = 14, max = 60000;
+    const svg = $('groei'), w = svg.clientWidth, h = 300, l = 82, r = 14, max = 60000;
     const x = m => l + (m + 22) / (EIND + 22) * (w - l - r);
     const y = u => h - 30 - Math.log(Math.min(u, max) / .7) / Math.log(max / .7) * (h - 44);
     const lijn = p => 'M' + p.map(([m, u]) => x(m).toFixed(1) + ' ' + y(u).toFixed(1)).join('L');
@@ -123,8 +144,9 @@
     .map((p, k) => `<li><b>${komma(p.toFixed(1))}</b><i style="--deel:${p}"></i><span><span class="eeuw">20</span>${17 + k}</span></li>`).join('');
 
   $('jaar').addEventListener('input', e => kiesJaar(Number(e.target.value)));
+  $('tafel').addEventListener('click', e => { const c = e.target.closest('[data-cijfer]'); if (c) location.hash = SPOREN[c.dataset.cijfer - 1].id; });
   $('tijdlijn').addEventListener('click', e => {
-    const c = e.target.closest('.cijfer'); // een cijfer brengt je naar het verhaal erachter
+    const c = e.target.closest('[data-cijfer]'); // een cijfer brengt je naar het verhaal erachter
     if (c) { location.hash = SPOREN[c.dataset.cijfer - 1].id; return; }
     const vak = $('tijdlijn').getBoundingClientRect();
     kiesJaar(Math.max(EERSTE, Math.min(LAATSTE, EERSTE + Math.floor((e.clientX - vak.left) / vak.width * JAREN))));
@@ -135,6 +157,5 @@
   kiesJaar(Number($('jaar').value));
   tekenGroei();
   tekenSlot();
-  let breedte = window.innerWidth;
-  window.addEventListener('resize', () => { if (window.innerWidth !== breedte) { breedte = window.innerWidth; tekenTijdlijn(); tekenGroei(); } });
+  window.addEventListener('resize', () => { tekenTijdlijn(); tekenTafel(); tekenGroei(); });
 })();

@@ -2,8 +2,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
-  const { pad, vak, rond, label } = window.Plaat;
-  const P = 'var(--papier)', LICHT = 'url(#ets-licht)', HALF = 'url(#ets-half)', DIEP = 'url(#ets-diep)';
+  const { pad, vak, rond, LIJN } = window.Teken, { bordje } = window.Helder;
 
   /* 1. De stekker van binnen */
   const DELEN = [
@@ -15,33 +14,29 @@
   ];
   let deel = 'print';
   function tekenStekker() {
-    const svg = $('stekker'), smal = svg.clientWidth < 640, B = smal ? 930 : 1010, maat = Math.max(19, 15 / ((svg.clientWidth || B) / B));
-    const vlak = (id, gewoon) => id === deel ? 'url(#ets-accent)' : gewoon;
-    const g = (id, inhoud) => `<g class="deel" data-id="${id}">${inhoud}</g>`;
+    const svg = $('stekker'), smal = svg.clientWidth < 640, B = smal ? 930 : 1010, maat = Math.max(18, 14.5 / ((svg.clientWidth || B) / B));
+    const g = (id, inhoud) => `<g class="deel${id === deel ? ' aan' : ''}" data-id="${id}">${inhoud}</g>`;
     const rij = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-    // omhulsel: dik rubber, van boven opengesneden, met ribbels voor de grip
-    const mantel = pad('M330 44H600Q660 44 690 92L724 128H1020V252H724L690 288Q660 336 600 336H330Q300 336 300 306V74Q300 44 330 44Z', vlak('mantel', DIEP), 1.8)
-      + pad('M322 74H592Q632 74 660 112L704 150H1020V230H704L660 268Q632 306 592 306H322Z', P, 1.4)
-      + rij(9, i => pad(`M${372 + i * 22} 44v-5h10v5M${372 + i * 22} 336v5h10v-5`, P, 1.2)) + pad('M322 292H596Q622 290 648 260L700 222', 'none', 0.8);
-    // de afscherming: gevlochten metaal rond de draden
-    const scherm = pad('M704 152H1020V160H708ZM704 228H1020V220H708Z', 'url(#ets-zand)', 1);
-    const STREEP = ['', '3 7', '14 6', '', '2 3', '18 4 3 4'];
-    const draden = rij(6, i => {
+    // omhulsel: dik rubber, doorgezaagd, met ribbels voor de grip
+    const mantel = rij(9, i => vak(372 + i * 22, 36, 11, 12, '#008a58', 2.4, 3) + vak(372 + i * 22, 332, 11, 12, '#008a58', 2.4, 3))
+      + pad('M330 44H600Q660 44 690 92L724 128H1020V252H724L690 288Q660 336 600 336H330Q300 336 300 306V74Q300 44 330 44Z', LIJN.mcp, 3)
+      + pad('M322 306H592Q632 306 660 268L704 230H1020V244H722L684 280Q656 327 600 327H330Q316 327 314 320Z', '#008a58', 0)
+      + pad('M322 74H592Q632 74 660 112L704 150H1020V230H704L660 268Q632 306 592 306H322Z', '#eafff5', 3);
+    const KLEUR = ['#e5432f', '#1c7be0', '#ffffff', '#00a86b', '#ffc21a', '#8a4fe0'];
+    const draden = pad('M704 151H1020V161H708ZM704 229H1020V219H708Z', '#c3d3cf', 1.6) + rij(6, i => {
       const y1 = 126 + i * 25.6, y2 = 166 + i * 9.6, d = `M528 ${y1}C620 ${y1} 640 ${y2} 716 ${y2}H1020`;
-      return `<path d="${d}" fill="none" stroke="var(--inkt)" stroke-width="9.4"/><path d="${d}" fill="none" stroke="${deel === 'draad' ? 'var(--accent)' : P}" stroke-width="6.6"/>` +
-        (STREEP[i] ? `<path d="${d}" fill="none" stroke="${deel === 'draad' ? P : 'var(--inkt)'}" stroke-width="3" stroke-dasharray="${STREEP[i]}"/>` : '') + rond(530, y1, 6.5, P, 1.4) + rond(530, y1, 2, 'var(--inkt)', 0);
+      return pad(d, 'none', 11) + pad(d, 'none', 7, KLEUR[i]);
     });
-    const huls = pad('M80 90Q34 90 34 136V244Q34 290 80 290H356V90Z', vlak('huls', HALF), 1.8) + pad('M88 108Q54 108 54 142V238Q54 272 88 272H356V108Z', P, 1.4)
-      + pad('M88 264Q64 262 62 240', 'none', 0.8) + pad('M236 90v18M262 90v18M236 272v18M262 272v18', 'none', 1.2);
-    const print = vak(288, 110, 256, 160, vlak('print', 'url(#ets-vlak)'), 1.6, 3)
-      + rij(8, i => { const y = 128 + i * 17.6, m = 156 + i * 9.4; return pad(`M300 ${y}H352L382 ${m}H400`, 'none', 2.2); })
-      + rij(6, i => { const y = 126 + i * 25.6, m = 160 + i * 12; return pad(`M462 ${m}H480L506 ${y}H526`, 'none', 2.2); })
-      + rij(6, i => vak(394, 158 + i * 11.6, 8, 5, P, 1) + vak(464, 158 + i * 11.6, 8, 5, P, 1)) + vak(402, 150, 62, 78, P, 1.6, 2) + vak(408, 156, 50, 66, DIEP, 1, 1) + rond(415, 163, 2.6, P, 1)
-      + [[330, 256], [364, 256], [420, 122], [452, 122]].map(([x, y]) => vak(x, y - 5, 18, 9, P, 1.1) + vak(x, y - 5, 4, 9, 'var(--inkt)', 0.6) + vak(x + 14, y - 5, 4, 9, 'var(--inkt)', 0.6)).join('');
-    const contact = vak(100, 116, 206, 148, 'url(#ets-zand)', 1.6, 8) + rij(8, i => vak(122, 123 + i * 17.6, 182, 9.5, deel === 'contact' ? 'var(--accent)' : P, 1.3, 3) + pad(`M130 ${130 + i * 17.6}h120`, 'none', 0.7));
-    svg.setAttribute('viewBox', `${smal ? 14 : 0} ${smal ? -14 : -8} ${B} ${smal ? 416 : 402}`);
-    svg.innerHTML = g('mantel', mantel) + g('draad', scherm + draden) + g('huls', huls) + g('print', print) + g('contact', contact) +
-      DELEN.map((d, i) => `<g data-id="${d.id}">${label({ x: d.x, y: d.y, n: i + 1, naar: d.naar, maat, aan: d.id === deel })}</g>`).join('');
+    const huls = pad('M80 90Q34 90 34 136V244Q34 290 80 290H356V90Z', '#aebfca', 3) + pad('M44 250Q50 280 82 281H354V272H88Q58 272 54 238Z', '#7f95a3', 0) + pad('M88 108Q54 108 54 142V238Q54 272 88 272H356V108Z', '#f4f9fb', 3) + pad('M60 128Q68 98 96 98H330', 'none', 5, '#e6eff4');
+    const print = vak(288, 110, 256, 160, '#1c7be0', 3, 6)
+      + rij(8, i => { const y = 128 + i * 17.6, m = 156 + i * 9.4; return pad(`M300 ${y}H352L382 ${m}H400`, 'none', 3.2, '#a9d3ff'); })
+      + rij(6, i => { const y = 126 + i * 25.6, m = 160 + i * 12; return pad(`M462 ${m}H480L506 ${y}H526`, 'none', 3.2, '#a9d3ff'); })
+      + rij(6, i => rond(528, 126 + i * 25.6, 7, '#ffd84a', 2.4)) + vak(402, 150, 62, 78, '#12313f', 3, 5) + rond(414, 163, 4, '#ffffff', 0) + pad('M418 180h30M418 192h30M418 204h20', 'none', 3, '#6fa3b8')
+      + [[330, 256], [364, 256], [420, 122], [452, 122]].map(([x, y]) => vak(x, y - 6, 20, 11, '#ffd84a', 2, 2) + vak(x + 6, y - 6, 8, 11, '#ffffff', 0)).join('');
+    const contact = vak(100, 116, 206, 148, '#33525e', 3, 10) + rij(8, i => vak(122, 122.5 + i * 17.6, 182, 11, '#ffc21a', 2, 4) + pad(`M130 ${126 + i * 17.6}h150`, 'none', 2.4, '#fff0b5'));
+    svg.setAttribute('viewBox', `${smal ? 14 : 0} ${smal ? -14 : -12} ${B} ${smal ? 416 : 406}`);
+    svg.innerHTML = g('mantel', mantel) + g('draad', draden) + g('huls', huls) + g('print', print) + g('contact', contact) +
+      DELEN.map((d, i) => `<g data-id="${d.id}">${bordje({ x: d.x, y: d.y, n: i + 1, naam: smal ? '' : d.naam, naar: d.naar, maat, aan: d.id === deel })}</g>`).join('');
     const d = DELEN.find(x => x.id === deel);
     $('st-naam').textContent = d.naam; $('st-stekker').textContent = d.stekker; $('st-mcp').textContent = d.mcp;
     document.querySelectorAll('#st-knoppen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === deel));
@@ -63,47 +58,45 @@
   ];
   let rol = 1;
   function tekenZaal() {
-    const svg = $('zaal'), smal = svg.clientWidth < 640, B = smal ? 760 : 1180, H = 430, V = 372, maat = Math.max(19, 15 / ((svg.clientWidth || B) / B));
+    const svg = $('zaal'), smal = svg.clientWidth < 640, B = smal ? 760 : 1180, H = 430, V = 372, maat = Math.max(18, 14.5 / ((svg.clientWidth || B) / B));
     const m1 = smal ? 440 : 720, w = 26, tafels = smal ? [130] : [160, 420], ober = m1 - 78, k = m1 + w;
-    const aan = i => i === rol;
-    let s = `<rect y="${V}" width="${B}" height="${H - V}" fill="url(#ets-aarde)"/>`;
-    // achterwanden; de gekozen ruimte krijgt een lichte tint van het accent
-    s += `<g data-rol="0">${vak(w, 62, m1 - w, V - 62, aan(0) ? 'var(--accent-licht)' : P, 1.2)}`;
-    for (let x = w + 40; x < m1 - 20; x += 44) s += pad(`M${x} 268V${V}`, 'none', 0.7);
-    s += pad(`M${w} 268H${m1}`, 'none', 2);
+    const aan = i => i === rol, HUID = '#f2b98c', HAAR = '#6b3f22', BLEEK = '#8fb3a6';
+    const arm = d => pad(d, 'none', 13) + pad(d, 'none', 8.5, '#ffffff'), kamer = (i, inhoud) => `<g class="deel${aan(i) ? ' aan' : ''}" data-rol="${i}">${inhoud}</g>`;
+    let s = `<rect y="${V}" width="${B}" height="${H - V}" fill="#d9a777"/>`, t = '';
+    // de eetzaal
+    t += vak(w, 62, m1 - w, V - 62, '#d5ebff', 0) + vak(w, 280, m1 - w, V - 280, '#b9dbfb', 0) + pad(`M${w} 280H${m1}`, 'none', 4, '#ffffff');
     tafels.forEach((x, i) => {
-      // raam met straat, hanglamp, tafel met laptop, gast op een stoel
-      s += vak(x - 62, 108, 124, 92, 'url(#ets-licht)', 1.6) + pad(`M${x} 108v92M${x - 62} 154h124M${x - 70} 200h140`, 'none', 1.6);
-      s += pad(`M${x + 34} 62v36`, 'none', 1.2) + pad(`M${x + 12} 122Q${x + 14} 98 ${x + 34} 98T${x + 56} 122Z`, HALF, 1.5);
-      s += pad(`M${x - 88} 246V${V}M${x - 88} 316h44V${V}`, 'none', 4);
-      s += pad(`M${x - 78} 314Q${x - 84} 250 ${x - 58} 246Q${x - 36} 248 ${x - 38} 314Z`, HALF, 1.6) + pad(`M${x - 74} 312H${x - 20}V${V}H${x - 32}V328H${x - 74}Z`, DIEP, 1.5) + pad(`M${x - 32} ${V - 4}h24v4h-24Z`, DIEP, 1);
-      s += pad(`M${x - 54} 258Q${x - 34} 284 ${x + 6} 282`, 'none', 11) + `<path d="M${x - 54} 258Q${x - 34} 284 ${x + 6} 282" fill="none" stroke="${P}" stroke-width="8" stroke-linecap="round"/>`;
-      s += rond(x - 58, 226, 17, P, 1.6) + pad(`M${x - 75} 228Q${x - 80} 204 ${x - 56} 207Q${x - 42} 208 ${x - 42} 218Q${x - 60} 214 ${x - 66} 232Z`, DIEP, 1.2);
-      s += vak(x - 14, 290, 110, 8, P, 1.6) + pad(`M${x + 38} 298h8v${V - 306}h22v8h-52v-8h22Z`, HALF, 1.4);
-      s += pad(`M${x - 4} 290h44l22 -44h-6l-20 38h-40Z`, HALF, 1.4) + pad(`M${x + 72} 290v-6M${x + 62} 266h20q0 18 -10 18t-10 -18Z`, P, 1.3);
+      t += vak(x - 62, 108, 124, 92, '#8fd5f7', 5, 4, '#ffffff') + pad(`M${x - 60} 186q24 -34 52 -12q22 -30 70 6v18h-122Z`, '#7ed08c', 0) + rond(x + 38, 132, 11, '#ffd84a', 0) + pad(`M${x} 108v92M${x - 62} 154h124`, 'none', 5, '#ffffff');
+      t += pad(`M${x + 34} 62v36`, 'none', 2.4, BLEEK) + pad(`M${x + 12} 122Q${x + 14} 98 ${x + 34} 98T${x + 56} 122Z`, '#ffd84a', 2.4);
+      t += pad(`M${x - 88} 246V${V}M${x - 88} 316h44V${V}`, 'none', 6, '#9a6b43');
+      t += pad(`M${x - 78} 314Q${x - 84} 250 ${x - 58} 246Q${x - 36} 248 ${x - 38} 314Z`, i ? '#8a4fe0' : '#1c7be0') + pad(`M${x - 74} 312H${x - 20}V${V}H${x - 34}V330H${x - 74}Z`, '#2e4a7a');
+      t += pad(`M${x - 54} 258Q${x - 34} 284 ${x + 6} 282`, 'none', 13) + pad(`M${x - 54} 258Q${x - 34} 284 ${x + 6} 282`, 'none', 8.5, i ? '#a678f0' : '#4b9bf0') + rond(x + 8, 282, 5, HUID, 2);
+      t += rond(x - 58, 226, 17, HUID) + pad(`M${x - 75} 228Q${x - 80} 204 ${x - 56} 207Q${x - 42} 208 ${x - 42} 218Q${x - 60} 214 ${x - 66} 232Z`, i ? '#2b2b33' : HAAR);
+      t += pad(`M${x + 38} 298h8v${V - 306}h22v8h-52v-8h22Z`, '#c98d55') + vak(x - 14, 290, 110, 9, '#e9b06f', 2.4, 3);
+      t += pad(`M${x - 4} 290h44l22 -44h-6l-20 38h-40Z`, '#17473a') + pad(`M${x + 72} 290v-6M${x + 62} 266h20q0 18 -10 18t-10 -18Z`, '#e5432f');
     });
-    s += '</g>';
+    s += kamer(0, t); t = '';
     // de keuken
-    s += `<g data-rol="2">${vak(k, 62, B - w - k, V - 62, aan(2) ? 'var(--accent-licht)' : P, 1.2)}`;
-    for (let y = 208, r = 0; y < 268; y += 20, r++) for (let x = k; x < B - w - 1; x += 30) s += vak(x, y, Math.min(30, B - w - x), 20, 'none', 0.6);
+    t += vak(k, 62, B - w - k, V - 62, '#fff0c2', 0);
+    for (let y = 208, r = 0; y < 268; y += 20, r++) for (let x = k, c = 0; x < B - w - 1; x += 30, c++) t += vak(x, y, Math.min(30, B - w - x), 20, (r + c) % 2 ? '#ffffff' : '#ffdf8a', 0);
     const f = smal ? 122 : 236;
-    // afzuigkap, fornuis met pannen, planken
-    s += pad(`M${k + f + 16} 62h54v44l34 34h-122l34 -34Z`, HALF, 1.6) + vak(k + f - 26, 278, 138, V - 278, P, 1.8) + vak(k + f - 10, 306, 106, 48, DIEP, 1.4) + vak(k + f - 10, 296, 106, 4, P, 1) + [0, 1, 2, 3].map(i => rond(k + f + 4 + i * 26, 287, 4, P, 1.2)).join('');
-    s += [0, 62].map((q, i) => vak(k + f - 16 + q, 246 + i * 8, 46, 30 - i * 8, i ? P : HALF, 1.5, 3) + pad(`M${k + f - 20 + q} ${246 + i * 8}h54M${k + f + 7 + q} ${246 + i * 8}v-6`, 'none', 2)).join('') + pad(`M${k + f - 4} 232q-8 -12 0 -24t0 -24M${k + f + 14} 232q-8 -12 0 -24t0 -24`, 'none', 1.2);
-    if (!smal) s += pad(`M${k + 40} 142h120M${k + 40} 190h120`, 'none', 4) + [0, 1, 2, 3].map(i => vak(k + 48 + i * 28, 112, 18, 28, i % 2 ? HALF : P, 1.3, 4)).join('') + [0, 1, 2].map(i => pad(`M${k + 50 + i * 38} 166h28q0 22 -14 22t-14 -22Z`, i % 2 ? P : HALF, 1.3)).join('');
-    // de kok
-    const kx = k + (smal ? 64 : 164);
-    s += pad(`M${kx - 14} 306h28V${V}h-12V320h-4V${V}h-12Z`, DIEP, 1.4) + pad(`M${kx - 20} 312Q${kx - 24} 250 ${kx} 248Q${kx + 24} 250 ${kx + 20} 312Z`, P, 1.6) + pad(`M${kx - 5} 262v44M${kx + 5} 262v44`, 'none', 1.2) + pad(`M${kx + 12} 262Q${kx + 22} 278 ${kx + (smal ? 46 : 54)} 254`, 'none', 10) + `<path d="M${kx + 12} 262Q${kx + 22} 278 ${kx + (smal ? 46 : 54)} 254" fill="none" stroke="${P}" stroke-width="7"/>`;
-    s += rond(kx, 230, 16, P, 1.6) + pad(`M${kx - 15} 222v-14Q${kx - 30} 190 ${kx - 10} 186Q${kx} 174 ${kx + 10} 186Q${kx + 30} 190 ${kx + 15} 208v14Z`, P, 1.6) + pad(`M${kx + 4} 220v-12M${kx - 5} 220v-10`, 'none', 0.8) + '</g>';
+    t += pad(`M${k + f + 16} 62h54v44l34 34h-122l34 -34Z`, '#aebfca') + pad(`M${k + f + 48} 62h22v44l34 34h-40l-16 -34Z`, '#8ba0ae', 0) + vak(k + f - 26, 278, 138, V - 278, '#e5432f', 2.6, 5) + vak(k + f - 10, 306, 106, 48, '#4a1a14', 2.4, 4) + pad(`M${k + f + 8} 350q-4 -14 8 -24q0 10 8 10q2 -12 12 -18q-2 14 10 16q2 -8 8 -10q8 14 2 26Z`, '#ffb02e', 0) + pad(`M${k + f - 6} 298h98`, 'none', 5, '#ffffff') + [0, 1, 2, 3].map(i => rond(k + f + 4 + i * 26, 287, 4.5, '#ffd84a', 1.6)).join('');
+    t += [0, 62].map((q, i) => vak(k + f - 16 + q, 246 + i * 8, 46, 30 - i * 8, i ? '#4b9bf0' : '#c3d3cf', 2.4, 4) + pad(`M${k + f - 20 + q} ${246 + i * 8}h54M${k + f + 7 + q} ${246 + i * 8}v-6`, 'none', 3.4)).join('') + pad(`M${k + f - 4} 232q-8 -12 0 -24t0 -24M${k + f + 14} 232q-8 -12 0 -24t0 -24`, 'none', 4, '#ffffff');
+    if (!smal) t += pad(`M${k + 40} 142h120M${k + 40} 190h120`, 'none', 6, '#9a6b43') + [0, 1, 2, 3].map(i => vak(k + 48 + i * 28, 112, 18, 27, ['#e5432f', '#7ed08c', '#ffb02e', '#c3a5f5'][i], 2, 4)).join('') + [0, 1, 2].map(i => pad(`M${k + 50 + i * 38} 165h28q0 22 -14 22t-14 -22Z`, ['#4b9bf0', '#ffffff', '#ff9c7d'][i], 2)).join('');
+    const kx = k + (smal ? 64 : 164), kr = kx + (smal ? 46 : 54), mouw = `M${kx + 12} 262Q${kx + 22} 278 ${kr} 254`;
+    t += pad(`M${kx - 14} 306h28V${V}h-12V320h-4V${V}h-12Z`, '#5b7480') + pad(`M${kx - 20} 312Q${kx - 24} 250 ${kx} 248Q${kx + 24} 250 ${kx + 20} 312Z`, '#ffffff') + pad(`M${kx - 6} 268v0M${kx + 6} 268v0M${kx - 6} 284v0M${kx + 6} 284v0`, 'none', 5) + arm(mouw) + rond(kr, 254, 5, HUID, 2);
+    t += rond(kx, 230, 16, HUID) + pad(`M${kx - 15} 222v-14Q${kx - 30} 190 ${kx - 10} 186Q${kx} 174 ${kx + 10} 186Q${kx + 30} 190 ${kx + 15} 208v14Z`, '#ffffff');
+    s += kamer(2, t); t = '';
     // de ober staat bij het doorgeefluik, met een dienblad
-    s += `<g data-rol="1">${aan(1) ? `<rect x="${ober - 54}" y="150" width="124" height="${V - 151}" fill="var(--accent-licht)"/>` : ''}` + pad(`M${ober - 14} 304h28l3 ${V - 304}h-13l-4 -52l-4 52h-13Z`, DIEP, 1.4) + pad(`M${ober - 20} 310Q${ober - 24} 246 ${ober} 244Q${ober + 24} 246 ${ober + 20} 310Z`, DIEP, 1.6) + pad(`M${ober - 8} 246L${ober} 296L${ober + 8} 246Z`, P, 1.2) + pad(`M${ober - 7} 252l14 8v-8l-14 8Z`, 'var(--accent)', 1);
-    s += pad(`M${ober + 14} 256Q${ober + 40} 268 ${ober + 44} 234`, 'none', 10) + `<path d="M${ober + 14} 256Q${ober + 40} 268 ${ober + 44} 234" fill="none" stroke="${P}" stroke-width="7"/>` + rond(ober, 226, 16, P, 1.6) + pad(`M${ober - 16} 226Q${ober - 18} 206 ${ober} 207Q${ober + 16} 208 ${ober + 15} 220Q${ober - 4} 214 ${ober - 16} 226Z`, DIEP, 1.2);
-    s += pad(`M${ober + 14} 228h64l-6 6h-52Z`, P, 1.6) + pad(`M${ober + 26} 227a20 18 0 0 1 40 0Z`, 'var(--accent)', 1.5) + rond(ober + 46, 206, 3, P, 1.3) + '</g>';
+    t += pad(`M${ober - 14} 304h28l3 ${V - 304}h-13l-4 -52l-4 52h-13Z`, '#17473a') + pad(`M${ober - 20} 310Q${ober - 24} 246 ${ober} 244Q${ober + 24} 246 ${ober + 20} 310Z`, LIJN.mcp) + pad(`M${ober - 8} 246L${ober} 296L${ober + 8} 246Z`, '#ffffff', 2) + pad(`M${ober - 8} 251l16 9v-9l-16 9Z`, '#e5432f', 2);
+    t += pad(`M${ober + 14} 256Q${ober + 40} 268 ${ober + 44} 234`, 'none', 13) + pad(`M${ober + 14} 256Q${ober + 40} 268 ${ober + 44} 234`, 'none', 8.5, LIJN.mcp) + rond(ober, 226, 16, HUID) + pad(`M${ober - 16} 226Q${ober - 18} 206 ${ober} 207Q${ober + 16} 208 ${ober + 15} 220Q${ober - 4} 214 ${ober - 16} 226Z`, HAAR);
+    t += pad(`M${ober + 14} 228h64l-6 7h-52Z`, '#c3d3cf') + pad(`M${ober + 26} 227a20 18 0 0 1 40 0Z`, '#ffd84a') + rond(ober + 46, 206, 3.4, '#ffd84a', 2.4);
+    s += kamer(1, t);
     // doorgesneden muren, vloer en dak; het luik zit in de binnenmuur
-    const steen = (x, y, b, h) => vak(x, y, b, h, 'url(#ets-steen)', 1.8);
-    s += steen(0, 62, w, V - 62) + steen(B - w, 62, w, V - 62) + steen(m1, 62, w, 116) + steen(m1, 248, w, V - 248) + pad(`M${m1 - 14} 248h${w + 28}M${m1 - 4} 178h${w + 8}`, 'none', 4);
-    s += vak(0, 44, B, 18, DIEP, 1.8) + vak(0, V, B, 12, DIEP, 1.6);
-    s += [[smal ? 300 : 300, 96], [ober, 128], [B - (smal ? 62 : 130), 96]].map(([x, y], i) => label({ x, y: smal && i === 1 ? 150 : y, n: i + 1, naar: i === 1 ? [ober, 204] : null, maat, aan: aan(i) })).join('');
+    const M = '#e98663';
+    s += vak(0, 62, w, V - 62, M) + vak(B - w, 62, w, V - 62, M) + vak(m1, 62, w, 116, M) + vak(m1, 248, w, V - 248, M) + pad(`M${m1 - 14} 248h${w + 28}M${m1 - 4} 178h${w + 8}`, 'none', 7, '#9a6b43');
+    s += vak(0, 44, B, 18, '#17473a') + vak(0, V, B, 12, '#c9d8d2');
+    s += [[smal ? 250 : 270, 90], [ober, 136], [smal ? B - 62 : k + 40, 90]].map(([x, y], i) => bordje({ x: !smal && i === 1 ? x - 60 : x, y: smal && i === 1 ? 150 : y, n: i + 1, naam: smal ? '' : ['Host', 'Client', 'Server'][i], naar: i === 1 ? [ober, 206] : null, maat, aan: aan(i) })).join('');
     svg.setAttribute('viewBox', `0 36 ${B} ${H - 36}`);
     svg.innerHTML = s;
     $('zaal-naam').textContent = ROLLEN[rol][0]; $('zaal-tekst').textContent = ROLLEN[rol][1];
@@ -116,7 +109,7 @@
     $('zaal-knoppen').append(b);
   });
   $('zaal').addEventListener('click', e => {
-    const c = e.target.closest('.cijfer'), g = e.target.closest('[data-rol]');
+    const c = e.target.closest('[data-cijfer]'), g = e.target.closest('[data-rol]');
     if (c) rol = c.dataset.cijfer - 1; else if (g) rol = Number(g.dataset.rol); else return;
     tekenZaal();
   });
@@ -124,11 +117,11 @@
   addEventListener('resize', () => { tekenStekker(); tekenZaal(); });
 
   /* Een stopcontact, doorgesneden: los, erin (lezen) of erin met een pijl terug (ook wijzigen) */
-  function contactdoos(stand) {
-    const x = stand ? 58 : 92, pijl = (y, links) => `<path d="M${links ? 186 : 132} ${y}H${links ? 140 : 178}m${links ? 8 : -8} -6l${links ? -8 : 8} 6l${links ? 8 : -8} 6" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
-    return vak(0, 0, 30, 96, 'url(#ets-steen)', 1.4) + vak(4, 20, 40, 56, HALF, 1.4) + vak(10, 28, 34, 40, P, 1.2) + vak(44, 12, 9, 72, P, 1.4, 3) + pad('M14 38h30M14 58h30', 'none', 3.4) +
-      vak(x - 24, 35, 26, 6, stand ? 'var(--accent)' : P, 1.2, 2) + vak(x - 24, 55, 26, 6, stand ? 'var(--accent)' : P, 1.2, 2) + pad(`M${x} 26h30q14 4 18 16h${stand ? 26 : 18}v12h${stand ? -26 : -18}q-4 12 -18 16h-30Z`, stand ? LICHT : P, 1.6) + pad(`M${x + 10} 32v32M${x + 18} 32v32`, 'none', 1) +
-      (stand ? pijl(14) : '') + (stand === 2 ? pijl(84, true) : '');
+  function contactdoos(stand, kleur) {
+    const x = stand ? 58 : 92, pijl = (y, links) => pad(`M${links ? 184 : 132} ${y}H${links ? 140 : 178}m${links ? 8 : -8} -7l${links ? -8 : 8} 7l${links ? 8 : -8} 7`, 'none', 5, kleur);
+    return vak(1, 1, 30, 94, '#e98663', 2.4, 3) + pad('M2 32h28M2 64h28M16 2v30M10 64v30', 'none', 2, '#ffd9c7') + vak(6, 20, 40, 56, '#c3d3cf') + vak(12, 28, 34, 40, '#ffffff', 2) + vak(44, 10, 11, 76, '#ffffff', 2.4, 4) + pad('M16 38h28M16 58h28', 'none', 5, '#ffc21a') +
+      vak(x - 24, 35, 26, 7, '#ffc21a', 2, 2) + vak(x - 24, 55, 26, 7, '#ffc21a', 2, 2) + pad(`M${x + 44} 48h${stand ? 80 : 50}`, 'none', 10) + pad(`M${x + 44} 48h${stand ? 80 : 50}`, 'none', 5.5, stand ? kleur : '#c3d3cf') + pad(`M${x} 26h30q14 4 18 16v12q-4 12 -18 16h-30Z`, stand ? kleur : '#c3d3cf', 2.6) + pad(`M${x + 10} 36v24M${x + 19} 36v24`, 'none', 3, '#ffffff') +
+      (stand ? pijl(16) : '') + (stand === 2 ? pijl(82, true) : '');
   }
 
   /* 3. Rechten geven. Stand per dienst: 0 niet gekoppeld, 1 alleen lezen, 2 lezen en wijzigen */
@@ -146,7 +139,7 @@
     document.querySelectorAll('.stopcontact').forEach(v => {
       const id = v.dataset.dienst;
       v.dataset.stand = recht[id];
-      v.querySelector('svg').innerHTML = contactdoos(recht[id]);
+      v.querySelector('svg').innerHTML = contactdoos(recht[id], LIJN[id]);
       v.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === recht[id]));
     });
     document.querySelectorAll('#taken button').forEach((b, i) => b.setAttribute('aria-pressed', i === taak));
