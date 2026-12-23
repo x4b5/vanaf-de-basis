@@ -1,4 +1,4 @@
-/* Opengewerkte tekeningen in pixels: een laptop, een processor en een pakketje die je met een schuif uit elkaar trekt,
+/* Opengewerkte tekeningen in pixels: een telefoon, een processor en een pakketje die je met een schuif uit elkaar trekt,
    en een transistor in doorsnede. Elk onderdeel is een plat velletje pixels dat dikte krijgt en schuin wordt weggezet. */
 (function () {
   'use strict';
@@ -68,44 +68,43 @@
 
   const schroeven = (v, pts) => pts.forEach(([x, y]) => v.r(x, y, 3, 3, K.g3).r(x, y + 1, 3, 1, K.g4));
 
-  /* ---------- een laptop, laag voor laag ---------- */
-  opengewerkt('d-laptop', {
-    label: 'Opengewerkte laptop met acht genummerde onderdelen. De knoppen eronder geven bij elk onderdeel uitleg.', schuif: 'Trek de laptop uit elkaar', eerst: 'processor',
-    ruim: { veld: [400, 142], dicht: [136, 38], open: [[6, 44], [102, 38], [200, 38], [300, 30]] },
-    smal: { veld: [204, 236], dicht: [44, 70], open: [[4, 28], [106, 26], [4, 146], [106, 134]] },
+  /* ---------- een telefoon, laag voor laag ---------- */
+  const PLAAT = [[2, 2], [51, 2], [2, 95], [51, 95]];
+  const rondeHoek = (v, b, h) => { for (const [x, y] of [[0, 0], [b - 1, 0], [0, h - 1], [b - 1, h - 1]]) v.zet(x, y, null); return v; };
+  opengewerkt('d-telefoon', {
+    label: 'Opengewerkte telefoon met acht genummerde onderdelen. De knoppen eronder geven bij elk onderdeel uitleg.', schuif: 'Trek de telefoon uit elkaar', eerst: 'processor',
+    ruim: { veld: [348, 152], dicht: [140, 24], open: [[34, 26], [146, 22], [262, 18]] },
+    smal: { veld: [204, 176], dicht: [68, 36], open: [[2, 44], [70, 38], [138, 30]] },
     delen: [
-      { id: 'scherm', naam: 'Scherm', tekst: 'Miljoenen puntjes, elk met een beetje rood, groen en blauw. Voor de computer is het een lange lijst getallen.', naar: 'bits' },
-      { id: 'toetsen', naam: 'Toetsenbord', tekst: 'Een toets is een schakelaar. Druk je erop, dan krijgt jouw programma meteen een beurt van de processor.', naar: 'planner' },
-      { id: 'processor', naam: 'Processor', tekst: 'Voert opdrachten uit, één voor één en miljarden per seconde. Dit is waar het rekenen gebeurt.', naar: 'processor' },
-      { id: 'geheugen', naam: 'Werkgeheugen', tekst: 'Hier ligt waar je nu mee bezig bent. Snel, maar zonder stroom is alles weg. Vergelijk het met je bureau.', naar: 'processor' },
-      { id: 'opslag', naam: 'Opslag', tekst: 'Hier staan je foto’s en programma’s, ook als de laptop uit is. Trager dan werkgeheugen, wel veel groter. Vergelijk het met de kast.', naar: 'database' },
-      { id: 'wifi', naam: 'Wifi-chip', tekst: 'Maakt van pakketjes radiogolven, en andersom. Je router vangt ze op en stuurt ze verder.', naar: 'internet' },
+      { id: 'scherm', naam: 'Scherm', tekst: 'Miljoenen puntjes, elk met een beetje rood, groen en blauw. Onder het glas ligt een raster dat merkt waar je vinger is. Een letter op het toetsenbord is dus eigenlijk een plek op het glas.', naar: 'bits' },
+      { id: 'processor', naam: 'Processor', tekst: 'Voert opdrachten uit, regel voor regel en miljarden per seconde. Dit is waar het rekenen gebeurt.', naar: 'processor' },
+      { id: 'geheugen', naam: 'Werkgeheugen', tekst: 'Hier ligt waar je nu mee bezig bent, zoals je bericht. Snel, maar zonder stroom is alles weg. Vergelijk het met je bureau.', naar: 'processor' },
+      { id: 'opslag', naam: 'Opslag', tekst: 'Hier staan je foto’s en je contacten, ook als de telefoon uit is. Trager dan werkgeheugen, wel veel groter. Vergelijk het met de kast.', naar: 'zoeken' },
+      { id: 'radio', naam: 'Antennechip', tekst: 'Maakt van stukjes bericht radiogolven, en andersom. Hier gaat je bericht straks de deur uit.', naar: 'internet' },
       { id: 'bord', naam: 'Moederbord', tekst: 'De plaat met koperen baantjes die alles verbindt. Een spoorkaart voor stroompjes.', naar: 'poorten' },
-      { id: 'accu', naam: 'Accu', tekst: 'Neemt vaak de meeste ruimte in. Elke schakelaar die omgaat, kost een beetje stroom.' }
+      { id: 'accu', naam: 'Accu', tekst: 'Neemt de meeste ruimte in. Elke schakelaar die omgaat, kost een beetje stroom.' },
+      { id: 'achterkant', naam: 'Achterkant', tekst: 'Met de camera’s, en vaak een spoel voor draadloos laden. Een camera maakt van licht een lange lijst getallen.', naar: 'bits' }
     ],
     lagen: [
-      { dicht: 0, delen: [{ id: 'scherm', x: 0, y: 0, diep: 3, boven: K.g3, zij: K.g3, punt: [40, 1], cijfer: [-12, -26], v: vel(88, 60, v => {
-        v.r(4, 4, 80, 50, K.lucht).o(66, 15, 6, 6, K.geel).r(18, 11, 14, 4, K.wit).r(21, 9, 7, 2, K.wit).v([[4, 46], [24, 20], [38, 38], [48, 26], [66, 46]], K.paars).v([[24, 20], [38, 38], [40, 46], [28, 46]], K.paarsdiep).v([[48, 26], [66, 46], [54, 46]], K.paarsdiep).v([[20, 25], [24, 20], [28, 25]], K.wit);
-        v.o(20, 56, 26, 12, K.groen).o(68, 58, 30, 13, K.groendiep).r(4, 48, 80, 6, K.wit); [K.roze, K.blauw, K.geel, K.muntmid, K.oranje].forEach((c, i) => v.r(28 + i * 7, 49, 4, 4, c));
-        v.r(0, 0, 88, 4, K.g4).r(0, 54, 88, 6, K.g4).r(0, 0, 4, 60, K.g4).r(84, 0, 4, 60, K.g4).r(43, 1, 2, 2, K.munt).r(38, 56, 12, 2, K.g3);
-      }) }] },
-      { dicht: 5, delen: [{ id: 'toetsen', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.g3, punt: [40, 1], cijfer: [-12, -26], v: vel(88, 60, v => {
-        v.r(4, 4, 80, 32, K.g3); for (let r = 0; r < 5; r++) for (let k = 0; k < 13; k++) if (r < 4 || k < 3 || k > 9) v.r(5 + k * 6, 5 + r * 6, 5, 5, r === 1 && k === 12 ? K.roze : r === 0 ? K.blauw : K.wit).r(5 + k * 6, 9 + r * 6, 5, 1, r === 1 && k === 12 ? K.rozediep : r === 0 ? K.blauwdiep : K.g2);
-        v.r(23, 29, 41, 5, K.wit).r(23, 33, 41, 1, K.g2).k(28, 40, 32, 17, K.wit, K.g3); for (let y = 42; y < 56; y += 3) for (const x of [6, 10, 14, 70, 74, 78]) v.zet(x, y, K.g4);
-      }, K.g1) }] },
-      { dicht: 10, delen: [
-        { id: 'bord', x: 0, y: 4, diep: 2, boven: K.munt, zij: K.muntdiep, punt: [58, 41], cijfer: [2, 26], v: vel(88, 42, v => {
-          v.r(0, 0, 88, 36, K.muntmid).r(26, 36, 30, 6, K.muntmid); for (let i = 0; i < 5; i++) v.r(24, 12 + i * 3, 12, 1, K.geel).r(52, 8 + i * 4, 10, 1, K.geel).r(37 + i * 3, 26, 1, 12, K.geel); v.r(16, 6, 1, 4, K.geel).r(16, 6, 16, 1, K.geel).r(32, 6, 1, 6, K.geel);
-          for (let i = 0; i < 5; i++) v.r(4 + i * 5, 31, 3, 3, K.wit).r(4 + i * 5, 33, 3, 1, K.g3); for (let i = 0; i < 4; i++) v.r(64 + i * 6, 29, 4, 5, K.g4).r(64 + i * 6, 29, 4, 1, K.wit); v.r(32, 38, 20, 3, K.ti).r(33, 39, 18, 1, K.geel); schroeven(v, [[1, 1], [84, 1], [84, 32], [1, 24]]);
-        }) },
-        { id: 'opslag', x: 3, y: 20, diep: 2, steekt: 2, boven: K.creme, zij: K.oranje, punt: [10, 28], cijfer: [-3, 32], v: vel(24, 9, v => { v.r(2, 2, 6, 5, K.ti).r(10, 2, 6, 5, K.ti).r(18, 2, 4, 5, K.wit); }, K.geel) },
-        { id: 'wifi', x: 5, y: 8, diep: 2, steekt: 2, boven: K.creme, zij: K.blauwdiep, punt: [9, 9], cijfer: [-13, -20], smal: [1, -20], v: vel(13, 9, v => { v.r(2, 2, 9, 1, K.wit).r(4, 4, 5, 1, K.wit).r(6, 6, 1, 1, K.wit); }, K.blauw) },
-        { id: 'processor', x: 35, y: 9, diep: 4, steekt: 4, boven: K.rozelicht, zij: K.rozediep, punt: [44, 11], cijfer: [-6, -47], smal: [-4, -38], v: vel(19, 19, v => { v.k(3, 3, 13, 13, K.rozelicht, K.rozediep).r(5, 5, 6, 2, K.wit); for (let i = 0; i < 6; i++) v.r(2 + i * 3, 0, 1, 2, K.geel).r(2 + i * 3, 17, 1, 2, K.geel); }, K.roze) },
-        { id: 'geheugen', x: 61, y: 9, diep: 2, steekt: 2, boven: K.creme, zij: K.paarsdiep, v: vel(24, 8, v => { for (let i = 0; i < 4; i++) v.r(2 + i * 6, 1, 4, 4, K.ti); for (let i = 0; i < 11; i++) v.r(1 + i * 2, 7, 1, 1, K.geel); }, K.paars) },
-        { id: 'geheugen', x: 61, y: 20, diep: 2, steekt: 2, boven: K.creme, zij: K.paarsdiep, punt: [72, 10], cijfer: [-3, -37], smal: [4, -26], v: vel(24, 8, v => { for (let i = 0; i < 4; i++) v.r(2 + i * 6, 1, 4, 4, K.ti); for (let i = 0; i < 11; i++) v.r(1 + i * 2, 7, 1, 1, K.geel); }, K.paars) }] },
-      { dicht: 16, delen: [
-        { id: 'accu', x: 0, y: 0, diep: 4, boven: K.wit, zij: K.g3, v: vel(88, 60, v => { v.k(3, 3, 82, 54, K.wit, K.g2); for (let i = 0; i < 9; i++) v.r(22 + i * 5, 7, 3, 3, K.g3).r(22 + i * 5, 12, 3, 3, K.g3); v.r(43, 20, 2, 14, K.roze).r(34, 20, 9, 2, K.roze); schroeven(v, [[5, 5], [80, 5], [5, 52], [80, 52]]); }, K.g1) },
-        { id: 'accu', x: 6, y: 33, diep: 5, steekt: 5, boven: K.creme, zij: K.groendiep, punt: [52, 50], cijfer: [-24, 18], v: vel(76, 20, v => { v.r(25, 0, 1, 20, K.groendiep).r(50, 0, 1, 20, K.groendiep); for (let i = 0; i < 3; i++) v.k(4 + i * 25, 5, 18, 10, K.wit, K.groendiep); v.r(9, 9, 7, 2, K.ti).r(34, 9, 7, 2, K.ti).r(59, 9, 7, 2, K.ti).r(11, 7, 3, 6, K.ti).r(61, 7, 3, 6, K.ti).r(12, 8, 1, 4, K.ti); }, K.groen) }] }
+      { dicht: 0, delen: [{ id: 'scherm', x: 0, y: 0, diep: 2, boven: K.g3, zij: K.g3, punt: [26, 1], cijfer: [-16, -18], v: rondeHoek(vel(56, 100, v => {
+        v.r(3, 3, 50, 94, K.lucht).r(3, 3, 50, 12, K.roze).t(8, 7, 'OMA', K.wit).r(24, 1, 8, 1, K.g3).k(40, 6, 9, 6, K.wit, K.roze);
+        v.k(7, 20, 30, 12, K.wit).r(10, 23, 22, 2, K.g3).r(10, 27, 15, 2, K.g3).k(17, 38, 32, 16, K.munt).r(20, 41, 24, 2, K.ti).r(20, 45, 20, 2, K.ti).r(20, 49, 12, 2, K.ti);
+        v.r(3, 62, 50, 35, K.g2); for (let r = 0; r < 4; r++) for (let k = 0; k < 8 - (r === 2) * 1; k++) if (r < 3 || (k > 1 && k < 6)) v.r(5 + k * 6 + (r === 2) * 3, 65 + r * 8, 5, 6, K.wit).r(5 + k * 6 + (r === 2) * 3, 70 + r * 8, 5, 1, K.g3); v.r(17, 89, 23, 6, K.wit).k(42, 88, 10, 8, K.roze, K.rozediep);
+      }, K.ti), 56, 100) }] },
+      { dicht: 4, delen: [
+        { id: 'accu', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.g3, v: rondeHoek(vel(56, 100, v => { v.k(3, 3, 50, 94, K.wit, K.g2).r(20, 91, 16, 3, K.g3); schroeven(v, PLAAT); }, K.g1), 56, 100) },
+        { id: 'bord', x: 5, y: 6, diep: 2, steekt: 2, boven: K.munt, zij: K.muntdiep, punt: [24, 78], cijfer: [-20, 32], links: true, smal: [-6, 34], v: vel(22, 82, v => {
+          for (let i = 0; i < 6; i++) v.r(3 + i * 3, 20, 1, 40, K.geel); for (let i = 0; i < 4; i++) v.r(3, 72 + i * 2, 16, 1, K.geel); v.r(2, 63, 4, 4, K.wit).r(9, 63, 4, 4, K.g4).r(16, 63, 4, 4, K.wit);
+        }, K.muntmid) },
+        { id: 'accu', x: 30, y: 24, diep: 4, steekt: 4, boven: K.creme, zij: K.groendiep, punt: [44, 82], cijfer: [6, 26], smal: [2, 28], v: vel(21, 66, v => { v.k(4, 14, 13, 38, K.wit, K.groendiep).r(6, 32, 9, 18, K.muntmid).r(8, 6, 5, 2, K.wit).r(8, 22, 5, 2, K.ti).r(10, 20, 1, 6, K.ti).r(8, 58, 5, 2, K.wit); }, K.groen) },
+        { id: 'radio', x: 7, y: 8, diep: 2, steekt: 4, boven: K.creme, zij: K.blauwdiep, punt: [16, 11], cijfer: [-24, -20], links: true, smal: [-6, -28], v: vel(18, 10, v => { v.r(4, 2, 10, 1, K.wit).r(6, 4, 6, 1, K.wit).r(8, 6, 2, 1, K.wit); }, K.blauw) },
+        { id: 'processor', x: 7, y: 22, diep: 4, steekt: 5, boven: K.rozelicht, zij: K.rozediep, punt: [17, 30], cijfer: [16, -44], smal: [16, -46], v: vel(18, 18, v => { v.k(3, 3, 12, 12, K.rozelicht, K.rozediep).r(5, 5, 6, 2, K.wit); }, K.roze) },
+        { id: 'geheugen', x: 7, y: 44, diep: 2, steekt: 4, boven: K.creme, zij: K.paarsdiep, punt: [9, 48], cijfer: [-24, -8], links: true, smal: [-13, -2], v: vel(18, 9, v => { for (let i = 0; i < 3; i++) v.r(2 + i * 5, 2, 4, 5, K.ti); }, K.paars) },
+        { id: 'opslag', x: 7, y: 56, diep: 2, steekt: 4, boven: K.creme, zij: K.oranje, punt: [9, 60], cijfer: [-24, 6], links: true, smal: [-13, 14], v: vel(18, 9, v => { v.r(2, 2, 6, 5, K.ti).r(10, 2, 6, 5, K.ti); }, K.geel) },
+      ] },
+      { dicht: 9, delen: [
+        { id: 'achterkant', x: 0, y: 0, diep: 3, boven: K.rozelicht, zij: K.rozediep, punt: [40, 1], cijfer: [-10, -18], v: rondeHoek(vel(56, 100, v => { for (const r of [17, 13, 9]) { v.o(28, 58, r, r, K.oranje).o(28, 58, r - 2, r - 2, '#fba6c9'); } v.r(27, 75, 2, 18, K.oranje); }, '#fba6c9'), 56, 100) },
+        { id: 'achterkant', x: 5, y: 5, diep: 3, steekt: 3, boven: K.wit, zij: K.g3, v: vel(34, 20, v => { for (const x of [9, 25]) v.o(x, 10, 6, 6, K.ti).o(x, 10, 4, 4, K.blauwdiep).r(x - 2, 7, 2, 2, K.wit); v.r(16, 3, 2, 2, K.geel); }, K.g1) }] }
     ]
   });
 
@@ -116,7 +115,7 @@
     smal: { veld: [204, 262], dicht: [60, 80], open: [[6, 30], [108, 28], [56, 154]] },
     delen: [
       { id: 'besturing', naam: 'Besturing', tekst: 'Leest de volgende opdracht en zet de juiste schakelaars om. De kok die het recept volgt.' },
-      { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de optelpoorten uit het vorige hoofdstuk, met tientallen naast elkaar.', naar: 'poorten' },
+      { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de optelpoorten van de vorige halte, met tientallen naast elkaar.', naar: 'poorten' },
       { id: 'hand', naam: 'Registers', tekst: 'Een paar piepkleine vakjes voor het getal waar het nu om gaat. In het proefje hieronder heet dit "de hand".' },
       { id: 'cache', naam: 'Cache', tekst: 'Klein, supersnel geheugen vlak naast het rekenwerk. Wat je vaak nodig hebt, ligt op het aanrecht en niet in de kelder.' },
       { id: 'deksel', naam: 'Deksel', tekst: 'Metaal dat de warmte afvoert. Miljarden schakelaars die steeds omgaan, worden samen flink heet.' },
@@ -183,7 +182,7 @@
   const verf = () => { const c = t.querySelector('canvas'); beeldT().op(c, Math.min(8, Math.ceil(t.clientWidth * Math.min(2, devicePixelRatio || 1) / 190))); };
   function tekenT() {
     if (!t.clientWidth) return;
-    const maat = Math.max(16, 14.5 / (t.clientWidth / 760)), smal = innerWidth <= 700;
+    const maat = Math.max(16, 14.5 / (t.clientWidth / 760)), smal = t.clientWidth < 480;
     verf();
     t.querySelector('svg').innerHTML = [[76, 372, 100, 310], [660, 372, 640, 310], [470, 140, 440, 184, true], [226, 138, 214, 252], [380, 392]].map(([x, y, a, b], i) => bordje({ x, y, n: i + 1, naam: smal ? '' : TDEEL[i][0], naar: a && [a, b], maat, aan: deel === i, links: i === 1 })).join('');
     knop.setAttribute('aria-pressed', String(aan)); knop.textContent = aan ? 'Haal de spanning eraf' : 'Zet spanning op het stuurplaatje';

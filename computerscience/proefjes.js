@@ -1,4 +1,4 @@
-/* De proefjes. Elk blok hieronder hoort bij één hoofdstuk en gebruikt alleen zijn eigen onderdelen. */
+/* De proefjes. Elk blok hieronder hoort bij één halte en gebruikt alleen zijn eigen onderdelen. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -23,39 +23,28 @@
   const lampje = (aan, label, klik) => { const k = maak('button', 'lamp'); k.innerHTML = PEER; k.type = 'button'; k.setAttribute('aria-pressed', String(!!aan)); k.setAttribute('aria-label', label); k.addEventListener('click', klik); return k; };
   const zichtbaarTeken = n => n > 32 && (n < 127 || n > 160) && n !== 173 ? String.fromCharCode(n) : n === 32 ? 'spatie' : '·';
 
-  /* ---- startpagina: een woord in lampjes ---- */
+  /* ---- bits: een letter uit het bericht, lampje voor lampje ---- */
   {
-    let codes = [];
-    const lees = () => { codes = [...$('woord').value].map(c => c.codePointAt(0)).filter(c => c < 256); toon(); };
+    const R = window.REIS; let plek = 0;
     const toon = () => {
-      $('letters').replaceChildren(...codes.map((c, i) => {
-        const rij = maak('div'), letter = maak('b', '', c === 32 ? '␣' : zichtbaarTeken(c)), getal = maak('i', '', c);
-        rij.append(letter);
-        for (let b = 7; b >= 0; b--) rij.append(lampje(c >> b & 1, 'Letter ' + (i + 1) + ', lampje van ' + (1 << b), () => {
-          codes[i] ^= 1 << b; $('woord').value = codes.map(x => String.fromCharCode(x)).join(''); toon(); $('letters').children[i].children[8 - b].focus();
-        }));
-        rij.append(getal); return rij;
+      plek = Math.min(plek, R.tekst.length - 1); const n = R.tekst.charCodeAt(plek);
+      $('letterbak').replaceChildren(...[...R.tekst].map((c, i) => {
+        const k = maak('button', c !== R.typ[i] ? 'anders' : '', c === ' ' ? '␣' : c.charCodeAt(0) > 32 ? zichtbaarTeken(c.charCodeAt(0)) : '·'); k.type = 'button'; k.setAttribute('aria-pressed', String(i === plek));
+        k.setAttribute('aria-label', 'Teken ' + (i + 1) + ': ' + zichtbaarTeken(c.charCodeAt(0))); k.addEventListener('click', () => { plek = i; toon(); $('letterbak').children[i].focus(); }); return k;
       }));
-    };
-    bij('woord', lees); lees();
-  }
-
-  /* ---- bits ---- */
-  {
-    let n = 72;
-    const toon = () => {
       $('byte').replaceChildren(...[7, 6, 5, 4, 3, 2, 1, 0].map(b => {
-        const v = maak('div'); v.append(lampje(n >> b & 1, 'Schakelaar van ' + (1 << b), () => { n ^= 1 << b; toon(); $('byte').children[7 - b].firstChild.focus(); }), maak('div', '', 1 << b)); return v;
+        const v = maak('div'); v.append(lampje(n >> b & 1, 'Lampje van ' + (1 << b), () => { R.zet(R.tekst.slice(0, plek) + String.fromCharCode(n ^ 1 << b) + R.tekst.slice(plek + 1)); $('byte').children[7 - b].firstChild.focus(); }), maak('div', '', 1 << b)); return v;
       }));
-      $('b-getal').textContent = n; $('b-letter').textContent = zichtbaarTeken(n); $('b-grijs').style.background = 'rgb(' + n + ',' + n + ',' + n + ')';
-      const delen = [128, 64, 32, 16, 8, 4, 2, 1].filter(v => n & v);
-      $('b-som').textContent = (delen.length > 1 ? delen.join(' + ') + ' = ' + n + '.' : 'Samen ' + n + '.') + (n === 77 ? ' Gelukt, dit is de M.' : '');
+      const delen = [128, 64, 32, 16, 8, 4, 2, 1].filter(v => n & v), oud = R.typ[plek];
+      $('b-som').textContent = (delen.length > 1 ? delen.join(' + ') + ' = ' + n : 'Samen ' + n) + '. Dat is ' + (n === 32 ? 'een spatie' : zichtbaarTeken(n) === '·' ? 'een teken dat je niet ziet' : '"' + zichtbaarTeken(n) + '"') + (R.tekst[plek] === oud ? '.' : ', en geen "' + oud + '" meer.');
+      $('b-herstel').disabled = R.tekst === R.typ;
     };
-    toon();
+    $('b-herstel').addEventListener('click', () => R.zet(R.typ));
+    R.luister.push(toon); toon();
     const veel = () => {
       const k = +$('nbits').value, m = Math.pow(2, k);
       $('o-nbits').textContent = k;
-      const wat = k < 2 ? 'Genoeg voor ja of nee.' : k < 5 ? 'Nog te weinig voor het alfabet.' : k < 8 ? 'Genoeg voor de 26 letters.' : k < 18 ? 'Genoeg voor alle letters en leestekens van het Nederlands.' : k < 24 ? 'Genoeg voor elk teken in Unicode.' : k < 32 ? 'Genoeg voor alle kleuren op een gewoon scherm.' : 'Toch te weinig om elk mens op aarde een eigen nummer te geven.';
+      const wat = k < 2 ? 'Genoeg voor ja of nee.' : k < 5 ? 'Nog te weinig voor het alfabet.' : k < 8 ? 'Genoeg voor de 26 letters.' : k < 18 ? 'Genoeg voor alle letters en leestekens van het Nederlands. Voor Chinees kom je er niet mee.' : k < 24 ? 'Genoeg voor elk teken in Unicode.' : k < 32 ? 'Genoeg voor alle kleuren op een gewoon scherm.' : 'Toch te weinig om elk mens op aarde een eigen nummer te geven.';
       $('nbits-tekst').textContent = nl(m) + ' verschillende patronen. ' + wat;
     };
     bij('nbits', veel); veel();
@@ -109,7 +98,7 @@
   /* ---- processor ---- */
   {
     const NAAM = { haal: 'Haal vakje ', tel: 'Tel erbij: vakje ', bewaar: 'Bewaar in vakje ', spring: 'Spring naar vakje ', stop: 'Stop' };
-    const PROG = [[['haal', 7], ['tel', 8], ['bewaar', 9], ['stop'], null, null, null, 5, 3, 0], [['haal', 9], ['tel', 8], ['bewaar', 9], ['spring', 0], null, null, null, null, 1, 0], [null, null, null, null, null, null, null, 5, 3, 0]];
+    const PROG = [[['haal', 7], ['tel', 8], ['bewaar', 9], ['stop'], null, null, null, 7, 1, 0], [['haal', 9], ['tel', 8], ['bewaar', 9], ['spring', 0], null, null, null, null, 1, 0], [null, null, null, null, null, null, null, 5, 3, 0]];
     const eigen = [['haal', 7], ['bewaar', 9], ['stop'], ['stop'], ['stop'], ['stop']];
     let m, pc, hand, klaar, raak;
     const toon = tekst => {
@@ -146,13 +135,13 @@
 
   /* ---- planner ---- */
   {
-    const DUUR = [0.1, 0.2, 0.5, 1, 2, 5, 10, 50, 100, 250], WISSEL = 0.1;
+    const DUUR = [0.1, 0.2, 0.5, 1, 2, 5, 10, 50, 100, 250], WISSEL = 0.1, WIE = ['Bericht', 'Muziek', 'Klok', 'Update', 'Mail', 'Weer', 'Foto’s', 'Spelletje'];
     const toon = () => {
-      const n = +$('s-n').value, d = DUUR[+$('s-d').value], W = $('s-teken').clientWidth;
+      const n = +$('s-n').value, d = DUUR[+$('s-d').value], B = $('s-teken').clientWidth, L = B < 480 ? 84 : 120, W = B - L - 8;
       $('o-sn').textContent = n; $('o-sd').textContent = nl(d, 1) + ' ms';
       const wacht = (n - 1) * (d + WISSEL) + WISSEL, weg = WISSEL / (d + WISSEL) * 100;
       if (W) {
-        const rij = 26, H = n * rij + 24; $('s-teken').setAttribute('viewBox', '0 0 ' + W + ' ' + H); $('s-teken').style.height = H + 'px';
+        const rij = 26, H = n * rij + 30; $('s-teken').setAttribute('viewBox', '0 0 ' + B + ' ' + H); $('s-teken').style.height = H + 'px';
         let o = '';
         for (let r = 0; r < n; r++) {
           const y = r * rij; o += `<rect class="spoor" x="0" y="${y}" width="${W}" height="18"/>`;
@@ -160,7 +149,7 @@
           if (px * n < 6) o += `<rect class="beurt" x="0" y="${y}" width="${W}" height="18" opacity="${((1 - weg / 100) * .75 + .1).toFixed(2)}"/>`;
           else for (let t = r * d; t < 1000; t += n * d) o += `<rect class="beurt" x="${(t / 1000 * W).toFixed(1)}" y="${y}" width="${Math.max(1, Math.min(px, W - t / 1000 * W) - 1).toFixed(1)}" height="18"/>`;
         }
-        $('s-teken').innerHTML = o + `<text x="0" y="${H - 4}">0</text><text x="${W}" y="${H - 4}" text-anchor="end">1 seconde</text>`;
+        $('s-teken').innerHTML = WIE.slice(0, n).map((w, i) => `<text x="8" y="${i * rij + 19}">${w}</text>`).join('') + `<g transform="translate(${L} 5)">` + o + `<text x="0" y="${H - 12}">0</text><text x="${W}" y="${H - 12}" text-anchor="end">1 seconde</text></g>`;
       }
       $('s-tekst').textContent = 'Een programma wacht ' + nl(wacht, 1) + ' ms op zijn beurt. ' + (wacht > 100 ? 'Dat voel je: het hapert.' : 'Dat merk je niet.') + ' Aan wisselen gaat ' + nl(weg, 1) + ' procent van de tijd verloren' + (weg > 10 ? '. Dat is zonde.' : '.');
     };
@@ -169,6 +158,8 @@
 
   /* ---- programma: het potlood ---- */
   {
+    let lijn, soort;
+    $('t-mee').addEventListener('click', () => { window.REIS.tekening = { lijn, soort }; $('t-mee-tekst').textContent = 'Vastgemaakt aan je bericht. Verander je hem nog, druk dan opnieuw.'; });
     const toon = () => {
       const n = +$('t-n').value, h = +$('t-h').value, als = $('t-als').checked;
       $('o-tn').textContent = n + ' keer'; $('o-th').textContent = h + ' graden';
@@ -183,6 +174,7 @@
         g.strokeStyle = kleur('--aan'); g.lineWidth = n > 30 ? 1.5 : 3; g.lineJoin = 'miter'; g.beginPath(); p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...px(q))); g.stroke();
         const [ex, ey] = px(p[p.length - 1]); g.fillStyle = kleur('--ti'); g.fillRect(ex - 6, ey - 6, 12, 12);
       }
+      lijn = p; soort = !als && n === 4 && h === 90 ? 'vierkant' : !als && n === 5 && h === 144 ? 'ster' : dicht ? 'figuur' : 'krabbel';
       $('t-tekst').textContent = !als && n === 4 && h === 90 ? 'Een vierkant. Gelukt!' : !als && n === 5 && h === 144 ? 'Een ster met vijf punten. Gelukt!' : dicht ? 'Het potlood is precies terug bij het begin.' : 'Het potlood is nog niet terug bij het begin.';
     };
     for (const i of ['t-n', 't-h', 't-als']) bij(i, toon); toon(); teken.programma = toon;
@@ -190,17 +182,22 @@
 
   /* ---- zoeken ---- */
   {
-    let doel, l, r, beurt, uit;
-    const balk = () => { $('z-balk').style.left = (l - 1) + '%'; $('z-balk').style.width = (r - l + 1) + '%'; };
-    const begin = () => { doel = 1 + Math.floor(Math.random() * 100); l = 1; r = 100; beurt = 0; uit = false; $('z-gok').value = ''; balk(); $('z-tekst').textContent = 'Er zijn nog 100 mogelijkheden.'; };
-    $('z-form').addEventListener('submit', e => {
-      e.preventDefault(); if (uit) begin();
-      const k = Math.round(+$('z-gok').value); if (!(k >= 1 && k <= 100)) return; beurt++;
-      if (k === doel) { l = r = k; uit = true; $('z-tekst').textContent = 'Raak! Het was ' + k + ', in ' + beurt + ' keer.' + (beurt <= 7 ? '' : ' Met steeds het midden lukt het binnen zeven.'); }
-      else { if (k < doel) l = Math.max(l, k + 1); else r = Math.min(r, k - 1); const n = r - l + 1; $('z-tekst').textContent = (k < doel ? 'Hoger dan ' : 'Lager dan ') + k + '. ' + (n === 1 ? 'Er is nog 1 mogelijkheid.' : 'Nog ' + n + ' mogelijkheden, van ' + l + ' tot en met ' + r + '.'); $('z-gok').select(); }
-      balk();
-    });
-    $('z-nieuw').addEventListener('click', begin); begin();
+    const NAMEN = 'Aya Bas Bram Carla Daan Dilan Emma Eva Fatima Finn Gijs Hanna Ilse Jan Jip Kees Lotte Maud Mees Milan Noor Olaf Oma Pien Ravi Rosa Sara Teun Vera Wout Yara'.split(' ');
+    let doel = NAMEN.indexOf('Oma'), open, l, r, uit;
+    const toon = tekst => {
+      $('z-kaartjes').replaceChildren(...NAMEN.map((n, i) => {
+        const li = maak('li'), k = maak('button', open.has(i) ? i === doel ? 'raak' : 'om' : i < l || i > r ? 'weg' : '', open.has(i) ? n : i + 1); k.type = 'button'; k.disabled = uit || open.has(i);
+        k.setAttribute('aria-label', 'Kaartje ' + (i + 1) + (open.has(i) ? ': ' + n : i < l || i > r ? ', kan niet meer' : '')); k.addEventListener('click', () => draai(i)); li.append(k); return li;
+      })); $('z-tekst').textContent = tekst;
+    };
+    const draai = i => {
+      open.add(i); const k = open.size, w = NAMEN[doel], keer = k + ' keer';
+      if (i === doel) { uit = true; return toon('Daar is ' + w + ', in ' + keer + '. ' + (k <= 5 ? 'Vijf is genoeg voor iedereen, als je steeds het midden pakt.' : 'Met steeds het midden lukt het in hooguit vijf.')); }
+      if (i < doel) l = Math.max(l, i + 1); else r = Math.min(r, i - 1); const over = r - l + 1;
+      toon(NAMEN[i] + '. ' + w + ' komt ' + (i < doel ? 'erna' : 'ervoor') + '. ' + (over === 1 ? 'Er blijft 1 kaartje over.' : 'Er blijven ' + over + ' kaartjes over.')); $('z-kaartjes').children[Math.floor((l + r) / 2)].firstChild.focus({ preventScroll: true });
+    };
+    const begin = () => { open = new Set(); l = 0; r = NAMEN.length - 1; uit = false; toon('Zoek ' + NAMEN[doel] + '. Welk kaartje draai je eerst om?'); };
+    $('z-nieuw').addEventListener('click', () => { let d; do d = Math.floor(Math.random() * NAMEN.length); while (d === doel); doel = d; begin(); }); begin();
     const N = [10, 100, 1000, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 8e9];
     const lang = () => { const n = N[+$('z-n').value]; $('o-zn').textContent = nl(n); $('z-lang').textContent = nl(n) + ' keer'; $('z-kort').textContent = Math.floor(Math.log2(n)) + 1 + ' keer'; };
     bij('z-n', lang); lang();
@@ -231,7 +228,7 @@
 
   /* ---- kluisjes ---- */
   {
-    const namen = ['Anna', 'Bram', 'Chaima', 'Daan', 'Emre', 'Fleur', 'Guus', 'Hanna', 'Ibrahim', 'Julia']; let laatst = 'Julia';
+    const namen = ['Anna', 'Bram', 'Chaima', 'Daan', 'Emre', 'Fleur', 'Guus', 'Hanna', 'Ibrahim', 'Oma']; let laatst = 'Oma';
     const letters = s => [...s.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')].map(c => c.charCodeAt(0) - 96);
     const som = s => letters(s).reduce((a, b) => a + b, 0);
     const toon = () => {
@@ -249,8 +246,8 @@
 
   /* ---- route ---- */
   {
-    const B = 10, H = 8, VAN = 41, NAAR = 38, RIVIER = [5, 15, 25, 35, 45, 55, 75]; let kaart; // 0 weg, 1 zand, 2 water
-    const PRIJS = [1, 4], SOORT = ['weg', 'zand', 'water'], vakjes = [];
+    const B = 10, H = 8, VAN = 41, NAAR = 38, RIVIER = [5, 15, 25, 35, 45, 55, 75]; let kaart; // 0 weg, 1 druk, 2 zee
+    const PRIJS = [1, 4], SOORT = ['vrij', 'druk', 'zee'], vakjes = [];
     const buren = i => [i % B ? i - 1 : -1, i % B < B - 1 ? i + 1 : -1, i - B, i + B].filter(j => j >= 0 && j < B * H);
     const reken = () => {
       const t = Array(B * H).fill(Infinity), uit = Array(B * H).fill(-1), vast = new Set(); t[VAN] = 0;
@@ -261,14 +258,14 @@
     const toon = opnieuw => {
       const { t, pad, vast } = reken(), eind = t[NAAR] < Infinity ? t[NAAR] : Math.max(...[...vast].map(i => t[i]));
       $('k-tijd').max = Math.max(1, eind); if (opnieuw) $('k-tijd').value = eind;
-      const nu = +$('k-tijd').value, rond = nu >= eind; $('o-kt').textContent = nu + ' minuten';
+      const nu = +$('k-tijd').value, rond = nu >= eind; $('o-kt').textContent = nu + ' tikken';
       vakjes.forEach((k, i) => {
         const punt = i === VAN || i === NAAR, gezien = vast.has(i) && t[i] <= nu;
         k.className = [SOORT[kaart[i]], punt ? 'punt' : '', gezien ? 'gezien' : '', rond && pad.includes(i) ? 'pad' : ''].join(' ');
         k.textContent = i === VAN ? 'A' : i === NAAR ? 'B' : gezien ? t[i] : ''; k.disabled = punt;
-        k.setAttribute('aria-label', punt ? (i === VAN ? 'Vertrek' : 'Bestemming') : 'Rij ' + (Math.floor(i / B) + 1) + ', kolom ' + (i % B + 1) + ': ' + SOORT[kaart[i]] + (gezien ? ', ' + t[i] + ' minuten' : ''));
+        k.setAttribute('aria-label', punt ? (i === VAN ? 'Vertrek' : 'Bestemming') : 'Rij ' + (Math.floor(i / B) + 1) + ', kolom ' + (i % B + 1) + ': ' + SOORT[kaart[i]] + (gezien ? ', ' + t[i] + ' tikken' : ''));
       });
-      $('k-tekst').textContent = !pad.length ? 'B is niet te bereiken. De vlek heeft alles gehad waar hij kan komen.' : rond ? 'De snelste weg duurt ' + eind + ' minuten.' : 'De vlek is nog niet bij B. Schuif verder.';
+      $('k-tekst').textContent = !pad.length ? 'B is niet te bereiken. De vlek heeft alles gehad waar hij kan komen.' : rond ? 'De snelste weg duurt ' + eind + ' tikken.' : 'De vlek is nog niet bij B. Schuif verder.';
     };
     for (let i = 0; i < B * H; i++) { const k = maak('button'); k.type = 'button'; k.addEventListener('click', () => { kaart[i] = (kaart[i] + 1) % 3; toon(true); }); vakjes.push(k); } $('k-kaart').append(...vakjes);
     const vul = r => { kaart = Array(B * H).fill(0); r.forEach(i => { kaart[i] = 2; }); toon(true); };
@@ -277,41 +274,43 @@
 
   /* ---- internet ---- */
   {
-    const STUK = 'Dag oma, mijn trein is om 18:42 bij jou'.match(/.{1,4}/g).slice(0, 12); let binnen, ronde, verstuurd, bezig = 0;
-    const toon = tekst => { $('i-pak').replaceChildren(...STUK.map((s, i) => { const li = maak('li', binnen[i] ? 'binnen' : ''); li.append(maak('small', '', 'nr. ' + (i + 1)), binnen[i] ? s.replace(/ /g, '␣') : '?'); return li; })); $('i-tekst').textContent = tekst; };
-    const begin = () => { bezig++; binnen = STUK.map(() => false); ronde = 0; verstuurd = 0; $('i-stuur').disabled = false; $('i-stuur').textContent = 'Verstuur'; toon('Het bericht ligt klaar in ' + STUK.length + ' pakketjes.'); };
+    let STUK, binnen, ronde, verstuurd, bezig = 0;
+    const toon = tekst => { $('i-pak').replaceChildren(...STUK.map((s, i) => { const li = maak('li', binnen[i] ? 'binnen' : ronde ? '' : 'klaar'); li.append(maak('small', '', 'nr. ' + (i + 1)), binnen[i] || !ronde ? s.replace(/ /g, '␣') : '?'); return li; })); $('i-tekst').textContent = tekst; };
+    const begin = () => { bezig++; STUK = window.REIS.tekst.match(/[^]{1,4}/g); binnen = STUK.map(() => false); ronde = 0; verstuurd = 0; $('i-stuur').disabled = false; $('i-stuur').textContent = 'Verstuur'; toon('Het bericht ligt klaar in ' + STUK.length + ' stukjes.'); };
     $('i-stuur').addEventListener('click', () => {
       const ik = ++bezig, open = STUK.map((_, i) => i).filter(i => !binnen[i]); ronde++; verstuurd += open.length; $('i-stuur').disabled = true;
       const volg = open.slice().sort(() => Math.random() - .5), k = +$('i-v').value / 100;
       const een = () => {
         if (ik !== bezig) return;
-        if (volg.length) { const i = volg.pop(); if (Math.random() >= k) binnen[i] = true; toon('Ronde ' + ronde + ': pakketjes zijn onderweg.'); return stil() ? een() : setTimeout(een, 110); }
+        if (volg.length) { const i = volg.pop(); if (Math.random() >= k) binnen[i] = true; toon('Ronde ' + ronde + ': de stukjes zijn onderweg.'); return stil() ? een() : setTimeout(een, 110); }
         const mist = binnen.map((b, i) => b ? 0 : i + 1).filter(Boolean);
         $('i-stuur').disabled = !mist.length; $('i-stuur').textContent = mist.length ? 'Stuur wat mist opnieuw' : 'Compleet';
-        toon(mist.length ? 'Nog niet binnen: nummer ' + mist.join(', ') + '.' : 'Compleet na ' + ronde + (ronde === 1 ? ' ronde' : ' rondes') + ' en ' + verstuurd + ' verstuurde pakketjes.');
+        toon(mist.length ? 'Nog niet binnen: nummer ' + mist.join(', ') + '.' : 'Compleet na ' + ronde + (ronde === 1 ? ' ronde' : ' rondes') + ' en ' + verstuurd + ' verstuurde stukjes.');
       }; een();
     });
-    $('i-opnieuw').addEventListener('click', begin); bij('i-v', () => { $('o-iv').textContent = $('i-v').value + ' procent'; }); $('o-iv').textContent = '30 procent'; begin();
+    $('i-opnieuw').addEventListener('click', begin); window.REIS.luister.push(begin); bij('i-v', () => { $('o-iv').textContent = $('i-v').value + ' procent'; }); $('o-iv').textContent = '30 procent'; begin();
   }
 
   /* ---- database ---- */
   {
-    let over, verkocht, gezien, slot;
+    let over, verkocht, gezien, slot, eters;
     const knoppen = [...document.querySelectorAll('#database [data-wie]')];
     const log = t => $('d-log').append(maak('li', '', t));
     const toon = () => {
       $('d-over').textContent = over; $('d-verkocht').textContent = verkocht;
       knoppen.forEach(k => { const w = k.dataset.wie; k.disabled = k.dataset.doe === 'kijk' ? gezien[w] != null : gezien[w] == null || gezien[w] === 'klaar' || gezien[w] === 'wacht'; });
       const af = Object.values(gezien).every(v => v === 'klaar');
-      $('d-tekst').textContent = verkocht > 1 ? 'Mis: er zijn 2 kaartjes verkocht en er was er maar 1.' : af ? 'Goed gegaan: 1 kaartje verkocht, en de ander kreeg netjes nee.' : '';
+      $('d-tafel').replaceChildren(window.TAFEL(eters));
+      if (af) window.REIS.stoel = verkocht > 1 ? 'dubbel' : eters[0];
+      $('d-tekst').textContent = verkocht > 1 ? 'Mis: jullie komen allebei, en er is maar één stoel. Oma merkt het straks.' : af ? 'Goed gegaan: ' + (eters[0] === 'Jij' ? 'jij hebt' : 'Bram heeft') + ' de stoel, en de ander weet dat het vol is.' : '';
     };
-    const kijk = w => { gezien[w] = over; slot = $('d-slot').checked ? w : null; log(w + ' kijkt en ziet: ' + over + '.' + (slot ? ' De regel zit nu op slot.' : '')); };
-    const begin = () => { over = 1; verkocht = 0; gezien = { Anna: null, Bram: null }; slot = null; $('d-log').replaceChildren(); toon(); };
+    const kijk = w => { gezien[w] = over; slot = $('d-slot').checked ? w : null; log(w + ' kijkt en ziet: ' + over + ' vrij.' + (slot ? ' De regel zit nu op slot.' : '')); };
+    const begin = () => { over = 1; verkocht = 0; eters = []; gezien = { Jij: null, Bram: null }; slot = null; $('d-log').replaceChildren(); toon(); };
     knoppen.forEach(k => k.addEventListener('click', () => {
-      const w = k.dataset.wie, ander = w === 'Anna' ? 'Bram' : 'Anna';
-      if (k.dataset.doe === 'kijk') { if (slot && slot !== w) { gezien[w] = 'wacht'; log(w + ' wil kijken, maar moet wachten op ' + slot + '.'); } else kijk(w); }
+      const w = k.dataset.wie, ander = w === 'Jij' ? 'Bram' : 'Jij';
+      if (k.dataset.doe === 'kijk') { if (slot && slot !== w) { gezien[w] = 'wacht'; log(w + ' wil kijken, maar moet wachten op ' + (slot === 'Jij' ? 'jou' : slot) + '.'); } else kijk(w); }
       else {
-        if (gezien[w] > 0) { over = gezien[w] - 1; verkocht++; log(w + ' koopt. De voorraad wordt ' + over + '.'); } else log(w + ' wil kopen, maar het is uitverkocht.');
+        if (gezien[w] > 0) { over = gezien[w] - 1; verkocht++; eters.push(w); log(w + ' schuift' + ' aan. Vrije stoelen: ' + over + '.'); } else log(w + ' wil aanschuiven, maar het is vol.');
         gezien[w] = 'klaar'; if (slot === w) { slot = null; log('Het slot gaat eraf.'); if (gezien[ander] === 'wacht') kijk(ander); }
       }
       toon();
@@ -346,9 +345,9 @@
     $('q-form').addEventListener('submit', e => { e.preventDefault(); reken(); }); reken(); teken.grenzen = reken;
   }
 
-  let nu = 'start';
-  window.addEventListener('blad', e => { nu = e.detail; if (teken[nu]) teken[nu](); });
+  // alles staat op één pagina: teken opnieuw zodra de breedte verandert, en als de letters geladen zijn
+  const alles = () => Object.values(teken).forEach(f => f());
   let breed = innerWidth;
-  window.addEventListener('resize', () => { if (innerWidth !== breed) { breed = innerWidth; if (teken[nu]) teken[nu](); } });
-  window.TOON();
+  window.addEventListener('resize', () => { if (innerWidth !== breed) { breed = innerWidth; alles(); } });
+  alles(); window.dispatchEvent(new Event('blad'));
 })();
