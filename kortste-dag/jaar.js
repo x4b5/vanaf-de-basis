@@ -133,7 +133,11 @@
     dagen: () => dagen, plek: () => plek, dag: () => dag, zomertijd: () => zomertijd,
     zetZomertijd: aan => { zomertijd = aan; tekenLint(); toon(); }
   };
-  reken(); zet(7);
+  /* kortste-dag/#waarom opent meteen de goede dag */
+  const uitAdres = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); return el && el.dataset.dag ? +el.dataset.dag : -1; };
+  addEventListener('hashchange', () => { if (uitAdres() >= 0) { scrollTo(0, 0); ga(uitAdres()); } });
+  reken(); zet(uitAdres() >= 0 ? uitAdres() : 7);
+  if (uitAdres() >= 0) addEventListener('load', () => scrollTo(0, 0));
   let breed = innerWidth; addEventListener('resize', () => { if (innerWidth !== breed) { breed = innerWidth; zet(dag); toon(); } });
   document.fonts.ready.then(toon);
 })();
