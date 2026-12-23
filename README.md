@@ -50,6 +50,9 @@ In `computerscience/` staan alle teksten in `index.html`. `toets.js` heeft de vr
 opengewerkte tekeningen, `platen.js` de getekende plaat bij elk hoofdstuk, en `kern.js` de navigatie en de voortgang. Alle tekeningen zijn pixels: `pixels.js` bevat het raster, de vaste kleuren en de pixelletters. De foto's in `foto/` komen van
 Wikimedia Commons; maker en licentie staan in het onderschrift.
 
+`git/` is een verhaal in plaats van een pagina met hoofdstukken: één verslag dat van maandag tot vrijdag misgaat. Alle momenten, teksten en keuzes
+staan in het lijstje `MOMENTEN` in `verhaal.js`, het gereedschap dat je onderweg krijgt in `GEREEDSCHAP`, en de werktafel in `platen.js`.
+
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
 
 De tekst van `digitale-veiligheid/` komt van [digi-fort.nl](https://digi-fort.nl/) en is daarna losgeknipt: een wijziging daar
