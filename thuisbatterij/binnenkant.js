@@ -36,7 +36,7 @@
   ];
   const KORT = ['Kap', 'Bewaker', 'Cellen', 'Omvormer', 'Achterplaat'];
 
-  const nummer = (x, y, i, naar, r) => `<g class="bordje${i === gekozen ? ' aan' : ''}"><path class="lijntje" d="M${x} ${y}L${naar.join(' ')}"/><circle cx="${naar[0]}" cy="${naar[1]}" r="3.6" fill="${INKT}"/>${r < 18 ? `<rect class="strook" x="${x - r}" y="${y - r}" width="${r * 2 + KORT[i].length * 8.6 + 14}" height="${r * 2}" rx="${r}"/>` : ''}<circle class="knop" cx="${x}" cy="${y}" r="${r}"/><text class="nr" x="${x}" y="${y}" dy=".35em" text-anchor="middle" style="font-size:${r * 1.15}px">${i + 1}</text>` + (r < 18 ? `<text class="naam" x="${x + r + 5}" y="${y}" dy=".35em" style="font-size:15px">${KORT[i]}</text>` : '') + '</g>';
+  const nummer = (x, y, i, naar, r) => `<g class="bordje${i === gekozen ? ' aan' : ''}"><path class="lijntje" d="M${x} ${y}L${naar.join(' ')}"/><circle cx="${naar[0]}" cy="${naar[1]}" r="3.6" fill="${INKT}"/>${r < 18 ? `<rect class="strook" x="${x - r}" y="${y - r}" width="${r * 2 + KORT[i].length * 8.9 + 17}" height="${r * 2}" rx="${r}"/>` : ''}<circle class="knop" cx="${x}" cy="${y}" r="${r}"/><text class="nr" x="${x}" y="${y}" dy=".35em" text-anchor="middle" style="font-size:${r * 1.15}px">${i + 1}</text>` + (r < 18 ? `<text class="naam" x="${x + r + 5}" y="${y}" dy=".35em" style="font-size:15px">${KORT[i]}</text>` : '') + '</g>';
 
   function teken() {
     const t = Number($('open').value) / 100, svg = $('lagen'), schaal = svg.clientWidth / 760, r = Math.max(15, 15 / schaal);
