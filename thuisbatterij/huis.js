@@ -61,6 +61,9 @@
     s += `<path d="M8 460L22 444H142L156 460Z" fill="#e9b97c"/>` + vak(0, 304, 10, 156, '#e98663', 2.4) + vak(154, 304, 10, 156, '#e98663', 2.4) + vak(-8, 460, 180, 14, '#c9d3d6', 2.4) + pad('M-20 312L82 248L184 312L176 324L82 265L-12 324Z', '#e8503a', 2.6);
     return s + (grootte ? kist(36, 318, 84, 128, 16, ['#ffffff', '#ffffff', '#bcd3d6'], 3, INKT, 6) : '') + '</g>';
   }
+  /* de verkoper, met een map onder zijn arm */
+  const verkoper = x => pad(`M${x - 9} 456V408M${x + 9} 456V408`, 'none', 11, '#2b4f8c') + pad(`M${x - 17} 412v-46q0 -14 17 -14t17 14v46Z`, '#2f74d8', 2.4) + pad(`M${x} 352l-6 9l6 26l6 -26Z`, '#ffce2e', 1.6) +
+    vak(x + 8, 376, 26, 32, '#ffffff', 2.4, 2) + pad(`M${x + 13} 386h16M${x + 13} 393h16M${x + 13} 400h9`, 'none', 2, STIL) + pad(`M${x + 16} 366q16 14 4 30`, 'none', 8, '#2f74d8') + rond(x, 334, 16, '#f2b78c', 2.4) + pad(`M${x - 16} 331q0 -17 16 -17t16 17q-8 -8 -16 -8t-16 8Z`, '#7a4a2a', 2) + pad(`M${x - 6} 339q6 7 12 0`, 'none', 2.4);
   function boom(x, blad) {
     const s = pad(`M${x - 8} ${GROND}L${x - 5} 350L${x - 34} 306M${x + 5} 350L${x + 36} 300M${x} 370V290`, 'none', 9, '#9a6b43');
     return s + (blad ? [[0, 262, 54], [-38, 296, 38], [40, 292, 40]].map(([a, y, r]) => `<circle cx="${x + a}" cy="${y}" r="${r}" fill="#5cbf6a"/>`).join('') + `<circle cx="${x - 16}" cy="246" r="24" fill="#86d684"/>` : pad(`M${x - 34} 306L${x - 48} 268M${x - 34} 306L${x - 20} 262M${x} 290L${x - 6} 250M${x} 290L${x + 14} 252M${x + 36} 300L${x + 28} 262M${x + 36} 300L${x + 56} 266`, 'none', 5, '#9a6b43'));
@@ -75,7 +78,7 @@
     if (d > 0) {
       const f = (t - op) / (onder - op), x = 60 + f * (b - 120), y = 205 - Math.sin(Math.PI * f) * 145;
       s += grijs ? `<circle cx="${x}" cy="${y}" r="30" fill="#fff3bf"/>` : `<circle cx="${x}" cy="${y}" r="62" fill="#ffe27a" opacity=".5"/><g stroke="#ffb81f" stroke-width="5" stroke-linecap="round">${reeks(12, i => { const h = i * Math.PI / 6; return `<path d="M${x + Math.cos(h) * 45} ${y + Math.sin(h) * 45}L${x + Math.cos(h) * 58} ${y + Math.sin(h) * 58}"/>`; })}</g><circle cx="${x}" cy="${y}" r="34" fill="#ffce2e"/>`;
-    } else s += [[0.05, 60], [0.15, 34], [0.2, 110], [0.62, 40], [0.72, 90], [0.93, 150]].map(([a, y], i) => `<circle cx="${a * b}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="#fff"/>`).join('') + `<path d="M${b * 0.86} 50a32 32 0 1 0 28 47a27 27 0 1 1 -28 -47Z" fill="#fff3bf"/>`;
+    } else s += [[0.05, 60], [0.15, 34], [0.2, 110], [0.62, 40], [0.85, 120], [0.93, 150]].map(([a, y], i) => `<circle cx="${a * b}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="#fff"/>`).join('') + `<path d="M${b * 0.74} 50a32 32 0 1 0 28 47a27 27 0 1 1 -28 -47Z" fill="#fff3bf"/>`;
     if (grijs) s += [[0.05, 90], [0.3, 56], [0.68, 80], [0.86, 150]].map(([a, y]) => `<g fill="#fff"><circle cx="${a * b}" cy="${y}" r="24"/><circle cx="${a * b + 32}" cy="${y - 12}" r="31"/><circle cx="${a * b + 66}" cy="${y}" r="24"/><rect x="${a * b}" y="${y}" width="66" height="24"/></g>`).join('');
     return s + `<path d="M0 ${GROND}V424Q${b * 0.2} 386 ${b * 0.42} 420T${b * 0.8} 408T${b} 418V${GROND}Z" fill="${d > 0 ? '#b5e29a' : '#7db59a'}"/>`;
   }
@@ -83,26 +86,28 @@
   const stroom = (d, soort, kracht) => kracht < 0.03 ? '' : `<path class="baan" d="${d}"/><path class="stroom ${soort}" d="${d}" style="--dik:${(6 + Math.min(kracht, 3) * 2).toFixed(1)}"/>`;
   let vast = '';
 
-  /* q: het uur uit het model; gekozen: welk cijfer is aangeklikt */
-  window.tekenHuis = function (svg, { q, uur, grootte, op, onder, grijs, winter, gekozen }) {
-    const breed = svg.clientWidth, klein = breed <= 700, S = klein ? SMAL : RUIM, schaal = breed / S.b, aan = uur + 0.5 > onder - 0.7 || uur + 0.5 < op + 0.7;
-    const sleutel = [S.b, winter, !!grootte, aan].join();
+  /* q: het uur uit het model; gekozen: welk cijfer is aangeklikt; storing: de straat zit zonder stroom; bezoek: de verkoper staat voor de deur */
+  window.tekenHuis = function (svg, { q, uur, grootte, op, onder, grijs, winter, gekozen, storing, bezoek }) {
+    if (!svg.clientWidth) return; // de opmaak is nog niet binnen
+    const breed = svg.clientWidth, klein = breed <= 700, S = klein ? SMAL : RUIM, vol = Math.max(S.b, H * breed / svg.clientHeight), over = Math.ceil((vol - S.b) / 2), schaal = breed / vol; // over: extra lucht en grond links en rechts op een breed scherm
+    const aan = !storing && (uur + 0.5 > onder - 0.7 || uur + 0.5 < op + 0.7);
+    const sleutel = [S.b, over, winter, !!grootte, aan].join();
     if (vast !== sleutel) {
       vast = sleutel;
-      svg.setAttribute('viewBox', `0 0 ${S.b} ${H}`);
+      svg.setAttribute('viewBox', `${-over} 0 ${S.b + 2 * over} ${H}`);
       svg.innerHTML = '<g id="h-lucht"></g>' + (S.boom ? boom(S.boom, !winter) : '') + mast(S.mast) +
-        `<path d="M-5 ${GROND}H${S.b + 5}V${H}H-5Z" fill="#e2bd8c"/><path d="M-5 ${GROND + 66}Q${S.b * 0.3} ${GROND + 50} ${S.b * 0.6} ${GROND + 68}T${S.b + 5} ${GROND + 60}V${H}H-5Z" fill="#d3a671"/><path d="M-5 ${GROND - 3}H${S.b + 5}V${GROND + 12}H-5Z" fill="#6cc46f"/>` +
+        `<path d="M${-over} ${GROND}H${S.b + over}V${H}H${-over}Z" fill="#e2bd8c"/><path d="M${-over} ${GROND + 66}Q${S.b * 0.3} ${GROND + 50} ${S.b * 0.6} ${GROND + 68}T${S.b + over} ${GROND + 60}V${H}H${-over}Z" fill="#d3a671"/><path d="M${-over} ${GROND - 3}H${S.b + over}V${GROND + 12}H${-over}Z" fill="#6cc46f"/>` +
         woning(S.huis, aan) + schuur(S.schuur, grootte) + '<g id="h-nu"></g>';
     }
-    svg.querySelector('#h-lucht').innerHTML = lucht(S.b, uur, op, onder, grijs);
+    svg.querySelector('#h-lucht').innerHTML = `<g transform="translate(${-over})">${lucht(S.b + 2 * over, uur, op, onder, grijs)}</g>`;
     const h = S.huis, kast = h + 240, sx = S.schuur + 78, diep = 506, maat = Math.max(15.5, 14.5 / schaal);
     const deel = grootte ? q.vol / grootte : 0, hoog = 108 * deel, bx = S.schuur + 45;
     const kw = x => x.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const vulling = grootte ? vak(bx, 327, 66, 110, '#e6f3f1', 2, 3) + (deel > 0.02 ? `<rect x="${bx + 1}" y="${436 - hoog}" width="64" height="${hoog}" rx="2" fill="#12a37f"/>` : '') + pad(`M${bx} 354.500h66M${bx} 382h66M${bx} 409.500h66`, 'none', 2.4, '#ffffff') + pad(`M${bx + 36} 360l-12 24h9l-4 20l14 -26h-9l5 -18Z`, '#ffd23c', 2) : '';
     const N = klein ? {} : { 1: 'Zonnepanelen', 2: 'Omvormer', 3: 'Meterkast', 4: 'Batterij', 5: 'Stroomnet', 6: 'Apparaten' };
     const L = (n, x, y, tekst, naar, links) => bordje({ n, x, y, tekst, naar, links, maat, naam: N[n], aan: gekozen === n });
-    const net = q.naarNet >= 0.05 ? 'krijgt ' + kw(q.naarNet) : 'geeft ' + kw(q.vanNet);
-    svg.querySelector('#h-nu').innerHTML = vulling +
+    const net = q.naarNet >= 0.05 ? 'krijgt ' + kw(q.naarNet) : q.vanNet < 0.05 ? '0,0' : 'geeft ' + kw(q.vanNet);
+    svg.querySelector('#h-nu').innerHTML = vulling + (bezoek ? verkoper(klein ? S.schuur - 14 : S.schuur - 48) : '') +
       stroom(`M${h + 128} 132V165H${h + 212}M${kast} 194V368`, 'zon', q.zon) +
       stroom(`M${kast} 438V${diep}H${sx}V446`, 'accu', q.erin) + stroom(`M${sx} 446V${diep}H${kast}V438`, 'accu', q.eruit) +
       stroom(`M${S.mast} 350V${diep}H${kast}V438`, 'net', q.vanNet) + stroom(`M${kast} 438V${diep}H${S.mast}V350`, 'zon', q.naarNet) +

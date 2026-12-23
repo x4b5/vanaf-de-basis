@@ -33,8 +33,12 @@ De prijzen en regels in `thuisbatterij/` zijn ook van december 2026. Het rekenmo
 van de schuiven staan in `index.html`.
 
 De drie pagina's over energie rekenen met dezelfde stroomprijzen: 30 cent kopen (16 stroom, 14 belasting) en 3 cent overhouden bij verkopen
-(8 min 5 kosten). Verandert dat, pas dan `energie/index.html`, `saldering/index.html`, `saldering/dagspel.js` en `thuisbatterij/index.html`
+(8 min 5 kosten). Verandert dat, pas dan `energie/index.html`, `saldering/index.html`, `saldering/dagspel.js`, `saldering/meter.js`, `thuisbatterij/index.html` en `thuisbatterij/thuisbatterij.js`
 samen aan. `energie/` gebruikt ook het rekenmodel uit `thuisbatterij/model.js`.
+
+Elke pagina over energie heeft een eigen route. In `thuisbatterij/` loopt een klok door één etmaal: elk moment is een `<article class="moment">` met zijn uur in
+`data-t`, en de zin die bij de gekozen dag past staat in `NU` in `thuisbatterij.js`. In `saldering/` klik je op een regel van de rekening: elke regel wijst met
+`data-blad` naar een `<article class="blad">`. In `energie/` stuur je één kWh op pad; de vier wegen staan in `WEGEN` in `energie.js`.
 
 De tekenstijl van `energie/` en `saldering/` is knipwerk en staat in `energie/papier.js` en `energie/papier.css`. Verandert een van die twee, verhoog dan `?v=` op beide pagina's.
 

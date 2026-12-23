@@ -39,6 +39,7 @@
   const nummer = (x, y, i, naar, r) => window.Helder.bordje({ x, y, n: i + 1, naam: r < 18 ? KORT[i] : '', naar, maat: r, aan: i === gekozen });
 
   function teken() {
+    if (!$('lagen').clientWidth) return; // het moment staat dicht
     const t = Number($('open').value) / 100, svg = $('lagen'), schaal = svg.clientWidth / 760, r = Math.max(15, 15 / schaal);
     // dichtgeklapt sluiten de lagen op elkaar aan; de cellen zijn 46 diep
     const dicht = [0, 14, 22, 74, 92], ver = [0, 118, 236, 398, 520];

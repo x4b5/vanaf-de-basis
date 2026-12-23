@@ -70,5 +70,19 @@
     };
   }
 
-  wereld.Batterij = { zonDag, gebruikDag, loopDag, loopJaar, bespaar, RENDEMENT, ZON_OP, ZON_ONDER };
+  /* Hetzelfde, maar dan per maand: twaalf bedragen. Elke maand begint met een lege batterij. */
+  function bespaarMaanden({ opwek, verbruik, grootte, koop, verkoop }) {
+    return DAGEN.map((aantal, maand) => {
+      const gebruik = gebruikDag(verbruik, maand);
+      let vol = 0, euro = 0;
+      for (let d = 0; d < aantal; d++) {
+        const uren = loopDag(zonDag(opwek, maand, WEER[d % WEER.length]), gebruik, grootte, vol);
+        vol = uren[23].vol;
+        for (const uur of uren) euro += uur.eruit * koop - uur.erin * verkoop;
+      }
+      return euro;
+    });
+  }
+
+  wereld.Batterij = { bespaarMaanden, zonDag, gebruikDag, loopDag, loopJaar, bespaar, RENDEMENT, ZON_OP, ZON_ONDER };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -23,16 +23,19 @@
 
   const rustig = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reizend = (d, duur) => rustig.matches ? '' : `<g class="kwh"><rect x="-26" y="-14" width="52" height="28" rx="8"/><text text-anchor="middle" dy=".35em">kWh</text><animateMotion dur="${duur}s" repeatCount="indefinite" path="${d}"/></g>`;
+  /* nog geen weg gekozen: de kWh wacht op het dak */
+  const wachtend = (x, y, maat) => knip(`<circle cx="${x}" cy="${y - 40}" r="${maat * 1.9}" fill="#fff"/>` + pad(`M${x - 10} ${y - 40 + maat * 1.7}h20l-10 16Z`, '#fff')) + `<text x="${x}" y="${y - 40}" dy=".35em" text-anchor="middle" style="font-size:${maat}px;font-weight:600">1 kWh</text>`;
   /* een kaartje onder de kabel met wat er onderweg gebeurt */
   function kaartje(x, tekst, maat) {
     const b = wijd(tekst, 600) * maat + maat * 1.4;
     return knip(vak(x - b / 2, 494, b, maat * 1.8, '#fff', 7)) + `<text x="${x}" y="${494 + maat * 0.9}" dy=".35em" text-anchor="middle" style="font-size:${maat}px;font-weight:600">${tekst}</text>`;
   }
 
-  /* weg: naam van de weg; kaartjes: tekst onder het eerste en tweede stuk; gekozen: welk cijfer is aangeklikt */
+  /* weg: naam van de weg, of leeg zolang er niets gekozen is; kaartjes: tekst onder het eerste en tweede stuk; gekozen: welk cijfer is aangeklikt */
   window.tekenBrug = function (svg, { weg, kaartjes, gekozen }) {
+    if (!svg.clientWidth) return; // de opmaak is nog niet binnen
     const breed = svg.clientWidth, S = breed > 700 ? RUIM : SMAL, ruim = S === RUIM, maat = Math.max(17, 15 * S.b / breed), B = S.b, m = B / 2 + (ruim ? 0 : 4);
-    const r = routes(S)[weg], zx = ruim ? 420 : 250;
+    const r = weg ? routes(S)[weg] : [], zx = ruim ? 420 : 250;
     const L = (n, x, y, naar, links) => bordje({ n, x, y, naar, maat, links, naam: ruim ? NAMEN[n - 1] : '', aan: gekozen === n });
     svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
     svg.innerHTML = vak(0, 0, B, H, KLEUR.dag) + zon(zx, 84, ruim ? 42 : 36) + (ruim ? wolk(30, 70, 1.05) : '') +
@@ -42,7 +45,7 @@
       knip(pad(`M0 390Q${B * 0.2} 352 ${B * 0.42} 392T${B} 376V${H}H0Z`, KLEUR.gras)) + knip(vak(-9, GROND, B + 18, H, KLEUR.aarde)) + pad(`M0 536Q${B * 0.3} 520 ${B * 0.6} 538T${B} 530V${H}H0Z`, '#dcb581') +
       mast(S.mast, GROND) + huis(S.dag, GROND, 'dag') + huis(S.avond, GROND, 'avond') + accu(S.accu, weg === 'batterij') +
       r.map((d, i) => `<path class="baan" d="${d}"/><path class="stroom ${SOORT[weg][i]}" d="${d}"/>`).join('') +
-      (weg === 'winkel' ? r.map(d => reizend(d, 4)).join('') : reizend(r[0] + (r[1] || '').replace(/^M\S+ \S+?(?=V)/, ''), r[1] ? 6 : 3)) +
+      (!weg ? wachtend(S.dag + (ruim ? 74 : 116), ruim ? 150 : 126, maat) : weg === 'winkel' ? r.map(d => reizend(d, 4)).join('') : reizend(r[0] + (r[1] || '').replace(/^M\S+ \S+?(?=V)/, ''), r[1] ? 6 : 3)) +
       kaartjes.map((t, i) => t ? kaartje(i ? (S.accu + S.avond + 191) / 2 : (S.dag + S.mast) / 2, t, maat) : '').join('') +
       (ruim ? L(1, S.dag + 20, 146, [S.dag + 40, 178], true) + L(2, S.dag + 100, 306, [S.dag + 78, 346]) + L(3, S.mast - 40, 96, [S.mast, 122]) + L(4, S.accu - 22, 262, [S.accu, 304]) + L(5, S.avond + 58, 300, [S.avond + 174, 338])
         : L(1, S.dag + 24, 120, [S.dag + 48, 172]) + L(2, S.dag + 126, 330, [S.dag + 84, 360]) + L(3, S.mast, 84, [S.mast, 122]) + L(4, S.accu + 2, 256, [S.accu, 304]) + L(5, S.avond + 118, 336, [S.avond + 164, 368]));

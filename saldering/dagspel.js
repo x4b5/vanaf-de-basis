@@ -28,6 +28,7 @@
 
   const invoer = APPARATEN.map(a => document.getElementById('u-' + a.id));
   function toon() {
+    if (!svg.clientWidth) return; // de regel op de rekening staat dicht
     const starts = invoer.map(i => Number(i.value)), r = reken(starts);
     APPARATEN.forEach((a, i) => { document.getElementById('o-' + a.id).textContent = `${starts[i]} tot ${(starts[i] + a.duur) % 24} uur`; });
     const B = svg.clientWidth, H = svg.clientHeight, x = u => 2 + u * (B - 4) / 24, stap = (B - 4) / 24, hoogte = (H - 40) / 4.6, y = v => H - 32 - v * hoogte;

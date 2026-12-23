@@ -51,6 +51,7 @@
   }
 
   function teken() {
+    if (!svg.clientWidth) return; // de regel op de rekening staat dicht
     const open = schuif.value / 100, smal = svg.clientWidth < 640;
     const B = smal ? 850 : 1180, x0 = smal ? 165 : 0, maat = Math.max(17, 15 / (svg.clientWidth / B));
     const hoog = [0, 1, 2, 3, 4, 5].map(i => i * (8 + open * 60) + (i > 0 ? 6 : 0) + (i === 5 ? 4 + open * 46 : 0));
