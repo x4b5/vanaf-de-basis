@@ -14,7 +14,7 @@
 
   const DELEN = [
     ['Noordpool', 'Hier steekt de aardas uit de aarde. De aarde draait elke dag één keer om die lijn. De stippellijn laat zien hoe rechtop zou zijn.'],
-    ['Jouw plek', 'Dit punt legt elke dag de hele band af. Hoe groter het gekleurde stuk, hoe langer de nacht.'],
+    ['Jouw plek', 'Dit punt legt elke dag de hele band af. Hoe groter het donkerblauwe stuk, hoe langer de nacht.'],
     ['Evenaar', 'De evenaar ligt altijd half in het licht. Daarom duurt de dag daar het hele jaar ongeveer 12 uur.'],
     ['Nachtkant', 'De helft van de aarde die van de zon af staat, is donker. Welke plekken daar liggen, hangt af van de scheve stand.']
   ];
@@ -34,7 +34,7 @@
 
     /* bol met straal 1 om (0,0); het licht komt van links, de noordpool helt ervan weg, dus naar rechts */
     const svg = $('bol'), smal = svg.clientWidth < 640, B = smal ? 520 : 1100, H = smal ? 400 : 440, R = smal ? 138 : 160, cx = smal ? 325 : 640, cy = H / 2, a = hoek * RAD;
-    const maat = Math.max(17, 15 / ((svg.clientWidth || B) / B)), { pad, rond, label } = window.Plaat;
+    const maat = Math.max(17, 14.5 / ((svg.clientWidth || B) / B)), { pad, rond, ster, zon, verloop } = window.Teken, { bordje } = window.Helder;
     const as = [Math.sin(a), -Math.cos(a)]; // richting van de noordpool op het scherm
     const dwars = [Math.cos(a), Math.sin(a)];
     const h = Math.sin(br * RAD) * R, r = Math.cos(br * RAD) * R;
@@ -57,27 +57,28 @@
     const pool = [cx + as[0] * uit, cy + as[1] * uit], zuid = [cx - as[0] * uit, cy - as[1] * uit];
     const ev = [cx - dwars[0] * R * .6 + as[0] * R * .16, cy - dwars[1] * R * .6 + as[1] * R * .16];
     /* sterren achter de nachtkant, stralen van de zon naar de dagkant */
-    const rnd = window.Plaat.dobbel(5); let sterren = '', stralen = '', krans = '';
-    for (let i = 0; i < (smal ? 12 : 34); i++) { const x = cx + 40 + rnd() * (B - cx - 50), y = 14 + rnd() * (H - 28); if (Math.hypot(x - cx, y - cy) > R + 16) sterren += `<path class="ster" d="M${x} ${y - 6}l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6Z"/>`; }
-    for (let i = -3; i <= 3; i++) { const y = cy + i * R * .3, x = cx - Math.sqrt(R * R - (y - cy) ** 2) - 12; stralen += `M${zonR + 44} ${y}H${x}m-9 -5l9 5l-9 5`; }
-    for (let i = -11; i <= 11; i++) { const h = i * .13, u = i % 2 ? 18 : 30; krans += `M${Math.cos(h) * (zonR + 7)} ${cy + Math.sin(h) * (zonR + 7)}L${Math.cos(h) * (zonR + u)} ${cy + Math.sin(h) * (zonR + u)}`; }
+    const rnd = window.Teken.dobbel(5); let sterren = '', stralen = '';
+    for (let i = 0; i < (smal ? 14 : 40); i++) { const x = cx + 60 + rnd() * (B - cx - 70), y = 14 + rnd() * (H - 28); if (Math.hypot(x - cx, y - cy) > R + 18) sterren += ster(x, y, .7 + rnd() * .7); }
+    for (let i = -3; i <= 3; i++) { const y = cy + i * R * .3, x = cx - Math.sqrt(R * R - (y - cy) ** 2) - 14; stralen += `M${zonR * 1.75 + 8} ${y}H${x}m-11 -7l11 7l-11 7`; }
+    /* landen, in een bol met straal 100 die met de as meedraait */
+    const land = `<g transform="translate(${cx} ${cy}) rotate(${hoek}) scale(${R / 100})">` + pad('M-30 -38Q-10 -46 10 -38L28 -34Q36 -14 48 -8Q40 8 28 18Q26 40 10 58Q0 62 -4 48Q-6 24 -12 8Q-34 8 -42 -6Q-42 -26 -30 -38Z', '#ffd98a') + pad('M-42 -6Q-34 8 -12 8Q-6 24 -4 48Q0 62 10 58Q26 40 28 18Q40 8 48 -8L36 -10Q0 -4 -42 -6Z', '#7cc968') +
+      pad('M-32 -48L-28 -58Q-16 -62 -12 -72Q0 -84 14 -86Q40 -84 56 -66L70 -46Q60 -38 52 -30Q40 -32 36 -42Q20 -42 14 -50L6 -48Q-4 -54 -12 -52Q-20 -44 -32 -48Z', '#7cc968') + pad('M-34 -72q4 -8 9 -6q2 8 -5 14q-8 0 -4 -8Z', '#7cc968') + pad('M-100 -26Q-80 -16 -76 4Q-80 24 -94 36L-110 0Z', '#7cc968') + pad('M52 24q6 -4 6 4q-2 14 -8 14q-4 -8 2 -18Z', '#7cc968') + pad('M-50 86Q0 76 50 86L30 104H-30Z', '#ffffff') + pad('M-26 -97Q0 -86 26 -97L0 -108Z', '#ffffff') + '</g>';
     svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
-    svg.innerHTML = `<rect class="b-ruimte" x="${cx}" width="${B - cx}" height="${H}"/>${sterren}
-      ${rond(0, cy, zonR, 'var(--papier)', 1.8) + pad(`M0 ${cy + zonR}A${zonR} ${zonR} 0 0 0 ${zonR * .87} ${cy + zonR * .5}Q${zonR * .5} ${cy + zonR * .8} 0 ${cy + zonR * .82}Z`, 'url(#ets-licht)', .8) + pad(krans, 'none', 1.2)}
-      <path class="b-straal" d="${stralen}"/>
-      <path class="b-om" d="M${zuid}L${pool}"/><path class="b-as" d="M${zuid}L${pool}"/>
+    svg.innerHTML = `<defs><clipPath id="k-bol"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath>${verloop('v-ruimte', [['#fff0b8', 0], ['#ffd9b0', smal ? .3 : .36], ['#a9b4f0', smal ? .62 : .58], ['#4a60b8', 1]], true)}</defs>
+      <rect width="${B}" height="${H}" fill="url(#v-ruimte)"/>${sterren}${zon(0, cy, zonR, 24)}
+      ${pad(stralen, 'none', 4, '#ff9a3c')}
+      <path class="b-as" d="M${zuid}L${pool}"/>
       <path class="b-recht" d="M${cx} ${cy - uit}V${cy + uit}"/>
-      ${rond(cx, cy, R, 'var(--papier)', 1.8)}
-      ${[-60, -30, 30, 60].map(g => `<path class="b-lijn" d="${lijn(g)}"/>`).join('')}
-      ${pad(`M${cx} ${cy - R}Q${cx - R * .5} ${cy} ${cx} ${cy + R}Z`, 'url(#ets-licht)', .7)}
-      ${pad(`M${cx} ${cy - R}A${R} ${R} 0 0 1 ${cx} ${cy + R}Z`, 'url(#ets-diep)', 1.8)}
-      <path class="b-om" d="${lijn(0)}"/><path class="b-evenaar" d="${lijn(0)}"/>${nacht}${dag}
-      <circle class="b-jij" cx="${px}" cy="${py}" r="8"/>` +
+      ${rond(cx, cy, R + 7, 'rgb(255 255 255 / .45)') + rond(cx, cy, R, '#6cc4f2')}
+      <g clip-path="url(#k-bol)">${land}${[-60, -30, 30, 60].map(g => `<path class="b-lijn" d="${lijn(g)}"/>`).join('')}<path class="b-evenaar" d="${lijn(0)}"/>
+      <rect x="${cx}" y="0" width="${R + 2}" height="${H}" fill="#1f2a72" fill-opacity=".62"/></g>
+      ${nacht}${dag}
+      <circle class="b-jij" cx="${px}" cy="${py}" r="9"/>` +
       [[pool[0] + as[0] * 14, Math.max(maat, pool[1] + as[1] * 2), null],
-        [px - (smal ? 46 : 70), py - (br > 60 ? 44 : 30), [px, py]],
-        [ev[0] - R * .05, ev[1] + R * .42, ev],
-        [cx + R * .62, cy + R * .45, null]
-      ].map(([x, y, naar], i) => label({ x, y, n: i + 1, naar, maat, aan: i === gekozen })).join('');
+        [px - (smal ? 46 : 70), py - (br > 60 ? 44 : 30), [px, py], true],
+        [ev[0] - R * .05, ev[1] + R * .42, ev, true],
+        [cx + R * (smal ? .62 : .3), cy + R * .55, null]
+      ].map(([x, y, naar, links], i) => bordje({ x, y, n: i + 1, naam: smal ? '' : DELEN[i][0], naar, links, maat, aan: i === gekozen })).join('');
     $('bol-uitleg').textContent = DELEN[gekozen][1];
     $('bol-lijst').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === gekozen));
   }
@@ -88,7 +89,7 @@
     b.addEventListener('click', () => { gekozen = i; teken(); });
     $('bol-lijst').append(b);
   });
-  $('bol').addEventListener('click', e => { const g = e.target.closest('.cijfer'); if (g) { gekozen = g.dataset.cijfer - 1; teken(); } });
+  $('bol').addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) { gekozen = g.dataset.cijfer - 1; teken(); } });
   addEventListener('resize', teken);
   $('echt').addEventListener('click', () => { $('hoek').value = 23.4; $('breedte').value = 52; teken(); });
   teken();
