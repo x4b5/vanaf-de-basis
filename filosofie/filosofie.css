@@ -10,6 +10,17 @@ article p + p { margin-top: 14px; }
 .plaat { margin-top: 22px; } .plaat svg { height: auto; border-radius: 14px; }
 .zh { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
 .kies { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; } .onder-elkaar { display: grid; justify-items: start; }
+/* de verdieping: dicht tot je haar opent */
+details.diep { border: 0; padding: 0; margin-top: 26px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); } details.diep + details.diep { margin-top: 14px !important; } .tegen details.diep { background: var(--papier); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { max-width: 54rem; padding: 4px 16px 22px 54px; } .diep-in > * + *, .diep-in > * + p { margin-top: 16px; } .diep-in > label { margin-top: 18px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; } .leeswijzer p { flex: 1 1 16em; max-width: 40rem; font-size: .9375rem; line-height: 1.45; }
+.literatuur, .stappen { padding-left: 1.4em !important; display: grid; gap: 10px; } .stappen { padding: 14px 18px 14px 2.4em !important; border-left: 5px solid var(--kleur); }
+.paren { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px 24px; margin-bottom: 0; } .paren dt { font-weight: 600; } .paren dd { margin: 0; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.25em; } .formule { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.uitslag { padding: 14px 18px; border-radius: 12px; background: var(--fel); color: var(--ti); }
+
 /* wat de pagina terugzegt op jouw keuze */
 .weerwoord { max-width: 44rem; margin-top: 16px; font: 400 1.25rem/1.42 var(--titel); min-height: 2.84em; }
 .tweeluik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; align-items: start; margin-top: 24px; } .breed-links { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .breed-links .plaat { margin-top: 0; }
@@ -34,7 +45,7 @@ article p + p { margin-top: 14px; }
 .ballonnen button { position: relative; align-self: stretch; padding: 18px; border: 0; border-radius: 20px; background: var(--kleur); color: var(--ti); font: 400 1.1875rem/1.3 var(--titel); }
 .ballonnen button::after { content: ""; position: absolute; left: 26px; top: calc(100% - 1px); border: solid transparent; border-width: 0 20px 20px 0; border-top: 20px solid var(--kleur); border-bottom: 0; border-left: 0; }
 .ballonnen button:hover { background: color-mix(in srgb, var(--kleur) 80%, #fff); } .ballonnen [aria-pressed=true], .ballonnen [aria-pressed=true]:hover { background: var(--fel); } .ballonnen [aria-pressed=true]::after { border-top-color: var(--fel); }
-.ballonnen [data-staat]::before { display: block; margin-bottom: 6px; font: 600 .9375rem/1.3 var(--tekst); } [data-staat=houdt]::before { content: "Blijft staan"; } [data-staat=wankelt]::before { content: "Wankelt"; } [data-staat=valt]::before { content: "Losgelaten"; }
+.ballonnen [data-staat]::before { display: block; margin-bottom: 6px; font: 600 .9375rem/1.3 var(--tekst); } [data-staat=houdt]::before { content: "Houdt stand"; } [data-staat=wankelt]::before { content: "Verzwakt"; } [data-staat=valt]::before { content: "Verworpen"; }
 .tegen { margin-top: 44px; padding: clamp(20px, 3.6vw, 48px); border-radius: 26px; background: var(--papier-diep); }
 .oordeel { margin-top: 34px; padding-top: 22px; border-top: 2px solid var(--inkt); } .volgende { margin-top: 20px; }
 
@@ -54,7 +65,7 @@ article p + p { margin-top: 14px; }
 @media (prefers-reduced-motion: no-preference) { .valt { animation: valt .5s ease-out; } @keyframes valt { from { opacity: 0; translate: -60px 0; } } }
 
 .fotorij { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr) minmax(0, 5fr); gap: 28px; align-items: start; margin-top: 40px; } .fotorij h3 { margin-bottom: 8px; }
-.raad { margin-top: 22px; } .raad-knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; } .raad-knoppen button { min-height: 68px; font: 400 1.5rem/1 var(--titel); text-align: center; background: var(--kleur); color: var(--ti); border-color: var(--ti); touch-action: manipulation; } .raad-knoppen button:active { background: var(--fel); } #raad-plaat { height: auto; } #raad-plaat text, #kamer text, #diep text, #schaal text, .rij text { fill: var(--ti); }
+.raad { margin-top: 22px; } .raad-knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; } .raad-knoppen button { min-height: 68px; font: 400 1.5rem/1 var(--titel); text-align: center; background: var(--kleur); color: var(--ti); border-color: var(--ti); touch-action: manipulation; } .raad-knoppen button:active { background: var(--fel); } #raad-plaat { height: auto; } #raad-plaat text, #kamer text, #zoom text, #tabel text, #vouw text, #rp text, #schaal text, .rij text { fill: var(--ti); }
 
 /* schuld */
 .feiten { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -72,3 +83,4 @@ article p + p { margin-top: 14px; }
   .tegen { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding-inline: var(--rand); } .plaat svg { border-radius: 0; }
 }
 @media (max-width: 560px) { .ballonnen { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-bottom: 40px; } .fotorij { grid-template-columns: minmax(0, 1fr); } .beklaagden { gap: 10px; } .beklaagden section { padding: 14px 12px; } .beklaagden svg { width: 84px; height: 84px; } .beklaagden .zegt { min-height: 9em; font-size: .9375rem; } .boek button { font-size: 1.0625rem; padding-inline: 10px; } }
+@media (max-width: 700px) { .diep-in { padding-left: 16px; } .paren { grid-template-columns: minmax(0, 1fr); gap: 2px; } .paren dd + dt { margin-top: 12px; } }

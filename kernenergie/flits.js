@@ -1,9 +1,9 @@
 /* Halte 1: een stukje reactor van dichtbij. Neutronen vliegen rechtdoor, worden in water langzaam, en breken dan pas een atoom.
-   Een regelstaaf slikt ze op. Het is een spelmodel: de kansen zijn zo gekozen dat je op een klein bord ziet wat er in het echt gebeurt. */
+   Een regelstaaf slikt ze op. De kansen zijn vergroot, zodat een klein stukje kern laat zien wat er in een echte kern statistisch gebeurt. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), doek = $('kern'), g = doek.getContext('2d'), f1 = window.Helder.f1;
-  let B = 1000, H = 520, atomen = [], staafX = [], deeltjes = [], flitsen = [], spoor = [], warmte = 0, geteld = 0, laatst = 0, bak = 0, groen = 0, ooit = false, zichtbaar = false;
+  let B = 1000, H = 520, atomen = [], staafX = [], deeltjes = [], flitsen = [], spoor = [], warmte = 0, geteld = 0, laatst = 0, bak = 0, ooit = false, zichtbaar = false;
   const MAX = 420, VAKKEN = 150;
   let LAAG = 26, HOOG = 60, TOP = 130; // de groene band en de bovenkant van de lijn, in splijtingen per seconde; kleiner op een kleiner bord
   const stil = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -68,20 +68,19 @@
   function grafiek() {
     const s = $('verloop'), b = s.clientWidth || 600, h = 110, y = w => h - 6 - Math.min(1, w / TOP) * (h - 14);
     s.setAttribute('viewBox', `0 0 ${b} ${h}`);
-    s.innerHTML = `<rect width="${b}" height="${h}" fill="#fff"/><rect y="${f1(y(HOOG))}" width="${b}" height="${f1(y(LAAG) - y(HOOG))}" fill="#bdebc4"/><text x="8" y="${f1(y(HOOG) + 17)}" style="font-size:15px;font-weight:600">rustig aan</text>` +
+    s.innerHTML = `<rect width="${b}" height="${h}" fill="#fff"/><rect y="${f1(y(HOOG))}" width="${b}" height="${f1(y(LAAG) - y(HOOG))}" fill="#bdebc4"/><text x="8" y="${f1(y(HOOG) + 17)}" style="font-size:15px;font-weight:600">stabiel</text>` +
       `<polyline points="${spoor.map((w, i) => f1(i / VAKKEN * b) + ',' + f1(y(w))).join(' ')}" fill="none" stroke="#e2570a" stroke-width="4" stroke-linejoin="round"/>`;
   }
-  const klaar = n => $('doel-' + n).classList.add('klaar');
   let zin = '';
   function zeg() {
     const n = deeltjes.length, water = $('water').checked, in_ = Number($('regel').value);
     let t;
-    if (!ooit) t = 'Nog niets aan de hand. Klik op een oranje atoom of op de knop.';
-    else if (!water && n < 3) t = 'Zonder water blijven de neutronen te snel. Ze vliegen langs de atomen heen en de reactie dooft.';
-    else if (n === 0) t = in_ > 55 ? 'Gedoofd. De staven slikken neutronen sneller op dan er bij komen.' : 'Gedoofd. Dat kan toeval zijn: met één neutron heb je soms pech. Schiet er nog een af.';
-    else if (warmte > HOOG) t = 'Het gaat hard. Het water wordt heter en remt minder goed, dus de reactie knijpt zichzelf een beetje af.';
-    else if (warmte >= LAAG) t = groen >= 10 ? 'Gelukt. Elke splijting zorgt gemiddeld voor precies één nieuwe. Zo draait een kerncentrale.' : `In de groene band: ${Math.floor(groen)} van de 10 tellen.`;
-    else t = 'Er gebeurt iets, maar nog weinig. Trek de staven een stukje verder omhoog.';
+    if (!ooit) t = 'De reactor staat stil. Voeg neutronen toe met de knop, of klik op een kern.';
+    else if (!water && warmte < LAAG) t = 'Zonder water worden de neutronen niet afgeremd. Ze splijten dan zelden een kern en de reactie dooft.';
+    else if (n === 0) t = in_ > 55 ? 'De reactie is gedoofd. De staven nemen meer neutronen op dan er bij komen.' : 'De reactie is gedoofd. Bij zo weinig neutronen kan dat toeval zijn. Voeg er nog een paar toe.';
+    else if (warmte > HOOG) t = 'De reactie loopt op. Het water wordt heter en modereert minder, waardoor de reactie zichzelf deels afremt.';
+    else if (warmte >= LAAG) t = 'Ongeveer stabiel: elke splijting veroorzaakt gemiddeld één volgende. Zo werkt een kerncentrale op vast vermogen.';
+    else t = 'De reactie is zwak. Trek de staven iets verder omhoog.';
     if (t !== zin) $('kern-tekst').textContent = zin = t;
   }
 
@@ -92,11 +91,6 @@
     const rest = dt / 2; stap(rest); stap(rest);
     bak += dt; tik += dt;
     warmte += (geteld / Math.max(dt, 0.001) - warmte) * Math.min(1, dt * 1.6); geteld = 0;
-    groen = warmte >= LAAG && warmte <= HOOG && deeltjes.length ? groen + dt : groen >= 10 ? groen : 0;
-    if (groen >= 10) klaar(2);
-    if (warmte > HOOG * 1.25) klaar(1);
-    if (ooit && !$('water').checked && deeltjes.length === 0) klaar(3);
-    if (deeltjes.length === 0 && groen >= 10) groen = 0;
     if (tik > 0.2) { tik = 0; spoor.push(warmte); if (spoor.length > VAKKEN) spoor.shift(); grafiek(); zeg(); }
     teken();
     requestAnimationFrame(lus);

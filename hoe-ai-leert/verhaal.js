@@ -26,10 +26,10 @@
       g.drawImage(los, (i % kol * 17 + 1.5) * z, (Math.floor(i / kol) * 17 + 1.5) * z, 14 * z, 14 * z);
     });
   }
-  const kiesMuur = k => { muur($('muur'), k); $('muur').setAttribute('aria-label', `Zeventig keer een ${k}, elke keer door iemand anders geschreven.`); druk('muur-kies', b => Number(b.dataset.k) === k); };
+  const kiesMuur = k => { muur($('muur'), k); $('muur').setAttribute('aria-label', `Zeventig keer een ${k} uit de oefenvoorbeelden.`); druk('muur-kies', b => Number(b.dataset.k) === k); };
   cijferknoppen('muur-kies', kiesMuur);
 
-  /* ---- zelf één cel verven ---- */
+  /* ---- één cel als sjabloon ---- */
   const w = new Float32Array(N.IN), raster = $('raster').getContext('2d');
   const MEERVOUD = { 0: 'nullen', 1: 'enen', 3: 'drieën', 4: 'vieren', 8: 'achten', 9: 'negens' };
   let paar = [0, 1], kwast = 1, verft = false;
@@ -53,7 +53,7 @@
   function keurCel() {
     tekenRaster();
     const leeg = w.every(v => !v), [a, b] = paar;
-    if (leeg) { $('verdeling').innerHTML = `<text x="220" y="65" text-anchor="middle">Verf een paar hokjes, dan komen hier 200 cijfers te staan.</text>`; $('u-cel').textContent = 'De cel is nog leeg en ziet geen verschil.'; return; }
+    if (leeg) { $('verdeling').innerHTML = `<text x="220" y="65" text-anchor="middle">Kleur een paar hokjes: dan verschijnen hier 200 examencijfers.</text>`; $('u-cel').textContent = 'De cel is nog leeg en maakt geen onderscheid.'; return; }
     const t = grens(), r = uitPaar(M.examen).map(v => [som(v.x), v.y]), wijd = Math.max(0.01, ...r.map(v => Math.abs(v[0] - t))),
       gem = y => { const q = r.filter(v => v[1] === y); return q.reduce((s, v) => s + v[0], 0) / q.length; };
     let goed = 0;
@@ -64,15 +64,15 @@
     }).join('');
     $('verdeling').innerHTML = `<path d="M220 4V116" stroke="#18245c" stroke-width="2"/><path d="M24 73H432" stroke="#18245c" stroke-opacity=".25"/>${stippen}<text x="210" y="15" text-anchor="end">cel zegt nee</text><text x="230" y="15">cel zegt ja</text><text x="8" y="66" class="vet">${a}</text><text x="8" y="90" class="vet">${b}</text>`;
     const p = Math.round(goed / r.length * 100);
-    $('u-cel').textContent = `${goed} van de ${r.length} goed. ` + (gem(a) < gem(b) ? `Je cel vindt een ${b} juist beter dan een ${a}. Draai oranje en blauw eens om.` : p < 60 ? `Dat is bijna gokken. Waar ligt bij een ${a} wel inkt, en bij een ${b} niet?` : p < 80 ? 'Hij begint verschil te zien. Kun je ook iets vinden wat tegen telt?' : p < 95 ? 'Knap. De oranje stippen zijn de vergissingen. Krijg je er nog een paar goed?' : 'Beter wordt het bijna niet.');
+    $('u-cel').textContent = `${goed} van de ${r.length} goed. ` + (gem(a) < gem(b) ? `De cel geeft een ${b} een hogere score dan een ${a}. Oranje en blauw staan andersom.` : p < 60 ? `Dat is nauwelijks beter dan gokken. Kleur hokjes waar bij een ${a} wel inkt ligt en bij een ${b} niet.` : p < 80 ? `Voeg blauwe hokjes toe waar juist een ${b} inkt heeft, dan gaan de groepen verder uit elkaar.` : p < 95 ? 'De oranje stippen zijn de vergissingen. Die liggen meestal dicht bij de grens.' : 'Veel beter kan een enkele cel dit niet.');
   }
   function kiesPaar(a, b) {
-    paar = [a, b]; w.fill(0); $('cel-na').hidden = true;
-    $('cel-opdracht').textContent = `Maak een cel die ja zegt tegen een ${a} en nee tegen een ${b}.`;
+    paar = [a, b]; w.fill(0);
+    $('cel-opdracht').textContent = `Kleur een sjabloon dat ja zegt bij een ${a} en nee bij een ${b}.`;
     [['a', a], ['b', b]].forEach(([l, k]) => {
       const alle = M.oefen.filter(v => v.y === k), gem = new Float32Array(N.IN);
       alle.forEach(v => { for (let i = 0; i < N.IN; i++) gem[i] += v.x[i] / alle.length * 1.3; });
-      const g = $('gem-' + l).getContext('2d'); g.clearRect(0, 0, 14, 14); M.inkt(g, gem.map(v => Math.min(1, v))); $(`gem-${l}-t`).textContent = `alle ${MEERVOUD[k]} over elkaar`;
+      const g = $('gem-' + l).getContext('2d'); g.clearRect(0, 0, 14, 14); M.inkt(g, gem.map(v => Math.min(1, v))); $(`gem-${l}-t`).textContent = `gemiddelde van alle ${MEERVOUD[k]}`;
     });
     druk('cel-paar', k => k.dataset.paar === `${a},${b}`); keurCel();
   }
@@ -100,7 +100,7 @@
         b -= 0.05 * fout;
       }
       if (i % 4 === 0) keurCel(); return i < (rustig ? 0 : 200);
-    }, () => { keurCel(); $('cel-na').hidden = false; });
+    }, keurCel);
   });
 
   /* ---- het hele netwerk laten oefenen ---- */
@@ -116,7 +116,7 @@
   const meet = () => { const u = M.neemExamen(); punten.push([M.net.gezien, u.deel]); lijn(); return u; };
   function poort() {
     const kan = M.net.gezien >= 8000;
-    document.querySelectorAll('.eerst').forEach(d => { if (kan) d.replaceChildren(); else if (!d.firstChild) { d.innerHTML = '<p>Het netwerk kan nog niet lezen. Laat het eerst oefenen, anders zie je hier alleen gokwerk.</p><button type="button">Laat het nu oefenen</button>'; d.lastChild.addEventListener('click', oefenDoor); } });
+    document.querySelectorAll('.eerst').forEach(d => { if (kan) d.replaceChildren(); else if (!d.firstChild) { d.innerHTML = '<p>Dit onderdeel vraagt een geoefend netwerk. Het huidige gokt nog.</p><button type="button">Oefen nu met 16.000 voorbeelden</button>'; d.lastChild.addEventListener('click', oefenDoor); } });
     ['stapel-leer', 'meng'].forEach(id => { $(id).disabled = !kan; }); document.querySelectorAll('#was button, .herstel').forEach(k => { k.disabled = !kan; });
     $('leer-door').textContent = bezig?.oefent ? 'Stop even' : M.net.gezien >= KLAAR ? 'Klaar met oefenen' : 'Laat het oefenen'; $('leer-door').disabled = M.net.gezien >= KLAAR && !bezig?.oefent; $('leer-1').disabled = M.net.gezien >= KLAAR;
   }
@@ -145,18 +145,18 @@
     const zei = N.kijk(net, v.x), p = Math.round(net.uit[v.y] * 100);
     N.leer(net, v.x, v.y, M.stap(net.gezien)); N.kijk(net, v.x);
     const q = Math.round(net.uit[v.y] * 100); M.teken(); meet();
-    $('u-leer').textContent = `Dit was een ${v.y}. Het netwerk zei ${zei}${zei === v.y ? ', dus goed' : ', dus fout'}. ` + (q > p ? `Alle knoppen schoven een beetje. Nu geeft het de ${v.y} geen ${p} maar ${q} procent.` : 'De knoppen schoven maar een heel klein beetje.');
+    $('u-leer').textContent = `Dit was een ${v.y}. Het netwerk zei ${zei}${zei === v.y ? ', dus goed' : ', dus fout'}. ` + (q > p ? `Na de bijstelling geeft het de ${v.y} geen ${p} maar ${q} procent.` : 'De gewichten veranderden nauwelijks.');
     $('zegt').textContent = `Voorbeeld ${duizend(net.gezien)}: een ${v.y}.`; poort();
   });
   $('leer-leeg').addEventListener('click', () => {
     stop(); geleerd = null; punten = []; M.onthoudVorig(null); M.wis(); M.net = N.maak(Date.now() % 1e9); leegStapel(); meet();
-    $('u-leer').textContent = 'Een nieuw netwerk, met andere toevallige knoppen.'; poort();
+    $('u-leer').textContent = 'Een nieuw netwerk, met andere toevallige gewichten.'; poort();
   });
   M.bij('pauze', () => { if (bezig?.oefent) stop(); });
 
   /* ---- jouw handschrift ---- */
   let mijn = [];
-  function leegStapel() { mijn = []; $('mijn').replaceChildren(); $('u-mijn').textContent = 'Jouw stapel is nog leeg.'; }
+  function leegStapel() { mijn = []; $('mijn').replaceChildren(); $('u-mijn').textContent = 'Nog geen eigen voorbeelden.'; }
   cijferknoppen('was', k => {
     if (!M.vanJou || !M.kijkt) { $('u-mijn').textContent = 'Schrijf eerst een cijfer op het blok.'; return; }
     stop();
@@ -171,7 +171,7 @@
     M.net = net; const u = M.neemExamen(), nu = N.kijk(net, x); M.teken();
     let laagst = 0; u.per.forEach((p, i) => { if (p - geleerd.uitslag.per[i] < u.per[laagst] - geleerd.uitslag.per[laagst]) laagst = i; });
     const verlies = Math.round((geleerd.uitslag.per[laagst] - u.per[laagst]) * 100), n = mijn.length;
-    $('u-mijn').textContent = `${n === 1 ? 'Eén voorbeeld' : n + ' voorbeelden'} van jou geoefend. ${nu === k ? (zei === k ? `Het las deze ${k} al goed.` : `Deze las het als ${zei}, nu als ${k}.`) : `Het leest deze nog steeds als ${nu}. Schrijf er nog een.`} ${verlies > 4 ? `Op het examen heeft het nu ${verlies} van de 100 keer vaker een ${laagst} fout dan eerst.` : 'De andere cijfers leest het nog ongeveer even goed.'}`;
+    $('u-mijn').textContent = `${n === 1 ? 'Eén voorbeeld' : n + ' voorbeelden'} van jou toegevoegd. ${nu === k ? (zei === k ? `Het las deze ${k} al goed.` : `Deze las het als ${zei}, nu als ${k}.`) : `Het leest deze nog steeds als ${nu}. Voeg er nog een toe.`} ${verlies > 4 ? `Op het examen heeft het nu ${verlies} van de 100 keer vaker een ${laagst} fout dan eerst.` : 'De andere cijfers leest het nog ongeveer even goed.'}`;
   });
   document.querySelectorAll('.herstel').forEach(k => k.addEventListener('click', () => {
     if (!geleerd) return; stop(); leegStapel(); M.onthoudVorig(null); M.net = N.kopie(geleerd.net); M.neemExamen();
@@ -192,17 +192,17 @@
       $('u-stapel').textContent = `${duizend(Math.min(n, 2000))} keer geoefend…`; return n < 2000;
     }, () => {
       const u = M.neemExamen(), gem = (t, f) => { const r = t.per.filter((_, k) => f(k)); return Math.round(r.reduce((a, b) => a + b, 0) / r.length * 100); };
-      $('u-stapel').textContent = `Op de stapel: van ${gem(voor, k => op.has(k))} naar ${gem(u, k => op.has(k))} van de 100 goed.` + (rest.length ? ` De rest: van ${gem(voor, k => !op.has(k))} naar ${gem(u, k => !op.has(k))}.` : '');
+      $('u-stapel').textContent = `Geoefende cijfers: van ${gem(voor, k => op.has(k))} naar ${gem(u, k => op.has(k))} van de 100 goed.` + (rest.length ? ` Niet geoefend: van ${gem(voor, k => !op.has(k))} naar ${gem(u, k => !op.has(k))}.` : '');
       if (eigen) M.lees(); else M.wis();
     });
   });
 
   /* ---- wat de tekst zegt bij elke tekening ---- */
   M.bij('gezien', (g, p) => {
-    if (M.net.gezien < 8000) { $('u-leeg').textContent = `Het zegt ${g}, voor ${p} procent. Klopt het? Dan was dat geluk.`; return; }
-    $('u-leeg').textContent = `Het zegt ${g}, voor ${p} procent. Zo ging dat niet toen het nog leeg was.`;
-    $('u-een').textContent = g === 1 ? `Het leest een 1, voor ${p} procent. Maak de aanloop eens langer, en begin lager.` : `Het leest een ${g}, voor ${p} procent.${g === 9 ? ' Was het een 1? Dan ben je niet de enige.' : ''}`;
-    $('u-zeker').textContent = `Het zegt: dit is een ${g}. Voor ${p} procent.`;
+    if (M.net.gezien < 8000) { $('u-leeg').textContent = `Het antwoord is ${g}, voor ${p} procent. De gewichten zijn nog toevallig, dus dit antwoord ook.`; return; }
+    $('u-leeg').textContent = `Het antwoord is ${g}, voor ${p} procent, na ${duizend(M.net.gezien)} voorbeelden oefening.`;
+    $('u-een').textContent = g === 1 ? `Het leest een 1, voor ${p} procent. Een langere aanloop, die lager begint, geeft vaker een 9.` : `Het leest een ${g}, voor ${p} procent.${g === 9 ? ' Een 1 met een lange aanloop komt in de oefenvoorbeelden nauwelijks voor.' : ''}`;
+    $('u-zeker').textContent = `Het antwoord is ${g}, voor ${p} procent.`;
   });
 
   M.klaar.then(() => { kiesMuur(4); muur($('enen'), 1); kiesPaar(0, 1); opStapel(); meet(); poort(); });

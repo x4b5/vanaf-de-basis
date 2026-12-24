@@ -53,7 +53,7 @@
     s += pad('M130 300L124 412L120 516M170 300L176 412L180 516', 'none', 44, '#bcd2f0') + pad('M118 536h-16M182 536h16', 'none', 24, '#5b6f92');
     s += pad('M112 126Q150 110 188 126Q200 132 196 160L190 316H110L104 160Q100 132 112 126Z', '#ffc58c') + pad('M136 84h28v32q-14 12 -28 0Z', HUID2);
     s += pad('M106 62C102 22 126 8 150 8S198 22 194 62C196 84 196 98 188 104H112C104 98 104 84 106 62Z', '#6b4632') + pad('M118 60Q118 30 150 30T182 60Q182 98 150 100Q118 98 118 60Z', HUID) + pad('M117 56Q134 48 142 30Q160 50 183 56Q182 22 150 20T117 56Z', '#6b4632');
-    s += rond(137, 63, 3.6, INKT) + rond(163, 63, 3.6, INKT) + pad('M141 81q9 6 18 0', 'none', 3, '#c9705f');
+    
     // de bedrading
     s += pad(D + 'M150 134L118 152L84 236L68 322M150 134L182 152L216 236L232 322M150 300L130 326L124 412L118 524M150 300L170 326L176 412L182 524', 'none', 3.5, '#2473c4') + pad(D, 'none', 8, '#58a6f5');
     s += voel.has('oog') ? `<g class="voel">${rond(163, 63, 13, ROOD, 0)}${rond(163, 63, 4, '#fff')}</g>` : '';
@@ -81,8 +81,8 @@
     let aan = opties.begin || [], geprobeerd = [];
     vak.classList.add('lichaam');
     vak.innerHTML = `<figure class="waar"><h3>Hier zit de plek</h3><svg class="hoofd" viewBox="0 0 600 640" role="group" aria-label="Een opengewerkt hoofd van opzij, met de hersenen, de oogzenuw en het ruggenmerg."></svg></figure>
-      <figure class="voelt"><h3>Hier merk je het</h3><svg class="persoon" viewBox="30 0 240 556" role="img" aria-label="De hele persoon, met de zenuwen naar armen en benen."></svg></figure>
-      <div class="kijk">${opties.vraag ? `<div class="vraag">${opties.vraag}</div>` : ''}<figure><h3>Kijk mee</h3><svg class="scene" viewBox="0 0 320 200" role="img" aria-label="Hoe het voor iemand met deze plek kan zijn."></svg></figure><div class="uitleg" aria-live="polite"></div></div>`;
+      <figure class="voelt"><h3>Klachten</h3><svg class="persoon" viewBox="30 0 240 556" role="img" aria-label="De hele persoon, met de zenuwen naar armen en benen."></svg></figure>
+      <div class="kijk">${opties.vraag ? `<div class="vraag">${opties.vraag}</div>` : ''}<figure><h3>Zo kan dat zijn</h3><svg class="scene" viewBox="0 0 320 200" role="img" aria-label="Hoe het voor iemand met deze plek kan zijn."></svg></figure><div class="uitleg" aria-live="polite"></div></div>`;
     const $ = k => vak.querySelector(k);
     function teken() {
       const focus = vak.contains(document.activeElement) && document.activeElement.dataset.plek, w = $('.hoofd').clientWidth || 500, smal = w < 430;
@@ -92,7 +92,7 @@
       $('.scene').innerHTML = SCENES[laatst]();
       let t = '';
       if (!p) t = `<p>${opties.leeg || 'Tik op een onderdeel van het hoofd.'}</p>`;
-      else if (opties.zoek && (laatst === opties.zoek || !opties.klaar)) t = laatst === opties.zoek ? `<p class="goed">Gevonden: ${p.naam.toLowerCase()}</p><p>${opties.goed}</p>` : `<p class="mis">${p.naam}: nee</p><p>Dan merk je iets anders: ${p.merk[0].toLowerCase() + p.merk.slice(1)}</p>`;
+      else if (opties.zoek && (laatst === opties.zoek || !opties.klaar)) t = laatst === opties.zoek ? `<p class="goed">Klopt: ${p.naam.toLowerCase()}</p><p>${opties.goed}</p>` : `<p class="mis">${p.naam}: past niet bij deze klachten</p><p>Een plek hier geeft iets anders: ${p.merk[0].toLowerCase() + p.merk.slice(1)}</p>`;
       else t = `<p class="goed">${p.naam}</p><p>${p.merk}</p>`;
       $('.uitleg').innerHTML = t;
       if (focus) vak.querySelector(`[role=button][data-plek=${focus}]`)?.focus();

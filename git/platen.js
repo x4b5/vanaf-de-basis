@@ -74,12 +74,12 @@
       const n = w.hub.length, rij = w.hub.slice(-6);
       o += pad('M416 60L508 24L600 60Z', '#8f7fe0', D) + vak(424, 60, 168, 190, '#b9adf2', D, 5) + vak(435, 70, 146, 170, '#f6f3ff', 3) + vak(435, 122, 146, 7, '#8f7fe0', 0) + vak(435, 180, 146, 7, '#8f7fe0', 0);
       if (!klein) o += tekst(508, 53, 'GitHub', 'font-weight="700"');
-      o += rij.map((c, i) => `<g class="${w.vers && i >= rij.length - w.vers ? 'kom' : ''}">` + foto(444 + (i % 3) * 45, 78 + Math.floor(i / 3) * 57, 39, beeld(c), s, '', c.van === 'anna' ? ANNA : JIJ) + '</g>').join('') + tekst(508, 218, n === 1 ? '1 foto' : n + " foto's", 'font-weight="700"');
+      o += rij.map((c, i) => `<g class="${w.vers && i >= rij.length - w.vers ? 'kom' : ''}">` + foto(444 + (i % 3) * 45, 78 + Math.floor(i / 3) * 57, 39, beeld(c), s, '', c.van === 'anna' ? ANNA : JIJ) + '</g>').join('') + tekst(508, 218, n === 1 ? '1 commit' : n + ' commits', 'font-weight="700"');
     }
     if (w.anna) o += laptop(628, 108, '#f0743c', (x, y, b, h) => inTaart(x + b * 0.14, y + h * 0.22, b * 0.72, beeld(w.anna), s)) + tekst(682, 150, 'Anna', 'font-weight="700"');
     // het tafelblad, met de map op je laptop eronder in doorsnede
     o += vak(0, 250, 760, 20, '#d98b45', 0) + pad('M0 250H760M0 270H760', 'none', D) + vak(0, 272, 760, 248, '#d9efb0', 0);
-    o += pad('M20 514V296Q20 284 32 284H232L256 306H728Q740 306 740 318V514Z', w.stuk ? '#c9c4b4' : GEEL, D) + tekst(klein ? 130 : 120, 304, 'bakwedstrijd', 'font-weight="700"');
+    o += pad('M20 514V296Q20 284 32 284H232L256 306H728Q740 306 740 318V514Z', w.stuk ? '#c9c4b4' : GEEL, D) + tekst(klein ? 130 : 120, 304, 'appeltaart', 'font-weight="700"');
     if (w.stuk) o += vak(38, 324, 684, 176, '#efece3', 3, 6) + tekst(380, 422, 'leeg', 'font-weight="700"');
     else if (!w.kelder) {
       const f = w.bestanden, b = 118, stap = Math.min(166, 660 / f.length), x0 = 380 - stap * f.length / 2 + (stap - b) / 2;
@@ -88,16 +88,17 @@
       // bovenin je bestand van nu, daaronder de kelder met alle foto's aan een draad
       const b = 74, max = 7, alle = w.fotos, van = Math.min(Math.max(0, alle.length - max), w.kijk ?? 99), rij = alle.slice(van, van + max), stap = 92, x0 = 60;
       // een foto van een zijspoor ligt hoger dan main
-      const ligt = i => i && rij[i + 1]?.samen ? 333 : 419, main = 419 + b * 0.42;
+      const ligt = i => rij[i + 1]?.ouders[1] === van + i ? 333 : 419, main = 419 + b * 0.42;
       o += vak(38, 324, 684, 176, '#f4f9e3', 3, 6) + `<text class="code" x="56" y="${klein ? 356 : 350}" style="font-size:${klein ? 28 : 22}px">.git</text>`;
       const px = i => x0 + i * stap;
       const midden = i => [px(i) + b / 2, ligt(i) + b * 0.42];
       if (rij.length > 1) o += `<path class="draad" d="M${midden(0)[0]} ${main}H${midden(rij.length - 1)[0]}"/>`;
       if (w.tak) { const start = midden(rij.length - 2), eind = [start[0] + stap, 364]; o += `<path class="zijspoor" d="M${start.join(' ')}C${start[0] + 50} ${start[1]} ${start[0] + 20} ${eind[1]} ${eind.join(' ')}"/>`; }
-      else rij.forEach((c, i) => { if (c.samen && i > 1) { const l = midden(i - 2), r = midden(i), h = 364; o += `<path class="zijspoor" d="M${l.join(' ')}C${l[0] + 40} ${l[1]} ${l[0] + 40} ${h} ${midden(i - 1)[0]} ${h}S${r[0] - 40} ${r[1]} ${r.join(' ')}"/>`; } });
+      // elke samenvoeging: van de ouder van de aftakking, via de aftakking, naar de nieuwe commit
+      else rij.forEach((c, i) => { if (c.ouders.length < 2 || !i) return; const h = 364, top = midden(i - 1), r = midden(i), j = rij[i - 1].ouders[0] - van, l = midden(Math.max(0, j)); o += `<path class="zijspoor" d="${j < 0 ? `M${top[0]} ${h}` : `M${l.join(' ')}C${l[0] + 46} ${l[1]} ${l[0] + 30} ${h} ${l[0] + 92} ${h}H${top[0]}`}C${top[0] + 60} ${h} ${r[0] - 40} ${r[1]} ${r.join(' ')}"/>`; });
       o += rij.map((c, i) => `<g class="deel${w.vers && i >= rij.length - w.vers ? ' kom' : ''}" data-foto="${van + i}">` + (w.kijk === van + i ? vak(px(i) - 7, ligt(i) - 7, b + 14, b * HOOG + 14, GEEL, 0, 9) : '') + foto(px(i), ligt(i), b, beeld(c), s, klein ? '' : van + i + 1, c.van === 'anna' ? ANNA : JIJ) + '</g>').join('');
-      if (w.tak) { const x = px(rij.length - 1); o += `<g class="kom">${foto(x, 333, b, beeld(w.tak), s, '', ANNA)}</g>` + tekst(x + b + (x > 480 ? -b - 12 : 12), x > 480 ? 350 : 376, 'spoor van Anna', '', x > 480 ? 'end' : 'start'); }
-      if (!rij.length) o += tekst(380, 440, "nog geen foto's");
+      if (w.tak) { const x = px(rij.length - 1); o += `<g class="kom">${foto(x, 333, b, beeld(w.tak), s, '', ANNA)}</g>` + tekst(x + b + (x > 480 ? -b - 12 : 12), x > 480 ? 350 : 376, 'branch van Anna', '', x > 480 ? 'end' : 'start'); }
+      if (!rij.length) o += tekst(380, 440, 'nog geen commits');
       if (van && !klein) o += tekst(56, 374, `en nog ${van}`, '', 'start');
     }
     svg.innerHTML = o;

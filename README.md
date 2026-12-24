@@ -14,12 +14,13 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
-- De quantumcomputer: je zoekt een sleutel in acht kluisjes, eerst zelf en dan met golven, staat in deze repo in `quantumcomputer/`
+- De quantumcomputer: van één qubit tot het kraken van RSA, met de wiskunde in uitklapblokken, staat in deze repo in `quantumcomputer/`
 - AI en werk: jij runt een webwinkel met tien mensen en verdeelt het werk met AI, staat in deze repo in `ai-en-werk/`
 - DNA aanpassen: één pagina over CRISPR en genetische modificatie, staat in deze repo in `dna/`
 - AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
 - Kernfusie: je klimt langs een thermometer naar 150 miljoen graden en weer terug, staat in deze repo in `kernfusie/`
 - Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
+- Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -75,6 +76,8 @@ staan in het lijstje `MOMENTEN` in `verhaal.js`, het gereedschap dat je onderweg
 In `vaccins/` hoort bij elk stuk tekst een plaat (`data-plaat`), en de platen zitten in elkaar: dorp, mens, arm of lymfeklier, cel, en daarin het vetbolletje
 en het ribosoom. `platen.js` tekent ze, `zoom.js` is de camera, `proeven.js` heeft de proefjes met hun cijfers en teksten, `teken.js` het gereedschap en de vaste
 kleuren. De cijfers zijn van december 2026. Vooral de vaccinatiegraad (elk jaar in juni) en de stukjes over griep en kanker (`STRAKS` in `proeven.js`) verouderen snel.
+In `vaccins/` en `quantumcomputer/` leest de hoofdlijn zonder voorkennis en zonder formules. De verdieping staat in `<details class="diep">`; `verdieping.js` bedient de knop
+die alles opent. Formules zijn MathML in de HTML, met daaronder een zin in gewone woorden.
 De foto's in `vaccins/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `hoe-ai-leert/` leert een echt neuraal netwerk in de browser. `netwerk.js` is het rekenwerk, `machine.js` het beeld dat naast het verhaal blijft staan,
@@ -118,7 +121,13 @@ een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met 
 Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `dna/foto/`, `ontwikkelingen/foto/`, `kernenergie/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.
 
-In `quantumcomputer/` speelt de lezer één spel twee keer: een sleutel zoeken in acht kluisjes. `kluisjes.js` is het spel bovenaan, `machine.js` de zoekmachine
-(het algoritme van Grover, doorgerekend), `proeven.js` heeft de proefjes ertussen en `binnenkant.js` de opengewerkte machine. Oranje is overal een golf omhoog, paars een golf
-omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de meetlat (`LAT` in `proeven.js`) en de tekst onder "Hoe ver zijn we?" aan. De foto's in
+In `quantumcomputer/` heeft elk onderwerp zijn eigen rekenmodel: `qubit.js` (de bol en de interferentie), `golven.js` (de golfbak), `verstrengeld.js` (de Bell-proef), `grover.js`,
+`shor.js` en `ruis.js` (foutcorrectie, en de schattingen voor RSA). `binnenkant.js` tekent de opengewerkte machine. Oranje is overal een golf omhoog, paars een golf
+omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de meetlat (`LAT` in `ruis.js`) en de tekst onder "Hoe ver is het kraken van RSA?" aan. De foto's in
 `quantumcomputer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
+testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.
+`straat.js` heeft de opengewerkte winkel, het zoeken in commits, de poorten en het uitrollen, `agent.js` alles over werken met agents. Het verloop van de agent is nagespeeld en staat in
+`opdracht()`. De cijfers zijn van 24 december 2026. Snel verouderen het aandeel van agents, de onderzoeken naar snelheid, de versies in het CI-voorbeeld, de instellingen van Claude Code en
+de tekst onder `#in-2027`. De foto's in `software-engineering/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.

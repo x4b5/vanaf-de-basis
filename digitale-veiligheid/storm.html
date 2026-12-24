@@ -3,16 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>De storm om het huis | Digitale veiligheid</title>
+    <title>Aanvallen door staten | Digitale veiligheid</title>
     <meta name="description" content="Staten, hackers en oorlog op afstand, en wat dat met jouw voordeur te maken heeft." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=4" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
     <a class="overslaan" href="#inhoud">Naar de inhoud</a>
@@ -21,8 +22,12 @@
         <nav aria-label="Terug en hulp">
           <a class="terug" href="../">← Alle onderwerpen</a><a href="./">Digitale veiligheid</a><a class="nood" href="noodgeval.html">Net opgelicht of gehackt?</a>
         </nav>
-        <h1>De storm om het huis</h1>
-        <p class="lede">In het nieuws gaat het over hackers van andere landen. Moet jij daar iets mee? Niemand komt speciaal voor jou, maar je kunt wel nat worden.</p>
+        <h1>Aanvallen door staten</h1>
+        <p class="lede">Rusland, China en andere landen vallen ook Nederland digitaal aan. Gewone burgers zijn zelden het doel, maar merken wel de gevolgen, en hun apparaten worden soms als tussenstation gebruikt.</p>
+        <div class="leeswijzer">
+          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
+        </div>
       </div>
       <figure class="foto">
         <img src="foto/netwerkkern.jpg" alt="Serverkasten in een datacentrum, met honderden blauwe netwerkkabels netjes gebundeld naar een verdeelpaneel." />
@@ -34,8 +39,7 @@
       <div class="vooraan" data-vooraan="">
         <aside class="kort">
           <p>
-            <strong>In het kort:</strong> niemand komt speciaal voor jou. Maar een website, internet of je bank kan een dag niet werken. Met een paar sloten en een briefje op
-            papier sta je droog.
+            <strong>In het kort:</strong> niemand komt speciaal voor jou. Maar een website, internet of je bank kan een dag niet werken. Een paar maatregelen en een lijstje op papier vangen het meeste op.
           </p>
         </aside>
         <p>
@@ -44,7 +48,7 @@
         </p>
       </div>
       <h2 id="wat-moet-ik-doen">Wat moet ik doen?</h2>
-      <p>Drie dingen, één voor één. Meer hoeft niet.</p>
+      <p>Drie dingen zijn genoeg.</p>
       <ol>
         <li>
           <strong>Zet een tweede slot op je e-mail.</strong> Een code uit een app, of een passkey. Heb je KPN- of Ziggo-mail? Daar kan dat vaak niet. Geef je mail dan een sterk
@@ -64,10 +68,10 @@
           <li><a href="noodgeval.html#het-noodpakket">Maak een noodpakket op papier</a><span class="waar">Dit staat op de pagina ‘Als er toch is ingebroken’.</span></li>
         </ul>
       </div>
-      <p>De rest van deze pagina legt uit waarom, in kleine stukjes. Lees wat je wilt. Je mag ook stoppen.</p>
+      <p>De rest van deze pagina legt uit waarom.</p>
       <h2 id="wat-hoef-ik-níet-te-doen">Wat hoef ik níet te doen?</h2>
       <ul>
-        <li><strong>Geen bunker.</strong> Je hoeft geen “militaire” VPN, geen speciale telefoon en geen dure software. Wie dat aan gewone mensen verkoopt, verkoopt angst.</li>
+        <li><strong>Geen speciale apparatuur.</strong> Je hoeft geen “militaire” VPN, geen speciale telefoon en geen dure software. Wie dat aan gewone mensen verkoopt, verkoopt angst.</li>
         <li>
           <strong>Geen paniek.</strong> Het NCSC, de dienst die bedrijven en de overheid helpt met digitale veiligheid, adviseert al jaren hetzelfde: doe de basis goed. Hoe je dat
           doet, staat in <a href="aan-de-slag.html">de basis, stap voor stap</a>.
@@ -76,26 +80,35 @@
       </ul>
       <section class="lab breed" id="ddos-proef" data-ddos="" aria-labelledby="ddos-kop">
         <p class="lab-soort">Zelf proberen</p>
-        <h2 id="ddos-kop">Zet zelf een website klem</h2>
+        <h2 id="ddos-kop">Wat gebeurt er bij een DDoS-aanval?</h2>
         <p>
-          Bij een DDoS-aanval breekt niemand in. Er komen zoveel nepbezoekers tegelijk dat de echte niet meer binnenkomen. Vergelijk het met honderd mensen die in de deur van de
-          bakker gaan staan zonder iets te kopen.
+          Bij een DDoS-aanval breekt niemand in. De aanvaller stuurt zoveel verkeer dat de website het gewone bezoek niet meer kan verwerken. De afkorting staat voor <i lang="en">distributed denial of service</i>: het verkeer komt van veel computers tegelijk.
         </p>
         <canvas width="1440" height="420" data-doek="" role="img" aria-label="Een deur met een rij stippen ervoor: echte bezoekers en nepbezoekers."></canvas>
-        <label for="nep">Nepbezoekers per seconde <output id="nep-uit" for="nep"></output></label>
+        <label for="nep">Nepverzoeken per seconde <output id="nep-uit" for="nep"></output></label>
         <input type="range" id="nep" min="0" max="40" step="1" value="0" />
-        <label for="deur-breed">De deur laat er per seconde door <output id="deur-uit" for="deur-breed"></output></label>
+        <label for="deur-breed">De server verwerkt er per seconde <output id="deur-uit" for="deur-breed"></output></label>
         <input type="range" id="deur-breed" min="4" max="40" step="1" value="10" />
-        <label class="aanvink"><input type="checkbox" id="filter" /> Zet een portier neer die negen van de tien nepbezoekers herkent</label>
+        <label class="aanvink"><input type="checkbox" id="filter" /> Zet een filter neer dat negen van de tien nepverzoeken herkent</label>
         <p class="uitkomst" data-uit="" aria-live="polite"></p>
         <details>
-          <summary>Wat je zou moeten zien</summary>
+          <summary>Toelichting</summary>
           <p>
-            Een bredere deur helpt even, maar extra nepbezoekers zijn goedkoper dan een grotere deur. De portier helpt veel meer. Zo pakken banken en gemeenten het ook aan: niet
-            alles aankunnen, maar het nepverkeer eruit halen. En je gegevens? Die zijn al die tijd binnen gebleven.
+            Meer capaciteit helpt even, maar extra nepverkeer kost de aanvaller minder dan extra servers de verdediger. Filteren helpt meer, en zo pakken banken en gemeenten het ook aan. Gegevens worden bij deze aanval niet gestolen.
           </p>
         </details>
       </section>
+      <details class="diep">
+        <summary>Hoe een klein signaal een grote aanval wordt</summary>
+        <div class="diep-in">
+          <p>Een aanvaller hoeft niet alles zelf te versturen. Sommige servers op internet geven op een korte vraag een lang antwoord. Zet hij in die vraag het adres van zijn doelwit als afzender, dan gaan de antwoorden daarheen. Dat heet <b>versterking</b>.</p>
+          <div class="formule"><math display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x000B7;</mo><mi>u</mi><mo>&#x000B7;</mo><mi>f</mi></mrow></math><p>B is het verkeer dat aankomt, n het aantal gekaapte apparaten, u wat elk apparaat kan versturen en f hoeveel groter het antwoord is dan de vraag.</p></div>
+          <div class="model" data-model="versterking"><p>Hoeveel verkeer komt er aan?</p><div class="keus" role="group" aria-label="Soort server dat misbruikt wordt"><button type="button" data-factor="1" aria-pressed="true">Geen, rechtstreeks</button><button type="button" data-factor="54" aria-pressed="false">DNS, tot 54 keer</button><button type="button" data-factor="556.9" aria-pressed="false">NTP, 557 keer</button><button type="button" data-factor="10000" aria-pressed="false">Memcached, 10.000 keer of meer</button></div><div><label for="ve-n">Gekaapte apparaten <output id="ve-n-uit" for="ve-n"></output></label><input type="range" id="ve-n" min="0" max="5" step="0.25" value="2" /></div><div><label for="ve-up">Upload per apparaat <output id="ve-up-uit" for="ve-up"></output></label><input type="range" id="ve-up" min="1" max="50" step="1" value="10" /></div><svg viewBox="0 0 640 172" role="img" aria-label="Drie balken op een logaritmische schaal: verkeer van de aanvaller, verkeer bij het doelwit en de verbinding van het doelwit."></svg><p class="antwoord" aria-live="polite"></p></div>
+          <p>De balken staan op een logaritmische schaal. Het deel van het gewone bezoek dat nog doorkomt, is de capaciteit gedeeld door al het verkeer, als het netwerk geen onderscheid maakt. Zodra de lijn zelf vol is, helpt een filter bij de website dus niet meer. Het filter moet ervóór staan, bij de provider of een gespecialiseerd netwerk.</p>
+          <p>De oorzaak is een vals afzenderadres. Netwerken die alleen hun eigen adressen naar buiten laten, maken deze aanval onmogelijk. Zij dragen dan de kosten, terwijl anderen het voordeel hebben. Daarom is het probleem na decennia nog niet weg.</p>
+          <p>Bron voor de factoren: <a href="https://www.cisa.gov/ncas/alerts/TA14-017A">CISA, UDP-Based Amplification Attacks (TA14-017A)</a>. Het model rekent met de volle factor voor elke server; in het echt ligt het gemiddelde lager.</p>
+        </div>
+      </details>
       <h2 id="wat-is-er-aan-de-hand">Wat is er aan de hand?</h2>
       <aside class="kort">
         <p><strong>In het kort:</strong> landen vallen nu ook Nederland aan, en huren daar criminelen en hackers voor in.</p>
@@ -120,7 +133,7 @@
           <ul>
             <li>
               <strong>Russische hackers vielen de WhatsApp- en Signal-accounts van ambtenaren en militairen aan.</strong> Ze deden zich voor als medewerkers van WhatsApp en vroegen
-              mensen om “opnieuw in te loggen”. Dat is precies de babbeltruc uit <a href="oplichting.html">De inbrekers van nu</a>, maar dan door een staat.
+              mensen om “opnieuw in te loggen”. Dat is dezelfde misleiding als in <a href="oplichting.html">Hoe oplichting werkt</a>, maar dan door een staat.
             </li>
             <li><strong>Een Russische groep, Laundry Bear, stal de werkgegevens van tienduizenden politiemensen.</strong> Namen, e-mailadressen en telefoonnummers.</li>
             <li><strong>Chinese hackers, Salt Typhoon, braken in bij Nederlandse telecombedrijven.</strong> Dat is de meterkast van het hele land.</li>
@@ -184,14 +197,14 @@
                 ><svg class="ring" viewBox="0 0 36 36" aria-hidden="true" style="--deel: 60">
                   <circle class="ring-baan" cx="18" cy="18" r="15" pathLength="100"></circle>
                   <circle class="ring-deel" cx="18" cy="18" r="15" pathLength="100"></circle></svg></span
-              ><span class="tekst">van de inbraken begint met een babbeltruc: een nepbericht waar iemand op klikt</span
+              ><span class="tekst">van de inbraken begint met misleiding: een nepbericht waar iemand op klikt</span
               ><a class="bron" href="https://www.enisa.europa.eu/sites/default/files/2026-01/ENISA%20Threat%20Landscape%202025_v1.2.pdf">ENISA, 2025</a>
             </li>
           </ul>
         </div>
       </details>
       <section class="vraagje" data-vraagje="">
-        <p class="eyebrow">Even denken</p>
+        <p class="eyebrow">Controlevraag</p>
         <fieldset>
           <legend>De website van je gemeente ligt plat door een aanval. Wat is er dan meestal gestolen?</legend>
           <label class="optie"
@@ -286,11 +299,11 @@
       </details>
       <h2 id="helpen-gewone-sloten-ook-tegen-een-staat">Helpen gewone sloten ook tegen een staat?</h2>
       <aside class="kort">
-        <p><strong>In het kort:</strong> ja. Een staat gebruikt de babbeltruc en het geraden wachtwoord, net als de oplichter. Dus helpen dezelfde stappen.</p>
+        <p><strong>In het kort:</strong> ja. Een staat gebruikt misleiding en het geraden wachtwoord, net als de oplichter. Dus helpen dezelfde stappen.</p>
       </aside>
       <p>
         Het gereedschap van een staat is beter en het geduld is groter. Maar de deuren waardoor ze binnenkomen, zijn dezelfde als in
-        <a href="oplichting.html">De inbrekers van nu</a>.
+        <a href="oplichting.html">Hoe oplichting werkt</a>.
       </p>
       <table>
         <thead>
@@ -324,7 +337,7 @@
           <tr>
             <td>Nu stelen, later openbreken</td>
             <td>De brandkast</td>
-            <td>Gegevens die lang geheim moeten blijven niet in een gratis dienst zetten; zie <a href="morgen.html">De inbrekers van morgen</a></td>
+            <td>Gegevens die lang geheim moeten blijven niet in een gratis dienst zetten; zie <a href="morgen.html">AI, nepstemmen en quantumcomputers</a></td>
           </tr>
           <tr>
             <td>De gemeente platleggen</td>
@@ -344,6 +357,12 @@
         <li>Doe de <a href="huischeck.html">huischeck</a>. Elke “nee” is een deur die ook voor een staat openstaat.</li>
         <li>Zet het tweede slot ook op WhatsApp en op je Apple-, Google- of Microsoft-account. Hoe dat gaat, staat in <a href="een-weekend.html">Ik heb een weekend</a>.</li>
       </ul>
+      <details class="diep">
+        <summary>Verder lezen in de vakliteratuur</summary>
+        <div class="diep-in">
+          <ol class="literatuur"><li><a href="https://www.cisa.gov/ncas/alerts/TA14-017A">CISA, UDP-Based Amplification Attacks (TA14-017A)</a>. Overzicht per protocol, met wat beheerders eraan kunnen doen.</li><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">Mandiant, M-Trends 2026</a>. Jaarlijks overzicht van onderzochte inbraken bij organisaties. In 2025 begon 32% met een lek in software en 11% met een telefoontje. Het gaat om klanten van één bedrijf, dus niet om een steekproef van alle inbraken.</li></ol>
+        </div>
+      </details>
       <aside class="verhaalplek" aria-label="Terug naar het telefoontje">
         <p class="citaatje">Mark kiest jou van een lijst. Een staat kent je naam niet eens.</p>
         <p>Toch houden dezelfde sloten ze allebei tegen.</p>
@@ -359,7 +378,9 @@
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
     <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=4"></script>
-    <script src="proeven.js?v=3"></script>
+    <script src="onderdelen.js?v=5"></script>
+    <script src="proeven.js?v=4"></script>
+    <script src="diepte.js?v=1" defer></script>
+    <script src="verdieping.js?v=1" defer></script>
   </body>
 </html>

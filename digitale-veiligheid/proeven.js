@@ -35,14 +35,14 @@
     ];
     // `stopt`: elk van deze delen houdt hem tegen. `redt`: hij komt binnen, maar de schade valt mee.
     const AANVALLEN = [
-      { naam: 'De lijstjesman', doet: 'probeert een wachtwoord dat bij een gehackte webwinkel is gestolen', stopt: ['muur', 'sloten'], mis: 'Overal hetzelfde wachtwoord? Dan past zijn sleutel op al je deuren.' },
-      { naam: 'De rader', doet: 'raadt het korte wachtwoord van je e-mail', stopt: ['poort', 'sloten'], mis: 'Met je e-mail kan hij bijna elk ander wachtwoord laten vervangen.' },
-      { naam: 'De nepsite', doet: 'lokt je naar een nagemaakte inlogpagina', stopt: ['gracht', 'sloten'], mis: 'Je typt je wachtwoord zelf in op zijn pagina.' },
-      { naam: 'De nepkleinzoon', doet: 'belt met een nagemaakte stem en vraagt om geld', stopt: ['brug'], mis: 'Hier helpt geen slot: je maakt het geld zelf over.' },
-      { naam: 'De gijzelaar', doet: 'glipt door een oude scheur en zet je bestanden op slot', stopt: ['toren'], redt: ['schat'], gered: 'Hij is binnen, maar in de schatkamer ligt nog een kopie van alles.', mis: 'Je foto’s en papieren zijn onleesbaar.' },
-      { naam: 'De kaper', doet: 'neemt je router over met het wachtwoord uit de fabriek', stopt: ['hek'], mis: 'Je router valt nu andere mensen aan, vanuit jouw huis.' },
-      { naam: 'De lokreclame', doet: 'zet een nepadvertentie boven aan je scherm', stopt: ['luiken'], mis: 'Je klikt op de advertentie in plaats van op de echte winkel.' },
-      { naam: 'De dubbelganger', doet: 'sluit een abonnement af met jouw kopie-ID', stopt: ['schild'], mis: 'De rekening komt op jouw naam.' },
+      { naam: 'Hergebruikt wachtwoord', doet: 'Een aanvaller probeert een wachtwoord dat bij een gehackte webwinkel is gestolen', stopt: ['muur', 'sloten'], mis: 'Overal hetzelfde wachtwoord? Dan werkt het ook bij je andere accounts.' },
+      { naam: 'Wachtwoord raden', doet: 'Een programma raadt het korte wachtwoord van je e-mail', stopt: ['poort', 'sloten'], mis: 'Met je e-mail kan hij bijna elk ander wachtwoord laten vervangen.' },
+      { naam: 'Phishing', doet: 'Een bericht lokt je naar een nagemaakte inlogpagina', stopt: ['gracht', 'sloten'], mis: 'Je typt je wachtwoord zelf in op zijn pagina.' },
+      { naam: 'Nagemaakte stem', doet: 'Iemand belt met een nagemaakte stem en vraagt om geld', stopt: ['brug'], mis: 'Hier helpt geen slot: je maakt het geld zelf over.' },
+      { naam: 'Gijzelsoftware', doet: 'Een programma komt binnen via verouderde software en zet je bestanden op slot', stopt: ['toren'], redt: ['schat'], gered: 'Hij is binnen, maar in de schatkamer ligt nog een kopie van alles.', mis: 'Je foto’s en papieren zijn onleesbaar.' },
+      { naam: 'Routerkaping', doet: 'Een aanvaller neemt je router over met het wachtwoord uit de fabriek', stopt: ['hek'], mis: 'Je router valt nu andere mensen aan, vanuit jouw huis.' },
+      { naam: 'Nepadvertentie', doet: 'Een oplichter zet een nepadvertentie boven aan je scherm', stopt: ['luiken'], mis: 'Je klikt op de advertentie in plaats van op de echte winkel.' },
+      { naam: 'Identiteitsfraude', doet: 'Iemand sluit een abonnement af met jouw kopie-ID', stopt: ['schild'], mis: 'De rekening komt op jouw naam.' },
     ];
     // waar de inbreker stopt, per deel van het fort
     const PLEK = { hek: -2, gracht: 66, brug: 66, muur: 166, toren: 66, poort: 166, sloten: 216, luiken: 216, schild: 216 };
@@ -76,7 +76,7 @@
       if (bezig) return;
       if (gebouwd.has(id)) gebouwd.delete(id);
       else if (gebouwd.size < BUDGET) gebouwd.add(id);
-      else { $('[data-budget]').textContent = 'Je avond is vol. Haal eerst een onderdeel weg.'; el.classList.add('te-veel'); return; }
+      else { $('[data-budget]').textContent = 'Je hebt er al vijf. Haal eerst een onderdeel weg.'; el.classList.add('te-veel'); return; }
       toon();
     }
     function toon() {
@@ -88,7 +88,7 @@
         $('[data-bouw="' + d.id + '"]').setAttribute('aria-pressed', String(staat));
       });
       const over = BUDGET - gebouwd.size;
-      $('[data-budget]').textContent = over ? 'Nog ' + over + ' van de ' + BUDGET + ' te bouwen' : 'Je avond is vol. Laat ze maar komen.';
+      $('[data-budget]').textContent = over ? 'Nog ' + over + ' van de ' + BUDGET + ' te kiezen' : 'Vijf gekozen. Je kunt nu testen.';
       $('[data-aanval]').disabled = gebouwd.size === 0;
       verslag.replaceChildren();
       $('[data-uit]').textContent = '';
@@ -117,7 +117,7 @@
         await wacht(30);
         await loop(door ? PLEK[door] : 350, door ? 420 : 760);
         const li = maak('li', door ? 'buiten' : gered ? 'half' : 'binnen');
-        li.append(maak('b', '', a.naam + ' ' + a.doet + '. '));
+        li.append(maak('b', '', a.naam + '. ' + a.doet + '. '));
         if (door) {
           buiten += 1;
           const deel = $('.deel[data-deel="' + door + '"]');
@@ -137,9 +137,9 @@
       const vorige = beste;
       beste = Math.max(beste, buiten);
       const gemist = AANVALLEN.filter((a) => !a.stopt.some((id) => gebouwd.has(id)));
-      const tip = !gebouwd.has('sloten') ? ' Tip: één onderdeel houdt drie van deze inbrekers tegen. Welk?' : buiten < 7 ? ' De twee sloten doen al veel werk. Welke van je andere onderdelen doen daardoor dubbel werk?' : '';
+      const tip = !gebouwd.has('sloten') ? ' Eén onderdeel dekt drie van deze aanvallen af. Welk?' : buiten < 7 ? ' De twee sloten doen al veel werk. Welke van je andere onderdelen doen daardoor dubbel werk?' : '';
       $('[data-uit]').textContent = buiten + ' van de 8 tegengehouden' + (vorige >= 0 ? ', je beste is ' + beste : '') + '. '
-        + (buiten === 7 ? 'Beter kan niet in één avond. ' + gemist[0].naam + ' bewaar je voor het weekend.' : 'Bouw om en probeer het opnieuw.' + tip);
+        + (buiten === 7 ? 'Met vijf onderdelen is dit het hoogst haalbare. Open blijft: ' + gemist[0].naam.toLowerCase() + '.' : 'Kies andere onderdelen en test opnieuw.' + tip);
       el.classList.remove('aangevallen');
       bezig = false;
       $('[data-aanval]').disabled = false;
@@ -393,7 +393,7 @@
       const mis = geheim.filter((g, i) => g !== tanden[i]).length;
       open = !mis;
       const keer = pogingen === 1 ? 'in één poging' : 'na ' + getal(pogingen) + ' pogingen';
-      $('[data-uit]').textContent = open ? 'Klik. Alle pinnen staan op de rode lijn en het slot draait, ' + keer + '. Er waren 7.776 sleutels mogelijk.'
+      $('[data-uit]').textContent = open ? 'Open. Alle pinnen staan op de rode lijn en het slot draait, ' + keer + '. Er waren 7.776 sleutels mogelijk.'
         : dicht.checked ? 'Hij draait niet. Poging ' + getal(pogingen) + ' van hooguit 7.776. Welke tand er fout is, zegt het slot niet.'
         : 'Hij draait niet: ' + (mis === 1 ? 'één pin staat' : mis + ' pinnen staan') + ' niet op de rode lijn. Zoek de pinnen zonder vinkje.';
       toon();
@@ -466,8 +466,8 @@
         ...[2026, 2036, 2046, 2056, 2066].map((j) => teken('text', { x: x(j), y: 136, 'text-anchor': j === 2026 ? 'start' : j === 2066 ? 'end' : 'middle' }, String(j))),
       );
       $('[data-uit]').textContent = tot > komst
-        ? 'Te laat: het geheim moet nog ' + (tot - komst) + ' jaar dicht blijven als de loper er is. Dit soort gegevens heeft nu al nieuwe sloten nodig.'
-        : 'Geen probleem. Als de loper er is, is dit geheim al niets meer waard. Zo is het bij bijna alles wat jij verstuurt.';
+        ? 'Te laat: het geheim moet nog  ' + (tot - komst) + ' jaar geheim blijven als de computer er is. Zulke gegevens moeten nu al anders worden versleuteld.'
+        : 'Op tijd. Tegen de tijd dat de computer er is, hoeft dit niet meer geheim te zijn. Dat geldt voor de meeste dingen die je verstuurt.';
     }
     ['#geheim-jaren', '#komst'].forEach((s) => $(s).addEventListener('input', toon));
     toon();
@@ -498,7 +498,7 @@
       const echt = ECHT * 10;
       const kans = Math.min(1, deur / (echt + doorgelaten));
       const binnen = Math.round(kans * 100);
-      $('[data-uit]').textContent = binnen === 100 ? 'Iedereen komt binnen.'
+      $('[data-uit]').textContent = binnen === 100 ? 'Al het gewone bezoek wordt verwerkt.'
         : binnen >= 60 ? 'Het wordt druk: ' + binnen + ' van de 100 echte bezoekers komen binnen.'
         : 'De site ligt eruit voor de meeste mensen: ' + binnen + ' van de 100 echte bezoekers komen nog binnen.';
     }
@@ -512,7 +512,7 @@
       ctx.fillRect(DEUR, h / 2 + gat / 2, 18, h / 2 - gat / 2);
       ctx.font = '600 ' + Math.max(28, 13 * b / (doek.clientWidth || b)) + 'px Inter, sans-serif';
       ctx.fillText('de website', DEUR + 34, 54);
-      if ($('#filter').checked) { ctx.fillStyle = '#e0921a'; ctx.fillRect(556, 20, 16, h - 40); ctx.fillStyle = kleur('--ti'); ctx.fillText('portier', 584, 50); }
+      if ($('#filter').checked) { ctx.fillStyle = '#e0921a'; ctx.fillRect(556, 20, 16, h - 40); ctx.fillStyle = kleur('--ti'); ctx.fillText('filter', 584, 50); }
       bezoekers.forEach((p) => {
         ctx.fillStyle = p.nep ? '#ff7564' : '#1f8f61';
         ctx.beginPath();
@@ -640,7 +640,7 @@
     function toon() {
       $$('.deurtje').forEach((k, i) => { k.className = 'deurtje' + (DICHT[i] ? ' dicht' : ''); k.setAttribute('aria-pressed', String(DICHT[i])); });
       const n = DICHT.filter(Boolean).length;
-      $('[data-uit]').textContent = n + ' van de 12 deuren op slot. ' + (n === 0 ? 'Gebruik je twee-staps-inloggen? Nee.' : n === 12 ? 'Gebruik je het overal? Ja. Dat kunnen weinig mensen zeggen.' : 'Vraagt iemand of je twee-staps-inloggen gebruikt, dan zeg je eerlijk ja.');
+      $('[data-uit]').textContent = n + ' van de 12 deuren op slot. ' + (n === 0 ? 'Gebruik je twee-staps-inloggen? Nee.' : n === 12 ? 'Gebruik je het overal? Ja. Volgens het CBS kan ongeveer een kwart van de mensen dat zeggen.' : 'Vraagt iemand of je twee-staps-inloggen gebruikt, dan zeg je eerlijk ja.');
     }
     $('[data-stuur]').addEventListener('click', async () => {
       if (bezig) return;
@@ -657,7 +657,7 @@
         deur.classList.remove('voelt');
         if (!DICHT[i]) { raak = i; deur.classList.add('open-gegaan'); break; }
       }
-      $('[data-uit]').textContent = raak === -1 ? 'Twaalf keer gevoeld, twaalf keer dicht. Hij loopt door naar de buren.'
+      $('[data-uit]').textContent = raak === -1 ? 'Twaalf accounts geprobeerd, geen enkel open.'
         : 'Binnen bij poging ' + pogingen + ', via ' + DEUREN[raak].toLowerCase() + '.' + (raak === 1 ? ' En met je e-mail kan hij de andere wachtwoorden laten vervangen.' : ' Eén open deur is genoeg.');
       bezig = false;
     });
@@ -690,7 +690,7 @@
       weg.filter(heeft).forEach((p) => $('[data-plek="' + p + '"]').classList.add('stuk'));
       const over = ['laptop', 'schijf', 'internet', 'familie'].filter((p) => heeft(p) && !weg.includes(p));
       const NAAM = { laptop: 'op de laptop', schijf: 'op de losse schijf', internet: 'op internet', familie: 'bij familie' };
-      $('[data-uit]').textContent = ramp.zin + ' ' + (over.length ? 'Je foto’s staan nog ' + over.map((p) => NAAM[p]).join(' en ') + '.' + (over.length === 1 ? ' Dat is wel je laatste exemplaar.' : ' Je hebt zelfs nog een reserve.') : 'Je foto’s zijn weg. Voorgoed.');
+      $('[data-uit]').textContent = ramp.zin + ' ' + (over.length ? 'Je foto’s staan nog ' + over.map((p) => NAAM[p]).join(' en ') + '.' + (over.length === 1 ? ' Dat is wel je laatste exemplaar.' : ' Er is ook nog een reserve.') : 'Er is geen exemplaar over.');
     }));
     $$('input').forEach((v) => v.addEventListener('change', toon));
     toon();
@@ -699,17 +699,17 @@
   /* ---- Telefoon in de gracht ---- */
   proef('kwijt', (el, $, $$) => {
     const heeft = (w) => $$('input').find((v) => v.value === w).checked;
-    const terug = () => { $('[data-telefoon]').classList.remove('gevallen'); $('[data-deur]').classList.remove('open'); $('[data-uit]').textContent = ''; $('[data-gooi]').textContent = 'Plons'; };
+    const terug = () => { $('[data-telefoon]').classList.remove('gevallen'); $('[data-deur]').classList.remove('open'); $('[data-uit]').textContent = ''; $('[data-gooi]').textContent = 'Neem de telefoon weg'; };
     $('[data-gooi]').addEventListener('click', async () => {
       if ($('[data-telefoon]').classList.contains('gevallen')) { terug(); return; }
       $('[data-telefoon]').classList.add('gevallen');
-      $('[data-gooi]').textContent = 'Vis hem weer op';
+      $('[data-gooi]').textContent = 'Zet de telefoon terug';
       await wacht(900);
       const ww = heeft('sync') && heeft('hoofd');
       const slot = heeft('codes') || heeft('tweede');
       $('[data-deur]').classList.toggle('open', ww && slot);
       $('[data-uit]').textContent = ww && slot ? 'Je bent weer binnen. Je wachtwoorden staan nog in de kluis, en ' + (heeft('tweede') ? 'je tweede sleutel' : 'een herstelcode') + ' opent het tweede slot.'
-        : ww ? 'Je hebt je wachtwoorden, maar het tweede slot vraagt om een code van de telefoon die nu op de bodem ligt.'
+        : ww ? 'Je hebt je wachtwoorden, maar het tweede slot vraagt om een code van de telefoon die je niet meer hebt.'
         : slot ? 'Je tweede slot kan open, maar je wachtwoorden zijn weg of je weet het wachtwoord van de kluis niet.'
         : 'Je staat buiten. Nu moet je bij elk bedrijf apart bewijzen dat jij het bent. Dat kan dagen duren, en soms lukt het niet.';
     });

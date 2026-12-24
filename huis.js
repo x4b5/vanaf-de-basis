@@ -18,11 +18,12 @@
     { id: 'computerscience', aan: 'huis', bij: [340, 20], naar: [332, 258], klein: [350, 34], kort: 'Computer science', naam: 'De lamp', vraag: 'Hoe kan een schakelaar optellen?', onderwerp: 'computer science', url: 'computerscience/' },
     { id: 'git', aan: 'huis', bij: [176, 20], naar: [252, 150], klein: [190, 34], kort: 'Git', naam: 'De dozen op zolder', vraag: 'Hoe haal je een oude versie terug?', onderwerp: 'Git en GitHub', url: 'git/' },
     { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' },
-    { id: 'quantumcomputer', aan: 'schuur', bij: [150, 312], klein: [112, 316], naar: [106, 392], kort: 'Quantum', naam: 'Het sleutelkastje in de schuur', vraag: 'Hoe vind je een sleutel in acht kluisjes zonder ze allemaal te openen?', onderwerp: 'de quantumcomputer', url: 'quantumcomputer/' },
+    { id: 'quantumcomputer', aan: 'schuur', bij: [150, 312], klein: [112, 316], naar: [106, 392], kort: 'Quantum', naam: 'Het sleutelkastje in de schuur', vraag: 'Hoe vind je een sleutel zonder alle kluisjes te openen?', onderwerp: 'de quantumcomputer', url: 'quantumcomputer/' },
     { id: 'ai-en-werk', aan: 'huis', bij: [392, 194], naar: [390, 270], kort: 'AI en werk', naam: 'De werktas aan de haak', vraag: 'Welke blokken gaan er uit jouw werkweek?', onderwerp: 'AI en werk', url: 'ai-en-werk/' },
     { id: 'dna', aan: 'huis', bij: [100, 556], naar: [152, 446], kort: 'DNA', naam: 'De tomatenplant', vraag: 'Wat als er in je DNA één letter verkeerd staat?', onderwerp: 'DNA aanpassen', url: 'dna/' },
     { id: 'filosofie', aan: 'huis', bij: [296, 556], naar: [312, 414], kort: 'Filosofie', naam: 'De spiegel boven de bank', vraag: 'Is daar iemand?', onderwerp: 'AI en filosofie', url: 'filosofie/' },
-    { id: 'multiple-sclerose', aan: 'huis', bij: [222, 380], naar: [218, 307], klein: [230, 388], kort: 'MS', naam: 'Het snoer met de kale plek', vraag: 'Wat merk je als de isolatie van een zenuw stukgaat?', onderwerp: 'multiple sclerose', url: 'multiple-sclerose/' }
+    { id: 'multiple-sclerose', aan: 'huis', bij: [222, 380], naar: [218, 307], klein: [230, 388], kort: 'MS', naam: 'Het snoer met de kale plek', vraag: 'Wat merk je als de isolatie van een zenuw stukgaat?', onderwerp: 'multiple sclerose', url: 'multiple-sclerose/' },
+    { id: 'software-engineering', aan: 'schuur', bij: [66, 556], naar: [104, 474], kort: 'Software', naam: 'Het veiligheidshesje in de schuur', vraag: 'Hoe weet je dat code klopt, wie haar ook schreef?', onderwerp: 'software engineering', url: 'software-engineering/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -102,7 +103,7 @@
     let s = `<g transform="translate(${x})">` + ding('kernfusie', pad('M118 340V284', 'none', 6, T) + pad(reeks(10, i => { const h = i * 0.6283 - 1.5708, r = i % 2 ? 12 : 27; return (i ? 'L' : 'M') + f1(118 + Math.cos(h) * r) + ' ' + f1(262 + Math.sin(h) * r); }) + 'Z', '#ff4fc8', 3, T) + rond(118, 262, 6, WIT, 0)) + pad('M6 352L70 312L134 352V494H6Z', '#fff3d9', 0) + vlek('M6 494l16 -16H118l16 16Z', '#f3dcbd');
     s += ding('energie', pad('M20 372l9 -7h50v106l-9 7Z', A, 3, T) + vak(20, 372, 50, 106, WIT, 3, 4, T) + vak(27, 380, 36, 90, '#e8f3ec', 2, 2, T) + vak(27, 412, 36, 58, K, 2, 2, T) + pad('M48 392l-13 26h9l-4 20l15 -27h-9l5 -19Z', '#ff9a5c', 2.4, T));
     s += ding('quantumcomputer', vak(82, 384, 46, 44, K, 3, 4, T) + reeks(8, i => vak(86 + (i % 4) * 10, 389 + Math.floor(i / 4) * 18, 8, 15, i === 5 ? '#ffe14d' : A, 1.4, 1.5, T)));
-    s += rond(96, 474, 14, 'none', 2.4, STIL) + rond(122, 474, 14, 'none', 2.4, STIL) + pad('M96 474l7 -22h14l6 22M103 452l8 22h-15M117 452l-6 22M99 450h9M117 452l-3 -9h8', 'none', 2.4, STIL);
+    s += ding('software-engineering', pad('M105 432v6', 'none', 4, T) + pad('M92 438l8 12h10l8 -12l10 5v41H82V443Z', K, 3, T) + pad('M105 450v34', 'none', 2.4, T) + pad('M83 463H127M83 474H127', 'none', 4, '#ff9a4d'));
     s += vak(0, 350, 10, 146, MUUR, 2) + vak(130, 350, 10, 146, MUUR, 2) + vak(-8, 494, 156, 14, '#d5dde2', 2) + pad('M-22 360L70 300L162 360L154 371L70 317L-14 371Z', '#f08a74', 2.2);
     return s + '</g>';
   }

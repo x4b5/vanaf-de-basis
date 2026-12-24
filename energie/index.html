@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energie vanaf de basis</title>
-<meta name="description" content="Je panelen maken om één uur 's middags één kilowattuur te veel. Waar stuur je hem heen, en wat is hij vanavond nog waard? Probeer de vier routes.">
+<meta name="description" content="Om één uur 's middags is er één kilowattuur zonnestroom over. Vier routes naar de avond, wat elke route waard is en welke natuurkunde en economie erachter zitten.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Red+Hat+Display:wght@800&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Red+Hat+Display:wght@800&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
 <link rel="stylesheet" href="papier.css?v=1">
-<link rel="stylesheet" href="energie.css?v=4">
+<link rel="stylesheet" href="verdieping.css?v=1">
+<link rel="stylesheet" href="energie.css?v=5">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <p class="paden"><a class="terug" href="../">← Alle onderwerpen</a><span>Direct naar <a href="../saldering/">saldering</a>, <a href="../thuisbatterij/">de thuisbatterij</a> of <a href="../kernenergie/">kernenergie</a></span></p>
-    <h1>Het is één uur 's middags en je hebt stroom over</h1>
-    <p class="lede">Eén kilowattuur, om precies te zijn. Genoeg om een uur te stofzuigen. Je hebt hem vanavond nodig, als je kookt en de zon weg is. Waar stuur je hem heen?</p>
-    <div class="wegen" id="wegen" role="group" aria-label="Stuur de kilowattuur ergens heen"></div>
+    <h1>Eén kilowattuur overschot, en vier routes naar de avond</h1>
+    <p class="lede">Om één uur 's middags leveren zonnepanelen vaak meer dan een huis gebruikt. 's Avonds is het andersom. Wat is één kilowattuur, genoeg voor ongeveer een uur stofzuigen, op elke route nog waard?</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <div class="wegen" id="wegen" role="group" aria-label="Kies een route voor de kilowattuur"></div>
     <figure class="plaat"><svg id="brug" role="img" aria-label="Twee keer hetzelfde opengewerkte huis, links overdag en rechts 's avonds. Daartussen staan een hoogspanningsmast en een batterij. Een lijn laat zien welke weg de stroom neemt. Onder de tekening staat hetzelfde in woorden."></svg><figcaption id="ding-tekst" aria-live="polite"></figcaption></figure>
   </div>
 </header>
@@ -28,32 +30,32 @@
 <main class="kolom">
   <div class="aankomst" id="aankomst">
     <div class="verslag" aria-live="polite"><h2 id="weg-kop"></h2><p id="weg-tekst"></p><p id="stand"></p></div>
-    <p class="weg-waarde" id="waarde-vak" hidden><span>Die kWh was jou waard</span><b id="weg-waarde"></b></p>
+    <p class="weg-waarde" id="waarde-vak" hidden><span>Waarde van deze kWh</span><b id="weg-waarde"></b></p>
     <div class="verder" data-bij="meteen" hidden>
-      <h3>Hoe ver kom je met schuiven?</h3>
-      <p>Je kunt niet alles overdag doen. Zet wasmachine, vaatwasser en auto zelf op een ander uur en kijk wat een zonnige dag dan kost.</p>
-      <p><a class="knop" href="../saldering/#dag">Schuif met de apparaten</a></p>
+      <h3>Hoeveel verbruik is te verplaatsen?</h3>
+      <p>Niet alles kan overdag. Het rekenmodel zet wasmachine, vaatwasser en auto op een ander uur en laat zien wat een zonnige dag dan kost.</p>
+      <p><a class="knop" href="../saldering/#dag">Verplaats het verbruik</a></p>
     </div>
     <div class="verder" data-bij="salderen" hidden data-onderwerp="saldering">
       <figure class="foto"><img src="../foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden</figcaption></figure>
-      <div><h3>Te mooi om te blijven?</h3>
-      <p>Deze weg gaat dicht op 1 januari 2027. Waarom mocht het, en van wie moet het stoppen?</p>
-      <p><a class="knop" href="../saldering/">Leg twee rekeningen naast elkaar</a></p>
-      <p><a href="../saldering/#waarom">Waarom stopt het?</a></p></div>
+      <div><h3>Waarom deze route verdwijnt</h3>
+      <p>Salderen stopt op 1 januari 2027. De regeling hielp zonnepanelen op gang, en werd duurder naarmate meer huishoudens meededen.</p>
+      <p><a class="knop" href="../saldering/">Vergelijk de rekeningen van 2026 en 2027</a></p>
+      <p><a href="../saldering/#waarom">De argumenten voor het einde</a></p></div>
     </div>
     <div class="verder" data-bij="winkel" hidden data-onderwerp="saldering">
       <figure class="foto"><img src="../foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden</figcaption></figure>
-      <div><h3>Waar blijft de rest van het geld?</h3>
-      <p>Bijna de helft van wat je betaalt is belasting, en van wat je krijgt gaan weer kosten af.</p>
+      <div><h3>Het verschil tussen koop- en verkoopprijs</h3>
+      <p>Bijna de helft van de koopprijs is belasting. Van de verkoopprijs gaan kosten van de leverancier af.</p>
       <p><a class="knop" href="../saldering/#koop">Bekijk hoe de prijs is opgebouwd</a></p>
-      <p><a href="../saldering/#verkoop">Wat houd je over als je verkoopt?</a></p></div>
+      <p><a href="../saldering/#verkoop">Wat een leverancier vergoedt</a></p></div>
     </div>
     <div class="verder" data-bij="batterij" hidden data-onderwerp="thuisbatterij">
       <figure class="foto"><img src="../foto/batterij.jpg" width="1100" height="693" alt="Een muur in een kelder met omvormers en een thuisbatterij." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en bijgesneden</figcaption></figure>
-      <div><h3>Zo'n kast in de schuur dus?</h3>
-      <p>Per kWh klinkt het goed. Maar hij kost duizenden euro's, en in december is er weinig om erin te stoppen.</p>
-      <p><a class="knop" href="../thuisbatterij/">Loop een etmaal mee in zo'n huis</a></p>
-      <p><a href="../thuisbatterij/#rekenhulp">Verdient hij zich bij jou terug?</a> · <a href="../thuisbatterij/#binnenkant">Wat zit erin?</a></p></div>
+      <div><h3>De aanschaf telt nog niet mee</h3>
+      <p>Per kWh is het voordeel duidelijk. Een batterij kost enkele duizenden euro's, en in december is er weinig overschot om op te slaan.</p>
+      <p><a class="knop" href="../thuisbatterij/">Volg een huis met batterij gedurende een etmaal</a></p>
+      <p><a href="../thuisbatterij/#rekenhulp">Terugverdientijd berekenen</a> · <a href="../thuisbatterij/#binnenkant">De binnenkant</a></p></div>
     </div>
     <details class="prijs"><summary>Reken met andere prijzen</summary>
       <div class="schuiven">
@@ -66,9 +68,45 @@
     </details>
   </div>
 
+  <section class="achtergrond" aria-labelledby="achter-kop">
+    <h2 id="achter-kop">Waarom de tijd ertoe doet</h2>
+    <p>Een kilowattuur in de middag en een kilowattuur in de avond bevatten evenveel energie. Toch zijn ze niet evenveel waard. Elektriciteit moet op het moment zelf worden gebruikt of worden omgezet in iets anders. Het stroomnet verplaatst energie van plek naar plek, en niet van uur naar uur.</p>
+<details class="diep"><summary>Wat een kilowattuur waard is, in één grafiek</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><msub><mi>v</mi><mtext>zelf gebruiken</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub></mrow></math><math display="block"><mrow><msub><mi>v</mi><mtext>batterij</mtext></msub><mo>=</mo><mi>η</mi><msub><mi>p</mi><mtext>koop</mtext></msub></mrow></math><math display="block"><mrow><msub><mi>v</mi><mtext>verkopen</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>verkoop</mtext></msub></mrow></math><p>De waarde <i>v</i> van een kilowattuur overschot per route. η is het rendement van de batterij, ongeveer 0,85.</p></div>
+<svg class="grafiek" id="g-waarde" role="img" aria-label="Waarde van een kilowattuur per route tegen de verkoopprijs. Zelf gebruiken en de batterij zijn horizontale lijnen, verkopen is een stijgende lijn die ze kruist."></svg>
+<p id="g-waarde-tekst" aria-live="polite"></p>
+<p>Zelf gebruiken is nooit slechter dan bewaren, want er gaat niets verloren. Bewaren is beter dan verkopen zolang de verkoopprijs lager is dan 85 procent van de koopprijs. Op dat kruispunt maakt de keuze niet uit. De prijzen zijn aan te passen onder "Reken met andere prijzen".</p>
+<p>De grafiek toont marginale waarden: wat één kilowattuur extra oplevert als de batterij er al staat. Voor de beslissing om een batterij te kopen telt ook de aanschaf.</p>
+</div></details>
+<details class="diep"><summary>Waarom het stroomnet niets bewaart: vraag en aanbod per seconde</summary><div class="diep-in">
+<p>In het Europese net draaien duizenden generatoren in de maat, op 50 omwentelingen van de wisselspanning per seconde: 50 hertz. Is er meer vraag dan aanbod, dan komt het verschil uit de draaiing van die machines. Ze vertragen, en de frequentie daalt.</p>
+<div class="formule"><math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><mrow><msub><mi>T</mi><mi>N</mi></msub></mrow></mfrac><mo>·</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><mrow><mi>P</mi></mrow></mfrac></mrow></math><p>De frequentie <i>f</i> verandert evenredig met het tekort Δ<i>P</i>. <i>P</i> is het totale vermogen in het net. <i>T</i><sub>N</sub> is de aanlooptijd: hoe lang het zou duren om alle draaiende massa met vol vermogen op snelheid te brengen.</p></div>
+<div class="schuiven"><div><label for="tekort">Plotseling tekort <output id="o-tekort" for="tekort"></output></label><input type="range" id="tekort" min="0" max="10" step="0.5" value="3"></div>
+<div><label for="massa">Aanlooptijd <output id="o-massa" for="massa"></output></label><input type="range" id="massa" min="2" max="15" step="1" value="12"></div></div>
+<svg class="grafiek" id="g-freq" role="img" aria-label="Frequentie in de eerste seconden na een tekort, als er niets wordt bijgeregeld. De lijn daalt recht vanaf 50 hertz."></svg>
+<p id="g-freq-tekst" aria-live="polite"></p>
+<p>Het Europese net wordt ontworpen op het wegvallen van 3 gigawatt, ongeveer twee grote centrales. Reserves reageren binnen seconden. Bij 49 hertz worden automatisch wijken afgeschakeld om erger te voorkomen.</p>
+<p>Zonnepanelen hebben geen draaiende massa. Komt er meer stroom uit omvormers, dan daalt <i>T</i><sub>N</sub> en verandert de frequentie sneller. Batterijen kunnen dat opvangen, omdat ze binnen een fractie van een seconde reageren. Zij leveren nu al een deel van deze reserve.</p>
+<p class="bij">Het model rekent met 220 gigawatt in het net, de lage belasting uit een studie van de Europese netbeheerders. Reserves en het effect van de frequentie op het verbruik zijn weggelaten. De lijn is dus het verloop zonder ingrijpen.</p>
+</div></details>
+<details class="diep"><summary>Eén kilowattuur bewaren: hoeveel materiaal is daarvoor nodig?</summary><div class="diep-in">
+<p>Opslaan betekent omzetten in een andere vorm van energie. Voor 1 kWh, of 3,6 miljoen joule, verschilt de benodigde hoeveelheid materiaal sterk per vorm.</p>
+<table class="maten"><thead><tr><th>Vorm</th><th>Voor 1 kWh</th><th>Terug als stroom</th></tr></thead><tbody>
+<tr><td>Hoogte: water oppompen, 100 meter omhoog</td><td>3.670 kg</td><td>ongeveer 75%</td></tr>
+<tr><td>Warmte: water van 15 naar 60 graden</td><td>19 kg</td><td>niet zinvol</td></tr>
+<tr><td>Lading: lithiumcellen</td><td>ongeveer 6 kg</td><td>75 tot 90%</td></tr>
+<tr><td>Waterstof</td><td>0,03 kg</td><td>ongeveer 30%</td></tr></tbody></table>
+<div class="formule"><math display="block"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><mi>g</mi><mi>h</mi></mrow></math><math display="block"><mrow><mi>E</mi><mo>=</mo><mi>m</mi><mi>c</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow></math><p>Hoogte: massa <i>m</i> maal zwaartekracht <i>g</i> maal hoogteverschil <i>h</i>. Warmte: massa maal soortelijke warmte <i>c</i> maal temperatuurverschil.</p></div>
+<p>Een lichte drager is niet vanzelf een goede. Waterstof bevat per kilogram veel energie, maar het maken en terugomzetten kost ongeveer 70 procent. Pellow en collega's wezen er in 2015 op dat waterstof toch aantrekkelijk kan zijn bij lange opslag, omdat een grotere tank weinig extra materiaal kost.</p>
+<p>Warmte is de goedkoopste opslag als warmte ook het doel is. Een boiler die overdag opwarmt, bewaart zonnestroom zonder batterij. Terug naar elektriciteit lukt met water van 60 graden nauwelijks: de tweede hoofdwet beperkt het rendement tot minder dan 14 procent.</p>
+<div class="formule"><math display="block"><mrow><msub><mi>η</mi><mtext>max</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>T</mi><mtext>koud</mtext></msub></mrow><mrow><msub><mi>T</mi><mtext>warm</mtext></msub></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>288</mn></mrow><mrow><mn>333</mn></mrow></mfrac><mo>≈</mo><mn>0,135</mn></mrow></math><p>De grens van Carnot voor een warmtebron van 60 graden (333 kelvin) en een omgeving van 15 graden (288 kelvin).</p></div>
+<p class="bij">Massa's zijn berekend zonder verliezen, tanks en behuizing. De rendementen van batterij en waterstof komen uit het artikel van Pellow. Dat van pompcentrales, en 170 wattuur per kilogram voor losse lithiumcellen, zijn gangbare waarden uit leerboeken.</p>
+</div></details>
+  </section>
+
   <section id="rekeningen" class="jaar" aria-labelledby="lab-kop">
-    <h2 id="lab-kop">Dat was één kilowattuur. Nu een heel jaar.</h2>
-    <p>In een jaar gaan er duizenden. In de zomer heb je er veel te veel, in de winter te weinig. Hetzelfde huis krijgt hier drie rekeningen. Zet de panelen eens op 0, en schuif ze dan helemaal naar rechts.</p>
+    <h2 id="lab-kop">Van één kilowattuur naar een jaarrekening</h2>
+    <p>Over een jaar gaat het om duizenden kilowatturen, met een groot overschot in de zomer en een tekort in de winter. Hieronder staan drie rekeningen voor hetzelfde huis.</p>
     <form id="lab">
       <label for="panelen">Op het dak liggen <output id="o-panelen" for="panelen"></output></label>
       <input type="range" id="panelen" min="0" max="24" step="1" value="10">
@@ -80,19 +118,33 @@
     <dl class="staven" id="staven"></dl>
     <p id="lab-tekst" aria-live="polite"></p>
     <p class="bij">Een schatting met een nagemaakt jaar, 350 kWh per paneel en de prijzen hierboven. De aanschaf van panelen en batterij, vaste kosten en netbeheer tellen niet mee.</p>
+    <details class="diep"><summary>Hoe de drie rekeningen worden berekend</summary><div class="diep-in">
+<p>Per uur <i>t</i> is er een tekort <i>A</i><sub>t</sub> dat van het net komt, of een overschot <i>T</i><sub>t</sub> dat ernaartoe gaat.</p>
+<div class="formule"><math display="block"><mrow><msub><mi>K</mi><mn>2027</mn></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><msub><mi>A</mi><mi>t</mi></msub><mo>−</mo><msub><mi>p</mi><mtext>verkoop</mtext></msub><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><msub><mi>T</mi><mi>t</mi></msub></mrow></math><math display="block"><mrow><msub><mi>K</mi><mn>2026</mn></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><mo stretchy="false">(</mo><msub><mi>A</mi><mi>t</mi></msub><mo>−</mo><msub><mi>T</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math><p>Zonder salderen wordt elk uur apart afgerekend. Met salderen worden eerst alle uren opgeteld, en telt alleen het saldo. Is het saldo negatief, dan geldt daarvoor de verkoopprijs.</p></div>
+<p>Dezelfde stromen geven dus twee verschillende bedragen, omdat de volgorde van optellen en prijzen verandert. Een batterij verkleint <i>A</i> en <i>T</i> tegelijk, maar alleen binnen enkele dagen. Het seizoensverschil blijft staan.</p>
+<p>Bij veel panelen vlakt de lijn van 2027 af. De eerste panelen vervangen gekochte stroom, de laatste leveren bijna alleen verkochte stroom. Het model is getoetst aan een studie van de HTW Berlijn. Die vergelijking staat bij <a href="../thuisbatterij/#zonsopgang">de thuisbatterij</a>.</p>
+</div></details>
   </section>
 
   <aside class="verder kernblok" data-onderwerp="kernenergie">
     <figure class="foto"><img src="../kernenergie/foto/borssele.jpg" width="960" height="634" alt="De kerncentrale van Borssele met haar witte koepel." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Kerncentrale_Borssele_(exterieur),_Bestanddeelnr_933-7536.jpg">Rob Croes / Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind en bijgesneden</figcaption></figure>
-    <div><h3>En de stroom die van ver komt?</h3>
-    <p>Als jouw dak niets levert, draait er ergens anders een centrale. Soms is dat een kerncentrale. Bestuur er zelf een, en druk op de noodstop.</p>
-    <p><a class="knop" href="../kernenergie/">Volg een pilletje uranium</a></p></div>
+    <div><h3>Stroom van buiten het huis</h3>
+    <p>Op uren zonder zon komt de stroom van elders, soms uit een kerncentrale. De pagina over kernenergie volgt de brandstof en laat zien hoe een reactor wordt geregeld.</p>
+    <p><a class="knop" href="../kernenergie/">Naar kernenergie</a></p></div>
   </aside>
 
-  <p class="buren">Verderop in de stad: <a href="../ontwikkelingen/#stroom">waarom je soms in de rij staat voor stroom</a>. En hoger in de lucht: <a href="../kortste-dag/">waarom er in december zo weinig zon is</a>.</p>
+  <p class="buren">Verwante onderwerpen: <a href="../ontwikkelingen/#stroom">waarom er wachtrijen zijn voor een stroomaansluiting</a> en <a href="../kortste-dag/">waarom er in december zo weinig zon is</a>.</p>
 
+  <details class="diep"><summary>De oorspronkelijke artikelen en andere bronnen bij de verdieping</summary><div class="diep-in">
+<ol class="literatuur">
+<li>Pellow, Emmott, Barnhart en Benson, <a href="https://pubs.rsc.org/en/content/articlepdf/2015/ee/c4ee04041d">Hydrogen or batteries for grid storage? A net energy analysis</a> (Energy &amp; Environmental Science, 2015). Vergelijkt opslag op de energie die het maken ervan kost, en niet alleen op rendement.</li>
+<li>ENTSO-E, <a href="https://eepublicdownloads.entsoe.eu/clean-documents/SOC%20documents/RGCE_SPD_frequency_stability_criteria_v10.pdf">Frequency stability evaluation criteria for the synchronous zone of Continental Europe</a> (2016). De bron van het ontwerpgeval van 3 gigawatt, de aanlooptijd en de grens van 49 hertz.</li>
+<li>Hirth, <a href="https://econpapers.repec.org/RePEc:eee:eneeco:v:38:y:2013:i:c:p:218-236">The market value of variable renewables</a> (Energy Economics, 2013). Waarom de prijs juist op zonnige uren daalt.</li>
+</ol>
+<p>De literatuur over panelen en regelgeving staat onderaan bij <a href="../saldering/#verschil">saldering</a>, die over opslag bij <a href="../thuisbatterij/#ochtend">de thuisbatterij</a>.</p>
+</div></details>
   <footer>
-    <p>Geschreven op 23 december 2026, met de prijzen en regels van dat moment. Dit is uitleg, geen financieel advies.</p>
+    <p>Geschreven op 23 december 2026 en uitgebreid op 24 december 2026, met de prijzen en regels van dat moment. Dit is uitleg, geen financieel advies.</p>
     <p>Bronnen: <a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling">Rijksoverheid over salderen</a>, <a href="https://www.energievergelijk.nl/energieprijzen/stroomprijs">Energievergelijk over de stroomprijs</a> (ongeveer 30 cent per kWh) en <a href="https://www.salderingswijzer.nl/terugleverkosten-2027">Salderingswijzer over de vergoeding en kosten per leverancier in 2027</a> (meestal blijft er 0 tot 4 cent over). De laatste twee zijn vergelijkingssites. Dat een batterij ongeveer 15 procent verliest, komt uit <a href="https://www.duurzaam-ondernemen.nl/wordpress/wp-content/uploads/2026/02/20260206-VEH-Onderzoeksrapportage-thuisbatterij.pdf">een proef van CE Delft voor Vereniging Eigen Huis</a>.</p>
   </footer>
 </main>
@@ -100,6 +152,9 @@
 <script src="../stijl/helder.js?v=1"></script>
 <script src="papier.js?v=1"></script>
 <script src="brug.js?v=3"></script>
-<script src="energie.js?v=3"></script>
+<script src="grafiek.js?v=1"></script>
+<script src="energie.js?v=4"></script>
+<script src="diep.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
 </body>
 </html>

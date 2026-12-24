@@ -1,55 +1,53 @@
-/* De behandeling: twee fabriekjes in een cel in wording, de reis van de stamcellen, en wie een verandering erft. */
+/* De behandeling: twee genen en een rem in een cel in wording, de reis van de stamcellen, en wie een verandering erft. */
 (function () {
   'use strict';
-  const { bloedcel, pad, vak, rond, INKT, DIEP, PAARS, toeval, $ } = window.Dna, { bordje, f1, reeks } = window.Helder;
+  const { bloedcel, pad, vak, rond, INKT, KRAAL, PAARS, toeval, $ } = window.Dna, { bordje, f1, reeks } = window.Helder;
   const BABY = '#ff8a3d', FOUT = PAARS, maatVoor = (svg, b) => Math.max(16, 14.5 / (svg.clientWidth / b));
 
-  /* ---- 4a. twee fabriekjes en de rem ---- */
+  /* ---- 4a. twee genen en de rem ---- */
   let geknipt = false, plek = 1;
   const DELEN = {
-    1: ['De babyfabriek', 'Maakt hemoglobine zoals je die voor je geboorte had. Dat werkt prima, ook bij mensen met sikkelcelziekte.'],
-    2: ['De rem', 'Een gen met de naam BCL11A. Het zet de babyfabriek na de geboorte bijna stil. Hier knipt de behandeling.'],
-    3: ['De volwassen fabriek', 'Neemt het werk over. Bij sikkelcelziekte zit hier de verkeerde letter, dus deze hemoglobine klontert.'],
-    4: ['Het mengsel', 'Beide soorten zitten samen in één bloedcel. Zit er genoeg van de babysoort tussen, dan klontert de rest niet meer.']
+    1: ['Foetaal gen', 'Codeert voor γ-globine, het deel van foetaal hemoglobine dat na de geboorte wordt vervangen. De sikkelmutatie zit hier niet in.'],
+    2: ['De rem', 'Het eiwit BCL11A. Na de geboorte bindt het voor het foetale gen en houdt het dat vrijwel stil. De behandeling zorgt dat rode bloedcellen in wording dit eiwit nauwelijks nog maken.'],
+    3: ['Volwassen gen', 'Codeert voor β-globine en neemt het na de geboorte over. Bij sikkelcelziekte zit hier de mutatie, en daardoor kan dit hemoglobine vezels vormen.'],
+    4: ['Het mengsel', 'Beide soorten zitten samen in één bloedcel. Zit er genoeg foetaal hemoglobine tussen, dan vormt de rest nauwelijks nog vezels.']
   };
   // een schets van het verloop: hoog bij de geboorte, na een half jaar grotendeels voorbij
-  const baby = m => geknipt ? Math.max(0.45, 0.06 + 0.74 * Math.exp(-m / 3.6)) : 0.06 + 0.74 * Math.exp(-m / 3.6);
-  const fabriek = (x, vul, aan, tandkleur) => {
-    let s = pad(`M${x} 214V104l34 -30v30l34 -30v30l34 -30v30h58v110Z`, vul) + vak(x + 118, 48, 24, 58, vul, 3);
-    s += [18, 62, 106].map(a => vak(x + a, 126, 28, 22, '#fff', 4)).join('') + vak(x + 56, 168, 48, 46, tandkleur, 4);
-    if (aan > 0.12) s += reeks(Math.round(1 + aan * 3), i => rond(x + 134 + i * 15, 36 - i * 9, 9 + i * 3.4, '#fff'));
-    return s;
-  };
+  const baby = m => geknipt ? Math.max(0.44, 0.06 + 0.74 * Math.exp(-m / 3.6)) : 0.06 + 0.74 * Math.exp(-m / 3.6);
+  // het afschrift (RNA) dat van een gen naar de cel gaat: hoe actiever het gen, hoe meer strengen
+  const afschrift = (x, naar, aan, kleur) => reeks(Math.round(aan * 5), i => pad(`M${x + i * 16} 150q-12 18 0 36t${naar} 46`, 'none', 6, kleur));
   function tekenFabriek() {
     const m = Number($('leeftijd').value), f = baby(m), svg = $('fabriek'), maat = maatVoor(svg, 760);
     const smal = svg.clientWidth < 560;
     $('o-leeftijd').textContent = m === 0 ? 'net geboren' : m < 24 ? m + (m === 1 ? ' maand' : ' maanden') : m / 12 + ' jaar';
-    let s = vak(0, 0, 760, 420, '#ffe6d3') + vak(0, 214, 760, 24, '#e7bd9c');
-    s += fabriek(60, BABY, f, '#ffd9a8') + fabriek(480, FOUT, 1 - f, '#e6b5de');
-    // de rem: een hendel met een blok tegen de babyfabriek
-    const dicht = f < 0.4 && !geknipt;
-    s += geknipt ? pad('M300 210l34 -30', 'none', 16, '#5f7486') + pad('M360 156l28 -62', 'none', 16, '#5f7486') + rond(392, 84, 17, '#e0342b') + pad('M334 192l20 -44M326 160l36 16', 'none', 5, INKT)
-      : pad(dicht ? 'M352 210L262 176' : 'M352 210L372 96', 'none', 16, '#5f7486') + (dicht ? vak(222, 150, 38, 52, '#e0342b', 6) : rond(374, 88, 17, '#e0342b'));
-    s += rond(352, 210, 13, '#5f7486');
+    let s = vak(0, 0, 760, 420, '#ffe6d3');
+    // een stuk chromosoom 11: kralen met daarop de twee genen
+    const y0 = 116, q0 = toeval(9);
+    s += vak(150, y0 - 32, 190, 64, geknipt || f > 0.3 ? BABY : '#ffd9bb', 20) + vak(500, y0 - 32, 190, 64, FOUT, 20) + pad(`M0 ${y0}H760`, 'none', 4);
+    s += reeks(34, i => rond(12 + i * 22.4, y0, 9, KRAAL['ACGT'[Math.floor(q0() * 4)]]));
+    // de rem zit vlak voor het foetale gen, of is er na de behandeling niet meer
+    s += geknipt ? `<ellipse cx="116" cy="${y0}" rx="34" ry="40" fill="none" stroke="#c22a2a" stroke-width="4" stroke-dasharray="7 8"/>`
+      : `<ellipse cx="${f < 0.4 ? 116 : 60}" cy="${f < 0.4 ? y0 : 44}" rx="34" ry="${f < 0.4 ? 40 : 30}" fill="#e0342b"/>`;
+    s += afschrift(210, 60, f, '#d9641a') + afschrift(560, -40, 1 - f, FOUT);
     // wat eruit komt valt in de cel
-    s += pad('M140 238q0 40 120 52M560 238q0 40 -60 52', 'none', 10, '#fff6ee');
     s += `<ellipse cx="380" cy="330" rx="252" ry="80" fill="#ec5f5f"/><ellipse cx="380" cy="330" rx="230" ry="66" fill="#fbd8d5"/>`;
     const q = toeval(5), n = 44, stil = Math.round(n * f);
     const plekken = Array.from({ length: n }, (_, i) => { const a = i * 2.39996, r = Math.sqrt((i + 0.5) / n); return [380 + Math.cos(a) * r * 208, 330 + Math.sin(a) * r * 54, q()]; });
     const volg = plekken.map((p, i) => [p[2], i]).sort((a, b) => a[0] - b[0]).map(p => p[1]), babys = new Set(volg.slice(0, stil));
-    // zonder genoeg babysoort rijgen de foute bollen zich aaneen tot draden
+    // zonder genoeg foetaal hemoglobine rijgt hemoglobine S zich aaneen tot vezels
     if (f < 0.3) s += reeks(4, k => pad(`M${190 + k * 14} ${300 + k * 20}q190 -26 ${370 - k * 26} 0`, 'none', 13, FOUT));
     s += plekken.map(([x, y], i) => rond(x, y, 11, babys.has(i) ? BABY : FOUT) + rond(x - 3, y - 3, 3.4, '#ffffff99')).join('');
-    [[1, 40, 60, 100, 110], [2, 330, 40, geknipt ? 344 : dicht ? 244 : 366, geknipt ? 160 : dicht ? 172 : 130], [3, 462, 60, 520, 110], [4, 92, 356, 186, 330]].forEach(([c, x, y, a, b]) => {
+    const los = f >= 0.4 && !geknipt;
+    [[1, 268, 34, 268, 90], [2, los ? 122 : 60, los ? 40 : 34, los ? 80 : 108, los ? 44 : 84], [3, 540, 34, 590, 90], [4, 60, 372, 186, 340]].forEach(([c, x, y, a, b]) => {
       s += bordje({ x: x + (smal ? 8 : 0), y, n: c, naam: smal ? '' : DELEN[c][0], naar: [a, b], maat, aan: c === plek });
     });
     svg.innerHTML = s;
     $('bloed').innerHTML = vak(0, 0, 760, 74, '#ff9f92') + vak(0, 10, 760, 54, '#fff0e6') + reeks(19, i => { const z = toeval(i + 2)(), krom = z > (f - 0.12) * 2.6 + 0.12; return bloedcel(28 + i * 39, 30 + (i % 3) * 7, 15, krom, krom ? z * 300 : 0); });
     $('fabriek-tekst').textContent = geknipt
-      ? (m < 4 ? 'De rem is weg. Bij zo’n jonge baby maakt dat nog niets uit, want de babyfabriek draait toch al.' : 'De babyfabriek draait weer. De verkeerde letter zit er nog steeds, maar de cellen blijven bijna allemaal rond.')
-      : f > 0.4 ? 'De babyfabriek doet het meeste werk. Het kind heeft sikkelcelziekte, maar merkt er nog weinig van.'
-        : f > 0.2 ? 'De rem gaat erop en de foute fabriek neemt het over. De eerste cellen trekken krom.' : 'De rem zit vast. Bijna alles komt nu uit de foute fabriek, en veel cellen trekken krom.';
-    $('knip-rem').textContent = geknipt ? 'Zet de rem terug' : 'Knip de rem door';
+      ? (m < 4 ? 'De rem is weg. Op deze leeftijd maakt dat nog niets uit, want het foetale gen staat al aan.' : 'Het foetale gen levert ongeveer 44 procent van het hemoglobine. De mutatie zit er nog, maar bijna alle cellen blijven rond.')
+      : f > 0.4 ? 'Het foetale gen levert een groot deel van het hemoglobine. Het kind heeft sikkelcelziekte, maar nog weinig klachten.'
+        : f > 0.2 ? 'De rem komt op het foetale gen en het volwassen gen neemt het over. De eerste cellen worden krom.' : 'Bijna al het hemoglobine komt nu van het volwassen gen, met de mutatie. Veel cellen worden krom.';
+    $('knip-rem').textContent = geknipt ? 'Zet de rem terug' : 'Schakel de rem uit';
     $('fabriek-deel').innerHTML = `<b>${DELEN[plek][0]}.</b> ${DELEN[plek][1]}`;
     [...$('fabriek-lijst').children].forEach((k, i) => k.setAttribute('aria-pressed', i + 1 === plek));
   }
@@ -60,10 +58,10 @@
 
   /* ---- 4b. de reis van de stamcellen ---- */
   const REIS = [
-    ['Eruit', 'Diep in je botten, in het merg, zitten stamcellen. Daar komen al je bloedcellen vandaan. Een medicijn lokt ze naar het bloed, en daar worden ze uit gefilterd.'],
-    ['Knippen', 'In een laboratorium knipt de schaar bij de cellen de rem door. Het gebeurt dus buiten het lichaam, en er kan daarna worden nagekeken wat er is geknipt.'],
-    ['Plaatsmaken', 'Een zware chemokuur ruimt de oude stamcellen op. Dit is het gevaarlijkste en vervelendste deel. De meeste bijwerkingen komen hiervan.'],
-    ['Terug', 'De aangepaste cellen gaan via een infuus terug en zoeken zelf hun plek in het merg. Vanaf dan maken ze nieuw bloed, met de babyfabriek aan.']
+    ['Verzamelen', 'In het beenmerg zitten stamcellen, waaruit al je bloedcellen ontstaan. Een medicijn brengt ze in het bloed, en daar worden ze uit gefilterd.'],
+    ['Bewerken', 'In een laboratorium schakelt Cas9 de rem uit. Dat gebeurt buiten het lichaam, zodat de cellen kunnen worden gecontroleerd voordat ze teruggaan.'],
+    ['Plaatsmaken', 'Chemotherapie met busulfan verwijdert de oude stamcellen uit het merg. Dit is het zwaarste deel. De meeste bijwerkingen komen hiervan, en het kan onvruchtbaar maken.'],
+    ['Terug', 'De bewerkte cellen gaan via een infuus terug en nestelen zich in het merg. Van daaruit maken ze nieuw bloed, met het foetale gen aan.']
   ];
   let halte = 0;
   // een doorgezaagd dijbeen met het merg zichtbaar
@@ -86,13 +84,13 @@
   $('reis-lijst').innerHTML = REIS.map((r, i) => `<button type="button" data-cijfer="${i + 1}"><b>${i + 1}</b>${r[0]}</button>`).join('');
   [$('reis'), $('reis-lijst')].forEach(el => el.addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) { halte = Number(g.dataset.cijfer) - 1; tekenReis(); } }));
 
-  $('uitslag').innerHTML = reeks(29, i => { const x = 18 + (i % 15) * 36, y = 20 + Math.floor(i / 15) * 38; return bloedcel(x, y, 14, i === 28, 0); });
+  $('uitslag').innerHTML = reeks(30, i => { const x = 18 + (i % 15) * 36, y = 20 + Math.floor(i / 15) * 38; return bloedcel(x, y, 14, i === 29, 0); });
 
   /* ---- 5. wie erft de verandering ---- */
   const CEL = {
-    lever: { eigen: 'lever', kop: 'Alleen deze ene persoon', tekst: 'Dit gebeurde in 2025 bij KJ, een baby in Philadelphia. Door een zeldzame fout kon zijn lever een giftige stof niet afbreken. Artsen maakten binnen een half jaar een middel voor hem alleen: een gum en potlood voor zijn lettervolgorde, ingepakt in vetbolletjes die naar de lever gaan. Een jaar later liep en praatte hij. Genezen is hij niet, maar hij kan meer eiwit eten en heeft minder medicijnen nodig. Zijn kinderen erven de aanpassing niet.' },
-    bloed: { eigen: 'bloed', kop: 'Alleen deze ene persoon', tekst: 'Dit is de behandeling van sikkelcelziekte. De aanpassing zit in de stamcellen in het merg en in al het bloed dat daaruit komt. In eicellen of zaadcellen zit ze niet. De verkeerde letter kan dus nog steeds naar de kinderen gaan.' },
-    embryo: { eigen: 'alles', kop: 'Deze persoon, en misschien iedereen erna', tekst: 'Uit een embryo van één cel groeit een heel mens. De aanpassing komt dus overal, ook in de eicellen of zaadcellen. Elk kind heeft daarna een halve kans. In 2018 maakte de Chinese onderzoeker He Jiankui zo een tweeling, bedoeld om ze tegen hiv te beschermen. De aanpassing werkte niet zoals bedoeld en hij kreeg drie jaar cel. In Nederland is het verboden om het DNA van een embryo aan te passen voor een zwangerschap.' }
+    lever: { eigen: 'lever', kop: 'Alleen deze ene persoon', tekst: 'In 2025 werd KJ behandeld, een baby in Philadelphia. Door een zeldzame mutatie kon zijn lever het giftige ammoniak niet omzetten. Artsen ontwikkelden binnen een half jaar een middel voor hem alleen: een base editor, die één letter omzet, verpakt in vetdeeltjes die naar de lever gaan. Een jaar later liep en praatte hij. Hij is niet genezen, maar verdraagt meer eiwit en heeft minder medicijnen nodig. Eventuele kinderen erven de verandering naar verwachting niet.' },
+    bloed: { eigen: 'bloed', kop: 'Alleen deze ene persoon', tekst: 'Dit is de behandeling van sikkelcelziekte. De verandering zit in de stamcellen in het merg en in het bloed dat daaruit ontstaat, niet in eicellen of zaadcellen. De sikkelmutatie zelf kan dus nog steeds worden doorgegeven.' },
+    embryo: { eigen: 'alles', kop: 'Deze persoon, en misschien iedereen erna', tekst: 'Alle cellen van het lichaam komen voort uit het embryo, ook de eicellen of zaadcellen. Is één van de twee kopieën veranderd, dan heeft elk kind een kans van 50 procent om die te erven. In 2018 werd in China een tweeling geboren uit embryo’s die de onderzoeker He Jiankui had bewerkt, met als doel bescherming tegen hiv. De beoogde verandering werd niet bereikt en hij kreeg drie jaar celstraf. In Nederland is dit verboden zodra er een zwangerschap uit volgt.' }
   };
   let cel = 'lever', erft = [];
   const loot = () => { const k = [0, 1, 2].map(() => Math.random() < 0.5); erft = [k, k.flatMap(v => [v && Math.random() < 0.5, v && Math.random() < 0.5])]; };
@@ -114,7 +112,7 @@
     svg.setAttribute('viewBox', `0 0 ${b} 400`); svg.innerHTML = s;
     const n = wie.filter(Boolean).length, o = klein.filter(Boolean).length;
     $('erf-kop').textContent = CEL[cel].kop; $('erf-verhaal').textContent = CEL[cel].tekst;
-    $('erf-tekst').textContent = alles ? `Deze keer: ${n} van de 3 kinderen en ${o} van de 6 kleinkinderen dragen de aanpassing mee.` : 'Kinderen en kleinkinderen: geen van allen.';
+    $('erf-tekst').textContent = alles ? `In deze trekking dragen ${n} van de 3 kinderen en ${o} van de 6 kleinkinderen de verandering.` : 'Kinderen en kleinkinderen erven niets van de behandeling.';
     $('erf-weer').hidden = !alles;
     document.querySelectorAll('#cellen button').forEach(k => k.setAttribute('aria-pressed', k.dataset.cel === cel));
   }

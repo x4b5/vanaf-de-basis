@@ -55,7 +55,7 @@ form { display: grid; } form button { justify-self: start; margin-top: 8px; }
 #jaren text { paint-order: stroke; stroke: var(--papier); stroke-width: 5px; }
 #oordeel { font-weight: 700; min-height: 1.5em; }
 
-/* het spel: acht blokken van drie uur */
+/* het laadschema: acht blokken van drie uur */
 .spel { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background: var(--papier); }
 .spel .dagen { margin: 0; }
 #spelbord { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
@@ -75,7 +75,7 @@ form { display: grid; } form button { justify-self: start; margin-top: 8px; }
 /* boven: het huis over de volle breedte, daaronder het etmaal als lint */
 .kop { padding-top: 18px; padding-bottom: 24px; }
 .boven { display: grid; grid-template-columns: 1fr auto; gap: 6px 32px; align-items: end; padding-bottom: 16px; }
-.boven .terug { grid-column: 1 / -1; } h1 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+.boven .leeswijzer { grid-column: 1 / -1; margin-top: 4px; } .boven .terug { grid-column: 1 / -1; } h1 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
 .dagen { display: flex; flex-wrap: wrap; gap: 8px; }
 .kop button { background: var(--papier); } .kop button[aria-pressed=true] { background: var(--inkt); color: var(--papier); }
 .toneel { position: relative; scroll-margin-top: 8px; } #huis { height: clamp(340px, 52vh, 520px); }
@@ -95,6 +95,7 @@ form { display: grid; } form button { justify-self: start; margin-top: 8px; }
 .moment > header { grid-column: 1 / -1; } .moment h2 { margin-top: 2px; max-width: 24em; } .moment h2:focus { outline: 0; }
 .tijd { font-weight: 600; } .nu { margin-top: 10px; font-size: 1.1875rem; max-width: 40em; }
 .tekst > * + *, .doen > * + * { margin-top: 14px; } .doen > h3 { margin-top: 36px; } .doen > h3:first-child { margin-top: 0; }
+.verdieping { grid-column: 1 / -1; } .drie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
 .breed.moment { grid-template-columns: minmax(0, 1fr); } .breed .tekst { max-width: 46rem; } .breed .doen > p, .breed .doen > ul { max-width: 46rem; }
 .uitkomst { min-height: 3.2em; font-weight: 700; }
 .foto.staand img { max-height: 460px; object-fit: cover; object-position: 50% 60%; }
@@ -106,9 +107,9 @@ form { display: grid; } form button { justify-self: start; margin-top: 8px; }
 .direct { background: #f5a800; } .erin { background: var(--accu); } .weg { background: #9db4be; }
 .vlek { width: 26px; height: 16px; border-radius: 4px; }
 
-.zinnen { display: grid; gap: 10px; } .zinnen button { padding: 12px 16px; text-align: left; border-radius: 14px 14px 14px 2px; background: #fff; color: var(--ti); border-color: transparent; }
-.zinnen .gehad { background: color-mix(in srgb, var(--fel) 35%, #fff); } .zinnen [aria-pressed=true] { background: var(--fel); border-color: var(--ti); color: var(--ti); }
-.antwoord { min-height: 15em; padding: 24px; border-radius: 16px 16px 2px 16px; background: var(--papier); } .antwoord h3 { margin: 8px 0; font-size: 1.5rem; }
+.zinnen { display: grid; gap: 10px; } .zinnen button { padding: 12px 16px; text-align: left; border-radius: 12px; background: #fff; color: var(--ti); border-color: transparent; }
+.zinnen [aria-pressed=true] { background: var(--fel); border-color: var(--ti); color: var(--ti); }
+.antwoord { min-height: 15em; padding: 24px; border-radius: 16px; background: var(--papier); } .antwoord h3 { margin: 8px 0; font-size: 1.5rem; }
 
 #lab { grid-template-columns: 1fr 1fr; gap: 0 48px; } #lab > div { display: block; }
 .breed .uitslag { max-width: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; } .uitslag .groot { grid-column: 1 / -1; }
@@ -122,7 +123,7 @@ footer { margin-top: 48px; }
   .moment, .boven, .kolommen { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
-  .kop .dagen { display: grid; grid-template-columns: 1fr 1fr; } .kop .dagen button { padding-inline: 6px; }
+  .drie { grid-template-columns: 1fr; } .kop .dagen { display: grid; grid-template-columns: 1fr 1fr; } .kop .dagen button { padding-inline: 6px; }
   #huis { height: 71.8vw; } #dag { height: 96px; border-radius: 0; margin-inline: calc(var(--rand) * -1); width: calc(100% + 2 * var(--rand)); }
   .klok { top: auto; bottom: 8px; right: 10px; display: none; }
   .momenten { height: auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .momenten button { position: static; width: auto; font-size: .9375rem; }

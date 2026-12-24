@@ -11,11 +11,12 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=4" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
     <a class="overslaan" href="#inhoud">Naar de inhoud</a>
@@ -55,7 +56,11 @@
       </section>
       <div class="opening">
         <h1>Je bank belt</h1>
-        <p class="lede">Of niet? Jij zit thuis en beslist wat er gebeurt. Het verhaal is verzonnen, de trucs zijn echt.</p>
+        <p class="lede">Volg een oplichting van minuut tot minuut en beslis zelf wat er gebeurt. Het gesprek is verzonnen. De technieken komen uit echte zaken.</p>
+        <div class="leeswijzer">
+          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
+        </div>
       </div>
       <div class="spel" id="spel">
         <figure class="huis plaat"><svg id="thuis" viewBox="0 0 460 430" role="img" aria-label="Jouw huis, opengewerkt. Je ziet je geld, je laptop, je pas en op zolder je e-mail. Wat Mark in handen krijgt, wordt rood."></svg><figcaption>Bij jou thuis</figcaption></figure>
@@ -75,14 +80,14 @@
           <ul id="avond" class="avond"></ul>
         </div>
         <div class="klaarzetten">
-          <h2>Zet er een slot bij en laat Mark nog eens bellen</h2>
-          <label><input type="checkbox" data-bij="mail"> <span><b>Een tweede slot op je e-mail</b> Mark heeft dan niet genoeg aan de code. <a href="een-avond.html">Zo doe je dat</a></span></label>
+          <h2>Verander de uitgangssituatie</h2>
+          <label><input type="checkbox" data-bij="mail"> <span><b>Een tweede slot op je e-mail</b> De code alleen is dan niet genoeg. <a href="een-avond.html">Zo doe je dat</a></span></label>
           <label><input type="checkbox" data-bij="limiet"> <span><b>Een daglimiet van € 1.000</b> Meer kun je op één dag niet overmaken. Verhogen kost tijd: <a href="https://www.abnamro.nl/nl/prive/abnamro/veilig-bankieren/fraude-voorkomen/hulpmiddelen.html">bij ABN AMRO vier uur</a>. Je stelt dit in je bankapp in.</span></label>
-          <label><input type="checkbox" data-bij="briefje"> <span><b>Een briefje bij de telefoon</b> “Haast? Hang op. Bel zelf.” Je ziet dan ook welke truc Mark gebruikt.</span></label>
-          <button type="button" class="knop" id="opnieuw">Laat de telefoon weer gaan</button>
+          <label><input type="checkbox" data-bij="briefje"> <span><b>Een briefje bij de telefoon</b> “Haast? Hang op. Bel zelf.” Je ziet dan ook welke techniek de beller gebruikt.</span></label>
+          <button type="button" class="knop" id="opnieuw">Begin het gesprek opnieuw</button>
         </div>
       </section>
-      <nav id="spoor" class="spoor" aria-label="Terug naar een eerdere keuze" hidden><p>Spijt? Tik op de keuze die je anders wilt maken.</p><ol id="spoor-lijst"></ol></nav>
+      <nav id="spoor" class="spoor" aria-label="Terug naar een eerdere keuze" hidden><p>Tik op een eerdere keuze om vanaf daar anders te kiezen.</p><ol id="spoor-lijst"></ol></nav>
     </header>
     <main id="inhoud" class="vol">
       <section class="eerst">
@@ -91,10 +96,9 @@
           <svg viewBox="0 0 440 96" role="img" aria-label="Tien mensen, één is aangewezen."><g transform="translate(22 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#d7372a" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#d7372a"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="#d7372a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="#d7372a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="#d7372a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(66 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(110 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#8d5a3b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#1f1a19"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(154 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#efb68c" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#d9a13b"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(198 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(242 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(286 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#8d5a3b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#1f1a19"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(330 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#efb68c" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#d9a13b"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(374 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#f6c9a4" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#7a4a2c"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(418 94) scale(1.2)"><path d="M-9 0V-24H-1V0ZM1 0V-24H9V0Z" fill="#35506b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M-13 -24L-12 -48Q-11 -56 0 -56T12 -48L13 -24Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 -53Q11 -53 11 -48L12 -25H7Z" fill="#2b80c6"/><path d="M-12 -46l-5 20M12 -46l5 20" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="-65" r="8.5" fill="#c98a5b" stroke="var(--ti)" stroke-width="1.9"/><path d="M-9 -65Q-9 -75.5 1 -75T9 -63Q4 -70 -9 -65Z" fill="#2d2320"/><path d="M-3 -64h.1M3 -64h.1" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-2.5 -60.5q2.5 2 5 0" fill="none" stroke="var(--ti)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
         </div>
         <div>
-          <h2>De meeste inbrekers bellen gewoon aan</h2>
+          <h2>Oplichting komt vaker voor dan inbraak op een computer</h2>
           <p>
-            Van de Nederlanders vanaf 15 jaar werd in 2025 ongeveer 10 procent online opgelicht. Gehackt worden gebeurde minder vaak: 6 op de 100. Je hoeft dus geen computerkenner
-            te worden. Je moet vooral de trucs kennen en een paar deuren dichtdoen.
+            Van de Nederlanders vanaf 15 jaar werd in 2025 ongeveer 10 procent online opgelicht. Gehackt worden gebeurde minder vaak: 6 op de 100. De grootste winst zit dus niet in ingewikkelde techniek, maar in het herkennen van een paar vaste patronen en in een handvol instellingen.
           </p>
           <p>De Fraudehelpdesk kreeg in de eerste helft van 2026 ruim 53.000 meldingen, met bijna 50 miljoen euro schade.</p>
           <p class="bij">
@@ -106,10 +110,24 @@
           <p><a class="knop" href="huischeck.html">Welke deuren staan bij jou open?</a></p>
         </div>
       </section>
+<div class="cijferdiep" id="cijfer">      <details class="diep">
+        <summary>Wat meet dat cijfer precies?</summary>
+        <div class="diep-in">
+          <p>Het CBS vroeg in 2025 of mensen in de afgelopen twaalf maanden slachtoffer waren van online criminaliteit. Er zijn 614.840 mensen benaderd, en 205.117 vulden de vragen in. Bij een zuiver toevallige steekproef hoort daar deze marge bij:</p>
+          <div class="formule"><math display="block"><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>96</mn><msqrt><mrow><mfrac><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math><p>p is het gevonden deel, n het aantal deelnemers. In 95 van de 100 van zulke onderzoeken ligt de echte waarde binnen m van p. Bij p = 50% en n = 205.117 geeft dit 0,22 procentpunt, precies wat het CBS zelf opgeeft.</p></div>
+          <div class="model" data-model="steekproef"><p>Een percentage is stevig, een schadebedrag niet</p><div><label for="st-n">Deelnemers <output id="st-n-uit" for="st-n"></output></label><input type="range" id="st-n" min="2.3" max="5.3" step="0.1" value="3" /></div><div><label for="st-claim">Schade die één deelnemer opgeeft (× € 1.000) <output id="st-claim-uit" for="st-claim"></output></label><input type="range" id="st-claim" min="1" max="100" step="1" value="50" /></div><svg viewBox="0 0 640 92" role="img" aria-label="Schaal van nul tot twintig procent met de gemeten 10,3 procent en de marge eromheen."></svg><p class="antwoord" aria-live="polite"></p></div>
+          <p>De rode streep is de gemeten 10,3%, de blauwe balk de marge. Bij een klein onderzoek wordt één hoge opgave opgeblazen tot een landelijk miljoenenbedrag. Dinei Florêncio en Cormac Herley rekenden dat na voor Amerikaanse onderzoeken en vonden schattingen die op een paar antwoorden steunden. Wantrouw daarom totaalbedragen meer dan percentages.</p>
+          <p>Er blijven fouten over die geen formule ziet. Twee op de drie benaderde mensen deden niet mee, en wie niet weet dat hij is gehackt, vult niets in.</p>
+          <div class="tabel "><table><thead><tr><th scope="col">Slachtoffer in 12 maanden</th><th scope="col">2021</th><th scope="col">2023</th><th scope="col">2025</th></tr></thead><tbody><tr><th scope="row">Online oplichting en fraude</th><td>9,7%</td><td>9,3%</td><td>10,3%</td></tr><tr><th scope="row">Waarvan aankoopfraude</th><td>6,9%</td><td>6,9%</td><td>7,9%</td></tr><tr><th scope="row">Hacken</th><td>6,9%</td><td>5,5%</td><td>5,5%</td></tr><tr><th scope="row">Alle online criminaliteit</th><td>16,9%</td><td>15,6%</td><td>16,8%</td></tr></tbody></table></div>
+          <p>Aankoopfraude is dus de grootste groep: iets gekocht en nooit gekregen. Een nepbankmedewerker komt veel minder vaak voor, maar kost per slachtoffer veel meer.</p>
+          <p>Bronnen: <a href="https://www.cbs.nl/nl-nl/longread/rapportages/2026/veiligheidsmonitor-2025/onderzoeksbeschrijving">CBS, onderzoeksbeschrijving Veiligheidsmonitor 2025</a>, <a href="https://www.cbs.nl/nl-nl/longread/rapportages/2026/veiligheidsmonitor-2025/6-online-criminaliteit">CBS, Veiligheidsmonitor 2025, hoofdstuk 6</a> en <a href="https://microsoft.com/en-us/research/wp-content/uploads/2016/02/SexLiesandCybercrimeSurveys.pdf">Florêncio en Herley, Sex, Lies and Cyber-crime Surveys (2011)</a>.</p>
+        </div>
+      </details>
+</div>
       <section class="toneel" id="fort" data-fort aria-labelledby="fort-kop">
         <div class="toneel-kop">
-          <h2 id="fort-kop">Mark is niet de enige die aan je deur voelt</h2>
-          <p>Elke app, elk account en elk apparaat is een deur in je digitale huis. Bouw er een fort van. Je hebt één avond: genoeg voor <b>vijf</b> onderdelen. Drie staan er al, maar misschien niet de slimste. Tik ze aan in de tekening of in de lijst, en stuur dan acht inbrekers langs. Mislukt? Bouw om en probeer het opnieuw.</p>
+          <h2 id="fort-kop">Verdediging in lagen</h2>
+          <p>Geen maatregel houdt alles tegen. Daarom combineer je er een paar die elk iets anders afdekken. Vakmensen noemen dat <i lang="en">defence in depth</i>. Stel dat je tijd hebt voor <b>vijf</b> van de tien. Kies ze in de tekening of in de lijst en test ze tegen acht veelvoorkomende aanvallen.</p>
         </div>
         <figure class="plaat doorsnede">
           <svg viewBox="-30 0 810 592" role="group" aria-label="Een opengewerkt fort, van opzij gezien. Tien onderdelen kun je aan- en uitzetten.">
@@ -185,7 +203,7 @@
           </div>
           <div>
             <p class="lab-knoppen">
-              <button type="button" class="knop" data-aanval>Laat de inbrekers komen</button> <button type="button" class="knop licht" data-opnieuw>Begin opnieuw</button>
+              <button type="button" class="knop" data-aanval>Test tegen acht aanvallen</button> <button type="button" class="knop licht" data-opnieuw>Begin opnieuw</button>
             </p>
             <ol class="aanvallen" data-aanvallen aria-live="polite"></ol>
             <p class="uitkomst" data-uit aria-live="polite"></p>
@@ -195,7 +213,7 @@
 
       <section class="echt-fort" data-echtfort aria-labelledby="echt-titel">
         <div class="echt-tekst">
-          <h2 id="echt-titel">Zo ziet een echt fort eruit</h2>
+          <h2 id="echt-titel">Hetzelfde principe in steen</h2>
           <p>Dit is Slot Loevestein in Gelderland. Ook dit fort leunt niet op één muur. Elke laag houdt iets anders tegen, en wie langs de ene komt, staat voor de volgende.</p>
         </div>
         <figure>
@@ -222,31 +240,31 @@
       <div id="alles">
 <section class="tegelgroep" id="trucs">
         <h2>Toen de telefoon ging</h2>
-        <p>Hoe Mark en zijn collega’s werken, en waarom iedereen erin kan trappen.</p>
+        <p>Hoe oplichters werken, en waarom iedereen erin kan meegaan.</p>
         <ul class="tegels">
           <li>
             <a href="oplichting.html"
-              ><span class="beeld"><img src="foto/ouder-met-telefoon.jpg" alt="" loading="lazy" /></span><b>De inbrekers van nu</b
-              ><span>Nepberichten uit elkaar gehaald, babbeltrucs, datalekken en gekaapte nummers.</span></a
+              ><span class="beeld"><img src="foto/ouder-met-telefoon.jpg" alt="" loading="lazy" /></span><b>Hoe oplichting werkt</b
+              ><span>Nepberichten ontleed, telefoonoplichting, datalekken en gekaapte nummers.</span></a
             >
           </li>
           <li>
             <a href="inbraakspel.html"
-              ><span class="beeld"><img src="foto/telefoon-in-hand.jpg" alt="" loading="lazy" /></span><b>Het inbraakspel</b
-              ><span>Speel de oplichter en probeer geld los te krijgen bij Ria.</span></a
+              ><span class="beeld"><img src="foto/telefoon-in-hand.jpg" alt="" loading="lazy" /></span><b>Een oplichting van binnenuit</b
+              ><span>Een “hoi mam”-gesprek vanaf de kant van de dader.</span></a
             >
           </li>
           <li>
             <a href="morgen.html"
-              ><span class="beeld"><img src="foto/kwantumcomputer.jpg" alt="" loading="lazy" /></span><b>De inbrekers van morgen</b
-              ><span>Nagemaakte stemmen, en computers die oude sloten openen.</span></a
+              ><span class="beeld"><img src="foto/kwantumcomputer.jpg" alt="" loading="lazy" /></span><b>AI, nepstemmen en quantumcomputers</b
+              ><span>Nagemaakte stemmen, chatbots en computers die versleuteling breken.</span></a
             >
           </li>
           <li>
             <a href="waarom-saai.html"
               ><span class="beeld"
                 ><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M-20 -40H220V101H-20Z" fill="#ffe9c2"/><path d="M-20 100H220V160H-20Z" fill="#c99a68"/><path d="M-20 100H220" fill="none" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="15" y="34" width="30" height="66" fill="#3dbf88" stroke="var(--ti)" stroke-width="1.7"/><rect x="19" y="39" width="22" height="22.4" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="19" y="67" width="22" height="23.8" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="39" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="58" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="61" y="34" width="30" height="66" fill="#44626d" stroke="var(--ti)" stroke-width="1.7"/><path d="M61 100V34L79.6 43.6V109.6Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.2 68.7V41.9L75.4 47.9V72.9Z" fill="#ffb3a8"/><rect x="104" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="107" y="34" width="30" height="66" fill="#57b1f2" stroke="var(--ti)" stroke-width="1.7"/><rect x="111" y="39" width="22" height="22.4" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="111" y="67" width="22" height="23.8" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="131" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="150" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="153" y="34" width="30" height="66" fill="#a78bea" stroke="var(--ti)" stroke-width="1.7"/><rect x="157" y="39" width="22" height="22.4" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="157" y="67" width="22" height="23.8" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="177" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/></svg></span
-              ><b>Waarom dit saai voelt</b><span>De helft van Nederland maakt zich geen zorgen. Zie met twaalf deuren waarom.</span></a
+              ><b>Waarom beveiliging blijft liggen</b><span>Drie oorzaken, hoe ze zijn onderzocht en wat eraan te doen is.</span></a
             >
           </li>
         </ul>
@@ -288,22 +306,22 @@
           </li>
           <li>
             <a href="inloggen.html"
-              ><span class="beeld"><img src="foto/oud-hangslot.jpg" alt="" loading="lazy" /></span><b>Van geheim woord naar zegelring</b
-              ><span>De ladder: acht manieren om in te loggen, en wie er op elke trede nog bij kan.</span></a
+              ><span class="beeld"><img src="foto/oud-hangslot.jpg" alt="" loading="lazy" /></span><b>Inloggen, van wachtwoord tot passkey</b
+              ><span>Acht manieren om in te loggen, en welke aanval bij elk nog werkt.</span></a
             >
           </li>
           <li>
             <a href="wie-bewaart-je-sleutel.html"
               ><span class="beeld"
                 ><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M18 22l15.4 -9.9h96l-15.4 9.9Z" fill="#cfdce1" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M114 22l15.4 -9.9v84l-15.4 9.9Z" fill="#9db4bd" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="22" width="96" height="84" fill="#e6eef1" stroke="var(--ti)" stroke-width="2"/><path d="M26 30H106V98H26Z" fill="#0f6d7b" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 30H106V36H26Z" fill="#0a525e"/><path d="M26 53H106M26 76H106" fill="none" stroke="var(--ti)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(36 43) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#ffc23d"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(70 43) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ff7564" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ff7564" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#ff7564"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(36 66) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#57b1f2" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#57b1f2" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#57b1f2"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(70 66) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#3dbf88" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#3dbf88" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#3dbf88"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(52 89) scale(0.56)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#a78bea" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#a78bea" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#a78bea"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M114 22L170 34V112L114 106Z" fill="#e6eef1" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M170 34l6 -3v76l-6 5Z" fill="#9db4bd" stroke="var(--ti)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M122 32L162 40V104L122 99Z" fill="#cfdce1" stroke="var(--ti)" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="142" cy="70" r="14" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><circle cx="142" cy="70" r="5" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/><path d="M142 50V90M122 70H162" fill="none" stroke="var(--ti)" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 106v6M106 106v6" fill="none" stroke="var(--ti)" stroke-width="5.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span
-              ><b>Bij wie liggen je sleutels veilig?</b><span>De kluis in je telefoon, een boekje of een aparte app: wat is goed genoeg?</span></a
+              ><b>Wie bewaart je wachtwoorden?</b><span>De kluis in je telefoon, een boekje of een aparte app: wat is goed genoeg?</span></a
             >
           </li>
         </ul>
       </section>
 <section class="tegelgroep" id="sloten">
         <h2>De sloten erop</h2>
-        <p>Pak je telefoon erbij. Na elke pagina is je huis een stukje dichter.</p>
+        <p>Pak je telefoon erbij. Elke pagina is een afgeronde klus.</p>
         <ul class="tegels">
           <li>
             <a href="aan-de-slag.html"
@@ -356,15 +374,15 @@
           </li>
           <li>
             <a href="storm.html"
-              ><span class="beeld"><img src="foto/netwerkkern.jpg" alt="" loading="lazy" /></span><b>De storm om het huis</b
-              ><span>Staten, hackers en oorlog op afstand, en wat dat met jouw voordeur te maken heeft.</span></a
+              ><span class="beeld"><img src="foto/netwerkkern.jpg" alt="" loading="lazy" /></span><b>Aanvallen door staten</b
+              ><span>Wat landen digitaal doen, en wat je daar thuis van merkt.</span></a
             >
           </li>
         </ul>
       </section>
 <section class="tegelgroep" id="naslag">
         <h2>Opzoeken</h2>
-        <p>Voor als je een woord niet kent of iets niet gelooft.</p>
+        <p>Vaktermen, bronnen en vakliteratuur.</p>
         <ul class="tegels">
           <li>
             <a href="woordenboek.html"
@@ -414,7 +432,7 @@
               <a href="https://stocksnap.io/photo/iphone-smartphone-ODN23L0AC9">Adrianna Calvo</a>, CC0.
             </li>
             <li>
-              Ingenieurs werken in een donkere zaal aan een kwantumcomputer: een hoge, goudkleurige cilinder achter glas. Foto:
+              Ingenieurs werken in een donkere zaal aan een quantumcomputer: een hoge, goudkleurige cilinder achter glas. Foto:
               <a href="https://commons.wikimedia.org/wiki/File:IBM_Q_System_One_(Fraunhofer)_installation.jpg">IBM Research</a>,
               <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
             </li>
@@ -461,8 +479,10 @@
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
     <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=4"></script>
-    <script src="verhaal.js?v=1"></script>
-    <script src="proeven.js?v=3"></script>
+    <script src="onderdelen.js?v=5"></script>
+    <script src="verhaal.js?v=2"></script>
+    <script src="proeven.js?v=4"></script>
+    <script src="diepte.js?v=1" defer></script>
+    <script src="verdieping.js?v=1" defer></script>
   </body>
 </html>

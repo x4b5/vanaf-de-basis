@@ -8,11 +8,12 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=4" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
     <a class="overslaan" href="#inhoud">Naar de inhoud</a>
@@ -23,8 +24,12 @@
         </nav>
         <h1>Onderhoud en opruimen</h1>
         <p class="lede">
-          Een slot dat vorig jaar goed was, kan nu een scheur hebben. En een oude telefoon in een la weet nog alles over je. Daarom heeft ook een digitaal huis onderhoud nodig.
+          In software worden steeds nieuwe zwakke plekken gevonden, en op een oude telefoon in een la staan je gegevens nog. Deze pagina verdeelt het onderhoud over een maand, een half jaar en een jaar.
         </p>
+        <div class="leeswijzer">
+          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
+        </div>
       </div>
       <figure class="foto">
         <img src="foto/afval.jpg" alt="Oude mobiele telefoons, uit elkaar gehaald op een tafel om te recyclen." />
@@ -842,6 +847,16 @@
           </p>
         </div>
       </details>
+      <details class="diep">
+        <summary>Hoeveel scheelt snel bijwerken? Een rekenmodel</summary>
+        <div class="diep-in">
+          <p>Een reparatie maakt een lek ook bekend: wie de oude en de nieuwe versie vergelijkt, ziet wat er mis was. Vanaf dat moment telt wie het eerst is. Stel dat aanvallers op dag e beginnen, gerekend vanaf de dag van de reparatie, en dat jij elke I dagen bijwerkt. Gemiddeld sta je dan zo lang open:</p>
+          <div class="formule"><math display="block"><mrow><mtext>als&#x000A0;</mtext><mi>e</mi><mo>&#x0003C;</mo><mn>0</mn><mi>:</mi><mspace width="1em" /><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x02212;</mo><mi>e</mi></mrow></math><math display="block"><mrow><mtext>als&#x000A0;</mtext><mn>0</mn><mo>&#x02264;</mo><mi>e</mi><mo>&#x0003C;</mo><mi>I</mi><mi>:</mi><mspace width="1em" /><mi>D</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">&#x00028;</mo><mi>I</mi><mo>&#x02212;</mo><mi>e</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>I</mi></mrow></mfrac></mrow></math><p>D is het gemiddelde aantal dagen dat het lek bij jou open is terwijl er misbruik van wordt gemaakt. Beginnen aanvallers later dan jij bijwerkt, dan is D nul.</p></div>
+          <div class="model" data-model="venster"><p>Kies hoe vaak je bijwerkt</p><div class="keus" role="group" aria-label="Hoe vaak"><button type="button" data-ritme="1" aria-pressed="true">Elke dag, automatisch</button><button type="button" data-ritme="7" aria-pressed="false">Elke week</button><button type="button" data-ritme="30" aria-pressed="false">Elke maand</button><button type="button" data-ritme="182" aria-pressed="false">Twee keer per jaar</button></div><div><label for="on-e">Misbruik begint <output id="on-e-uit" for="on-e"></output></label><input type="range" id="on-e" min="-30" max="60" step="1" value="-7" /></div><svg viewBox="0 0 640 100" role="img" aria-label="Tijdlijn met het moment van de reparatie, het begin van het misbruik en het gemiddelde moment waarop jij bijwerkt."></svg><p class="antwoord" aria-live="polite"></p></div>
+          <p>De schuif begint op −7 dagen. Dat is het gemiddelde dat Mandiant over 2025 schatte: misbruik begon een week vóór er een reparatie was. Tegen die eerste week helpt geen enkele update. Alles daarna heb je zelf in de hand, en daar is automatisch bijwerken ruim dertien keer zo goed als twee keer per jaar.</p>
+          <p>Het gemiddelde geldt voor lekken die echt misbruikt zijn, vooral bij organisaties. De meeste lekken worden nooit gebruikt. Bron: <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026">Mandiant, M-Trends 2026</a>.</p>
+        </div>
+      </details>
       <aside class="verhaalplek" aria-label="Terug naar het telefoontje">
         <p class="citaatje">Mark leest je adres voor van een lijst.</p>
         <p>Hoe minder er van jou rondslingert, hoe korter die lijst.</p>
@@ -857,7 +872,9 @@
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
     <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=4"></script>
-    <script src="proeven.js?v=3"></script>
+    <script src="onderdelen.js?v=5"></script>
+    <script src="proeven.js?v=4"></script>
+    <script src="diepte.js?v=1" defer></script>
+    <script src="verdieping.js?v=1" defer></script>
   </body>
 </html>

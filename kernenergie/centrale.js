@@ -52,15 +52,15 @@
   }
 
   const DELEN = [
-    { naam: 'Splijtstof', bij: [150, 316], naar: [196, 372], tekst: 'Hier zitten de pilletjes, op elkaar gestapeld in lange dunne buizen. In Borssele zijn dat 121 bundels van 205 buizen. Een pilletje blijft er ongeveer vijf jaar in.' },
-    { naam: 'Regelstaven', bij: [150, 150], naar: [196, 186], tekst: 'Ze slikken neutronen op. In Borssele hangen ze boven de kern aan elektromagneten. Valt de stroom uit, dan laten de magneten los en vallen de staven er vanzelf in.' },
-    { naam: 'Water onder druk', bij: [310, 340], naar: [310, 293], tekst: 'Dit water is ruim 300 graden en kookt toch niet, want de druk is 155 keer zo hoog als die van de lucht om je heen. Het blijft in zijn eigen kring en komt nooit buiten het gebouw.' },
-    { naam: 'Stoomgenerator', bij: [470, 210], naar: [444, 230], links: false, tekst: 'Het hete water loopt door dunne buisjes. Eromheen staat ander water, en dat begint te koken. De warmte gaat dus over, maar het water mengt niet.' },
-    { naam: 'Turbine', b: true, bij: [60, 190], naar: [112, 226], tekst: 'De stoom blaast een groot wiel rond. Vanaf hier werkt een kerncentrale precies als een kolencentrale of gascentrale.' },
-    { naam: 'Generator', b: true, bij: [250, 180], naar: [290, 214], tekst: 'Een magneet die ronddraait in spoelen koperdraad, net als de dynamo van een fiets. Hier komt de stroom vandaan.' },
-    { naam: 'Condensor', b: true, bij: [258, 452], naar: [214, 420], tekst: 'Hier koelt de stoom af tot water, zodat hij opnieuw rond kan. Dat koude water komt in Borssele uit de Westerschelde. Van alle warmte wordt maar ongeveer een derde stroom. De rest gaat hier de rivier in.' },
-    { naam: 'Splijtstofbad', bij: [52, 510], naar: [112, 440], tekst: 'Gebruikte splijtstof blijft heet en straalt sterk. Daarom staat hij eerst jaren onder water. Het water koelt, en houdt de straling tegen.' },
-    { naam: 'Dikke wand', bij: [64, 100], naar: [98, 164], tekst: 'Een bol van staal met een koepel van beton eromheen. Gaat er binnen iets mis, dan moet dit de radioactieve stoffen binnenhouden. In Tsjernobyl ontbrak zo\'n gebouw.' }
+    { naam: 'Splijtstof', bij: [150, 316], naar: [196, 372], tekst: 'De tabletten zitten gestapeld in dunne buizen van een zirkoniumlegering. Borssele heeft 121 bundels van 205 buizen. Een tablet blijft ongeveer vijf jaar in de kern.' },
+    { naam: 'Regelstaven', bij: [150, 150], naar: [196, 186], tekst: 'Ze nemen neutronen op. In Borssele hangen ze boven de kern aan elektromagneten. Valt de stroom uit, dan laten de magneten los en vallen de staven er vanzelf in.' },
+    { naam: 'Water onder druk', bij: [310, 340], naar: [310, 293], tekst: 'Dit water is ruim 300 graden, maar kookt niet: de druk is 155 keer die van de buitenlucht. Het blijft in zijn eigen kring en komt nooit buiten het gebouw.' },
+    { naam: 'Stoomgenerator', bij: [470, 210], naar: [444, 230], links: false, tekst: 'Het hete water uit de reactor loopt door duizenden dunne buizen. Daaromheen kookt ander water. De warmte gaat over, maar de twee kringen mengen niet.' },
+    { naam: 'Turbine', b: true, bij: [60, 190], naar: [112, 226], tekst: 'De stoom zet uit en drijft de schoepen aan. Vanaf hier werkt een kerncentrale net als een kolencentrale.' },
+    { naam: 'Generator', b: true, bij: [250, 180], naar: [290, 214], tekst: 'Een draaiende magneet wekt spanning op in koperen spoelen.' },
+    { naam: 'Condensor', b: true, bij: [258, 452], naar: [214, 420], tekst: 'Hier condenseert de stoom tot water en begint de kringloop opnieuw. Borssele koelt met water uit de Westerschelde. Ongeveer een derde van de warmte wordt stroom. De rest gaat met dit water weg.' },
+    { naam: 'Splijtstofbad', bij: [52, 510], naar: [112, 440], tekst: 'Gebruikte splijtstof geeft nog lang warmte en sterke straling af. Hij staat daarom jaren onder water, dat zowel koelt als afschermt.' },
+    { naam: 'Dikke wand', bij: [64, 100], naar: [98, 164], tekst: 'Een stalen bol met een betonnen koepel eromheen. Bij een ongeluk moet dit omhulsel de radioactieve stoffen binnenhouden. In Tsjernobyl ontbrak zo\'n gebouw.' }
   ];
   function toon() {
     bouw();
@@ -84,10 +84,10 @@
     $('stop').textContent = gestopt ? 'Start opnieuw' : 'Noodstop';
     $('na-vak').hidden = !gestopt; $('o-na').textContent = na[0];
     $('c-tekst').textContent = !gestopt
-      ? (!koelt ? 'De pompen staan stil terwijl de reactor draait. Druk op de noodstop. In het echt gebeurt dat vanzelf.' : deel === 0 ? 'Alle staven zitten erin. De kettingreactie is uit.' : 'De centrale draait. Trek de staven omhoog voor meer vermogen, of druk op de noodstop.')
-      : koelt ? `De kettingreactie stopt binnen een paar tellen. Toch maakt de kern ${na[0]} nog ${getal(warmte)} megawatt warmte. Zolang de pompen draaien, is dat geen probleem.`
-      : ['De pompen vallen uit, maar de kern gaat door met verwarmen. Het water begint te koken.', 'Er verdampt meer dan 30.000 liter per uur. Zonder nieuw water komt de kern bloot te liggen.', 'De splijtstof staat droog en wordt zo heet dat hij smelt. Dit gebeurde in 2011 in Fukushima.', 'Ook na een week moet er nog water bij. Daarom heeft een centrale meer dan één reserve.'][Number($('na').value)];
-    $('ketels').textContent = gestopt ? `Dat is de warmte van ${getal(Math.round(warmte / 0.002 / 100) * 100)} waterkokers die tegelijk aanstaan, en je kunt ze niet uitzetten.` : '';
+      ? (!koelt ? 'De pompen staan stil terwijl de reactor draait. In een echte centrale volgt nu automatisch een noodstop.' : deel === 0 ? 'Alle staven zitten erin. De kettingreactie is uit.' : 'De centrale draait. Met de staven regel je het vermogen.')
+      : koelt ? `De kettingreactie stopt binnen enkele seconden. Toch produceert de kern ${na[0]} nog ${getal(warmte)} megawatt warmte. Zolang de pompen draaien, wordt die afgevoerd.`
+      : ['De pompen vallen uit, maar de kern gaat door met verwarmen. Het water begint te koken.', 'Er verdampt meer dan 30.000 liter per uur. Zonder nieuw water komt de kern bloot te liggen.', 'De splijtstof staat droog en smelt. Dit gebeurde in 2011 in Fukushima.', 'Ook na een week is er nog koeling nodig. Daarom is die meervoudig uitgevoerd.'][Number($('na').value)];
+    $('ketels').textContent = gestopt ? `Dat is ${(na[1] * 100).toLocaleString('nl-NL')}% van het volle vermogen.` : '';
     $('deel-tekst').innerHTML = gekozen ? `<b>${DELEN[gekozen - 1].naam}.</b> ${DELEN[gekozen - 1].tekst}` : 'Klik op een cijfer om te zien wat een onderdeel doet.';
     document.querySelectorAll('#deel-lijst button').forEach((k, i) => k.setAttribute('aria-pressed', gekozen === i + 1));
   }
