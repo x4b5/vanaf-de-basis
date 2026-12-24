@@ -237,5 +237,4 @@
   opnieuw(); S.dorp = Array(AANTAL).fill('vrij'); pop = Array(33).fill(4); S.gc = pop;
   kijk(); model(); deel(0); zuur(); kinetiek(); gcNieuw(); werkzaam(); klacht('moe'); zeg('soort-tekst', SPUIT.zwak[0]); $('soort-bij').textContent = SPUIT.zwak[1]; $('soort-diep').textContent = SPUIT.zwak[2]; dorp(); alle('#recept button')[0].click(); maat();
   addEventListener('scroll', kijk, { passive: true }); addEventListener('resize', maat);
-  window.Kiem = { gcNieuw, gcRonde, spoor: () => spoor };
 })();
