@@ -108,8 +108,8 @@ De stand van zaken is van december 2026: verschuift er iets bij ITER, SPARC of d
 De foto's in `kernfusie/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `multiple-sclerose/` staan alle teksten en bronnen in `index.html`. `lichaam.js` tekent het hoofd, de persoon en het venster
-"Kijk mee"; de vijf plekken en hun klachten staan in `PLEKKEN`. `zenuw.js` is de draad met isolatie en `proeven.js` de andere proefjes.
-Verzonnen getallen (de reserve, de donderdag) staan daar bij elkaar en worden op de pagina ook verzonnen genoemd. Laat dat zo.
+"Kijk mee"; de vijf plekken en hun klachten staan in `PLEKKEN`. `zenuw.js` is de draad met isolatie, `steppe.js` de kaart met de herders van de steppe en `proeven.js` de andere proefjes.
+Verzonnen getallen (de reserve, de donderdag, de stippen op de kaart) staan daar bij elkaar en worden op de pagina ook verzonnen genoemd. Laat dat zo.
 De medische feiten zijn van december 2026. Het snelst verouderen de medicijnen, vooral of tolebrutinib in Nederland te krijgen is.
 
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
