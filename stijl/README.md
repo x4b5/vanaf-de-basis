@@ -52,6 +52,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Digitale veiligheid | cyaan met geel | Zilla Slab | Slotenmaker: sloten en sleutels doorgezaagd, metaal in twee tinten, pinnen elk een kleur |
 | Quantumcomputer | abrikoos met paars | Syne | Rimpels in water: ringen en bulten zonder omtrek, oranje is omhoog en paars omlaag |
 | AI en werk | blank hout met turkoois | Fredoka | Blokkendoos: houten poppetjes die hun werk als stapel blokken dragen |
+| DNA aanpassen | oranje met pruim | Fredoka | Kralensnoer: elke letter een kraal met een vaste kleur, cellen als zachte vormen zonder omtrek, paars is veranderd |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
