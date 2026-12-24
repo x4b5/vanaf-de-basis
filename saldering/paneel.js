@@ -7,10 +7,10 @@
   // per laag: bovenkant, rand linksvoor en rand rechtsvoor
   const TINT = [['#bfe6f5', '#8fcbe3', '#74b6d1'], ['#fff0bd', '#f2d88a', '#e5c56b'], ['#e9f1fb', '#b9cbe2', '#9fb5d1'], ['#fff0bd', '#f2d88a', '#e5c56b'], ['#ffffff', '#cbd7dc', '#b2c2c9'], ['#56707f', '#40545e', '#33454d']];
   const LAGEN = [
-    ['Glas', 'Gehard glas. Het laat het licht door en houdt hagel, regen en vogelpoep buiten.'],
+    ['Glas', 'Gehard glas. Het laat het licht door en houdt hagel, regen en vuil buiten.'],
     ['Voorste folie', 'Een doorzichtige plakfolie. Die klemt de cellen vast, zodat ze niet breken als het paneel een beetje buigt.'],
-    ['Zonnecellen', 'Hier gebeurt het. Licht maakt in dunne plakjes silicium elektronen los, en dat is stroom. Geen licht, geen stroom. Daarom doet het paneel ’s avonds niets.'],
-    ['Achterste folie', 'Dezelfde plakfolie, nu aan de achterkant. De cellen zitten ertussen als beleg tussen twee boterhammen.'],
+    ['Zonnecellen', 'Licht maakt in dunne plakken silicium elektronen los. Een ingebouwd elektrisch veld stuurt die één kant op, en dat is stroom. Zonder licht stopt dat proces direct: een paneel slaat niets op.'],
+    ['Achterste folie', 'Dezelfde plakfolie, nu aan de achterkant. De cellen zijn zo aan beide zijden luchtdicht ingesloten.'],
     ['Achterkant', 'Een stevige witte plaat. Die houdt vocht tegen en zorgt dat je de stroom niet kunt aanraken.'],
     ['Aansluitdoos', 'Hier komen de draadjes van alle cellen samen in twee kabels. Die gaan naar de omvormer, die er stroom voor je stopcontact van maakt.']
   ];

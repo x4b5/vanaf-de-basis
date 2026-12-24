@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De thuisbatterij vanaf de basis</title>
-<meta name="description" content="Loop één etmaal mee in een huis met zonnepanelen en een thuisbatterij, van zonsopgang tot de volgende ochtend. Wat doet hij, wat kost hij en verdient hij zich terug?">
+<meta name="description" content="Loop één etmaal mee in een huis met zonnepanelen en een thuisbatterij, van zonsopgang tot de volgende ochtend. Hoe werkt de batterij, wat kost hij en wanneer is hij terugverdiend?">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="thuisbatterij.css?v=12">
+<link rel="stylesheet" href="../energie/verdieping.css?v=1">
+<link rel="stylesheet" href="thuisbatterij.css?v=13">
 </head>
 <body>
 <header class="kop">
@@ -24,6 +25,7 @@
       <button type="button" data-dag="maart" aria-pressed="false">Zonnig in maart</button>
       <button type="button" data-dag="december" aria-pressed="false">December</button>
     </div>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
   </div>
   <figure class="plaat toneel" id="toneel"><svg id="huis" viewBox="0 0 1160 560" role="img" aria-label="Opengewerkt huis met zonnepanelen op het dak, kamers met apparaten, een batterij in de schuur en een stroommast. Bewegende lijnen laten zien waar de stroom heen gaat. Onder de schuiven staat hetzelfde in woorden."></svg>
     <p class="klok" id="klok" aria-hidden="true"></p></figure>
@@ -38,54 +40,90 @@
     </div>
     <p id="lees-uur" class="lees" aria-live="polite"></p>
     <ul class="kleuren"><li><svg viewBox="0 0 44 12"><path class="stroom zon" d="M4 6H40"/></svg>zonnestroom</li><li><svg viewBox="0 0 44 12"><path class="stroom accu" d="M2 6H42"/></svg>batterij</li><li><svg viewBox="0 0 44 12"><path class="stroom net" d="M2 6H42"/></svg>gekocht van het net</li><li><svg viewBox="0 0 44 12"><path class="stroom huis" d="M2 6H42"/></svg>naar het huis</li></ul>
-    <details class="wat"><summary>Wat zie je in de tekening?</summary><div id="verklaring" class="cijferlijst" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></details>
+    <details class="wat"><summary>Onderdelen in de tekening</summary><div id="verklaring" class="cijferlijst" role="group" aria-label="Kies een onderdeel van het huis"></div><p id="cijfer-tekst" aria-live="polite"></p></details>
   </div>
 </header>
 
 <main class="kolom">
   <article class="moment" id="zonsopgang" data-t="0" aria-labelledby="zonsopgang-kop">
-    <header><p class="tijd">6 uur</p><h2 id="zonsopgang-kop" tabindex="-1">Een nieuwe dag, en je hebt nu nog weinig stroom nodig</h2><p class="nu"></p></header>
+    <header><p class="tijd">6 uur</p><h2 id="zonsopgang-kop" tabindex="-1">Zonsopgang: het verbruik is laag en de opwek begint</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Straks maken je panelen meer stroom dan je huis op kan. Vanavond is het andersom: dan kook je, brandt het licht en doen de panelen niets. Dat is het hele probleem.</p>
-    <p>Met regen ken je dat al. Op een natte dag heb je water te veel, in een droge week te weinig. Daarom staat er een regenton in de tuin. Een thuisbatterij is een regenton voor stroom.</p>
-    <p>Loop een etmaal mee en kijk wat die ton de hele dag doet. Schuif zelf aan de klok, of ga van moment naar moment.</p>
-    <p class="bij">Eén kWh (kilowattuur) is genoeg om ongeveer een uur te stofzuigen. Dit huis maakt 3.500 kWh per jaar met zo'n tien panelen en gebruikt er 3.000.</p>
+    <p>Zonnepanelen leveren het meest rond het middaguur. Een huishouden gebruikt het meest in de avond. Een stroomnet kan dat verschil opvangen, maar het bewaart zelf niets: wat er op een moment in gaat, moet er op hetzelfde moment weer uit.</p>
+    <p>Een thuisbatterij verplaatst stroom in de tijd. Een regenton doet hetzelfde met water: vullen als er te veel is, aftappen als er te weinig is. De vergelijking houdt op bij het verlies en bij de prijs. Een batterij geeft minder terug dan erin ging, en kost duizenden euro's.</p>
+    <p>Deze pagina volgt één huis gedurende een etmaal. Verschuif de klok, of ga van moment naar moment.</p>
+    <p class="bij">Hoeveelheden staan in kilowattuur (kWh). Eén kWh is genoeg om ongeveer een uur te stofzuigen. Dit huis wekt met ongeveer tien panelen 3.500 kWh per jaar op en gebruikt er 3.000.</p>
     </div>
     <div class="doen">
-    <figure class="foto staand"><img src="regenton.jpg" width="960" height="1280" alt="Een rode regenton op een gemetselde voet. Een slang loopt van de regenpijp naar de ton, onderaan zit een kraan." loading="lazy"><figcaption>Zelfde idee, ander spul: de regenpijp is je dak, de ton is de batterij, de kraan is je stopcontact. Foto: <a href="https://commons.wikimedia.org/wiki/File:Red_rain_barrel.jpg">Cornellrockey</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    <figure class="foto staand"><img src="regenton.jpg" width="960" height="1280" alt="Een rode regenton op een gemetselde voet. Een slang loopt van de regenpijp naar de ton, onderaan zit een kraan." loading="lazy"><figcaption>Opslag van regenwater. De regenpijp levert op het moment dat het regent, de kraan op het moment dat het nodig is. Foto: <a href="https://commons.wikimedia.org/wiki/File:Red_rain_barrel.jpg">Cornellrockey</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <div class="verdieping">
+<details class="diep"><summary>Vermogen, energie en het rekenmodel achter deze pagina</summary><div class="diep-in">
+<p>Vermogen is energie per seconde. Een paneel dat 400 watt levert, geeft elke seconde 400 joule af. De energie is het vermogen opgeteld over de tijd, dus de oppervlakte onder de lijn in de grafiek hierboven.</p>
+<div class="formule"><math display="block"><mrow><mi>E</mi><mo>=</mo><msubsup><mo>∫</mo><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow><mrow><msub><mi>t</mi><mn>2</mn></msub></mrow></msubsup><mi>P</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>d</mi><mi>t</mi></mrow></math><math display="block"><mrow><mn>1</mn><mspace width=".25em"/><mtext>kWh</mtext><mo>=</mo><mn>1000</mn><mspace width=".25em"/><mtext>W</mtext><mo>×</mo><mn>3600</mn><mspace width=".25em"/><mtext>s</mtext><mo>=</mo><mn>3,6</mn><mspace width=".25em"/><mtext>MJ</mtext></mrow></math><p>Energie <i>E</i> is het opgetelde vermogen <i>P</i> tussen twee tijdstippen. Eén kilowattuur is duizend watt gedurende 3.600 seconden: 3,6 miljoen joule.</p></div>
+<p>De batterij is in dit model één getal: de hoeveelheid energie die erin zit. Elk uur wordt dat getal bijgewerkt.</p>
+<div class="formule"><math display="block"><mrow><msub><mi>E</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>E</mi><mi>t</mi></msub><mo>+</mo><msub><mi>L</mi><mi>t</mi></msub><mo>−</mo><mfrac><mrow><msub><mi>O</mi><mi>t</mi></msub></mrow><mrow><mi>η</mi></mrow></mfrac></mrow></math><math display="block"><mrow><mn>0</mn><mo>≤</mo><msub><mi>E</mi><mi>t</mi></msub><mo>≤</mo><mi>C</mi><mo>,</mo><msub><mi>L</mi><mi>t</mi></msub><mo>≤</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>,</mo><msub><mi>O</mi><mi>t</mi></msub><mo>≤</mo><mfrac><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>De inhoud <i>E</i> na een uur is de inhoud ervoor, plus wat erin ging, min wat eruit kwam gedeeld door het rendement η. Hier is η = 0,85, volledig bij het ontladen gerekend. De inhoud blijft tussen nul en de capaciteit <i>C</i>. Laden en ontladen gaan met hooguit een halve capaciteit per uur.</p></div>
+<p>De regel is eenvoudig: eerst het huis, dan de batterij, dan het net. Voor een heel jaar herhaalt het model dit 8.760 keer, met een reeks van zonnige, wisselende en grijze dagen.</p>
+<h4>Toets aan de literatuur</h4>
+<p>Onderzoekers van de HTW in Berlijn rekenden in 2013 een huishouden door met 4 kWp panelen, 4 kWh bruikbare batterij en een verbruik van 4.000 kWh per jaar. Kilowattpiek (kWp) is het vermogen van de panelen onder standaardlicht.</p>
+<table class="maten"><thead><tr><th></th><th>HTW Berlijn</th><th>Dit model</th></tr></thead><tbody><tr><td>Zelf gebruikt deel van de opwek, zonder batterij</td><td>ongeveer 30%</td><td>37%</td></tr><tr><td>Met batterij</td><td>59%</td><td>58%</td></tr><tr><td>Deel van het verbruik dat van eigen dak komt, met batterij</td><td>56%</td><td>55%</td></tr></tbody></table>
+<p class="bij">Het model rekent per uur met een gladde dag. Korte pieken, zoals een waterkoker, verdwijnen in het gemiddelde. Daardoor valt het zelf gebruikte deel zonder batterij te hoog uit, en de winst van de batterij dus iets te laag.</p>
+</div></details>
     </div>
   </article>
   <article class="moment breed" id="binnenkant" data-t="2" aria-labelledby="binnenkant-kop">
-    <header><p class="tijd">8 uur</p><h2 id="binnenkant-kop" tabindex="-1">De kast in de schuur komt in beweging</h2><p class="nu"></p></header>
+    <header><p class="tijd">8 uur</p><h2 id="binnenkant-kop" tabindex="-1">Het laden begint: wat er in de kast gebeurt</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Van buiten zie je er weinig van. Trek de kast uit elkaar en klik op een laag.</p>
+    <p>Een thuisbatterij bestaat uit cellen, een bewakingssysteem en een omvormer. Schuif de lagen uit elkaar en kies een onderdeel.</p>
     <div id="delen" class="cijferlijst" role="group" aria-label="Kies een onderdeel"></div>
     <div class="uitleg" aria-live="polite"><h3 id="deel-naam"></h3><p id="deel-tekst"></p></div>
     </div>
     <div class="doen">
     <svg id="lagen" viewBox="0 18 760 402" role="img" aria-label="Opengewerkte thuisbatterij in vijf lagen: kap, bewaker, cellen, omvormer en achterplaat. De knoppen eronder geven bij elke laag uitleg."></svg>
-    <label for="open">Trek hem uit elkaar <output id="o-open" for="open"></output></label>
+    <label for="open">Lagen uit elkaar <output id="o-open" for="open"></output></label>
     <input type="range" id="open" min="0" max="100" value="100">
-    <h3>En in één zo'n cel?</h3>
-    <p>Daar wordt geen stroom gemaakt. Er verhuist lithium. De cel hieronder is even vol als de batterij op dit uur. Laad hem verder, of maak hem leeg.</p>
+    <h3>Eén cel in doorsnede</h3>
+    <p>Een cel maakt geen stroom. Bij het laden verhuist lithium van het ijzerfosfaat naar het grafiet, bij het ontladen gaat het terug. Het lithium steekt over door de vloeistof, de elektronen moeten buitenom door de draad. Die stroom elektronen drijft de apparaten aan. De cel begint op de lading van de batterij op dit uur.</p>
     <svg id="cel" viewBox="0 -14 736 294" role="img" aria-label="Doorsnede van een batterijcel. Links grafiet, rechts ijzerfosfaat, daartussen vloeistof met een scheidingswand. Bolletjes lithium verhuizen als je de schuif beweegt."></svg>
     <div class="onderschrift"><span>grafiet (min)</span><span>vloeistof</span><span>ijzerfosfaat (plus)</span></div>
     <label for="lading">De cel is <output id="o-lading" for="lading"></output></label>
     <input type="range" id="lading" min="0" max="100" step="5" value="50">
     <p id="cel-tekst" aria-live="polite"></p>
     <p class="bij">Vereenvoudigde tekening, niet op schaal. De indeling verschilt per merk. De meeste thuisbatterijen gebruiken lithium met ijzerfosfaat, afgekort LFP.</p>
-    <h3>Herken jij hem in het echt?</h3>
+    <h3>Een installatie in een woonhuis</h3>
     <figure class="foto"><div class="prik"><img src="installatie.jpg" width="1280" height="806" alt="Een muur in een kelder met twee rode kasten, een witte kast, een grijze kast met schakelaars en een stapel van witte blokken op de vloer." loading="lazy"><div id="stippen"></div></div>
     <figcaption>Techniekruimte van een huis met zonnepanelen. Foto: <a href="https://commons.wikimedia.org/wiki/File:2021-10-15_PV_system_with_storage_in_single-family_home.jpg">Michael32710</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
-    <p id="foto-tekst" aria-live="polite">Welk nummer is de batterij? Klik op een cijfer.</p>
+    <p id="foto-tekst" aria-live="polite">Kies een nummer voor de uitleg bij dat onderdeel.</p>
+    </div>
+    <div class="verdieping">
+<details class="diep"><summary>De reactie in de cel, en waarom de spanning vlak blijft</summary><div class="diep-in">
+<p>De positieve pool is lithiumijzerfosfaat, de negatieve pool is grafiet. Bij het ontladen verlaat lithium het grafiet en schuift het in het rooster van het ijzerfosfaat.</p>
+<div class="formule"><math display="block"><mrow><msub><mtext>LiC</mtext><mn>6</mn></msub><mo>+</mo><msub><mtext>FePO</mtext><mn>4</mn></msub><mo>⇌</mo><msub><mtext>C</mtext><mn>6</mn></msub><mo>+</mo><msub><mtext>LiFePO</mtext><mn>4</mn></msub></mrow></math><p>Van links naar rechts ontlaadt de cel, van rechts naar links laadt hij. Beide materialen behouden hun rooster. Daarom kan dit duizenden keren.</p></div><div class="formule"><math display="block"><mrow><mi>U</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi></mrow><mrow><mi>n</mi><mi>F</mi></mrow></mfrac></mrow></math><p>De spanning <i>U</i> hangt af van de vrije energie Δ<i>G</i> die per verplaatst mol elektronen vrijkomt. <i>F</i> is de constante van Faraday, 96.485 coulomb per mol. Bij 3,3 volt is dat ongeveer 320 kilojoule per mol.</p></div><div class="formule"><math display="block"><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mn>3,6</mn><mi>M</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>96485</mn></mrow><mrow><mn>3,6</mn><mo>×</mo><mn>157,8</mn></mrow></mfrac><mo>≈</mo><mn>170</mn><mspace width=".25em"/><mtext>mAh/g</mtext></mrow></math><p>De theoretische capaciteit van lithiumijzerfosfaat: lading per mol gedeeld door de molmassa <i>M</i> van 157,8 gram. Het getal 3,6 zet coulomb om in milliampère-uur. In het artikel uit 1997 haalden de ontdekkers 100 tot 110 mAh per gram.</p></div>
+<svg class="grafiek" id="g-cel" role="img" aria-label="Spanning van een cel tegen de lading. De lijn van ijzerfosfaat is bijna vlak rond 3,3 volt. De lijn van een cel met nikkel, mangaan en kobalt loopt geleidelijk op van ongeveer 3,4 naar 4,2 volt."></svg>
+<p id="g-cel-tekst" aria-live="polite"></p>
+<p>Tijdens het laden bestaan in het ijzerfosfaat twee vaste fasen naast elkaar: een met lithium en een zonder. Zolang beide aanwezig zijn, blijft de spanning vrijwel gelijk. Bij nikkel-mangaan-kobalt (NMC) verandert de samenstelling geleidelijk, en daarmee ook de spanning.</p>
+<p>Voor het bewakingssysteem is een vlakke lijn lastig, want de spanning verraadt nauwelijks hoe vol de cel is. Het systeem telt daarom de lading die in en uit gaat, en stelt de telling bij wanneer de cel bijna vol of leeg is. Een percentage in de app is dus een schatting.</p>
+<p class="bij">De krommen zijn getekend naar de vorm uit de literatuur en zijn geen meting. Ze gelden in rust. Onder belasting zakt de spanning door de inwendige weerstand.</p>
+</div></details>
+<details class="diep"><summary>Waar 15 procent verloren gaat, en waarom kleine vermogens duur zijn</summary><div class="diep-in">
+<p>Stroom gaat twee keer door een omvormer en twee keer door de cellen. Elke stap kost iets, en de rendementen worden vermenigvuldigd.</p>
+<div class="formule"><math display="block"><mrow><mi>η</mi><mo>=</mo><msub><mi>η</mi><mtext>laden</mtext></msub><mo>·</mo><msub><mi>η</mi><mtext>cel</mtext></msub><mo>·</mo><msub><mi>η</mi><mtext>ontladen</mtext></msub></mrow></math><p>Een voorbeeld: 96 procent bij het laden, 95 procent in de cellen en 94 procent bij het ontladen geeft 86 procent over de hele keten.</p></div>
+<p>Een omvormer heeft ook vermogen nodig om zelf te werken. Dat deel is vrijwel gelijk bij een kleine en een grote belasting. Daardoor daalt het rendement sterk als het huis weinig vraagt.</p>
+<label for="diep-last">Het huis vraagt <output id="o-diep-last" for="diep-last"></output></label>
+<input type="range" id="diep-last" min="50" max="1500" step="25" value="200">
+<svg class="grafiek" id="g-omzet" role="img" aria-label="Rendement van het ontladen tegen het gevraagde vermogen, voor een zuinige en een minder zuinige omvormer. Bij kleine vermogens zakken beide lijnen, de tweede veel verder."></svg>
+<p id="g-omzet-tekst" aria-live="polite"></p>
+<div class="formule"><math display="block"><mrow><mi>η</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi>P</mi><mo>+</mo><msub><mi>P</mi><mn>0</mn></msub></mrow></mfrac></mrow></math><p><i>P</i> is het gevraagde vermogen, <i>P</i><sub>0</sub> het vaste eigen verbruik: 17 watt voor de zuinigste omvormer in de test en 82 watt voor de minst zuinige.</p></div>
+<p>De twee waarden voor <i>P</i><sub>0</sub> volgen uit metingen van de HTW Berlijn bij 200 watt: 92 en 71 procent. De formule voorspelt voor de tweede dat hij pas bij 740 watt op 90 procent komt. Van een vergelijkbaar systeem meldt de HTW 750 watt. Boven ongeveer een kilowatt telt ook de weerstand mee, en die ontbreekt hier.</p>
+<p>In 28 eengezinswoningen lag 72 procent van de nachtelijke vermogens onder 300 watt. Een batterij werkt 's nachts dus vooral in het ongunstige gebied. Daar komt het stand-byverbruik bij: in de test van 2026 liep dat uiteen van 4 tot 64 watt bij een lege batterij. Over duizend uur is dat 4 tot 64 kWh.</p>
+</div></details>
     </div>
   </article>
   <article class="moment" id="vol" data-t="5" aria-labelledby="vol-kop">
-    <header><p class="tijd">11 uur</p><h2 id="vol-kop" tabindex="-1">Past alles erin?</h2><p class="nu"></p></header>
+    <header><p class="tijd">11 uur</p><h2 id="vol-kop" tabindex="-1">De grootte: wanneer meer capaciteit niets meer toevoegt</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>De batterij in de tekening is zo groot als jij hem maakt. Hiernaast zie je vier dagen tegelijk. Sleep de grootte van klein naar groot en let op twee dingen: hoeveel stroom er wegloopt, en wat er in december gebeurt.</p>
+    <p>Hiernaast staan vier dagen naast elkaar. Verander de grootte en let op twee dingen: hoeveel stroom er naar het net gaat, en wat er in december gebeurt.</p>
     <p id="vier-tekst" class="uitkomst" aria-live="polite"></p>
-    <p>Zomerstroom bewaren voor de winter lukt dus niet. Deze ton is er voor een nacht, niet voor een seizoen.</p>
+    <p>Een thuisbatterij overbrugt een nacht en geen seizoen. Om de zomer naar de winter te brengen zou hij honderden kilowatturen moeten bevatten, en dan één keer per jaar vol en leeg gaan.</p>
     </div>
     <div class="doen">
     <label for="ton-vier">De batterij is <output id="o-vier" for="ton-vier"></output></label>
@@ -93,53 +131,87 @@
     <dl id="vier" class="vier"></dl>
     <ul class="kleuren"><li><i class="vlek direct"></i>meteen gebruikt</li><li><i class="vlek erin"></i>in de batterij</li><li><i class="vlek weg"></i>naar het net</li></ul>
     </div>
+    <div class="verdieping">
+<details class="diep"><summary>Twee maten die vaak door elkaar lopen: eigen verbruik en zelfvoorziening</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mi>D</mi><mo>+</mo><mi>L</mi></mrow><mrow><msub><mi>E</mi><mtext>opwek</mtext></msub></mrow></mfrac></mrow></math><math display="block"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>D</mi><mo>+</mo><mi>O</mi></mrow><mrow><msub><mi>E</mi><mtext>verbruik</mtext></msub></mrow></mfrac></mrow></math><p>Eigen verbruik <i>s</i> deelt door de opwek: welk deel van de zonnestroom blijft in huis? Zelfvoorziening <i>a</i> deelt door het verbruik: welk deel van de vraag komt van het eigen dak? <i>D</i> is direct gebruikt, <i>L</i> geladen, <i>O</i> ontladen.</p></div>
+<p>Wie veel panelen legt, verlaagt het eigen verbruik en verhoogt de zelfvoorziening. Een advertentie met "80 procent zelf" zegt dus niets zolang niet duidelijk is waardoor er is gedeeld.</p>
+<svg class="grafiek" id="g-maten" role="img" aria-label="Eigen verbruik en zelfvoorziening tegen de grootte van de batterij. Beide stijgen eerst snel en vlakken af boven ongeveer 7 kWh."></svg>
+<p id="g-maten-tekst" aria-live="polite"></p>
+<p>De lijn buigt af doordat de eerste kilowattuur bijna elke dag wordt gebruikt en de tiende alleen op enkele dagen. In vaktermen: het marginale nut daalt. De eerste kilowattuur draait in dit model 288 keer per jaar vol en leeg. Bij 10 kWh is dat gemiddeld nog 123 keer.</p>
+<p>Dat beeld klopt met de literatuur. Een overzicht uit 2015 vond dat 0,5 tot 1 kWh batterij per kilowattpiek panelen het eigen verbruik met 13 tot 24 procentpunt verhoogt. Voor dit huis is dat 2 tot 4 kWh, en het model geeft daar 15 tot 25 procentpunt. De HTW Berlijn raadt af om boven 2 kWh per kilowattpiek te gaan.</p>
+</div></details>
+    </div>
   </article>
   <article class="moment" id="overschot" data-t="7" aria-labelledby="overschot-kop">
-    <header><p class="tijd">1 uur 's middags</p><h2 id="overschot-kop" tabindex="-1">Wat doe je met stroom die je over hebt?</h2><p class="nu"></p></header>
+    <header><p class="tijd">1 uur 's middags</p><h2 id="overschot-kop" tabindex="-1">Het overschot: verrekenen, verkopen of verschuiven</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p><b>Weggeven.</b> Tot en met 31 december 2026 mag je die stroom 's avonds gratis terughalen. Dat heet <a href="../saldering/">salderen</a>. Zolang dat mag, is het stroomnet al je batterij, en één die niet lekt.</p>
-    <p>Vanaf 1 januari 2027 verkoop je hem voor weinig en koop je hem duur terug. Daarom wil nu ineens iedereen een batterij: in 2026 verdubbelde het aantal ruim, naar bijna 430.000 huishoudens.</p>
-    <p><b>Opmaken.</b> Dat kost niets. Draai je was en vaat overdag, dan gebruik je ongeveer 35 procent van je zonnestroom zelf in plaats van 30. Laad je een elektrische auto als de zon schijnt, dan kom je op ongeveer 50 procent. De auto is dan zelf de regenton.</p>
-    <label class="vink"><input type="checkbox" id="was"> Zet de wasmachine nu aan, en niet vanavond</label>
+    <p><b>Verrekenen.</b> Tot en met 31 december 2026 mag je teruggeleverde stroom wegstrepen tegen stroom die je later koopt. Dat heet <a href="../saldering/">salderen</a>. Zolang dat mag, voegt een batterij financieel weinig toe: het net doet hetzelfde zonder verlies.</p>
+    <p><b>Verkopen.</b> Vanaf 1 januari 2027 brengt teruggeleverde stroom een paar cent op, terwijl je ongeveer 30 cent betaalt. Dat verschil verklaart de vraag naar batterijen. In 2026 verdubbelde het aantal ruim, naar bijna 430.000 huishoudens.</p>
+    <p><b>Verschuiven.</b> Dit kost niets. Met was en vaat overdag stijgt het zelf gebruikte deel van ongeveer 30 naar 35 procent. Een elektrische auto die overdag laadt, brengt het op ongeveer 50 procent.</p>
+    <label class="vink"><input type="checkbox" id="was"> Draai de was nu, en niet vanavond</label>
     <p id="was-tekst" class="uitkomst" aria-live="polite"></p>
     </div>
     <div class="doen">
     <figure class="foto"><img src="dak.jpg" width="1200" height="795" alt="Een Nederlands rijtjeshuis met blauwe zonnepanelen tussen de dakramen." loading="lazy"><figcaption>Een Nederlands dak. Foto: <a href="https://commons.wikimedia.org/wiki/File:Solar_panel_on_a_roof_The_Netherlands_2.JPG">Steven Lek</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
     </div>
+    <div class="verdieping">
+<details class="diep"><summary>Ontlast een thuisbatterij het stroomnet?</summary><div class="diep-in">
+<p>Niet vanzelf. Een kabel wordt gekozen op het hoogste vermogen en niet op de hoeveelheid energie over een dag. Een batterij die meteen gaat laden, is op een zonnige dag vol voordat de piek komt.</p>
+<svg class="grafiek" id="g-piek" role="img" aria-label="Vermogen naar het net op een zonnige junidag. Een batterij die meteen laadt, verlaagt alleen de ochtend. Een batterij die op de piek wacht, vlakt de top af."></svg>
+<p id="g-piek-tekst" aria-live="polite"></p>
+<div class="formule"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><mtext>max</mtext><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><msub><mi>P</mi><mi>t</mi></msub><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mi>E</mi></mrow></math><p>De batterij laadt alleen het deel van het overschot dat boven een drempel <i>d</i> uitkomt. De drempel wordt zo gekozen dat de batterij aan het eind van de dag precies evenveel heeft opgenomen, <i>E</i>. Zo daalt de piek zonder dat het eigen verbruik afneemt.</p></div>
+<p>Deze regeling heeft een voorspelling van zon en verbruik nodig. Moshövel en collega's lieten in 2015 zien dat sturen op een voorspelling het net veel sterker ontlast dan sturen op eigen verbruik alleen, terwijl het eigen verbruik bijna gelijk blijft. Een eigenaar heeft daar nu weinig belang bij: het tarief van een huishouden hangt niet af van de piek.</p>
+<p class="bij">CE Delft schat dat batterijen congestie meestal helpen verminderen, met een kans op verergering in ongeveer 5 procent van het jaar. Dat kan gebeuren als veel batterijen op hetzelfde goedkope uur laden.</p>
+</div></details>
+    </div>
   </article>
   <article class="moment" id="verkoper" data-t="10" aria-labelledby="verkoper-kop">
-    <header><p class="tijd">4 uur 's middags</p><h2 id="verkoper-kop" tabindex="-1">Er staat een verkoper op de stoep</h2><p class="nu"></p></header>
+    <header><p class="tijd">4 uur 's middags</p><h2 id="verkoper-kop" tabindex="-1">Vijf beweringen uit verkoopgesprekken</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Hij heeft een mooi verhaal over je dak. Wat hij zegt klinkt goed, en toch wil je bij elke zin iets weten. Klik op een zin.</p>
-    <div class="zinnen" id="zinnen" role="group" aria-label="Wat de verkoper zegt"></div>
+    <p>Rond het einde van het salderen worden veel batterijen aan de deur en telefonisch verkocht. Deze vijf beweringen komen vaak terug. Kies er een om te zien welke vraag erbij hoort.</p>
+    <div class="zinnen" id="zinnen" role="group" aria-label="Beweringen"></div>
     </div>
     <div class="doen">
     <div class="antwoord" aria-live="polite"><p class="bij" id="antwoord-stand"></p><h3 id="antwoord-kop"></h3><p id="antwoord-tekst"></p></div>
     </div>
+    <div class="verdieping">
+<details class="diep"><summary>De som achter "binnen vijf jaar terugverdiend"</summary><div class="diep-in">
+<p>Een batterij van 5 kWh kost bij € 800 per kWh in totaal € 4.000. Voor vijf jaar moet hij € 800 per jaar opbrengen. Hoeveel keer moet hij daarvoor vol en leeg?</p>
+<div class="formule"><math display="block"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mi>I</mi></mrow><mrow><mi>T</mi><mi>C</mi><mo stretchy="false">(</mo><mi>η</mi><msub><mi>p</mi><mtext>koop</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>verkoop</mtext></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow></math><math display="block"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mn>4000</mn></mrow><mrow><mn>5</mn><mo>×</mo><mn>5</mn><mo>×</mo><mn>0,225</mn></mrow></mfrac><mo>≈</mo><mn>711</mn><mspace width=".25em"/><mtext>per jaar</mtext></mrow></math><p><i>I</i> is de aanschaf, <i>T</i> de gewenste terugverdientijd en <i>C</i> de capaciteit. De noemer bevat de winst per opgeslagen kWh: 0,85 × 30 − 3 = 22,5 cent.</p></div>
+<p>Dat is bijna twee volledige cycli per dag, ook in december. Met alleen eigen zonnestroom haalt dit huis er ongeveer 195 per jaar. De rest zou uit handel op de stroommarkt moeten komen, en die opbrengst is onzeker. Bij een prijs van € 300 per kWh of een veel groter prijsverschil verandert de uitkomst.</p>
+</div></details>
+    </div>
   </article>
   <article class="moment" id="avond" data-t="13" aria-labelledby="avond-kop">
-    <header><p class="tijd">7 uur 's avonds</p><h2 id="avond-kop" tabindex="-1">Nu verdient hij zijn geld</h2><p class="nu"></p></header>
+    <header><p class="tijd">7 uur 's avonds</p><h2 id="avond-kop" tabindex="-1">De avondpiek: het moment waarop de batterij geld opbrengt</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Je kookt, de lampen gaan aan en het dak levert bijna niets meer. Wat de batterij nu geeft, hoef je niet te kopen.</p>
-    <p>Je krijgt niet alles terug. Van elke 100 kWh die erin gaat, komen er ongeveer 85 uit. De rest wordt warmte.</p>
+    <p>Het verbruik is nu het hoogst en de opwek bijna nul. Elke kilowattuur uit de batterij hoeft niet van het net te komen.</p>
+    <p>Van elke 100 kWh die erin gaat, komen er ongeveer 85 uit. De rest wordt warmte in de omvormer en de cellen.</p>
     <p class="bij">Stroom kost eind december 2026 gemiddeld ongeveer 31 cent per kWh. We rekenen met 30 cent. Bij de meeste grote leveranciers houd je in 2027 tussen de 0 en 4 cent over voor een kWh die je verkoopt. Hier is dat 3 cent.</p>
     </div>
     <div class="doen">
-    <label for="kwh-in">Vanmiddag had je over <output id="o-kwh-in" for="kwh-in"></output></label>
+    <label for="kwh-in">Overschot van vanmiddag <output id="o-kwh-in" for="kwh-in"></output></label>
     <input type="range" id="kwh-in" min="1" max="10" step="1" value="1">
     <table class="kwh">
       <tr><td id="k-weg"></td><th scope="row">had je gekregen door te verkopen</th></tr>
       <tr><td id="k-houd"></td><th scope="row">hoef je nu niet te betalen, omdat je hem bewaarde</th></tr>
       <tr class="uitkomst"><td id="k-meer"></td><th scope="row">levert bewaren meer op</th></tr>
     </table>
-    <p>Mooi, maar alleen op dagen dat de batterij vol én weer leeg raakt. En hij kost duizenden euro's.</p>
+    <p>Deze opbrengst geldt alleen op dagen dat de batterij vol en weer leeg raakt. De aanschaf van enkele duizenden euro's staat er nog los van.</p>
+    </div>
+    <div class="verdieping">
+<details class="diep"><summary>Wanneer bewaren meer oplevert dan verkopen</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><mi>v</mi><mo>=</mo><mi>η</mi><msub><mi>p</mi><mtext>koop</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>verkoop</mtext></msub></mrow></math><p>De waarde <i>v</i> van één bewaarde kWh is wat je minder koopt, min wat je misloopt aan verkoop. Met 30 en 3 cent is dat 22,5 cent.</p></div><div class="formule"><math display="block"><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn><mo>⇔</mo><mfrac><mrow><msub><mi>p</mi><mtext>verkoop</mtext></msub></mrow><mrow><msub><mi>p</mi><mtext>koop</mtext></msub></mrow></mfrac><mo>&lt;</mo><mi>η</mi></mrow></math><p>Bewaren loont pas als de verkoopprijs lager is dan 85 procent van de koopprijs. Tijdens het salderen waren beide prijzen gelijk en was <i>v</i> negatief: het verlies van 15 procent bleef over.</p></div>
+<p>Bij een dynamisch contract kan de verkoopprijs onder nul zakken. Dan is het laden zelf al winst, en stijgt <i>v</i> boven η<i>p</i><sub>koop</sub>. In 2025 was de Nederlandse dagvooruitprijs 584 uur negatief, tegen 97 uur in 2020.</p>
+<p>De som laat de slijtage weg. Kost een batterij € 4.000 en levert hij in zijn leven 10.000 kWh, dan kost elke geleverde kWh 40 cent aan afschrijving. Dat is meer dan de 30 cent van een gekochte kWh. Bij 9 uur wordt die berekening volledig gemaakt.</p>
+</div></details>
     </div>
   </article>
   <article class="moment breed" id="rekenhulp" data-t="15" aria-labelledby="rekenhulp-kop">
-    <header><p class="tijd">9 uur 's avonds</p><h2 id="rekenhulp-kop" tabindex="-1">De offerte ligt op de keukentafel</h2><p class="nu"></p></header>
+    <header><p class="tijd">9 uur 's avonds</p><h2 id="rekenhulp-kop" tabindex="-1">De offerte: aanschaf tegenover besparing</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Tijd om te rekenen. Zet de schuiven op jouw getallen. Je opwek staat in de app van je panelen, de rest op je jaarrekening en de offerte.</p>
-    <p>Probeer vooral de grootte. Maak hem twee keer zo groot en kijk of de besparing meegaat.</p>
+    <p>Vul de gegevens van een eigen situatie in. De opwek staat in de app van de panelen, de rest op de jaarrekening en de offerte.</p>
+    <p>De grootte heeft het meeste effect op de uitkomst. Een verdubbeling van de capaciteit verdubbelt de prijs, maar niet de besparing.</p>
     </div>
     <div class="doen">
     <form id="lab">
@@ -155,7 +227,7 @@
       <input type="range" id="koop" min="0.1" max="0.5" step="0.01" value="0.3"></div>
       <div><label for="verkoop">Je houdt over voor verkochte stroom, na kosten <output id="o-verkoop" for="verkoop"></output></label>
       <input type="range" id="verkoop" min="-0.05" max="0.2" step="0.01" value="0.03"></div>
-      <button type="button" id="proef-knop">Neem het gemeten huis</button>
+      <button type="button" id="proef-knop">Vul het gemeten huis in</button>
     </form>
     <div class="uitslag">
       <p><span>De batterij kost</span><b id="aanschaf"></b></p>
@@ -165,85 +237,156 @@
     </div>
     <p id="oordeel" aria-live="polite"></p>
     <svg id="jaren" role="img" aria-label="Lijn die laat zien hoe je geld in de loop van 25 jaar terugkomt. Een gekleurde strook tussen 10 en 15 jaar geeft aan wanneer de batterij op is."></svg>
-    <p class="bij">Een schatting met een nagemaakt jaar en vaste prijzen. Een batterij wordt met de jaren iets kleiner. Dat telt hier niet mee, net als rente en reparaties.</p>
-    <h3>Klopt dat met echte huizen?</h3>
+    <p class="bij">Een schatting met een nagemaakt jaar en vaste prijzen. Slijtage, rente en reparaties tellen hier niet mee. In de verdieping hieronder kun je de eerste twee toevoegen.</p>
+    <h3>Vergelijking met dertien gemeten huizen</h3>
     <div class="kolommen"><p>Vereniging Eigen Huis liet een jaar lang meten bij 13 huishoudens. Onderzoeksbureau CE Delft rekende het door. Eén huis lijkt op een gewoon gezin: 12 panelen en een batterij van 5 kWh. Het gebruikte eerst 35 procent van zijn zonnestroom zelf, en met batterij 68 procent. Zonder salderen scheelt dat ongeveer € 350 per jaar.</p>
     <p>Dat huis verdient de batterij naar schatting in <b>10 tot 22 jaar</b> terug, terwijl hij 10 tot 15 jaar meegaat. Een huis met 36 panelen en 10 kWh kwam uit op 6,5 tot 14 jaar. Veel panelen, veel verbruik in de avond en een lage prijs helpen dus.</p></div>
     <p class="bij">Onze rekenhulp is voor het gemeten huis voorzichtiger en komt lager uit dan € 350. Dertien huizen zijn ook geen doorsnee van Nederland. Zie de uitkomst als een orde van grootte.</p>
     </div>
+    <div class="verdieping">
+<details class="diep"><summary>Rente en slijtage meetellen: de netto contante waarde</summary><div class="diep-in">
+<p>Een besparing over tien jaar is minder waard dan hetzelfde bedrag nu, omdat het geld ondertussen rente had kunnen opbrengen. En een batterij verliest elk jaar een deel van zijn capaciteit. Beide effecten verkleinen de opbrengst van latere jaren.</p>
+<div class="formule"><math display="block"><mrow><mtext>NCW</mtext><mo>=</mo><mo>−</mo><mi>I</mi><mo>+</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mfrac><mrow><mi>B</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><msup><mo stretchy="false">)</mo><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>t</mi></msup></mrow></mfrac></mrow></math><p><i>I</i> is de aanschaf, <i>B</i> de besparing in het eerste jaar, δ het capaciteitsverlies per jaar, <i>r</i> de rente en <i>N</i> de levensduur in jaren. Boven nul levert de aankoop meer op dan het geld tegen rente wegzetten.</p></div>
+<div class="drie"><div><label for="d-rente">Rente <output id="o-d-rente" for="d-rente"></output></label><input type="range" id="d-rente" min="0" max="8" step="0.5" value="3"></div>
+<div><label for="d-slijt">Capaciteitsverlies per jaar <output id="o-d-slijt" for="d-slijt"></output></label><input type="range" id="d-slijt" min="0" max="5" step="0.5" value="2"></div>
+<div><label for="d-jaren">Levensduur <output id="o-d-jaren" for="d-jaren"></output></label><input type="range" id="d-jaren" min="5" max="25" step="1" value="15"></div></div>
+<svg class="grafiek" id="g-ncw" role="img" aria-label="Opgetelde waarde van de batterij per jaar, eenmaal eenvoudig en eenmaal met rente en slijtage. De tweede lijn blijft achter."></svg>
+<p id="g-ncw-tekst" aria-live="polite"></p>
+<div class="formule"><math display="block"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mi>I</mi></mrow><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mfrac><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>δ</mi><msup><mo stretchy="false">)</mo><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>t</mi></msup></mrow></mfrac></mrow></mfrac></mrow></math><p>De opslagkosten <i>k</i> per geleverde kWh, in de literatuur <i>levelized cost of storage</i>. <i>O</i> is wat de batterij in het eerste jaar levert. Pas als <i>k</i> lager is dan het prijsverschil dat de batterij benut, verdient hij zich terug.</p></div>
+<p>De batterijprijs en de jaarlijkse besparing komen uit de schuiven hierboven. Stroomprijzen blijven in dit model gelijk. Stijgen ze, dan wordt de uitkomst gunstiger.</p>
+</div></details>
+<details class="diep"><summary>Waardoor een cel veroudert</summary><div class="diep-in">
+<p>Er zijn twee soorten slijtage. Kalenderveroudering gaat altijd door, ook als de batterij niets doet. Cyclische veroudering komt van het laden en ontladen zelf.</p>
+<p>Bij kalenderveroudering groeit op het grafiet een laagje van reactieproducten met de vloeistof, de SEI (<i>solid electrolyte interphase</i>). Dat laagje legt lithium vast. Het remt ook zijn eigen groei, zodat het verlies steeds langzamer oploopt.</p>
+<div class="formule"><math display="block"><mrow><msub><mi>Q</mi><mtext>verlies</mtext></msub><mo>≈</mo><mi>A</mi><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>E</mi><mi>a</mi></msub><mo>/</mo><mo stretchy="false">(</mo><mi>R</mi><mi>T</mi><mo stretchy="false">)</mo></mrow></msup><msqrt><mrow><mi>t</mi></mrow></msqrt></mrow></math><p>Een veelgebruikte benadering: het verlies groeit met de wortel van de tijd <i>t</i>. De snelheid hangt via <i>E</i><sub>a</sub> af van de temperatuur <i>T</i>. <i>R</i> is de gasconstante. Een warme zolder versnelt de veroudering dus.</p></div>
+<p>Naumann en collega's bewaarden cellen van dit type 29 maanden bij verschillende temperaturen en ladingen: 17 combinaties met telkens drie cellen. Hun model met vijf parameters voorspelde het capaciteitsverlies in een aparte proef van negen maanden met een fout onder 2,2 procentpunt.</p>
+<p>Een thuisbatterij maakt met alleen zonnestroom ongeveer 200 cycli per jaar. Dan speelt de kalender een grote rol. Handelen op de stroommarkt voegt cycli toe en verschuift dat. Voor vijftien jaar gebruik in huis bestaan nog weinig metingen. De levensduur van 10 tot 15 jaar is een verwachting.</p>
+</div></details>
+<details class="diep"><summary>Hoe zeker is "10 tot 22 jaar"?</summary><div class="diep-in">
+<p>De spreiding komt niet uit de meting. Van oktober 2024 tot oktober 2025 zijn de stroomstromen gemeten, bij vier huizen vanaf november of december. Voor dit huis kwam de som met een batterijprijs van € 3.500 uit op 10 jaar bij een vast contract en ongeveer 17 jaar bij een dynamisch contract. De bovengrens van 22 jaar is een inschatting van de onzekerheid in de energiemarkt. Het is dus geen betrouwbaarheidsinterval.</p>
+<p>Dertien leden van één vereniging die zich voor een proef aanmelden, zijn geen steekproef van Nederland. Zij verschillen ook in batterij, contract en regeling. Een gemiddelde over de dertien heeft daardoor weinig betekenis. De meting laat wel zien wat in een echt huis mogelijk is.</p>
+<p>De terugverdientijden in het rapport zijn eenvoudig: zonder rente. Met de verdieping hierboven zie je hoeveel dat uitmaakt.</p>
+</div></details>
+    </div>
   </article>
   <article class="moment" id="storing" data-t="17" aria-labelledby="storing-kop">
-    <header><p class="tijd">11 uur 's avonds</p><h2 id="storing-kop" tabindex="-1">Stel: nu valt in de straat de stroom uit</h2><p class="nu"></p></header>
+    <header><p class="tijd">11 uur 's avonds</p><h2 id="storing-kop" tabindex="-1">Stroomuitval: de batterij is geen noodvoorziening</h2><p class="nu"></p></header>
     <div class="tekst">
     <button type="button" id="storing-knop" aria-pressed="false">Laat de stroom uitvallen</button>
     <p id="storing-tekst" class="uitkomst" aria-live="polite"></p>
-    <p>Wil je noodstroom, dan heb je extra apparatuur nodig. Vraag daar apart naar.</p>
+    <p>Noodstroom vraagt om extra apparatuur die het huis van het net scheidt. Die moet apart worden besteld.</p>
     </div>
     <div class="doen">
-    <h3>En terwijl jij slaapt?</h3>
+    <h3>Veilig plaatsen</h3>
     <ul>
       <li><b>Zet hem op een veilige plek.</b> De brandweer raadt de schuur aan, en anders de garage of zolder. Nooit in je vluchtroute. Hang een rookmelder in dezelfde ruimte en laat een erkende installateur hem aansluiten.</li>
       <li><b>Een batterij met stekker?</b> Steek hem direct in een geaard stopcontact, zonder verlengsnoer. Gebruik liefst een groep in de meterkast waar verder niets zwaars op zit.</li>
       <li><b>Meld hem aan.</b> Dat is verplicht vanaf 0,8 kW en kan op <a href="https://www.energieleveren.nl/">energieleveren.nl</a>.</li>
     </ul>
     </div>
+    <div class="verdieping">
+<details class="diep"><summary>Waarom de omvormer zichzelf uitschakelt</summary><div class="diep-in">
+<p>Een gewone omvormer volgt het net. Hij meet de wisselspanning en levert een stroom die daarmee gelijkloopt. Valt de spanning weg, dan ontbreekt het signaal. In vaktermen is hij <i>grid-following</i>.</p>
+<p>Blijft een wijk met veel omvormers toevallig in balans, dan zou een stuk net onder spanning kunnen blijven. Zo'n eiland is gevaarlijk voor monteurs. Normen als IEEE 1547 en IEC 62116 eisen daarom dat een omvormer binnen 2 seconden loskoppelt. Hij zoekt actief naar een eiland, bijvoorbeeld door de frequentie licht te verstoren: een groot net merkt daar niets van, een klein eiland raakt ontregeld.</p>
+<p>Voor noodstroom is een omvormer nodig die zelf spanning en frequentie maakt (<i>grid-forming</i>), met een schakelaar die het huis eerst van het net scheidt. Hij moet bovendien de aanloopstroom van een koelkast of pomp kunnen leveren.</p>
+</div></details>
+<details class="diep"><summary>Hoe groot is het brandrisico, en wat maakt ijzerfosfaat anders?</summary><div class="diep-in">
+<p>Wordt een cel te heet, dan beginnen reacties die zelf warmte geven. Als er meer warmte ontstaat dan er wegkan, versnelt het proces: <i>thermal runaway</i>.</p>
+<div class="formule"><math display="block"><mrow><mi>m</mi><mi>c</mi><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>Q</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>E</mi><mi>a</mi></msub><mo>/</mo><mo stretchy="false">(</mo><mi>R</mi><mi>T</mi><mo stretchy="false">)</mo></mrow></msup><mo>−</mo><mi>h</mi><mi>S</mi><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mtext>omgeving</mtext></msub><mo stretchy="false">)</mo></mrow></math><p>De cel met massa <i>m</i> en soortelijke warmte <i>c</i> warmt op zolang de reactiewarmte groter is dan de afvoer. De eerste term stijgt exponentieel met de temperatuur <i>T</i>, de tweede slechts evenredig. <i>h</i> beschrijft de koeling, <i>S</i> het oppervlak.</p></div>
+<p>In ijzerfosfaat is zuurstof sterk aan fosfor gebonden. Daardoor komt bij verhitting veel minder zuurstof vrij dan bij kathodes met nikkel en kobalt, en verloopt de reactie trager en minder heet. Onmogelijk is hij niet. In een proef uit 2025 begon de snelle opwarming bij 180 tot 186 graden. Een volle cel blies daarbij gas af dat voor ongeveer 40 procent uit waterstof bestond, bij een lege cel was het vooral koolstofdioxide. Het gas van een volle cel is al brandbaar bij ongeveer 7 procent in de lucht. In een kleine, gesloten ruimte kan het ontploffen.</p>
+<p>Betrouwbare cijfers over de kans op brand per thuisbatterij hebben we niet gevonden. Het advies van de brandweer over de plaats, de rookmelder en de installateur volgt uit de gevolgen en niet uit een bekende kans.</p>
+</div></details>
+    </div>
   </article>
   <article class="moment breed" id="handelen" data-t="21" aria-labelledby="handelen-kop">
-    <header><p class="tijd">3 uur 's nachts</p><h2 id="handelen-kop" tabindex="-1">Iedereen slaapt, behalve de stroomprijs</h2><p class="nu"></p></header>
+    <header><p class="tijd">3 uur 's nachts</p><h2 id="handelen-kop" tabindex="-1">Handelen op uurprijzen</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Heb je een dynamisch contract, dan verschilt de stroomprijs per uur. Je batterij kan laden als stroom goedkoop is, en verkopen als hij duur is. In de winter is dat goedkope uur vaak nu, midden in de nacht. In de zomer is het vaker rond het middaguur. Een computer regelt het voor je.</p>
-    <p>Kun jij het ook? Je hebt een batterij van 5 kWh en acht blokken van drie uur. Klik een blok aan om te laden, stroom te geven of te wachten.</p>
+    <p>Bij een dynamisch contract verschilt de stroomprijs per uur. Een batterij kan laden als stroom goedkoop is, en leveren als hij duur is. In de winter ligt het goedkope uur vaak midden in de nacht, in de zomer vaker rond het middaguur. Software maakt het schema.</p>
+    <p>Hieronder staat datzelfde probleem in het klein: een batterij van 5 kWh en acht blokken van drie uur. Kies per blok laden, leveren of wachten, en vergelijk het schema met de beste oplossing.</p>
     </div>
     <div class="doen">
-    <div class="spel" role="group" aria-label="Spel: stuur de batterij">
-      <div class="dagen"><button type="button" data-spel="zomer" aria-pressed="true">Zomerdag</button><button type="button" data-spel="winter" aria-pressed="false">Winterdag</button><button type="button" id="spel-wis">Begin opnieuw</button></div>
+    <div class="spel" role="group" aria-label="Rekenmodel: stel een laadschema op">
+      <div class="dagen"><button type="button" data-spel="zomer" aria-pressed="true">Zomerdag</button><button type="button" data-spel="winter" aria-pressed="false">Winterdag</button><button type="button" id="spel-wis">Wis het schema</button></div>
       <div id="spelbord"></div>
       <p class="sleutel">Van boven naar beneden: tijd, zon, prijs van stroom, hoe vol de batterij is.</p>
       <div class="meter"><span id="spel-balk"></span></div>
-      <p class="stand"><span>Jij bespaart <b id="spel-winst"></b></span><span>Het beste is <b id="spel-best"></b></span><span>Klikken: <b id="spel-pogingen"></b></span></p>
+      <p class="stand"><span>Dit schema bespaart <b id="spel-winst"></b></span><span>Beste schema <b id="spel-best"></b></span></p>
       <p id="spel-tekst" aria-live="polite"></p>
-      <p class="bij">De uurprijzen zijn bedacht, met de vorm van een echte dag. Er zit per kWh 15 procent verlies in. Jij kent hier alle prijzen vooraf. Een echte batterij kent ze maar tot morgen.</p>
+      <p class="bij">De uurprijzen zijn bedacht, met de vorm van een echte dag. Het verlies is 15 procent. In dit model zijn alle prijzen vooraf bekend. In werkelijkheid zijn ze dat tot en met de volgende dag.</p>
     </div>
-    <p>Handelen kan geld opleveren, maar reken er niet te hard op:</p>
+    <p>Drie redenen om de opbrengst voorzichtig in te schatten:</p>
     <ul>
-      <li><b>Hoe meer batterijen, hoe minder ze verdienen.</b> Als iedereen op het goedkope uur koopt, is dat uur niet goedkoop meer. Onderzoekers van de universiteit van Groningen waarschuwden daar eind 2025 al voor.</li>
+      <li><b>Hoe meer batterijen, hoe minder ze verdienen.</b> Als veel batterijen op het goedkope uur laden, stijgt de prijs van dat uur. Onderzoekers van de universiteit van Groningen waarschuwden daar eind 2025 al voor.</li>
       <li><b>Je kunt twee keer belasting betalen.</b> Eén keer als jij de stroom van het net haalt, en nog een keer als iemand anders hem gebruikt nadat jij hem hebt teruggeleverd. Vanaf 1 januari 2027 mag je energieleverancier dat voorkomen, maar hij is het niet verplicht. Vraag ernaar.</li>
       <li><b>Alleen handelen loont niet.</b> Zonder salderen was een batterij die alleen op uurprijzen handelt in de proef niet terug te verdienen.</li>
     </ul>
     </div>
+    <div class="verdieping">
+<details class="diep"><summary>Het schema als optimalisatieprobleem</summary><div class="diep-in">
+<p>Met drie keuzes in acht blokken zijn er 3<sup>8</sup> = 6.561 schema's. Die rekent deze pagina allemaal door. Met 24 uren zijn het er 282 miljard, en bij kwartierprijzen is uitproberen onmogelijk. Het probleem heeft wel een vorm die een computer snel oplost.</p>
+<div class="formule"><math display="block"><mrow><mtext>min</mtext><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><mo stretchy="false">(</mo><msubsup><mi>p</mi><mi>t</mi><mtext>koop</mtext></msubsup><msub><mi>x</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>p</mi><mi>t</mi><mtext>verkoop</mtext></msubsup><msub><mi>y</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>t</mi></msub><mo>+</mo><msub><mi>O</mi><mi>t</mi></msub><mo>=</mo><msub><mi>H</mi><mi>t</mi></msub><mo>+</mo><msub><mi>L</mi><mi>t</mi></msub><mo>+</mo><msub><mi>y</mi><mi>t</mi></msub></mrow></math><math display="block"><mrow><msub><mi>E</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>E</mi><mi>t</mi></msub><mo>+</mo><msub><mi>L</mi><mi>t</mi></msub><mo>−</mo><mfrac><mrow><msub><mi>O</mi><mi>t</mi></msub></mrow><mrow><mi>η</mi></mrow></mfrac></mrow></math><p>Minimaliseer de kosten: inkoop <i>x</i> tegen de koopprijs, min teruglevering <i>y</i> tegen de verkoopprijs. In elk uur moet de balans kloppen: links wat er binnenkomt, rechts wat er heen gaat. <i>Z</i> is de zon, <i>H</i> het huis, <i>L</i> laden, <i>O</i> leveren. De inhoud volgt de vergelijking van 6 uur.</p></div>
+<p>Alle vergelijkingen zijn lineair. Zolang de koopprijs hoger is dan de verkoopprijs, is dit een lineair programma. Een laptop lost het voor een hele dag in een fractie van een seconde op. Bij negatieve prijzen kan het model tegelijk laden en ontladen, omdat verlies dan geld oplevert. Dan is een extra ja-of-nee-variabele per uur nodig.</p>
+<p>Een tweede methode is dynamisch programmeren. Die werkt van achter naar voren: de waarde <i>V</i> van een halfvolle batterij om drie uur hangt alleen af van wat er daarna nog kan gebeuren, en niet van hoe hij halfvol raakte.</p>
+<div class="formule"><math display="block"><mrow><msub><mi>V</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mtext>max</mtext><mi>a</mi></msub><mo stretchy="false">[</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>V</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>E</mi><mo>'</mo><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow></math><p>De beste waarde nu is de beste keuze <i>a</i>: de directe opbrengst <i>w</i> plus de waarde van de toestand die daarop volgt. Zo volstaat één berekening per uur en per laadniveau.</p></div>
+</div></details>
+<details class="diep"><summary>Waarom de opbrengst daalt als er meer batterijen komen</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><msub><mi>p</mi><mtext>laag</mtext></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>p</mi><mtext>laag</mtext></msub><mo>+</mo><mi>s</mi><mi>x</mi></mrow></math><math display="block"><mrow><msub><mi>p</mi><mtext>hoog</mtext></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>p</mi><mtext>hoog</mtext></msub><mo>−</mo><mi>s</mi><mi>x</mi></mrow></math><p>Laden verhoogt de lage prijs, leveren verlaagt de hoge. <i>x</i> is de energie die alle batterijen samen verplaatsen, <i>s</i> hoe sterk de prijs op extra vraag of aanbod reageert.</p></div><div class="formule"><math display="block"><mrow><mi>η</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mtext>hoog</mtext></msub><mo>−</mo><mi>s</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>p</mi><mtext>laag</mtext></msub><mo>+</mo><mi>s</mi><mi>x</mi></mrow></math><p>Handelaren stoppen als de hoge prijs maal het rendement gelijk is aan de lage prijs. Dan levert een extra batterij niets meer op.</p></div>
+<p>Economen noemen dit kannibalisatie. De eerste batterijen verdienen het meest en drukken daarmee de opbrengst van alle volgende. Voor de samenleving is dat gunstig, want de prijsverschillen nemen af. Voor een terugverdientijd die op de prijsverschillen van nu is gebaseerd, is het een risico.</p>
+<p>Een deel van de huidige handelswinst komt uit de onbalansmarkt. Daar betaalt netbeheerder TenneT voor het bijsturen van afwijkingen binnen het kwartier. Die markt is klein. CE Delft noemt de toekomstige inkomsten daar zeer onzeker.</p>
+</div></details>
+    </div>
   </article>
   <article class="moment" id="ochtend" data-t="24" aria-labelledby="ochtend-kop">
-    <header><p class="tijd">6 uur, de volgende dag</p><h2 id="ochtend-kop" tabindex="-1">Was het de moeite waard?</h2><p class="nu"></p></header>
+    <header><p class="tijd">6 uur, de volgende dag</p><h2 id="ochtend-kop" tabindex="-1">De balans over een jaar</h2><p class="nu"></p></header>
     <div class="tekst">
-    <p>Eén dag zegt weinig over een jaar. Hiernaast zie je per maand wat een batterij bij dit huis scheelt. Sleep aan de grootte.</p>
+    <p>Eén dag zegt weinig over een jaar. De grafiek toont per maand wat een batterij in dit huis bespaart.</p>
     <label for="ton-jaar">De batterij is <output id="o-ton-jaar" for="ton-jaar"></output></label>
     <input type="range" id="ton-jaar" min="1" max="15" step="1" value="5">
     <p id="jaar-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Milieu Centraal verwacht dat je een batterij nu waarschijnlijk niet terugverdient, en vindt je geld vaak beter besteed aan isolatie of een warmtepomp. De Consumentenbond komt voor een gemiddeld huishouden uit op ongeveer 15 jaar. Voor het maken van een batterij zijn ook veel energie en schaarse grondstoffen nodig.</p>
-    <p>Begin dus met wat niets kost: je stroom gebruiken als de zon schijnt.</p>
+    <p>Verbruik verschuiven naar de uren met zon kost niets, en verkleint het voordeel dat voor een batterij overblijft. Reken daarom eerst dat door.</p>
     </div>
     <div class="doen">
     <svg id="maanden" role="img" aria-label="Twaalf staven: wat de batterij per maand scheelt. In de zomer veel, in december en januari bijna niets."></svg>
-    <h3>Loop nog een dag mee</h3>
+    <h3>Een andere dag bekijken</h3>
     <div class="dagen" id="nog-een"><button type="button" data-dag="december">Een dag in december</button><button type="button" data-dag="grijs">Een grijze dag in juni</button><button type="button" data-dag="maart">Een zonnige dag in maart</button></div>
-    <p>Of kijk hoe de prijs van <a href="../saldering/">30 en 3 cent</a> is opgebouwd, en wat <a href="../energie/">één kWh</a> op elke route waard is.</p>
+    <p>Lees ook hoe de prijs van <a href="../saldering/">30 en 3 cent</a> is opgebouwd, en wat <a href="../energie/">één kWh</a> op elke route waard is.</p>
+    </div>
+    <div class="verdieping">
+<details class="diep"><summary>De oorspronkelijke artikelen en andere bronnen</summary><div class="diep-in">
+<ol class="literatuur">
+<li>Padhi, Nanjundaswamy en Goodenough, <a href="https://iopscience.iop.org/article/10.1149/1.1837571">Phospho-olivines as positive-electrode materials for rechargeable lithium batteries</a> (Journal of the Electrochemical Society, 1997). Het artikel waarmee ijzerfosfaat als batterijmateriaal begon.</li>
+<li>Weniger, Tjaden en Quaschning, <a href="https://solar.htw-berlin.de/wp-content/uploads/WENIGER-2013-Sizing-and-Grid-Integration-of-Residential-PV-Battery-Systems.pdf">Sizing and grid integration of residential PV battery systems</a> (IRES, 2013). Hoe groot een batterij bij een huishouden moet zijn; de toets voor ons model.</li>
+<li>Luthander, Widén, Nilsson en Palm, <a href="https://econpapers.repec.org/RePEc:eee:appene:v:142:y:2015:i:c:p:80-94">Photovoltaic self-consumption in buildings: a review</a> (Applied Energy, 2015). Overzicht van tientallen studies, met heldere definities.</li>
+<li>Moshövel e.a., <a href="https://econpapers.repec.org/RePEc:eee:appene:v:137:y:2015:i:c:p:567-575">Analysis of the maximal possible grid relief from PV-peak-power impacts by using storage systems for increased self-consumption</a> (Applied Energy, 2015). Waarom de regeling belangrijker is voor het net dan de grootte.</li>
+<li>Naumann e.a., <a href="https://portal.fis.tum.de/en/publications/analysis-and-modeling-of-calendar-aging-of-a-commercial-lifeposub/">Analysis and modeling of calendar aging of a commercial LiFePO<sub>4</sub>/graphite cell</a> (Journal of Energy Storage, 2018). Een voorbeeld van hoe veroudering wordt gemeten en voorspeld.</li>
+<li>Qi e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12114410/">Study on the multi-stage evolution of thermal runaway in lithium iron phosphate batteries</a> (Micromachines, 2025). Vrij toegankelijk. Hoe de lading van een cel bepaalt welk gas er vrijkomt.</li>
+<li>HTW Berlin, <a href="https://solar.htw-berlin.de/wp-content/uploads/HTW-aquu-Stromspeicher-Inspektion-2026.pdf">Stromspeicher-Inspektion 2026</a> en <a href="https://solar.htw-berlin.de/wp-content/uploads/WENIGER-2024-Wieso-bei-Hybridwechselrichtern-die-Effizienz-bei-wenigen-Hundert-Watt-wichtig-ist.pdf">de toelichting over kleine vermogens</a> (2024). Gemeten verliezen van systemen die te koop zijn.</li>
+<li>CE Delft voor Vereniging Eigen Huis, <a href="https://www.duurzaam-ondernemen.nl/wordpress/wp-content/uploads/2026/02/20260206-VEH-Onderzoeksrapportage-thuisbatterij.pdf">Onderzoeksrapportage thuisbatterij</a> (2026). De Nederlandse proef met dertien huizen.</li>
+<li>ESB, <a href="https://esb.nu/elektriciteitsprijzen-vaker-negatief-maar-minder-diep/">Elektriciteitsprijzen vaker negatief, maar minder diep</a> (het aantal uren onder nul), en Sandia, <a href="https://pvpmc.sandia.gov/?p=462">Loss of grid</a> (de grens van 2 seconden).</li>
+</ol>
+<p class="bij">De artikelen achter betaalmuren zijn op basis van hun samenvatting gebruikt. Leerboekkennis, zoals de celreactie, de wortelwet voor veroudering en de beschrijving van thermal runaway, is niet per zin van een bron voorzien.</p>
+</div></details>
     </div>
   </article>
 
   <nav class="route" aria-label="Door het etmaal"><button type="button" id="vorige"></button><button type="button" id="volgende"></button></nav>
 
   <footer>
-    <p>Geschreven op 22 december 2026, met de prijzen en regels van dat moment. Dit is uitleg, geen financieel advies.</p>
+    <p>Geschreven op 22 december 2026 en uitgebreid op 24 december 2026, met de prijzen en regels van dat moment. Dit is uitleg, geen financieel advies.</p>
     <p>Bronnen: <a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling">Rijksoverheid over salderen</a> en <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/dubbele-belasting-thuisbatterijen-te-voorkomen-vanaf-2027">over dubbele belasting</a>, <a href="https://www.duurzaam-ondernemen.nl/wordpress/wp-content/uploads/2026/02/20260206-VEH-Onderzoeksrapportage-thuisbatterij.pdf">CE Delft voor Vereniging Eigen Huis</a> (de proef, prijzen, levensduur en het verlies van 15 procent), Milieu Centraal over <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/thuisbatterij-zonne-energie-opslaan/">de thuisbatterij</a> en <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/meer-zonnestroom-zelf-verbruiken/">zelf verbruiken</a>, <a href="https://www.consumentenbond.nl/zonnepanelen/thuisbatterij">Consumentenbond</a>, NOS over <a href="https://nos.nl/artikel/2639959-einde-salderen-leidt-tot-run-op-thuisbatterijen-hoofd-koel-houden">het aantal batterijen</a> en <a href="https://nos.nl/l/2592957">de dalende opbrengst</a>, <a href="https://www.energievergelijk.nl/energieprijzen/stroomprijs">Energievergelijk over de stroomprijs</a>, <a href="https://salderingcheck.nl/terugleverkosten-per-leverancier-2026/">Salderingcheck over de vergoeding per leverancier</a>, <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/thuisbatterij-btw">Belastingdienst over btw</a>, <a href="https://www.rvo.nl/onderwerpen/netcongestie/registreer-uw-batterijsysteem">RVO over aanmelden</a> en de brandweer over <a href="https://www.brandweer.nl/onderwerpen/een-veilige-thuisbatterij/">vaste batterijen</a> en <a href="https://www.brandweer.nl/onderwerpen/plug-and-play-thuisbatterij/">batterijen met stekker</a>. De opbouw van de batterij: <a href="https://aurorasolar.com/home-solar/blog/energy-101/how-a-solar-battery-works">Aurora Solar</a> en <a href="https://www.pytesess.com/Low-Voltage-Battery/V5.html">een voorbeeld van fabrikant Pytes</a>.</p>
     <p>De verdeling van zon en verbruik over de dag en het jaar is door ons nagemaakt. Ze sluit aan bij de voorbeelden van Milieu Centraal: 15 kWh op een dag in juni en 2,5 kWh op een dag in december.</p>
   </footer>
 </main>
 <script src="model.js?v=12"></script>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="huis.js?v=12"></script>
-<script src="binnenkant.js?v=12"></script>
-<script src="spel.js?v=12"></script>
-<script src="rekenhulp.js?v=1"></script>
-<script src="thuisbatterij.js?v=12"></script>
+<script src="huis.js?v=13"></script>
+<script src="binnenkant.js?v=13"></script>
+<script src="spel.js?v=13"></script>
+<script src="rekenhulp.js?v=2"></script>
+<script src="../energie/grafiek.js?v=1"></script>
+<script src="diep.js?v=1"></script>
+<script src="thuisbatterij.js?v=13"></script>
+<script src="../energie/verdieping.js?v=1"></script>
 </body>
 </html>

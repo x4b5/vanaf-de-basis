@@ -1,4 +1,4 @@
-/* De offerte op de keukentafel: verdient de batterij zich terug? Het rekenwerk zelf staat in model.js. */
+/* De offerte: verdient de batterij zich terug? Het rekenwerk zelf staat in model.js. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -20,7 +20,7 @@
     $('jaren').setAttribute('viewBox', `0 0 ${w} ${h}`);
     $('jaren').innerHTML =
       `<rect class="leeftijd" x="${x(LEEFTIJD[0])}" y="${boven}" width="${x(LEEFTIJD[1]) - x(LEEFTIJD[0])}" height="${onder - boven}"/>` +
-      `<text x="${x(12.5)}" y="20" text-anchor="middle">batterij is op</text>` +
+      `<text x="${x(12.5)}" y="20" text-anchor="middle">verwacht einde</text>` +
       `<path class="nul" d="M${l} ${y(0)}H${r}"/><text class="vet" x="${l}" y="${y(0) - 8}">terugverdiend</text>` +
       `<path class="stand" d="M${x(0)} ${y(-aanschaf)}L${x(EIND)} ${y(perJaar * EIND - aanschaf)}"/>` +
       (terug <= EIND ? `<circle class="punt" cx="${x(terug)}" cy="${y(0)}" r="7"/>` : '') +
@@ -40,9 +40,9 @@
     $('zelf').textContent = `${getal(uit.zelfZonder * 100)}% → ${getal(uit.zelfMet * 100)}%`;
     $('perjaar').textContent = euro(uit.euro);
     $('terug').textContent = uit.euro <= 0 ? 'nooit' : terug > 50 ? 'meer dan 50 jaar' : getal(terug) + ' jaar';
-    $('oordeel').textContent = terug < LEEFTIJD[0] ? 'Met deze getallen heb je hem terugverdiend voordat hij op is.'
-      : terug <= LEEFTIJD[1] ? 'Met deze getallen is het kantje boord: terugverdiend rond de tijd dat hij op is.'
-      : 'Met deze getallen is hij eerder op dan terugverdiend.';
+    $('oordeel').textContent = terug < LEEFTIJD[0] ? 'Met deze getallen is hij terugverdiend binnen de verwachte levensduur.'
+      : terug <= LEEFTIJD[1] ? 'Met deze getallen valt het terugverdienen samen met het einde van de levensduur.'
+      : 'Met deze getallen is de levensduur eerder om dan de terugverdientijd.';
     tekenJaren(aanschaf, uit.euro);
   }
 

@@ -1,0 +1,15 @@
+/* De ingeklapte verdieping, voor energie/, saldering/ en thuisbatterij/. De knop staat in verdieping.js. */
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; } .leeswijzer button { background: var(--papier); }
+details.diep { border: 0; padding: 0; margin-top: 14px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 20px; } .diep-in > * { max-width: 46rem; } .diep-in > * + * { margin-top: 14px; } .diep-in p { margin-top: 0; } .diep-in > * + p, .diep-in p + p { margin-top: 14px; } .diep-in h4 { margin: 24px 0 0; font: 600 1.0625rem/1.4 var(--tekst); }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; }
+.formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block math; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { font-size: .9375rem; line-height: 1.5; }
+.literatuur { padding-left: 1.3em; display: grid; gap: 10px; }
+/* grafieken in de verdieping: altijd op een licht vlak */
+.grafiek { display: block; width: 100%; height: 280px; border-radius: 12px; background: #fff; } .grafiek text { fill: var(--ti); font: 400 15px var(--tekst); } .grafiek .vet { font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.grafiek .as { fill: none; stroke: var(--ti); stroke-width: 1.5; } .grafiek .rooster { stroke: #dfe6e6; } .grafiek .streep { stroke: var(--ti); stroke-width: 1.5; stroke-dasharray: 5 5; } .grafiek .lijn { fill: none; stroke-width: 4; stroke-linejoin: round; } .grafiek .punt { stroke: var(--ti); stroke-width: 2.5; }
+.maten { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .maten th, .maten td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--lijn); text-align: right; } .maten th:first-child, .maten td:first-child { text-align: left; font-weight: 400; } .maten thead th { font-weight: 600; vertical-align: bottom; }
+@media (max-width: 700px) { .formule { padding: 12px; } .formule math { font-size: 1.05rem; } .grafiek { height: 240px; } .diep-in { padding-inline: 12px; } }
+@media (max-width: 380px) { .formule math { font-size: .9375rem; } }

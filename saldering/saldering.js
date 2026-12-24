@@ -40,9 +40,10 @@
     $('stand').textContent = `2026: ${euro(u.met.totaal)} · 2027: ${euro(u.zonder.totaal)}`;
     $('uitleg').textContent = u.streep < 0.5 ? 'Er valt niets weg te strepen, dus het einde van salderen maakt hier geen verschil.'
       : `Je streepte ${getal(u.streep)} kWh weg. Voortaan koop je die voor ${prijs(koop)} en ${over < 0 ? `betaal je ${cent(-over)} bij als je ze verkoopt` : `houd je er ${cent(over)} aan over als je ze verkoopt`}. ${zin}`;
+    $('som-live').textContent = `Met de getallen op de rekening: ${getal(u.streep)} kWh × (${prijs(koop)} − ${prijs(over / 100)}) = ${euro(u.streep * (koop - over / 100))}.`;
     const anders = bereken({ opwek, verbruik, zelf: Math.min(100, zelf + 10), koop, krijg: krijg / 100, kosten: kosten / 100 });
     const a = u.met.totaal - anders.met.totaal, b = u.zonder.totaal - anders.zonder.totaal;
-    $('zelf-tekst').textContent = zelf === 100 ? 'Alles zelf gebruiken lukt in het echt bijna nooit.' : `Tien procent erbij scheelt je in 2026 ${euro(a)} en in 2027 ${euro(b)}. ${Math.round(a) === 0 && Math.round(b) > 0 ? 'Met salderen maakte het niet uit wanneer je de stroom gebruikte. Nu wel.' : ''}`;
+    $('zelf-tekst').textContent = zelf === 100 ? 'Volledig eigen verbruik komt in een gewoon huishouden vrijwel niet voor.' : `Tien procent erbij scheelt je in 2026 ${euro(a)} en in 2027 ${euro(b)}. ${Math.round(a) === 0 && Math.round(b) > 0 ? 'Met salderen maakte het niet uit wanneer je de stroom gebruikte. Nu wel.' : ''}`;
   }
 
   /* ---- Welk blad ligt open? ---- */

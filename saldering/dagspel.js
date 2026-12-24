@@ -50,8 +50,8 @@
     document.getElementById('d-met').textContent = euro(r.met);
     document.getElementById('d-zonder').textContent = euro(r.zonder);
     const over = r.zonder - besten;
-    document.getElementById('d-oordeel').textContent = over < .005 ? 'Lager kan niet. Alles draait op de zon, en toch verkoop je nog wat over is.'
-      : `Het kan nog ${euro(over)} goedkoper. ${over > 1 ? 'Kijk vooral naar de auto: die gebruikt het meest.' : 'Je bent er bijna.'}`;
+    document.getElementById('d-oordeel').textContent = over < .005 ? 'Dit is het laagste bedrag dat met deze drie apparaten haalbaar is. Een deel van de opwek blijft over en wordt verkocht.'
+      : `Het kan nog ${euro(over)} goedkoper. ${over > 1 ? 'De auto heeft het grootste effect, omdat die het meeste gebruikt.' : 'Het resterende verschil is klein.'}`;
   }
   invoer.forEach(i => i.addEventListener('input', toon));
   addEventListener('resize', toon);
