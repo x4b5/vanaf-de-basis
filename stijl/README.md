@@ -22,7 +22,7 @@ De tekenstijl zelf staat in de map van het thema, niet hier.
 <html lang="nl" data-onderwerp="mcp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=3">
 <link rel="stylesheet" href="mcp.css?v=3">
 ...
 <script src="../stijl/helder.js?v=1"></script>
@@ -39,6 +39,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Thema | Kleur | Titelletter | Hoe je tekent |
 |---|---|---|---|
 | AI | lichtblauw met kobalt | Spectral | Werkplaats: machines van binnen, witte panelen, gekleurde knoppen en draden |
+| Hoe AI leert | citroengeel met balpenblauw | Playwrite NL | Schrijfblok: geel papier, inkt in hokjes, oranje telt mee en blauw telt tegen |
 | Economie | hemelsblauw met goud | Outfit | Reisaffiche: grote vlakken zonder omtrek, markt, haven, munten en fabriek |
 | Energie, saldering | zonnegeel met bosgroen | Bricolage Grotesque | Knipwerk: lagen gekleurd papier over elkaar, met een klein schaduwrandje en geen omtrek |
 | Thuisbatterij | aqua met zongeel | Red Hat Display | Opengewerkt huis: dunne donkere omtrek, felle techniek, bleke meubels |
@@ -50,6 +51,9 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Git en GitHub | appelgroen | Lexend | Stickers: dikke ronde omtrek, taart, foto's en een map met kelder |
 | Digitale veiligheid | cyaan met geel | Zilla Slab | Slotenmaker: sloten en sleutels doorgezaagd, metaal in twee tinten, pinnen elk een kleur |
 | Quantumcomputer | abrikoos met paars | Syne | Rimpels in water: ringen en bulten zonder omtrek, oranje is omhoog en paars omlaag |
+| AI en werk | blank hout met turkoois | Fredoka | Blokkendoos: houten poppetjes die hun werk als stapel blokken dragen |
+| DNA aanpassen | oranje met pruim | Fredoka | Kralensnoer: elke letter een kraal met een vaste kleur, cellen als zachte vormen zonder omtrek, paars is veranderd |
+| AI en filosofie | oranje met paarse inkt | Young Serif | Lantaarns: effen figuren zonder omtrek, elk met een rond raampje. Geel licht betekent dat daar iemand iets meemaakt |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

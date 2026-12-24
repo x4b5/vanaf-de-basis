@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="dna">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA aanpassen vanaf de basis</title>
+<meta name="description" content="Eén verkeerde letter in je DNA kan je ziek maken. Zoek die letter, knip er zelf in, en ontdek wat er kan en mag bij een tomaat, een patiënt en een embryo. CRISPR en genetische modificatie in gewone taal.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=3">
+<link rel="stylesheet" href="dna.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="aanloop">
+      <h1>Eén verkeerde letter</h1>
+      <p class="lede">DNA is een recept van drie miljard letters. Hieronder zie je er negen, uit het recept voor bloed. Eén van de 27 mogelijke veranderingen maakt je ernstig ziek. Klik op de kralen en zoek hem.</p>
+    </div>
+    <div class="gen">
+      <svg id="vat" viewBox="0 0 760 222" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Een bloedvat van opzij, met de bloedcellen die bij deze letters horen. De tekst eronder vertelt wat er gebeurt."></svg>
+      <div class="snoer" id="snoer" role="group" aria-label="Negen letters DNA. Klik op een letter om hem te veranderen."></div>
+      <div class="gen-onder">
+        <div aria-live="polite"><p class="uitkomst" id="gen-tekst"></p><p class="teller" id="gen-teller"></p></div>
+        <div class="knoppen"><button type="button" id="gen-terug">Zet terug</button><button type="button" id="gen-toon">Laat hem zien</button></div>
+      </div>
+    </div>
+    <p class="namen">Er zijn maar vier letters: A, C, G en T. Drie op een rij staan samen voor één bouwsteen van het lichaam. Zo'n verkeerde letter opzoeken en veranderen heet <b>gene-editing</b>, of genbewerking. Het bekendste gereedschap ervoor heet <b>CRISPR</b>. <b>Genetische modificatie</b> is de naam voor alles waarbij mensen DNA aanpassen, ook met oudere technieken.</p>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="stuk twee-kolom om" id="malaria">
+    <div class="tekst">
+      <h2>Waarom bestaat die fout nog?</h2>
+      <p>Van elk recept heb je er twee, één van je vader en één van je moeder. Ziek word je pas als de verkeerde letter in allebei staat. Heb je er één, dan merk je er meestal weinig van.</p>
+      <p>Sterker nog: met één verkeerde letter ben je beter beschermd tegen ernstige malaria. De arts Tony Allison ontdekte dat rond 1953 in Oost-Afrika. Waar veel malaria was, hielp de letter mensen overleven, en dus bleef hij bestaan. Wat in het ene lichaam een fout is, is in het andere een voordeel.</p>
+      <p>In Nederland hebben tussen de 1.300 en 2.000 mensen sikkelcelziekte.</p>
+      <p class="bron">Bronnen: <a href="https://ncbi.nlm.nih.gov/clinvar/RCV000016574.81">ClinVar over deze letter</a>, <a href="https://medlineplus.gov/ency/article/000572.htm">MedlinePlus over hemoglobine C</a>, <a href="https://en.wikipedia.org/wiki/Sickle_cell_disease">Wikipedia over sikkelcelziekte en malaria</a> en <a href="https://nos.nl/l/2509145">NOS, februari 2024</a>.</p>
+    </div>
+    <div><figure class="foto"><img src="foto/sikkel.jpg" width="960" height="720" loading="lazy" alt="Bloed onder de microscoop: ronde rode cellen, met daartussen een paar smalle, kromme cellen."><figcaption>Echt bloed van iemand met sikkelcelziekte. Zoek de smalle, kromme cellen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Sickle_Cell_Blood_Smear.JPG">Keith Chambers</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    <figure class="foto laag"><img src="foto/safari.jpg" width="960" height="947" loading="lazy" alt="Een tent onder een paar bomen op een droge grasvlakte, met twee oude auto’s ernaast."><figcaption>Het kamp waar Tony Allison in 1953 bloed verzamelde. Foto: <a href="https://commons.wikimedia.org/wiki/File:Blood_collecting_safari,_1953.jpg">Tony Allison</a>, publiek domein, bijgesneden.</figcaption></figure></div>
+  </section>
+
+  <section class="stuk" id="zoeken">
+    <div class="tekst">
+      <h2>Vind die ene plek in drieduizend boeken</h2>
+      <p>Druk je DNA af met een miljoen letters per boek, dan vul je er drieduizend. In één daarvan staat de regel die je zoekt. Bladeren duurt te lang. CRISPR zoekt daarom met een <b>zoekcode</b>: een kort snoertje dat alleen blijft plakken waar de letters erbij passen. Hoe lang moet die code zijn?</p>
+    </div>
+    <div class="bak">
+      <div class="schuiven">
+        <div><label for="lengte">Lengte van de zoekcode <output id="o-lengte" for="lengte"></output></label><input type="range" id="lengte" min="1" max="20" value="6"></div>
+        <div><label for="fout">Letters die mogen afwijken <output id="o-fout" for="fout"></output></label><input type="range" id="fout" min="0" max="3" value="0"></div>
+      </div>
+      <div class="code" id="code" aria-hidden="true"></div>
+      <p class="uitkomst" id="zoek-tekst" aria-live="polite"></p>
+      <div class="kastvlak"><svg id="kast" role="img" aria-label="Een kast met drieduizend boeken. Gekleurd zijn de boeken waarin de zoekcode ook op een verkeerde plek past."></svg></div>
+      <ul class="legenda"><li><i style="background:#8f1d5e"></i>de goede plek</li><li><i style="background:#ff8a3d"></i>past hier ook, maar dat is de verkeerde plek</li></ul>
+    </div>
+    <div class="twee-kolom">
+      <div>
+        <p>Echte zoekcodes zijn twintig letters lang. Toch is dat geen garantie. De schaar neemt soms genoegen met een code die bijna klopt. Zet de tweede schuif maar eens op drie. Knippen op een verkeerde plek is een belangrijk risico van CRISPR.</p>
+        <p class="bron">Dit is een kansberekening alsof de letters willekeurig staan. Echt DNA herhaalt zichzelf vaker. Daar staat tegenover dat de schaar ook nog een vast herkenningsteken naast de plek nodig heeft. Bronnen: <a href="https://genome.gov/about-genomics/fact-sheets/A-Brief-Guide-to-Genomics">NHGRI</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8484971">Vicente e.a., 2021</a>.</p>
+      </div>
+      <figure class="foto"><img src="foto/nobel.jpg" width="960" height="455" loading="lazy" alt="Twee portretten naast elkaar: Emmanuelle Charpentier en Jennifer Doudna."><figcaption>De schaar is niet uitgevonden maar gevonden. Bacteriën knippen er virussen mee kapot. Emmanuelle Charpentier (links) en Jennifer Doudna maakten er gereedschap van en kregen in 2020 de Nobelprijs. Foto's: <a href="https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg">Bianca Fioretti (Hallbauer &amp; Fioretti) en Duncan Hull (The Royal Society)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="stuk" id="knippen">
+    <div class="tekst">
+      <h2>Knippen is makkelijk. Netjes plakken niet.</h2>
+      <p>Een cel leest DNA per drie letters, zonder spaties. Deze zin werkt net zo. Knip erin en kijk wat ervan overblijft.</p>
+    </div>
+    <div class="bak">
+      <div class="knoppen" id="gereedschap" role="group" aria-label="Kies je gereedschap"><button type="button" data-g="schaar">De schaar</button><button type="button" data-g="voorbeeld">Schaar met voorbeeld</button><button type="button" data-g="gum">Gum en potlood</button></div>
+      <div class="knoppen" id="inkt" role="group" aria-label="Welke letter schrijf je?"><span>Schrijf een</span><button type="button">R</button><button type="button">V</button><button type="button">M</button><button type="button">A</button></div>
+      <div class="zin" id="zin" role="group" aria-label="De zin, per drie letters"></div>
+      <p class="uitkomst" id="zin-tekst" aria-live="polite"></p>
+      <ul class="klussen"><li id="klus-uit"><b>Klus 1:</b> zet het recept uit. Maak de zin onleesbaar. <i></i></li><li id="klus-rat"><b>Klus 2:</b> maak van de KAT een RAT en laat de rest heel. <i></i></li></ul>
+      <div class="knoppen"><button type="button" id="zin-terug">Nieuwe zin</button></div>
+    </div>
+    <p class="tekst na">Iets kapotmaken lukt met de schaar bijna altijd. Eén gemiste letter en alles erachter verschuift. Iets herstellen is veel lastiger. Dat verschil bepaalt wat artsen nu kunnen, en het leidde tot een slimme omweg.</p>
+  </section>
+
+  <section class="stuk" id="behandeling">
+    <div class="tekst">
+      <h2>De behandeling die de fout laat staan</h2>
+      <p>Baby's met sikkelcelziekte hebben de eerste maanden weinig last. Voor de geboorte gebruikt een kind namelijk ander hemoglobine, uit een ander recept, en daar zit geen fout in. Schuif de leeftijd omhoog en kijk wat er dan gebeurt.</p>
+    </div>
+    <div class="twee-kolom om">
+      <div class="fabriek">
+        <figure class="plaat"><svg id="fabriek" viewBox="0 0 760 420" role="group" aria-label="Twee fabriekjes maken hemoglobine voor dezelfde bloedcel. Tussen de twee zit een rem."></svg></figure>
+        <svg id="bloed" viewBox="0 0 760 74" role="img" aria-label="Een rij bloedcellen. Hoe minder hemoglobine uit de babyfabriek, hoe meer kromme cellen."></svg>
+      </div>
+      <div>
+        <label for="leeftijd">Leeftijd <output id="o-leeftijd" for="leeftijd"></output></label>
+        <input type="range" id="leeftijd" min="0" max="24" value="0">
+        <p class="uitkomst" id="fabriek-tekst" aria-live="polite"></p>
+        <div class="knoppen"><button type="button" class="vol" id="knip-rem">Knip de rem door</button></div>
+        <div class="cijferlijst" id="fabriek-lijst" role="group" aria-label="Uitleg bij de tekening"></div>
+        <p class="na" id="fabriek-deel" aria-live="polite"></p>
+        <p class="bron">De verhoudingen zijn een schets, geen meting.</p>
+      </div>
+    </div>
+    <div class="tekst na">
+      <p>Repareren hoeft dus niet. Artsen gebruiken de schaar waar hij goed in is: iets uitzetten. Ze maken de rem kapot, en de babyfabriek gaat weer draaien. Het middel heet Casgevy. Het was in 2023 het eerste goedgekeurde medicijn met CRISPR ter wereld.</p>
+    </div>
+    <h3 class="na">Een prik is het niet</h3>
+    <figure class="plaat na"><svg id="reis" viewBox="0 0 760 236" role="group" aria-label="De behandeling in vier stappen: stamcellen eruit, knippen in het lab, plaatsmaken met chemokuur, en terug in het merg."></svg></figure>
+    <div class="cijferlijst" id="reis-lijst" role="group" aria-label="De vier stappen"></div>
+    <p class="tekst na" id="reis-tekst" aria-live="polite"></p>
+    <div class="twee-kolom">
+      <div>
+        <h3>28 van de 29</h3>
+        <svg class="uitslag na" id="uitslag" viewBox="0 0 540 78" role="img" aria-label="29 bloedcellen, waarvan er één krom is."></svg>
+        <p class="na">Van de 29 mensen met sikkelcelziekte die lang genoeg gevolgd waren, hadden er 28 minstens een jaar geen ernstige pijnaanval meer. Of het een leven lang werkt, weet nog niemand.</p>
+      </div>
+      <div>
+        <h3>En in Nederland?</h3>
+        <p class="na">Goedgekeurd is nog niet vergoed. De prijs in Amerika ligt rond de twee miljoen dollar. Het Zorginstituut adviseerde in februari 2026 om het middel alleen te vergoeden als de prijs flink daalt. De adviescommissie noemde minstens 24 procent. In juli 2026 zijn afspraken gemaakt over welke patiënten het dan krijgen. Of het middel inmiddels wordt vergoed, was op 24 december 2026 niet terug te vinden.</p>
+        <p class="bron">Bronnen: <a href="https://www.ema.europa.eu/en/news/first-gene-editing-therapy-treat-beta-thalassemia-and-severe-sickle-cell-disease">EMA over werking en resultaten</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4569336">onderzoek naar baby-hemoglobine</a>, <a href="https://www.zorginstituutnederland.nl/documenten/2026/02/13/acp-advies-exagamglogene-autotemcel-casgevy-voor-de-behandeling-ernstige-sikkelcelziekte">advies over de prijs</a>, <a href="https://www.zorginstituutnederland.nl/documenten/2026/07/06/weesgeneesmiddelenarrangement-exagamglogene-autotemcel-casgevy">afspraken over patiënten</a> en <a href="https://www.horizonscangeneesmiddelen.nl/geneesmiddelen/exagamglogene-autotemcel?versie=versie-8">Horizonscan over de kosten</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stuk" id="erven">
+    <div class="tekst">
+      <h2>Welke cel je aanpast, maakt alles uit</h2>
+      <p>De schaar is steeds dezelfde. Maar de ene aanpassing verdwijnt met de patiënt, en de andere gaat mee naar mensen die nog niet geboren zijn. Kies een cel.</p>
+    </div>
+    <div class="knoppen" id="cellen" role="group" aria-label="Welke cel pas je aan?"><button type="button" data-cel="lever">Levercellen van een baby</button><button type="button" data-cel="bloed">Stamcellen in het merg</button><button type="button" data-cel="embryo">Een embryo van één cel</button></div>
+    <div class="twee-kolom om na">
+      <figure class="plaat"><svg id="erf" viewBox="0 0 760 400" role="img" aria-label="Een stamboom: één persoon, drie kinderen en zes kleinkinderen. Paars is waar de aanpassing zit."></svg></figure>
+      <div>
+        <h3 id="erf-kop"></h3>
+        <p id="erf-verhaal"></p>
+        <p class="uitkomst" id="erf-tekst" aria-live="polite"></p>
+        <div class="knoppen"><button type="button" id="erf-weer">Laat het lot opnieuw kiezen</button></div>
+        <p class="bron">Bronnen: <a href="https://www.chop.edu/news/one-year-anniversary-worlds-first-personalized-crispr-gene-therapy-child-rare-genetic-disease">kinderziekenhuis CHOP</a> en <a href="https://www.pennmedicine.org/news/worlds-first-patient-treated-with-personalized-crispr-therapy">Penn Medicine</a> over KJ, <a href="https://www.scientificamerican.com/article/crispr-babies-scientist-sentenced-to-3-years-in-prison/">Scientific American</a> over He Jiankui, <a href="https://www.eerstekamer.nl/overig/20261201/embryowet_geconsolideerd/document">artikel 24 van de Embryowet</a> en <a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zwangerschap-en-geboorte/regels-voor-handelingen-met-embryos">Rijksoverheid</a>.</p>
+      </div>
+    </div>
+    <p class="tekst na">De volgende stap is een infuus dat in het lichaam zelf knipt, zonder laboratorium en zonder chemokuur. Tegen erfelijk angio-oedeem, een ziekte met gevaarlijke zwellingen, is zo'n middel ver. In het onderzoek daalde het aantal aanvallen met 87 procent. De Amerikaanse toezichthouder beslist er uiterlijk 10 maart 2027 over. <a href="https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fda-acceptance-biologics-license">Dat meldt de maker zelf</a>.</p>
+  </section>
+
+  <section class="stuk" id="eten">
+    <div class="twee-kolom om">
+      <div class="tekst">
+        <h2>En de tomaat op je bord?</h2>
+        <p>Boeren veranderen al duizenden jaren het DNA van planten, zonder het te weten. Ze zaaiden steeds de zaden van de beste plant. Zo werd een taai gras met een paar harde korrels langzaam mais.</p>
+        <p>Met CRISPR kan zoiets gericht en in veel minder tijd. In Japan is sinds 2021 een tomaat te koop waarin één gen is uitgezet. Daardoor maakt hij vier tot vijf keer zoveel GABA, een stof die volgens de maker goed is voor je bloeddruk.</p>
+      </div>
+      <figure class="foto laag"><img src="foto/mais.jpg" width="960" height="595" loading="lazy" alt="Drie aren onder elkaar: boven een dun sprietje met een paar korrels, in het midden een kleine aar, onder een grote maiskolf."><figcaption>Boven teosinte, het wilde gras. Onder mais. In het midden een kruising van die twee. Foto: <a href="https://commons.wikimedia.org/wiki/File:Maize-teosinte.jpg">John Doebley</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <div class="bak" id="tomaat">
+      <h3>Maak een tomaat en kijk wat er op het bordje moet</h3>
+      <div class="twee-kolom om na">
+        <div>
+          <figure class="plaat"><svg id="winkel" viewBox="0 0 640 330" role="img" aria-label="Een zak zaad en een kist tomaten met een bordje. De tekst eronder zegt of er genetisch gemodificeerd op moet staan."></svg></figure>
+          <div aria-live="polite"><p class="uitkomst" id="regel-kop"></p><p id="regel-tekst"></p></div>
+        </div>
+        <div>
+          <label for="aantal">Aantal aanpassingen <output id="o-aantal" for="aantal"></output></label>
+          <input type="range" id="aantal" min="1" max="40" value="1">
+          <fieldset class="keus"><legend>Waar komt het DNA vandaan?</legend>
+            <label><input type="radio" name="herkomst" value="eigen" checked>Van de tomaat zelf, of een plant waarmee hij kan kruisen</label>
+            <label><input type="radio" name="herkomst" value="vreemd">Van een heel andere soort, zoals een bacterie</label></fieldset>
+          <fieldset class="keus"><legend>Wat kan hij?</legend>
+            <label><input type="checkbox" id="spuit">Hij kan tegen onkruidverdelger</label></fieldset>
+          <fieldset class="keus"><legend>Wanneer?</legend>
+            <label><input type="radio" name="wanneer" value="nu">Nu</label>
+            <label><input type="radio" name="wanneer" value="straks" checked>Vanaf 17 juli 2028</label></fieldset>
+        </div>
+      </div>
+      <p class="bron">Vereenvoudigd. In de wet gelden ook grenzen per gen en per soort aanpassing. Planten die met deze nieuwe technieken zijn gemaakt, mogen niet in de biologische landbouw.</p>
+    </div>
+    <div class="voortegen">
+      <div><h3>Waarom mensen dit willen</h3><ul><li>Planten die zelf tegen een ziekte kunnen, hoeven minder bespoten te worden.</li><li>Een ras aanpassen aan droogte of hitte duurt korter dan met kruisen.</li><li>Met lichtere regels kunnen ook kleine kwekers meedoen.</li></ul></div>
+      <div><h3>Waarom mensen twijfelen</h3><ul><li>Zonder etiket kun je in de winkel niet zelf kiezen.</li><li>Grote bedrijven kunnen octrooi vragen op de aangepaste planten.</li><li>Sommige onderzoekers vinden dat ook kleine aanpassingen een veiligheidstoets nodig hebben.</li></ul></div>
+    </div>
+    <p class="bron">Bronnen: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601388">Verordening (EU) 2026/1388</a>, <a href="https://www.bvl.bund.de/EN/Tasks/GeneticEngineering/1_Tasks/08_New_Genomic_Techniques/02_LegislativeInitiatives_to_Regulate_NGT_Organisms/regulations_NGT_node.html">uitleg van de Duitse toezichthouder BVL</a>, <a href="https://www.preprints.org/manuscript/202609.2120">de grens van twintig</a>, <a href="https://food.ec.europa.eu/plants/new-genomic-techniques_en">Europese Commissie</a>, <a href="https://nos.nl/l/2627448">NOS, augustus 2026</a>, <a href="https://www.bnnvara.nl/zembla/artikelen/genetische-modificatie-uitgelegd-wat-wil-de-eu-veranderen">Zembla over de twijfels</a>, <a href="https://www.t-pirc.tsukuba.ac.jp/wp/wp-content/uploads/2021/12/GABA-enriched-tomato-is-first-CRISPR-edited-food-to-enter-market.pdf">Nature Biotechnology over de tomaat</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2702805">onderzoek naar mais</a>.</p>
+  </section>
+
+  <section class="stuk" id="grens-trekken">
+    <div class="tekst">
+      <h2>Waar trek jij de grens?</h2>
+      <p>Zes keer dezelfde techniek. Er is geen goed antwoord. Kies eerst zelf, dan zie je wat nu mag.</p>
+    </div>
+    <ul class="grens" id="grens"></ul>
+    <p class="uitkomst" id="grens-tekst" aria-live="polite">Je keuzes worden niet bewaard.</p>
+    <p class="bron">Bronnen: <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/biotechnologie/kansen-en-risicos-biotechnologie">Rijksoverheid over biotechnologie</a> en <a href="https://www.repository.cam.ac.uk/handle/1810/342599">onderzoek naar DNA en lengte</a>. De andere bronnen staan hierboven.</p>
+  </section>
+
+  <footer>
+    <p>Geschreven op 24 december 2026. Regels, prijzen en behandelingen veranderen snel. Dit is uitleg, geen medisch advies. Heb je vragen over een erfelijke ziekte, ga dan naar je huisarts.</p>
+  </footer>
+</main>
+<noscript><p class="kolom">De proefjes op deze pagina hebben JavaScript nodig.</p></noscript>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="letters.js?v=1"></script>
+<script src="cel.js?v=1"></script>
+<script src="regels.js?v=1"></script>
+</body>
+</html>
