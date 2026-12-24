@@ -20,6 +20,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
 - Kernfusie: je klimt langs een thermometer naar 150 miljoen graden en weer terug, staat in deze repo in `kernfusie/`
 - Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
+- Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -122,3 +123,9 @@ In `quantumcomputer/` speelt de lezer één spel twee keer: een sleutel zoeken i
 (het algoritme van Grover, doorgerekend), `proeven.js` heeft de proefjes ertussen en `binnenkant.js` de opengewerkte machine. Oranje is overal een golf omhoog, paars een golf
 omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de meetlat (`LAT` in `proeven.js`) en de tekst onder "Hoe ver zijn we?" aan. De foto's in
 `quantumcomputer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
+testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.
+`straat.js` heeft de opengewerkte winkel, het zoeken in commits, de poorten en het uitrollen, `agent.js` alles over werken met agents. Het verloop van de agent is nagespeeld en staat in
+`opdracht()`. De cijfers zijn van 24 december 2026. Snel verouderen het aandeel van agents, de onderzoeken naar snelheid, de versies in het CI-voorbeeld, de instellingen van Claude Code en
+de tekst onder `#in-2027`. De foto's in `software-engineering/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
