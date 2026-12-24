@@ -19,7 +19,7 @@
     $('o-dubbel').textContent = komma(dubbel) + ' maanden';
     $('o-houdt').textContent = houdt === EIND ? 'tot eind 2028' : houdt === 0 ? 'niet meer' : houdt === 1 ? '1 maand' : houdt + ' maanden';
     const top = 40 * 2 ** (houdt / dubbel);
-    $('groei-tekst').textContent = `Eind 2028 maakt AI dan in de helft van de gevallen een klus af van ongeveer ${duur(top)} voor een mens.` + (top > 200000 ? ' Zo ver doortrekken zegt eigenlijk niets meer.' : '');
+    $('groei-tekst').textContent = `Eind 2028 voltooit AI dan in de helft van de gevallen een taak van ongeveer ${duur(top)} voor een mens.` + (top > 200000 ? ' Zo ver doortrekken zegt eigenlijk niets meer.' : '');
 
     const svg = $('groei'), w = svg.clientWidth, h = 300, l = 82, r = 14, max = 60000;
     const x = m => l + (m + 22) / (EIND + 22) * (w - l - r);
@@ -51,10 +51,10 @@
     $('slot-tekst').classList.toggle('laat', teLaat > 0 || gat > 0);
     // wat al met het nieuwe slot is bewaard, blijft veilig; het gaat om wat vlak voor de overstap nog met het oude slot werd verstuurd
     $('slot-tekst').textContent = gat > 0
-      ? `Te laat. Het oude slot breekt ${gat} jaar voordat de nieuwe sloten er zijn.`
+      ? `Te laat. De oude versleuteling breekt ${gat} jaar voordat de overstap klaar is.`
       : teLaat > 0
       ? `Te laat. Wat je vlak voor de overstap verstuurt, kan ${teLaat} jaar te vroeg worden gelezen.`
-      : 'Op tijd. Tegen de tijd dat het oude slot breekt, hoeft niets van wat erachter zat nog geheim te zijn.';
+      : 'Op tijd. Als de oude versleuteling breekt, hoeft niets wat ermee is beveiligd nog geheim te zijn.';
   }
 
   // CBS, elektriciteit geleverd aan datacenters, 2017 tot en met 2025
@@ -70,7 +70,7 @@
     svg.innerHTML = BASIS.map((v, h) => { const x = 50 + h * b, a = laadt(h) ? AUTO : 0, vol = v + a > GRENS; return vak(x + 1.5, y(v), b - 3, 226 - y(v), '#ffd58a') + (a ? vak(x + 1.5, y(v + a), b - 3, a * 1.95, vol ? '#d9381b' : '#2bb673') : ''); }).join('') +
       pad(`M44 ${y(GRENS)}H${w - 8}`, 'none', 4, INKT, 'stroke-dasharray="10 7"') + `<text x="50" y="${y(GRENS) - 10}" class="vet">meer kan het net niet aan</text>` + [0, 6, 12, 18].map(h => `<text x="${50 + (h + .5) * b}" y="250" text-anchor="middle">${h} uur</text>`).join('');
     $('o-laden').textContent = uur + ' uur';
-    $('file-tekst').textContent = over ? `File: ${over} uur lang vraagt de wijk meer dan het net aankan. De auto's hebben ’s nachts ook tijd genoeg.` : 'Geen file. De wijk gebruikt evenveel stroom, alleen op een ander moment. Er kan zelfs nog iemand bij.';
+    $('file-tekst').textContent = over ? `${over} uur lang vraagt de wijk meer dan het net aankan. Voor de auto's is ’s nachts ook genoeg tijd.` : 'De wijk blijft de hele dag onder de grens. Ze gebruikt evenveel stroom, alleen op andere uren.';
   }
 
   /* Apotheek: gemiddeld 13,6 procent eraf, en na het stoppen in 18 maanden terug */
@@ -90,7 +90,7 @@
     svg.innerHTML = `<g transform="translate(${smal ? 0 : (w - 640) / 2} ${(280 - 280 * k) / 2}) scale(${f1(k * 100) / 100})">` + `<g transform="translate(${smal ? -38 : 0} 0)">` + blok(40, 40, 116, 210, 18, '#5b3b30') + vak(48, 50, 100, 188, '#fff6ef', 6) + (app ? vak(58, 66, 80, 54, KLEUR.portemonnee, 6) + rond(78, 86, 9, '#ffffff') + pad('M64 108q14 -18 28 0Z', '#ffffff') + vak(58, 132, 80, 34, '#2bb673', 6) + pad('M84 149l9 9l17 -18', 'none', 6, '#ffffff') : vak(58, 66, 80, 112, '#7a2530', 6) + rond(98, 108, 17, 'none', 4, '#ffd58a') + pad('M78 146h40M84 158h28', 'none', 4, '#ffd58a')) + '</g>' +
       pad(`${smal ? 'M126 146h34' : 'M192 146H262'}m-14 -12l14 12l-14 12`, 'none', 8, INKT) + `<g transform="translate(${px - 300} 0)">` + blok(300, 34, 290, 216, 14, '#ffe3cf') + `<text x="320" y="68" class="${g}">De winkel ziet</text>` + (app ? vak(320, 96, 250, 92, '#2bb673', 12) + '<text x="445" y="152" text-anchor="middle" class="wit">Ja, boven de 18</text>' : REGELS.map((t, i) => vak(320, 82 + i * 32, 250, 27, '#ffffff', 6) + `<text x="332" y="${102 + i * 32}" class="${g}">${t}</text>` + pad(`M508 ${96 + i * 32}h50`, 'none', 7, '#d9381b')).join('')) + '</g></g>';
     document.querySelectorAll('[data-pas]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pas === pas));
-    $('pas-tekst').textContent = app ? 'De winkel krijgt één antwoord, en dat is alles wat hij nodig heeft.' : 'De winkel wilde alleen weten of je 18 bent, en heeft nu genoeg om zich als jou voor te doen.';
+    $('pas-tekst').textContent = app ? 'De winkel krijgt één antwoord, en dat is alles wat hij nodig heeft.' : 'De winkel hoefde alleen te weten of je 18 bent. Met deze gegevens kan iemand zich als jou voordoen.';
   }
   document.querySelectorAll('[data-pas]').forEach(b => b.addEventListener('click', () => { pas = b.dataset.pas; tekenPas(); }));
 
@@ -98,15 +98,15 @@
   const KOPPEN = [
     ['Salderen stopt op 1 januari', 'vast', 'Dit staat in de wet.'],
     ['In 2029 betalen we met de digitale euro', 'plan', 'Er ligt een voorlopig akkoord en een planning. De invoering in 2029 heet daarin “mogelijk”.'],
-    ['AI doet in 2028 in één klus jaren werk', 'gok', 'Dan moet de groei van nu zo doorgaan. Dat is een lijn die iemand doortrekt.'],
+    ['AI voltooit in 2028 taken van jaren werk', 'gok', 'Dan moet de groei van nu zo doorgaan. Dat is een lijn die iemand doortrekt.'],
     ['Strenge regels voor AI bij sollicitaties vanaf december 2027', 'vast', 'Het staat in de wet. Wel is het al een keer uitgesteld, dus ook een wet kan veranderen.'],
     ['Wachtrij voor stroom in Utrecht voorbij in 2035', 'gok', 'De gemeente verwacht dit. Eerder was 2029 de planning.'],
-    ['Energie en zorg hebben in 2030 nieuwe digitale sloten', 'plan', 'Dit is de Europese planning. De landen moeten het nog uitvoeren.']];
+    ['Energie en zorg gebruiken in 2030 nieuwe versleuteling', 'plan', 'Dit is de Europese planning. De landen moeten het nog uitvoeren.']];
   const STEMPEL = { vast: 'Wet', plan: 'Planning', gok: 'Schatting' }, keuze = {};
   function krant() {
-    $('kranten').innerHTML = KOPPEN.map(([kop, goed, uitleg], i) => { const k = keuze[i]; return `<div class="krant ${k ? goed : ''}"><h4>${kop}</h4><div class="kies" role="group" aria-label="Stempel">${Object.entries(STEMPEL).map(([s, t]) => `<button type="button" data-kop="${i}" data-stempel="${s}" aria-pressed="${k === s}">${t}</button>`).join('')}</div>${k ? `<p><b>${k === goed ? 'Klopt.' : `Nee, dit is een ${STEMPEL[goed].toLowerCase()}.`}</b> ${uitleg}</p>` : ''}</div>`; }).join('');
+    $('kranten').innerHTML = KOPPEN.map(([kop, goed, uitleg], i) => { const k = keuze[i]; return `<div class="krant ${k ? goed : ''}"><h4>${kop}</h4><div class="kies" role="group" aria-label="Stempel">${Object.entries(STEMPEL).map(([s, t]) => `<button type="button" data-kop="${i}" data-stempel="${s}" aria-pressed="${k === s}">${t}</button>`).join('')}</div>${k ? `<p><b>${k === goed ? 'Dat klopt.' : `Nee, dit is een ${STEMPEL[goed].toLowerCase()}.`}</b> ${uitleg}</p>` : ''}</div>`; }).join('');
     const n = Object.keys(keuze).length, g = Object.entries(keuze).filter(([i, k]) => KOPPEN[i][1] === k).length;
-    $('krant-tekst').textContent = n === KOPPEN.length ? `${g} van de 6 goed gestempeld. Deze vraag werkt bij elk nieuwsbericht over de toekomst: wie zegt het, en staat het al ergens vast?` : '';
+    $('krant-tekst').textContent = n === KOPPEN.length ? `${g} van de 6 goed ingedeeld. Dezelfde twee vragen helpen bij elk bericht over de toekomst: wie zegt het, en is het al ergens vastgelegd?` : '';
   }
   $('kranten').addEventListener('click', e => { const b = e.target.closest('[data-kop]'); if (!b) return; keuze[b.dataset.kop] = b.dataset.stempel; krant(); $('kranten').querySelector(`[data-kop="${b.dataset.kop}"][data-stempel="${b.dataset.stempel}"]`).focus(); });
 

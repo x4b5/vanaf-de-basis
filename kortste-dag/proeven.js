@@ -19,7 +19,7 @@
       [0, 10, 20, 30].map(i => tekst(x(i) + (i === 30 ? 14 : 0), H - 14, J().datum(i, { day: 'numeric', month: 'short' }), '', i === 30 ? 'end' : 'middle')).join('') +
       rij.map(i => i === nu ? '' : rond(x(i), y(d[i].onder), 6, '#ffc72e', 2, '#ff8a3c')).join('') + (nu < N ? zon(x(nu), y(d[nu].onder), 12) : '') +
       (best >= 0 && rij.length > 1 ? tekst(Math.max(120, Math.min(w - 100, x(best))), y(d[best].onder) - 34, `vroegst tot nu toe: ${J().datum(best, { day: 'numeric', month: 'short' })}`, 'vet') : '');
-    $('p-avond-tekst').textContent = bezocht.has(12) && [...bezocht].some(i => i > 13) ? 'Gevonden: rond 13 december. Daarna gaat de zon alweer later onder, terwijl de dag nog korter wordt. Hoe kan dat? Dat zie je op 21 december.' : nu < 12 ? 'Vandaag gaat de zon nog eerder onder dan gisteren. Schuif door.' : 'Wordt het nog vroeger? Kijk ook een paar dagen verder.';
+    $('p-avond-tekst').textContent = bezocht.has(12) && [...bezocht].some(i => i > 13) ? 'Het minimum ligt rond 13 december. Daarna gaat de zon weer later onder, terwijl de dag nog korter wordt. De verklaring staat bij 21 december.' : nu < 12 ? 'Vandaag gaat de zon nog iets eerder onder dan gisteren.' : 'Vergelijk deze dag met een paar dagen eerder en later.';
   }
 
   /* 21 december: krimpen en schuiven los van elkaar */
@@ -33,7 +33,7 @@
     svg.innerHTML = `<defs>${verloop('v-p2', [['#5a6cc4', 0], ['#8fa0ea', .5], ['#5a6cc4', 1]])}</defs><rect width="${w}" height="${H}" fill="url(#v-p2)"/><path d="${lijn(a.concat(o.slice().reverse()))}Z" fill="#ffe28a"/>` +
       pad(lijn(a), 'none', 4, '#ff8a3c') + pad(lijn(o), 'none', 4, '#ff8a3c') + `<path class="midden" d="M${x(20)} 118V210"/>` + tekst(x(20), 158, 'kortste dag', 'vet') + tekst(x(20), 178, '21 december') +
       (recht ? tekst(w / 2, 52, 'elke dag gelijk', 'vet op-nacht') : !k ? tekst(w / 2, 52, 'alles steeds later', 'vet op-nacht') : vlag(vroeg, a[vroeg][1], `vroegste avond: ${J().datum(vroeg, { day: 'numeric', month: 'short' })}`) + vlag(laat, o[laat][1], `laatste ochtend: ${J().datum(laat, { day: 'numeric', month: 'short' })}`, true));
-    $('p-december-tekst').textContent = recht ? 'Zonder krimpen en zonder schuiven is elke dag hetzelfde.' : !k ? 'Alleen schuiven: de zon komt elke dag later op en gaat elke dag later onder.' : !s ? 'Alleen krimpen: nu vallen de vroegste avond, de kortste dag en de laatste ochtend wél samen.' : 'Samen trekken ze de vroegste avond en de laatste ochtend uit elkaar.';
+    $('p-december-tekst').textContent = recht ? 'Zonder krimpen en zonder schuiven is elke dag hetzelfde.' : !k ? 'Alleen schuiven: de zon komt elke dag later op en gaat elke dag later onder.' : !s ? 'Alleen krimpen: nu vallen de vroegste avond, de kortste dag en de laatste ochtend samen.' : 'Samen trekken ze de vroegste avond en de laatste ochtend uit elkaar.';
   }
 
   /* 30 december: één draai is net niet genoeg. De aarde reist 36 graden per draai, dus na 400 graden is het weer middag. */
@@ -46,8 +46,8 @@
     $('p-draai').innerHTML = `<defs>${verloop('v-p3', [['#fff0b8', 0], ['#cdd8ff', .6]])}</defs><rect width="560" height="330" fill="url(#v-p3)"/>` + pad('M' + Array.from({ length: 31 }, (_, i) => plek(-40 + i * 17).map(f1).join(' ')).join('L'), 'none', 3, '#8f9be0', 'stroke-dasharray="3 9"') +
       zon(zx, zy, 32) + `<path d="M${f1(x)} ${f1(y)}L${zx} ${zy + 60}" stroke="#ff9a3c" stroke-width="3" stroke-dasharray="9 7"/>` + (g > 20 ? aarde(ax, ay, naarZon, true) : '') + aarde(x, y, wijs) + (goed ? tekst(x, y + 58, 'weer middag', 'vet') : '');
     $('o-draai').textContent = g < 4 ? 'middag' : goed ? 'weer middag' : g < 352 ? 'onderweg' : g <= 372 ? 'één hele draai' : g < 394 ? 'nog even' : 'te ver';
-    $('p-draai-tekst').textContent = goed ? 'Nu wijst jouw rode pijl weer naar de zon. Dat extra stukje zit in onze 24 uur, maar als gemiddelde. Eind december is er een halve minuut meer nodig, en dus is het elke dag een halve minuut later middag.'
-      : g < 4 ? 'De rode pijl ben jij. Hij wijst naar de zon, dus het is middag.' : g >= 352 && g <= 372 ? 'De aarde is precies één keer rond, maar jouw pijl wijst nog naast de zon.' : g > 404 ? 'Te ver, de middag is alweer voorbij.' : 'Draai door tot jouw pijl weer naar de zon wijst.';
+    $('p-draai-tekst').textContent = goed ? 'De pijl wijst weer naar de zon. De extra draai zit in onze 24 uur, maar als gemiddelde. Eind december is er een halve minuut meer nodig, en dus is het elke dag een halve minuut later middag.'
+      : g < 4 ? 'De rode pijl is een vaste plek op aarde. Hij wijst naar de zon, dus het is daar middag.' : g >= 352 && g <= 372 ? 'De aarde is precies één keer rond, maar de pijl wijst nog naast de zon.' : g > 404 ? 'Te ver, de middag is alweer voorbij.' : 'De pijl wijst van de zon af. Bij de volgende middag wijst hij er weer naartoe.';
   }
 
   /* 3 januari: de baan om de zon. Dag 2 is 3 januari. */

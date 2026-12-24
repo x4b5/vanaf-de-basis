@@ -49,3 +49,20 @@ dialog { width: min(1040px, calc(100vw - 24px)); max-height: calc(100vh - 24px);
   dialog { padding: 18px 14px; } .paar { grid-template-columns: minmax(0, 1fr); min-height: 12.5em; } #sluit { float: none; margin: 0 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .paneel, #kaart .slagboom { transition: none; } }
+
+/* De verdieping: dicht tot je haar opent. Tekst links, rekenmodel rechts. */
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; }
+.formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { font-size: .9375rem; line-height: 1.5; }
+details.diep { border: 0; padding: 0; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 24%, var(--papier)); color: var(--inkt); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; box-shadow: 0 0 0 1.5px #ffffff8c; } .diep[open] > summary::before { content: '−'; }
+.diep-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px 40px; align-items: start; padding: 4px 16px 20px; } .diep-in > div { min-width: 0; } .diep-in > div > * { margin: 0; max-width: none; } .diep-in > div > * + * { margin-top: 14px; } .diep-in > div:only-child { max-width: 46rem; }
+.diep .grafiek { background: #fff; border-radius: 12px; } .diep .grafiek text { fill: var(--ti); font-size: 13px; stroke: none; } .diep .grafiek .vet { font-weight: 600; } .grafiek .as { stroke: #d5d7e2; stroke-width: 1.5; }
+.diep .model > label { margin-top: 10px; } .diep output { font-variant-numeric: tabular-nums; } .diep .uit { font: 700 1.125rem/1.4 var(--titel); min-height: 2.8em; } .diep .bij { font-size: .9375rem; line-height: 1.5; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+.literatuur { padding-left: 1.3em; display: grid; gap: 10px; } .literatuur li { overflow-wrap: anywhere; }
+.diep table { width: 100%; border-collapse: collapse; background: #fff; color: var(--ti); border-radius: 12px; font-size: .9375rem; font-variant-numeric: tabular-nums; } .diep th, .diep td { padding: 8px 12px; text-align: right; border-bottom: 1px solid #d5d7e2; } .diep th:first-child { text-align: left; } .diep tr:last-child > * { border: 0; }
+@media (max-width: 480px) { .formule { padding: 12px; } .formule math { font-size: 1.02rem; } }
+.paneel .diep-in { grid-template-columns: minmax(0, 1fr); padding: 2px 14px 18px; } article > .diep, article > details { margin-top: 16px !important; } article > .leeswijzer { margin-top: 18px !important; }
+.code { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--ti); color: #eafff5; font: 400 .875rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-x: auto; tab-size: 2; min-height: 17em; } code { font: 400 .92em ui-monospace, Menlo, Consolas, monospace; }
+.keus.klein button { font-size: .9375rem; padding: 6px 14px; } .stappen { padding-left: 1.3em; display: grid; gap: 8px; } .diep table { font-size: .875rem; } .diep th, .diep td { padding: 7px 8px; } .diep output { font-variant-numeric: normal; }

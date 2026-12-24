@@ -8,14 +8,14 @@
     noordkaap: { naam: 'Noordkaap', breedte: 71.17, lengte: 25.78, land: 'noord' }, libreville: { naam: 'Libreville', breedte: .39, lengte: 9.45, land: 'evenaar', vast: true } // Gabon: dezelfde wintertijd als wij, geen zomertijd
   };
   const TUSSENDOOR = [
-    [0, 'De zon staat laag en de middagen zijn kort. Let op de avond: die gaat elke dag nog een beetje eerder in. Over een paar dagen stopt dat.'],
+    [0, 'De zon staat laag en de middagen zijn kort. De avond begint elke dag nog iets eerder, maar dat houdt over een paar dagen op.'],
     [38, 'Nu doet ook de ochtend mee. De zon komt eerder op en gaat later onder, dus het licht wint aan twee kanten.'],
     [78, 'Er komt elke dag bijna vier minuten licht bij. De zon klimt ook elke middag wat hoger. Vergelijk zijn baan met die van 21 december.'],
-    [122, 'De bomen lopen uit en de avonden rekken op. Merk je dat het steeds minder hard gaat? De top komt in zicht.'],
-    [209, 'De langste dag is voorbij, maar daar merk je nog weinig van. Er gaat elke dag maar een beetje licht af.'],
+    [122, 'De bomen lopen uit en de avonden rekken op. De toename wordt per dag kleiner, omdat de langste dag nadert.'],
+    [209, 'De langste dag is voorbij. Het verschil is nog klein: er gaat per dag maar een paar minuten licht af.'],
     [222, 'De avonden worden korter, eerst langzaam en dan steeds sneller. Ook de baan van de zon zakt weer.'],
-    [301, 'Het licht gaat er snel af. Sleep de zon eens naar zes uur in de avond en blader dan verder: op een dag is het dan ineens donker.'],
-    [339, 'De blaadjes vallen en de dagen krimpen nog, maar steeds minder hard. Straks is het raadsel van december weer terug.']];
+    [301, 'Het licht gaat er snel af. Zet de zon bovenaan op zes uur in de avond en blader verder om te zien op welke dag het dan donker is.'],
+    [339, 'De dagen worden nog korter, maar steeds langzamer. In december lopen de avond en de ochtend opnieuw uit de pas.']];
 
   const nacht = i => Date.UTC(2026, 11, 1 + i) - 36e5;
   const verhalen = [...document.querySelectorAll('[data-dag]')].map(el => ({ el, dag: +el.dataset.dag, van: +el.dataset.van, tot: +el.dataset.tot }));

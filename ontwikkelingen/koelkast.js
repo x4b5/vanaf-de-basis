@@ -5,11 +5,11 @@
   // y: hoogte in de tekening, b: halve breedte van de plaat
   const PLATEN = [
     { naam: 'Kamer', kleur: '#ff6b45', c: '20 °C', y: 40, b: 0, tekst: 'Hier staan gewone computers. Die sturen signalen naar beneden en lezen het antwoord uit.' },
-    { naam: 'Eerste plaat', kleur: '#ff9a3c', c: '−223 °C', y: 150, b: 186, tekst: 'Een koelmachine doet het grove werk. Kouder dan de koudste plek op aarde is het hier al.' },
+    { naam: 'Eerste plaat', kleur: '#ff9a3c', c: '−223 °C', y: 150, b: 186, tekst: 'Een koelmachine haalt de meeste warmte weg. Het is hier al kouder dan waar ook in de natuur op aarde.' },
     { naam: 'Tweede plaat', kleur: '#ffc933', c: '−269 °C', y: 246, b: 162, tekst: 'Zo koud dat helium bijna vloeibaar is. Hier worden de zwakke signalen van de chip versterkt.' },
     { naam: 'Derde plaat', kleur: '#5cc9a0', c: '−272,4 °C', y: 338, b: 138, tekst: 'Kouder dan de lege ruimte tussen de sterren: daar is het ongeveer −270 °C.' },
     { naam: 'Vierde plaat', kleur: '#3fa7ea', c: '−273,05 °C', y: 422, b: 114, tekst: 'Een mengsel van twee soorten helium haalt de laatste restjes warmte weg.' },
-    { naam: 'De chip', kleur: '#3f62e0', c: '−273,13 °C', y: 500, b: 90, tekst: 'Helemaal onderin zitten de rekendeeltjes. Nog twee honderdste graad kouder en je bent bij het absolute nulpunt: kouder bestaat niet.' }
+    { naam: 'De chip', kleur: '#3f62e0', c: '−273,13 °C', y: 500, b: 90, tekst: 'Onderin zitten de qubits. Nog twee honderdste graad kouder en je bent bij het absolute nulpunt, de laagst mogelijke temperatuur.' }
   ];
   const $ = id => document.getElementById(id), svg = $('koelkast'), schuif = $('diepte');
   const M = 270, DIK = 13;
