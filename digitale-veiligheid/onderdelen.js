@@ -1345,7 +1345,8 @@ function koppelLegenda(fig, attribuut) {
       t.classList.add('tabel-stapel');
       t.querySelectorAll('tbody tr').forEach((rij) =>
         rij.querySelectorAll('td').forEach((cel, i) => {
-          cel.dataset.label = koppen[i] ?? '';
+          // een rij die met een th begint, schuift de cellen één kolom op
+          cel.dataset.label = koppen[i + rij.querySelectorAll('th').length] ?? '';
         }),
       );
     }

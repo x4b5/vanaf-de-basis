@@ -3,16 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Waarom dit saai voelt | Digitale veiligheid</title>
+    <title>Waarom beveiliging blijft liggen | Digitale veiligheid</title>
     <meta name="description" content="De helft van Nederland maakt zich geen zorgen. Zie met twaalf deuren waarom." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=4" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
     <a class="overslaan" href="#inhoud">Naar de inhoud</a>
@@ -21,8 +22,12 @@
         <nav aria-label="Terug en hulp">
           <a class="terug" href="../">← Alle onderwerpen</a><a href="./">Digitale veiligheid</a><a class="nood" href="noodgeval.html">Net opgelicht of gehackt?</a>
         </nav>
-        <h1>Waarom dit saai voelt</h1>
-        <p class="lede">Bijna iedereen weet dat het beter kan, en bijna niemand doet het. Dat is geen domheid. Het zit in één woordje.</p>
+        <h1>Waarom beveiliging blijft liggen</h1>
+        <p class="lede">De meeste mensen weten dat hun beveiliging beter kan en laten het er toch bij. Onderzoek wijst op drie oorzaken, en geen daarvan is onwil.</p>
+        <div class="leeswijzer">
+          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
+        </div>
       </div>
       <figure class="getekend">
         <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M-20 -40H220V101H-20Z" fill="#ffe9c2"/><path d="M-20 100H220V160H-20Z" fill="#c99a68"/><path d="M-20 100H220" fill="none" stroke="var(--ti)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="12" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="15" y="34" width="30" height="66" fill="#3dbf88" stroke="var(--ti)" stroke-width="1.7"/><rect x="19" y="39" width="22" height="22.4" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="19" y="67" width="22" height="23.8" fill="#9fe0c2" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="39" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="58" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="61" y="34" width="30" height="66" fill="#44626d" stroke="var(--ti)" stroke-width="1.7"/><path d="M61 100V34L79.6 43.6V109.6Z" fill="#ff7564" stroke="var(--ti)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M65.2 68.7V41.9L75.4 47.9V72.9Z" fill="#ffb3a8"/><rect x="104" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="107" y="34" width="30" height="66" fill="#57b1f2" stroke="var(--ti)" stroke-width="1.7"/><rect x="111" y="39" width="22" height="22.4" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="111" y="67" width="22" height="23.8" fill="#aedaf9" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="131" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="150" y="31" width="36" height="69" fill="#fff" stroke="var(--ti)" stroke-width="1.9"/><rect x="153" y="34" width="30" height="66" fill="#a78bea" stroke="var(--ti)" stroke-width="1.7"/><rect x="157" y="39" width="22" height="22.4" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><rect x="157" y="67" width="22" height="23.8" fill="#d3c5f7" stroke="var(--ti)" stroke-width="1" stroke-opacity=".5"/><circle cx="177" cy="69" r="2.2" fill="#ffc23d" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/></svg>
@@ -31,24 +36,24 @@
     <main id="inhoud">
       <section class="lab breed" id="soms-proef" data-soms="" aria-labelledby="soms-kop">
         <p class="lab-soort">Zelf proberen</p>
-        <h2 id="soms-kop">Twaalf deuren, en het woordje “soms”</h2>
-        <p>Je hebt “twee-staps-inloggen”. Ergens. Dat voelt als geregeld. Zet hieronder zelf deuren op slot en stuur dan een inbreker langs. Hij hoeft er maar één te vinden.</p>
+        <h2 id="soms-kop">Eén beveiligd account is nog geen beveiliging</h2>
+        <p>Wie inloggen in twee stappen op één plek gebruikt, kan eerlijk zeggen dat hij het gebruikt. Een aanvaller zoekt alleen de plek waar het ontbreekt. Beveilig hieronder accounts en laat er dan een aanvaller langsgaan.</p>
         <div class="deurenrij" data-deuren=""></div>
         <p class="lab-knoppen">
-          <button type="button" class="knop" data-stuur="">Stuur de inbreker langs</button> <button type="button" class="knop licht" data-alles="">Alles op slot</button>
-          <button type="button" class="knop licht" data-leeg="">Alles open</button>
+          <button type="button" class="knop" data-stuur="">Start de aanval</button> <button type="button" class="knop licht" data-alles="">Alles beveiligen</button>
+          <button type="button" class="knop licht" data-leeg="">Alles wissen</button>
         </p>
         <p class="uitkomst" data-uit="" aria-live="polite"></p>
       </section>
       <div class="vooraan" data-vooraan="">
         <aside class="kort">
           <p>
-            <strong>In het kort:</strong> dat is geen domheid en geen luiheid. Er zijn drie redenen. Je denkt dat het al geregeld is, omdat je het ergens hebt geregeld. Je bent moe
+            <strong>In het kort:</strong> er zijn drie redenen. Je denkt dat het al geregeld is, omdat je het ergens hebt geregeld. Je bent moe
             van alle keuzes. En niemand heeft het ooit vastgemaakt aan iets wat je al kende.
           </p>
         </aside>
         <div class="naardoen" data-zelf-doen="">
-          <p class="kopje">Zelf doen, zonder gedoe</p>
+          <p class="kopje">Zelf doen</p>
           <ul>
             <li><a href="huischeck.html">Kijk in twee minuten waar je staat</a><span class="waar">Dit staat op de pagina ‘De huischeck’.</span></li>
             <li><a href="een-avond.html">Zes stappen, en dan ben je klaar</a><span class="waar">Dit staat op de pagina ‘Ik heb één avond’.</span></li>
@@ -56,17 +61,24 @@
         </div>
       </div>
       <p>
-        Misschien viel de huischeck je tegen. Misschien dacht je: ja, dat weet ik wel, maar het komt er niet van. Dat is het gewoonste patroon dat er is. En er is onderzoek naar.
-        Deze pagina gaat niet over inbrekers. Hij gaat over jou, en waarom dit onderwerp zo makkelijk van je aandacht af glijdt.
+        Weten en doen lopen hier ver uiteen. Deze pagina gaat over dat verschil: hoe groot het is, hoe het is gemeten en wat het verklaart.
       </p>
+      <details class="diep">
+        <summary>Van één deur naar honderd accounts: de kansrekening</summary>
+        <div class="diep-in">
+          <p>Een kleine kans per account wordt een grote kans als je er veel hebt. Als elk account in een jaar met kans p opengaat, los van de andere, dan geldt:</p>
+          <div class="formule"><math display="block"><mrow><mi>P</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><msup><mo stretchy="false">&#x00029;</mo><mi>n</mi></msup></mrow></math><p>P is de kans dat er minstens één opengaat, n het aantal accounts. De uitkomst is één min de kans dat het overal goed gaat.</p></div>
+          <div class="model" data-model="deuren"><p>Kans op minstens één open account</p><div><label for="de-n">Accounts <output id="de-n-uit" for="de-n"></output></label><input type="range" id="de-n" min="1" max="150" step="1" value="60" /></div><div><label for="de-p">Kans per account per jaar <output id="de-p-uit" for="de-p"></output></label><input type="range" id="de-p" min="1" max="50" step="1" value="10" /></div><svg viewBox="0 0 640 236" role="img" aria-label="Kromme die stijgt met het aantal accounts en afvlakt naar honderd procent."></svg><p class="antwoord" aria-live="polite"></p></div>
+          <p>De kans per account is een vrije keuze, want een betrouwbaar gemiddelde is er niet. Ook “los van de andere” klopt vaak niet. Met overal hetzelfde wachtwoord zijn de accounts juist gekoppeld: één lek opent ze allemaal. En je e-mail is geen gewone deur, omdat je daarmee de andere wachtwoorden kunt vervangen.</p>
+        </div>
+      </details>
       <h2 id="welk-cijfer-geven-nederlanders-zichzelf">Welk cijfer geven Nederlanders zichzelf?</h2>
       <p>
         Gemiddeld een 6,9 voor het omgaan met online risico’s. Dat cijfer staat sinds 2022 ongeveer stil. Tien procent geeft zichzelf een onvoldoende. Drie op de tien geven
         zichzelf een acht of hoger.
       </p>
       <p>
-        Bij de huischeck stond die vraag ook. Hij telde niet mee voor je score. Was jouw cijfer hoger dan het aantal deuren dat dichtstaat? Dan ben je in goed gezelschap. Hieronder
-        lees je waarom.
+        Bij de huischeck stond die vraag ook. Hij telde niet mee voor je score. Was jouw cijfer hoger dan het aantal deuren dat dichtstaat? Dat komt vaak voor. Hieronder staat waarom.
       </p>
       <h2 id="maken-nederlanders-zich-zorgen">Maken Nederlanders zich zorgen?</h2>
       <p>
@@ -74,7 +86,7 @@
         procent maakt zich veel zorgen. (<a href="https://alertonline.veiliginternetten.nl/media/documents/Hoofdrapport_Alert_Online_2025.pdf">bron</a>)
       </p>
       <section class="vraagje" data-vraagje="">
-        <p class="eyebrow">Even denken</p>
+        <p class="eyebrow">Controlevraag</p>
         <fieldset>
           <legend>Waarom maken mensen die zich weinig zorgen maken, zich weinig zorgen?</legend>
           <label class="optie"
@@ -107,14 +119,14 @@
         <summary><span class="pijl" aria-hidden="true">›</span> Lees hoe het zit</summary>
         <div class="inhoud">
           <p>
-            Ondertussen kreeg 72 procent van de Nederlanders in twaalf maanden een vorm van cybercrime op zijn dak. Meestal phishing (55 procent). Telefonische helpdeskfraude
+            Ondertussen kreeg 72 procent van de Nederlanders in twaalf maanden te maken met een vorm van cybercrime. Meestal phishing (55 procent). Telefonische helpdeskfraude
             verdubbelde in één jaar van 15 naar 29 procent.
           </p>
-          <p>Dus: driekwart van ons wordt geprobeerd, en de helft van ons ligt er niet wakker van.</p>
+          <p>Bijna driekwart krijgt er dus mee te maken, en de helft maakt zich weinig zorgen.</p>
           <figure class="grafiek">
             <ul>
               <li data-kleur="rood" style="--n: 0">
-                <span class="g-label">Kreeg cybercrime op zijn dak</span><span class="g-baan"><span class="g-balk" style="--deel: 72%"></span></span
+                <span class="g-label">Kreeg te maken met cybercrime</span><span class="g-baan"><span class="g-balk" style="--deel: 72%"></span></span
                 ><span class="g-waarde">72%</span>
               </li>
               <li data-kleur="inkt" style="--n: 1">
@@ -138,14 +150,13 @@
             Vijfenvijftig procent tegen achtenveertig.
           </p>
           <p>
-            Dat is het oudste denkfoutje dat er is: een gevaar is echt voor een ander, en theoretisch voor mij. Onderzoekers noemen het optimisme-vertekening. Het is precies wat er
-            gebeurt als je bij een verhaal over een gehackte buurman denkt: ja, maar die klikte dan ook op alles.
+            Mensen schatten een gevaar voor zichzelf stelselmatig lager in dan voor anderen. Onderzoekers noemen dat optimisme-vertekening. Je merkt het als je bij een gehackte buurman meteen een reden bedenkt waarom het jou niet zou gebeuren.
           </p>
         </div>
       </details>
       <h2 id="waarom-denk-ik-dat-het-al-geregeld-is">Waarom denk ik dat het al geregeld is?</h2>
       <p>
-        Omdat je het ergens hebt geregeld. Gevraagd of ze veilig doen, antwoordt bijna iedereen ja. Gevraagd of ze het overal doen, antwoordt bijna niemand ja. Het verschil zit in
+        Omdat je het ergens hebt geregeld. Gevraagd of ze veilig doen, zeggen de meeste mensen ja. Gevraagd of ze het overal doen, zegt een veel kleinere groep ja. Het verschil zit in
         het woordje <em>soms</em>.
       </p>
       <aside class="noot">
@@ -184,7 +195,7 @@
               </p>
             </figcaption>
           </figure>
-          <p>Het verschil zit niet in het onderzoek. Het zit in het woordje <em>soms</em>.</p>
+          <p>Het verschil zit in de vraagstelling: “gebruik je het” tegenover “gebruik je het overal”.</p>
           <p>
             Je hebt twee-staps-inloggen. Op één plek. Waarschijnlijk op je bank, want die dwong je. Daarmee ben je in het ene onderzoek iemand die twee-staps-inloggen gebruikt, en
             in het andere iemand die het niet overal heeft. Allebei waar.
@@ -203,6 +214,17 @@
               ><span class="herkomst">Foto: <a href="https://commons.wikimedia.org/wiki/File:White_Hallway_(Unsplash).jpg" rel="nofollow noopener">chuttersnap</a>, CC0, verkleind.</span>
             </figcaption>
           </figure>
+        </div>
+      </details>
+      <details class="diep">
+        <summary>Is het negeren van advies misschien verstandig?</summary>
+        <div class="diep-in">
+          <p>In 2009 verdedigde Cormac Herley dat gebruikers beveiligingsadvies om een goede reden afwijzen. Een advies kost iedereen elke dag tijd, terwijl het maar een klein deel van de mensen voor schade behoedt. Je kunt narekenen waar het omslagpunt ligt:</p>
+          <div class="formule"><math display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>S</mi></mrow><mrow><mi>N</mi><mo>&#x000B7;</mo><mi>w</mi></mrow></mfrac></mrow></math><p>t is de tijd per persoon per jaar die een advies mag kosten, S de totale schade per jaar, N het aantal inwoners en w wat een uur waard is.</p></div>
+          <div class="model" data-model="tijd"><p>Hoeveel tijd mag een advies kosten?</p><div><label for="ti-schade">Totale schade <output id="ti-schade-uit" for="ti-schade"></output></label><input type="range" id="ti-schade" min="69" max="1500" step="1" value="69" /></div><div><label for="ti-uur">Waarde van een uur vrije tijd <output id="ti-uur-uit" for="ti-uur"></output></label><input type="range" id="ti-uur" min="5" max="40" step="1" value="15" /></div><p class="antwoord" aria-live="polite"></p></div>
+          <p>De schuif begint bij de bijna 69 miljoen euro die in 2025 bij de Fraudehelpdesk is gemeld. De werkelijke schade is hoger, want van de slachtoffers van online oplichting deed 16,9% aangifte. Gerekend is met 14,9 miljoen mensen van 15 jaar en ouder, afgeleid uit cijfers van het CBS.</p>
+          <p>De som heeft beperkingen. Ze rekent met een gemiddelde, terwijl de schade bij weinig mensen neerkomt en een leven kan ontwrichten. Schrik en schaamte tellen niet mee. Toch blijft er een bruikbare toets over: een advies moet eenmalig zijn of bijna geen tijd kosten. Een wachtwoordkluis en automatische updates halen dat. “Controleer elk webadres” haalt het niet.</p>
+          <p>Bronnen: <a href="https://www.microsoft.com/en-us/research/?p=157417">Herley, So Long, And No Thanks for the Externalities (2009)</a> en <a href="https://www.cbs.nl/nl-nl/longread/rapportages/2026/veiligheidsmonitor-2025/6-online-criminaliteit">CBS, Veiligheidsmonitor 2025, hoofdstuk 6</a>.</p>
         </div>
       </details>
       <h2 id="waarom-ben-ik-er-zo-moe-van">Waarom ben ik er zo moe van?</h2>
@@ -230,6 +252,14 @@
           </p>
         </div>
       </details>
+      <details class="diep">
+        <summary>Hoe is beveiligingsmoeheid onderzocht?</summary>
+        <div class="diep-in">
+          <p>De onderzoekers van NIST voerden begin 2011 veertig gesprekken met gewone computergebruikers, 27 rond Washington en 13 in Pennsylvania. Ze vroegen niet naar vermoeidheid. Het thema kwam vanzelf op en werd in 25 van de 40 gesprekken teruggevonden.</p>
+          <p>Dat is kwalitatief onderzoek. Het laat zien dat iets bestaat en hoe mensen erover praten, maar niet hoe vaak het in een land voorkomt. Dat niemand ernaar vroeg, maakt de bevinding sterker: de deelnemers werden niet op het idee gebracht. De auteurs zien het als een vorm van <b>beslismoeheid</b>: na veel keuzes ga je ze vermijden of neem je de makkelijkste.</p>
+          <p>Bron: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10986461/">Stanton e.a., Security Fatigue (2016)</a>.</p>
+        </div>
+      </details>
       <h2 id="waarom-blijft-uitleg-over-beveiliging-niet-hangen">Waarom blijft uitleg over beveiliging niet hangen?</h2>
       <p>Mensen denken in beelden, niet in begrippen. Wie geen beeld krijgt, maakt er zelf een.</p>
       <details class="meer">
@@ -248,7 +278,7 @@
           </p>
           <p>Het probleem is dat advies dat niet in zo’n beeld past, genegeerd wordt. Niet omdat het te moeilijk is, maar omdat het nergens aan vast zit.</p>
           <p>
-            Daarom staat er op deze site een huis. Niet omdat het leuk klinkt, maar omdat je dan een plek hebt om nieuwe dingen op te hangen. Een wachtwoordkluis is niet “een
+            Daarom staat er op deze site een huis. Zo’n beeld geeft nieuwe kennis een vaste plek. Een wachtwoordkluis is niet “een
             applicatie voor credentialbeheer” — het is de sleutelkast in de gang. Je e-mail is niet “een centraal identiteitspunt” — het is de voordeur, want daar komt elke
             reservesleutel aan.
           </p>
@@ -261,13 +291,19 @@
         <li><strong>Je bent moe van de keuzes.</strong> <a href="een-avond.html">Ik heb één avond</a> heeft zes stappen, en dan ben je klaar.</li>
         <li><strong>Niemand maakte het vast aan iets wat je kent.</strong> Daarvoor is dit hele huis.</li>
       </ul>
-      <p>Als je dit onderwerp saai vindt, ben je in gezelschap van ongeveer heel Nederland. Geen van de redenen is dat je er te dom voor bent.</p>
+      <p>Alle drie de oorzaken zijn op te lossen door de aanpak te veranderen, niet door mensen strenger toe te spreken.</p>
       <aside class="noot">
         <p>Wil je weten waar je nu staat? Doe eerst de <a href="huischeck.html">huischeck</a>. Tien vragen, twee minuten.</p>
       </aside>
+      <details class="diep">
+        <summary>Verder lezen in de vakliteratuur</summary>
+        <div class="diep-in">
+          <ol class="literatuur"><li><a href="https://www.microsoft.com/en-us/research/?p=157417">Herley, So Long, And No Thanks for the Externalities (2009)</a>. Legt de bewijslast bij wie het advies geeft, en veranderde daarmee het vakgebied.</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10986461/">Stanton e.a., Security Fatigue (2016)</a>. Vrij toegankelijk, met veel letterlijke citaten.</li><li><a href="https://rickwash.com/papers/conference/folk-models-soups.html">Wash, Folk Models of Home Computer Security (2010)</a>. Beschrijft de verklaringen die mensen zelf voor virussen en hackers hebben, en welk advies ze daarom overslaan.</li></ol>
+        </div>
+      </details>
       <aside class="verhaalplek" aria-label="Terug naar het telefoontje">
         <p class="citaatje">“Dat overkomt mij niet.”</p>
-        <p>Dat dacht de vorige op Marks lijst ook. Kijk hoe ver hij bij jou komt.</p>
+        <p>Het verhaal laat zien op welk moment die gedachte gevaarlijk wordt.</p>
         <p><a href="./#spel">Naar het telefoontje</a><a href="huischeck.html">Tien vragen over jouw huis</a></p>
       </aside>
     </main>
@@ -280,7 +316,9 @@
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
     <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=4"></script>
-    <script src="proeven.js?v=3"></script>
+    <script src="onderdelen.js?v=5"></script>
+    <script src="proeven.js?v=4"></script>
+    <script src="diepte.js?v=1" defer></script>
+    <script src="verdieping.js?v=1" defer></script>
   </body>
 </html>

@@ -3,16 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Van geheim woord naar zegelring | Digitale veiligheid</title>
+    <title>Inloggen, van wachtwoord tot passkey | Digitale veiligheid</title>
     <meta name="description" content="De ladder: acht manieren om in te loggen, en wie er op elke trede nog bij kan." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=4" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
     <a class="overslaan" href="#inhoud">Naar de inhoud</a>
@@ -21,11 +22,14 @@
         <nav aria-label="Terug en hulp">
           <a class="terug" href="../">← Alle onderwerpen</a><a href="./">Digitale veiligheid</a><a class="nood" href="noodgeval.html">Net opgelicht of gehackt?</a>
         </nav>
-        <h1>Van geheim woord naar zegelring</h1>
+        <h1>Inloggen, van wachtwoord tot passkey</h1>
         <p class="lede">
-          Een wachtwoord is een geheim dat je steeds weer moet vertellen om binnen te komen. Wie meeluistert, heeft het ook. Daarom zijn er betere manieren. Acht, van zwak naar
-          sterk.
+          Een wachtwoord moet je bij elk gebruik prijsgeven. Wie meekijkt of een nagemaakte site bouwt, heeft het ook. Nieuwere methoden bewijzen wie je bent zonder het geheim te versturen. Acht manieren, van zwak naar sterk.
         </p>
+        <div class="leeswijzer">
+          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
+        </div>
       </div>
       <figure class="foto">
         <img src="foto/oud-hangslot.jpg" alt="Een oud, verroest hangslot op een verweerde groene deur." />
@@ -35,10 +39,9 @@
     <main id="inhoud">
       <section class="lab breed" id="ladder-proef" data-ladder="" aria-labelledby="ladder-kop">
         <p class="lab-soort">Zelf proberen</p>
-        <h2 id="ladder-kop">Klim, en kijk wie er nog bij kan</h2>
+        <h2 id="ladder-kop">Welke aanval houdt welke methode tegen?</h2>
         <p>
-          Elke manier van inloggen houdt andere inbrekers tegen. Het probleem: aan de buitenkant zien ze er allemaal uit als “een slot”. Schuif jezelf omhoog en zie welke aanval je
-          op die hoogte nog raakt.
+          Aan een inlogscherm zie je niet hoe sterk het is. De acht methoden staan hier op volgorde. Schuif omhoog en kijk welke van de vijf aanvallen dan nog werkt.
         </p>
         <div class="ladder-vlak">
           <svg viewBox="0 -26 860 486" role="img" aria-label="Een ladder met acht treden naast een muur. Vijf aanvallen reiken elk tot een bepaalde hoogte.">
@@ -53,22 +56,31 @@
         <label for="trede-schuif">Jij staat op trede <output id="trede-uit" for="trede-schuif">1</output></label>
         <input type="range" id="trede-schuif" min="1" max="8" step="1" value="1" />
         <p class="uitkomst" data-uit="" aria-live="polite"></p>
-        <p>Tot en met trede 5 log je in met iets wat je kunt navertellen. Vanaf trede 6 is het iets wat je moet vasthouden. Dat is de grootste sprong op de ladder.</p>
-        <p><b>Opdracht.</b> Vind de laagste trede waarop een nepsite je niets meer kan maken.</p>
+        <p>Tot en met trede 5 log je in met een geheim dat je kunt doorgeven, dus ook aan de verkeerde. Vanaf trede 6 verlaat het geheim je toestel niet meer. Daar zit het grote verschil.</p>
+        <p><b>Vraag.</b> Vanaf welke trede werkt een nepsite niet meer?</p>
         <details>
-          <summary>Wat je zou moeten zien</summary>
+          <summary>Antwoord en toelichting</summary>
           <p>
             Dat is trede 6, de passkey. Een code uit een app houdt al veel tegen, maar jij kunt die code nog op een nepsite intypen. Een passkey werkt alleen op het echte adres.
             Tegen iemand die jou overhaalt om zelf geld over te maken, helpt geen enkele trede. Daarvoor heb je een afspraak nodig, geen slot.
           </p>
         </details>
       </section>
+      <details class="diep">
+        <summary>Hoeveel houdt elke trede tegen? Gemeten bij Google</summary>
+        <div class="diep-in">
+          <p>Google en twee universiteiten bekeken een jaar lang pogingen om accounts over te nemen. Ze telden bij welk deel de extra controle standhield.</p>
+          <div class="tabel "><table><thead><tr><th scope="col">Extra controle</th><th scope="col">Automatische aanval</th><th scope="col">Massale phishing</th><th scope="col">Gerichte aanval</th></tr></thead><tbody><tr><th scope="row">Code per sms</th><td>100%</td><td>96%</td><td>76%</td></tr><tr><th scope="row">Vraag op je telefoon</th><td>100%</td><td>99%</td><td>90%</td></tr><tr><th scope="row">Alleen een bekend telefoonnummer</th><td>100%</td><td>99%</td><td>66%</td></tr></tbody></table></div>
+          <p>Van de mensen die alleen een beveiligingssleutel gebruikten, werd niemand slachtoffer van gerichte phishing. Dat past bij het mechanisme: een code kun je aan iemand geven, een handtekening voor het juiste adres niet.</p>
+          <p>Lees de tabel met twee kanttekeningen. Het zijn percentages van aanvallen die Google herkende, dus gemiste aanvallen tellen niet mee. En de cijfers komen uit 2019. Phishingsites die een code direct doorsturen, zijn sindsdien gewoner geworden, zodat het cijfer voor sms nu eerder lager dan hoger zal zijn.</p>
+          <p>Bron: <a href="https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/">Doerfler e.a., Evaluating Login Challenges as a Defense Against Account Takeover (2019)</a>, met de percentages in de <a href="https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html">samenvatting van Google</a>.</p>
+        </div>
+      </details>
       <section class="lab breed" id="slot-proef" data-slot="" aria-labelledby="slot-kop">
-        <p class="lab-soort">Doorgezaagd, en zelf proberen</p>
-        <h2 id="slot-kop">Vijl zelf de sleutel die past</h2>
+        <p class="lab-soort">Doorsnede</p>
+        <h2 id="slot-kop">Waarom raden lastig is: een slot in doorsnede</h2>
         <p>
-          Een sleutel is een geheim van metaal. Het probleem voor een inbreker: van buiten zie je niet hoe de tanden moeten zijn. Hier is het slot doorgezaagd. Maak elke tand hoger
-          of lager, tot alle gekleurde pinnen precies tot de rode lijn komen. Draai dan de sleutel.
+          Een cilinderslot werkt met hetzelfde principe als een wachtwoord: er zijn veel combinaties, en van buiten is niet te zien welke past. Hier is het slot doorgesneden. Verstel de tanden tot elke gekleurde pin precies tot de rode lijn komt. Dan kan de cilinder draaien.
         </p>
         <figure class="plaat">
           <svg viewBox="0 0 800 420" role="img" aria-label="Een doorgezaagd slot met vijf gekleurde pinnen. Van links steekt er een sleutel in. Boven elke pin zit een stalen pin met een veer." data-snede=""></svg>
@@ -80,12 +92,11 @@
           <button type="button" class="knop" data-draai="">Draai de sleutel</button>
           <button type="button" class="knop licht" data-nieuw="">Ander slot</button>
         </p>
-        <div class="schakels"><label><input type="checkbox" data-dekplaat="" /> Doe het slot dicht, zoals een inbreker het ziet</label></div>
+        <div class="schakels"><label><input type="checkbox" data-dekplaat="" /> Sluit de behuizing, zoals een inbreker het slot ziet</label></div>
         <p class="uitkomst" data-uit="" aria-live="polite"></p>
-        <p>Tot en met trede 5 log je in met iets wat je kunt navertellen. Vanaf trede 6 is het iets wat je moet vasthouden. Dat is de grootste sprong op de ladder.</p>
-        <p><b>Opdracht.</b> Maak het slot een keer open. Kies dan “Ander slot”, doe het dicht en probeer het nog eens.</p>
+        <p><b>Vergelijk.</b> Open het slot eerst in doorsnede. Kies dan “Ander slot”, sluit de behuizing en probeer het opnieuw.</p>
         <details>
-          <summary>Wat je zou moeten zien</summary>
+          <summary>Antwoord en toelichting</summary>
           <p>
             Open lukt het in een minuut: je ziet welke pin te hoog of te laag staat. Dicht weet je alleen dat het niet past, niet waar het aan ligt. Met vijf pinnen van zes hoogtes
             zijn er 6 × 6 × 6 × 6 × 6 = 7.776 sleutels mogelijk. Eén pin erbij maakt dat zes keer zo veel. Zo werkt een wachtwoord ook: een goede site zegt alleen “klopt niet”, en elk
@@ -126,6 +137,18 @@
         <li><strong>Er is niets om te onthouden of over te typen.</strong> Ook niet als iemand je belt en erom vraagt.</li>
         <li><strong>Hij is óók een tweede slot.</strong> Je hebt je toestel nodig, én je vinger, gezicht of pincode.</li>
       </ul>
+      <details class="diep">
+        <summary>Waarom een nepsite niets aan een passkey heeft: de handtekening</summary>
+        <div class="diep-in">
+          <p>Je toestel maakt voor elke site een eigen sleutelpaar. De geheime sleutel d blijft op het toestel, de publieke sleutel Q gaat naar de site. Bij de gebruikelijke methode, ECDSA op de kromme P-256, hangen ze zo samen:</p>
+          <div class="formule"><math display="block"><mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>d</mi><mo>&#x000B7;</mo><mi>G</mi></mrow></math><p>G is een vast punt op de kromme. Van d naar Q rekenen is eenvoudig. Voor de weg terug is met gewone computers geen methode bekend die binnen een bruikbare tijd klaar is.</p></div>
+          <p>Bij het inloggen stuurt de site een willekeurig getal, de <b>uitdaging</b>. De browser zet er het adres bij waar je echt bent, en je toestel zet een handtekening onder het geheel. De site controleert dus drie dingen: de handtekening, het adres en de uitdaging. Hieronder rekent je browser dat werkelijk uit.</p>
+          <div class="model" data-model="zegel"><p>Wat doet de site met deze handtekening?</p><div class="keus" role="group" aria-label="Situatie"><button type="button" data-geval="echt" aria-pressed="true">Je bent op de echte site</button><button type="button" data-geval="nep" aria-pressed="false">Je bent op een nepsite</button><button type="button" data-geval="omzet" aria-pressed="false">De nepsite verandert het adres</button><button type="button" data-geval="oud" aria-pressed="false">Een oude handtekening opnieuw</button></div><p class="regels" id="ze-uit"></p><p class="antwoord" aria-live="polite"></p></div>
+          <p>In het echt komt het bij een nepsite niet eens zover: de browser biedt daar geen passkey aan, omdat er voor dat adres geen bestaat. Het model laat weg dat het toestel ook een teller en de vingerafdruk- of pincodecontrole mee ondertekent.</p>
+          <p>De zwakke plek verschuift. Een passkey die via Apple of Google wordt gekopieerd, is zo sterk als dat account. En alle sleutels van dit type zijn op termijn kwetsbaar voor een grote <a href="morgen.html#kan-een-kwantumcomputer-mijn-berichten-of-bankzaken-openbreken">quantumcomputer</a>.</p>
+          <p>Bron: <a href="https://w3.org/TR/webauthn-3">W3C, Web Authentication Level 3 (2026)</a>.</p>
+        </div>
+      </details>
       <h2 id="hoe-stel-ik-een-passkey-in">Hoe stel ik een passkey in?</h2>
       <p>
         Begin met je e-mail. <strong>Heb je KPN- of Ziggo-mail?</strong> Dan kan een passkey daar vaak nog niet. Geef je mail dan een nieuw, sterk wachtwoord. Log daarvoor in op
@@ -173,7 +196,7 @@
       <section class="lab breed" id="wachtwoord-proef" data-wachtwoord="" aria-labelledby="ww-kop">
         <p class="lab-soort">Zelf proberen</p>
         <h2 id="ww-kop">Hoe lang raadt een computer?</h2>
-        <p>Een slim bedacht wachtwoord voelt sterk, maar een computer kent geen “slim”. Hij telt alleen mogelijkheden. Draai aan de lengte en zie wat dat doet.</p>
+        <p>Een kraakprogramma beoordeelt niet of een wachtwoord slim bedacht is. Het loopt mogelijkheden af, te beginnen bij de waarschijnlijkste. Bij een willekeurig gekozen wachtwoord telt daarom alleen het aantal mogelijkheden. Verander de lengte en kijk wat dat doet.</p>
         <div class="keuzerij" role="radiogroup" aria-label="Soort wachtwoord">
           <label><input type="radio" name="ww-soort" value="letters" checked="" /> Losse kleine letters</label>
           <label><input type="radio" name="ww-soort" value="alles" /> Letters, cijfers en tekens</label>
@@ -192,6 +215,20 @@
           kraker.
         </p>
       </section>
+      <details class="diep">
+        <summary>Reken zelf: bits, hashfuncties en videokaarten</summary>
+        <div class="diep-in">
+          <p>Vaklieden meten een geheim in <b>bits</b>. Elke bit verdubbelt het aantal mogelijkheden. Kiest het toeval L tekens uit een verzameling van N, dan geldt:</p>
+          <div class="formule"><math display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mi>L</mi><mo>&#x000B7;</mo><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi></mrow></math><math display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>2</mn><mrow><mi>H</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math><p>H is de onvoorspelbaarheid in bits (de entropie), t de gemiddelde tijd tot het raak is en r het aantal pogingen per seconde. Gemiddeld is het halverwege raak, vandaar de min 1.</p></div>
+          <p>Acht willekeurige tekens van een toetsenbord geven 52 bits. Vier willekeurige woorden uit een lijst van 7.776 geven er ook 52, zes woorden 78. Hoe snel een aanvaller raadt, hangt af van de manier waarop de site het wachtwoord bewaart.</p>
+          <div class="model" data-model="kraak"><p>Raadtijd bij een gestolen wachtwoordenlijst</p><div class="keus" role="group" aria-label="Hoe de site het bewaart"><button type="button" data-hash="md5" aria-pressed="true">MD5 (verouderd)</button><button type="button" data-hash="ntlm" aria-pressed="false">NTLM (Windows)</button><button type="button" data-hash="bcrypt5" aria-pressed="false">bcrypt, stand 5</button><button type="button" data-hash="bcrypt10" aria-pressed="false">bcrypt, stand 10</button></div><div><label for="kr-bits">Onvoorspelbaarheid <output id="kr-bits-uit" for="kr-bits"></output></label><input type="range" id="kr-bits" min="10" max="100" step="1" value="52" /></div><div><label for="kr-kaarten">Aantal videokaarten <output id="kr-kaarten-uit" for="kr-kaarten"></output></label><input type="range" id="kr-kaarten" min="0" max="5" step="0.25" value="0" /></div><svg viewBox="0 0 670 276" role="img" aria-label="Grafiek: raadtijd tegen het aantal bits, een lijn per hashfunctie. Hoe langzamer de hashfunctie, hoe hoger de lijn."></svg><p class="antwoord" aria-live="polite"></p></div>
+          <p>De snelheden zijn <a href="https://specopssoft.com/blog/gpu-password-cracking-nvidia-amd/">metingen van Specops met Hashcat</a> op één RTX 5090: 219,5 miljard pogingen per seconde bij MD5 en 304.800 bij bcrypt. Die laatste meting is bij stand 5 gedaan, de standaard van Hashcat. Elke stand hoger verdubbelt het werk, dus stand 10 is 32 keer zo traag.</p>
+          <h3>Wat mensen zelf bedenken</h3>
+          <p>De formule geldt alleen als het toeval kiest. Joseph Bonneau onderzocht bijna 70 miljoen wachtwoorden van Yahoo-gebruikers, zonder ze zelf te zien. Wie de helft van de accounts wil kraken, had genoeg aan een inspanning van 15 tot 25 bits. Voor iemand die maar een paar keer mag raden, was de bescherming 5 tot 10 bits. Mensen die een betaalkaart hadden gekoppeld, kozen nauwelijks beter.</p>
+          <p>Dat verklaart het advies op deze pagina. Laat een programma kiezen, en vertrouw niet op een regel als “gebruik een hoofdletter en een cijfer”: die maakt het patroon hooguit iets langer.</p>
+          <p>Bron: <a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-819.pdf">Bonneau, Guessing human-chosen secrets (proefschrift, 2012)</a>.</p>
+        </div>
+      </details>
       <h2 id="welke-manieren-van-inloggen-zijn-er">Welke manieren van inloggen zijn er?</h2>
       <p>Acht, van zwak naar sterk. Zoek hoe jij nu inlogt, en lees alleen die trede:</p>
       <ol>
@@ -205,7 +242,7 @@
         <li><a href="#trede-8">Twee sleutels en herstelcodes</a>: het sterkst, en je sluit jezelf niet buiten.</li>
       </ol>
       <p>Bankieren gaat anders: daar log je in met de app van je bank. Deze ladder gaat over je mail en je andere accounts.</p>
-      <p>Weet je niet hoe jij inlogt? Beantwoord dan de drie vragen hieronder. “Weet ik niet” mag ook. Daarna klik je alleen jouw trede open.</p>
+      <p>Weet je niet welke methode je gebruikt? De drie vragen hieronder wijzen je de juiste trede.</p>
       <section class="tredecheck" data-tredecheck="" aria-labelledby="tredecheck-kop">
         <h3 id="tredecheck-kop">Op welke trede sta jij?</h3>
         <p class="uitleg">Drie vragen over je e-mail, want dat is je voordeur. Je antwoorden blijven op deze pagina.</p>
@@ -405,7 +442,7 @@
             Nog maar drie wachtzinnen: die van de kluis, je computer en je telefoon. De rest verzint de kluis. Die hoef je nooit te lezen of te typen.
           </aside>
           <section class="vraagje" data-vraagje="">
-            <p class="eyebrow">Even denken</p>
+            <p class="eyebrow">Controlevraag</p>
             <fieldset>
               <legend>Welk wachtwoord kost een kraakprogramma de meeste moeite?</legend>
               <label class="optie"
@@ -438,7 +475,7 @@
             <summary><span class="pijl" aria-hidden="true">›</span> Lees hoe het zit</summary>
             <div class="inhoud">
               <p>
-                Een kluis doet drie dingen tegelijk. Hij verzint wachtwoorden die jij nooit zou bedenken, hij onthoudt ze, en hij vult ze alleen in op de site waar ze bij horen.
+                Een kluis doet drie dingen. Hij verzint wachtwoorden die jij nooit zou bedenken, hij onthoudt ze, en hij vult ze alleen in op de site waar ze bij horen.
                 Dat laatste is een stille bonus: sta je op een nepsite, dan biedt de kluis niets aan. Die stilte is een waarschuwing.
               </p>
               <p>
@@ -623,7 +660,7 @@
             </ul>
           </div>
           <section class="vraagje" data-vraagje="">
-            <p class="eyebrow">Even denken</p>
+            <p class="eyebrow">Controlevraag</p>
             <fieldset>
               <legend>Je typt op een nagemaakte inlogpagina de code uit je app over. Kan de oplichter daar iets mee?</legend>
               <label class="optie"
@@ -858,7 +895,7 @@
                 secure element en zit ook in je bankpas en in je telefoon.
               </p>
               <p>
-                De aanraking van het metalen vlakje is geen slot maar een bewijs dat er een mens aanwezig is. Software kan van alles, behalve iets aanraken. In de standaard heet
+                De aanraking van het metalen vlakje is geen slot maar een bewijs dat er een mens aanwezig is. Kwaadaardige software op je computer kan dat vlakje niet aanraken. In de standaard heet
                 dat user presence. Sommige sleutels vragen daarnaast een pincode of vingerafdruk; dan bewijs je niet alleen dát er iemand is, maar ook wie.
               </p>
               <figure class="tekening ladder-tek">
@@ -1023,7 +1060,7 @@
           </p>
           <p>
             Een site die met zegels werkt, bewaart je ring niet. Dat kán ook niet: die zit in het metaal. Hij bewaart alleen een afbeelding van hoe je zegel eruitziet, genoeg om
-            het te herkennen. En met een afbeelding van een zegel kun je geen zegel drukken. De buit is letterlijk waardeloos.
+            het te herkennen. En met een afbeelding van een zegel kun je geen zegel drukken. Met de buit kan een inbreker nergens inloggen.
           </p>
           <figure class="tekening ladder-tek">
             <svg
@@ -1078,6 +1115,27 @@
           </p>
         </div>
       </details>
+      <details class="diep">
+        <summary>Hoe een site je wachtwoord hoort te bewaren: hash en zout</summary>
+        <div class="diep-in">
+          <p>Een nette site bewaart je wachtwoord niet. Hij bewaart de uitkomst van een <b>hashfunctie</b>: een berekening die maar één kant op werkt. Bij het inloggen doet hij die berekening opnieuw en vergelijkt de uitkomsten. Probeer het met SHA-256.</p>
+          <div class="model" data-model="hash"><p>Twee gebruikers in dezelfde tabel</p><div><label for="ha-a">Wachtwoord 1 (verzin iets, gebruik geen echt wachtwoord)</label><input type="text" id="ha-a" value="Welkom01" autocomplete="off" spellcheck="false" /></div><div><label for="ha-b">Wachtwoord 2</label><input type="text" id="ha-b" value="Welkom01" autocomplete="off" spellcheck="false" /></div><div class="keus"><label><input type="checkbox" id="ha-zout" /> Geef elke gebruiker een eigen zout</label></div><p class="regels" id="ha-uit"></p><p class="antwoord" aria-live="polite"></p></div>
+          <p>Een <b>zout</b> is een willekeurige reeks die per gebruiker wordt toegevoegd. Het is niet geheim. Het zorgt dat een aanvaller elke gebruiker apart moet kraken en geen vooraf berekende tabel kan gebruiken.</p>
+          <p>SHA-256 is hiervoor te snel. Daarom bestaan er functies die expres traag zijn en veel geheugen vragen, zodat duizenden rekenkernen op een videokaart weinig voordeel geven. OWASP adviseert Argon2id met minstens 19 MiB geheugen en twee rondes, en bcrypt met stand 10 of hoger alleen nog voor oude systemen.</p>
+          <p>Bron: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, Password Storage Cheat Sheet</a>.</p>
+        </div>
+      </details>
+      <details class="diep">
+        <summary>Hoe je telefoon en de site op dezelfde code uitkomen</summary>
+        <div class="diep-in">
+          <p>Bij het scannen van de QR-code krijgen beide hetzelfde geheim K. Daarna rekenen ze elk apart:</p>
+          <div class="formule"><math display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0230A;</mo><mfrac><mrow><mtext>tijd</mtext></mrow><mrow><mn>30</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x0230B;</mo></mrow></mrow></math><math display="block"><mrow><mtext>code</mtext><mo>&#x0003D;</mo><mtext>HMAC</mtext><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>mod</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></math><p>T telt hoeveel blokken van dertig seconden er sinds 1 januari 1970 voorbij zijn. HMAC mengt K en T tot een onvoorspelbaar getal. Daarvan blijven de laatste zes cijfers over. De vier bytes waaruit dat getal komt, worden op een plaats gelezen die het resultaat zelf aanwijst.</p></div>
+          <div class="model" data-model="totp"><p>De berekening, live in je browser</p><p class="regels" id="to-uit"></p><div class="keus"><button type="button" id="to-test">Controleer met het testgetal uit de standaard</button></div><p class="antwoord" aria-live="polite"></p></div>
+          <p>Het geheim is hier het openbare testgeheim uit de standaard, geen echt account. Zes cijfers geven een miljoen mogelijkheden, dus een site moet het aantal pogingen beperken. De standaard raadt aan hooguit één blok vertraging goed te keuren.</p>
+          <p>In de berekening komt geen webadres voor. Dat is het verschil met een passkey: een nepsite kan de code binnen de geldige tijd gewoon doorgeven.</p>
+          <p>Bron: <a href="https://rfc-editor.org/rfc/rfc6238">RFC 6238, TOTP (2011)</a>.</p>
+        </div>
+      </details>
       <h2 id="is-hoger-op-de-ladder-altijd-veiliger">Is hoger op de ladder altijd veiliger?</h2>
       <p>Niet altijd. Een ladder doet denken aan één rechte lijn. Zo netjes is het niet.</p>
       <details class="meer">
@@ -1100,9 +1158,15 @@
           <a href="noodgeval.html#het-noodpakket">noodpakket</a>. Hoe dat gaat, staat in <a href="verder.html">Ik wil verder</a>.
         </li>
       </ol>
+      <details class="diep">
+        <summary>Verder lezen in de vakliteratuur</summary>
+        <div class="diep-in">
+          <ol class="literatuur"><li><a href="https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/">Doerfler e.a., Evaluating Login Challenges as a Defense Against Account Takeover (2019)</a>. Een van de weinige metingen aan echte overnamepogingen in plaats van aan proefpersonen.</li><li><a href="https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-819.pdf">Bonneau, Guessing human-chosen secrets (proefschrift, 2012)</a>. Voert maten in voor de sterkte van gekozen geheimen, omdat de gewone entropie daarvoor misleidend is.</li><li><a href="https://w3.org/TR/webauthn-3">W3C, Web Authentication Level 3 (2026)</a>. De standaard achter passkeys. Lees vooral het deel over het ondertekende bericht en de controles van de server.</li><li><a href="https://rfc-editor.org/rfc/rfc6238">RFC 6238, TOTP (2011)</a>. Kort en goed leesbaar, met testgetallen om je eigen programma te controleren.</li></ol>
+        </div>
+      </details>
       <aside class="verhaalplek" aria-label="Terug naar het telefoontje">
         <p class="citaatje">“Leest u de code even voor?”</p>
-        <p>Op trede 1 tot en met 5 kun je alles aan Mark doorgeven. Probeer wat er dan gebeurt.</p>
+        <p>Op trede 1 tot en met 5 kun je alles wat je hebt doorgeven aan een beller. In het verhaal zie je waar dat toe leidt.</p>
         <p><a href="./#spel">Naar het telefoontje</a><a href="een-avond.html">Zet je tweede slot aan</a><a href="wie-bewaart-je-sleutel.html">Waar bewaar je je sleutels?</a></p>
       </aside>
     </main>
@@ -1115,7 +1179,9 @@
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
     <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=4"></script>
-    <script src="proeven.js?v=3"></script>
+    <script src="onderdelen.js?v=5"></script>
+    <script src="proeven.js?v=4"></script>
+    <script src="diepte.js?v=1" defer></script>
+    <script src="verdieping.js?v=1" defer></script>
   </body>
 </html>
