@@ -8,16 +8,16 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Energie: een thema met een overzicht in `energie/` en drie pagina's, Saldering in `saldering/`, Thuisbatterij in `thuisbatterij/` en Kernenergie in `kernenergie/`
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
-- Vaccins en mRNA: je zoomt van een mens naar de letters van het recept en weer uit tot een dorp, staat in deze repo in `vaccins/`
+- Vaccins en mRNA: je zoomt in tot de letters van een mRNA en weer uit tot een heel dorp, staat in deze repo in `vaccins/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
-- Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
-- Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
+- Werken met Claude: je richt Claude in met CLAUDE.md, MCP, skills, subagents, hooks en artifacts, en leert het resultaat controleren, staat in deze repo in `ai-toepassen/`
+- Computer science: je volgt één bericht langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
-- De quantumcomputer: van één qubit tot het kraken van RSA, met de wiskunde in uitklapblokken, staat in deze repo in `quantumcomputer/`
-- AI en werk: jij runt een webwinkel met tien mensen en verdeelt het werk met AI, staat in deze repo in `ai-en-werk/`
+- De quantumcomputer: van één qubit tot het kraken van RSA, staat in deze repo in `quantumcomputer/`
+- AI en werk: je ontleedt de banen in een webwinkel met tien medewerkers en rekent door wat AI overneemt, staat in deze repo in `ai-en-werk/`
 - DNA aanpassen: één pagina over CRISPR en genetische modificatie, staat in deze repo in `dna/`
-- AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
+- AI en filosofie: je kiest een argument en toetst het aan een gedachte-experiment, staat in deze repo in `filosofie/`
 - Kernfusie: je klimt langs een thermometer naar 150 miljoen graden en weer terug, staat in deze repo in `kernfusie/`
 - Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
@@ -25,6 +25,12 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
 Hoort een onderwerp bij een bestaand thema, zoals energie, dan krijgt het geen eigen deur maar een plek op de themapagina.
+
+Elke pagina heeft twee lagen. De hoofdlijn leest zonder voorkennis en zonder formules. De verdieping, tot universitair niveau, staat in `<details class="diep">`;
+`verdieping.js` in de map van het thema bedient de knop die alles opent (`saldering/` en `thuisbatterij/` gebruiken die van `energie/`). De hoofdlijn moet ook
+kloppen als alles dicht blijft. Formules zijn MathML in de HTML, met daaronder een zin in gewone woorden. De rekenmodellen van de verdieping staan in `modellen.js`
+(`computerscience/`, `dna/`, `filosofie/`, `kortste-dag/`, `mcp/`, `multiple-sclerose/`, `ontwikkelingen/`), in `diep.js` (`energie/`, `saldering/`, `thuisbatterij/`,
+`kernfusie/`), of in de bestanden die hieronder per thema staan. Verandert een formule, pas dan ook het model aan dat ermee rekent.
 
 Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
@@ -43,7 +49,7 @@ van de schuiven staan in `index.html`.
 
 De drie pagina's over energie rekenen met dezelfde stroomprijzen: 30 cent kopen (16 stroom, 14 belasting) en 3 cent overhouden bij verkopen
 (8 min 5 kosten). Verandert dat, pas dan `energie/index.html`, `saldering/index.html`, `saldering/dagspel.js`, `saldering/meter.js`, `thuisbatterij/index.html` en `thuisbatterij/thuisbatterij.js`
-samen aan. `energie/` gebruikt ook het rekenmodel uit `thuisbatterij/model.js`.
+samen aan. `energie/` gebruikt ook het rekenmodel uit `thuisbatterij/model.js`. De lijngrafieken in de verdieping van alle drie komen uit `energie/grafiek.js`.
 
 Elke pagina over energie heeft een eigen route. In `thuisbatterij/` loopt een klok door één etmaal: elk moment is een `<article class="moment">` met zijn uur in
 `data-t`, en de zin die bij de gekozen dag past staat in `NU` in `thuisbatterij.js`. In `saldering/` klik je op een regel van de rekening: elke regel wijst met
@@ -51,37 +57,39 @@ Elke pagina over energie heeft een eigen route. In `thuisbatterij/` loopt een kl
 
 De tekenstijl van `energie/` en `saldering/` is knipwerk en staat in `energie/papier.js` en `energie/papier.css`. Verandert een van die twee, verhoog dan `?v=` op beide pagina's.
 
-`kernenergie/` volgt één pilletje uranium. Elke halte duurt langer dan de vorige, van een flits tot honderdduizend jaar, en de tijdlat bovenaan laat zien
+`kernenergie/` volgt één tablet uraniumoxide. Elke halte duurt langer dan de vorige, van een flits tot honderdduizend jaar, en de tijdlat bovenaan laat zien
 waar je bent. `flits.js` is de kettingreactie, `centrale.js` de opengewerkte centrale met de noodstop, `rekenen.js` de week op het stroomnet en de kostprijs,
-`afval.js` de reis van het afval en `kernenergie.js` de rest. De cijfers en plannen zijn van december 2026. De stand in Nederland (Terneuzen, Borssele na 2033,
+`afval.js` de reis van het afval en `kernenergie.js` de tijdlat, de gevaren en de afweging. De verdieping rekent in `splijting.js` (ook het gereedschap voor de
+grafieken), `nawerking.js`, `risico.js` en `radiotox.js`. De cijfers en plannen zijn van december 2026. De stand in Nederland (Terneuzen, Borssele na 2033,
 kosten) verandert snel en staat onder `#nu` en `#bouwen` in `index.html`.
 
 Elk thema heeft een eigen gezicht: eigen kleuren, letter en tekenstijl. Welke dat zijn en hoe je tekent staat in `stijl/README.md`.
-De voorpagina, `thuisbatterij/` en `git/` zijn de voorbeelden; de andere pagina's volgen.
+De voorpagina, `thuisbatterij/` en `git/` zijn de voorbeelden.
 
 De uitleg in `ai-toepassen/` volgt de documentatie van december 2026. Namen, prijzen en mogelijkheden van Claude veranderen
 snel, dus loop de bronnen onder elk stuk na als je de pagina bijwerkt. De woorden van de kaart en de prijzen per model staan in
-`vakmanschap.js`, de proefjes van de werkplek in `ai-toepassen.js` en alle tekeningen in `tekeningen.js`. De foto's in
+`vakmanschap.js`, de proefjes van de werkplek in `ai-toepassen.js`, de modellen van de verdieping in `rekenmodellen.js` en alle tekeningen in `tekeningen.js`.
+De prijs van Opus staat ook in `rekenmodellen.js` (`PRIJS`): pas die samen aan. De foto's in
 `ai-toepassen/beeld/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto en moeten daar blijven staan.
 
-In `computerscience/` volgt de lezer één berichtje, van de eigen telefoon tot bij oma. Alle teksten staan in `index.html`. `reis.js`
-bewaart wat de lezer onderweg verandert (bericht, tekening, stoel) en laat dat bij oma terugkomen; ook de wegkaart, de balk en de
-voortgang staan daar. `proefjes.js` heeft de proefjes, `doorsnede.js` de opengewerkte tekeningen en `platen.js` de getekende platen.
+In `computerscience/` volgt de lezer één bericht, van de eigen telefoon tot die van Eva. Alle teksten staan in `index.html`. `reis.js`
+bewaart wat de lezer onderweg verandert (bericht, tekening, teller) en laat dat in het verslag bij Eva terugkomen; ook de wegkaart, de balk en de
+voortgang staan daar. `proefjes.js` heeft de proefjes, `doorsnede.js` de opengewerkte tekeningen, `platen.js` de getekende platen
+en `modellen.js` de rekenmodellen van de verdieping.
 Alle tekeningen zijn pixels: `pixels.js` bevat het raster, de vaste kleuren en de pixelletters. De foto's in `foto/` komen van
 Wikimedia Commons; maker en licentie staan in het onderschrift.
 
 `git/` is een verhaal in plaats van een pagina met hoofdstukken: één verslag dat van maandag tot vrijdag misgaat. Alle momenten, teksten en keuzes
 staan in het lijstje `MOMENTEN` in `verhaal.js`, het gereedschap dat je onderweg krijgt in `GEREEDSCHAP`, en de werktafel in `platen.js`.
+`model.js` rekent met echte Git-objecten en hun nummers; het verhaal en de verdieping gebruiken het allebei. De blokken onder het verhaal staan in `verdieping.js`.
 
 In `vaccins/` hoort bij elk stuk tekst een plaat (`data-plaat`), en de platen zitten in elkaar: dorp, mens, arm of lymfeklier, cel, en daarin het vetbolletje
 en het ribosoom. `platen.js` tekent ze, `zoom.js` is de camera, `proeven.js` heeft de proefjes met hun cijfers en teksten, `teken.js` het gereedschap en de vaste
 kleuren. De cijfers zijn van december 2026. Vooral de vaccinatiegraad (elk jaar in juni) en de stukjes over griep en kanker (`STRAKS` in `proeven.js`) verouderen snel.
-In `vaccins/` en `quantumcomputer/` leest de hoofdlijn zonder voorkennis en zonder formules. De verdieping staat in `<details class="diep">`; `verdieping.js` bedient de knop
-die alles opent. Formules zijn MathML in de HTML, met daaronder een zin in gewone woorden.
 De foto's in `vaccins/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `hoe-ai-leert/` leert een echt neuraal netwerk in de browser. `netwerk.js` is het rekenwerk, `machine.js` het beeld dat naast het verhaal blijft staan,
-`verhaal.js` de stappen en `meetlint.js` de vergelijking met grote modellen. De cijfers komen uit MNIST en staan als raster van 14 bij 14 hokjes in `oefen.png`
+`verhaal.js` de stappen, `meetlint.js` de vergelijking met grote modellen en `proeven.js` de proefjes in de verdieping, die op een kopie van het netwerk rekenen. De cijfers komen uit MNIST en staan als raster van 14 bij 14 hokjes in `oefen.png`
 (4.000 stuks) en `examen.png` (1.000 stuks): rij na rij, telkens 0 tot en met 9. De foto's in `foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
@@ -91,9 +99,9 @@ komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee sites. 
 `geld-terug.html` en bovenaan `index.html`, de bronnen in `bronnen.html`. `verhaal.js` is het telefoontje op `index.html`: elke scène
 met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
-`gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
+`gegevens.js` bevat de vragen en stappen. De verdieping staat op tien van de pagina's; `diepte.js` heeft de rekenmodellen, `diepte.css` de opmaak. Maker en licentie staan bij elke foto; laat die staan.
 
-De winkel in `ai-en-werk/` is verzonnen: mensen, klussen en uren staan in `winkel.js`. De cijfers over echte bedrijven en beroepen zijn van december
+De winkel in `ai-en-werk/` is een rekenvoorbeeld: functies, taken en uren staan in `taken.js`. De cijfers over echte bedrijven en beroepen zijn van december
 2026 en staan in `CBS` en `PLANKEN` in `proeven.js` en in `index.html`, met de bronnen onderaan de pagina. UWV en het CBS komen elk jaar met nieuwe.
 Alle tekeningen komen uit `blokken.js`. De foto's in `foto/` komen van Wikimedia Commons; maker en licentie staan eronder.
 
@@ -101,7 +109,7 @@ Alle tekeningen komen uit `blokken.js`. De foto's in `foto/` komen van Wikimedia
 stamboom, `regels.js` de tomaat en de grens, `teken.js` de kralen, de bloedcellen en de genetische code. De feiten zijn van december 2026. Loop deze na:
 de Europese regels voor planten (gelden vanaf 17 juli 2028), of Casgevy in het basispakket zit, en het Amerikaanse besluit over het infuus (uiterlijk 10 maart 2027).
 
-In `filosofie/` kiest de lezer een reden waarom een chatbot wel of niet iemand is; bij elke reden hoort een denkproef (`<article class="tegen">`). De figuren van
+In `filosofie/` kiest de lezer een argument waarom een chatbot wel of niet iets ervaart; bij elk argument hoort een gedachte-experiment (`<article class="tegen">`). De figuren van
 de rij staan in `WEZENS` in `teken.js`, de vijf proeven in `denkproeven.js`, en schuld, weegschaal en eindstand in `verder.js`. De zinnen over botsende antwoorden
 staan in `stand()`. Er wordt niets bewaard. De cijfers over de Turingtest, de enquêtes en de wet zijn van december 2026.
 
