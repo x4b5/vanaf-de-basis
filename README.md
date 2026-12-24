@@ -4,7 +4,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 
 - [AI vanaf de basis](https://github.com/x4b5/ai-vanaf-de-basis)
 - [Economie vanaf de basis](https://github.com/x4b5/economie-vanaf-de-basis)
-- Energie: een thema met een overzicht in `energie/` en twee pagina's, Saldering in `saldering/` en Thuisbatterij in `thuisbatterij/`
+- Energie: een thema met een overzicht in `energie/` en drie pagina's, Saldering in `saldering/`, Thuisbatterij in `thuisbatterij/` en Kernenergie in `kernenergie/`
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
@@ -42,6 +42,11 @@ Elke pagina over energie heeft een eigen route. In `thuisbatterij/` loopt een kl
 
 De tekenstijl van `energie/` en `saldering/` is knipwerk en staat in `energie/papier.js` en `energie/papier.css`. Verandert een van die twee, verhoog dan `?v=` op beide pagina's.
 
+`kernenergie/` volgt één pilletje uranium. Elke halte duurt langer dan de vorige, van een flits tot honderdduizend jaar, en de tijdlat bovenaan laat zien
+waar je bent. `flits.js` is de kettingreactie, `centrale.js` de opengewerkte centrale met de noodstop, `rekenen.js` de week op het stroomnet en de kostprijs,
+`afval.js` de reis van het afval en `kernenergie.js` de rest. De cijfers en plannen zijn van december 2026. De stand in Nederland (Terneuzen, Borssele na 2033,
+kosten) verandert snel en staat onder `#nu` en `#bouwen` in `index.html`.
+
 Elk thema heeft een eigen gezicht: eigen kleuren, letter en tekenstijl. Welke dat zijn en hoe je tekent staat in `stijl/README.md`.
 De voorpagina, `thuisbatterij/` en `git/` zijn de voorbeelden; de andere pagina's volgen.
 
@@ -71,5 +76,5 @@ met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
 
-Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
+Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/`, `kernenergie/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.

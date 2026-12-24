@@ -42,6 +42,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Economie | hemelsblauw met goud | Outfit | Reisaffiche: grote vlakken zonder omtrek, markt, haven, munten en fabriek |
 | Energie, saldering | zonnegeel met bosgroen | Bricolage Grotesque | Knipwerk: lagen gekleurd papier over elkaar, met een klein schaduwrandje en geen omtrek |
 | Thuisbatterij | aqua met zongeel | Red Hat Display | Opengewerkt huis: dunne donkere omtrek, felle techniek, bleke meubels |
+| Kernenergie | oranje met lichtblauw | Barlow Semi Condensed | Technische doorsnede: dikke gekleurde leidingen met donkere rand, per kring een kleur |
 | MCP | mintgroen | Schibsted Grotesk | Metrokaart: dikke gekleurde lijnen, ronde haltes, stekkers en stopcontacten |
 | Kortste dag | lichtblauw met avondoranje | Familjen Grotesk | Landschap: kleurverlopen in de lucht, silhouetten, een grote zon |
 | Wat komt eraan? | koraal | Gabarito | Maquette: schuine blokken met drie tinten per blok, als speelgoed op tafel |
