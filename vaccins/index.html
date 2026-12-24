@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="vaccins">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccins en mRNA vanaf de basis</title>
+<meta name="description" content="Hoe werkt een vaccin, en wat doet mRNA in je lichaam? Zoom in van een arm tot de letters van het recept, en weer uit tot een heel dorp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=2">
+<link rel="stylesheet" href="vaccins.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Een prik, van heel dichtbij</h1>
+      <p class="lede">Wat zit er in een vaccin, en wat doet mRNA in je lichaam? Zoom in, van een arm tot de letters van een recept. En weer uit, tot een heel dorp.</p>
+    </div>
+  </div>
+</header>
+
+<main class="reis">
+  <div class="toneel" id="toneel">
+    <svg id="plaat" viewBox="-540 -540 1080 1080" role="group" aria-label="Tekening bij de tekst"></svg>
+    <nav id="duik" aria-label="Waar je bent: hoe lager het punt, hoe verder ingezoomd"></nav>
+    <p class="maatbord"><span id="waar"></span><b id="maat"></b><span>van links naar rechts</span></p>
+  </div>
+
+  <div class="tekst">
+    <section id="te-laat" data-plaat="mens" data-kort="Te laat" data-beeld="Een mens van voren. Je kijkt naar binnen: longen met virusdeeltjes, een hart, groene lymfeklieren in de hals en de oksels.">
+      <h2>Je lichaam wint bijna altijd. Alleen soms te laat.</h2>
+      <p>Er komt een virus in je longen. Je afweer kan er iets tegen maken: <b>antistoffen</b>, Y-vormige grijpers die zich aan het virus vastklampen. Maar voor elk virus is een andere vorm nodig. De eerste keer moet je lichaam die nog vinden.</p>
+      <div class="proef">
+        <p>Schuif door de dagen</p>
+        <div class="keus" id="keer" role="group" aria-label="Kende je lichaam dit virus al?"><button type="button" aria-pressed="true">Voor het eerst</button><button type="button" aria-pressed="false">Al geoefend</button></div>
+        <div><label for="dag">Na de besmetting <output id="dag-uit" for="dag"></output></label><input type="range" id="dag" min="0" max="16" step="0.25" value="0"></div>
+        <div class="grafiek"><svg id="dag-lijnen" viewBox="0 0 400 116" role="img" aria-label="Twee lijnen: de hoeveelheid virus en de hoeveelheid antistoffen, dag voor dag"></svg><p><span class="v">virus</span><span>antistoffen</span></p></div>
+        <p class="gevolg" id="dag-tekst" aria-live="polite"></p>
+      </div>
+      <p>Een vaccin is die eerste keer oefenen, maar dan zonder het gevaar. <span class="bij">De lijnen zijn versimpeld: elk virus en elk lichaam heeft een eigen tempo.</span></p>
+    </section>
+
+    <section id="spuit" data-plaat="arm" data-kort="In de arm" data-beeld="Een bovenarm, overlangs doorgesneden: huid, geel vet, rode spier en bot. Een naald steekt tot in de spier. Rond de punt zie je uitvergroot wat er in het vaccin zit.">
+      <h2>Oefenen, maar waarmee?</h2>
+      <p>De naald gaat door huid en vet tot in de spier. Daar ligt nu een druppel. Je afweer moet daaruit leren hoe de vijand eruitziet. Hoe laat je dat veilig zien? Daar zijn in de loop van de tijd verschillende antwoorden op bedacht.</p>
+      <div class="proef">
+        <p>Vul de spuit</p>
+        <div class="keus" id="soort" role="group" aria-label="Soort vaccin"><button type="button" data-soort="zwak" aria-pressed="true">Verzwakt virus</button><button type="button" data-soort="dood" aria-pressed="false">Gedood virus</button><button type="button" data-soort="stuk" aria-pressed="false">Los stukje</button><button type="button" data-soort="mrna" aria-pressed="false">Alleen het recept</button></div>
+        <p class="gevolg" id="soort-tekst" aria-live="polite"></p>
+        <p class="bij" id="soort-bij"></p>
+      </div>
+      <p>Voor de eerste drie moet een fabriek virussen of eiwitten kweken. Dat is elke keer een ander karwei. Een recept schrijven gaat sneller: voor een nieuw virus verander je alleen de letters. Dat recept heet <b>mRNA</b>.</p>
+      <figure class="foto breedbeeld"><img src="foto/jenner.jpg" width="960" height="747" loading="lazy" alt="Schilderij: een arts zit geknield bij een moeder met een kind op schoot en ent het kind in de arm."><figcaption>Het oudste antwoord. In 1796 gaf de arts Edward Jenner een jongen van acht de onschuldige koepokken. Daarna kreeg die geen echte pokken meer. In 1980 waren de pokken de wereld uit. Schilderij van E.-E. Hillemacher, beeld: <a href="https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg">Wellcome Collection</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure>
+    </section>
+
+    <section id="de-cel" data-plaat="cel" data-kort="Bij de cel" data-beeld="Een cel, opengesneden. Een wand van twee rijen bolletjes, daarbinnen een blauwe kern met DNA, oranje energiefabriekjes en kleine ribosomen. Buiten de cel zwemmen groene enzymen.">
+      <h2>Een los recept overleeft het niet</h2>
+      <p>Je bent nu bij één cel. Het recept moet naar binnen, want daar zit de keuken. Maar RNA is kwetsbaar, en je lichaam ruimt vreemd RNA fanatiek op. Daar liep dit idee jarenlang op vast.</p>
+      <div class="proef">
+        <p>Breng het recept naar binnen</p>
+        <div class="keus" id="cel-proef" role="group" aria-label="Wat probeer je?"><button type="button" data-cel="los" aria-pressed="false">Los recept</button><button type="button" data-cel="vet" aria-pressed="false">In een vetbolletje</button><button type="button" data-cel="kern" id="naar-kern" aria-pressed="false" disabled>Door naar het DNA</button></div>
+        <p class="gevolg" id="cel-tekst" aria-live="polite">Begin met het losse recept en kijk wat de groene enzymen doen.</p>
+      </div>
+      <p>Verandert zo’n vaccin je DNA? Nee. mRNA komt de kern niet in, en het is een ander soort molecuul. Een recept op je aanrecht verandert ook niets aan het kookboek in de kluis.</p>
+    </section>
+
+    <section id="bolletje" data-plaat="bolletje" data-kort="Het vetbolletje" data-beeld="Een vetbolletje, opengesneden. Een gele wand van twee rijen vetbolletjes met haartjes erop, binnenin oranje vet met paarse slingers mRNA.">
+      <h2>De verpakking is de halve uitvinding</h2>
+      <p>Dit bolletje is ongeveer duizend keer smaller dan een haar. Er zijn vier soorten vet nodig om het te laten werken. Klik ze aan, hier of in de tekening.</p>
+      <div class="proef">
+        <div class="cijferlijst" id="delen" role="group" aria-label="Onderdelen van het bolletje"></div>
+        <p class="gevolg" id="deel-tekst" aria-live="polite"></p>
+      </div>
+      <p>Ook ingepakt blijft het recept teer. Daarom moeten deze vaccins de vriezer in. Het coronavaccin van Pfizer werd bij de start bij 60 tot 80 graden onder nul bewaard.</p>
+    </section>
+
+    <section id="letters" data-plaat="letters" data-kort="De letters" data-beeld="Een ribosoom: een grote en een kleine klomp met daartussen een strook met gekleurde letters A, U, G en C. Erboven groeit een ketting van bouwstenen. Links zit een alarm.">
+      <h2>Drie letters, één bouwsteen</h2>
+      <p>Dieper kun je niet. Dit is een <b>ribosoom</b>, het kokje van de cel. Het leest het recept drie letters tegelijk, en hangt bij elk drietal één bouwsteen aan een ketting. De letters in de tekening zijn het echte begin van het vaccin van Pfizer.</p>
+      <div class="proef">
+        <p>Laat het ribosoom lezen, of verander een letter</p>
+        <div class="keus"><button type="button" class="vol" id="lees">Lees drie letters</button><button type="button" id="lees-alles">Lees alles</button><button type="button" id="lees-terug">Echte recept terug</button></div>
+        <p class="gevolg" id="lees-tekst" aria-live="polite"></p>
+        <p class="bij">Klik op een letter in de tekening om hem te veranderen. Een rode stip betekent: anders dan in het echte recept.</p>
+      </div>
+      <p>Het hele recept is 4.284 letters lang. Eruit komt een ketting van 1.273 bouwstenen, die zichzelf opvouwt tot één ding: de <b>stekel</b> die op het coronavirus zit. Alleen de stekel. Een virus kun je er niet mee maken.</p>
+      <h3>Waarom het bijna niet lukte</h3>
+      <p>Een cel heeft een alarm voor vreemd RNA, want ook virussen komen zo binnen. Katalin Karikó en Drew Weissman ontdekten hoe je het stil houdt.</p>
+      <div class="proef">
+        <p>Welke letter U gebruik je?</p>
+        <div class="keus" id="vermomming" role="group" aria-label="Soort letter U"><button type="button" aria-pressed="false">Gewone U</button><button type="button" aria-pressed="true">U met een hoedje</button></div>
+        <p class="gevolg" id="vermom-tekst" aria-live="polite">Kijk naar het alarm linksboven in de tekening en wissel van letter.</p>
+      </div>
+      <figure class="foto"><img src="foto/kariko.jpg" width="720" height="640" loading="lazy" alt="Portret van Katalin Karikó, die met haar hoofd op haar hand leunt."><figcaption>Katalin Karikó in 2024. Zij en Weissman publiceerden de vondst in 2005, en bijna niemand lette erop. In 2023 kregen ze de Nobelprijs. Foto: <a href="https://commons.wikimedia.org/wiki/File:Katalin_Karik%C3%B3_by_Christopher_Michel_in_2024_01.jpg">Christopher Michel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    </section>
+
+    <section id="stekels" data-plaat="cel" data-kort="De stekels" data-beeld="Dezelfde cel. Binnenin liggen paarse recepten, en uit de wand steken rode stekels naar buiten.">
+      <h2>Je eigen cel hangt de vlag uit</h2>
+      <p>Terug naar de cel. De stekels zijn klaar en steken door de wand naar buiten. Dit is de eerste keer dat je afweer iets vreemds ziet. Hoe lang gaat dat door?</p>
+      <div class="proef">
+        <div><label for="tijd">Tijd na de prik <output id="tijd-uit" for="tijd"></output></label><input type="range" id="tijd" min="0" max="7" step="1" value="0"></div>
+        <p class="gevolg" id="tijd-tekst" aria-live="polite"></p>
+      </div>
+      <p>De tijden zijn bij benadering. Het meeste mRNA is na een paar dagen weg. Onderzoekers vonden resten in lymfeklieren tot dertig dagen na de prik, en daarna niet meer.</p>
+      <figure class="foto"><img src="foto/virus.jpg" width="720" height="720" loading="lazy" alt="Foto door een elektronenmicroscoop: ronde virusdeeltjes, rood ingekleurd, in een grijsbruine cel."><figcaption>Zo ziet het echte coronavirus eruit, in een cel van een patiënt. De rode kleur is later toegevoegd. Foto: <a href="https://commons.wikimedia.org/wiki/File:Novel_Coronavirus_SARS-CoV-2_(49597020718).jpg">NIAID</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+    </section>
+
+    <section id="klier" data-plaat="klier" data-kort="De lymfeklier" data-beeld="Een lymfeklier vol afweercellen. Elke cel heeft bovenop een groenblauw bakje met een eigen vorm.">
+      <h2>Eén op de tienduizenden past</h2>
+      <p>Stukjes stekel drijven naar de lymfeklier in je oksel. Die kan daar een paar dagen dik van worden. Hij zit vol cellen die elk één vorm antistof kunnen maken. Je hebt miljarden van zulke cellen, allemaal met een ander bakje, nog voordat je weet waarvoor.</p>
+      <div class="proef">
+        <p>Zoek de cel die past</p>
+        <div class="passen"><svg class="punt" viewBox="-60 -60 120 120" role="img" aria-label="De punt van de stekel is een driehoek met de punt naar beneden, aan beide kanten even schuin."><path d="M-30 -48H30V-20H-30Z" fill="#ee3f55" stroke="#8f1129" stroke-width="5" stroke-linejoin="round"/><path d="M-30 -20L0 34L30 -20Z" fill="#ee3f55" stroke="#8f1129" stroke-width="5" stroke-linejoin="round"/></svg><p class="gevolg" id="klier-tekst" aria-live="polite">Links zie je de punt van de stekel. Welke cel in de tekening heeft een bakje waar hij in past?</p></div>
+        <div class="keus"><button type="button" id="zoek-knop">Wijs hem maar aan</button><button type="button" class="vol" id="deel-knop" hidden>Laat ze delen</button><button type="button" id="klier-weer" hidden>Opnieuw zoeken</button></div>
+      </div>
+      <p>In het echt past ongeveer één op de 40.000 van deze cellen op het belangrijkste stukje van de coronastekel. Daarom duurt de eerste keer zo lang. De tweede keer staan de geheugencellen klaar.</p>
+      <div class="proef" id="variant-blok" hidden>
+        <p>Maar wat als het virus verandert?</p>
+        <div class="passen"><svg id="pas" viewBox="0 -8 160 150" role="img" aria-label="Een antistof met een stekel erin. Hoe meer de stekel verandert, hoe slechter hij past."></svg><div><label for="variant">Verandering <output id="variant-uit" for="variant"></output></label><input type="range" id="variant" min="0" max="10" step="1" value="0"></div></div>
+        <p class="gevolg" id="variant-tekst" aria-live="polite"></p>
+      </div>
+      <p>Mazelen verandert nauwelijks, dus twee prikken beschermen je heel lang. Griep en corona veranderen steeds. Daarom komt er elk najaar een nieuwe prik.</p>
+    </section>
+
+    <section id="koorts" data-plaat="mens" data-kort="Bijwerkingen" data-beeld="De mens van het begin, nu met een pleister op de arm. Een stippellijn wijst aan waar de bijwerking zit.">
+      <h2>Een zere arm hoort erbij. Pijn op je borst niet.</h2>
+      <p>Oefenen kost moeite, en dat voel je. Daarnaast zijn er zeldzame bijwerkingen die wel ernstig zijn. Beide zijn echt, maar ze komen heel verschillend vaak voor. Elke stip hieronder is één mens.</p>
+      <div class="proef">
+        <p>Van 10.000 mensen kregen…</p>
+        <div class="keus" id="klacht" role="group" aria-label="Bijwerking"><button type="button" data-klacht="moe">Moe</button><button type="button" data-klacht="koorts">Koorts</button><button type="button" data-klacht="allergie">Heftige allergie</button><button type="button" data-klacht="hart">Ontstoken hartspier</button></div>
+        <div class="veld"><canvas id="veld" width="600" height="600" role="img" aria-label="Veld van tienduizend stippen"></canvas><div><p id="veld-uit"></p><p><button type="button" id="nep">Vergelijk met een nepprik</button></p></div></div>
+        <p class="gevolg" id="klacht-tekst" aria-live="polite"></p>
+      </div>
+      <p>Moe en koorts zijn gemeten na de tweede prik van Pfizer, bij mensen van 16 tot 55 jaar. In dezelfde proef kregen 162 mensen met de nepprik corona, tegen 8 met het vaccin.</p>
+      <p class="feit">Heb je na een prik pijn op de borst, hartkloppingen of ben je kortademig? Bel dan meteen je huisarts.</p>
+    </section>
+
+    <section id="samen" data-plaat="land" data-kort="Het dorp" data-beeld="Een dorp met vierhonderd mensen. Wie geprikt is, heeft een groenblauw lijf met een vinkje. Wie ziek is, is rood met een kruisje.">
+      <h2>Jouw prik stopt soms ook bij een ander</h2>
+      <p>Zoom nu helemaal uit. Mazelen is een van de besmettelijkste ziektes die er zijn: zonder bescherming steekt één zieke 12 tot 18 anderen aan. Baby’s krijgen hun eerste prik pas met 14 maanden. Zij zijn veilig zolang het virus hen niet bereikt.</p>
+      <div class="proef">
+        <p>Hoeveel mensen zijn geprikt?</p>
+        <div><label for="graad">Geprikt <output id="graad-uit" for="graad"></output></label><input type="range" id="graad" min="0" max="100" step="1" value="87"></div>
+        <div class="keus"><button type="button" data-graad="87">Nederland nu: 87%</button><button type="button" data-graad="95">Nodig: 95%</button></div>
+        <button type="button" class="vol" id="uitbraak">Laat één ziek kind binnen</button>
+        <p class="gevolg" id="dorp-tekst" aria-live="polite">Probeer het een paar keer. Het toeval speelt mee, net als in het echt.</p>
+        <ul id="dorp-lijst"></ul>
+      </div>
+      <p>Van de kinderen die in 2023 zijn geboren, had 87,3% op hun tweede verjaardag de eerste prik tegen mazelen. Prikken die zonder naam zijn doorgegeven, tellen daarin niet mee. Het echte getal ligt dus iets hoger, maar zeker onder de 95%.</p>
+      <p>Niet elk vaccin werkt zo. De coronaprik beschermt vooral jou tegen ernstig ziek worden, en houdt de verspreiding veel minder tegen.</p>
+      <figure class="foto breedbeeld"><img src="foto/suiker.jpg" width="1100" height="728" loading="lazy" alt="Een arts in een witte jas en zijn assistente houden een schoolklas een schaal suikerklontjes voor."><figcaption>Elspeet, oktober 1966. Dokter Brouwer gaat de klas rond met suikerklontjes waar een vaccin in zit. Foto: <a href="https://commons.wikimedia.org/wiki/File:Dr._P._Brouwer_en_zijn_assistente_gaan_in_de_klas_rond_met_de_geprepareerde_suik,_Bestanddeelnr_919-6625.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind.</figcaption></figure>
+    </section>
+
+    <section id="straks" data-plaat="bolletje" data-kort="Nog een recept" data-beeld="Het vetbolletje van eerder, maar nu met recepten in andere kleuren.">
+      <h2>Zelfde bolletje, ander recept</h2>
+      <p>Nog één keer naar binnen. De verpakking blijft gelijk, en de letters kun je veranderen. Wat stop je erin?</p>
+      <div class="proef">
+        <div class="keus" id="recept" role="group" aria-label="Welk recept"><button type="button" data-recept="griep">Griep</button><button type="button" data-recept="samen">Griep en corona samen</button><button type="button" data-recept="kanker">Jouw eigen tumor</button></div>
+        <p class="stempel" id="recept-stand"></p>
+        <p class="gevolg" id="recept-tekst" aria-live="polite"></p>
+      </div>
+      <p>Niet iedereen gelooft er evenveel in. De Amerikaanse regering stopte in augustus 2025 met 22 mRNA-projecten, samen bijna 500 miljoen dollar. Volgens de minister beschermen ze niet goed genoeg tegen corona en griep. Veel onderzoekers waren het daar niet mee eens.</p>
+    </section>
+  </div>
+</main>
+
+<div class="kolom onder">
+  <h2>Wat je nu gezien hebt</h2>
+  <ul class="kort">
+    <li><b>Een vaccin is oefenen</b>Je afweer vindt de passende antistof voordat het echte virus komt.</li>
+    <li><b>mRNA is een recept</b>Je cellen koken er één stukje virus van. Daarna ruimen ze het recept op.</li>
+    <li><b>Het geheugen blijft</b>Van de prik is na een paar weken niets over, behalve cellen die de vorm onthouden.</li>
+  </ul>
+  <footer>
+    <p>Geschreven op 24 december 2026. Dit is uitleg, geen medisch advies. Twijfel je over een prik, vraag het je huisarts of de GGD.</p>
+    <p>Over Nederland: RIVM met de <a href="https://www.rivm.nl/bibliotheek/rapporten/2026-0001.pdf">vaccinatiegraad 2026</a>, de <a href="https://lci.rivm.nl/print/pdf/node/602">richtlijn mazelen</a>, <a href="https://www.rivm.nl/mazelen/vragen-en-antwoorden">vragen over mazelen</a>, <a href="https://www.rivm.nl/covid-19-vaccinatie/vaccins/bijwerkingen">bijwerkingen van de coronaprik</a> en de <a href="https://lci.rivm.nl/richtlijnen/covid-19-vaccinatie">richtlijn coronavaccinatie</a>.</p>
+    <p>Over hoe het werkt: <a href="https://vaccination-info.europa.eu/nl/over-vaccins/hoe-werken-vaccins">soorten vaccins</a> (Europese Unie), <a href="https://berthub.eu/articles/posts/reverse-engineering-source-code-of-the-biontech-pfizer-vaccine/">de letters van het Pfizer-vaccin</a> (Bert Hubert), <a href="https://www.nobelprize.org/prizes/medicine/2023/press-release/">de Nobelprijs van 2023</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8272596">de vier vetten</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9508184">hoeveel mRNA in een bolletje past</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8353930/">bewaren en binnenkomen</a>, <a href="https://www.nature.com/articles/s41541-023-00742-7.pdf">hoe lang mRNA te vinden is</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8720485">hoeveel cellen er passen</a>.</p>
+    <p>Over werking en bijwerkingen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7745181">de grote proef met het Pfizer-vaccin</a>, <a href="https://www.ema.europa.eu/en/news/meeting-highlights-pharmacovigilance-risk-assessment-committee-prac-29-november-2-december-2021">ontstoken hartspier</a> (EMA) en <a href="https://stacks.cdc.gov/view/cdc/133061/cdc_133061_DS1.pdf">allergische reacties</a> (CDC).</p>
+    <p>Over geschiedenis en nieuws: <a href="https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination">pokken</a> (WHO), de <a href="https://www.financialcontent.com/article/accwirecq-2026-12-11-european-medicines-agencys-committee-for-medicinal-products-for-human-use-adopts-positive-opinion-recommending-marketing-authorization-of-mflusiva-modernas-mrna-seasonal-influenza-vaccine">griepprik</a> (persbericht van Moderna), de <a href="https://www.biospace.com/drug-development/amid-us-ordeal-moderna-wins-eu-approval-for-flu-covid-19-combo-shot">combinatieprik</a>, de <a href="https://www.credenceresearch.com/news/merck-moderna-intismeran-keytruda-interpath-001-phase-3-melanoma-esmo-2026">proef bij melanoom</a>, <a href="https://www.merck.com/wp-content/uploads/sites/124/2026/08/Merck-Moderna_INTerpath_Clinical-Program-Backgrounder.pdf">het recept per patiënt</a> (Merck) en <a href="https://www.hhs.gov/press-room/hhs-winds-down-mrna-development-under-barda.html">het stoppen van de Amerikaanse projecten</a>.</p>
+  </footer>
+</div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="platen.js?v=1"></script>
+<script src="zoom.js?v=1"></script>
+<script src="proeven.js?v=1"></script>
+</body>
+</html>

@@ -49,6 +49,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Computer science | roze met munt | Handjet | Pixels: alles op een raster van vierkantjes, zonder ronde hoeken |
 | Git en GitHub | appelgroen | Lexend | Stickers: dikke ronde omtrek, taart, foto's en een map met kelder |
 | Digitale veiligheid | cyaan met geel | Zilla Slab | Slotenmaker: sloten en sleutels doorgezaagd, metaal in twee tinten, pinnen elk een kleur |
+| Vaccins en mRNA | zalmroze | Baloo 2 | Bobbels en kralen: alles bestaat uit bolletjes, platen die in elkaar passen als je inzoomt |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

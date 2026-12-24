@@ -1,0 +1,52 @@
+/* Vaccins en mRNA: je zoomt van een mens naar de letters in het recept, en weer terug. Rechts staat de plaat stil, links schuift de tekst.
+   De bladspiegel komt uit ../stijl/plaat.css, de kleuren en de letter uit ../stijl/helder.css. De tekening gebruikt vaste kleuren uit teken.js. */
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; }
+button { border: 2.5px solid var(--inkt); border-radius: 22px; }
+button:disabled { opacity: .5; cursor: default; }
+button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+.vol { background: var(--accent); border-color: var(--accent); color: var(--op-accent); } .vol:hover { background: color-mix(in srgb, var(--accent) 84%, var(--inkt)); }
+input[type=range] { background: linear-gradient(var(--inkt), var(--inkt)) center / 100% 6px no-repeat; } input[type=range]::-webkit-slider-thumb { width: 30px; height: 30px; border: 0; } input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; }
+
+.kop .opening { margin: 26px 0 0; } .kop { padding-bottom: 28px; }
+.reis { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.toneel { --strook: 76px; grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; align-self: start; overflow: hidden; background: #ffe7d3; }
+#plaat { width: 100%; height: calc(100% - var(--strook)); margin-top: var(--strook); overflow: visible; touch-action: pan-y; }
+#plaat .bordje .nr { fill: #fff; } #plaat .bordje.aan .nr { fill: var(--ti); }
+#plaat text { fill: var(--ti); font-family: var(--tekst); } #plaat .naam { font-size: 34px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 9; stroke-linejoin: round; }
+#plaat .bouw { font-size: 20px; font-weight: 600; } #plaat .letter text { font: 700 66px/1 var(--titel); } #plaat .letter, #plaat .bcel { cursor: pointer; }
+#plaat .letter:hover rect, #plaat .letter:focus-visible rect { stroke: var(--ti); stroke-width: 11; } #plaat .bcel:hover, #plaat .bcel:focus-visible { filter: drop-shadow(0 0 10px #ffb300); } #plaat :focus { outline: 0; }
+.maatbord { position: absolute; left: 20px; bottom: 20px; padding: 10px 18px 12px; border-radius: 16px; background: #fff; color: var(--ti); line-height: 1.25; box-shadow: 0 0 0 3px var(--ti); }
+.maatbord b { display: block; font: 700 1.375rem/1.15 var(--titel); } .maatbord span { font-size: .9375rem; }
+/* het duikprofiel: elk punt is een stuk van de pagina, hoe lager hoe kleiner */
+#duik { position: absolute; z-index: 1; inset: 0 0 auto; height: var(--strook); background: #fff; box-shadow: 0 3px 0 var(--ti); }
+#duik svg { position: absolute; inset: 0; width: 100%; height: 100%; } #duik path { fill: none; stroke: var(--ti); stroke-width: 2.5; }
+#duik a { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 9.6%; height: 44px; margin: -22px 0 0 -4.8%; } #duik a::before { content: ''; position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border: 3px solid var(--ti); border-radius: 50%; background: #fff; }
+#duik a[aria-current]::before { width: 23px; height: 23px; margin: -11.5px 0 0 -11.5px; background: var(--fel); } #duik a:hover::before { background: var(--fel); }
+.lees { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.tekst { grid-column: 1; grid-row: 1; padding: 0 clamp(24px, 3.4vw, 56px) 20vh var(--rand); }
+.tekst > section { max-width: 35rem; margin-left: auto; min-height: 88vh; padding: 12vh 0 6vh; scroll-margin-top: -4vh; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: center; }
+.tekst h2 { font-size: clamp(1.75rem, 2.8vw, 2.375rem); line-height: 1.1; }
+.keus { display: flex; flex-wrap: wrap; gap: 8px; }
+.proef { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 20px 20px; border-radius: 22px; background: var(--papier-diep); }
+.proef > p:first-child { font: 700 1.1875rem/1.25 var(--titel); }
+.gevolg { padding: 12px 16px; border-radius: 14px; background: var(--papier); line-height: 1.5; min-height: 5em; } .gevolg.ok { background: #c9f1ea; color: var(--ti); } .gevolg.fout { background: #ffd5d5; color: var(--ti); }
+.grafiek { padding: 10px 12px 6px; border-radius: 14px; background: #fff; color: var(--ti); } .grafiek p { display: flex; gap: 20px; font-size: .9375rem; margin-top: 4px; } .grafiek p span::before { content: ''; display: inline-block; width: 26px; margin-right: 7px; vertical-align: middle; border-top: 5px solid #12b3a0; } .grafiek p .v::before { border-top: 6px dotted #ee3f55; }
+.cijferlijst { gap: 0 20px; } .cijferlijst b { flex: none; } .cijferlijst button[aria-pressed=true] { background: none; color: inherit; }
+.veld { display: grid; gap: 12px; } #veld { width: 100%; height: auto; border-radius: 12px; background: #fff; } #veld-uit { font: 700 1.25rem/1.25 var(--titel); }
+.passen { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; align-items: center; } #pas { background: #fff; border-radius: 14px; }
+.stempel { justify-self: start; padding: 5px 14px; border-radius: 99px; font-weight: 600; color: var(--ti); background: #ffe79a; } .stempel.ja { background: #a9e8dd; } .stempel.nee { background: #ffc6cc; }
+#dorp-lijst { list-style: none; padding: 0; gap: 2px; font-size: .9375rem; } #dorp-lijst:empty { display: none; }
+.foto { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 16px; align-items: end; margin-top: 6px; } .foto img { border-radius: 18px; } .foto figcaption { margin: 0; } .foto.breedbeeld { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.feit { padding-left: 16px; border-left: 6px solid var(--kleur); }
+.onder { padding-top: 48px; } .onder footer { margin-top: 0; } .onder h2 { margin-bottom: 14px; } .onder .kort { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px 40px; margin-bottom: 56px; list-style: none; padding: 0; } .kort b { display: block; font: 700 1.25rem/1.25 var(--titel); }
+
+@media (max-width: 900px) {
+  .reis { display: block; } .toneel { height: 45vh; height: 45svh; min-height: 280px; --strook: 44px; z-index: 2; border-bottom: 4px solid var(--ti); }
+  .tekst { padding: 0 var(--rand) 12vh; } .tekst > section { margin: 0 auto; min-height: 60vh; padding: 36px 0 44px; align-content: start; scroll-margin-top: 45svh; }
+  .maatbord { left: 10px; bottom: 10px; padding: 5px 12px 6px; border-radius: 12px; box-shadow: 0 0 0 2px var(--ti); } .maatbord b { font-size: 1rem; } .maatbord span { display: none; }
+  #duik a::before { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-width: 2px; } #duik a[aria-current]::before { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; }
+}
+@media (max-width: 480px) { .passen { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; } #veld { max-width: 300px; } .foto { grid-template-columns: minmax(0, 1fr); } .proef { padding: 16px 14px; } }
+@media (prefers-reduced-motion: no-preference) { #plaat .strook { transition: transform .35s; } html { scroll-behavior: smooth; } }
