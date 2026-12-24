@@ -27,8 +27,9 @@
   const antistof = (s = 1) => `<g transform="scale(${s})">${[[C.antiD, 17], [C.anti, 9]].map(([k, w]) => pad('M0 30V0L-22 -24M0 0L22 -24', 'none', k, w)).join('')}</g>`;
   const virus = (s = 1, n = 9) => `<g transform="scale(${s})">${reeks(n, i => `<g transform="rotate(${f1(i * 360 / n)}) translate(0 -38)">${stekel(0.62)}</g>`)}${bobbel(0, 0, 40, 12, C.virus, C.virusD, 5)}${rond(-12, -14, 8, '#c3d0dd')}</g>`;
   const vetbol = (s = 1, k = C.recept, d = C.receptD) => `<g transform="scale(${s})">${rond(0, 0, 50, '#fff3cc')}${g(streng(0.52, 1, k, d), 0, -8)}${g(streng(0.42, 1, k, d), 2, 18, 1, 160)}${kralen(cirkel(0, 0, 50), C.vet, C.vetD, 17, 15.7, 6)}</g>`;
-  const knipper = (s = 1, open = 38) => `<g transform="scale(${s})">${pad(`M0 0L${f1(34 * Math.cos(open * Math.PI / 180))} ${f1(-34 * Math.sin(open * Math.PI / 180))}A34 34 0 1 0 ${f1(34 * Math.cos(open * Math.PI / 180))} ${f1(34 * Math.sin(open * Math.PI / 180))}Z`, C.groen, C.groenD, 5)}${rond(-6, -16, 4.5, C.groenD)}</g>`;
+  // een RNase: een eiwit met een groef waar de RNA-streng in valt
+  const rnase = (s = 1) => `<g transform="scale(${s})">${bobbel(-4, 16, 27, 8, C.groen, C.groenD, 5, 0.8)}${bobbel(-4, -18, 25, 8, C.groen, C.groenD, 5, 0.8)}${pad('M-6 -1H26', 'none', C.groenD, 10)}</g>`;
   const ribosoom = (s = 1) => `<g transform="scale(${s})">${bobbel(0, -16, 26, 8, '#b8c4e8', '#5b6aa3', 4, 0.85)}${bobbel(0, 16, 20, 7, '#d6ddf4', '#5b6aa3', 4, 0.6)}</g>`;
 
-  window.Teken = { C, toeval, g, pad, rond, bobbel, kralen, cirkel, wand, streng, stekel, antistof, virus, vetbol, knipper, ribosoom, f1, reeks };
+  window.Teken = { C, toeval, g, pad, rond, bobbel, kralen, cirkel, wand, streng, stekel, antistof, virus, vetbol, rnase, ribosoom, f1, reeks };
 })();

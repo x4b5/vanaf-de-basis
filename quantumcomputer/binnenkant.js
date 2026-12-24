@@ -3,12 +3,12 @@
   'use strict';
   const T = window.Teken, { bordje, reeks, f1 } = window.Helder, { pad, vak, rond, OP, NEER, INKT, STIL, GEEL } = T, $ = id => document.getElementById(id), svg = $('binnen');
   const DELEN = [
-    { naam: 'Gewone computer', tekst: 'Hier begint en eindigt elke som. Jij schrijft op welke draaiingen de qubits moeten krijgen, en leest straks de uitkomst. Zonder gewone computer doet een quantumcomputer niets.' },
-    { naam: 'Pulsenkast', tekst: 'Deze kast maakt korte pulsen van microgolven, familie van de golven in je magnetron. Eén puls van precies de goede lengte draait de pijl van een qubit een stukje. De knop “draaien” in het proefje hierboven is zo’n puls.' },
-    { naam: 'Kabels', tekst: 'Door dunne kabels gaan de pulsen naar beneden en komt het antwoord terug. Onderweg wordt het signaal sterk verzwakt, zodat er geen warmte meekomt.' },
-    { naam: 'Koelkast', tekst: 'Verdieping voor verdieping wordt het kouder, tot vlak boven het absolute nulpunt van min 273,15 graden. Warmte is geduw, en een duwtje is al genoeg om de pijl te verdraaien.' },
-    { naam: 'Chip', tekst: 'Onderin hangt de chip, zo groot als een vingernagel. De kruisjes zijn de qubits. Via de slingerende lijntjes worden ze uitgelezen.' },
-    { naam: 'Eén qubit', tekst: 'Twee plaatjes metaal met een heel dun laagje ertussen. De stroom klotst heen en weer, als water in een badkuip. Rustig klotsen is 0, één tik harder is 1. En ook hier kan het allebei tegelijk zijn.' }
+    { naam: 'Besturing', tekst: 'Een gewone computer vertaalt het algoritme naar poorten en de poorten naar pulsen. Tijdens de berekening draait hier ook de decoder. Die moet de foutmeldingen bijhouden in het tempo waarin ze binnenkomen, bij deze chips ongeveer elke microseconde een ronde.' },
+    { naam: 'Pulsgenerator', tekst: 'Een poort is een microgolfpuls van enkele tientallen nanoseconden op de resonantiefrequentie van de qubit, rond 5 GHz. De sterkte en duur bepalen de hoek waarover de Blochvector draait, de fase van de puls bepaalt om welke as.' },
+    { naam: 'Coaxkabels', tekst: 'Elke kabel brengt ook thermische ruis van kamertemperatuur mee. Verzwakkers op elke trap dempen het signaal in totaal ongeveer een miljoen keer in vermogen, zodat er beneden vrijwel geen ruisfotonen overblijven.' },
+    { naam: 'Verdunningskoelkast', tekst: 'Trapsgewijs van 50 kelvin naar ongeveer 10 millikelvin. De laatste stap gebruikt een mengsel van helium-3 en helium-4. Helium-3-atomen die van de ene naar de andere vloeistoffase overgaan, onttrekken warmte aan hun omgeving.' },
+    { naam: 'Chip', tekst: 'De qubits zijn gekoppeld aan hun buren en elk aan een eigen resonator, de slingerende lijn. De toestand van de qubit verschuift de frequentie van die resonator een beetje. Je meet dus de resonator en leest zo de qubit uit.' },
+    { naam: 'Transmon', tekst: 'Twee supergeleidende eilanden met een josephsonjunctie ertussen: een isolerend laagje van ongeveer een nanometer waar elektronenparen doorheen tunnelen. De junctie maakt dat de energieniveaus niet even ver uit elkaar liggen. Daardoor kun je de overgang van |0⟩ naar |1⟩ aansturen zonder per ongeluk |2⟩ te bereiken.' }
   ];
   let gekozen = 3;
   const deel = (n, s) => `<g class="deel" data-cijfer="${n}">${s}</g>`;

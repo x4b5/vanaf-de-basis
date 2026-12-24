@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaccins en mRNA vanaf de basis</title>
-<meta name="description" content="Hoe werkt een vaccin, en wat doet mRNA in je lichaam? Zoom in van een arm tot de letters van het recept, en weer uit tot een heel dorp.">
+<meta name="description" content="Vaccinatie van molecuul tot bevolking: virusdynamica, lipidenanodeeltjes, translatie, affiniteitsrijping en groepsimmuniteit. Je begint zonder voorkennis en rekent de modellen zelf door.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Newsreader:opsz,wght@6..72,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="vaccins.css?v=1">
+<link rel="stylesheet" href="vaccins.css?v=2">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
-      <h1>Een prik, van heel dichtbij</h1>
-      <p class="lede">Wat zit er in een vaccin, en wat doet mRNA in je lichaam? Zoom in, van een arm tot de letters van een recept. En weer uit, tot een heel dorp.</p>
+      <h1>Vaccinatie, van molecuul tot bevolking</h1>
+      <p class="lede">Een vaccin moet op zeven schalen tegelijk werken: van een pKa in een vetdeeltje tot de besmettingen in een dorp. Deze pagina zoomt in tot de nucleotiden van een mRNA en weer uit. Op beide uiteinden kom je dezelfde drempel tegen.</p>
     </div>
   </div>
 </header>
@@ -27,167 +27,232 @@
 <main class="reis">
   <div class="toneel" id="toneel">
     <svg id="plaat" viewBox="-540 -540 1080 1080" role="group" aria-label="Tekening bij de tekst"></svg>
-    <nav id="duik" aria-label="Waar je bent: hoe lager het punt, hoe verder ingezoomd"></nav>
-    <p class="maatbord"><span id="waar"></span><b id="maat"></b><span>van links naar rechts</span></p>
+    <nav id="duik" aria-label="Onderdelen van de pagina. Hoe lager het punt, hoe verder ingezoomd."></nav>
+    <p class="maatbord"><span id="waar"></span><b id="maat"></b><span>breedte van het beeld</span></p>
   </div>
 
   <div class="tekst">
-    <section id="te-laat" data-plaat="mens" data-kort="Te laat" data-beeld="Een mens van voren. Je kijkt naar binnen: longen met virusdeeltjes, een hart, groene lymfeklieren in de hals en de oksels.">
-      <h2>Je lichaam wint bijna altijd. Alleen soms te laat.</h2>
-      <p>Er komt een virus in je longen. Je afweer kan er iets tegen maken: <b>antistoffen</b>, Y-vormige grijpers die zich aan het virus vastklampen. Maar voor elk virus is een andere vorm nodig. De eerste keer moet je lichaam die nog vinden.</p>
+    <section id="te-laat" data-plaat="mens" data-kort="Besmetting" data-beeld="Een menselijk bovenlichaam met luchtwegen, longen met virusdeeltjes, een hart en groene lymfeklieren in de hals en de oksels.">
+      <h2>Een wedloop tussen twee groeicurven</h2>
+      <p>Een virus kan zich alleen in cellen vermeerderen. In het begin gaat dat exponentieel. Je afweer kan <b>antistoffen</b> maken: eiwitten die aan het virus binden, zodat het geen cellen meer binnenkomt. Dat heet <b>neutralisatie</b>. Bij een onbekend virus duurt dat één tot twee weken.</p>
+      <p>Het standaardmodel in de virologie volgt drie grootheden: vatbare cellen U, besmette cellen I en vrij virus V.</p>
+      <div class="formule"><math display="block"><mrow><mover><mi>U</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo><mi>U</mi><mi>V</mi></mrow></math><math display="block"><mrow><mover><mi>I</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mi>&#x003B2;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B5;</mi><mo stretchy="false">&#x00029;</mo><mi>U</mi><mi>V</mi><mo>&#x02212;</mo><mi>&#x003B4;</mi><mi>I</mi></mrow></math><math display="block"><mrow><mover><mi>V</mi><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mi>p</mi><mi>I</mi><mo>&#x02212;</mo><mi>c</mi><mi>V</mi></mrow></math><p>Een punt betekent: verandering per dag. Virus besmet cellen (β), besmette cellen sterven (δ), maken virus (p), en virus wordt opgeruimd (c). ε is het deel dat antistoffen uitschakelen.</p></div>
       <div class="proef">
-        <p>Schuif door de dagen</p>
-        <div class="keus" id="keer" role="group" aria-label="Kende je lichaam dit virus al?"><button type="button" aria-pressed="true">Voor het eerst</button><button type="button" aria-pressed="false">Al geoefend</button></div>
-        <div><label for="dag">Na de besmetting <output id="dag-uit" for="dag"></output></label><input type="range" id="dag" min="0" max="16" step="0.25" value="0"></div>
-        <div class="grafiek"><svg id="dag-lijnen" viewBox="0 0 400 116" role="img" aria-label="Twee lijnen: de hoeveelheid virus en de hoeveelheid antistoffen, dag voor dag"></svg><p><span class="v">virus</span><span>antistoffen</span></p></div>
-        <p class="gevolg" id="dag-tekst" aria-live="polite"></p>
+        <p>Laat het model lopen</p>
+        <div class="keus" id="keer" role="group" aria-label="Uitgangssituatie"><button type="button" data-keer="0,10" aria-pressed="true">Naïef</button><button type="button" data-keer="60,4" aria-pressed="false">Eerder gevaccineerd</button><button type="button" data-keer="97,2" aria-pressed="false">Hoge antistofspiegel</button></div>
+        <div><label for="eps">Geneutraliseerd bij besmetting, ε <output id="eps-uit" for="eps"></output></label><input type="range" id="eps" min="0" max="99" step="1" value="0"></div>
+        <div><label for="respons">Afweerrespons op gang op <output id="respons-uit" for="respons"></output></label><input type="range" id="respons" min="2" max="14" step="1" value="10"></div>
+        <div class="grafiek"><svg id="baan" viewBox="0 0 400 156" role="img" aria-label="Virusconcentratie op een logaritmische schaal en het geneutraliseerde deel, per dag"></svg><p><span class="v doorlopend">virus per milliliter</span><span class="stip">deel geneutraliseerd</span></p></div>
+        <div><label for="dag">Bekijk in de tekening <output id="dag-uit" for="dag"></output></label><input type="range" id="dag" min="0" max="16" step="0.25" value="5"></div>
+        <p class="gevolg" id="model-tekst" aria-live="polite"></p>
       </div>
-      <p>Een vaccin is die eerste keer oefenen, maar dan zonder het gevaar. <span class="bij">De lijnen zijn versimpeld: elk virus en elk lichaam heeft een eigen tempo.</span></p>
+      <p>Er zijn twee manieren om te winnen. Ligt ε vanaf het begin hoog genoeg, dan komt de infectie niet op gang. Lukt dat niet, dan telt vooral de snelheid. Het punt waarop een infectie niet meer kan groeien, volgt uit het aantal cellen dat één besmette cel op haar beurt besmet, het <b>reproductiegetal</b>:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>R</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003B2;</mi><mspace width="0.167em" /><mi>p</mi><mspace width="0.167em" /><msub><mi>U</mi><mn>0</mn></msub></mrow><mrow><mi>c</mi><mspace width="0.167em" /><mi>&#x003B4;</mi></mrow></mfrac><mspace width="2em" /><msup><mi>&#x003B5;</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>R</mi><mn>0</mn></msub></mrow></mfrac></mrow></math><p>Met R₀ = 22,5 moet ruim 95% van het virus worden geneutraliseerd. Onthoud de tweede formule: hij komt terug op de schaal van een bevolking.</p></div>
+      <p class="bij">De parameters zijn geschat voor SARS-CoV-2 bij negen patiënten. De auteurs waarschuwen dat de losse waarden onzeker zijn, omdat verschillende combinaties dezelfde curve geven. T-cellen en aangeboren afweer ontbreken in dit model. Het neutraliserende deel is door ons toegevoegd.</p>
     </section>
 
-    <section id="spuit" data-plaat="arm" data-kort="In de arm" data-beeld="Een bovenarm, overlangs doorgesneden: huid, geel vet, rode spier en bot. Een naald steekt tot in de spier. Rond de punt zie je uitvergroot wat er in het vaccin zit.">
-      <h2>Oefenen, maar waarmee?</h2>
-      <p>De naald gaat door huid en vet tot in de spier. Daar ligt nu een druppel. Je afweer moet daaruit leren hoe de vijand eruitziet. Hoe laat je dat veilig zien? Daar zijn in de loop van de tijd verschillende antwoorden op bedacht.</p>
+    <section id="spuit" data-plaat="arm" data-kort="Injectie" data-beeld="Een bovenarm, overlangs doorgesneden: huid, geel vet, rode spier en bot. Een naald steekt tot in de spier. Rond de punt zie je uitvergroot wat er in het vaccin zit.">
+      <h2>Een antigeen alleen is niet genoeg</h2>
+      <p>Een <b>antigeen</b> is een structuur die de afweer kan herkennen. Maar herkenning zonder context leidt eerder tot tolerantie dan tot bescherming. Een T-cel heeft minstens twee signalen nodig: het antigeen zelf, gepresenteerd op een MHC-molecuul, en een teken van gevaar. Dat tweede signaal komt van het <b>aangeboren afweersysteem</b>, dat algemene kenmerken van ziekteverwekkers herkent.</p>
+      <p>Waar het antigeen vandaan komt, maakt ook uit. Eiwit dat in een cel is gemaakt, verschijnt op <b>MHC I</b> en activeert CD8-T-cellen, die besmette cellen doden. Eiwit van buiten komt vooral op <b>MHC II</b> en activeert CD4-T-cellen, die B-cellen helpen. Vergelijk hoe vier platforms dat oplossen.</p>
       <div class="proef">
-        <p>Vul de spuit</p>
-        <div class="keus" id="soort" role="group" aria-label="Soort vaccin"><button type="button" data-soort="zwak" aria-pressed="true">Verzwakt virus</button><button type="button" data-soort="dood" aria-pressed="false">Gedood virus</button><button type="button" data-soort="stuk" aria-pressed="false">Los stukje</button><button type="button" data-soort="mrna" aria-pressed="false">Alleen het recept</button></div>
+        <p>Kies een platform</p>
+        <div class="keus" id="soort" role="group" aria-label="Soort vaccin"><button type="button" data-soort="zwak" aria-pressed="true">Levend verzwakt</button><button type="button" data-soort="dood" aria-pressed="false">Geïnactiveerd</button><button type="button" data-soort="stuk" aria-pressed="false">Eiwit met adjuvans</button><button type="button" data-soort="mrna" aria-pressed="false">mRNA</button></div>
         <p class="gevolg" id="soort-tekst" aria-live="polite"></p>
         <p class="bij" id="soort-bij"></p>
       </div>
-      <p>Voor de eerste drie moet een fabriek virussen of eiwitten kweken. Dat is elke keer een ander karwei. Een recept schrijven gaat sneller: voor een nieuw virus verander je alleen de letters. Dat recept heet <b>mRNA</b>.</p>
-      <figure class="foto breedbeeld"><img src="foto/jenner.jpg" width="960" height="747" loading="lazy" alt="Schilderij: een arts zit geknield bij een moeder met een kind op schoot en ent het kind in de arm."><figcaption>Het oudste antwoord. In 1796 gaf de arts Edward Jenner een jongen van acht de onschuldige koepokken. Daarna kreeg die geen echte pokken meer. In 1980 waren de pokken de wereld uit. Schilderij van E.-E. Hillemacher, beeld: <a href="https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg">Wellcome Collection</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure>
+      <p>De naald komt in de spier. Dendritische cellen nemen daar antigeen op, rijpen door het gevaarsignaal en reizen naar de dichtstbijzijnde lymfeklier. Een deel van het vaccin stroomt er ook rechtstreeks heen.</p>
+      <figure class="foto breedbeeld"><img src="foto/jenner.jpg" width="960" height="747" loading="lazy" alt="Schilderij: een arts zit geknield bij een moeder met een kind op schoot en ent het kind in de arm."><figcaption>Edward Jenner ent in 1796 een jongen met koepokken. Hij wist niets van antistoffen of virussen: de methode was bijna een eeuw ouder dan de verklaring. In 1980 verklaarde de WHO de pokken uitgeroeid. Schilderij van E.-E. Hillemacher, beeld: <a href="https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg">Wellcome Collection</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure>
     </section>
 
-    <section id="de-cel" data-plaat="cel" data-kort="Bij de cel" data-beeld="Een cel, opengesneden. Een wand van twee rijen bolletjes, daarbinnen een blauwe kern met DNA, oranje energiefabriekjes en kleine ribosomen. Buiten de cel zwemmen groene enzymen.">
-      <h2>Een los recept overleeft het niet</h2>
-      <p>Je bent nu bij één cel. Het recept moet naar binnen, want daar zit de keuken. Maar RNA is kwetsbaar, en je lichaam ruimt vreemd RNA fanatiek op. Daar liep dit idee jarenlang op vast.</p>
+    <section id="de-cel" data-plaat="cel" data-kort="Opname" data-beeld="Een doorgesneden cel: membraan van twee lagen, blauwe kern met DNA, mitochondriën en ribosomen. Buiten de cel liggen groene RNases.">
+      <h2>Het membraan als barrière</h2>
+      <p>mRNA kopieert een stuk code voor een eiwit. Het moet het <b>cytosol</b> bereiken, waar de ribosomen zijn. Twee dingen staan in de weg: enzymen die RNA afbreken, en een celmembraan dat geladen moleculen tegenhoudt.</p>
       <div class="proef">
-        <p>Breng het recept naar binnen</p>
-        <div class="keus" id="cel-proef" role="group" aria-label="Wat probeer je?"><button type="button" data-cel="los" aria-pressed="false">Los recept</button><button type="button" data-cel="vet" aria-pressed="false">In een vetbolletje</button><button type="button" data-cel="kern" id="naar-kern" aria-pressed="false" disabled>Door naar het DNA</button></div>
-        <p class="gevolg" id="cel-tekst" aria-live="polite">Begin met het losse recept en kijk wat de groene enzymen doen.</p>
+        <p>Volg het molecuul</p>
+        <div class="keus" id="cel-proef" role="group" aria-label="Toedieningsvorm"><button type="button" data-cel="los" aria-pressed="false">Naakt mRNA</button><button type="button" data-cel="vet" aria-pressed="false">In een lipidenanodeeltje</button><button type="button" data-cel="kern" id="naar-kern" aria-pressed="false" disabled>Kan het de kern in?</button></div>
+        <p class="gevolg" id="cel-tekst" aria-live="polite">Kies een vorm.</p>
       </div>
-      <p>Verandert zo’n vaccin je DNA? Nee. mRNA komt de kern niet in, en het is een ander soort molecuul. Een recept op je aanrecht verandert ook niets aan het kookboek in de kluis.</p>
+      <h3>Kan het in je DNA terechtkomen?</h3>
+      <p>Daarvoor zijn drie stappen nodig: RNA omzetten in DNA, de kern bereiken en worden ingebouwd. Het vaccin bevat geen enzym voor de eerste of de derde stap. Onze cellen hebben wel resten van zo’n enzym, LINE-1. Een Zweedse groep vond in 2022 in een leverkankercellijn aanwijzingen dat vaccin-RNA in DNA kan worden omgezet. Inbouw in het genoom toonden zij niet aan, en ze schrijven zelf dat een sneldelende tumorcel niet model staat voor gewoon weefsel. De conclusie is dus: geen aanwijzing dat het bij mensen gebeurt, en een plausibele reden waarom niet.</p>
     </section>
 
-    <section id="bolletje" data-plaat="bolletje" data-kort="Het vetbolletje" data-beeld="Een vetbolletje, opengesneden. Een gele wand van twee rijen vetbolletjes met haartjes erop, binnenin oranje vet met paarse slingers mRNA.">
-      <h2>De verpakking is de halve uitvinding</h2>
-      <p>Dit bolletje is ongeveer duizend keer smaller dan een haar. Er zijn vier soorten vet nodig om het te laten werken. Klik ze aan, hier of in de tekening.</p>
+    <section id="bolletje" data-plaat="bolletje" data-kort="Het lipidenanodeeltje" data-beeld="Een lipidenanodeeltje, doorgesneden. Buitenlaag van lipiden met PEG-ketens, binnenin ioniseerbaar lipide rond paarse strengen mRNA. Plustekens geven positieve lading aan.">
+      <h2>Een vet dat van lading wisselt</h2>
+      <p>Een <b>lipidenanodeeltje</b> (LNP) is 60 tot 100 nanometer groot. Het moet drie tegenstrijdige dingen doen: RNA stevig vasthouden, in het bloed onopvallend zijn en het RNA in de cel weer loslaten. Dit is de samenstelling van het vaccin van Pfizer/BioNTech.</p>
       <div class="proef">
-        <div class="cijferlijst" id="delen" role="group" aria-label="Onderdelen van het bolletje"></div>
+        <div class="cijferlijst" id="delen" role="group" aria-label="Onderdelen van het deeltje"></div>
+        <div class="opbouw" role="img" aria-label="Verhouding in molprocent: ioniseerbaar lipide 46,3, cholesterol 42,7, DSPC 9,4 en PEG-lipide 1,6"><i style="flex:46.3;background:#ff9a5c"></i><i style="flex:42.7;background:#e8dcc4"></i><i style="flex:9.4;background:#ffc93c"></i><i style="flex:1.6;background:#7fa7a0"></i></div>
+        <p class="opbouw-namen"><span style="--k:#ff9a5c">ioniseerbaar 46,3%</span><span style="--k:#e8dcc4">cholesterol 42,7%</span><span style="--k:#ffc93c">DSPC 9,4%</span><span style="--k:#7fa7a0">PEG 1,6%</span></p>
         <p class="gevolg" id="deel-tekst" aria-live="polite"></p>
       </div>
-      <p>Ook ingepakt blijft het recept teer. Daarom moeten deze vaccins de vriezer in. Het coronavaccin van Pfizer werd bij de start bij 60 tot 80 graden onder nul bewaard.</p>
+      <p>De oplossing zit in één chemische eigenschap. Het ioniseerbare lipide heeft een stikstofgroep die een proton (H⁺) kan binden en dan positief wordt. Hoeveel moleculen dat doen, hangt af van de zuurgraad:</p>
+      <div class="formule"><math display="block"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mspace width="0.167em" /><mtext>pH</mtext><mo>&#x02212;</mo><mtext>p</mtext><msub><mi>K</mi><mi>a</mi></msub></mrow></msup></mrow></mfrac></mrow></math><p>De vergelijking van Henderson en Hasselbalch. Bij pH = pK<sub>a</sub> is precies de helft geladen.</p></div>
+      <div class="proef">
+        <p>Ontwerp het lipide</p>
+        <div><label for="pka">Eigenschap van het lipide <output id="pka-uit" for="pka"></output></label><input type="range" id="pka" min="4.5" max="9" step="0.1" value="6.4"></div>
+        <div><label for="ph">Omgeving <output id="ph-uit" for="ph"></output></label><input type="range" id="ph" min="4" max="9" step="0.1" value="7.4"></div>
+        <div class="grafiek"><svg id="zuur" viewBox="0 0 400 140" role="img" aria-label="Geladen deel tegen de pH"></svg></div>
+        <p class="gevolg" id="zuur-tekst" aria-live="polite"></p>
+      </div>
+      <p>In het endosoom daalt de pH van ruim 6 naar ongeveer 5. Het lipide wordt positief en bindt aan negatieve lipiden in de wand van het endosoom. Samen vormen ze een niet-gelaagde structuur, waardoor de wand openbreekt. Voor het deeltje met ALC-0315 zijn pK<sub>a</sub>-waarden van 6,1 tot 6,4 gemeten, voor SM-102 van Moderna 6,7. Dat het ontsnappen zo weinig oplevert, is nog steeds een van de grootste knelpunten van dit vakgebied.</p>
+      <p>De koude keten volgt ook uit de scheikunde. RNA heeft op elke suiker een 2′-OH-groep die de eigen keten kan aanvallen, een <b>hydrolyse</b>. Eén breuk maakt de streng al onbruikbaar. Kou vertraagt die reactie.</p>
     </section>
 
-    <section id="letters" data-plaat="letters" data-kort="De letters" data-beeld="Een ribosoom: een grote en een kleine klomp met daartussen een strook met gekleurde letters A, U, G en C. Erboven groeit een ketting van bouwstenen. Links zit een alarm.">
-      <h2>Drie letters, één bouwsteen</h2>
-      <p>Dieper kun je niet. Dit is een <b>ribosoom</b>, het kokje van de cel. Het leest het recept drie letters tegelijk, en hangt bij elk drietal één bouwsteen aan een ketting. De letters in de tekening zijn het echte begin van het vaccin van Pfizer.</p>
+    <section id="letters" data-plaat="letters" data-kort="Translatie" data-beeld="Een ribosoom met een grote en een kleine subeenheid. Daartussen een mRNA-streng met nucleotiden. Een keten aminozuren groeit omhoog. Linksboven de receptor TLR7 in een membraan.">
+      <h2>4.284 nucleotiden, één eiwit</h2>
+      <p>Een <b>ribosoom</b> leest mRNA per drie nucleotiden, een <b>codon</b>. Elk codon staat voor een aminozuur of voor stop. Er zijn 64 codons en 20 aminozuren, dus de code is redundant. Hieronder staat het echte begin van het vaccin van Pfizer/BioNTech.</p>
       <div class="proef">
-        <p>Laat het ribosoom lezen, of verander een letter</p>
-        <div class="keus"><button type="button" class="vol" id="lees">Lees drie letters</button><button type="button" id="lees-alles">Lees alles</button><button type="button" id="lees-terug">Echte recept terug</button></div>
+        <p>Vertaal, of breng een mutatie aan</p>
+        <div class="keus"><button type="button" class="vol" id="lees">Volgend codon</button><button type="button" id="lees-alles">Alles vertalen</button><button type="button" id="lees-terug">Herstel de sequentie</button></div>
         <p class="gevolg" id="lees-tekst" aria-live="polite"></p>
-        <p class="bij">Klik op een letter in de tekening om hem te veranderen. Een rode stip betekent: anders dan in het echte recept.</p>
+        <p class="bij">Klik op een nucleotide in de tekening om het te muteren. Een rode stip markeert een afwijking.</p>
       </div>
-      <p>Het hele recept is 4.284 letters lang. Eruit komt een ketting van 1.273 bouwstenen, die zichzelf opvouwt tot één ding: de <b>stekel</b> die op het coronavirus zit. Alleen de stekel. Een virus kun je er niet mee maken.</p>
-      <h3>Waarom het bijna niet lukte</h3>
-      <p>Een cel heeft een alarm voor vreemd RNA, want ook virussen komen zo binnen. Katalin Karikó en Drew Weissman ontdekten hoe je het stil houdt.</p>
+      <h3>Wat er nog meer op de streng staat</h3>
+      <div class="proef"><div class="opbouw" role="img" aria-label="Opbouw van het mRNA"><i style="flex:54;background:#8fa3b8"></i><i style="flex:3825;background:#7a4fe0"></i><i style="flex:295;background:#12b3a0"></i><i style="flex:110;background:#ffc93c"></i></div>
+      <p class="opbouw-namen"><span style="--k:#8fa3b8">cap en 5′-UTR, 54</span><span style="--k:#7a4fe0">codeert voor spike, 3.825</span><span style="--k:#12b3a0">3′-UTR, 295</span><span style="--k:#ffc93c">poly(A)-staart, 110</span></p></div>
+      <p>De <b>cap</b> brengt het ribosoom naar het begin en laat het RNA op eigen RNA lijken. De <b>UTR’s</b> regelen stabiliteit en afleessnelheid. De <b>poly(A)-staart</b> beschermt tegen afbraak. In het eiwit zelf zijn twee aminozuren vervangen door proline, K986P en V987P. Dat houdt spike in de vorm van vóór de versmelting met een cel. Alleen daarop liggen de plekken waar de beste neutraliserende antistoffen aan binden.</p>
+      <h3>Uridine, vervangen</h3>
+      <p>Cellen herkennen vreemd RNA met onder meer <b>Toll-like receptors</b> in het endosoom. Katalin Karikó en Drew Weissman lieten in 2005 zien dat gemodificeerde nucleosiden die herkenning onderdrukken.</p>
       <div class="proef">
-        <p>Welke letter U gebruik je?</p>
-        <div class="keus" id="vermomming" role="group" aria-label="Soort letter U"><button type="button" aria-pressed="false">Gewone U</button><button type="button" aria-pressed="true">U met een hoedje</button></div>
-        <p class="gevolg" id="vermom-tekst" aria-live="polite">Kijk naar het alarm linksboven in de tekening en wissel van letter.</p>
+        <p>Kies het nucleoside</p>
+        <div class="keus" id="vermomming" role="group" aria-label="Nucleoside"><button type="button" aria-pressed="false">Uridine (U)</button><button type="button" aria-pressed="true">m¹Ψ</button></div>
+        <p class="gevolg" id="vermom-tekst" aria-live="polite">Links in de tekening zie je de receptor TLR7.</p>
       </div>
-      <figure class="foto"><img src="foto/kariko.jpg" width="720" height="640" loading="lazy" alt="Portret van Katalin Karikó, die met haar hoofd op haar hand leunt."><figcaption>Katalin Karikó in 2024. Zij en Weissman publiceerden de vondst in 2005. In 2023 kregen ze de Nobelprijs. Foto: <a href="https://commons.wikimedia.org/wiki/File:Katalin_Karik%C3%B3_by_Christopher_Michel_in_2024_01.jpg">Christopher Michel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <p>De wijziging heeft ook een bijeffect. In 2023 bleek dat ribosomen op m¹Ψ soms één nucleotide verspringen. In een proefopstelling was het verschoven eiwit ongeveer 8% van het normale. Gevaccineerden hadden er T-cellen tegen. Er is geen verband met klachten gevonden, en met synonieme codons is het grotendeels te vermijden. Voor middelen die vaak of hoog gedoseerd worden, telt dat zwaarder.</p>
+      <figure class="foto"><img src="foto/kariko.jpg" width="720" height="640" loading="lazy" alt="Portret van Katalin Karikó, die met haar hoofd op haar hand leunt."><figcaption>Katalin Karikó in 2024. Met Drew Weissman kreeg zij in 2023 de Nobelprijs voor het werk aan gemodificeerde nucleosiden. Foto: <a href="https://commons.wikimedia.org/wiki/File:Katalin_Karik%C3%B3_by_Christopher_Michel_in_2024_01.jpg">Christopher Michel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
     </section>
 
-    <section id="stekels" data-plaat="cel" data-kort="De stekels" data-beeld="Dezelfde cel. Binnenin liggen paarse recepten, en uit de wand steken rode stekels naar buiten.">
-      <h2>Je eigen cel hangt de vlag uit</h2>
-      <p>Terug naar de cel. De stekels zijn klaar en steken door de wand naar buiten. Dit is de eerste keer dat je afweer iets vreemds ziet. Hoe lang gaat dat door?</p>
+    <section id="stekels" data-plaat="cel" data-kort="Expressie" data-beeld="De cel met paarse mRNA-strengen in het cytosol en rode spike-eiwitten op het membraan.">
+      <h2>Hoe lang blijft het?</h2>
+      <p>Het eiwit komt op het celmembraan te staan, waar B-cellen het in zijn natuurlijke vorm kunnen binden. De hoeveelheid volgt uit twee processen die elk met een vaste halfwaardetijd aflopen: mRNA wordt afgebroken (λ) en eiwit ook (γ).</p>
+      <div class="formule"><math display="block"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>k</mi><mspace width="0.167em" /><msub><mi>m</mi><mn>0</mn></msub></mrow><mrow><mi>&#x003B3;</mi><mo>&#x02212;</mo><mi>&#x003BB;</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003BB;</mi><mi>t</mi></mrow></msup><mo>&#x02212;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>&#x003B3;</mi><mi>t</mi></mrow></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>Dezelfde vergelijking beschrijft hoe een medicijn wordt opgenomen en uitgescheiden.</p></div>
       <div class="proef">
-        <div><label for="tijd">Tijd na de prik <output id="tijd-uit" for="tijd"></output></label><input type="range" id="tijd" min="0" max="7" step="1" value="0"></div>
+        <div><label for="hm">Halfwaardetijd mRNA <output id="hm-uit" for="hm"></output></label><input type="range" id="hm" min="4" max="96" step="2" value="16"></div>
+        <div><label for="he">Halfwaardetijd eiwit <output id="he-uit" for="he"></output></label><input type="range" id="he" min="6" max="168" step="6" value="48"></div>
+        <div><label for="tijd">Tijd na injectie <output id="tijd-uit" for="tijd"></output></label><input type="range" id="tijd" min="0" max="21" step="0.25" value="1"></div>
+        <div class="grafiek"><svg id="kin" viewBox="0 0 400 140" role="img" aria-label="Hoeveelheid mRNA en eiwit in de tijd"></svg><p><span class="stip paars">mRNA</span><span class="v doorlopend">spike-eiwit</span></p></div>
         <p class="gevolg" id="tijd-tekst" aria-live="polite"></p>
       </div>
-      <p>De tijden zijn bij benadering. Het meeste mRNA is na een paar dagen weg. Onderzoekers vonden resten in lymfeklieren tot dertig dagen na de prik, en daarna niet meer.</p>
-      <figure class="foto"><img src="foto/virus.jpg" width="720" height="720" loading="lazy" alt="Foto door een elektronenmicroscoop: ronde virusdeeltjes, rood ingekleurd, in een grijsbruine cel."><figcaption>Zo ziet het echte coronavirus eruit, in een cel van een patiënt. De rode kleur is later toegevoegd. Foto: <a href="https://commons.wikimedia.org/wiki/File:Novel_Coronavirus_SARS-CoV-2_(49597020718).jpg">NIAID</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+      <p>De startwaarden zijn een illustratie, geen meting: goede halfwaardetijden in menselijk weefsel ontbreken. Wat wel is gemeten, loopt uiteen. Eén groep vond vaccin-mRNA in lymfeklieren tot 30 dagen na de prik. Een groep van Stanford zag met een andere techniek een zwak signaal tot 60 dagen, bij zeven mensen. Eén halfwaardetijd beschrijft dat niet: in kiemcentra houdt het RNA blijkbaar langer stand dan elders.</p>
+      <figure class="foto"><img src="foto/virus.jpg" width="720" height="720" loading="lazy" alt="Foto door een elektronenmicroscoop: ronde virusdeeltjes, rood ingekleurd, in een grijsbruine cel."><figcaption>SARS-CoV-2 in een cel van een patiënt. Transmissie-elektronenmicroscopie, achteraf ingekleurd. Foto: <a href="https://commons.wikimedia.org/wiki/File:Novel_Coronavirus_SARS-CoV-2_(49597020718).jpg">NIAID</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
     </section>
 
-    <section id="klier" data-plaat="klier" data-kort="De lymfeklier" data-beeld="Een lymfeklier vol afweercellen. Elke cel heeft bovenop een groenblauw bakje met een eigen vorm.">
-      <h2>Eén op de tienduizenden past</h2>
-      <p>Stukjes stekel drijven naar de lymfeklier in je oksel. Die kan daar een paar dagen dik van worden. Hij zit vol cellen die elk één vorm antistof kunnen maken. Je hebt miljarden van zulke cellen, allemaal met een ander bakje, nog voordat je weet waarvoor.</p>
+    <section id="klier" data-plaat="klier" data-kort="Het kiemcentrum" data-beeld="Een doorgesneden lymfeklier met B-cellen. Hoe donkerder groen, hoe sterker hun receptor aan het antigeen bindt.">
+      <h2>Evolutie in een lymfeklier</h2>
+      <p>Elke B-cel heeft een eigen receptor, door toeval samengesteld uit gensegmenten. Van de naïeve B-cellen bindt ongeveer 1 op de 42.000 aan het deel van spike dat het virus gebruikt om cellen binnen te gaan, en dan nog zwak. Bindingssterkte druk je uit in de <b>dissociatieconstante</b> K<sub>D</sub>. Hoe lager, hoe sterker:</p>
+      <div class="formule"><math display="block"><mrow><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><mo stretchy="false">[</mo><mtext>Ag</mtext><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><mtext>Ag</mtext><mo stretchy="false">]</mo><mo>&#x0002B;</mo><msub><mi>K</mi><mi>D</mi></msub></mrow></mfrac></mrow></math><p>θ is het deel van de receptoren dat bezet is. Bij een antigeenconcentratie gelijk aan K<sub>D</sub> is dat de helft.</p></div>
+      <p>Gebonden cellen vormen een <b>kiemcentrum</b>. Daar delen ze, terwijl een enzym (AID) gericht mutaties aanbrengt in de genen van de receptor. Dat is ongeveer een miljoen keer meer dan normaal. Daarna concurreren ze om hulp van T-cellen. Wie meer antigeen bindt, krijgt meer hulp. Mutatie en selectie: dit is evolutie, in weken.</p>
       <div class="proef">
-        <p>Zoek de cel die past</p>
-        <div class="passen"><svg class="punt" viewBox="-60 -60 120 120" role="img" aria-label="De punt van de stekel is een driehoek met de punt naar beneden, aan beide kanten even schuin."><path d="M-30 -48H30V-20H-30Z" fill="#ee3f55" stroke="#8f1129" stroke-width="5" stroke-linejoin="round"/><path d="M-30 -20L0 34L30 -20Z" fill="#ee3f55" stroke="#8f1129" stroke-width="5" stroke-linejoin="round"/></svg><p class="gevolg" id="klier-tekst" aria-live="polite">Links zie je de punt van de stekel. Welke cel in de tekening heeft een bakje waar hij in past?</p></div>
-        <div class="keus"><button type="button" id="zoek-knop">Wijs hem maar aan</button><button type="button" class="vol" id="deel-knop" hidden>Laat ze delen</button><button type="button" id="klier-weer" hidden>Opnieuw zoeken</button></div>
+        <p>Laat affiniteit rijpen</p>
+        <div><label for="ag">Antigeenconcentratie <output id="ag-uit" for="ag"></output></label><input type="range" id="ag" min="0" max="24" step="1" value="14"></div>
+        <div class="grafiek"><svg id="gc" viewBox="0 0 400 136" role="img" aria-label="Verdeling van de bindingssterkte in de populatie, zwak links en sterk rechts"></svg><p><span class="blok">aantal cellen per K<sub>D</sub></span><span class="stip rood">bezetting θ</span></p></div>
+        <div class="keus"><button type="button" class="vol" id="gc-1">Eén ronde</button><button type="button" id="gc-5">Vijf rondes</button><button type="button" id="gc-0">Opnieuw</button></div>
+        <p class="gevolg" id="gc-tekst" aria-live="polite"></p>
       </div>
-      <p>In het echt past ongeveer één op de 40.000 van deze cellen op het belangrijkste stukje van de coronastekel. Daarom duurt de eerste keer zo lang. De tweede keer staan de geheugencellen klaar.</p>
-      <div class="proef" id="variant-blok" hidden>
-        <p>Maar wat als het virus verandert?</p>
-        <div class="passen"><svg id="pas" viewBox="0 -8 160 150" role="img" aria-label="Een antistof met een stekel erin. Hoe meer de stekel verandert, hoe slechter hij past."></svg><div><label for="variant">Verandering <output id="variant-uit" for="variant"></output></label><input type="range" id="variant" min="0" max="10" step="1" value="0"></div></div>
-        <p class="gevolg" id="variant-tekst" aria-live="polite"></p>
-      </div>
-      <p>Mazelen verandert nauwelijks, dus twee prikken beschermen je heel lang. Griep en corona veranderen steeds. Daarom komt er elk najaar een nieuwe prik.</p>
+      <p><b>Vergelijk een hoge met een lage concentratie.</b> Bij veel antigeen is elke receptor bezet en maakt affiniteit geen verschil. Bij te weinig redden de zwakke starters het niet. Het beste resultaat krijg je door hoog te beginnen en de concentratie te laten dalen. Dat is wat er na een prik gebeurt, en een van de redenen om tussen twee doses weken te wachten.</p>
+      <p>Na vaccinatie met mRNA bleken kiemcentra bij twee derde van de onderzochte mensen na een half jaar nog actief. Het aantal mutaties in de B-cellen was toen 3,5 keer zo hoog als na vier weken. De uitkomst zijn <b>plasmacellen</b>, die antistoffen afgeven, en <b>geheugen-B-cellen</b>, die bij een nieuwe besmetting snel reageren.</p>
+      <h3>Als het virus mee-evolueert</h3>
+      <p>Mutaties in het virus verhogen de K<sub>D</sub> van bestaande antistoffen. Bij mazelen kan dat nauwelijks: de bindingsplaatsen zijn nodig om cellen binnen te komen. Influenza en SARS-CoV-2 verdragen veel meer verandering. T-cellen herkennen andere, vaak stabielere stukken. Daarom daalt de bescherming tegen besmetting sneller dan die tegen ernstige ziekte. In een model over zeven vaccins was voor 50% bescherming tegen COVID-19 ongeveer 20% van het antistofniveau van herstelde patiënten nodig, en tegen ernstige ziekte ongeveer 3%.</p>
     </section>
 
-    <section id="koorts" data-plaat="mens" data-kort="Bijwerkingen" data-beeld="De mens van het begin, nu met een pleister op de arm. Een stippellijn wijst aan waar de bijwerking zit.">
-      <h2>Een zere arm hoort erbij. Pijn op je borst niet.</h2>
-      <p>Oefenen kost moeite, en dat voel je. Daarnaast zijn er zeldzame bijwerkingen die wel ernstig zijn. Beide zijn echt, maar ze komen heel verschillend vaak voor. Elke stip hieronder is één mens.</p>
+    <section id="proefopzet" data-plaat="mens" data-kort="De klinische proef" data-beeld="Het bovenlichaam met longen, hart en lymfeklieren.">
+      <h2>8 tegen 162, en wat dat bewijst</h2>
+      <p>Een mechanisme is geen bewijs dat een vaccin werkt. Daarvoor is een proef nodig waarin het lot bepaalt wie het vaccin krijgt en niemand weet wie wat kreeg. In de proef van Pfizer/BioNTech deden ruim 43.000 mensen mee. Vanaf zeven dagen na de tweede dosis waren er 8 gevallen van COVID-19 in de vaccingroep en 162 in de placebogroep.</p>
+      <div class="formule"><math display="block"><mrow><mtext>VE</mtext><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>8</mn><mo>&#x0002F;</mo><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>214</mn></mrow><mrow><mn>162</mn><mo>&#x0002F;</mo><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>222</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>95</mn><mrow><mo>&#x0002C;</mo></mrow><mn>0</mn><mi>&#x00025;</mi></mrow></math><p>Gevallen gedeeld door de observatietijd in duizenden persoonsjaren, per groep.</p></div>
       <div class="proef">
-        <p>Van 10.000 mensen kregen…</p>
-        <div class="keus" id="klacht" role="group" aria-label="Bijwerking"><button type="button" data-klacht="moe">Moe</button><button type="button" data-klacht="koorts">Koorts</button><button type="button" data-klacht="allergie">Heftige allergie</button><button type="button" data-klacht="hart">Ontstoken hartspier</button></div>
-        <div class="veld"><canvas id="veld" width="600" height="600" role="img" aria-label="Veld van tienduizend stippen"></canvas><div><p id="veld-uit"></p><p><button type="button" id="nep">Vergelijk met een nepprik</button></p></div></div>
+        <p>Verander de uitkomst</p>
+        <div class="rij2"><div><label for="vz">Vaccin <output id="vz-uit" for="vz"></output></label><input type="range" id="vz" min="0" max="100" step="1" value="8"></div><div><label for="pz">Placebo <output id="pz-uit" for="pz"></output></label><input type="range" id="pz" min="1" max="200" step="1" value="162"></div></div>
+        <p class="uit" id="ve-uit"></p>
+        <div class="grafiek"><svg id="ve-lat" viewBox="0 0 400 74" role="img" aria-label="Werkzaamheid met 95%-interval"></svg></div>
+        <div class="keus"><button type="button" id="ve-echt">De echte proef</button><button type="button" id="ve-klein">Veel kleiner: 2 tegen 6</button></div>
+        <p class="gevolg" id="ve-tekst" aria-live="polite"></p>
+      </div>
+      <p>Het interval is bayesiaans berekend, met dezelfde methode als in de publicatie. Met 2 tegen 6 is de schatting nog 67%, maar het interval loopt van ver onder nul tot boven de 90%.</p>
+      <p>Het relatieve en het absolute effect beantwoorden verschillende vragen. Het relatieve effect is redelijk stabiel. Het absolute effect hangt af van hoeveel virus er rondgaat en hoe lang je meet, hier gemiddeld ongeveer anderhalve maand per persoon. Wie alleen het absolute getal noemt, meet vooral de epidemie. Wie alleen het relatieve noemt, vertelt niet hoe groot het risico was.</p>
+      <p>De proef liet ook vragen open. Hij was te klein voor zeldzame bijwerkingen, te kort voor de duur van de bescherming, en keek niet naar besmetting zonder klachten.</p>
+    </section>
+
+    <section id="koorts" data-plaat="mens" data-kort="Bijwerkingen" data-beeld="Het bovenlichaam, met een stippellijn rond de plek van de gekozen bijwerking.">
+      <h2>Hoe je een bijwerking herkent</h2>
+      <p>Klachten na een prik zijn nog geen klachten door een prik. Bij veelvoorkomende klachten geeft een placebogroep het antwoord. Bij zeldzame aandoeningen kan dat niet, en vergelijk je het aantal gevallen met wat je zonder vaccin zou verwachten.</p>
+      <div class="proef">
+        <p>Eén stip is één van 10.000 mensen</p>
+        <div class="keus" id="klacht" role="group" aria-label="Bijwerking"><button type="button" data-klacht="moe">Vermoeidheid</button><button type="button" data-klacht="koorts">Koorts</button><button type="button" data-klacht="allergie">Anafylaxie</button><button type="button" data-klacht="hart">Myocarditis</button></div>
+        <div class="veld"><canvas id="veld" width="600" height="600" role="img" aria-label="Veld van tienduizend stippen"></canvas><div><p id="veld-uit"></p><p><button type="button" id="nep">Toon de placebogroep</button></p></div></div>
         <p class="gevolg" id="klacht-tekst" aria-live="polite"></p>
       </div>
-      <p>Moe en koorts zijn gemeten na de tweede prik van Pfizer, bij mensen van 16 tot 55 jaar. In dezelfde proef kregen 162 mensen met de nepprik corona, tegen 8 met het vaccin.</p>
-      <p class="feit">Heb je na een prik pijn op de borst, hartkloppingen of ben je kortademig? Bel dan meteen je huisarts.</p>
+      <p>Vermoeidheid en koorts gelden na de tweede dosis van Pfizer/BioNTech, bij 16 tot 55 jaar.</p>
+      <h3>Myocarditis: een verband met een mechanisme</h3>
+      <p>Het verband staat vast: het risico hangt af van dosis, leeftijd, geslacht en interval. Hoe het ontstaat, wordt duidelijker. Een groep van Stanford beschreef eind 2025 een route waarin macrofagen het signaaleiwit CXCL10 afgeven. T-cellen maken daarop interferon-γ, en samen beschadigen die hartspiercellen. Blokkeren hielp in muizen en in gekweekt hartweefsel. Of dat ook voor mensen geldt, en of er andere routes zijn, is nog open. COVID-19 zelf veroorzaakt volgens dezelfde groep ongeveer tien keer zo vaak myocarditis. Voor een individuele afweging tellen ook leeftijd en de kans op besmetting mee.</p>
+      <p class="feit">Pijn op de borst, hartkloppingen of kortademigheid na een prik? Bel meteen je huisarts.</p>
     </section>
 
-    <section id="samen" data-plaat="land" data-kort="Het dorp" data-beeld="Een dorp met vierhonderd mensen. Wie geprikt is, heeft een groenblauw lijf met een vinkje. Wie ziek is, is rood met een kruisje.">
-      <h2>Jouw prik stopt soms ook bij een ander</h2>
-      <p>Zoom nu helemaal uit. Mazelen is een van de besmettelijkste ziektes die er zijn: zonder bescherming steekt één zieke 12 tot 18 anderen aan. Baby’s krijgen hun eerste prik pas met 14 maanden. Zij zijn veilig zolang het virus hen niet bereikt.</p>
+    <section id="samen" data-plaat="land" data-kort="De bevolking" data-beeld="Vierhonderd mensen. Gevaccineerden zijn groenblauw met een vinkje, zieken rood met een kruisje.">
+      <h2>Dezelfde drempel, nu met mensen</h2>
+      <p>Vervang cellen door mensen en antistoffen door vaccinatie, en het model van het begin beschrijft een epidemie. Een zieke besmet in een volledig vatbare bevolking gemiddeld R₀ anderen. Is een deel v gevaccineerd met een vaccin dat besmetting voor een deel E tegenhoudt, dan blijft daarvan over:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>R</mi><mi>e</mi></msub><mo>&#x0003D;</mo><msub><mi>R</mi><mn>0</mn></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>E</mi><mi>v</mi><mo stretchy="false">&#x00029;</mo><mspace width="2em" /><msup><mi>v</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>E</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>R</mi><mn>0</mn></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>Bij R<sub>e</sub> onder 1 dooft een uitbraak uit. v* is de vaccinatiegraad waarbij dat gebeurt: de drempel voor <b>groepsimmuniteit</b>.</p></div>
       <div class="proef">
-        <p>Hoeveel mensen zijn geprikt?</p>
-        <div><label for="graad">Geprikt <output id="graad-uit" for="graad"></output></label><input type="range" id="graad" min="0" max="100" step="1" value="87"></div>
-        <div class="keus"><button type="button" data-graad="87">Nederland nu: 87%</button><button type="button" data-graad="95">Nodig: 95%</button></div>
-        <button type="button" class="vol" id="uitbraak">Laat één ziek kind binnen</button>
-        <p class="gevolg" id="dorp-tekst" aria-live="polite">Probeer het een paar keer. Het toeval speelt mee, net als in het echt.</p>
+        <p>Zoek de drempel</p>
+        <div class="keus" role="group" aria-label="Voorbeelden"><button type="button" data-ziekte="15,97,87" aria-pressed="true">Mazelen, Nederland</button><button type="button" data-ziekte="15,97,97" aria-pressed="false">Mazelen, 97%</button><button type="button" data-ziekte="6,40,80" aria-pressed="false">Matige transmissieblokkade</button></div>
+        <div><label for="r0">Reproductiegetal R₀ <output id="r0-uit" for="r0"></output></label><input type="range" id="r0" min="1.5" max="20" step="0.5" value="15"></div>
+        <div><label for="ve">Werking tegen besmetting E <output id="ve2-uit" for="ve"></output></label><input type="range" id="ve" min="10" max="99" step="1" value="97"></div>
+        <div><label for="graad">Vaccinatiegraad v <output id="graad-uit" for="graad"></output></label><input type="range" id="graad" min="0" max="100" step="1" value="87"></div>
+        <p class="uit" id="drempel"></p>
+        <button type="button" class="vol" id="uitbraak">Introduceer één besmetting</button>
+        <p class="gevolg" id="dorp-tekst" aria-live="polite">Herhaal het een paar keer. Boven de drempel zijn er nog steeds kleine clusters, eronder dooft een uitbraak soms door toeval uit.</p>
         <ul id="dorp-lijst"></ul>
       </div>
-      <p>Van de kinderen die in 2023 zijn geboren, had 87,3% op hun tweede verjaardag de eerste prik tegen mazelen. Prikken die zonder naam zijn doorgegeven, tellen daarin niet mee. Het echte getal ligt dus iets hoger, maar zeker onder de 95%.</p>
-      <p>Niet elk vaccin werkt zo. De coronaprik beschermt vooral jou tegen ernstig ziek worden, en houdt de verspreiding veel minder tegen.</p>
-      <figure class="foto breedbeeld"><img src="foto/suiker.jpg" width="1100" height="728" loading="lazy" alt="Een arts in een witte jas en zijn assistente houden een schoolklas een schaal suikerklontjes voor."><figcaption>Elspeet, oktober 1966. Dokter Brouwer gaat de klas rond met suikerklontjes waar een vaccin in zit. Foto: <a href="https://commons.wikimedia.org/wiki/File:Dr._P._Brouwer_en_zijn_assistente_gaan_in_de_klas_rond_met_de_geprepareerde_suik,_Bestanddeelnr_919-6625.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind.</figcaption></figure>
+      <p>De gebruikelijke R₀ van 12 tot 18 voor mazelen komt uit gegevens van 1912 tot 1979. Een systematisch overzicht vond schattingen van 3,7 tot 203. R₀ is dus geen vaste eigenschap van een virus, maar van een virus in een bevolking.</p>
+      <p>Het model neemt aan dat iedereen elkaar willekeurig tegenkomt. In werkelijkheid clusteren ongevaccineerden, in scholen, families en geloofsgemeenschappen. Dan zijn uitbraken mogelijk terwijl het landelijke gemiddelde boven de drempel ligt. Van de Nederlandse kinderen uit 2023 had 87,3% op tweejarige leeftijd een geregistreerde eerste BMR-vaccinatie. Anonieme vaccinaties tellen daarin niet mee.</p>
+      <p>Bij een vaccin dat vooral ziekte voorkomt en besmetting minder, zoals tegen SARS-CoV-2, komt v* al snel boven 100% uit. Vaccineren beschermt dan de gevaccineerde, maar maakt geen groepsimmuniteit.</p>
+      <figure class="foto breedbeeld"><img src="foto/suiker.jpg" width="1100" height="728" loading="lazy" alt="Een arts in een witte jas en zijn assistente houden een schoolklas een schaal suikerklontjes voor."><figcaption>Elspeet, oktober 1966: suikerklontjes met levend verzwakt poliovirus, het vaccin dat Albert Sabin ontwikkelde. Foto: <a href="https://commons.wikimedia.org/wiki/File:Dr._P._Brouwer_en_zijn_assistente_gaan_in_de_klas_rond_met_de_geprepareerde_suik,_Bestanddeelnr_919-6625.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind.</figcaption></figure>
     </section>
 
-    <section id="straks" data-plaat="bolletje" data-kort="Nog een recept" data-beeld="Het vetbolletje van eerder, maar nu met recepten in andere kleuren.">
-      <h2>Zelfde bolletje, ander recept</h2>
-      <p>Nog één keer naar binnen. De verpakking blijft gelijk, en de letters kun je veranderen. Wat stop je erin?</p>
+    <section id="straks" data-plaat="bolletje" data-kort="Vooruitblik" data-beeld="Het lipidenanodeeltje, met mRNA in andere kleuren.">
+      <h2>Zelfde deeltje, andere sequentie</h2>
+      <p>De chemie van het deeltje blijft gelijk als de code verandert. Dat maakt mRNA een platform. Hoe ver dat reikt, verschilt per toepassing.</p>
       <div class="proef">
-        <div class="keus" id="recept" role="group" aria-label="Welk recept"><button type="button" data-recept="griep">Griep</button><button type="button" data-recept="samen">Griep en corona samen</button><button type="button" data-recept="kanker">Jouw eigen tumor</button></div>
+        <div class="keus" id="recept" role="group" aria-label="Toepassing"><button type="button" data-recept="griep">Influenza</button><button type="button" data-recept="samen">Influenza en COVID-19</button><button type="button" data-recept="kanker">Melanoom</button></div>
         <p class="stempel" id="recept-stand"></p>
         <p class="gevolg" id="recept-tekst" aria-live="polite"></p>
       </div>
-      <p>Niet iedereen gelooft er evenveel in. De Amerikaanse regering stopte in augustus 2025 met 22 mRNA-projecten, samen bijna 500 miljoen dollar. Volgens de minister beschermen ze niet goed genoeg tegen corona en griep. Veel onderzoekers waren het daar niet mee eens.</p>
+      <h3>Open vragen</h3>
+      <ul class="weten">
+        <li><b>Slijmvliezen.</b> Een prik in de spier geeft weinig IgA in neus en keel, waar luchtwegvirussen binnenkomen. Vaccins via de neus zouden dat moeten oplossen, maar de resultaten bij mensen vallen tot nu toe tegen.</li>
+        <li><b>Duur.</b> Na BMR blijven antistoffen decennia aanwezig, na mRNA dalen ze in maanden. Waarom het ene vaccin langlevende plasmacellen oplevert en het andere minder, is niet goed begrepen.</li>
+        <li><b>Imprinting.</b> De eerste variant die je afweer ziet, stuurt alle latere reacties. Of dat bij herhaalde aangepaste vaccins vooral helpt of hindert, wordt onderzocht.</li>
+        <li><b>Beleid.</b> De Amerikaanse regering stopte in augustus 2025 met 22 mRNA-projecten, samen bijna 500 miljoen dollar, met als argument dat ze onvoldoende beschermen tegen luchtweginfecties. Veel onderzoekers bestreden dat.</li>
+      </ul>
     </section>
   </div>
 </main>
 
 <div class="kolom onder">
-  <h2>Wat je nu gezien hebt</h2>
-  <ul class="kort">
-    <li><b>Een vaccin is oefenen</b>Je afweer vindt de passende antistof voordat het echte virus komt.</li>
-    <li><b>mRNA is een recept</b>Je cellen koken er één stukje virus van. Daarna ruimen ze het recept op.</li>
-    <li><b>Het geheugen blijft</b>Van de prik is na een paar weken niets over, behalve cellen die de vorm onthouden.</li>
-  </ul>
-  <footer>
-    <p>Geschreven op 24 december 2026. Dit is uitleg, geen medisch advies. Twijfel je over een prik, vraag het je huisarts of de GGD.</p>
-    <p>Over Nederland: RIVM met de <a href="https://www.rivm.nl/bibliotheek/rapporten/2026-0001.pdf">vaccinatiegraad 2026</a>, de <a href="https://lci.rivm.nl/print/pdf/node/602">richtlijn mazelen</a>, <a href="https://www.rivm.nl/mazelen/vragen-en-antwoorden">vragen over mazelen</a>, <a href="https://www.rivm.nl/covid-19-vaccinatie/vaccins/bijwerkingen">bijwerkingen van de coronaprik</a> en de <a href="https://lci.rivm.nl/richtlijnen/covid-19-vaccinatie">richtlijn coronavaccinatie</a>.</p>
-    <p>Over hoe het werkt: <a href="https://vaccination-info.europa.eu/nl/over-vaccins/hoe-werken-vaccins">soorten vaccins</a> (Europese Unie), <a href="https://berthub.eu/articles/posts/reverse-engineering-source-code-of-the-biontech-pfizer-vaccine/">de letters van het Pfizer-vaccin</a> (Bert Hubert), <a href="https://www.nobelprize.org/prizes/medicine/2023/press-release/">de Nobelprijs van 2023</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8272596">de vier vetten</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9508184">hoeveel mRNA in een bolletje past</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8353930/">bewaren en binnenkomen</a>, <a href="https://www.nature.com/articles/s41541-023-00742-7.pdf">hoe lang mRNA te vinden is</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8720485">hoeveel cellen er passen</a>.</p>
-    <p>Over werking en bijwerkingen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7745181">de grote proef met het Pfizer-vaccin</a>, <a href="https://www.ema.europa.eu/en/news/meeting-highlights-pharmacovigilance-risk-assessment-committee-prac-29-november-2-december-2021">ontstoken hartspier</a> (EMA) en <a href="https://stacks.cdc.gov/view/cdc/133061/cdc_133061_DS1.pdf">allergische reacties</a> (CDC).</p>
-    <p>Over geschiedenis en nieuws: <a href="https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination">pokken</a> (WHO), de <a href="https://www.financialcontent.com/article/accwirecq-2026-12-11-european-medicines-agencys-committee-for-medicinal-products-for-human-use-adopts-positive-opinion-recommending-marketing-authorization-of-mflusiva-modernas-mrna-seasonal-influenza-vaccine">griepprik</a> (persbericht van Moderna), de <a href="https://www.biospace.com/drug-development/amid-us-ordeal-moderna-wins-eu-approval-for-flu-covid-19-combo-shot">combinatieprik</a>, de <a href="https://www.credenceresearch.com/news/merck-moderna-intismeran-keytruda-interpath-001-phase-3-melanoma-esmo-2026">proef bij melanoom</a>, <a href="https://www.merck.com/wp-content/uploads/sites/124/2026/08/Merck-Moderna_INTerpath_Clinical-Program-Backgrounder.pdf">het recept per patiënt</a> (Merck) en <a href="https://www.hhs.gov/press-room/hhs-winds-down-mrna-development-under-barda.html">het stoppen van de Amerikaanse projecten</a>.</p>
-  </footer>
+  <h2>Verder lezen</h2>
+  <p>Als leerboek is <i>Janeway’s Immunobiology</i> gebruikelijk voor de immunologie, en Keeling en Rohani, <i>Modeling Infectious Diseases in Humans and Animals</i>, voor de modellen. Hieronder de oorspronkelijke artikelen, in de volgorde van deze pagina.</p>
+  <ol class="literatuur">
+    <li>E.A. Hernandez-Vargas en J.X. Velasco-Hernandez, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7526677">In-host mathematical modelling of COVID-19 in humans</a> (2020).</li>
+    <li>J. Gilleron e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/23792630/">Image-based analysis of lipid nanoparticle-mediated siRNA delivery, intracellular trafficking and endosomal escape</a> (Nature Biotechnology, 2013).</li>
+    <li>M. Aldén e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8946961">Intracellular reverse transcription of BNT162b2 in vitro in human liver cell line</a> (2022), met een <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9164063">kritische reactie</a>.</li>
+    <li>L. Schoenmaker e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8032477">mRNA-lipid nanoparticle COVID-19 vaccines: structure and stability</a> (2021). De pK<sub>a</sub>-waarden komen uit twee andere artikelen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10144967/table/pharmaceutics-15-01184-t002">6,09 en 6,68</a>, en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12809221">6,36 en 6,70</a>.</li>
+    <li>K. Karikó e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/16111635/">Suppression of RNA recognition by Toll-like receptors</a> (Immunity, 2005), en K.D. Nance en J.L. Meier, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8043204">Modifications in an emergency</a> (2021). De sequentie is besproken door <a href="https://berthub.eu/articles/posts/reverse-engineering-source-code-of-the-biontech-pfizer-vaccine/">Bert Hubert</a>.</li>
+    <li>T.E. Mulroney e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10764286/">N¹-methylpseudouridylation of mRNA causes +1 ribosomal frameshifting</a> (Nature, 2024; online in 2023).</li>
+    <li>K. Röltgen e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8786601">Immune imprinting, breadth of variant recognition, and germinal center response</a> (Cell, 2022), en <a href="https://www.nature.com/articles/s41541-023-00742-7.pdf">detectie van vaccin-mRNA tot 30 dagen</a> (npj Vaccines, 2023).</li>
+    <li>Over naïeve B-cellen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8720485">frequentie en affiniteit bij mensen zonder besmetting</a>. Over rijping: W. Kim e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9204750">Germinal centre-driven maturation of B cell response to mRNA vaccination</a> (Nature, 2022).</li>
+    <li>D.S. Khoury e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/34002089/">Neutralizing antibody levels are highly predictive of immune protection</a> (Nature Medicine, 2021).</li>
+    <li>F.P. Polack e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7745181">Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine</a> (NEJM, 2020).</li>
+    <li>Myocarditis: <a href="https://www.ema.europa.eu/en/news/meeting-highlights-pharmacovigilance-risk-assessment-committee-prac-29-november-2-december-2021">EMA over de Franse en Noordse studie</a> en <a href="https://med.stanford.edu/news/all-news/2025/12/myocarditis-vaccine-covid.html">Stanford over het mechanisme</a>. Anafylaxie: <a href="https://stacks.cdc.gov/view/cdc/133061/cdc_133061_DS1.pdf">CDC</a>.</li>
+    <li>F.M. Guerra e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/28757186/">The basic reproduction number of measles: a systematic review</a> (2017), en P.L. Delamater e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6302597">Complexity of the basic reproduction number</a> (2019).</li>
+    <li>Nederland: RIVM, <a href="https://www.rivm.nl/bibliotheek/rapporten/2026-0001.pdf">vaccinatiegraad 2026</a> en de <a href="https://lci.rivm.nl/print/pdf/node/602">richtlijn mazelen</a>.</li>
+    <li>Nieuws: <a href="https://www.financialcontent.com/article/accwirecq-2026-12-11-european-medicines-agencys-committee-for-medicinal-products-for-human-use-adopts-positive-opinion-recommending-marketing-authorization-of-mflusiva-modernas-mrna-seasonal-influenza-vaccine">influenzavaccin</a> (persbericht van Moderna), <a href="https://www.biospace.com/drug-development/amid-us-ordeal-moderna-wins-eu-approval-for-flu-covid-19-combo-shot">combinatievaccin</a>, <a href="https://www.credenceresearch.com/news/merck-moderna-intismeran-keytruda-interpath-001-phase-3-melanoma-esmo-2026">melanoom</a> (vaksite) en <a href="https://www.hhs.gov/press-room/hhs-winds-down-mrna-development-under-barda.html">het besluit van de Amerikaanse regering</a>.</li>
+  </ol>
+  <footer><p>Geschreven op 24 december 2026. Dit is uitleg, geen medisch advies. Twijfel je over een vaccinatie, overleg dan met je huisarts of de GGD. De tekeningen zijn schematisch: vormen en aantallen kloppen niet op schaal.</p></footer>
 </div>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="teken.js?v=1"></script>
-<script src="platen.js?v=1"></script>
+<script src="teken.js?v=2"></script>
+<script src="platen.js?v=2"></script>
 <script src="zoom.js?v=1"></script>
-<script src="proeven.js?v=1"></script>
+<script src="proeven.js?v=2"></script>
 </body>
 </html>
