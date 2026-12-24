@@ -70,3 +70,19 @@ footer { display: grid; }
 }
 @media (max-width: 460px) { .cel-lab { grid-template-columns: minmax(0, 1fr); } .cel-hulp .keuzes { flex-direction: row; } .cel-hulp button { padding: 6px 10px; } .cijfers button { flex: 1 1 0; min-width: 28px; } }
 @media (max-width: 860px) and (max-height: 520px) { .machine { position: relative; } }
+
+/* de verdieping: dicht tot je haar opent. Formule groot, eronder in gewone taal wat er staat. */
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; } .leeswijzer p { font-size: .9375rem; line-height: 1.45; }
+details.diep { border: 0; padding: 0; margin-top: 14px !important; border-radius: 12px; background: color-mix(in srgb, var(--kleur) 24%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 18px; } .diep-in > * { margin-top: 0; } .diep-in > * + * { margin-top: 14px; } .diep-in > label:not(.vink) + input { margin-top: 4px; }
+math { font-family: "STIX Two Math", "Cambria Math", math; }
+.formule { padding: 14px 16px; border-radius: 10px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.25rem; margin: 2px 0 12px; } .formule p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.grafiek { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; } main svg .vet { font-weight: 700; } main svg .klein { font-size: 12.5px; }
+.tabel:empty { display: none; } .tabel { padding: 10px 14px; border-radius: 10px; background: #fff; color: var(--ti); font-size: .9375rem; } .tabel table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .tabel caption { text-align: left; font-weight: 600; padding-bottom: 6px; } .tabel th, .tabel td { padding: 6px 8px 6px 0; text-align: right; border-top: 1px solid #18245c33; } .tabel :is(th, td):first-child { text-align: left; }
+.drieluik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .drieluik canvas { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff27a; image-rendering: pixelated; } .drieluik figcaption { margin-top: 6px; font-size: .875rem; line-height: 1.35; }
+.diep .uitkomst { background: color-mix(in srgb, var(--kleur) 62%, #fff); color: var(--ti); }
+.literatuur { padding-left: 1.5em; display: grid; gap: 10px; }
+@media (max-width: 480px) { .diep-in { padding: 4px 12px 16px; } .formule { padding: 12px; } .formule math { font-size: 1.05rem; } }
+@media (max-width: 380px) { .formule { padding: 12px 10px; } .formule math { font-size: .96rem; } }
