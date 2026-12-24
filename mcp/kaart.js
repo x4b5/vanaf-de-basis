@@ -1,4 +1,4 @@
-/* De metrokaart: één grote tekening waar de camera overheen beweegt, met een treintje dat over de sporen rijdt. */
+/* De kaart van verbindingen, getekend als een metrokaart. Gekleurde blokjes laten zien waar de opdracht en de gegevens zijn. */
 (function () {
   'use strict';
   const { pad, vak, rond, lijn, halte, app, DIENST, VORM, LIJN, INKT } = window.Teken, { f1, reeks } = window.Helder;
@@ -35,14 +35,15 @@
   const stand = { station: false, gelegd: 0, a: 3, d: 3, recht: { mail: 0, agenda: 0, bestanden: 0 }, wagens: ['vraag'], nadruk: '', gestolen: false };
 
   function mens(x, y) {
-    return groot(x, y, 1.5, pad('M-26 62V20Q-26 -4 0 -4T26 20V62Z', '#ffd84a') + pad('M-20 62V96h15V70h10v26h15V62Z', '#1c4f86') + rond(0, -26, 21, '#f2b98c') + pad('M-21 -26Q-26 -52 2 -50Q24 -48 21 -28Q8 -38 -8 -36Q-16 -34 -21 -26Z', '#6b3f22') + rond(-7, -24, 2, INKT, 0) + rond(8, -24, 2, INKT, 0) + pad('M-6 -14q7 6 13 0', 'none', 2.4) + pad('M24 22Q44 26 48 8', 'none', 13) + pad('M24 22Q44 26 48 8', 'none', 8.5, '#ffd84a') + rond(49, 4, 6, '#f2b98c', 2.2));
+    /* jij: een silhouet achter een telefoon, zonder gezicht */
+    return groot(x, y, 1.5, pad('M-46 74V44Q-46 6 0 6T46 44V74Z', '#1c4f86') + rond(0, -26, 27, '#1c4f86') + vak(14, 14, 42, 70, '#ffffff', 2.6, 8) + pad('M23 28h24M23 39h24M23 50h15', 'none', 4, '#ffb700') + rond(35, 74, 3, INKT, 0));
   }
   function aiapp(x, y, hoofd) {
     if (!hoofd) return groot(x, y, 1.5, app(0, 0));
-    /* het scherm van dichtbij, met een hoofd zonder handen erin */
+    /* het scherm opengewerkt: links het gesprek, rechts het taalmodel als stapel lagen die er het volgende token uit haalt */
     return vak(x - 120, y - 120, 240, 176, '#17473a', 4, 16) + vak(x - 104, y - 104, 208, 144, '#e9fff5', 0, 6) + pad(`M${x - 124} ${y + 56}h248l26 30h-300Z`, '#c9d8d2', 4) + pad(`M${x - 34} ${y + 70}h68`, 'none', 6, '#8fa8a0') +
-      vak(x - 50, y - 86, 100, 88, '#ffd84a', 4, 26) + rond(x - 20, y - 48, 9, '#ffffff', 3) + rond(x + 20, y - 48, 9, '#ffffff', 3) + rond(x - 18, y - 47, 3.4, INKT, 0) + rond(x + 22, y - 47, 3.4, INKT, 0) + pad(`M${x - 14} ${y - 22}q14 10 28 0`, 'none', 4) + pad(`M${x} ${y - 86}v-10`, 'none', 4) +
-      pad(`M${x - 24} ${y + 2}v14M${x + 24} ${y + 2}v14`, 'none', 5) + pad(`M${x - 84} ${y - 46}v24M${x + 84} ${y - 46}v24`, 'none', 4, '#7fcdb0');
+      vak(x - 94, y - 92, 84, 120, '#ffffff', 3, 8) + reeks(5, i => pad(`M${x - 82} ${y - 74 + i * 20}h${[56, 60, 44, 58, 26][i]}`, 'none', 7, '#ffd84a')) + pad(`M${x - 50} ${y + 6}h12`, 'none', 7, '#00a86b') +
+      reeks(5, i => vak(x + 20, y - 92 + i * 25, 72, 19, ['#bfeedd', '#93dfc1', '#62cfa3', '#35bd86', '#00a86b'][i], 3, 5)) + pad(`M${x - 6} ${y - 34}h18m-7 -7l7 7l-7 7`, 'none', 4);
   }
   /* het overstapstation, met de voorkant eraf: perrons links (clients) en rechts (servers) */
   function station(a, d) {
@@ -91,13 +92,13 @@
 
   /* elke wagon draagt iets: jouw vraag, een mail, een tijd, of iemand die er niet hoort */
   const LADING = {
-    vraag: () => vak(-19, -21, 38, 30, '#ffffff', 3, 7) + pad('M-6 9l-4 10l14 -10Z', '#ffffff', 3) + '<text y="2" text-anchor="middle" style="font:800 23px var(--titel)">?</text>',
+    vraag: () => vak(-19, -21, 38, 32, '#ffffff', 3, 5) + pad('M-11 -12h22M-11 -4h22M-11 3h10', 'none', 3),
     brief: () => vak(-23, -18, 46, 32, '#ffffff', 3, 4) + pad('M-22 -17L0 3L22 -17', 'none', 3),
     vreemd: () => vak(-23, -18, 46, 32, '#ff8d7c', 3, 4) + pad('M-9 -10L9 7M9 -10L-9 7', 'none', 5),
     tijd: () => rond(0, -2, 18, '#ffffff', 3) + pad('M0 -13V-2L8 3', 'none', 3.4),
     map: () => pad('M-22 14v-32h14l5 6h25v26Z', '#f66fae', 3)
   };
-  const wagon = (soort, kop, om) => vak(-46, -34, 92, 62, soort === 'vreemd' ? '#5b3b3b' : '#ffd84a', 5, 16) + vak(-34, -26, 68, 42, soort === 'vreemd' ? '#ffd9d2' : '#eafff5', 3, 8) + `<g${om ? ' transform="scale(-1 1)"' : ''}>${LADING[soort]()}</g>` + rond(-24, 30, 9, INKT, 0) + rond(24, 30, 9, INKT, 0) + (kop ? rond(44, 10, 6, '#ffffff', 3) : '');
+  const wagon = (soort, kop, om) => vak(-46, -34, 92, 62, soort === 'vreemd' ? '#5b3b3b' : '#ffd84a', 5, 16) + vak(-34, -26, 68, 42, soort === 'vreemd' ? '#ffd9d2' : '#eafff5', 3, 8) + `<g${om ? ' transform="scale(-1 1)"' : ''}>${LADING[soort]()}</g>` + (kop ? pad('M50 -14l12 11l-12 11Z', INKT, 3) : '');
 
   const vast = document.createElementNS('http://www.w3.org/2000/svg', 'g'), trein = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   svg.append(vast, trein);

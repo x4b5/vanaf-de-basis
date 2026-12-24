@@ -6,10 +6,10 @@
 
   const DELEN = [
     { id: 'huls', naam: 'Metalen rand', stekker: 'De vorm ligt vast. Daarom past elke kabel in elk apparaat.', mcp: 'Het protocol: de afspraken over hoe app en server met elkaar praten.', x: 120, y: 34, naar: [150, 99] },
-    { id: 'contact', naam: 'Contactjes', stekker: 'Elk contactje heeft een eigen taak, zoals stroom, geluid of beeld.', mcp: 'Tools, resources en prompts: wat de server kan doen, laten lezen en voordoen.', x: 120, y: 348, naar: [170, 250] },
+    { id: 'contact', naam: 'Contactjes', stekker: 'Elk contactje heeft een eigen taak, zoals stroom, geluid of beeld.', mcp: 'Tools, resources en prompts: handelingen, gegevens en vaste opdrachten die een server aanbiedt.', x: 120, y: 348, naar: [170, 250] },
     { id: 'print', naam: 'Printplaatje', stekker: 'Verbindt de contactjes met de draden. Soms vertelt een chip wat de kabel aankan.', mcp: 'De MCP-server: vertaalt een vraag van de AI naar de taal van één dienst.', x: 500, y: 372, naar: [500, 246] },
-    { id: 'draad', naam: 'Draden', stekker: 'Hier loopt alles echt doorheen, naar het apparaat aan de andere kant.', mcp: 'De verbinding met de dienst zelf, zoals je mail of je agenda.', x: 850, y: 330, naar: [850, 205] },
-    { id: 'mantel', naam: 'Omhulsel', stekker: 'Beschermt je vingers tegen de binnenkant.', mcp: 'De rechten: jij bepaalt waar de AI wel en niet bij mag.', x: 500, y: 14, naar: [470, 58] },
+    { id: 'draad', naam: 'Draden', stekker: 'Vervoeren stroom en gegevens naar het apparaat aan de andere kant.', mcp: 'De verbinding met de dienst zelf, zoals je mail of je agenda.', x: 850, y: 330, naar: [850, 205] },
+    { id: 'mantel', naam: 'Omhulsel', stekker: 'Schermt de spanning en de contacten af.', mcp: 'De rechten: jij bepaalt waar de AI wel en niet bij mag.', x: 500, y: 14, naar: [470, 58] },
   ];
   let deel = 'print';
   function tekenStekker() {

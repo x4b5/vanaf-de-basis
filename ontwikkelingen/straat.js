@@ -9,7 +9,7 @@
   const SPOREN = [
     { naam: 'AI', id: 'ai', items: [
       { t: 2026.92, soort: 'vast', tekst: 'Vanaf 2 december moeten ook AI-systemen die al op de markt waren, laten merken dat hun tekst of beeld door AI is gemaakt.' },
-      { t: 2027.45, soort: 'gok', tekst: 'Rond juli haalt AI klussen van 200 uur, als de groei van nu zo doorgaat.' },
+      { t: 2027.45, soort: 'gok', tekst: 'Rond juli haalt AI taken van 200 uur, als de groei van nu zo doorgaat.' },
       { t: 2027.92, soort: 'vast', tekst: 'Vanaf 2 december gelden strenge regels voor AI die meebeslist over mensen.' },
       { t: 2028.58, soort: 'vast', tekst: 'Vanaf 2 augustus gelden die regels ook voor AI in producten, zoals machines.' }] },
     { naam: 'Stroomnet', id: 'stroom', items: [
@@ -22,9 +22,9 @@
     { naam: 'Afslankmedicijnen', id: 'afslanken', items: [
       { t: 2026.39, soort: 'vast', tekst: 'In mei kreeg de eerste afslankpil van dit type een positief Europees oordeel.' },
       { t: 2027.5, soort: 'plan', tekst: 'Het Zorginstituut gaat verder met zijn advies over vergoeding. Een datum is er nog niet.' }] },
-    { naam: 'Nieuwe digitale sloten', id: 'quantum', items: [
+    { naam: 'Nieuwe versleuteling', id: 'quantum', items: [
       { t: 2026.92, soort: 'plan', tekst: 'Eind dit jaar moeten alle EU-landen met de overstap zijn begonnen.' },
-      { t: 2030.92, soort: 'plan', tekst: 'Eind dit jaar hebben vitale diensten, zoals energie en zorg, nieuwe sloten.' },
+      { t: 2030.92, soort: 'plan', tekst: 'Eind dit jaar gebruiken vitale diensten, zoals energie en zorg, nieuwe versleuteling.' },
       { t: 2035.85, soort: 'plan', tekst: 'Eind dit jaar is de overstap overal klaar.' }] },
     { naam: 'Digitale portemonnee en euro', id: 'portemonnee', items: [
       { t: 2026.92, soort: 'vast', tekst: 'Eind dit jaar verloopt de Europese deadline voor de digitale portemonnee. Nederland haalt die niet.' },
@@ -34,7 +34,7 @@
       { t: 2029.5, soort: 'plan', tekst: 'De digitale euro wordt mogelijk ingevoerd.' }] }
   ];
   const SOORT = { vast: 'staat vast', plan: 'gepland', gok: 'schatting' };
-  const PANDEN = [...SPOREN.map(s => s.id), 'kiosk', 'net-niet'], KORT = ['AI', 'Stroom', 'Batterijen', 'Afslanken', 'Sloten', 'Digitaal geld', 'Kiosk', 'Bouwput'];
+  const PANDEN = [...SPOREN.map(s => s.id), 'kiosk', 'net-niet'], KORT = ['AI', 'Stroom', 'Batterijen', 'Afslanken', 'Quantum', 'Digitaal geld', 'Kiosk', 'Bouwput'];
   let open = '';
 
   /* een verdieping van 112 breed; (x, y) is linksonder op de voorkant */
@@ -98,9 +98,9 @@
     $('jaar').value = jaar; $('o-jaar').textContent = jaar;
     const alle = SPOREN.flatMap(spoor => spoor.items.map(e => ({ ...e, spoor }))), er = alle.filter(e => Math.floor(e.t) <= jaar), n = k => er.filter(e => e.soort === k).length;
     const nieuw = er.filter(e => Math.floor(e.t) === jaar || (e.tot && jaar <= Math.floor(e.tot)));
-    $('telling').textContent = `${er.length} verdiepingen: ${n('vast')} vast, ${n('plan')} gepland en ${n('gok')} geschat.` + (jaar >= 2029 ? ' Na 2028 staat er in deze straat niets meer vast.' : '');
+    $('telling').textContent = `${er.length} verdiepingen: ${n('vast')} vast, ${n('plan')} gepland en ${n('gok')} geschat.` + (jaar >= 2029 ? ' Na 2028 staat niets op deze pagina nog vast.' : '');
     $('gebeurt').innerHTML = nieuw.length ? nieuw.map(e => `<li><i class="teken ${e.soort}"></i><span><a href="#${e.spoor.id}">${e.spoor.naam}</a> (${SOORT[e.soort]}). ${e.tekst}</span></li>`).join('')
-      : '<li><i></i><span>Dit jaar komt er niets bij. Dat betekent niet dat er niets gebeurt. Hoe verder weg, hoe minder er te plannen valt.</span></li>';
+      : '<li><i></i><span>Dit jaar komt er niets bij. Dat betekent niet dat er niets gebeurt. Voor verre jaren bestaan nog weinig plannen.</span></li>';
     tekenStraat();
   }
 
@@ -110,7 +110,7 @@
     document.querySelectorAll('.pand').forEach(p => p.classList.toggle('open', p === el));
     $('binnen').classList.toggle('bezoek', !!el);
     if (el) {
-      const v = PANDEN[(PANDEN.indexOf(open) + 1) % PANDEN.length]; $('volgend-pand').dataset.pand = v; $('volgend-pand').textContent = `Hiernaast: ${$(v).querySelector('.adres').textContent.toLowerCase()} →`;
+      const v = PANDEN[(PANDEN.indexOf(open) + 1) % PANDEN.length]; $('volgend-pand').dataset.pand = v; $('volgend-pand').textContent = `Volgend pand: ${$(v).querySelector('.adres').textContent.toLowerCase()} →`;
       window.Proeven.binnen(open);
       if (scrol) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }

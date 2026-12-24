@@ -86,3 +86,21 @@ figure > figcaption { margin-top: 8px; }
   .dit-jaar { min-height: 20em; } .legenda { display: grid !important; } .verder button { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .huis { transition: none; } }
+
+/* De verdieping: dicht tot je haar opent. Tekst links, rekenmodel rechts. */
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; }
+.formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { font-size: .9375rem; line-height: 1.5; }
+details.diep { border: 0; padding: 0; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 24%, var(--papier)); color: var(--inkt); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; box-shadow: 0 0 0 1.5px #ffffff8c; } .diep[open] > summary::before { content: '−'; }
+.diep-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px 40px; align-items: start; padding: 4px 16px 20px; } .diep-in > div { min-width: 0; } .diep-in > div > * { margin: 0; max-width: none; } .diep-in > div > * + * { margin-top: 14px; } .diep-in > div:only-child { max-width: 46rem; }
+.diep .grafiek { background: #fff; border-radius: 12px; } .diep .grafiek text { fill: var(--ti); font-size: 13px; stroke: none; } .diep .grafiek .vet { font-weight: 600; } .grafiek .as { stroke: #d5d7e2; stroke-width: 1.5; }
+.diep .model > label { margin-top: 10px; } .diep output { font-variant-numeric: tabular-nums; } .diep .uit { font: 700 1.125rem/1.4 var(--titel); min-height: 2.8em; } .diep .bij { font-size: .9375rem; line-height: 1.5; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+.literatuur { padding-left: 1.3em; display: grid; gap: 10px; } .literatuur li { overflow-wrap: anywhere; }
+.diep table { width: 100%; border-collapse: collapse; background: #fff; color: var(--ti); border-radius: 12px; font-size: .9375rem; font-variant-numeric: tabular-nums; } .diep th, .diep td { padding: 8px 12px; text-align: right; border-bottom: 1px solid #d5d7e2; } .diep th:first-child { text-align: left; } .diep tr:last-child > * { border: 0; }
+@media (max-width: 480px) { .formule { padding: 12px; } .formule math { font-size: 1.02rem; } }
+.begane > .diep { clear: both; margin-top: 28px !important; background: color-mix(in srgb, var(--k) 20%, var(--papier)); } .pand .formule { box-shadow: inset 0 0 0 2px var(--k); } main > .leeswijzer { margin: 24px 0; } .diep h3 { font-size: 1.25rem; } .diep .literatuur { font-size: .9375rem; }
+.vink { display: flex; justify-content: start; align-items: center; gap: 9px; min-height: 44px; } .vink input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.diep select { min-height: 44px; padding: 4px 10px; border: 2px solid var(--inkt); border-radius: 8px; background: var(--papier); color: var(--inkt); font: 600 1rem var(--tekst); }
+.hashes { display: grid; gap: 6px; } .hashes label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; justify-content: stretch; align-items: center; padding: 9px 14px; border-radius: 10px; background: #fff; color: var(--ti); cursor: pointer; } .hashes input { width: 20px; height: 20px; margin: 0; accent-color: #17733f; } .hashes code { grid-column: 2; font: 400 .875rem/1.4 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; } .hashes .toon { background: #c8f2d8; } .hashes .geraden { background: #ffd3c9; }
