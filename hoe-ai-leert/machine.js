@@ -80,9 +80,9 @@
       ziet.drawImage(hulp, 0, 0, 140, 140);
       let som = 0;
       if (cel >= 0 && kijkt) { som = net.b[cel]; for (let i = 0; i < N.IN; i++) som += net.W[cel * N.IN + i] * kijkt[i]; }
-      $('loep-tekst').textContent = cel < 0 ? 'Dit ziet het netwerk: 196 hokjes, elk met een getal voor hoeveel inkt erin zit.'
-        : !kijkt ? `Cel ${cel + 1}. Inkt op oranje telt mee, inkt op blauw telt tegen.`
-          : som > 0 ? `Cel ${cel + 1} over het cijfer heen. Samen ${getal(som)}: boven nul, dus deze cel praat mee.` : `Cel ${cel + 1} over het cijfer heen. Samen ${getal(som)}: onder nul, dus deze cel zwijgt.`;
+      $('loep-tekst').textContent = cel < 0 ? 'Dit ziet het netwerk: 196 hokjes, elk met een getal voor de hoeveelheid inkt.'
+        : !kijkt ? `Cel ${cel + 1}. Inkt op oranje verhoogt de som, inkt op blauw verlaagt haar.`
+          : som > 0 ? `Cel ${cel + 1} over het cijfer heen. De som is ${getal(som)}. Boven nul, dus de cel geeft dit door.` : `Cel ${cel + 1} over het cijfer heen. De som is ${getal(som)}. Onder nul, dus de cel geeft niets door.`;
     }
     draden();
   }
@@ -97,7 +97,7 @@
       const u = s.querySelector('u'); u.hidden = oud === null; if (oud !== null) u.style.bottom = `calc(${oud * 100}% - ${oud > 0.5 ? 2 : 0}px)`;
     });
   }
-  function neemExamen() { nu = N.examen(net, examen); if (kijkt) N.kijk(net, kijkt); toonExamen(); return nu; }
+  function neemExamen() { nu = N.examen(net, examen); if (kijkt) N.kijk(net, kijkt); toonExamen(); meld('examen'); return nu; }
 
   /* ---- schrijven op het blok ---- */
   function lijntjes() { pen.clearRect(0, 0, 280, 280); }
