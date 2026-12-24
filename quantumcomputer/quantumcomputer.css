@@ -84,3 +84,17 @@ input.om { direction: rtl; } .groot-getal.klein { font-size: clamp(1.35rem, 2.4v
 /* In het donker valt een paarse gekozen knop weg tegen het vlak. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .keus button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); } }
 :root[data-theme=dark] .keus button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+
+/* de verdieping: dicht tot je haar opent */
+details.diep { border: 0; padding: 0; margin-top: 14px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 18px; } .diep-in > * + * { margin-top: 14px; } .diep-in p { margin-top: 0; } .diep-in > * + p, .diep-in p + p { margin-top: 14px; } .diep .literatuur { margin-bottom: 0; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+.stuk.een { grid-template-columns: minmax(0, 46rem); } .vol > details.diep { max-width: none; } .vol > .praat, .vol .diep-in > p { max-width: 46rem; }
+.aanhef .proef { padding: 18px; } .bolzin { min-height: 3em; line-height: 1.5; } .proef details.diep, .band details.diep { background: #fff; color: var(--ti); } .diep .toestand { margin-top: 0; padding: 0; } .aanhef .licht .kans { margin: 4px 0 8px; } #psi-kans-t { white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+.kolommen { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 18px 56px; } .vondst { display: block; font: 700 1.6rem/1.3 var(--titel); } .diep #s-stappen { padding: 0 0 0 1.4em; min-height: 0; }
+.vol > ul.weten { max-width: none; } .proef .diep .keus button { border-color: var(--ti); color: var(--ti); }
+.proef details.diep, .band details.diep { --inkt: var(--ti); --zacht: #5b4a78; --papier: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .aanhef .proef { background: color-mix(in srgb, #000 28%, var(--band)); } }
+:root[data-theme=dark] .aanhef .proef { background: color-mix(in srgb, #000 28%, var(--band)); }

@@ -18,30 +18,31 @@
   }
   function spectrum() {
     const [B, H] = T.doek($('s-piek'), 220), top = Math.max(...kans), x = c => 14 + c / Q * (B - 28), y = p => 180 - p / top * 150;
-    $('s-piek').innerHTML = (gemeten >= 0 ? T.vak(x(gemeten) - 9, 6, 18, 180, T.GEEL, 6) : '') + T.pad(`M14 180H${B - 14}`, 'none', 1.5, T.STIL) + Array.from(kans, (p, c) => p > top / 400 ? T.pad(`M${f1(x(c))} 180V${f1(y(p))}`, 'none', 2.6, T.NEER[2]) : '').join('') + [0, Q / 4, Q / 2, 3 * Q / 4].map(c => T.tekst(Math.max(18, x(c)), 200, c, 13)).join('') + T.tekst(B - 12, 200, Q, 13, 'text-anchor="end"') + T.tekst(B / 2, 217, 'gemeten getal c', 14);
+    $('s-piek').innerHTML = (gemeten >= 0 ? T.vak(x(gemeten) - 9, 6, 18, 180, T.GEEL, 6) : '') + T.pad(`M14 180H${B - 14}`, 'none', 1.5, T.STIL) + Array.from(kans, (p, c) => p > top / 400 ? T.pad(`M${f1(x(c))} 180V${f1(y(p))}`, 'none', 2.6, T.NEER[2]) : '').join('') + [0, Q / 4, Q / 2, 3 * Q / 4].map(c => T.tekst(Math.max(18, x(c)), 200, c, 13)).join('') + T.tekst(B - 12, 200, Q, 13, 'text-anchor="end"') + T.tekst(B / 2, 217, 'gemeten getal', 14);
   }
   function kettingbreuk(c) { // convergenten van c/Q met noemer kleiner dan N
     let t = c, m = Q, h0 = 0, h1 = 1, k0 = 1, k1 = 0; const uit = [];
     while (m) { const q = Math.floor(t / m);[t, m] = [m, t - q * m];[h0, h1] = [h1, q * h1 + h0];[k0, k1] = [k1, q * k1 + k0]; if (k1 >= N) break; uit.push([h1, k1]); }
     return uit;
   }
+  const PECH = 'Deze meting levert niets op. Dat hoort erbij: het kost soms een paar pogingen. Meet opnieuw.', ANDER = `De herhaling is gevonden, maar met dit getal leidt ze niet tot de factoren. Kies andere machten.`;
   function meet() {
     let u = Math.random(), c = 0; while (c < Q - 1 && (u -= kans[c]) > 0) c++; gemeten = c; spectrum();
     const b = kettingbreuk(c), [s, q] = b[b.length - 1]; let t = `<li>Gemeten: c = <b>${c}</b>, dus c/Q = ${c}/${Q} = ${T.vast(c / Q, 4)}.</li>`;
-    if (c === 0) return zet(t + '<li>Hier zit geen informatie over <i>r</i> in. Dat gebeurt met kans 1/<i>r</i>. Meet opnieuw.</li>', 'nee');
+    if (c === 0) return zet(t + '<li>Hier zit geen informatie over <i>r</i> in. Dat gebeurt met kans 1/<i>r</i>. Meet opnieuw.</li>', 'nee', PECH);
     t += `<li>De kettingbreuk geeft de beste breuk met noemer onder ${N}: <b>${s}/${q}</b>. Kandidaat: r = ${q}.</li>`;
-    if (machtMod(a, q, N) !== 1) return zet(t + `<li>Controle: ${a}<sup>${q}</sup> mod ${N} = ${machtMod(a, q, N)}, niet 1. ${r % q === 0 ? `De echte orde is een veelvoud van ${q}: teller en noemer hadden een deler gemeen.` : 'Deze meting lag naast een piek.'} Meet opnieuw.</li>`, 'nee');
+    if (machtMod(a, q, N) !== 1) return zet(t + `<li>Controle: ${a}<sup>${q}</sup> mod ${N} = ${machtMod(a, q, N)}, niet 1. ${r % q === 0 ? `De echte orde is een veelvoud van ${q}: teller en noemer hadden een deler gemeen.` : 'Deze meting lag naast een piek.'} Meet opnieuw.</li>`, 'nee', PECH);
     t += `<li>Controle: ${a}<sup>${q}</sup> mod ${N} = 1. De orde is gevonden.</li>`;
-    if (q % 2) return zet(t + `<li>Maar ${q} is oneven, en we hebben ${a}<sup>r/2</sup> nodig. Kies een ander grondtal a.</li>`, 'nee');
+    if (q % 2) return zet(t + `<li>Maar ${q} is oneven, en we hebben ${a}<sup>r/2</sup> nodig. Kies een ander grondtal a.</li>`, 'nee', ANDER);
     const w = machtMod(a, q / 2, N), f = ggd(w - 1, N), g = ggd(w + 1, N);
-    if (w === N - 1) return zet(t + `<li>Maar ${a}<sup>${q / 2}</sup> mod ${N} = ${w} = N − 1. Dan levert de truc alleen 1 en N op. Kies een ander grondtal a.</li>`, 'nee');
-    zet(t + `<li>${a}<sup>${q / 2}</sup> mod ${N} = ${w}. De factoren: ggd(${w - 1}, ${N}) = <b>${f}</b> en ggd(${w + 1}, ${N}) = <b>${g}</b>.</li><li class="klaar">${N} = ${f} × ${N / f}</li>`, 'ja');
+    if (w === N - 1) return zet(t + `<li>Maar ${a}<sup>${q / 2}</sup> mod ${N} = ${w} = N − 1. Dan levert de truc alleen 1 en N op. Kies een ander grondtal a.</li>`, 'nee', ANDER);
+    zet(t + `<li>${a}<sup>${q / 2}</sup> mod ${N} = ${w}. De factoren: ggd(${w - 1}, ${N}) = <b>${f}</b> en ggd(${w + 1}, ${N}) = <b>${g}</b>.</li><li class="klaar">${N} = ${f} × ${N / f}</li>`, 'ja', `<b class="vondst">${N} = ${f} × ${N / f}</b> Eén meting op een piek was genoeg.`);
   }
-  function zet(h, k) { $('s-stappen').innerHTML = h; $('s-stappen').className = k; }
+  function zet(h, k, kort) { $('s-stappen').innerHTML = h; $('s-stappen').className = k; $('s-kort').innerHTML = kort; }
   function kies(nieuweN) {
     if (nieuweN) { N = nieuweN; $('s-a').innerHTML = geschikt(N).map(g => `<option>${g}</option>`).join(''); a = N === 21 ? 2 : N === 15 ? 7 : N === 33 ? 5 : 3; $('s-a').value = a; }
     document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === N));
-    reken(); stippen(); spectrum(); $('s-orde').innerHTML = `De rij herhaalt zich elke <b>${r}</b> stappen: de orde van ${a} modulo ${N} is ${r}. De pieken na de fouriertransformatie liggen daarom ${T.getal(Q / r, 1)} uit elkaar, bij veelvouden van ${Q}/${r}.`; zet('<li>Nog niets gemeten.</li>', '');
+    reken(); stippen(); spectrum(); $('s-orde').innerHTML = `De resten herhalen zich elke <b>${r}</b> stappen. Rechts staan daarom <b>${r}</b> pieken op gelijke afstand.`; zet('<li>Nog niets gemeten.</li>', '', 'Nog niets gemeten.');
   }
   document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => kies(+b.dataset.n)));
   $('s-a').addEventListener('change', () => { a = +$('s-a').value; kies(); }); $('s-meet').addEventListener('click', meet);

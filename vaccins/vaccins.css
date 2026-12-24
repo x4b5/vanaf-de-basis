@@ -63,3 +63,11 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; } 
 #duik a::before { box-sizing: border-box; }
 @media (max-width: 480px) { .rij2 { grid-template-columns: minmax(0, 1fr); } }
 .grafiek p .doorlopend::before { border-top-style: solid !important; border-top-width: 5px !important; } .grafiek p .stip::before { border-top: 6px dotted #12b3a0; } .grafiek p .paars::before { border-color: #7a4fe0; } .grafiek p .rood::before { border-color: #ee3f55; } .grafiek p .blok::before { width: 14px; height: 14px; border: 0; background: #78d6c4; }
+
+/* de verdieping: dicht tot je haar opent */
+details.diep { border: 0; padding: 0; margin-top: 14px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 18px; } .diep-in > * + * { margin-top: 14px; } .diep-in p { margin-top: 0; } .diep-in > * + p, .diep-in p + p { margin-top: 14px; } .diep .literatuur { margin-bottom: 0; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+.gevolg.klein { min-height: 0; } .kop .leeswijzer { max-width: 46rem; } .diep > .diep-in > .proef { padding: 0; background: none; } .diep .gevolg:not(.ok, .fout) { background: var(--papier); } .onder .diep { margin-bottom: 40px; }
