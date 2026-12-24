@@ -72,9 +72,9 @@
       ],
     }),
     aan: (s) => ({
-      kop: '“Er wordt nu geld van uw rekening gehaald”', mood: 'schrik', trucs: ['masker', 'angst', 'haast'],
+      kop: '“Er wordt nu geld van uw rekening gehaald”', trucs: ['masker', 'angst', 'haast'],
       mark: `Goedenavond, met Mark de Wit van {masker|de fraudeafdeling van uw bank}. Er wordt op dit moment {angst|€ 1.950 van uw rekening gehaald}.${s.inlog ? ` En ik zie dat er ${euro(TOTAAL)} op staat.` : ''} Ik kan het nog stoppen, maar dan moeten we {haast|wel snel zijn}.`,
-      uitleg: ['Waarom werkt dit zo goed?', '<p>Je schrikt, en wie schrikt denkt minder goed na. Daar is het hele gesprek op gebouwd: een masker, angst en haast. Je bent niet dom als je erin gaat. Mark doet dit de hele dag.</p>', 'inbraakspel.html', 'Kruip zelf in de huid van de oplichter'],
+      uitleg: ['Waarom werkt dit zo goed?', '<p>Je schrikt, en wie schrikt denkt minder goed na. Daar is het hele gesprek op gebouwd: een masker, angst en haast. Slachtoffers zijn niet dommer dan anderen. De beller voert dit gesprek elke dag.</p>', 'inbraakspel.html', 'Bekijk de kant van de dader'],
       over: 'Mark leest voor van een vel papier. Er wordt helemaal niets van je rekening gehaald. Hij hoopt dat jij dat zo gaat doen.',
       keuzes: [
         { t: '“Wat moet ik doen?”', doe: () => 'code' },
@@ -85,7 +85,7 @@
     bewijs: () => ({
       kop: '“Ik lees uw gegevens even voor”', trucs: ['masker'],
       mark: 'Heel goed dat u dat vraagt. U woont in de Kerkstraat, u bent geboren in maart en {masker|uw rekeningnummer eindigt op 418}. En u ziet {masker|ons nummer op uw scherm}.',
-      tekst: '<p>Het klopt allemaal.</p>',
+      tekst: '<p>Alles klopt.</p>',
       uitleg: ['Hoe kan hij dat weten?', '<p>Bij een datalek is er niet bij jou ingebroken, maar bij een bedrijf dat jouw gegevens had. Die lijsten worden doorverkocht. Dat iemand je adres weet, bewijst dus niets.</p>', 'oplichting.html#mijn-wachtwoord-is-gelekt-wat-nu', 'Ben jij gelekt? Zo zie je het'],
       over: 'Alles wat Mark voorleest, staat op zijn lijst. Hij klinkt rustig, want deze vraag krijgt hij elke avond.',
       keuzes: [
@@ -98,7 +98,7 @@
       kop: '“Dat systeem ligt er net uit”', trucs: ['haast'],
       mark: 'Dat zou ik graag doen, maar {masker|door deze aanval werkt de app niet goed}. Daarom bel ik u juist. {haast|Elke minuut telt nu.}',
       uitleg: ['Een goede vraag, dus', '<p>Een echte medewerker kan een teken geven in je app. Mark kan daar niet bij, en heeft dus een smoes nodig. Wie bij deze vraag om de zaak heen praat, is niet van je bank.</p>', 'https://www.abnamro.nl/nl/prive/abnamro/veilig-bankieren/fraude-voorkomen/hulpmiddelen.html', 'Bron: de Gesprek Check van ABN AMRO'],
-      over: 'Hier wordt Mark zenuwachtig. Een bericht in jouw bankapp zetten kan hij niet.',
+      over: 'Op deze vraag heeft hij alleen een smoes. Een bericht in jouw bankapp zetten kan hij niet.',
       keuzes: [
         ophangen('“Dan bel ik zelf wel.” Ophangen'),
         { t: '“O, wat vervelend. En nu?”', doe: () => 'code' },
@@ -117,7 +117,7 @@
           s.log.push(sloten.mail ? [1, 'Je gaf de code, maar het tweede slot hield je e-mail dicht.', 'een-avond.html', 'Zo zet je dat slot erop'] : [0, 'Je las een code voor en raakte je e-mail kwijt. Een tweede slot had dat tegengehouden.', 'een-avond.html', 'Zet een tweede slot op je e-mail']);
           return 'meekijken';
         } },
-        { t: '“Hier staat dat ik hem met niemand mag delen”', doe: (s) => { s.melding = 'Mark: “Heel goed dat u oplet! Dan doen we het op een andere manier.”'; s.log.push([1, 'Je hield de code voor jezelf.', 'inloggen.html', 'Welke sloten kun je niet voorlezen?']); return 'meekijken'; } },
+        { t: '“Hier staat dat ik hem met niemand mag delen”', doe: (s) => { s.melding = 'Mark: “Heel goed dat u oplet. Dan doen we het op een andere manier.”'; s.log.push([1, 'Je hield de code voor jezelf.', 'inloggen.html', 'Welke sloten kun je niet voorlezen?']); return 'meekijken'; } },
         ophangen(),
       ],
     }),
@@ -127,13 +127,13 @@
       uitleg: ['Wat is dat voor programma?', '<p>Een gewoon programma om iemand op afstand te helpen, zoals AnyDesk of TeamViewer. Wie het gebruikt, ziet je hele scherm. Een bank vraagt hier nooit om. Heb je het toch gedaan en ben je geld kwijt? Dan valt dat vaak buiten de regeling waarmee banken soms iets terugbetalen.</p>', 'oplichting.html#meekijken-op-afstand', 'Meer over meekijken'],
       over: 'Er staat geen virus op je computer. Mark wil zien hoeveel geld je hebt, en kunnen klikken als jij even wegkijkt.',
       keuzes: [
-        { t: '“Nee, ik installeer niets”', doe: (s) => { s.melding = 'Mark zucht. “Dan moet u het zelf doen, en snel.”'; s.log.push([1, 'Je installeerde niets.', 'oplichting.html#meekijken-op-afstand', 'Meekijken op afstand']); return 'kluis'; } },
+        { t: '“Nee, ik installeer niets”', doe: (s) => { s.melding = 'Mark: “Dan moet u het zelf doen, en snel.”'; s.log.push([1, 'Je installeerde niets.', 'oplichting.html#meekijken-op-afstand', 'Meekijken op afstand']); return 'kluis'; } },
         { t: 'Het programma installeren', doe: (s) => { s.mee = true; s.melding = 'De muis op je laptop beweegt vanzelf. Je bank staat open op het scherm.'; s.log.push([0, 'Je liet Mark meekijken op je laptop.', 'oplichting.html#meekijken-op-afstand', 'Meekijken op afstand']); return 'kluis'; } },
         ophangen(),
       ],
     }),
     kluis: (s) => ({
-      kop: '“We brengen uw geld in veiligheid”', mood: 'schrik', trucs: ['haak', 'stilte'], schuif: true,
+      kop: '“We brengen uw geld in veiligheid”', trucs: ['haak', 'stilte'], schuif: true,
       mark: `Zet uw geld nu op {haak|een kluisrekening}. Daar kan niemand bij, en {haast|morgenvroeg} staat het terug. {stilte|Zeg er niets over, ook niet tegen uw familie}. Er is misschien iemand van de bank bij betrokken.`,
       uitleg: ['Bestaat een kluisrekening?', '<p>Nee. Een bank vraagt je nooit om geld over te maken naar een veilige rekening. En de waarschuwing over de naam is echt: je bank ziet dat de naam niet bij dat rekeningnummer hoort. Je mag hem wegklikken, en dan gaat het geld gewoon weg.</p>', 'geld-terug.html#wat-is-de-iban-naamcheck', 'Zo werkt die controle op de naam'],
       over: 'De “kluis” is de rekening van iemand die zijn pas heeft uitgeleend. Zodra jouw geld er staat, wordt het verder gestuurd.',
@@ -174,7 +174,7 @@
     }),
     hang: (s) => ({
       kop: 'Je hangt op. Meteen gaat hij weer', beeld: 'gaat',
-      tekst: '<p>Dezelfde naam op het scherm. Je hart bonst.</p>',
+      tekst: '<p>Dezelfde naam op het scherm. Hij belt binnen een halve minuut terug.</p>',
       uitleg: ['Welk nummer moet ik bellen?', '<p>Het nummer op je pas, of het nummer in je bankapp. Neem niet op als er iemand terugbelt, en gebruik geen nummer dat de beller je geeft.</p>', 'geld-terug.html#welk-nummer-bel-ik-als-het-net-gebeurd-is', 'De nummers van de banken'],
       over: 'Mark belt direct terug. Als jij eerst iemand anders spreekt, is hij je kwijt.',
       keuzes: [
@@ -184,7 +184,7 @@
       ].map((k) => ({ ...k, doe: (s, b) => { s.aanDeLijn = false; return k.doe(s, b); } })),
     }),
     weer: (s) => ({
-      kop: '“We werden verbroken”', mood: 'schrik', trucs: ['haast', 'angst'],
+      kop: '“We werden verbroken”', trucs: ['haast', 'angst'],
       mark: 'Wat goed dat u er nog bent. Er zijn nu al {angst|twee betalingen bezig}. {haast|Als we nu ophangen, bent u alles kwijt.}',
       uitleg: ['Is het onbeleefd om weer op te hangen?', '<p>Nee. Een echte bank vindt het prima als je er een nacht over slaapt of zelf terugbelt.</p>', 'oplichting.html#vraagt-iemand-je-om-geld-over-te-maken', 'Als iemand haast heeft met jouw geld'],
       over: 'Mark legt zijn vel papier terug op dezelfde bladzijde. Hij gaat verder waar hij was.',
@@ -194,7 +194,7 @@
       ],
     }),
     bank: (s) => ({
-      kop: 'Nu heb je echt je bank aan de lijn', mood: 'blij', beeld: 'bank',
+      kop: 'Nu heb je echt je bank aan de lijn', beeld: 'bank',
       tekst: '<p>“Dat was geen collega van ons. Er is niets van uw rekening gehaald. Heel goed dat u ophing.”</p>',
       uitleg: ['Moet ik dit melden als er niets weg is?', '<p>Dat helpt. Meld het nepnummer of de nepsite bij de Fraudehelpdesk. Elke melding maakt de volgende poging lastiger.</p>', 'noodgeval.html#waar-meld-je-het', 'Waar meld je wat?'],
       over: 'Mark is al bezig met nummer 44. Niet iedereen hangt op.',
@@ -218,7 +218,7 @@
       };
       const over = nodig(s).filter((x) => !s.gedaan.includes(x));
       return {
-        kop: s.gedaan.length ? 'En nu?' : s.ochtend ? 'De volgende ochtend is je geld weg' : 'Het was je bank niet', mood: 'schrik', beeld: 'stil',
+        kop: s.gedaan.length ? 'En nu?' : s.ochtend ? 'De volgende ochtend is je geld weg' : 'Het was je bank niet', beeld: 'stil',
         tekst: s.gedaan.length ? '<p>Dit moet nog.</p>' : `<p>${s.weg ? `Er is ${euro(s.weg)} weg. ` : ''}${s.mail ? 'Je komt je e-mail niet meer in. ' : ''}${s.mee ? 'Op je laptop kan nog iemand meekijken. ' : ''}${s.inlog ? 'Je hebt je bankgegevens ingevuld op een nepsite. ' : ''}Alles moet, maar je kunt maar één ding tegelijk. <b>Wat doe je eerst?</b></p>`,
         uitleg: ['Maakt de volgorde uit?', '<p>Ja. Gaat het om geld, dan komt de bank altijd eerst. Hoeveel de bank hier tegenhoudt, is verzonnen. Dat sneller bellen helpt, is echt.</p>', 'noodgeval.html#het-eerste-uur', 'Het eerste uur, stap voor stap'],
         over: s.weg ? 'Bij Mark wordt het geld nu doorgestuurd en opgenomen.' : 'Mark probeert wat hij met je gegevens kan.',
@@ -233,17 +233,17 @@
       over: 'Het is een andere stem, maar dezelfde lijst. Achter jouw naam staat nu: betaalt.',
       keuzes: [
         { t: '€ 250 betalen', doe: (s) => { s.weg += 250; s.log.push([0, 'Je betaalde iemand die beloofde je geld terug te halen.', 'oplichting.html#welke-andere-trucs-zijn-er', 'De tweede ronde']); return 'einde'; } },
-        { t: 'Ophangen', doe: (s) => { s.log.push([1, 'Je trapte niet in de tweede ronde.', 'oplichting.html#welke-andere-trucs-zijn-er', 'De tweede ronde']); return 'einde'; } },
+        { t: 'Ophangen', doe: (s) => { s.log.push([1, 'Je ging niet in op de tweede ronde.', 'oplichting.html#welke-andere-trucs-zijn-er', 'De tweede ronde']); return 'einde'; } },
       ],
     }),
     einde: (s) => {
       const kwijt = s.weg - s.terug;
       return {
-        kop: kwijt ? `Je bent ${euro(kwijt)} kwijt` : 'Mark heeft niets', mood: kwijt ? 'schrik' : 'blij', beeld: 'stil', einde: true,
+        kop: kwijt ? `Je bent ${euro(kwijt)} kwijt` : 'Er is niets verdwenen', beeld: 'stil', einde: true,
         tekst: (kwijt
           ? `<p>${s.mee ? 'De bank hoeft dit niet terug te betalen. Omdat Mark meekeek op je laptop, val je waarschijnlijk ook buiten de regeling waarmee banken soms iets teruggeven.' : 'De bank hoeft dit niet terug te betalen, want je deed het zelf. Soms geeft ze toch een deel terug: in 2025 samen iets meer dan 45 procent.'} <a href="geld-terug.html">Lees hoe dat zit</a>.</p>`
           : `<p>${s.mail || s.inlog || s.mee ? 'Je geld staat er nog. Het scheelde niet veel.' : 'Je rekening is onaangeroerd. Ophangen was genoeg.'}</p>`),
-        over: kwijt ? 'Voor Mark was het een goede avond. Morgen belt hij verder.' : 'Mark heeft een halfuur verspild. Voor hem is dat het vervelendste wat je kunt doen.',
+        over: kwijt ? 'Voor Mark was het een goede avond. Morgen belt hij verder.' : 'Het gesprek heeft Mark tijd gekost en niets opgeleverd. Een halfuur met jou kan hij niet aan een ander besteden.',
         keuzes: [],
       };
     },
@@ -277,13 +277,10 @@
   const stapels = (x, y, bedrag) => { let n = Math.ceil(bedrag / 700), u = ''; for (const i of [1, 0, 2]) { const k = Math.min(6, n); n -= k; u += munten(x + i * 35, y, k); } return u; };
   const envelop = (x, y, open) => r(x - 30, y - 20, 60, 40, '#fff', 2.4, 3) + p(`M${x - 30} ${y - 18}L${x} ${y + 4}L${x + 30} ${y - 18}`, open ? '#ffe3de' : '#e9f3f6', 2) + p(open ? `M${x + 14} ${y + 12}v-9a8 8 0 0 1 15 -4` : `M${x + 14} ${y + 12}v-7a8 8 0 0 1 16 0v7`, 'none', 3.4) + r(x + 9, y + 10, 26, 19, open ? ROOD : GROEN, 2, 3);
   const pas = (x, y, h = 0) => `<g transform="translate(${x} ${y}) rotate(${h})">${r(-20, -13, 40, 26, '#7a6ff0', 2, 4)}${r(-14, -5, 9, 8, '#ffc23d', 1.2, 1)}${p('M0 6h14', 'none', 2, '#fff')}</g>`;
-  const gezicht = (x, y, mood) => c(x - 8, y, 2.6, T, 0) + c(x + 8, y, 2.6, T, 0) +
-    (mood === 'schrik' ? p(`M${x - 13} ${y - 8}l8 -4M${x + 13} ${y - 8}l-8 -4`, 'none', 2) + `<ellipse cx="${x}" cy="${y + 13}" rx="4.5" ry="5.5" fill="#8d2f2a" stroke="${T}" stroke-width="1.6"/>`
-      : mood === 'blij' ? p(`M${x - 8} ${y + 9}q8 9 16 0`, 'none', 2.4) : p(`M${x - 6} ${y + 12}h12`, 'none', 2.4));
 
   function thuis(s0, sc) {
     const s = { ...s0, mail: s0.mail && !s0.gedaan.includes('mail'), mee: s0.mee && !s0.gedaan.includes('programma') };
-    const heeft = TOTAAL - Math.min(s.weg - s.terug, TOTAAL); const mood = sc.mood ?? 'gewoon'; const lijn = s.aanDeLijn && !sc.einde;
+    const heeft = TOTAAL - Math.min(s.weg - s.terug, TOTAAL); const lijn = s.aanDeLijn && !sc.einde;
     const deurOpen = s.weg > 0 || s.mail || s.mee || s.pas;
     let u = `<rect width="460" height="430" fill="${s.ochtend ? '#fff0c2' : '#bfe4f2'}"/>` + (s.ochtend ? c(52, 58, 24, '#ffc23d') : p('M44 34a24 24 0 1 0 26 34a20 20 0 0 1 -26 -34Z', '#fff3cf', 2));
     u += p('M0 392H460V430H0Z', '#8fd07f', 0) + p('M0 392H460');
@@ -302,7 +299,7 @@
     // jij
     const bel = sc.beeld === 'gaat';
     u += p('M286 378V350q0 -4 0 -68q0 -24 28 -24q28 0 28 24V378Z', '#4a8fe0') + p('M314 378V330', 'none', 2);
-    u += c(314, 226, 27, '#f2c29b') + p('M287 226q-4 -32 27 -32q31 0 27 32q-6 -16 -20 -17q-18 -2 -26 4q-6 4 -8 13Z', '#5b3a24', 2) + gezicht(312, 228, mood);
+    u += c(314, 226, 27, '#f2c29b') + p('M287 226q-4 -32 27 -32q31 0 27 32q-6 -16 -20 -17q-18 -2 -26 4q-6 4 -8 13Z', '#5b3a24', 2) ;
     if (lijn || sc.beeld === 'bank') u += p('M340 290q24 -14 8 -44', 'none', 15) + p('M340 290q24 -14 8 -44', 'none', 10.5, '#4a8fe0') + `<g transform="rotate(-8 342 230)">${r(334, 212, 14, 36, '#3f5f77', 2, 3)}</g>`;
     else u += p('M338 290q10 26 -22 26', 'none', 15) + p('M338 290q10 26 -22 26', 'none', 10.5, '#4a8fe0') + `<g class="${bel ? 'rinkelt' : ''}">${r(292, 296, 19, 34, '#3f5f77', 2, 3)}<rect x="295" y="300" width="13" height="24" fill="${bel ? '#ffc23d' : '#bfe9f7'}"/></g>` + (bel ? p('M284 300q-8 12 0 26M276 294q-12 18 0 38', 'none', 2.6, '#c42d20') : '');
     u += envelop(230, 94, s.mail);
@@ -319,9 +316,8 @@
     // een tweede beller achterin
     u += p('M392 214q0 -30 24 -30q24 0 24 30v26h-48Z', '#c5b2ec', 2) + c(416, 166, 17, '#d99b72', 2) + p('M399 164a17 17 0 0 1 34 0', 'none', 4) + r(374, 236, 86, 9, '#c98a4b', 2);
     // Mark
-    const rood = sc.einde && !buit;
     u += p('M258 318V252q0 -32 42 -32q42 0 42 32V318Z', '#ff9a5c') + p('M288 220l12 20l12 -20', '#fff', 2) + c(300, 182, 32, '#e8b48c') + p('M268 180q-2 -36 32 -36q34 0 32 36q-8 -20 -32 -20q-24 0 -32 20Z', '#2f2a3a', 2);
-    u += c(290, 184, 2.8, T, 0) + c(310, 184, 2.8, T, 0) + (rood ? p('M289 203q11 -9 22 0', 'none', 2.6) : p('M288 197q12 11 24 0', 'none', 2.6)) + p('M266 184a34 34 0 0 1 68 0', 'none', 4.5) + r(260, 178, 12, 22, '#0b6573', 2, 5) + p('M266 200q4 14 22 12', 'none', 3) + c(290, 211, 4, '#0b6573', 1.6);
+    u +=  p('M266 184a34 34 0 0 1 68 0', 'none', 4.5) + r(260, 178, 12, 22, '#0b6573', 2, 5) + p('M266 200q4 14 22 12', 'none', 3) + c(290, 211, 4, '#0b6573', 1.6);
     // zijn bureau
     u += p('M20 318H444V332H20Z', '#c98a4b') + p('M44 332V400M420 332V400', 'none', 6);
     u += r(354, 262, 78, 50, '#9db4bd', 2.4, 4) + `<rect x="360" y="268" width="66" height="38" fill="${s.mee ? '#ff7564' : '#d6f1fb'}"/>` + (s.mee ? `<text x="393" y="284" text-anchor="middle" class="klein">jouw</text><text x="393" y="299" text-anchor="middle" class="klein">scherm</text>` : p('M368 278h34M368 287h48M368 296h26', 'none', 2.4)) + p('M393 312v6', 'none', 6);
