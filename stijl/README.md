@@ -22,7 +22,7 @@ De tekenstijl zelf staat in de map van het thema, niet hier.
 <html lang="nl" data-onderwerp="mcp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=2">
 <link rel="stylesheet" href="mcp.css?v=3">
 ...
 <script src="../stijl/helder.js?v=1"></script>
@@ -49,6 +49,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Computer science | roze met munt | Handjet | Pixels: alles op een raster van vierkantjes, zonder ronde hoeken |
 | Git en GitHub | appelgroen | Lexend | Stickers: dikke ronde omtrek, taart, foto's en een map met kelder |
 | Digitale veiligheid | cyaan met geel | Zilla Slab | Slotenmaker: sloten en sleutels doorgezaagd, metaal in twee tinten, pinnen elk een kleur |
+| Quantumcomputer | abrikoos met paars | Syne | Rimpels in water: ringen en bulten zonder omtrek, oranje is omhoog en paars omlaag |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
