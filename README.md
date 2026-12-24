@@ -12,6 +12,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
+- AI en werk: jij runt een webwinkel met tien mensen en verdeelt het werk met AI, staat in deze repo in `ai-en-werk/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -67,6 +68,10 @@ komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee sites. 
 met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
+
+De winkel in `ai-en-werk/` is verzonnen: mensen, klussen en uren staan in `winkel.js`. De cijfers over echte bedrijven en beroepen zijn van december
+2026 en staan in `CBS` en `PLANKEN` in `proeven.js` en in `index.html`, met de bronnen onderaan de pagina. UWV en het CBS komen elk jaar met nieuwe.
+Alle tekeningen komen uit `blokken.js`. De foto's in `foto/` komen van Wikimedia Commons; maker en licentie staan eronder.
 
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.

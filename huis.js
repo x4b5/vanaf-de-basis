@@ -14,7 +14,8 @@
     { id: 'ai-toepassen', aan: 'huis', bij: [196, 556], naar: [218, 456], kort: 'Claude', naam: 'Het briefje op de koelkast', vraag: 'Hoe werk je een nieuwe collega in die Claude heet?', onderwerp: 'werken met Claude', url: 'ai-toepassen/' },
     { id: 'computerscience', aan: 'huis', bij: [340, 20], naar: [332, 258], klein: [350, 34], kort: 'Computer science', naam: 'De lamp', vraag: 'Hoe kan een schakelaar optellen?', onderwerp: 'computer science', url: 'computerscience/' },
     { id: 'git', aan: 'huis', bij: [176, 20], naar: [252, 150], klein: [190, 34], kort: 'Git', naam: 'De dozen op zolder', vraag: 'Hoe haal je een oude versie terug?', onderwerp: 'Git en GitHub', url: 'git/' },
-    { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' }
+    { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' },
+    { id: 'ai-en-werk', aan: 'huis', bij: [392, 194], naar: [390, 270], kort: 'AI en werk', naam: 'De werktas aan de haak', vraag: 'Welke blokken gaan er uit jouw werkweek?', onderwerp: 'AI en werk', url: 'ai-en-werk/' }
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -59,6 +60,7 @@
     s += ding('computerscience', pad('M330 230v16', 'none', 3, T) + pad('M306 272q3 -27 24 -27t24 27Z', K, 3, T) + rond(330, 278, 9, '#ffe27a', 3, T));
     s += ding('kortste-dag', vak(418, 250, 68, 60, K, 3, 3, T) + '<clipPath id="h-ruit"><rect x="420" y="252" width="64" height="56"/></clipPath><g clip-path="url(#h-ruit)"><circle cx="452" cy="296" r="17" fill="#ff9d42"/><path d="M418 296q18 -12 36 -3t34 -4v24h-70Z" fill="var(--al)"/></g>' + pad('M452 250v60M418 280h68', 'none', 3, T) + pad('M412 311h80', 'none', 5, T));
 
+    s += ding('ai-en-werk', rond(388, 254, 3.5, T, 0) + pad('M376 276q0 -20 12 -20t12 20', 'none', 3, T) + vak(364, 274, 48, 34, K, 3, 6, T) + pad('M364 288h48', 'none', 2.6, T) + vak(383, 283, 10, 10, '#ffe14d', 2.4, 2, T));
     // keuken: de spaarpot en het briefje op de koelkast
     s += poten([56, 462, 28], [152, 462, 28]) + vak(40, 456, 130, 8, HOUT, 1.6, 2, STIL);
     s += ding('economie', pad('M78 446v9h13v-7h22v7h13v-10q7 -4 9 -10h8v-14h-7q-3 -8 -9 -12l1 -11l-13 6q-8 -3 -17 -3q-27 0 -29 24q0 14 9 21Z', K, 3, T) + pad('M69 428q-9 0 -8 -8', 'none', 3, T) + rond(124, 420, 2.4, T, 0) + pad('M90 409q8 -3 17 -1', 'none', 3.5, T) + rond(99, 392, 11, '#ffb938', 3, T) + pad('M99 387v10', 'none', 2.4, T));
