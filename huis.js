@@ -6,8 +6,8 @@
   'use strict';
   const PLEKKEN = [
     { id: 'ai', aan: 'huis', bij: [180, 342], naar: [142, 300], kort: 'AI', naam: 'De computer', vraag: 'Wat doe je als je de regels niet kunt opschrijven?', onderwerp: 'AI', url: 'https://x4b5.github.io/ai-vanaf-de-basis/' },
-    { id: 'hoe-ai-leert', aan: 'huis', bij: [-66, 424], klein: [-30, 444], naar: [136, 412], links: true, kort: 'Hoe AI leert', naam: 'De tekening aan de keukenmuur', vraag: 'Waarom leest AI jouw 1 als een 9?', onderwerp: 'hoe AI leert', url: 'hoe-ai-leert/' },
-    { id: 'economie', aan: 'huis', bij: [34, 512], naar: [84, 440], kort: 'Economie', naam: 'De spaarpot', vraag: 'Waar komt nieuw geld vandaan?', onderwerp: 'economie', url: 'https://x4b5.github.io/economie-vanaf-de-basis/' },
+    { id: 'hoe-ai-leert', aan: 'huis', bij: [-34, 196], klein: [6, 150], naar: [118, 196], links: true, kort: 'Hoe AI leert', naam: 'Het schoolbord op zolder', vraag: 'Waarom leest AI jouw 1 als een 9?', onderwerp: 'hoe AI leert', url: 'hoe-ai-leert/' },
+    { id: 'economie', aan: 'huis', bij: [12, 512], klein: [34, 512], naar: [84, 440], kort: 'Economie', naam: 'De spaarpot', vraag: 'Waar komt nieuw geld vandaan?', onderwerp: 'economie', url: 'https://x4b5.github.io/economie-vanaf-de-basis/' },
     { id: 'energie', aan: 'huis', bij: [96, 68], klein: [84, 76], naar: [136, 118], links: true, ook: { aan: 'schuur', bij: [62, 262], naar: [45, 392] }, kort: 'Energie', naam: 'De zonnepanelen en de batterij', vraag: 'Wat is je zonnestroom ’s avonds nog waard?', onderwerp: 'energie', url: 'energie/' },
     { id: 'mcp', aan: 'huis', bij: [408, 556], naar: [432, 440], kort: 'MCP', naam: 'De telefoon aan de lader', vraag: 'Hoe komt AI met één stekker bij al je apps?', onderwerp: 'MCP', url: 'mcp/' },
     { id: 'kortste-dag', aan: 'huis', bij: [470, 122], naar: [456, 262], kort: 'Kortste dag', naam: 'Het slaapkamerraam', vraag: 'Waarom blijft het na de kortste dag ’s ochtends nog donker?', onderwerp: 'de kortste dag', url: 'kortste-dag/' },
@@ -49,8 +49,8 @@
     // de hanglampen, op de slaapkamer na: die lamp is van computer science
     s += LAMPEN.map(([a, y], i) => i === 1 ? '' : pad(`M${a} ${y}v12M${a - 13} ${y + 24}q2 -12 13 -12t13 12Z`, WIT, 1.6, STIL)).join('');
 
-    // zolder: mappen en dozen met oude versies
-    s += vak(96, 188, 58, 32, '#f7e0b9', 1.6, 3, STIL) + pad('M96 200h58M125 200v20', 'none', 1.6, STIL);
+    // zolder: een schoolbord, en mappen en dozen met oude versies
+    s += ding('hoe-ai-leert', pad('M112 208l-7 13M160 208l7 13', 'none', 4, T) + vak(106, 170, 60, 42, K, 3, 3, T) + pad('M127 188L138 178V204', 'none', 4.5, A));
     s += ding('git', vak(196, 172, 52, 46, K, 3, 5, T) + pad('M196 188h52', 'none', 3, T) + vak(210, 194, 24, 12, WIT, 2, 2, T) + vak(256, 172, 52, 46, K, 3, 5, T) + pad('M256 188h52', 'none', 3, T) + vak(270, 194, 24, 12, WIT, 2, 2, T) + pad('M222 136h20l6 7h34v28h-60Z', '#ffd23f', 3, T) + vak(316, 184, 40, 34, K, 3, 5, T) + pad('M316 197h40', 'none', 3, T));
 
     // werkkamer: de computer
@@ -70,7 +70,6 @@
     s += ding('economie', pad('M78 446v9h13v-7h22v7h13v-10q7 -4 9 -10h8v-14h-7q-3 -8 -9 -12l1 -11l-13 6q-8 -3 -17 -3q-27 0 -29 24q0 14 9 21Z', K, 3, T) + pad('M69 428q-9 0 -8 -8', 'none', 3, T) + rond(124, 420, 2.4, T, 0) + pad('M90 409q8 -3 17 -1', 'none', 3.5, T) + rond(99, 392, 11, '#ffb938', 3, T) + pad('M99 387v10', 'none', 2.4, T));
     // op tafel: een tomatenplant in een pot
     s += ding('dna', pad('M154 436V388M154 420q-14 -2 -16 -14q14 0 16 14M154 408q14 -2 15 -14q-14 0 -15 14M154 390q-10 -2 -11 -11q11 0 11 11', '#7ed08f', 2.6, T) + rond(145, 427, 6.5, '#f0483e', 2.4, T) + rond(163, 420, 6.5, '#f0483e', 2.4, T) + pad('M141 435h26l-4 21h-18Z', K, 3, T));
-    s += ding('hoe-ai-leert', `<g transform="rotate(4 156 408)">${vak(134, 382, 42, 52, K, 3, 2, T)}${pad('M146 410L158 394V422', 'none', 4.5, A)}</g>` + rond(156, 383, 4, '#ff6b5c', 2, T));
     s += vak(186, 396, 54, 92, WIT, 1.8, 5) + pad('M186 430h54M194 408v13M194 440v18', 'none', 2.4);
     s += ding('ai-toepassen', `<g transform="rotate(-5 218 452)">${vak(203, 436, 31, 34, K, 2.6, 1, T)}${pad('M209 447h19M209 454h19M209 461h11', 'none', 2.4, T)}</g>` + rond(218, 437, 4, '#ff6b5c', 2, T));
 

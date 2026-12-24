@@ -22,7 +22,7 @@ De tekenstijl zelf staat in de map van het thema, niet hier.
 <html lang="nl" data-onderwerp="mcp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=3">
 <link rel="stylesheet" href="mcp.css?v=3">
 ...
 <script src="../stijl/helder.js?v=1"></script>
