@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kernenergie vanaf de basis</title>
-<meta name="description" content="Volg één pilletje uranium: van een splijting in een flits tot afval dat honderdduizend jaar gevaarlijk blijft. Bestuur een reactor, doe een noodstop en reken een centrale door.">
+<meta name="description" content="Kernenergie langs de tijdschalen die erbij horen: van een splijting in microseconden tot afval dat honderdduizend jaar gevaarlijk blijft. Zonder voorkennis te lezen, met verdieping tot universitair niveau.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="kernenergie.css?v=1">
+<link rel="stylesheet" href="kernenergie.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -19,17 +19,27 @@
     <a class="terug" href="../energie/">← Energie</a>
     <div class="boven">
       <div>
-        <h1>Eén pilletje uranium, een jaar lang stroom</h1>
-        <p class="lede">Het is zo groot als het topje van je pink en weegt ongeveer 10 gram. Er zit genoeg energie in voor de stroom van een huishouden, ruim een jaar lang. Daarna blijft het afval honderdduizend jaar gevaarlijk.</p>
-        <p class="lede">Reis met dat pilletje mee. Je begint bij iets dat korter duurt dan een flits. Elke halte daarna duurt langer.</p>
+        <h1>Kernenergie, van splijting tot eindberging</h1>
+        <p class="lede">Een tablet uraniumoxide van 10 gram levert in een reactor genoeg stroom voor een huishouden, ruim een jaar lang. Daarna blijft het honderdduizend jaar gevaarlijk.</p>
+        <p class="lede">Bijna alles wat kernenergie bijzonder maakt, zit in dat verschil in tijd. Deze pagina volgt het tablet langs zes tijdschalen, van een fractie van een seconde tot langer dan er moderne mensen in Europa wonen.</p>
+        <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules, meetgegevens en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
       </div>
       <figure>
-        <svg id="berg" class="tekening" viewBox="0 0 660 370" role="img" aria-label="Een mens met een paar pilletjes in de hand, naast een berg kolen met evenveel energie."></svg>
+        <svg id="berg" class="tekening" viewBox="0 0 660 370" role="img" aria-label="Tabletten splijtstof, uitvergroot, naast een berg kolen met evenveel energie en een mens op dezelfde schaal."></svg>
         <label for="huizen">Stroom voor een jaar, voor <output id="o-huizen" for="huizen"></output></label>
         <input type="range" id="huizen" min="0" max="9" step="1" value="0">
         <figcaption id="berg-tekst" aria-live="polite"></figcaption>
       </figure>
     </div>
+  <details class="diep"><summary>Waar de energie vandaan komt</summary><div class="diep-in">
+    <p>Een atoomkern weegt minder dan de losse deeltjes waaruit hij bestaat. Dat verschil is de <b>bindingsenergie</b>. Per kerndeeltje is die het grootst rond ijzer, en kleiner bij zware kernen als uranium. Breekt een zware kern in twee middelgrote, dan komt het verschil vrij.</p>
+    <div class="formule"><math display="block"><mrow><mrow><mi>B</mi><mo>=</mo><msub><mi>a</mi><mi>V</mi></msub><mi>A</mi><mo>&#x2212;</mo><msub><mi>a</mi><mi>S</mi></msub><msup><mi>A</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>&#x2212;</mo><msub><mi>a</mi><mi>C</mi></msub><mfrac><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>Z</mi><mo>&#x2212;</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><msup><mi>A</mi><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup></mfrac></mrow></mrow></math><math display="block"><mrow><mrow><mo>&#x2212;</mo><msub><mi>a</mi><mi>A</mi></msub><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>A</mi><mo>&#x2212;</mo><mn>2</mn><mi>Z</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mi>A</mi></mfrac><mo>+</mo><mi>δ</mi></mrow></mrow></math><p>De formule van Bethe en Weizsäcker, op twee regels. A is het aantal kerndeeltjes, Z het aantal protonen. De termen staan voor volume, oppervlak, afstoting tussen protonen, een teveel aan neutronen, en paarvorming. De coëfficiënten zijn aan gemeten kernmassa’s gefit.</p></div>
+    <div><label for="deling">Lichtste brokstuk <output id="o-deling" for="deling"></output></label><input type="range" id="deling" min="60" max="117" step="1" value="95"></div>
+    <svg id="binding" class="tekening grafiek" role="img" aria-label="Bindingsenergie per kerndeeltje tegen het aantal kerndeeltjes, met uranium-236 en de twee brokstukken"></svg>
+    <p id="binding-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Gemeten komt er per splijting ongeveer 200 MeV vrij, een deel daarvan pas later, als de brokstukken vervallen. Het model zit daar dicht bij. Het voorspelt ook dat een deling in twee gelijke helften het meest oplevert. Toch breekt uranium-235 meestal ongelijk, rond 95 en 140. Dat komt door gesloten schillen in de kern, en die zitten niet in dit druppelmodel.</p>
+    <p>Voor het tablet: 10 gram UO₂ bevat 8,8 gram uranium. Bij een versplijting van 47 megawattdag per kilo uranium geeft dat 8,8 × 47 × 24 ≈ 9.900 kWh warmte, en ongeveer een derde daarvan als stroom.</p>
+  </div></details>
   </div>
 </header>
 
@@ -40,48 +50,60 @@
 <main class="kolom">
 <section class="halte" id="flits">
   <h2>Een flits</h2>
-  <p class="lede">Je kijkt naar een stukje reactor, enorm vergroot en sterk vertraagd. In het echt duurt één stap minder dan een duizendste seconde.</p>
+  <p class="lede">Een neutron doet er minder dan een duizendste seconde over om van de ene splijting bij de volgende te komen. Hieronder zie je dat sterk vertraagd, in een stukje reactorkern.</p>
   <div class="twee breedlinks">
     <figure>
-      <canvas id="kern" role="img" aria-label="Oranje atomen in staven splijtstof, met water ertussen. Neutronen vliegen rond en splijten atomen. Donkere regelstaven zakken van boven tussen de splijtstof."></canvas>
-      <svg id="verloop" class="tekening" role="img" aria-label="Het aantal splijtingen in de afgelopen halve minuut, met een groene band voor een rustige reactie."></svg>
+      <canvas id="kern" role="img" aria-label="Oranje uraniumkernen in staven splijtstof, met water ertussen. Neutronen bewegen rond en splijten kernen. Donkere regelstaven zakken van boven tussen de splijtstof."></canvas>
+      <svg id="verloop" class="tekening" role="img" aria-label="Het aantal splijtingen in de afgelopen halve minuut, met een groene band voor een stabiele reactie."></svg>
       <div class="bediening">
-        <button type="button" id="schiet">Schiet neutronen af</button>
+        <button type="button" id="schiet">Voeg neutronen toe</button>
         <label class="schakel"><input type="checkbox" id="water" checked> Water tussen de splijtstof</label>
         <div class="staafschuif"><label for="regel">Regelstaven <output id="o-regel" for="regel"></output></label>
         <input type="range" id="regel" min="0" max="100" step="1" value="60"></div>
       </div>
       <p id="kern-tekst" class="uitkomst" aria-live="polite"></p>
-      <figcaption>Rode stippen zijn snelle neutronen, blauwe zijn langzaam. Donkere balken zijn regelstaven. De lijn telt hoeveel atomen er breken.</figcaption>
+      <figcaption>Rood is een snel neutron, blauw een langzaam neutron. De donkere balken zijn regelstaven. De lijn telt splijtingen per seconde. De kansen in dit model zijn vergroot, zodat je op een klein stukje kern ziet wat in een echte kern statistisch gebeurt.</figcaption>
     </figure>
     <div>
-      <h3>Schiet een atoom kapot</h3>
-      <p>Een uraniumatoom kan breken als er een <b>neutron</b> tegenaan vliegt, een heel klein deeltje. Daarbij komt warmte vrij. En er vliegen twee of drie nieuwe neutronen uit, die weer andere atomen kunnen breken. Dat heet een <b>kettingreactie</b>.</p>
-      <ul class="doelen">
-        <li id="doel-1">Laat de reactie op hol slaan, tot ver boven de groene band.</li>
-        <li id="doel-2">Houd de lijn tien tellen in de groene band.</li>
-        <li id="doel-3">Haal het water weg terwijl het hard gaat. Wat had je verwacht?</li>
-      </ul>
+      <h3>De kettingreactie</h3>
+      <p>Een kern van uranium-235 kan breken als hij een <b>neutron</b> opneemt, een van de twee soorten deeltjes in een atoomkern. Daarbij komt warmte vrij, en er komen twee of drie nieuwe neutronen los. Als die weer andere kernen splijten, ontstaat een <b>kettingreactie</b>.</p>
+      <p>Een reactor draait stabiel als elke splijting gemiddeld precies één volgende veroorzaakt. De andere neutronen lekken weg of worden opgenomen zonder splijting. <b>Regelstaven</b> bevatten een stof die neutronen opneemt, en daarmee stel je die balans bij.</p>
+      <p>Zoek de stand waarbij de lijn in de groene band blijft. Haal daarna het water weg.</p>
     </div>
   </div>
+  <details class="diep"><summary>Van vermenigvuldiging naar vermogen</summary><div class="diep-in">
+    <p>De <b>vermenigvuldigingsfactor</b> k is het aantal neutronen in een generatie gedeeld door dat in de vorige. Vaker rekent men met de <b>reactiviteit</b> ρ, de afstand tot het evenwicht, in honderdduizendsten (pcm).</p>
+    <div class="formule"><math display="block"><mrow><mrow><mi>ρ</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>&#x2212;</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mspace width="2em"/><mi>N</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>N</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>ρ</mi><mi>t</mi><mo>/</mo><mi>Λ</mi></mrow></msup></mrow></mrow></math><p>Λ is de tijd tussen twee generaties, in een watergekoelde reactor 10⁻⁵ tot 10⁻⁴ seconde. Met ρ = 100 pcm en Λ = 10⁻⁴ s zou het vermogen elke seconde ruim 22.000 keer zo groot worden. Geen regelstaaf is snel genoeg om dat bij te houden.</p></div>
+    <p>Dat een reactor toch te besturen is, komt door een detail. Ongeveer 0,64% van de neutronen komt niet bij de splijting zelf vrij, maar pas seconden tot een minuut later uit vervallende brokstukken. Zolang ρ kleiner is dan dat deel β, moet elke groei op die <b>nakomende neutronen</b> wachten.</p>
+    <div class="formule"><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ρ</mi><mo>&#x2212;</mo><mi>β</mi></mrow><mi>Λ</mi></mfrac><mi>P</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub></mrow></mrow></math><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><msub><mi>C</mi><mi>i</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>β</mi><mi>i</mi></msub><mi>Λ</mi></mfrac><mi>P</mi><mo>&#x2212;</mo><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub></mrow></mrow></math><p>De puntkinetische vergelijkingen. P is het vermogen, C<sub>i</sub> de voorraad van zes groepen brokstukken die later een neutron afgeven, λ<sub>i</sub> hun vervalsnelheid.</p></div>
+    <div><label for="rho">Reactiviteit <output id="o-rho" for="rho"></output></label><input type="range" id="rho" min="-300" max="700" step="10" value="80"></div>
+    <svg id="kinetiek" class="tekening grafiek" role="img" aria-label="Vermogen in de eerste minuut na een stap in reactiviteit, op een logaritmische schaal"></svg><p class="sleutels"><span><i style="background:#e2570a"></i>met nakomende neutronen</span><span><i style="background:#6d7f9c"></i>zonder</span></p>
+    <p id="kinetiek-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Het model rekent met zes groepen (Keepin) en Λ = 10⁻⁴ s. Bij 50 pcm hoort een verdubbelingstijd van ongeveer 90 seconden en bij 80 pcm van ongeveer 50, en dat klopt met gepubliceerde waarden. Het laat terugkoppeling door temperatuur weg. Vanaf ρ = β is de reactor <b>promptkritisch</b>: dan groeit het vermogen ook zonder de nakomende neutronen.</p>
+  </div></details>
   <div class="drie">
-    <figure class="foto"><img src="foto/pilletjes.jpg" width="960" height="626" alt="Een hand in een witte handschoen houdt vier kleine grijze pilletjes vast, boven rijen met nog veel meer pilletjes." loading="lazy"><figcaption>Dit zijn ze echt. Nieuwe pilletjes kun je met handschoenen gewoon vasthouden. Pas na gebruik zijn ze levensgevaarlijk. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Nuclear_Fuel_Pellets_(14492225000).jpg">Nuclear Regulatory Commission</a>, publiek domein, verkleind.</figcaption></figure>
+    <figure class="foto"><img src="foto/pilletjes.jpg" width="960" height="626" alt="Een hand in een witte handschoen houdt vier kleine grijze tabletten vast, boven rijen met nog veel meer tabletten." loading="lazy"><figcaption>Splijtstoftabletten voor gebruik. Ze stralen dan nog zo zwak dat handschoenen volstaan. Na gebruik is dat heel anders. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Nuclear_Fuel_Pellets_(14492225000).jpg">Nuclear Regulatory Commission</a>, publiek domein, verkleind.</figcaption></figure>
     <div>
-      <h3>Waarom dooft het zonder water?</h3>
-      <p>Een snel neutron vliegt meestal langs een atoom heen. Water remt het af, en een langzaam neutron raakt veel vaker raak. Het water koelt dus niet alleen, het houdt de reactie ook gaande.</p>
-      <p>Dat is een ingebouwde rem. Wordt het water te heet, dan remt het minder goed en zakt de reactie vanzelf in. De reactor in Tsjernobyl was anders gebouwd: daar ging de reactie juist harder als het water verdampte.</p>
+      <h3>Waarom water nodig is</h3>
+      <p>Neutronen komen met grote snelheid vrij, en een snel neutron splijt zelden een kern van uranium-235. Een langzaam neutron doet dat honderden keren zo vaak. Water remt ze af door botsingen, en heet daarom de <b>moderator</b>. Het koelt dus niet alleen, het maakt de reactie ook mogelijk.</p>
+      <p>Dat werkt als een ingebouwde rem. Wordt het water heter, dan zet het uit, remt het minder neutronen af en zakt het vermogen. In Tsjernobyl was het omgekeerd: daar nam de reactie toe als er water verdampte.</p>
     </div>
     <div>
-      <h3>Kan dit ontploffen als een atoombom?</h3>
-      <p>Nee. Maar ongeveer 0,7% van het uranium uit de grond is het soort dat makkelijk splijt. Voor een centrale maken ze daar 3 tot 5% van. Voor een bom is ongeveer 90% nodig.</p>
-      <p>Een reactor kan wel oververhit raken. Dan kan er stoom of waterstof ontploffen, en dan kunnen er radioactieve stoffen naar buiten komen. Hoe dat gaat, probeer je hieronder.</p>
+      <h3>Waarom het geen atoombom is</h3>
+      <p>Van uranium uit de grond is 0,7% uranium-235. Voor een centrale wordt dat verhoogd tot 3 à 5%, voor een kernwapen tot ongeveer 90%. Met reactorsplijtstof kan een nucleaire explosie als van een wapen niet ontstaan.</p>
+      <p>Een reactor kan wel oververhit raken. Dan kunnen stoom of waterstof exploderen en radioactieve stoffen vrijkomen. Dat komt bij de volgende tijdschaal aan bod.</p>
     </div>
   </div>
+  <details class="diep"><summary>Terugkoppeling: waarom een reactor zichzelf afremt</summary><div class="diep-in">
+    <p>Twee effecten werken tegen een stijgend vermogen in. Heter <b>water</b> is minder dicht en modereert minder. Hetere <b>splijtstof</b> neemt meer neutronen op: door de warmtebeweging van de kernen worden de resonanties van uranium-238 breder. Dat laatste heet het <b>dopplereffect</b>. Het werkt vrijwel meteen, want het hangt niet af van warmte die eerst naar het water moet.</p>
+    <div class="formule"><math display="block"><mrow><mrow><mi>ρ</mi><mo>=</mo><msub><mi>ρ</mi><mtext>staven</mtext></msub><mo>+</mo><mi>α</mi><mtext> </mtext><mi>Δ</mi><mi>T</mi><mspace width="1.5em"/><mo>⇒</mo><mspace width="1.5em"/><mi>Δ</mi><mi>T</mi><mo>=</mo><mfrac><msub><mi>ρ</mi><mtext>staven</mtext></msub><mrow><mo stretchy="false">|</mo><mi>α</mi><mo stretchy="false">|</mo></mrow></mfrac></mrow></mrow></math><p>Is de coëfficiënt α negatief, dan vindt de reactor een nieuw evenwicht. Voor drukwaterreactoren is het dopplerdeel −2 tot −5 pcm per graad. Een staafbeweging van +100 pcm eindigt met −3 pcm per graad dus bij splijtstof die 33 graden heter is.</p></div>
+    <p>Is α positief, dan bestaat dat evenwicht niet en versterkt elke stijging zichzelf. Een ontwerper kiest het teken grotendeels met de verhouding tussen water en uranium. Drukwaterreactoren zijn bewust ondergemodereerd: minder water betekent er altijd minder reactie.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="dag">
   <h2>Een dag</h2>
-  <p class="lede">Nu de hele centrale, opengezaagd. Eigenlijk is het een heel grote waterkoker met een fietsdynamo eraan vast. Jij hebt vandaag dienst.</p>
+  <p class="lede">De warmte uit de kern maakt stoom, de stoom drijft een turbine aan. Dat deel verschilt weinig van een gascentrale. Het verschil zit in wat er gebeurt als je hem uitzet.</p>
   <figure class="plaat">
     <svg id="centrale" class="tekening" role="group" aria-label="Een kerncentrale in doorsnede. In de koepel het reactorvat, een pomp en de stoomgenerator. Daarnaast de turbine, de generator, de condensor en een hoogspanningsmast aan het water."></svg>
     <figcaption id="deel-tekst" aria-live="polite"></figcaption>
@@ -93,7 +115,7 @@
       <input type="range" id="c-staven" min="0" max="100" step="5" value="0">
       <label class="schakel"><input type="checkbox" id="koeling" checked> De koelpompen draaien</label>
       <p style="margin-top:14px"><button type="button" id="stop">Noodstop</button></p>
-      <div id="na-vak" hidden><label for="na" style="margin-top:18px">Kijk <output id="o-na" for="na"></output></label>
+      <div id="na-vak" hidden><label for="na" style="margin-top:18px">Moment: <output id="o-na" for="na"></output></label>
       <input type="range" id="na" min="0" max="3" step="1" value="0"></div>
     </div>
     <div>
@@ -104,20 +126,40 @@
   </div>
   <div class="twee">
     <div>
-      <h3>Uit is niet meteen uit</h3>
-      <p>De stukken van gebroken atomen vallen zelf ook weer uit elkaar. Dat geeft warmte, en daar bestaat geen knop voor. Je kunt alleen blijven koelen. Dat heet <b>nawarmte</b>, en het is de reden dat een centrale zoveel reservepompen heeft.</p>
-      <p>In Fukushima stopten de reactoren in 2011 netjes na een aardbeving. Daarna sloeg een vloedgolf de noodstroom uit. De pompen vielen stil en drie kernen smolten.</p>
-      <p>Borssele heeft daarom vijf vaste noodgeneratoren, grote voorraden water in een bunker en acht putten met grondwater.</p>
+      <h3>Nawarmte</h3>
+      <p>De brokstukken van gespleten kernen zijn zelf radioactief en geven bij hun verval warmte af. Dat gaat door als de kettingreactie al gestopt is, en er is geen manier om het te versnellen of te stoppen. Je kunt alleen blijven koelen. Dit heet <b>nawarmte</b>, en het bepaalt een groot deel van het ontwerp van een centrale.</p>
+      <p>In Fukushima stopten de draaiende reactoren in 2011 zoals bedoeld na een aardbeving. Daarna schakelde een vloedgolf de noodstroom uit. De koeling viel weg en drie kernen smolten.</p>
+      <p>Borssele heeft vijf vaste noodgeneratoren, grote watervoorraden in een bunker en acht grondwaterputten. Het doel is dat één oorzaak nooit alle koeling tegelijk kan uitschakelen.</p>
     </div>
-    <figure class="foto"><img src="foto/gloed.jpg" width="960" height="1262" alt="Een reactorkern onder water geeft felblauw licht." loading="lazy"><figcaption>Zo ziet een draaiende kern er echt uit. Het blauwe licht ontstaat doordat deeltjes sneller door het water schieten dan het licht daar zelf gaat. Dit is een proefreactor in Idaho. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Advanced_Test_Reactor.jpg">Argonne National Laboratory</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
+    <figure class="foto"><img src="foto/gloed.jpg" width="960" height="1262" alt="Een reactorkern onder water geeft felblauw licht." loading="lazy"><figcaption>Een werkende kern onder water, in een testreactor in Idaho. Het blauwe licht heet tsjerenkovstraling. Het ontstaat doordat elektronen sneller door het water gaan dan licht dat in water doet. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Advanced_Test_Reactor.jpg">Argonne National Laboratory</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
   </div>
+  <details class="diep"><summary>Hoeveel water is genoeg? De nawarmte berekend</summary><div class="diep-in">
+    <p>Honderden soorten brokstukken vervallen elk met hun eigen halveringstijd. Opgeteld lijkt dat niet op één e-macht, maar op een langzame machtsfunctie:</p>
+    <div class="formule"><math display="block"><mrow><mrow><mfrac><mi>P</mi><msub><mi>P</mi><mn>0</mn></msub></mfrac><mo>=</mo><mn>0,066</mn><mo>[</mo><msup><mi>t</mi><mrow><mo>&#x2212;</mo><mn>0,2</mn></mrow></msup><mo>&#x2212;</mo><msup><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mrow><mo>&#x2212;</mo><mn>0,2</mn></mrow></msup><mo>]</mo></mrow></mrow></math><p>De benadering van Way en Wigner, hier met de coëfficiënt van Borst en Wheeler. t is de tijd na het stoppen en T de tijd dat de reactor heeft gedraaid, beide in seconden. Geldig van ongeveer 1 seconde tot 12 dagen.</p></div>
+    <div><label for="nat">Tijd na de noodstop <output id="o-nat" for="nat"></output></label><input type="range" id="nat" min="0" max="6" step="0.05" value="3.55"></div>
+    <svg id="nawarmte" class="tekening grafiek" role="img" aria-label="Nawarmte als deel van het vermogen, tegen de tijd na de noodstop, beide logaritmisch"></svg>
+    <p id="nat-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Reken je de warmte om naar water dat aan de kook blijft, dan volgt hoeveel er per uur bij moet: de verdampingswarmte is 2,26 megajoule per kilo. De formule wijkt op sommige momenten tientallen procenten af. Na een uur geeft ze ongeveer 1,1%, terwijl in de hoofdlijn de vaker genoemde 1,5% staat. Voor een vergunning gebruikt men de norm ANS-5.1, die per nuclide optelt.</p>
+  </div></details>
+  <details class="diep"><summary>Xenon: waarom herstarten soms niet lukt</summary><div class="diep-in">
+    <p>Eén brokstuk verstoort de reactie zelf. <b>Xenon-135</b> neemt langzame neutronen op met een trefoppervlak van 2,6 miljoen barn, tegen ongeveer 600 voor splijting van uranium-235. Het ontstaat vooral uit jodium-135, met uren vertraging.</p>
+    <div class="formule"><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>γ</mi><mi>I</mi></msub><mi>Σ</mi><mi>φ</mi><mo>&#x2212;</mo><msub><mi>λ</mi><mi>I</mi></msub><mi>I</mi></mrow></mrow></math><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><mi>X</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>γ</mi><mi>X</mi></msub><mi>Σ</mi><mi>φ</mi><mo>+</mo><msub><mi>λ</mi><mi>I</mi></msub><mi>I</mi><mo>&#x2212;</mo><msub><mi>λ</mi><mi>X</mi></msub><mi>X</mi><mo>&#x2212;</mo><mi>σ</mi><mi>φ</mi><mi>X</mi></mrow></mrow></math><p>I is jodium, X is xenon, φ de neutronenflux, γ de opbrengst per splijting. Alleen de laatste term verdwijnt meteen als de reactor stopt: xenon wordt dan niet meer weggebrand, terwijl het jodium het blijft aanvullen.</p></div>
+    <div><label for="xe">Vermogen voor de stop <output id="o-xe" for="xe"></output></label><input type="range" id="xe" min="10" max="100" step="5" value="100"></div>
+    <svg id="xenon" class="tekening grafiek" role="img" aria-label="Hoeveelheid xenon-135 in de eerste drie dagen na een noodstop, vergeleken met het evenwicht op vol vermogen"></svg>
+    <p id="xe-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Is de piek hoger dan de regelstaven kunnen compenseren, dan is de reactor een dag of langer niet te starten. In Tsjernobyl zakte het vermogen vóór de proef door tot 30 megawatt en bouwde xenon zich op. Om toch verder te kunnen, werden vrijwel alle regelstaven uit de kern getrokken. Dit model neemt een flux van 3 × 10¹³ per vierkante centimeter per seconde bij vol vermogen en rekent zonder verschillen binnen de kern.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom twee derde van de warmte verloren gaat</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mrow><mi>η</mi><mo>≤</mo><mn>1</mn><mo>&#x2212;</mo><mfrac><msub><mi>T</mi><mtext>koud</mtext></msub><msub><mi>T</mi><mtext>heet</mtext></msub></mfrac></mrow></mrow></math><p>De grens van Carnot, met temperaturen in kelvin. Stoom van 275 °C en zeewater van 10 °C geven hoogstens 1 − 283/548 = 48%.</p></div>
+    <p>Borssele haalt 485 van 1.366 megawatt, 35,5%. Een moderne gascentrale komt boven de 60%, doordat de verbrandingsgassen veel heter zijn. Een drukwaterreactor kan dat niet volgen: het water moet onder zijn kritische temperatuur van 374 °C blijven, en de omhulling van de splijtstof verdraagt niet veel meer. Omdat uranium maar een klein deel van de kosten is, weegt dat rendement minder zwaar dan bij gas.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="week-halte">
   <h2>Een week</h2>
-  <p class="lede">Zon en wind maken samen al ruim 40% van onze stroom. Waarom dan nog kernenergie? Kijk naar een week waarin het niet waait. Daarna naar een week waarin alles tegelijk levert.</p>
+  <p class="lede">Zon en wind leveren samen al ruim 40% van de Nederlandse stroom, maar niet op bestelling. Vergelijk een week waarin het niet waait met een week waarin alles tegelijk levert.</p>
   <div class="paneel">
-    <div class="keuzes" id="seizoen" role="group" aria-label="Kies een week"><button type="button" data-s="januari" aria-pressed="true">Grijze week in januari</button><button type="button" data-s="juni" aria-pressed="false">Zonnige week in juni</button></div>
+    <div class="keuzes" id="seizoen" role="group" aria-label="Kies een week"><button type="button" data-s="januari" aria-pressed="true">Windstille week in januari</button><button type="button" data-s="juni" aria-pressed="false">Zonnige week in juni</button></div>
     <svg id="week" class="tekening" style="height:330px;margin-top:14px" role="img" aria-label="Het stroomverbruik in een week, met daaronder wat kerncentrales, wind en zon leveren."></svg>
     <p class="sleutels"><span><i style="background:#ff7a1a"></i>kernenergie</span><span><i style="background:#5cc3c7"></i>wind</span><span><i style="background:#ffd23f"></i>zon</span><span><i style="background:repeating-linear-gradient(45deg,#6d7f9c 0 4px,#c6cfdd 4px 7px)"></i>ontbreekt</span><span><i style="background:var(--ti);height:5px"></i>wat we gebruiken, in gigawatt</span></p>
     <div class="twee" style="margin-top:16px;gap:8px 48px">
@@ -127,106 +169,162 @@
     <p id="week-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
   </div>
   <div class="twee">
-    <p>Een kerncentrale levert dag en nacht bijna evenveel. Dat helpt als de wind wegvalt. Op een zonnige middag zit diezelfde stroom juist in de weg. Hij kan wel zachter, maar dan verdient hij minder, terwijl de kosten gewoon doorlopen.</p>
-    <p>Meer windmolens helpen veel in een gewone week en weinig in een windstille. Daarvoor heb je iets anders nodig: opslag, stroom uit het buitenland, een centrale op gas of een kerncentrale. Hoeveel van elk is de echte vraag. <a href="../energie/">Wat je thuis met stroom over doet</a>, staat op een andere pagina.</p>
+    <p>Een kerncentrale levert dag en nacht bijna evenveel. Dat helpt als de wind wegvalt. Op een zonnige middag is er juist te veel. De centrale kan terugregelen, maar dan verdient hij minder terwijl de kosten bijna gelijk blijven.</p>
+    <p>Meer windmolens helpen veel in een gewone week en weinig in een windstille. Daarvoor is iets anders nodig: opslag, invoer, een gascentrale of een kerncentrale. De discussie gaat over de verhouding daartussen. <a href="../energie/">Wat je thuis met stroom over doet</a>, staat op een andere pagina.</p>
   </div>
-  <p class="bij">De week is nagemaakt. Zon en wind zijn ongeveer zo groot als wat er nu staat. Een grote centrale telt hier voor 1,5 gigawatt. Borssele leverde in 2025 zo'n 3% van de stroom die Nederland maakte.</p>
+  <p class="bij">De week is een rekenvoorbeeld, geen meting. Zon en wind zijn ongeveer zo groot als wat er nu staat. Een grote centrale telt hier voor 1,5 gigawatt. Borssele leverde in 2025 zo'n 3% van de stroom die Nederland maakte.</p>
+  <details class="diep"><summary>Het restant op volgorde: de belastingduurkromme</summary><div class="diep-in">
+    <p>Trek van elk uur de productie van de vraag af en zet de uren op volgorde van hoog naar laag. Dan zie je twee dingen die in de weekgrafiek door elkaar lopen: hoeveel <b>vermogen</b> er klaar moet staan (de hoogte links) en hoeveel <b>energie</b> dat levert (de oppervlakte).</p>
+    <svg id="duur-kromme" class="tekening grafiek" role="img" aria-label="Restvraag per uur, gesorteerd van hoog naar laag, voor de gekozen week"></svg>
+    <p id="kromme-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>De grafiek volgt de week en de schuiven hierboven. Meer wind en zon verkleinen vooral de oppervlakte. De piek links zakt nauwelijks, want windstilte treft alle molens in de regio tegelijk. Een centrale verlaagt de hele kromme met zijn volle vermogen, ook op uren dat er al te veel is.</p>
+    <p>Daarom zegt een vergelijking op prijs per kilowattuur niet alles. De waarde van zonnestroom daalt naarmate er meer van is, omdat alles op dezelfde uren komt (Hirth, 2013). Sepulveda en collega’s rekenden bijna duizend scenario’s door: regelbare CO₂-arme bronnen, zoals kernenergie, gas met CO₂-opslag of biomassa, maken een volledig CO₂-vrij net daar 10 tot 62% goedkoper. Dat is geen pleidooi voor één techniek, en de uitkomst hangt sterk af van de aangenomen bouwkosten.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="bouwen">
   <h2>Vijftien jaar</h2>
-  <p class="lede">Zo lang moet er ruimte zijn voor de bouw van nieuwe centrales in Nederland: 10 tot 15 jaar. Al die tijd geef je miljarden uit en verdien je niets. Wat kost de stroom dan?</p>
+  <p class="lede">Voor de bouw van nieuwe centrales in Nederland rekent men op 10 tot 15 jaar. In die tijd gaan er miljarden uit en komt er niets binnen. Dat bepaalt de prijs van de stroom meer dan het uranium.</p>
   <div class="paneel twee">
     <div>
       <label for="kosten">De bouw kost <output id="o-kosten" for="kosten"></output></label><input type="range" id="kosten" min="4" max="24" step="0.5" value="12.5">
-      <label for="duur">De bouw duurt <output id="o-duur" for="duur"></output></label><input type="range" id="duur" min="5" max="20" step="1" value="10">
       <label for="rente">Rente op de lening <output id="o-rente" for="rente"></output></label><input type="range" id="rente" min="0" max="10" step="0.5" value="4">
-      <label for="uren">Daarna draait hij <output id="o-uren" for="uren"></output></label><input type="range" id="uren" min="40" max="95" step="5" value="90">
+      <p class="bij">Bouwtijd en draaiuren pas je aan in de verdieping hieronder.</p>
     </div>
     <div>
       <p class="prijs-groot" id="prijs"></p>
       <div class="prijsbalk" style="margin-top:14px" aria-hidden="true"><i id="i-bouw" class="p-bouw"></i><i id="i-rente" class="p-rente"></i><i id="i-draai" class="p-draai"></i></div>
       <p class="sleutels"><span><i class="p-bouw"></i>bouw <b id="t-bouw"></b></span><span><i class="p-rente"></i>rente <b id="t-rente"></b></span><span><i class="p-draai"></i>draaien <b id="t-draai"></b></span></p>
       <p id="prijs-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
-      <p class="bij">Een eenvoudige som voor één centrale van 1,5 gigawatt die 60 jaar draait. De 12,5 miljard is de helft van het midden van de Nederlandse schatting. De 3 cent voor het draaien is een aanname. Netkosten en belasting tellen niet mee.</p>
+      <p class="bij">Een vereenvoudigde berekening voor één centrale van 1,5 gigawatt die 60 jaar draait. De 12,5 miljard is de helft van het midden van de Nederlandse schatting. De 3 cent voor het draaien is een aanname. Netkosten en belasting tellen niet mee.</p>
     </div>
   </div>
   <div class="twee">
     <div>
-      <h3>De rente is de verborgen hoofdrol</h3>
-      <p>Schuif de rente van 4 naar 8 procent en laat de rest staan. Dezelfde centrale, dezelfde stroom, en toch een heel andere prijs. Daarom gaat de discussie zo vaak over de vraag wie de lening geeft. Leent de staat, dan is de rente lager. Maar dan draagt iedereen het risico als het misgaat.</p>
-      <p>Bij uitstel loopt de rente door terwijl er nog niets verdiend wordt. Ook dat zie je als je de bouw langer laat duren.</p>
+      <h3>De rente weegt zwaarder dan het beton</h3>
+      <p>Schuif de rente van 4 naar 8 procent en laat de bouwkosten staan. De centrale is dezelfde, de prijs per kilowattuur niet. Daarom gaat de politieke discussie zo vaak over de vraag wie het geld leent. Leent de staat, dan is de rente lager, maar dan ligt het risico bij de belastingbetaler.</p>
+      <p>Uitstel werkt op dezelfde manier door: de rente loopt, terwijl er nog geen stroom wordt verkocht.</p>
     </div>
     <div>
-      <h3>Beloofd en geworden</h3>
+      <h3>Begroot en uitgekomen</h3>
       <dl class="beloofd">
-        <div><dt>Flamanville, Frankrijk: 12 jaar later klaar</dt><dd><span style="display:block">beloofd</span><span><i style="width:8%"></i>3,3 mld euro</span><span style="display:block">geworden</span><span class="later"><i style="width:57%"></i>23,7 mld euro</span></dd></div>
-        <div><dt>Hinkley Point, Engeland: van 2025 naar 2030</dt><dd><span style="display:block">beloofd</span><span><i style="width:31%"></i>18 mld pond</span><span style="display:block">verwacht</span><span class="later"><i style="width:60%"></i>35 mld pond</span></dd></div>
+        <div><dt>Flamanville, Frankrijk: 12 jaar later klaar</dt><dd><span style="display:block">begroot</span><span><i style="width:8%"></i>3,3 mld euro</span><span style="display:block">uitgekomen</span><span class="later"><i style="width:57%"></i>23,7 mld euro</span></dd></div>
+        <div><dt>Hinkley Point, Engeland: van 2025 naar 2030</dt><dd><span style="display:block">begroot</span><span><i style="width:31%"></i>18 mld pond</span><span style="display:block">verwacht</span><span class="later"><i style="width:60%"></i>35 mld pond</span></dd></div>
       </dl>
-      <p class="bij">Flamanville is één reactor. De 23,7 miljard is in euro's van 2023 en met rente, dus de twee bedragen zijn niet helemaal eerlijk te vergelijken. Hinkley Point krijgt twee reactoren, en beide bedragen zijn in ponden van 2015.</p>
+      <p class="bij">Flamanville is één reactor. De 23,7 miljard is in euro's van 2023 en met rente, dus de twee bedragen zijn niet zuiver te vergelijken. Hinkley Point krijgt twee reactoren, en beide bedragen zijn in ponden van 2015.</p>
     </div>
   </div>
+  <details class="diep"><summary>De kostprijs uitgerekend</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mrow><mi>K</mi><mo>=</mo><mi>C</mi><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mi>T</mi></msup><mo>&#x2212;</mo><mn>1</mn></mrow><mrow><mi>r</mi><mi>T</mi></mrow></mfrac></mrow></mrow></math><math display="block"><mrow><mrow><mtext>LCOE</mtext><mo>=</mo><mfrac><mn>1</mn><mi>E</mi></mfrac><mfrac><mrow><mi>r</mi><mi>K</mi></mrow><mrow><mn>1</mn><mo>&#x2212;</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mo>&#x2212;</mo><mi>N</mi></mrow></msup></mrow></mfrac><mo>+</mo><mi>v</mi></mrow></mrow></math><p>C is de bouwsom, gelijk verdeeld over T bouwjaren. K is de schuld bij oplevering, met de rente r tijdens de bouw erbij. Die wordt in N = 60 jaar afgelost, verdeeld over de jaarproductie E. v zijn de kosten van het draaien. LCOE staat voor <i lang="en">levelised cost of electricity</i>.</p></div>
+    <div><label for="duur">Bouwtijd <output id="o-duur" for="duur"></output></label><input type="range" id="duur" min="5" max="20" step="1" value="10"></div>
+    <div><label for="uren">Productiefactor <output id="o-uren" for="uren"></output></label><input type="range" id="uren" min="40" max="95" step="5" value="90"></div>
+    <p id="lcoe-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Met deze twee schuiven verandert ook de prijs hierboven. De productiefactor is het deel van de tijd dat de centrale op vol vermogen draait. Omdat bijna alle kosten vastliggen, verdubbelt het kapitaaldeel per kilowattuur als de draaiuren halveren. Dat is het knelpunt als een centrale vaak voor zon en wind moet wijken.</p>
+    <p>Lees r als reële rente, dus na aftrek van inflatie. De maat laat ook zien waarom de laatste decennia weinig meetellen: bij 8% is een euro over 40 jaar nu nog 5 cent waard. De LCOE bevat geen netkosten, geen reservevermogen en geen waarde van leveren op het juiste moment.</p>
+  </div></details>
+  <details class="diep"><summary>Leert de sector van herhaling?</summary><div class="diep-in">
+    <p>Bij zonnepanelen daalt de prijs met elke verdubbeling van de productie. Voor kerncentrales vond Grubler in Frankrijk het omgekeerde: tijdens een van de meest gestroomlijnde bouwprogramma’s ooit stegen de reële kosten per kilowatt. Hij noemde dat <i lang="en">negative learning by doing</i>.</p>
+    <p>Lovering en collega’s betwistten in 2016 dat dit een eigenschap van de techniek is. In hun gegevens over 349 reactoren in zeven landen stegen de kosten in veel landen veel minder dan in de VS, en in sommige daalden ze. Critici reageerden dat <i lang="en">overnight costs</i>, dus zonder rente en vertraging, juist het probleem buiten beeld laten.</p>
+    <p>Onderzoekers van MIT keken naar vijftig jaar bouw in de VS. Ook een volgende centrale naar hetzelfde ontwerp viel er duurder uit dan de eerste. Strengere veiligheidsregels verklaren daarvan maar een deel. Indirecte kosten, zoals ontwerpwerk en toezicht tijdens de bouw, wogen zwaar.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="gevaar">
   <h2>Zestig jaar</h2>
-  <p class="lede">Zo lang draait een nieuwe centrale ongeveer. En zo lang maken we wereldwijd al op grote schaal kernstroom. Lang genoeg om te tellen wat er misging.</p>
+  <p class="lede">Zo lang gaat een nieuwe centrale ongeveer mee. Zo lang wekt de wereld ook al op grote schaal kernstroom op, en dat is lang genoeg om de schade te vergelijken met die van andere bronnen.</p>
   <div class="twee">
     <div class="paneel">
-      <h3>Wat kost de meeste levens?</h3>
-      <p>Klik van gevaarlijkst naar veiligst. Het gaat om doden door ongelukken en vuile lucht, bij evenveel stroom. Pas als je alles hebt gehad, zie je de cijfers.</p>
+      <h3>Doden per hoeveelheid stroom</h3>
+      <p>Geteld zijn ongelukken en luchtvervuiling, per terawattuur. Dat is de jaarstroom van ongeveer 400.000 huishoudens.</p>
       <div class="rang" id="rang" style="margin-top:14px"></div>
-      <p id="rang-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
-      <div id="schatting" hidden>
-        <p>Over het aantal doden door Tsjernobyl zijn onderzoekers het niet eens. Kies een andere schatting en kijk wat er verandert.</p>
-        <div class="keuzes" id="tsj" role="group" aria-label="Doden door Tsjernobyl" style="margin:10px 0"><button type="button" data-n="433" aria-pressed="true">433</button><button type="button" data-n="4000" aria-pressed="false">4.000</button><button type="button" data-n="16000" aria-pressed="false">16.000</button></div>
-        <p class="bij">Doden per terawattuur, de jaarstroom van ongeveer 400.000 huishoudens. 433 komt van Our World in Data, 4.000 van de WHO in 2005 en 16.000 uit een berekening van het IARC voor heel Europa tot 2065.</p>
-        <p style="margin-top:12px"><button type="button" id="opnieuw">Nog een keer</button></p>
-      </div>
+      <p style="margin-top:18px">Over het aantal doden door Tsjernobyl lopen de schattingen uiteen. Kies met welke je rekent.</p>
+      <div class="keuzes" id="tsj" role="group" aria-label="Doden door Tsjernobyl" style="margin:10px 0"><button type="button" data-n="433" aria-pressed="true">433</button><button type="button" data-n="4000" aria-pressed="false">4.000</button><button type="button" data-n="16000" aria-pressed="false">16.000</button></div>
+      <p id="rang-tekst" class="uitkomst" aria-live="polite"></p>
+      <p class="bij">433 komt van Our World in Data, 4.000 van de WHO (2005) en 16.000 van het IARC, voor heel Europa tot 2065.</p>
     </div>
     <div>
-      <figure class="foto"><img src="foto/tsjernobyl.jpg" width="960" height="1475" alt="De verwoeste reactor van Tsjernobyl van boven, kort na de ramp." loading="lazy"><figcaption>Reactor 4 van Tsjernobyl na de ontploffing in 1986. Beeld: <a href="https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg">IAEA Imagebank</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
+      <figure class="foto"><img src="foto/tsjernobyl.jpg" width="960" height="1475" alt="De verwoeste reactor van Tsjernobyl van boven, kort na de ramp." loading="lazy"><figcaption>Reactor 4 van Tsjernobyl na de explosie in 1986. Beeld: <a href="https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg">IAEA Imagebank</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
     </div>
   </div>
   <div class="rampen" style="margin-top:32px">
     <div><h3>Tsjernobyl, 1986</h3>
-      <p>Tijdens een proef sloeg de reactor op hol en ontplofte hij door stoom. Er stond geen stevig gebouw omheen. Kort erna stierven 30 mensen. Later kregen duizenden mensen die toen kind waren schildklierkanker. Daarvan waren er tot 2005 15 overleden.</p></div>
+      <p>Tijdens een proef liep het vermogen in seconden op en vernielde een stoomexplosie de reactor. Een stevig omhulsel ontbrak. In de eerste maanden stierven 30 mensen. Later kregen duizenden mensen die toen kind waren schildklierkanker. Van hen waren er tot 2005 15 overleden.</p></div>
     <div><h3>Fukushima, 2011</h3>
-      <p>Eén dode door straling is officieel erkend. Maar door de haastige evacuatie stierven ruim 2.300 mensen, vooral door stress en doordat zorg wegviel. Weghalen kan dus ook levens kosten. Dat is sindsdien een belangrijke les.</p></div>
+      <p>Eén sterfgeval door straling is officieel erkend. Door de overhaaste evacuatie stierven ruim 2.300 mensen, vooral doordat zorg wegviel en door stress. De maatregel tegen het gevaar kostte hier dus meer levens dan de straling zelf.</p></div>
   </div>
+  <details class="diep"><summary>Wat er in Tsjernobyl natuurkundig gebeurde</summary><div class="diep-in">
+    <p>De RBMK-reactor gebruikt grafiet als moderator en water als koelmiddel. Verdwijnt het water, dan blijft de moderatie bestaan en valt alleen de opname van neutronen door het water weg. De <b>dampbelcoëfficiënt</b> is daardoor positief: meer stoom geeft meer reactie. Bij sterk verbruikte splijtstof kon dat oplopen tot ongeveer 5β, ver voorbij de grens van promptkritisch.</p>
+    <p>De proef had bij 700 megawatt warmte moeten beginnen, maar begon bij 200. Bij dat lage vermogen was de kern instabiel, vergiftigd met xenon, en bijna zonder regelstaven. Toen de noodstop werd ingedrukt, duwden de grafieten punten van de staven eerst water weg onder in de kern. Zo voegde de noodstop kort reactiviteit toe in plaats van weg te nemen. Volledig invoegen duurde 18 seconden.</p>
+    <p>Het eerste internationale rapport (INSAG-1, 1986) legde de nadruk op fouten van de bedieners. Het herziene rapport INSAG-7 uit 1992 legt meer gewicht bij het ontwerp, en bij het feit dat bekende gebreken niet aan de bedieners waren verteld. Over de precieze volgorde van de laatste seconden bestaan nog verschillende reconstructies.</p>
+  </div></details>
+  <details class="diep"><summary>Hoe groot is de kans op een kernsmelting?</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mrow><mi>P</mi><mo>=</mo><mn>1</mn><mo>&#x2212;</mo><msup><mi>e</mi><mrow><mo>&#x2212;</mo><mi>f</mi><mi>N</mi><mi>t</mi></mrow></msup></mrow></mrow></math><p>De kans op minstens één kernsmelting bij N reactoren in t jaar, als f de kans per reactor per jaar is en gebeurtenissen onafhankelijk zijn. Hier: 440 reactoren, 30 jaar.</p></div>
+    <div><label for="cdf">Kans per reactor per jaar <output id="o-cdf" for="cdf"></output></label><input type="range" id="cdf" min="-7" max="-3" step="0.1" value="-4"></div>
+    <p id="cdf-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Ontwerpberekeningen komen voor de beste huidige centrales uit rond 1 op een miljoen per jaar, en de Amerikaanse eis is hoogstens 1 op 10.000. De praktijk is minder gunstig: vijf gesmolten kernen in elektriciteitscentrales (Three Mile Island, Tsjernobyl en drie in Fukushima) op ruim 20.000 reactorjaren is ongeveer 1 op 4.000.</p>
+    <p>Dat verschil is moeilijk te duiden. Vijf gebeurtenissen zijn weinig statistiek, de oudste betreffen ontwerpen die niet meer gebouwd worden, en drie ervan hadden één oorzaak. Dat laatste laat meteen de zwakke plek van de formule zien: de aanname van onafhankelijkheid. Wheatley, Sovacool en Sornette pasten een verdeling met een zware staart op 174 incidenten en schatten 50% kans op een ongeluk zo duur als Fukushima binnen 50 jaar. Hun gegevensset en maatstaf zijn omstreden.</p>
+  </div></details>
   <div class="paneel" style="margin-top:32px">
     <h3>Hoeveel straling is veel?</h3>
-    <p>Straling is overal. Elk vierkant hieronder is zo groot als de dosis. Klik ze aan.</p>
+    <p>Iedereen krijgt straling uit de bodem, de ruimte en medisch onderzoek. De oppervlakte van elk vierkant is de dosis. Klik op een vierkant voor uitleg.</p>
     <svg id="dosis" class="tekening" style="margin-top:14px" role="group" aria-label="Zes stralingsdoses als vierkanten, van een longfoto tot een evacuatie bij Tsjernobyl"></svg>
     <p id="dosis-tekst" style="margin-top:14px;min-height:3.2em" aria-live="polite"></p>
     <p class="bij">In millisievert. Het RIVM rekent met ongeveer 0,005% extra kans op kanker per millisievert.</p>
   </div>
+  <details class="diep"><summary>Van becquerel naar sievert</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mrow><mi>E</mi><mo>=</mo><munder><mo>∑</mo><mi>T</mi></munder><msub><mi>w</mi><mi>T</mi></msub><munder><mo>∑</mo><mi>R</mi></munder><msub><mi>w</mi><mi>R</mi></msub><msub><mi>D</mi><mrow><mi>T</mi><mo>,</mo><mi>R</mi></mrow></msub></mrow></mrow></math><p>D is de geabsorbeerde energie in weefsel T, in gray (joule per kilo). De factor w<sub>R</sub> weegt het soort straling: 1 voor gamma- en bètastraling, 20 voor alfadeeltjes. De factor w<sub>T</sub> weegt de gevoeligheid van het orgaan. De uitkomst E is de effectieve dosis in sievert.</p></div>
+    <p>De <b>becquerel</b> telt alleen vervallende kernen per seconde en zegt dus niets over schade. De <b>sievert</b> is geen meetwaarde, maar een maat voor gemiddeld risico, bedoeld voor bescherming. Voor de kans van één persoon is hij te grof. Boven ongeveer 100 millisievert in korte tijd is een verhoogd kankerrisico goed gemeten. Boven ongeveer 1.000 komt daar acute stralingsziekte bij.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom niemand de doden van Tsjernobyl kan tellen</summary><div class="diep-in">
+    <p>Het gangbare model neemt aan dat het risico recht evenredig is met de dosis, zonder drempel: <i lang="en">linear no-threshold</i>, LNT.</p>
+    <div class="formule"><math display="block"><mrow><mrow><mi>Δ</mi><mo>=</mo><mi>r</mi><mi>d</mi><mi>N</mi><mspace width="2em"/><mi>s</mi><mo>=</mo><msqrt><mrow><mi>N</mi><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>&#x2212;</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow></mrow></math><p>Δ is het verwachte aantal extra sterfgevallen bij N mensen met dosis d, met r = 0,005% per millisievert. s is de toevallige spreiding in het gewone aantal kankerdoden, met p = 25%.</p></div>
+    <div><label for="ldosis">Dosis per persoon <output id="o-ldosis" for="ldosis"></output></label><input type="range" id="ldosis" min="-1" max="2" step="0.05" value="-0.3"></div>
+    <div><label for="mensen">Aantal mensen <output id="o-mensen" for="mensen"></output></label><input type="range" id="mensen" min="3" max="9" step="0.05" value="8.75"></div>
+    <p id="lnt-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>De beginstand is Europa na Tsjernobyl: 570 miljoen mensen met gemiddeld 0,5 millisievert. Deze eenvoudige berekening komt uit bij de 16.000 van het IARC, dat een onzekerheidsinterval van 6.700 tot 38.000 geeft. Het gaat om ongeveer 0,01% van alle kankersterfte in die periode. Ook boven de toevalsgrens blijft zo’n effect onmeetbaar, omdat verschillen in roken en diagnostiek veel groter zijn.</p>
+    <p>Is LNT juist? De INWORKS-studie volgde 309.932 werknemers in de kernsector, met gemiddeld 17,7 milligray. De sterfte aan solide tumoren steeg met 52% per gray (90%-interval 27 tot 77%). Alleen kijkend naar doses onder 100 milligray was het 112%, met een breed interval van 45 tot 180%. Een drempel volgt daar niet uit. Tegenstanders wijzen op DNA-herstel en op mogelijke verstoring door roken. Stralingsbescherming houdt LNT aan als voorzichtige werkhypothese.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="afval">
   <h2>Honderdduizend jaar</h2>
-  <p class="lede">Het pilletje is op. Nu begint het langste stuk van de reis. Schuif vooruit, en kijk meteen net zo ver terug. Dan voel je pas hoe lang het duurt.</p>
+  <p class="lede">Het tablet is op en gaat uit de reactor. Verplaats de tijd vooruit, en vergelijk die met evenveel jaren terug.</p>
   <figure class="plaat"><svg id="diep" class="tekening" role="img" aria-label="Links het afval, eerst in een gebouw van COVRA en later diep in de klei. Rechts een beeld van net zo lang geleden. De tekst staat eronder."></svg></figure>
-  <label for="jaren" style="margin-top:14px">Spring vooruit: <output id="o-jaren" for="jaren"></output></label>
+  <label for="jaren" style="margin-top:14px">Tijd na gebruik: <output id="o-jaren" for="jaren"></output></label>
   <input type="range" id="jaren" min="0" max="7" step="1" value="0">
   <div class="twee toen" style="margin-top:14px" aria-live="polite"><p id="straks" style="font-weight:600"></p><p id="toen"></p></div>
   <div class="twee">
     <div>
       <h3>Hoeveel is het?</h3>
-      <p>Van het gevaarlijkste afval lag er eind 2020 ongeveer 110 kubieke meter in Nederland. Dat past in een flinke woonkamer. Daarnaast is er zo'n 12.000 kubieke meter minder gevaarlijk afval, ook uit ziekenhuizen en laboratoria. Dat is bijna vijf olympische zwembaden.</p>
-      <p>De pilletjes uit Borssele gaan eerst naar Frankrijk. Daar halen ze eruit wat opnieuw gebruikt kan worden. De rest smelten ze samen met glas tot blokken, en die komen terug naar Zeeland.</p>
+      <p>Van het gevaarlijkste afval lag er eind 2020 ongeveer 110 kubieke meter in Nederland. Dat is een kubus van nog geen vijf meter. Daarnaast is er zo'n 12.000 kubieke meter laag- en middelradioactief afval, ook uit ziekenhuizen en laboratoria.</p>
+      <p>De splijtstof uit Borssele gaat eerst naar Frankrijk. Daar worden uranium en plutonium eruit gehaald voor hergebruik. Wat overblijft wordt in glas gesmolten en komt terug naar Zeeland. Zonder dat plutonium neemt het gevaar van het afval veel sneller af: over duizenden in plaats van honderdduizend jaar.</p>
     </div>
     <div>
       <h3>Waar moet het heen?</h3>
-      <p>Diep in een laag klei of zout, is het idee. Waar precies weet nog niemand. Het kabinet wil dat rond 2050 besluiten. Rond 2130 moet de berging in gebruik zijn. De kosten worden geschat op 11,1 miljard euro.</p>
+      <p>Het plan is berging diep in een laag klei of zout. Een plek is nog niet gekozen; het kabinet wil dat rond 2050 besluiten. Rond 2130 moet de berging in gebruik zijn. De kosten worden geschat op 11,1 miljard euro.</p>
       <p>Finland is het verst. Daar kreeg de opslag Onkalo in oktober 2026 een vergunning. Eind oktober lag er nog geen afval in: eerst volgen de laatste tests.</p>
     </div>
   </div>
+  <details class="diep"><summary>Hoe lang is het gevaarlijk? De radiotoxiciteit berekend</summary><div class="diep-in">
+    <p><b>Radiotoxiciteit</b> is de dosis die zou volgen als iemand het afval binnenkreeg. Je telt per nuclide het aantal kernen N op, maal de vervalconstante λ, maal de dosis per becquerel e. Nieuwe nucliden die door verval ontstaan, tellen mee.</p>
+    <div class="formule"><math display="block"><mrow><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>e</mi><mi>i</mi></msub><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math><p>Als maat geldt meestal het natuurlijke uranium, met al zijn vervalproducten, dat nodig was om de splijtstof te maken.</p></div>
+    <div class="keuzes" id="toxkeus" role="group" aria-label="Wat gaat er de berging in?"><button type="button" data-v="direct" aria-pressed="true">Hele splijtstof</button><button type="button" data-v="glas" aria-pressed="false">Zonder uranium en plutonium</button><button type="button" data-v="splijt" aria-pressed="false">Alleen brokstukken</button></div>
+    <div><label for="toxt">Tijd na het begin <output id="o-toxt" for="toxt"></output></label><input type="range" id="toxt" min="0" max="6" step="0.05" value="3"></div>
+    <svg id="tox" class="tekening grafiek" role="img" aria-label="Radiotoxiciteit vergeleken met het oorspronkelijke uranium, tegen de tijd, beide logaritmisch"></svg><p class="sleutels"><span><i style="background:#e2570a"></i>totaal</span><span><i style="background:#8a4fe0"></i>plutonium</span><span><i style="background:#c92a1b"></i>americium en curium</span><span><i style="background:#2aa7e8"></i>cesium en strontium</span></p>
+    <p id="tox-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Het model volgt zestien nucliden en hun vervalketens, vanaf 15 jaar na gebruik bij 40 megawattdag per kilo. Het komt voor hele splijtstof uit op ruim 130.000 jaar, voor afval na opwerking op enkele duizenden jaren en voor alleen brokstukken op bijna 300 jaar. Gepubliceerde tijden lopen uiteen, omdat de keuze van de maat zwaar telt. Voor hele splijtstof noemen bronnen honderdduizend tot een miljoen jaar, voor afval na opwerking 1.000 tot 10.000 jaar en voor alleen brokstukken enkele honderden jaren. De laatste optie vraagt dat ook americium en curium worden afgescheiden en gespleten. Dat heet <b>transmutatie</b> en bestaat nog niet op industriële schaal.</p>
+    <p>Radiotoxiciteit is geen risico. Plutonium is zeer giftig als je het binnenkrijgt, maar lost nauwelijks op en komt dus slecht door de bodem. In veiligheidsstudies bepalen juist beweeglijke stoffen als jodium-129 de dosis.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom klei? Diffusie als barrière</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mrow><mi>t</mi><mo>≈</mo><mfrac><mrow><mi>R</mi><mtext> </mtext><msup><mi>L</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>D</mi></mrow></mfrac></mrow></mrow></math><p>De tijd om door diffusie een afstand L af te leggen. D is de diffusiecoëfficiënt in het poriewater, R de vertraging doordat een stof aan kleideeltjes bindt.</p></div>
+    <p>Klei laat vrijwel geen water stromen. Stoffen verplaatsen zich er alleen door de willekeurige beweging van moleculen. Voor jodide is in Boomse klei D ≈ 1,4 × 10⁻¹⁰ m² per seconde gemeten. Met R = 1 en 50 meter klei geeft dat bijna 300.000 jaar. Voor actiniden als plutonium en americium ligt R tussen 15.000 en 150.000, en dan duurt het miljarden jaren. De tijd groeit met het kwadraat van de dikte. Dat maakt een dikke, gelijkmatige laag zo waardevol.</p>
+    <p>COVRA berekent dat stoffen die uiteindelijk boven komen minder dan 1% toevoegen aan de natuurlijke achtergrondstraling van 1,6 millisievert per jaar. Zulke berekeningen steunen op modellen die niemand over die termijn kan toetsen. Daarom kijkt men ook naar de natuur. In Oklo, in Gabon, draaide twee miljard jaar geleden een natuurlijke kernreactor, toen uranium nog 3% uranium-235 bevatte. Uit de xenonresten leidden Meshik en collega’s af dat hij een half uur aanstond en dan 2,5 uur uit, telkens als het grondwater was weggekookt.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="nu">
   <h2>En nu, in Nederland</h2>
-  <p class="lede">Op 11 december 2026 koos het kabinet Terneuzen als plek voor twee grote kerncentrales. Er is nog geen vergunning, geen bouwer en geen sluitende rekening.</p>
+  <p class="lede">Op 11 december 2026 koos het kabinet Terneuzen als plek voor twee grote kerncentrales. Er is nog geen vergunning, geen bouwer en geen sluitende financiering.</p>
   <div class="twee">
     <ul class="jaren">
       <li><b>1973</b><span>Borssele gaat aan. Het is nu de enige kerncentrale in Nederland die stroom levert.</span></li>
@@ -239,28 +337,37 @@
     <figure class="foto"><img src="foto/borssele.jpg" width="960" height="634" alt="De kerncentrale van Borssele met haar witte koepel." loading="lazy"><figcaption>Kerncentrale Borssele in 1986. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Kerncentrale_Borssele_(exterieur),_Bestanddeelnr_933-7536.jpg">Rob Croes / Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind.</figcaption></figure>
   </div>
   <div class="paneel" style="margin-top:32px">
-    <h3>Wat weegt voor jou het zwaarst?</h3>
-    <p>Voor en tegen hebben allebei goede redenen. Kies wat jij het belangrijkst vindt en lees de sterkste van elke kant.</p>
+    <h3>De afweging per criterium</h3>
+    <p>Het antwoord hangt af van wat je het zwaarst laat wegen. Per criterium staat hier het sterkste argument van beide kanten.</p>
     <div class="keuzes" id="weeg" role="group" aria-label="Kies wat het zwaarst weegt" style="margin-top:14px"><button type="button" data-w="klimaat" aria-pressed="true">Het klimaat</button><button type="button" data-w="geld" aria-pressed="false">Het geld</button><button type="button" data-w="zekerheid" aria-pressed="false">Altijd stroom</button><button type="button" data-w="veiligheid" aria-pressed="false">Veiligheid</button><button type="button" data-w="later" aria-pressed="false">Mensen na ons</button></div>
-    <div class="weging" aria-live="polite"><div><h3>Daarom wel</h3><p id="voor"></p></div><div><h3>Daarom niet</h3><p id="tegen"></p></div></div>
+    <div class="weging" aria-live="polite"><div><h3>Voor</h3><p id="voor"></p></div><div><h3>Tegen</h3><p id="tegen"></p></div></div>
   </div>
-  <figure class="foto" style="margin-top:32px"><img src="foto/blokkade.jpg" width="960" height="637" alt="Mensen zitten in het gras en op de weg voor de kerncentrale van Borssele. Er hangen spandoeken aan het hek." loading="lazy"><figcaption>De discussie is niet nieuw: een blokkade bij Borssele in april 1987. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Blokkade_kerncentrale_Borssele,_Bestanddeelnr_933-9618.jpg">Rob Bogaerts / Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind en bijgesneden.</figcaption></figure>
+  <figure class="foto" style="margin-top:32px"><img src="foto/blokkade.jpg" width="960" height="637" alt="Mensen zitten in het gras en op de weg voor de kerncentrale van Borssele. Er hangen spandoeken aan het hek." loading="lazy"><figcaption>Het debat is oud: een blokkade bij Borssele in april 1987. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Blokkade_kerncentrale_Borssele,_Bestanddeelnr_933-9618.jpg">Rob Bogaerts / Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind en bijgesneden.</figcaption></figure>
+  <details class="diep"><summary>Vakliteratuur om verder te lezen</summary><div class="diep-in">
+    <ul class="literatuur"><li><a href="https://arxiv.org/pdf/1202.5461">Die kontrollierte Kettenreaktion</a>. Een open afleiding van de reactorkinetiek met nakomende neutronen, in het Duits. Hieruit komen de zes groepen van Keepin.</li><li><a href="https://pub.iaea.org/MTCD/publications/PDF/Pub913e_web.pdf">INSAG-7: The Chernobyl Accident (IAEA, 1992)</a>. Laat zien hoe de verklaring van een ramp verschoof van bedieningsfout naar ontwerp en veiligheidscultuur.</li><li><a href="https://www.bmj.com/content/382/bmj-2022-074520.full.pdf">INWORKS: Cancer mortality after low dose exposure (BMJ, 2023)</a>. De grootste directe meting van kankerrisico bij lage dosis. Lees vooral de gevoeligheidsanalyses.</li><li><a href="https://www.iarc.who.int/wp-content/uploads/2018/07/IARCBriefingChernobyl.pdf">Cardis e.a.: The cancer burden in Europe from Chernobyl (IARC, 2006)</a>. Een voorbeeld van een schatting die je niet kunt natellen, met eerlijke onzekerheidsmarges.</li><li><a href="https://arxiv.org/abs/1504.02380v1">Wheatley, Sovacool en Sornette: Of Disasters and Dragon Kings (2015)</a>. Ongeluksstatistiek met zware staarten, als tegenwicht voor ontwerpberekeningen.</li><li><a href="https://econpapers.repec.org/RePEc:eee:enepol:v:38:y:2010:i:9:p:5174-5188">Grubler: The costs of the French nuclear scale-up (Energy Policy, 2010)</a>. Het bekendste argument dat ervaring kerncentrales niet goedkoper maakt.</li><li><a href="https://econpapers.repec.org/RePEc:eee:enepol:v:91:y:2016:i:c:p:371-382">Lovering, Yip en Nordhaus: Historical construction costs (Energy Policy, 2016)</a>. Het antwoord daarop, met gegevens uit zeven landen. Lees ze samen.</li><li><a href="https://collaborate.princeton.edu/en/publications/the-role-of-firm-low-carbon-electricity-resources-in-deep-decarbo/">Sepulveda e.a.: The role of firm low-carbon electricity resources (Joule, 2018)</a>. Waarom de waarde van een centrale van de rest van het stroomnet afhangt.</li><li><a href="https://presolar.physics.wustl.edu/Laboratory_for_Space_Sciences/Publications_2004_files/Meshik-PRL-04.pdf">Meshik e.a.: Record of cycling operation of the natural reactor in Oklo (PRL, 2004)</a>. Vijf bladzijden, en een fraai staaltje redeneren vanuit een mineraal van enkele millimeters.</li></ul>
+  </div></details>
 </section>
 
 <footer>
   <p>Geschreven op 24 december 2026, met de cijfers en plannen van dat moment.</p>
   <p><b>Nederland:</b> <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/11/kabinet-kiest-terneuzen-als-locatie-voor-nieuwe-kerncentrales">keuze voor Terneuzen</a> en <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/09/23/nederlandse-staat-neemt-aandelen-kerncentrale-borssele-over">aandelen Borssele</a> (Rijksoverheid), <a href="https://www.eerstekamer.nl/wetsvoorstel/36847_bedrijfsduurverlenging">de wet over Borssele</a> (Eerste Kamer), <a href="https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2025Z09636&amp;did=2025D22012">kosten en planning</a> (Kamerbrief, mei 2025), <a href="https://www.rvo.nl/sites/default/files/2026-02/Vastgestelde-NRD-30-januari-2026-Nieuwbouw-Kerncentrales.pdf">bouwtijd en vermogen</a> (RVO), <a href="https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau">stroomproductie in 2025</a> en <a href="https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2026/de-energierekening-januari-2026?onepage=true">verbruik per huishouden</a> (CBS).</p>
-  <p><b>Techniek:</b> <a href="https://epz.nl/app/uploads/2024/07/20240423_Blik-in-de-bol-mei-2024-def.pdf">de binnenkant van Borssele</a> (EPZ), <a href="https://world-nuclear.org/nuclear-reactor-database/details/BORSSELE">vermogen en productie</a> (World Nuclear Association, van de kernindustrie), <a href="https://www.nei.org/fundamentals/nuclear-fuel">wat er in een pilletje zit</a> (NEI, ook van de kernindustrie), <a href="https://whatisnuclear.com/calcs/energy-equivalents-of-one-fuel-pellet.html">de som erachter</a> en <a href="https://en.wikipedia.org/wiki/Decay_heat">nawarmte</a> (Wikipedia). Een pilletje van 10 gram geeft bijna 10.000 kWh warmte. Ongeveer een derde daarvan wordt stroom.</p>
+  <p><b>Techniek:</b> <a href="https://epz.nl/app/uploads/2024/07/20240423_Blik-in-de-bol-mei-2024-def.pdf">de binnenkant van Borssele</a> (EPZ), <a href="https://world-nuclear.org/nuclear-reactor-database/details/BORSSELE">vermogen en productie</a> (World Nuclear Association, van de kernindustrie), <a href="https://www.nei.org/fundamentals/nuclear-fuel">wat er in een tablet zit</a> (NEI, ook van de kernindustrie), <a href="https://whatisnuclear.com/calcs/energy-equivalents-of-one-fuel-pellet.html">de som erachter</a> en <a href="https://en.wikipedia.org/wiki/Decay_heat">nawarmte</a> (Wikipedia). Een tablet van 10 gram geeft bijna 10.000 kWh warmte. Ongeveer een derde daarvan wordt stroom.</p>
   <p><b>Kosten:</b> <a href="https://www.vie-publique.fr/en-bref/296850-nucleaire-la-filiere-epr-face-des-risques-persistants">Flamanville</a> (Franse Rekenkamer, via Vie publique) en <a href="https://en.wikipedia.org/wiki/Hinkley_Point_C_nuclear_power_station">Hinkley Point</a> (Wikipedia, naar het jaarverslag van EDF).</p>
   <p><b>Gevaar:</b> <a href="https://ourworldindata.org/safest-sources-of-energy">doden per bron</a> en <a href="https://ourworldindata.org/what-was-the-death-toll-from-chernobyl-and-fukushima">de twee rampen</a> (Our World in Data), <a href="https://www.who.int/news-room/questions-and-answers/item/radiation-the-chernobyl-accident">Tsjernobyl</a> (WHO), <a href="https://www.rivm.nl/straling-en-radioactiviteit/uitleg/risicos-in-perspectief">straling</a> en <a href="https://www.rivm.nl/sites/default/files/2024-04/4224%20RIVM%20Infographic%20Straling%20TG2%202%20%282%29.pdf">doses</a> (RIVM). CO₂ per kWh: <a href="https://world-nuclear.org/information-library/energy-and-the-environment/carbon-dioxide-emissions-from-electricity">cijfers van het IPCC</a>, via de World Nuclear Association.</p>
   <p><b>Afval:</b> <a href="https://www.covra.nl/app/uploads/2022/10/Nationale-Radioactief-Afval-Inventarisatie.pdf">hoeveelheden</a>, <a href="https://covra.nl/app/uploads/2025/03/Publiekssamenvatting-veiligheidsstudies-2025.pdf">de berging</a> en <a href="https://covra.nl/en/veelgestelde-vragen/about-covra">het oranje gebouw</a> (COVRA), <a href="https://www.tweedekamer.nl/downloads/document?id=2026D56166">planning en kosten</a> (Tweede Kamer, november 2026), <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-waste/radioactive-wastes-myths-and-realities">afname van de straling</a> (World Nuclear Association) en <a href="https://www.neimagazine.com/news/finland-grants-posiva-repository-licence/">de Finse opslag</a> (Nuclear Engineering International).</p>
+  <p><b>Verdieping:</b> <a href="https://en.wikipedia.org/wiki/Semi-empirical_mass_formula">coëfficiënten van het druppelmodel</a> (Rohlf, via Wikipedia), <a href="https://arxiv.org/pdf/1202.5461">nakomende neutronen</a>, <a href="https://www.nuclear-power.com/nuclear-power/reactor-physics/nuclear-fission-chain-reaction/reactivity-coefficients-reactivity-feedbacks/fuel-temperature-coefficient-doppler-coefficient">dopplercoëfficiënt</a> (nuclear-power.com), <a href="https://roko.eng.hokudai.ac.jp/wp-content/uploads/2025/02/boastwheeler2.pdf">formule voor nawarmte</a> (Universiteit van Hokkaido), <a href="https://en.wikipedia.org/wiki/Xenon-135">xenon-135</a> (Wikipedia), <a href="https://econpapers.repec.org/RePEc:eee:eneeco:v:38:y:2013:i:c:p:218-236">marktwaarde van zon en wind</a> (Hirth, 2013), <a href="https://news.mit.edu/2020/reasons-nuclear-overruns-1118">oorzaken van kostenstijging</a> (MIT) en <a href="https://law.stanford.edu/wp-content/uploads/2016/06/A-reply-to-Historical-construction-costs-of-global-nuclear-power-reactors.pdf">een reactie op Lovering</a>, <a href="https://world-nuclear.org/information-library/safety-and-security/safety-of-plants/safety-of-nuclear-power-reactors">reactorjaren en kansen op kernsmelting</a> (World Nuclear Association), <a href="https://arxiv.org/pdf/1210.4297">samenstelling van gebruikte splijtstof</a>, <a href="https://publikationen.bibliothek.kit.edu/270007394/3811152">cesium en strontium</a> (KIT), <a href="https://justement.ch/en/doc/act/ch/814_501/annex_5">dosis per becquerel</a> (Zwitserse stralingsverordening), <a href="https://www.covra.nl/app/uploads/2019/08/OPERA-PU-NRG6131.pdf">diffusie in klei</a> (NRG voor COVRA) en <a href="https://physicstoday.aip.org/news/the-cycle-of-the-natural-nuclear-reactor">Oklo</a> (Physics Today). Leerboekkennis, zoals de betekenis van de stralingsmaten, is niet per zin van een bron voorzien.</p>
 </footer>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="kernenergie.js?v=1"></script>
-<script src="flits.js?v=1"></script>
-<script src="centrale.js?v=1"></script>
-<script src="rekenen.js?v=1"></script>
-<script src="afval.js?v=1"></script>
+<script src="kernenergie.js?v=2"></script>
+<script src="flits.js?v=2"></script>
+<script src="centrale.js?v=2"></script>
+<script src="rekenen.js?v=2"></script>
+<script src="afval.js?v=2"></script>
+<script src="splijting.js?v=1"></script>
+<script src="nawerking.js?v=1"></script>
+<script src="risico.js?v=1"></script>
+<script src="radiotox.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
 </body>
 </html>

@@ -30,8 +30,21 @@
       [0, 10, 20, 30].map(g => `<text x="${L - 7}" y="${f1(y(g) + 5)}" text-anchor="end" style="font-size:15px">${g}</text>`).join('');
     $('o-aantal').textContent = n === 0 ? 'geen' : n === 1 ? 'alleen Borssele' : `Borssele en ${n - 1} grote`;
     $('o-groei').textContent = groei === 1 ? 'zoveel als nu' : getal(groei, groei % 1 ? 1 : 0) + ' keer zoveel als nu';
+    kromme(u, onder);
     const pg = Math.round(gat / vraag * 100), po = Math.round(over / vraag * 100);
     $('week-tekst').textContent = `Er ontbreekt ${pg}% van de stroom. Dat komt nu uit gas, kolen, het buitenland of opslag. ` + (po ? `Op andere uren is er te veel: samen ${po}% van wat we deze week gebruiken.` : 'Er is nergens te veel.');
+  }
+  /* ---- De restvraag van dezelfde week, op volgorde van hoog naar laag ---- */
+  function kromme(u, onder) {
+    const svg = $('duur-kromme'), b = svg.clientWidth || 700, h = 260, L = 38, rest = u.slice(0, UREN).map((q, t) => q.vraag - onder[t]).sort((a, c) => c - a);
+    const hoog = 20, laag = Math.min(-10, Math.floor(rest[UREN - 1] / 10) * 10), x = i => L + i / UREN * (b - L - 4), y = g => 12 + (hoog - g) / (hoog - laag) * (h - 40);
+    const vlak = (deel, vul) => `<path d="M${L} ${f1(y(0))}${rest.map((g, i) => `L${f1(x(i))} ${f1(y(deel(g)))}L${f1(x(i + 1))} ${f1(y(deel(g)))}`).join('')}V${f1(y(0))}Z" fill="${vul}"/>`;
+    svg.setAttribute('viewBox', `0 0 ${b} ${h}`);
+    svg.innerHTML = `<rect width="${b}" height="${h}" fill="#fff"/>` + vlak(g => Math.max(0, g), '#c6cfdd') + vlak(g => Math.min(0, g), '#ffe58a') +
+      `<path d="M${rest.map((g, i) => f1(x(i)) + ' ' + f1(y(g))).join('L')}" fill="none" stroke="#10213f" stroke-width="3"/><path d="M${L} ${f1(y(0))}H${b - 4}" stroke="#10213f" stroke-width="1.5"/>` +
+      [hoog, 0, laag].map(g => `<text x="${L - 6}" y="${f1(y(g) + 5)}" text-anchor="end" style="font-size:14px">${g}</text>`).join('') + `<text x="${L}" y="${h - 8}" style="font-size:14px">hoogste uur</text><text x="${b - 6}" y="${h - 8}" text-anchor="end" style="font-size:14px">laagste uur</text>` + `<text x="${L + 8}" y="${h - 32}" style="font-size:14px">restvraag in gigawatt</text>`;
+    const nodig = Math.max(0, rest[0]), gwh = rest.reduce((a, g) => a + Math.max(0, g), 0), teveel = rest.filter(g => g < 0).length;
+    $('kromme-tekst').textContent = `Er moet ${getal(nodig, 1)} gigawatt klaarstaan, die samen ${getal(gwh)} gigawattuur levert. Gemiddeld draait dat vermogen dus ${getal(nodig ? gwh / nodig / UREN * 100 : 0)}% van de week. In ${teveel} van de 168 uur is er een overschot.`;
   }
   $('seizoen').addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; seizoen = k.dataset.s; for (const q of $('seizoen').children) q.setAttribute('aria-pressed', q === k); week(); });
   for (const id of ['aantal', 'groei']) $(id).addEventListener('input', week);
@@ -47,10 +60,11 @@
     for (const [id, v] of [['i-bouw', pBouw], ['i-rente', pRente], ['i-draai', DRAAIEN]]) $(id).style.width = v / Math.max(30, totaal) * 100 + '%';
     $('prijs').textContent = getal(totaal, 1) + ' cent per kWh';
     $('t-bouw').textContent = getal(pBouw, 1) + ' ct'; $('t-rente').textContent = getal(pRente, 1) + ' ct'; $('t-draai').textContent = getal(DRAAIEN, 1) + ' ct';
-    $('prijs-tekst').textContent = r === 0 ? 'Zonder rente is kernstroom goedkoop. Maar wie leent er 70 jaar lang miljarden uit voor niets?'
+    $('lcoe-tekst').textContent = `Schuld bij oplevering: ${getal(metBouwrente, 1)} miljard euro. Aflossing en rente: ${getal(perJaar * 1000)} miljoen per jaar, over ${getal(twh, 1)} TWh. LCOE: ${getal(totaal, 1)} cent per kWh.`;
+    $('prijs-tekst').textContent = r === 0 ? 'Zonder rente is kernstroom goedkoop. Maar geen geldschieter leent 70 jaar lang miljarden uit zonder vergoeding.'
       : pRente > pBouw + DRAAIEN ? 'Je betaalt nu meer aan rente dan aan de bouw en het draaien samen.' : pRente > pBouw ? 'De rente kost je nu meer dan de bouw zelf.' : 'De rente blijft hier kleiner dan de bouwkosten.';
   }
   for (const id of ['kosten', 'duur', 'rente', 'uren']) $(id).addEventListener('input', rekening);
-  let oud = 0; window.addEventListener('resize', () => { if ($('week').clientWidth !== oud) { oud = $('week').clientWidth; week(); } });
+  let oud = ''; window.addEventListener('resize', () => { const nu = $('week').clientWidth + ' ' + $('duur-kromme').clientWidth; if (nu !== oud) { oud = nu; week(); } });
   week(); rekening();
 })();
