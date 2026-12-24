@@ -36,7 +36,7 @@ h1, h2 { font-weight: 800; }
 /* deuren: drie naast elkaar op een raster van zes; blijven er een of twee over, dan vullen die samen de laatste rij */
 .deuren { counter-reset: deur; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
 /* subgrid: foto, titel, slagzin, vragen en knop staan in deuren naast elkaar op dezelfde hoogte */
-.deur { counter-increment: deur; grid-column: span 2; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; padding: 0 22px 24px; border-radius: 18px; overflow: hidden; background: var(--kleur); color: var(--ti); }
+.deur { counter-increment: deur; grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; padding: 0 22px 24px; border-radius: 18px; overflow: hidden; background: var(--kleur); color: var(--ti); }
 .deur .beeld { margin-inline: -22px; } .deur figcaption, .deur .stand { color: var(--ti); } .deur a { text-decoration-color: currentColor; }
 .deur:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .deur:last-child:nth-child(3n + 2), .deur:nth-last-child(2):nth-child(3n + 1) { grid-column: span 3; }
@@ -50,6 +50,7 @@ h1, h2 { font-weight: 800; }
 [data-onderwerp=hoe-ai-leert] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 400; line-height: 1.6; }
 [data-onderwerp=filosofie] h2, [data-onderwerp=filosofie] .hk-vraag { font-weight: 400; }
 [data-onderwerp=computerscience] h2 { font-size: clamp(2.3rem, 3.3vw, 2.9rem); font-weight: 600; }
+[data-onderwerp=quantumcomputer] h2 { font-size: clamp(1.6rem, 2.1vw, 1.875rem); }
 .idee { font-size: 1.1875rem; line-height: 1.35; text-wrap: balance; }
 .vragen { list-style: none; padding: 0 !important; display: block !important; border-top: 1.5px solid color-mix(in srgb, var(--ti) 35%, transparent); }
 .vragen li { border-bottom: 1.5px solid color-mix(in srgb, var(--ti) 35%, transparent); }
