@@ -5,9 +5,10 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - [AI vanaf de basis](https://github.com/x4b5/ai-vanaf-de-basis)
 - Hoe AI leert: je leert een echt netwerk je eigen handschrift lezen, staat in deze repo in `hoe-ai-leert/`
 - [Economie vanaf de basis](https://github.com/x4b5/economie-vanaf-de-basis)
-- Energie: een thema met een overzicht in `energie/` en twee pagina's, Saldering in `saldering/` en Thuisbatterij in `thuisbatterij/`
+- Energie: een thema met een overzicht in `energie/` en drie pagina's, Saldering in `saldering/`, Thuisbatterij in `thuisbatterij/` en Kernenergie in `kernenergie/`
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
+- Vaccins en mRNA: je zoomt van een mens naar de letters van het recept en weer uit tot een dorp, staat in deze repo in `vaccins/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
 - Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
@@ -18,6 +19,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - DNA aanpassen: één pagina over CRISPR en genetische modificatie, staat in deze repo in `dna/`
 - AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
 - Kernfusie: je klimt langs een thermometer naar 150 miljoen graden en weer terug, staat in deze repo in `kernfusie/`
+- Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -48,6 +50,11 @@ Elke pagina over energie heeft een eigen route. In `thuisbatterij/` loopt een kl
 
 De tekenstijl van `energie/` en `saldering/` is knipwerk en staat in `energie/papier.js` en `energie/papier.css`. Verandert een van die twee, verhoog dan `?v=` op beide pagina's.
 
+`kernenergie/` volgt één pilletje uranium. Elke halte duurt langer dan de vorige, van een flits tot honderdduizend jaar, en de tijdlat bovenaan laat zien
+waar je bent. `flits.js` is de kettingreactie, `centrale.js` de opengewerkte centrale met de noodstop, `rekenen.js` de week op het stroomnet en de kostprijs,
+`afval.js` de reis van het afval en `kernenergie.js` de rest. De cijfers en plannen zijn van december 2026. De stand in Nederland (Terneuzen, Borssele na 2033,
+kosten) verandert snel en staat onder `#nu` en `#bouwen` in `index.html`.
+
 Elk thema heeft een eigen gezicht: eigen kleuren, letter en tekenstijl. Welke dat zijn en hoe je tekent staat in `stijl/README.md`.
 De voorpagina, `thuisbatterij/` en `git/` zijn de voorbeelden; de andere pagina's volgen.
 
@@ -64,6 +71,11 @@ Wikimedia Commons; maker en licentie staan in het onderschrift.
 
 `git/` is een verhaal in plaats van een pagina met hoofdstukken: één verslag dat van maandag tot vrijdag misgaat. Alle momenten, teksten en keuzes
 staan in het lijstje `MOMENTEN` in `verhaal.js`, het gereedschap dat je onderweg krijgt in `GEREEDSCHAP`, en de werktafel in `platen.js`.
+
+In `vaccins/` hoort bij elk stuk tekst een plaat (`data-plaat`), en de platen zitten in elkaar: dorp, mens, arm of lymfeklier, cel, en daarin het vetbolletje
+en het ribosoom. `platen.js` tekent ze, `zoom.js` is de camera, `proeven.js` heeft de proefjes met hun cijfers en teksten, `teken.js` het gereedschap en de vaste
+kleuren. De cijfers zijn van december 2026. Vooral de vaccinatiegraad (elk jaar in juni) en de stukjes over griep en kanker (`STRAKS` in `proeven.js`) verouderen snel.
+De foto's in `vaccins/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `hoe-ai-leert/` leert een echt neuraal netwerk in de browser. `netwerk.js` is het rekenwerk, `machine.js` het beeld dat naast het verhaal blijft staan,
 `verhaal.js` de stappen en `meetlint.js` de vergelijking met grote modellen. De cijfers komen uit MNIST en staan als raster van 14 bij 14 hokjes in `oefen.png`
@@ -95,10 +107,15 @@ leest dat zelf uit. Het rekenmodel van de reactor staat bovenaan `reactor.js`, m
 De stand van zaken is van december 2026: verschuift er iets bij ITER, SPARC of de laserproeven, pas dan `JAREN` en de zinnen eronder in `proeven.js` aan, en de tekst in `index.html`.
 De foto's in `kernfusie/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
+In `multiple-sclerose/` staan alle teksten en bronnen in `index.html`. `lichaam.js` tekent het hoofd, de persoon en het venster
+"Kijk mee"; de vijf plekken en hun klachten staan in `PLEKKEN`. `zenuw.js` is de draad met isolatie en `proeven.js` de andere proefjes.
+Verzonnen getallen (de reserve, de donderdag) staan daar bij elkaar en worden op de pagina ook verzonnen genoemd. Laat dat zo.
+De medische feiten zijn van december 2026. Het snelst verouderen de medicijnen, vooral of tolebrutinib in Nederland te krijgen is.
+
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
 
-Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `dna/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
+Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `dna/foto/`, `ontwikkelingen/foto/`, `kernenergie/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.
 
 In `quantumcomputer/` speelt de lezer één spel twee keer: een sleutel zoeken in acht kluisjes. `kluisjes.js` is het spel bovenaan, `machine.js` de zoekmachine

@@ -43,8 +43,10 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Economie | hemelsblauw met goud | Outfit | Reisaffiche: grote vlakken zonder omtrek, markt, haven, munten en fabriek |
 | Energie, saldering | zonnegeel met bosgroen | Bricolage Grotesque | Knipwerk: lagen gekleurd papier over elkaar, met een klein schaduwrandje en geen omtrek |
 | Thuisbatterij | aqua met zongeel | Red Hat Display | Opengewerkt huis: dunne donkere omtrek, felle techniek, bleke meubels |
+| Kernenergie | oranje met lichtblauw | Barlow Semi Condensed | Technische doorsnede: dikke gekleurde leidingen met donkere rand, per kring een kleur |
 | MCP | mintgroen | Schibsted Grotesk | Metrokaart: dikke gekleurde lijnen, ronde haltes, stekkers en stopcontacten |
 | Kortste dag | lichtblauw met avondoranje | Familjen Grotesk | Landschap: kleurverlopen in de lucht, silhouetten, een grote zon |
+| Vaccins en mRNA | zalmroze | Baloo 2 | Bobbels en kralen: alles bestaat uit bolletjes, en de platen passen in elkaar als je inzoomt |
 | Wat komt eraan? | koraal | Gabarito | Maquette: schuine blokken met drie tinten per blok, als speelgoed op tafel |
 | Werken met Claude | lila | Funnel Display | Bureau van boven: briefjes, mappen en potloden, los neergelegd |
 | Computer science | roze met munt | Handjet | Pixels: alles op een raster van vierkantjes, zonder ronde hoeken |
@@ -54,7 +56,8 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | AI en werk | blank hout met turkoois | Fredoka | Blokkendoos: houten poppetjes die hun werk als stapel blokken dragen |
 | DNA aanpassen | oranje met pruim | Fredoka | Kralensnoer: elke letter een kraal met een vaste kleur, cellen als zachte vormen zonder omtrek, paars is veranderd |
 | AI en filosofie | oranje met paarse inkt | Young Serif | Lantaarns: effen figuren zonder omtrek, elk met een rond raampje. Geel licht betekent dat daar iemand iets meemaakt |
-| Kernfusie | orchidee met neonroze | Tilt Neon | Neonbuizen: dikke glazen lijnen met een witte kern. Roze is plasma, blauw is magneet, groen is de wand, oranje is warmte |
+| Kernfusie | neonroze met paarse inkt | Tilt Neon | Neonbuizen: dikke glazen lijnen met een witte kern. Roze is plasma, blauw is magneet, groen is de wand, oranje is warmte |
+| Multiple sclerose | orchidee met aubergine | DM Serif Text | Anatomische les: bleke huid en kleren, elk onderdeel van het zenuwstelsel één volle kleur, rood is altijd een ontsteking |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
