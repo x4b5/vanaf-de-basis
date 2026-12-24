@@ -3,7 +3,7 @@
    kind: waar de volgende, kleinere plaat in deze plaat zit. zoom.js vliegt daar naartoe. */
 (function () {
   'use strict';
-  const T = window.Teken, { C, toeval, g, pad, rond, bobbel, kralen, cirkel, wand, streng, stekel, antistof, virus, vetbol, knipper, ribosoom, f1, reeks } = T, { bordje } = window.Helder;
+  const T = window.Teken, { C, toeval, g, pad, rond, bobbel, kralen, cirkel, wand, streng, stekel, antistof, virus, vetbol, rnase, ribosoom, f1, reeks } = T, { bordje } = window.Helder;
   const vlak = k => `<rect x="-2400" y="-2400" width="4800" height="4800" fill="${k}"/>`;
   const mix = (a, b, t) => a + (b - a) * t, klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), glad = t => t * t * (3 - 2 * t);
   const deel = (t, a, b) => glad(klem((t - a) / (b - a)));
@@ -33,9 +33,8 @@
       pad('M-250 -20C-215 -10 -200 10 -176 34C-150 -60 -70 -120 -52 -170M250 -20C215 -10 200 10 176 34C150 -60 70 -120 52 -170', 'none', '#63b54a', 5).replace('/>', ' stroke-dasharray="2 13"/>') + [[-176, 34], [176, 34], [-196, 62], [196, 62], [-54, -176], [54, -176]].map(([x, y]) => bobbel(x, y, 13, 6, C.groen, C.groenD, 4)).join('') +
       pad('M8 60C-14 20 24 6 34 32C52 10 86 30 66 66C56 90 40 104 30 112C20 96 14 80 8 60Z', '#e2405a', '#8f1129', 6),
     los: S => {
-      const v = S.ziek, koorts = S.station === 'koorts' ? (S.klacht === 'koorts' ? 1 : 0) : klem((v - 0.3) * 2.2);
-      const mond = koorts > 0.25 || (S.station === 'koorts' && S.klacht) ? 'M-24 -268Q0 -286 24 -268' : 'M-26 -278Q0 -252 26 -278';
-      let s = (koorts ? `<g opacity="${f1(koorts)}">${rond(-50, -300, 22, '#ff8a7a')}${rond(50, -300, 22, '#ff8a7a')}${pad('M112 -250L168 -196', 'none', C.inkt, 24)}${pad('M112 -250L168 -196', 'none', '#fff', 15)}${pad('M112 -250L150 -213', 'none', C.stekel, 7)}</g>` : '') + rond(-34, -338, 8, C.inkt) + rond(34, -338, 8, C.inkt) + pad(mond, 'none', C.inkt, 7);
+      const v = S.ziek, koorts = S.station === 'koorts' ? (S.klacht === 'koorts' ? 1 : 0) : 0;
+      let s = pad('M0 -318C-4 -290 0 -260 0 -222', 'none', '#d9768a', 20) + pad('M0 -318C14 -330 30 -326 44 -318', 'none', '#d9768a', 14) + (koorts ? `<g opacity="${f1(koorts * 0.35)}">${pad('M-42 -210V-190C-60 -150 -200 -140 -250 -100C-300 -60 -310 60 -320 180L-350 900H350L320 180C310 60 300 -60 250 -100C200 -140 60 -150 42 -190V-210Z', '#ff6a55', 'none', 0)}</g>` : '');
       if (S.station === 'koorts') {
         const P = { moe: [0, -350, 150], koorts: [0, -350, 150], hart: [40, 58, 92], allergie: [0, -200, 80] }[S.klacht];
         return s + `<g>${pad('M262 74h22', 'none', C.stekelD, 26)}${pad('M262 74h22', 'none', '#ffe3c2', 18)}</g>` + (P ? `<circle cx="${P[0]}" cy="${P[1]}" r="${P[2]}" fill="none" stroke="${C.inkt}" stroke-width="8" stroke-dasharray="4 16" stroke-linecap="round"/>` : '');
@@ -80,7 +79,7 @@
       if (S.station === 'de-cel') {
         if (naam === 'los') {
           const p = deel(t, 0, 0.35), k = deel(t, 0.4, 1);
-          s += [[-400, -250], [-300, -340], [-330, -230]].map(([x, y], i) => g(streng(1.05, k ? 1 + k * 2.2 : 1), x - 60 * (1 - p), y - 80 * (1 - p), 1, i * 40)).join('') + [[-440, -330, 30], [-250, -390, 140], [-400, -160, -40]].map(([x, y, h]) => g(knipper(1.25, 38 * Math.abs(Math.cos(t * 22))), x, y, 1, h)).join('');
+          s += [[-400, -250], [-300, -340], [-330, -230]].map(([x, y], i) => g(streng(1.05, k ? 1 + k * 2.2 : 1), x - 60 * (1 - p), y - 80 * (1 - p), 1, i * 40)).join('') + [[-440, -330, 30], [-250, -390, 140], [-400, -160, -40]].map(([x, y, h]) => g(rnase(1.2), x, y, 1, h + 14 * Math.sin(t * 22))).join('');
         } else {
           const p = deel(t, 0, 0.4), q = deel(t, 0.4, 0.62), u = deel(t, 0.62, 1), x = mix(mix(-430, -262, p), -170, q), y = mix(mix(-400, -252, p), -150, q);
           if (naam === 'vet') s += (q > 0 && u < 1 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="92" fill="#ffe1d3" stroke="#c56a4d" stroke-width="9" stroke-dasharray="0 14" stroke-linecap="round" opacity="${f1(q * (1 - u))}"/>` : '') + (u < 1 ? `<g opacity="${(1 - u).toFixed(2)}">${g(vetbol(1.25), x, y)}</g>` : '') + (u > 0 ? BINNEN.slice(0, 5).map(([a, b], i) => g(streng(0.8), mix(x, a, u), mix(y, b, u), 1, i * 50)).join('') : '');
@@ -97,14 +96,14 @@
   /* ---- het vetbolletje, opengesneden ---- */
   const KOKER = plekken(31, 90, r => { const h = r() * 6.28, a = Math.sqrt(r()) * 300; return [Math.cos(h) * a, Math.sin(h) * a]; });
   const SLINGER = ['M-240 -60C-180 -190 -120 -20 -60 -120S60 -220 90 -110S200 -60 240 -130', 'M-230 70C-160 -20 -100 130 -30 40S90 -30 130 60S230 10 250 60', 'M-170 200C-120 110 -60 240 10 160S110 220 190 150'];
-  const DELEN = [['recept', 'Het recept (mRNA)', [60, -160], [250, -470], 0], ['grijp', 'Vet dat het recept vastpakt', [-196, 20], [-440, 330], 0], ['wand', 'Vet voor de wand', [-279, -279], [-440, -430], 0], ['vul', 'Cholesterol', [350, 160], [440, 330], 1], ['haar', 'Vet met haartjes', [40, 455], [-60, 505], 0]];
+  const DELEN = [['recept', 'mRNA', [60, -160], [250, -470], 0], ['grijp', 'Ioniseerbaar lipide', [-196, 20], [-440, 330], 0], ['wand', 'Fosfolipide (DSPC)', [-279, -279], [-440, -430], 0], ['vul', 'Cholesterol', [350, 160], [440, 330], 1], ['haar', 'PEG-lipide', [40, 455], [-60, 505], 0]];
   const bolletje = {
     maat: '0,0001 millimeter',
     vast: () => vlak('#ffeecb') + plekken(17, 60, r => { const x = (r() - 0.5) * 2600, y = (r() - 0.5) * 2000; return Math.hypot(x, y) < 520 ? '' : bobbel(x, y, 10 + r() * 16, 6, '#ffe3ad', '#efc977', 3); }).join('') +
       reeks(36, i => `<g transform="rotate(${i * 10})"><path d="M0 -424q14 -16 0 -30t4 -32" fill="none" stroke="#7fa7a0" stroke-width="7" stroke-linecap="round"/></g>`) + rond(0, 0, 400, '#fff7e0') + KOKER.map(([x, y], i) => bobbel(x, y, 17, 6, i % 4 ? '#ffb070' : '#ffc795', '#c46a1d', 4)).join(''),
     los: S => {
       const kl = S.station === 'straks' ? { griep: [['#2f8fd6', '#0f4470']], samen: [['#2f8fd6', '#0f4470'], [C.recept, C.receptD]], kanker: [['#e0529a', '#7a1a4d'], ['#8f6be8', '#43238f'], ['#38a86b', '#14552f']] }[S.recept] : [[C.recept, C.receptD]];
-      let s = SLINGER.map((d, i) => kralen(d, ...kl[i % kl.length], 30, 25, 11)).join('') + wand(0, 0, 378, 34, C.vet, C.vetD) + reeks(18, i => { const h = (i + 0.4) / 18 * 2 * Math.PI; return g(pad('M-13 -9L0 -17L13 -9V8L0 16L-13 8Z', '#fff', '#8a6b3a', 5), Math.cos(h) * 378, Math.sin(h) * 378, 1, i * 20); });
+      let s = (S.station === 'bolletje' ? KOKER.slice(0, Math.round(S.proton * KOKER.length)).map(([x, y]) => rond(x, y, 17, '#e8590c', '#7a2c00', 4) + pad(`M${f1(x - 8)} ${f1(y)}h16m-8 -8v16`, 'none', '#fff', 5)).join('') : '') + SLINGER.map((d, i) => kralen(d, ...kl[i % kl.length], 30, 25, 11)).join('') + wand(0, 0, 378, 34, C.vet, C.vetD) + reeks(18, i => { const h = (i + 0.4) / 18 * 2 * Math.PI; return g(pad('M-13 -9L0 -17L13 -9V8L0 16L-13 8Z', '#fff', '#8a6b3a', 5), Math.cos(h) * 378, Math.sin(h) * 378, 1, i * 20); });
       if (S.station === 'bolletje') s += `<g class="cijfers">` + DELEN.map(([id, naam, naar, bij, links], i) => bordje({ x: bij[0], y: bij[1], n: i + 1, naam: '', naar, maat: S.letter, aan: S.deel === i, links })).join('') + '</g>';
       return s;
     }
@@ -124,32 +123,25 @@
       s += keten.map((b, i) => { const [x, y] = plek(i); return `${rond(x, y, 25, b.k, C.inkt, 5)}<text class="bouw" x="${f1(x)}" y="${f1(y)}" dy=".35em" text-anchor="middle">${b.kort}</text>`; }).join('');
       s += `<g class="strook" style="transform:translateX(${-(S.lees * 3 + 1) * 100}px)">` + pad(`M-60 196H${n * 100 - 40}`, 'none', C.receptD, 30) + S.rna.map((l, i) => {
         const [k, d] = LETTER[l], nu = Math.floor(i / 3) === S.lees && !S.klaar;
-        return `<g class="letter" data-letter="${i}" role="button" tabindex="${Math.abs(Math.floor(i / 3) - S.lees) < 2 ? 0 : -1}" aria-label="Letter ${i + 1}: ${l}. Klik om te veranderen."><rect x="${i * 100 - 46}" y="${nu ? 98 : 112}" width="92" height="122" rx="16" fill="${k}" stroke="${nu ? C.inkt : d}" stroke-width="${nu ? 9 : 5}"/><text x="${i * 100}" y="${nu ? 160 : 174}" dy=".35em" text-anchor="middle">${l}</text>${l === 'U' && S.vermomd ? pad(`M${i * 100 - 30} ${nu ? 104 : 118}h60M${i * 100 - 20} ${nu ? 100 : 114}v-22h40v22`, C.receptD, C.receptD, 7) : ''}${S.rna[i] !== S.echt[i] ? rond(i * 100 + 36, nu ? 104 : 118, 13, C.stekel, '#fff', 4) : ''}</g>`;
+        return `<g class="letter" data-letter="${i}" role="button" tabindex="${Math.abs(Math.floor(i / 3) - S.lees) < 2 ? 0 : -1}" aria-label="Letter ${i + 1}: ${l}. Klik om te veranderen."><rect x="${i * 100 - 46}" y="${nu ? 98 : 112}" width="92" height="122" rx="16" fill="${k}" stroke="${nu ? C.inkt : d}" stroke-width="${nu ? 9 : 5}"/><text x="${i * 100}" y="${nu ? 160 : 174}" dy=".35em" text-anchor="middle">${l === 'U' && S.vermomd ? 'Ψ' : l}</text>${S.rna[i] !== S.echt[i] ? rond(i * 100 + 36, nu ? 104 : 118, 13, C.stekel, '#fff', 4) : ''}</g>`;
       }).join('') + '</g>';
       const al = !S.vermomd;
-      return s + g(bobbel(0, 0, 62, 9, al ? C.stekel : '#c9d2dc', al ? C.stekelD : '#6b7b8a', 7) + `<text class="bouw" text-anchor="middle" dy=".35em" style="font-size:64px;fill:${al ? '#fff' : '#42556b'}">${al ? '!' : 'z'}</text>` + (al ? reeks(8, i => `<g transform="rotate(${i * 45})">${pad('M0 -84v-26', 'none', C.stekelD, 9)}</g>`) : ''), -390, -330);
+      const kl = al ? C.stekel : '#c9d2dc', kd = al ? C.stekelD : '#6b7b8a', helft = k => pad(`M${k * 14} 96V52C${k * 14} 20 ${k * 20} 6 ${k * 44} -2C${k * 96} -20 ${k * 92} -84 ${k * 44} -84C${k * 22} -84 ${k * 16} -70 ${k * 16} -56`, 'none', kd, 34) + pad(`M${k * 14} 96V52C${k * 14} 20 ${k * 20} 6 ${k * 44} -2C${k * 96} -20 ${k * 92} -84 ${k * 44} -84C${k * 22} -84 ${k * 16} -70 ${k * 16} -56`, 'none', kl, 22);
+      return s + g(pad('M-150 62H150', 'none', '#c56a4d', 30) + pad('M-150 62H150', 'none', '#ffb59a', 18) + helft(-1) + helft(1) + `<text class="naam" x="0" y="150" text-anchor="middle">TLR7${al ? ' actief' : ''}</text>`, -370, -300);
     }
   };
 
-  /* ---- de lymfeklier: elke cel past op één vorm ---- */
-  const VORM = { punt: 'M-20 -24L0 8L20 -24Z', blok: 'M-17 -24V4H17V-24Z', bol: 'M-20 -24A20 24 0 0 0 20 -24Z', trap: 'M-22 -24V-10H-2V6H20V-24Z', gaffel: 'M-23 -24L-13 6L0 -18L13 6L23 -24Z', schuin: 'M-20 -24L-14 8L20 -24Z' };
-  const SOORT = ['blok', 'bol', 'trap', 'gaffel', 'schuin'];
+  /* ---- het kiemcentrum in een lymfeklier: elke cel gekleurd naar affiniteit ---- */
   const VAKJES = [];
-  for (let r = 0; r < 6; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++) VAKJES.push([(k - (r % 2 ? 2 : 2.5)) * 148, -330 + r * 132]);
-  const RAAK = 19, r7 = toeval(88), KLIERCEL = VAKJES.map((_, i) => i === RAAK ? 'punt' : SOORT[Math.floor(r7() * SOORT.length)]);
-  const bcel = (soort, vul, lijn, ster) => bobbel(0, 14, 48, 12, vul, lijn, 5) + rond(0, 24, 20, '#cfe0f2', '#7d9cc0', 3) + `<path d="M-34 -54H34V-12Q34 2 20 2H-20Q-34 2 -34 -12Z" fill="${C.anti}" stroke="${C.antiD}" stroke-width="5" stroke-linejoin="round"/><path transform="translate(0 -30)" d="${VORM[soort]}" fill="#fff" stroke="${C.antiD}" stroke-width="4" stroke-linejoin="round"/>` + (ster ? `<path d="M0 8l5 10l11 1l-8 8l2 11l-10 -5l-10 5l2 -11l-8 -8l11 -1Z" fill="#ffd23f" stroke="${C.inkt}" stroke-width="3" stroke-linejoin="round"/>` : '');
+  for (let r = 0; r < 6; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++) VAKJES.push([(k - (r % 2 ? 2 : 2.5)) * 148, -318 + r * 132]);
+  // log10 van KD in nM: 5 is zwak (100 micromolair), -1 is heel sterk (0,1 nanomolair)
+  const tint = k => { const t = klem((4.6 - k) / 5), a = [255, 244, 214], m = [120, 214, 196], d = [6, 92, 84], [p, q, u] = t < 0.5 ? [a, m, t * 2] : [m, d, t * 2 - 1]; return `rgb(${p.map((v, i) => Math.round(mix(v, q[i], u))).join(' ')})`; };
+  const bcel = k => pad('M0 -30V-46L-15 -64M0 -46L15 -64', 'none', C.antiD, 15) + pad('M0 -30V-46L-15 -64M0 -46L15 -64', 'none', C.anti, 8) + bobbel(0, 12, 47, 12, tint(k), C.antiD, 5) + rond(0, 14, 22, '#dfe8fb', C.kernD, 4);
   const klier = {
-    maat: '1 centimeter',
+    maat: '0,3 millimeter',
     vast: () => vlak('#ffe7d3') + pad('M-2400 -60C-1200 -100 -800 40 -470 0M2400 100C1200 60 800 -60 470 20', 'none', '#63b54a', 74) + pad('M-2400 -60C-1200 -100 -800 40 -470 0M2400 100C1200 60 800 -60 470 20', 'none', '#cdeab8', 50) + bobbel(0, 0, 500, 24, '#dff3cf', C.groenD, 11, 0.93),
-    los: S => {
-      const f = S.klier;
-      if (f === 'zoek') return VAKJES.map(([x, y], i) => `<g class="bcel${S.mis.includes(i) ? ' mis' : ''}" data-cel="${i}" role="button" tabindex="0" aria-label="Cel ${i + 1}, bakje met vorm ${KLIERCEL[i]}">${g(bcel(KLIERCEL[i], S.mis.includes(i) ? '#e4e4e0' : '#ffffff', S.mis.includes(i) ? '#a5a59c' : C.groenD), x, y)}</g>`).join('');
-      const n = Math.min(VAKJES.length, S.aantal), volg = VAKJES.map((p, i) => [Math.hypot(p[0] - VAKJES[RAAK][0], p[1] - VAKJES[RAAK][1]), i]).sort((a, b) => a[0] - b[0]).slice(0, n).map(p => p[1]);
-      let s = volg.map((i, j) => { const geheugen = j % 4 === 1; return g(bcel('punt', S.af && geheugen ? '#ffe9a3' : S.af ? '#a8e6dd' : '#ffffff', S.af && geheugen ? C.vetD : C.antiD, S.af && geheugen), VAKJES[i][0], VAKJES[i][1]); }).join('');
-      if (S.af) s += plekken(66, 40, r => g(antistof(0.7), (r() - 0.5) * 820, (r() - 0.5) * 700, 1, r() * 360)).join('');
-      return s;
-    }
+    los: S => S.gc.length ? S.gc.slice(0, VAKJES.length).map((k, i) => g(bcel(k), VAKJES[i][0], VAKJES[i][1])).join('') : `<text class="naam" text-anchor="middle">Het kiemcentrum is uitgedoofd</text>`
   };
 
-  window.Platen = { land, mens, arm, cel, bolletje, letters, klier, DELEN, LETTER, BOUW, VORM, KLIERCEL, RAAK };
+  window.Platen = { land, mens, arm, cel, bolletje, letters, klier, DELEN, LETTER, BOUW, tint };
 })();

@@ -20,9 +20,9 @@
     const svg = $('meter'), u = Number($('meter-uur').value), { af, op } = tellen(u), nu = u ? UUR[u - 1] : 0, netto = af - op;
     const kwh = n => n.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0kWh', euro = n => (n < -.004 ? '-' : '') + '€\u00a0' + Math.abs(n).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     $('o-meter-uur').textContent = u + ' uur';
-    $('meter-tekst').textContent = u === 0 ? 'Het is middernacht. Beide meters beginnen aan de dag.'
-      : u === 24 ? `De dag is om. Er ging ${kwh(op)} het net op en er kwam ${kwh(af)} af. De oude meter staat weer waar hij begon: ${euro(netto * KOOP)}. De nieuwe rekent beide stapels apart af: ${euro(af * KOOP - op * VERKOOP)}.`
-      : nu < 0 ? 'De zon wint. De schijf van de oude meter draait terug. Rechts loopt alleen de teller voor verkopen.' : 'Het huis gebruikt meer dan het dak levert. De schijf draait vooruit. Rechts loopt de teller voor kopen.';
+    $('meter-tekst').textContent = u === 0 ? 'Middernacht. Beide meters staan aan het begin van de dag.'
+      : u === 24 ? `De dag is om. Er ging ${kwh(op)} het net op en er kwam ${kwh(af)} af. De oude meter staat weer waar hij begon: ${euro(netto * KOOP)}. De nieuwe rekent beide richtingen apart af: ${euro(af * KOOP - op * VERKOOP)}.`
+      : nu < 0 ? 'De opwek is groter dan het verbruik. De schijf van de oude meter draait terug. Rechts loopt alleen de teller voor verkopen.' : 'Het huis gebruikt meer dan het dak levert. De schijf draait vooruit. Rechts loopt de teller voor kopen.';
     if (!svg.clientWidth) return;
     const smal = svg.clientWidth < 480, B = smal ? 440 : 720, H = smal ? 640 : 350, maat = Math.max(17, 15 * B / svg.clientWidth);
     const kast = (x, y, titel) => knip(vak(x, y, 300, 262, '#fff', 14)) + knip(vak(x + 14, y + 14, 272, 234, '#dbe7e3', 9)) + naam(x + 150, y + 290, titel, maat, true);
@@ -42,7 +42,7 @@
   }
   function speel(aan) {
     clearInterval(klok); klok = null;
-    $('meter-speel').textContent = aan ? 'Stop' : 'Speel de dag af';
+    $('meter-speel').textContent = aan ? 'Stop' : 'Doorloop de dag';
     if (!aan) return;
     if ($('meter-uur').value === '24') $('meter-uur').value = 0;
     klok = setInterval(() => { $('meter-uur').value = Number($('meter-uur').value) + 1; teken(); if ($('meter-uur').value === '24') speel(false); }, 450);

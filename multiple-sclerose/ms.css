@@ -75,8 +75,21 @@ input:disabled { opacity: .35; } output { font: 600 1.125rem/1.2 var(--tekst); }
 .spoed { padding: 20px 24px; border-radius: 16px; background: #ffd9de; color: #3d0713; }
 .bronnen { columns: 2; column-gap: 48px; padding-left: 0; list-style: none; display: block; } .bronnen li { break-inside: avoid; margin-bottom: 8px; }
 
+/* de verdieping: dicht tot je haar opent */
+main > section.stuk > details.diep { margin-top: 14px !important; } main > section.stuk > :not(details.diep) + details.diep { margin-top: 28px !important; }
+details.diep { border: 0; padding: 0; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 22%, var(--papier)); } main > section.stuk > details.diep { max-width: 54rem; }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 600 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { max-width: 46rem; padding: 4px 16px 20px; } .diep-in > * + *, .diep-in > * + p { margin-top: 14px; } .diep-in > p:first-child { margin-top: 0; } .diep-in ol { display: grid; gap: 8px; padding-left: 1.3em; }
+.diep .proef { margin-inline: 0; padding: 0; border-radius: 0; background: none; } .diep .proef > * + * { margin-top: 14px; } .grafiek { width: 100%; height: auto; border: 2px solid var(--ti); } .grafiek text { font-size: 15px; }
+.gevolg { padding: 12px 16px; border-radius: 12px; background: var(--papier); min-height: 5.4em; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+.opening { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; } .opening h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); }
+math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .diep-in .formule p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.kruis { width: 100%; border-collapse: collapse; background: var(--papier); border-radius: 12px; font-variant-numeric: tabular-nums; } .kruis th, .kruis td { padding: 9px 14px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--lijn); font-weight: 400; } .kruis tr:first-child th { font-weight: 600; } .kruis th:first-child { text-align: left; font-weight: 600; } .kruis.links td, .kruis.links th { text-align: left; } .kruis tr:last-child > * { border: 0; }
+
 @media (max-width: 960px) { .lichaam { grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); } .kijk { grid-column: 1 / -1; } .scene { max-width: 460px; } .banen { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 860px) { .steppe-zij .uitkomst { min-height: 5.8em; } .twee, .twee.om, .bewijs, .steppe { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .steppe-zij .uitkomst { min-height: 5.8em; } .opening, .twee, .twee.om, .bewijs, .steppe { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) {
   /* op een telefoon eerst de vraag, dan het hoofd, en daaronder persoon en meekijkvenster naast elkaar */
   .lichaam { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 20px var(--rand); gap: 16px; }
@@ -85,3 +98,4 @@ input:disabled { opacity: .35; } output { font: 600 1.125rem/1.2 var(--tekst); }
   .steppe-zij .uitkomst { min-height: 8.5em; } #schub-lijn text { font-size: 24px; } .zij, .banen { grid-template-columns: minmax(0, 1fr); } .bronnen { columns: 1; } .lijn a { padding-right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .gloed, .voel, .wiebel { animation: none; } }
+@media (max-width: 480px) { .formule { padding: 12px; } .formule math { font-size: 1.02rem; } .kruis th, .kruis td { padding: 8px 7px; font-size: .9375rem; } .kruis.links tr:first-child { display: none; } .kruis.links th, .kruis.links td { display: block; } .kruis.links th { padding-bottom: 0; border: 0 !important; } }

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is daar iemand? AI en filosofie vanaf de basis</title>
-<meta name="description" content="Kan een machine denken, voelen of schuld hebben? Kies je reden, en kijk of hij overeind blijft bij de denkproeven van Turing, Searle, Leibniz en Chalmers.">
+<meta name="description" content="Kan een machine denken, iets ervaren of verantwoordelijk zijn? Vijf argumenten getoetst aan Turing, Searle, Chalmers, Nagel en Hume, met verdieping tot in de vakliteratuur.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="filosofie.css?v=1">
+<link rel="stylesheet" href="filosofie.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -19,71 +19,97 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
       <h1>Is daar iemand?</h1>
-      <p class="lede">Een chatbot schrijft: ‘Wat fijn dat je er weer bent.’ Meent hij dat? Of klinkt het alleen zo? Bij wie brandt er van binnen licht: wie maakt echt iets mee? Klik ze aan of uit.</p>
+      <p class="lede">Een chatbot schrijft dat het hem spijt. Is er iets dat spijt heeft, of alleen een zin die daarop lijkt? Bepaal eerst je uitgangspunt. Geel licht betekent: dit wezen ervaart iets. Klik aan wat volgens jou ervaart.</p>
     </div>
-    <div class="rij" id="rij" role="group" aria-label="Bij wie brandt er van binnen licht?"></div>
+    <div class="rij" id="rij" role="group" aria-label="Wat ervaart er iets?"></div>
     <p class="weerwoord" id="rij-tekst" aria-live="polite"></p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. In de uitklapblokken staan de argumenten stap voor stap, de tegenwerpingen en het onderzoek, tot op universitair niveau.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
     <noscript><p>De proeven op deze pagina hebben JavaScript nodig.</p></noscript>
   </div>
 </header>
 
 <main class="kolom">
   <article class="turk">
-    <figure class="foto"><img src="foto/turk.jpg" width="960" height="874" alt="Oude gekleurde prent van een pop met tulband achter een kist. De kist is opengewerkt: binnenin zit een man in een rode jas bij een schaakbord met kaarsen."><figcaption>Zo dacht Joseph Racknitz in 1789 dat het zat. Het echte zitje was slimmer verstopt. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg">Joseph Racknitz, Humboldt-Universiteit</a>, publiek domein.</figcaption></figure>
+    <figure class="foto"><img src="foto/turk.jpg" width="960" height="874" alt="Oude gekleurde prent van een pop met tulband achter een kist. De kist is opengewerkt: binnenin zit een man in een rode jas bij een schaakbord met kaarsen."><figcaption>Reconstructie door Joseph Racknitz uit 1789. Hij gokte: de echte schuilplaats zat anders in elkaar. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg">Joseph Racknitz, Humboldt-Universiteit</a>, publiek domein.</figcaption></figure>
     <div>
-      <h2>Eén keer was het antwoord ja</h2>
-      <p>In 1770 liet Wolfgang von Kempelen aan het hof in Wenen een schaakmachine zien. De pop won van bijna iedereen. Later speelde ook Napoleon tegen hem. Wie wilde, mocht eerst in de kist kijken en zag tandwielen.</p>
-      <p>Achter die tandwielen zat een mens op een schuivend stoeltje. Dat hield 84 jaar stand, tot de machine verbrandde.</p>
-      <p>In een chatbot zit geen mens verstopt. Daarom is de vraag nu lastiger. Kijken in de kist helpt niet meer. Je hebt een <b>reden</b> nodig om ja of nee te zeggen.</p>
+      <h2>Vroeger kon je in de kist kijken</h2>
+      <p>In 1770 toonde Wolfgang von Kempelen aan het hof in Wenen een schaakmachine die van de meeste tegenstanders won. Wie twijfelde, mocht de deurtjes openen en zag tandwielen. Achter die tandwielen zat een menselijke schaker op een schuivende zetel. De machine reisde 84 jaar rond, tot ze in 1854 verbrandde.</p>
+      <p>Bij de schaakmachine was de vraag dus met een schroevendraaier te beantwoorden. Bij een chatbot niet: je kunt elk onderdeel bekijken en nog steeds van mening verschillen over wat er gebeurt.</p>
+      <p>Dan komt het aan op argumenten. De filosofie toetst een argument door een geval te zoeken waarin de reden wel opgaat en de conclusie niet. Zo’n bedacht geval heet een <b>gedachte-experiment</b>.</p>
     </div>
   </article>
 
   <div class="redenen" id="redenen">
-    <h2>Wat is jouw reden?</h2>
-    <p>Filosofen doen iets eenvoudigs: ze nemen een reden serieus en zoeken een geval waarin hij niet klopt. Kies wat het meest op jouw gedachte lijkt. Daarna mag je de andere proberen.</p>
-    <div class="ballonnen" id="ballonnen" role="group" aria-label="Kies een reden">
-      <button type="button" data-reden="praat" aria-pressed="false" aria-controls="praat">Hij praat als een mens. Dan is er iemand.</button>
-      <button type="button" data-reden="tekens" aria-pressed="false" aria-controls="tekens">Hij schuift met tekens. Hij begrijpt er niets van.</button>
-      <button type="button" data-reden="chips" aria-pressed="false" aria-controls="chips">Hij is van chips. Voelen doe je met hersenen.</button>
-      <button type="button" data-reden="binnen" aria-pressed="false" aria-controls="binnen">Kijk erin: je ziet alleen rekenwerk, geen gevoel.</button>
-      <button type="button" data-reden="kiest" aria-pressed="false" aria-controls="kiest">Hij volgt gewoon zijn berekening. Ik kies zelf.</button>
+    <h2>Vijf argumenten, vijf gedachte-experimenten</h2>
+    <p>Het eerste argument pleit voor een ervarende chatbot, de andere vier ertegen. Begin met het argument dat jou het sterkst lijkt.</p>
+    <div class="ballonnen" id="ballonnen" role="group" aria-label="Kies een argument">
+      <button type="button" data-reden="praat" aria-pressed="false" aria-controls="praat">Een chatbot praat als een mens, dus is er iemand.</button>
+      <button type="button" data-reden="tekens" aria-pressed="false" aria-controls="tekens">Een chatbot verwerkt tekens en begrijpt er niets van.</button>
+      <button type="button" data-reden="chips" aria-pressed="false" aria-controls="chips">Voor ervaring zijn hersenen nodig, geen chips.</button>
+      <button type="button" data-reden="binnen" aria-pressed="false" aria-controls="binnen">Binnenin is alleen rekenwerk te vinden, geen gevoel.</button>
+      <button type="button" data-reden="kiest" aria-pressed="false" aria-controls="kiest">Een chatbot volgt een berekening, een mens kiest zelf.</button>
     </div>
   </div>
 
   <article class="tegen" id="praat" hidden>
-    <h2 tabindex="-1">Praat dan eerst eens met Eliza</h2>
+    <h2 tabindex="-1">Hoeveel bewijst een goed gesprek?</h2>
     <div class="tweeluik">
       <div>
-        <p>Vertel haar hoe het met je gaat. Ze luistert, en vraagt door.</p>
+        <p>Eliza, uit 1966, was een van de eerste programma’s waarmee je een gesprek kon typen. Dit is een kleine nabouw in het Nederlands. Typ een paar zinnen en open daarna het mechaniek.</p>
         <div class="gesprek">
           <ol id="eliza" aria-live="polite"></ol>
           <div class="voorzet" id="voorzet"><button type="button">Ik voel me moe</button><button type="button">Mijn baas luistert nooit</button><button type="button">Ik denk dat jij mij begrijpt</button></div>
-          <form id="eliza-form"><label for="eliza-in">Jouw zin</label><div><input id="eliza-in" type="text" maxlength="140" autocomplete="off" placeholder="Bijvoorbeeld: ik ben boos op mijn broer"><button type="submit">Zeg</button></div></form>
+          <form id="eliza-form"><label for="eliza-in">Jouw zin</label><div><input id="eliza-in" type="text" maxlength="140" autocomplete="off" placeholder="Bijvoorbeeld: ik ben boos op mijn broer"><button type="submit">Verstuur</button></div></form>
         </div>
-        <button type="button" id="klep" aria-pressed="false">Doe de klep open</button>
+        <button type="button" id="klep" aria-pressed="false">Toon het mechaniek</button>
       </div>
       <div>
-        <p id="klep-tekst">Wat denk je: luistert ze? Doe daarna de klep open.</p>
+        <p id="klep-tekst">Let op hoe snel de antwoorden als aandacht aanvoelen.</p>
         <div id="na-klep" hidden>
-          <p>Meer is het niet: een paar regels die jouw zin omdraaien. Joseph Weizenbaum maakte het origineel tussen 1964 en 1966. Zijn secretaresse had hem eraan zien bouwen. Toch vroeg ze hem de kamer uit te gaan, zodat ze alleen met Eliza kon praten.</p>
-          <p><b>Iemand horen is dus nog geen bewijs dat er iemand is.</b> Wij horen heel snel iemand.</p>
+          <p>Het programma zoekt een bekend patroon, draait ‘ik’ om in ‘jij’ en vult een vaste zin aan. Verder is er niets. De maker, Joseph Weizenbaum, beschreef hoe zijn secretaresse, die hem eraan had zien werken, hem toch vroeg de kamer te verlaten toen ze ermee praatte.</p>
+          <p>De neiging om achter taal iemand te vermoeden heet sindsdien het <b>Eliza-effect</b>. Dat wij iemand horen, zegt dus eerst iets over ons.</p>
         </div>
       </div>
     </div>
     <div class="turing">
-      <h3>Maar wat is dan wél een bewijs?</h3>
-      <p>Alan Turing vond ‘Kan een machine denken?’ in 1950 te vaag. Hij maakte er een spel van: je typt met twee onbekenden, een mens en een machine. Kun jij ze niet uit elkaar houden, dan heeft de machine gewonnen. Dit antwoord komt uit zijn artikel.</p>
-      <blockquote><p>‘Tel 34957 en 70764 op.’</p><p>Stilte van ongeveer 30 seconden.</p><p>‘105621.’</p></blockquote>
-      <div class="kies" id="turing-kies" role="group" aria-label="Wie gaf dit antwoord?"><button type="button" data-t="mens" aria-pressed="false">Dit is een mens</button><button type="button" data-t="machine" aria-pressed="false">Dit is een machine</button></div>
+      <h3>De test van Turing</h3>
+      <p>Alan Turing vond de vraag of machines denken in 1950 te vaag om te bespreken. Hij verving haar door een proef: een ondervrager typt met een mens en een machine en moet zeggen wie wie is. In zijn artikel staat dit voorbeeld.</p>
+      <blockquote><p>‘Tel 34957 en 70764 op.’</p><p>Een pauze van ongeveer 30 seconden.</p><p>‘105621.’</p></blockquote>
+      <div class="kies" id="turing-kies" role="group" aria-label="Wie gaf dit antwoord?"><button type="button" data-t="mens" aria-pressed="false">Dit antwoord komt van een mens</button><button type="button" data-t="machine" aria-pressed="false">Dit antwoord komt van een machine</button></div>
       <p class="weerwoord" id="turing-tekst" aria-live="polite"></p>
     </div>
+
+    <details class="diep"><summary>Turing 1950: wat de test wel en niet beweert</summary><div class="diep-in">
+      <p>In het oorspronkelijke imitatiespel moet een ondervrager een man en een vrouw uit elkaar houden. Turing laat de machine de plaats van de man innemen. Zijn voorspelling was bescheiden en precies: over ongeveer vijftig jaar zou een gemiddelde ondervrager na vijf minuten hooguit 70 procent kans hebben op de juiste keuze.</p>
+      <p>Het bezwaar dat een machine misschien alles goed zegt zonder iets te ervaren, kende hij. Zijn antwoord: neem je dat serieus, dan weet je het van andere mensen ook niet zeker. Wij houden ons aan ‘de beleefde afspraak dat iedereen denkt’. Dat is het klassieke <b>probleem van andere geesten</b>. Turing gebruikt het om de bewijslast te verschuiven, niet om bewustzijn te bewijzen.</p>
+      <p>Hoe je de uitslag leest, hangt af van wat je de test laat zijn:</p>
+      <dl class="paren">
+        <dt>Definitie</dt><dd>Denken ís zo kunnen praten. Dit is een vorm van behaviorisme: een geest is niets meer dan gedrag en de aanleg daartoe.</dd>
+        <dt>Voldoende bewijs</dt><dd>Wie slaagt, denkt. Wie zakt, kan nog steeds denken, zoals een baby of een hond.</dd>
+        <dt>Weerlegbaar bewijs</dt><dd>James Moor: slagen is een goede aanwijzing, tot je iets over de binnenkant ontdekt dat haar ontkracht. Bij Eliza gebeurt dat zodra je het mechaniek ziet.</dd>
+      </dl>
+      <p>De proef uit 2025 van Cameron Jones en Benjamin Bergen volgde Turings opzet met drie partijen, met bijna 500 deelnemers en gesprekken van vijf minuten. Als mens werden aangewezen: GPT-4.5 met een opgedragen personage in 73 procent van de gevallen, LLaMa-3.1 met personage in 56 procent, GPT-4.5 zonder personage in 36 procent, Eliza in 23 procent en GPT-4o in 21 procent. Met en zonder personage was het GPT-4.5 van hetzelfde niveau, alleen de opdracht verschilde. Dat maakt de score eerder een maat voor imitatie dan voor denken.</p>
+    </div></details>
+
+    <details class="diep"><summary>Block 1981: een opzoektabel die elk gesprek aankan</summary><div class="diep-in">
+      <p>Ned Block bedacht een machine die de test haalt en toch niets begrijpt. Ze bevat een tabel met elk zinnig gesprek dat in de beschikbare tijd past. Na elke zin van de ondervrager zoekt ze een passend vervolg op. Gedrag en aanleg zijn die van een mens, maar het geheel heeft volgens Block ‘de intelligentie van een broodrooster’. Als dat klopt, volgt:</p>
+      <ol class="stappen"><li>De tabelmachine gedraagt zich in elk gesprek als een denkend mens.</li><li>De tabelmachine denkt niet.</li><li>Dus is denken niet hetzelfde als het juiste gedrag. Het maakt uit hóé het gedrag tot stand komt.</li></ol>
+      <p>Hoe groot is die tabel? Claude Shannon schatte in 1951 hoeveel keuze Engelse tekst per letter werkelijk laat: ongeveer 0,6 tot 1,3 bit. Het aantal aannemelijke teksten van <i>n</i> letters is dan ruwweg</p>
+      <p class="formule"><math display="block"><mi>N</mi><mo>≈</mo><msup><mn>2</mn><mrow><mi>H</mi><mi>n</mi></mrow></msup></math></p>
+      <p>met <i>H</i> het aantal bits per letter. Elke extra bit verdubbelt het aantal.</p>
+      <label for="letters">Lengte van het gesprek <output id="o-letters" for="letters"></output></label><input type="range" id="letters" min="20" max="1500" step="10" value="200">
+      <label for="bits">Keuze per letter <output id="o-bits" for="bits"></output></label><input type="range" id="bits" min="6" max="13" value="10">
+      <figure class="plaat"><svg id="tabel" viewBox="0 0 760 190" role="img" aria-labelledby="tabel-tekst"></svg></figure>
+      <p id="tabel-tekst" aria-live="polite"></p>
+      <p>Daar zit de belangrijkste tegenwerping. De tabel is logisch mogelijk, maar natuurkundig onmogelijk. Wie in de echte wereld zo’n gesprek volhoudt, moet dus iets slimmers doen: samenvatten, generaliseren, een model bijhouden. Verdedigers van de test zeggen daarom dat gedrag in de praktijk wél sterk bewijs is voor een rijke binnenkant. Block hoeft dat niet te ontkennen. Hij wilde alleen laten zien dat denken en gedrag niet per definitie samenvallen. Of die rijke binnenkant ook iets erváárt, is weer een andere vraag.</p>
+    </div></details>
     <div class="oordeel" data-oordeel="praat"></div>
   </article>
 
   <article class="tegen" id="tekens" hidden>
-    <h2 tabindex="-1">Ga zelf maar in de machine zitten</h2>
-    <p>Je zit in een kamer zonder ramen. Door een gleuf vallen briefjes in het Chinees. Jij hebt een regelboek. Zoek de tekens op en schuif het antwoord naar buiten.</p>
-    <figure class="plaat"><svg id="kamer" viewBox="0 0 760 330" role="img" aria-label="Een opengewerkte kamer. Links een gleuf waar een briefje binnenkomt, in het midden jij aan een tafel met een regelboek, rechts een gleuf naar buiten. Buiten staat Li."></svg></figure>
+    <h2 tabindex="-1">De Chinese kamer</h2>
+    <p>John Searle vroeg zijn lezers in 1980 de plaats van de computer in te nemen. Je zit in een afgesloten kamer. Door een gleuf komen briefjes in het Chinees binnen. Een regelboek zegt welke tekens je moet teruggeven. Beantwoord de drie briefjes.</p>
+    <figure class="plaat"><svg id="kamer" viewBox="0 0 760 330" role="img" aria-label="Doorsnede van een kamer. Links een gleuf waar een briefje binnenkomt, in het midden jij aan een tafel met een regelboek, rechts een gleuf naar buiten. Buiten staat Li, die Chinees leest."></svg></figure>
     <div class="tweeluik boekwerk">
       <div class="briefje" id="briefje" aria-live="polite"></div>
       <div><h3>Het regelboek</h3><ul id="boek" class="boek"></ul></div>
@@ -91,134 +117,306 @@
     <p class="weerwoord" id="kamer-tekst" aria-live="polite"></p>
     <div id="kamer-na" hidden>
       <div class="tweeluik">
-        <div><h3>Wat Li buiten meemaakte</h3><ol class="li-gesprek" id="li"></ol></div>
+        <div><h3>Hetzelfde gesprek, van buiten gezien</h3><ol class="li-gesprek" id="li"></ol></div>
         <div>
-          <p>Li weet zeker dat er binnen iemand Chinees spreekt. Jij weet beter. John Searle bedacht deze kamer in 1980. Zijn punt: een computer doet precies wat jij net deed, dus een computer begrijpt ook niets.</p>
-          <h3>En nu de tegenaanval</h3>
-          <div class="kies" id="kamer-kies" role="group" aria-label="Kies een tegenwerping"><button type="button" data-k="geheel" aria-pressed="false">Niet jij, maar de hele kamer begrijpt het</button><button type="button" data-k="robot" aria-pressed="false">Geef de kamer ogen en handen</button></div>
+          <p>Voor Li zit er binnen iemand die Chinees spreekt. Jij hebt alleen vormen vergeleken. Searles conclusie: een computer doet ook niets anders dan vormen verwerken volgens regels, dus een programma uitvoeren is niet genoeg om iets te begrijpen.</p>
+          <h3>De twee bekendste tegenwerpingen</h3>
+          <div class="kies" id="kamer-kies" role="group" aria-label="Kies een tegenwerping"><button type="button" data-k="geheel" aria-pressed="false">Niet jij, maar het hele systeem begrijpt het</button><button type="button" data-k="robot" aria-pressed="false">Verbind de kamer met camera’s en een lichaam</button></div>
           <p id="kamer-ant" class="weerwoord" aria-live="polite"></p>
         </div>
       </div>
     </div>
+
+    <details class="diep"><summary>Searles argument in vier stappen, en waar het wordt aangevallen</summary><div class="diep-in">
+      <p>Searle richt zich tegen wat hij <b>sterke AI</b> noemt: de stelling dat een juist geprogrammeerde computer letterlijk een geest heeft. Tegen zwakke AI, de computer als gereedschap om de geest te onderzoeken, had hij geen bezwaar. Later vatte hij de kamer samen in een redenering:</p>
+      <ol class="stappen"><li>Programma’s zijn formeel: ze werken op de vorm van tekens (<b>syntaxis</b>).</li><li>Gedachten hebben inhoud: ze gaan ergens over (<b>semantiek</b>).</li><li>Syntaxis is niet voldoende voor semantiek. Dit moet de kamer aantonen.</li><li>Dus is het uitvoeren van een programma niet voldoende voor een geest.</li></ol>
+      <p>De redenering is geldig: wie de eerste drie stappen aanvaardt, moet de vierde aanvaarden. De discussie gaat vooral over stap 3.</p>
+      <dl class="paren">
+        <dt>Het systeem begrijpt</dt><dd>De mens is maar een onderdeel, zoals een processor. Searle: leer alle regels uit je hoofd, dan ben jij het hele systeem en begrijp je nog steeds niets. Critici: dan draaien er misschien twee systemen in één hoofd, en weet het ene niet wat het andere begrijpt.</dd>
+        <dt>De robot</dt><dd>Betekenis ontstaat door contact met de wereld. Searle: waarnemingen komen ook als tekens binnen, dus dat voegt aan het begrip niets toe.</dd>
+        <dt>De hersensimulator</dt><dd>Laat het programma elke zenuwcel van een Chineesspreker nabootsen. Searle: stel je dat voor met waterleidingen en kranen. Dat bootst de vorm van het vuren na, niet het vermogen van hersenen om betekenis voort te brengen.</dd>
+        <dt>Andere geesten</dt><dd>Hoe weet je dan dat een mens Chinees begrijpt? Searle: de vraag is niet hoe ik het weet, maar wát ik toeschrijf als ik begrip toeschrijf.</dd>
+      </dl>
+      <p>Searle is geen dualist. Volgens hem zijn wij zelf machines die denken, dankzij de oorzakelijke eigenschappen van hersenen. Een simulatie van een grote brand steekt de buurt niet aan, en een simulatie van begrip begrijpt niet. De tegenvraag ligt voor de hand: een gesimuleerde berekening ís een berekening. Lijkt begrijpen meer op branden of op rekenen?</p>
+    </div></details>
+
+    <details class="diep"><summary>De moderne versie: kan een taalmodel betekenis leren uit tekst alleen?</summary><div class="diep-in">
+      <p>Emily Bender en Alexander Koller brachten het argument in 2020 naar taalmodellen. Zij noemen <b>vorm</b> alles wat je aan taal kunt waarnemen, en <b>betekenis</b> de relatie tussen die vorm en iets buiten de taal. Hun stelling: wie alleen vorm te zien krijgt, heeft geen manier om betekenis te leren.</p>
+      <p>Hun beeld is een octopus die een telegraafkabel tussen twee eilanden aftapt. Na lang luisteren kan hij een van de twee nadoen. Dat gaat goed bij praatjes over het weer, tot de ander wordt aangevallen door een beer en vraagt hoe je van stokken een wapen maakt. De octopus heeft nooit een stok gezien.</p>
+      <p>Daartegenover staat onderzoek naar wat een model vanbinnen opbouwt. Kenneth Li en collega’s trainden in 2022 een klein taalmodel op reeksen zetten van het bordspel Othello. Het kreeg nooit een bord te zien. Toch konden zij uit de activiteit binnenin aflezen welke stukken waar lagen, met een foutpercentage van 1,7 in de beste laag. Bij een ongetraind netwerk was dat ongeveer 26. Veranderden zij die inwendige bordstand, dan veranderde het model zijn zetten mee.</p>
+      <p>Dat weerlegt de octopus niet, want een spelbord ligt geheel vast in de zetten en de wereld niet in tekst. Het weerlegt wel het idee dat zo’n model alleen losse woordvolgordes onthoudt. De open vraag is of een inwendig model van de wereld genoeg is voor betekenis, of dat er een band met de dingen zelf nodig is.</p>
+    </div></details>
     <div class="oordeel" data-oordeel="tekens"></div>
   </article>
 
   <article class="tegen" id="chips" hidden>
-    <h2 tabindex="-1">Dan vervangen we jouw hersenen, cel voor cel</h2>
-    <p>Elke zenuwcel krijgt signalen en geeft signalen door. Stel dat er een chipje bestaat dat precies hetzelfde doet. We zetten er één in jouw hoofd. Je merkt niets. Dan nog één. Schuif maar door.</p>
+    <h2 tabindex="-1">Vervang de hersenen, cel voor cel</h2>
+    <p>Neem aan dat er een chip bestaat die precies doet wat één zenuwcel doet: dezelfde signalen erin, dezelfde signalen eruit. Een chirurg vervangt je zenuwcellen een voor een. Omdat elk onderdeel hetzelfde doet, verandert er niets aan je gedrag. Verandert er iets aan wat je ervaart?</p>
     <div class="tweeluik breed-links">
       <div>
-        <figure class="plaat"><svg id="ruil" viewBox="0 0 520 430" role="img" aria-label="Een hoofd van opzij, met binnenin honderd zenuwcellen. Ronde cellen worden een voor een vierkante chips."></svg></figure>
+        <figure class="plaat"><svg id="ruil" viewBox="0 0 520 430" role="img" aria-label="Doorsnede van een hoofd met honderd zenuwcellen. Ronde cellen worden een voor een vierkante chips."></svg></figure>
         <label for="deel">Vervangen door chips <output id="o-deel" for="deel">0%</output></label>
         <input type="range" id="deel" min="0" max="100" value="0">
       </div>
       <div>
         <p id="deel-tekst"></p>
-        <div class="kies onder-elkaar" id="ruil-kies" role="group" aria-label="Wat gebeurt er met het licht van binnen?">
-          <button type="button" data-r="hier" aria-pressed="false">Hier, op dit punt, gaat het licht uit</button>
-          <button type="button" data-r="dooft" aria-pressed="false">Het dooft langzaam</button>
-          <button type="button" data-r="blijft" aria-pressed="false">Het blijft aan, tot en met 100%</button>
+        <div class="kies onder-elkaar" id="ruil-kies" role="group" aria-label="Wat gebeurt er met de ervaring?">
+          <button type="button" data-r="hier" aria-pressed="false">Op dit punt verdwijnt de ervaring plotseling</button>
+          <button type="button" data-r="dooft" aria-pressed="false">De ervaring dooft geleidelijk uit</button>
+          <button type="button" data-r="blijft" aria-pressed="false">De ervaring blijft, tot en met 100%</button>
         </div>
         <p class="weerwoord" id="ruil-tekst" aria-live="polite"></p>
-        <p>David Chalmers werkte dit in 1995 uit. Hij vindt een licht dat stiekem dooft zo onwaarschijnlijk dat hij kiest voor ‘het blijft aan’. Dan telt niet waar je van gemaakt bent, maar hoe je in elkaar zit. Dat zegt nog niet dat een chatbot zo in elkaar zit.</p>
+        <p>David Chalmers werkte dit in 1995 uit. Hij acht de derde mogelijkheid verreweg het waarschijnlijkst. Dan bepaalt niet het materiaal of er ervaring is, maar de manier waarop de onderdelen samenwerken. Dat helpt de chatbot minder dan het lijkt: een taalmodel is niet georganiseerd zoals hersenen.</p>
       </div>
     </div>
+
+    <details class="diep"><summary>Chalmers 1995: dovende en dansende ervaringen</summary><div class="diep-in">
+      <p>Chalmers verdedigt het beginsel van <b>organisatorische invariantie</b>: twee systemen met tot in detail dezelfde functionele organisatie hebben dezelfde bewuste ervaringen. Hij redeneert uit het ongerijmde. Stel dat de versie van chips niets ervaart. Dan ligt tussen de twee een reeks tussenstappen, en moet er onderweg iets gebeuren.</p>
+      <dl class="paren">
+        <dt>Plotseling weg</dt><dd>Dan hangt een hele ervaringswereld af van één zenuwcel. Zo’n sprong past niet bij de geleidelijke natuurwetten die we verder kennen.</dd>
+        <dt>Geleidelijk gedoofd</dt><dd>Halverwege ziet iemand flets roze waar hij oprecht helderrood meldt. Zijn denken werkt, maar hij vergist zich stelselmatig over alles wat hij ervaart. Chalmers vindt dat mogelijk als gedachte, maar hoogst onaannemelijk.</dd>
+        <dt>Dansend</dt><dd>Leg naast een stuk hersenen een kopie van chips, met een schakelaar ertussen. Als chips een andere ervaring geven, springt je beeld bij elke omschakeling van rood naar blauw en terug. Toch merk je niets, want al je reacties blijven gelijk.</dd>
+      </dl>
+      <p>Het argument rust op drie aannames: dat zo’n vervanging kan, dat natuurwetten geen willekeurige sprongen maken, en dat je een grote verandering in je ervaring zou opmerken. De laatste is de zwakste. ‘Opmerken’ is zelf een functie en blijft dus per constructie gelijk. Wie ervaring van functie losmaakt, kan volhouden dat er wel iets verandert en niemand het merkt.</p>
+      <p>Anil Seth verdedigt daartegenover een <b>biologisch naturalisme</b>: bewustzijn hangt samen met leven, dus met een stofwisseling en een lichaam dat zichzelf in stand houdt. Een zenuwcel doet dan veel meer dan signalen doorgeven, en de chip uit het gedachte-experiment bestaat misschien niet eens in principe. Echte kunstmatige ervaring wordt volgens hem pas aannemelijker als AI meer op hersenen of op levende wezens gaat lijken.</p>
+    </div></details>
+
+    <details class="diep"><summary>Telt de bedrading mee? Twee schakelingen met hetzelfde antwoord</summary><div class="diep-in">
+      <p>De <b>geïntegreerde-informatietheorie</b> (IIT) van Giulio Tononi verwerpt het beginsel van Chalmers. Volgens IIT is bewustzijn een eigenschap van de oorzakelijke structuur zelf, uitgedrukt in de grootheid Φ (phi). Een netwerk waarin signalen alleen vooruit lopen, heeft altijd Φ = 0, wat het ook uitrekent. Tononi en Christof Koch trekken de conclusie dat een digitale simulatie van je hersenen niets ervaart, net zoals een gesimuleerde ster de ruimte om de computer niet kromt.</p>
+      <p>Hieronder doen twee schakelingen hetzelfde: ze zeggen of het aantal enen in de invoer oneven is. De bovenste onthoudt haar tussenstand via een terugkoppeling. De onderste heeft die lus uitgevouwen tot een keten. Verander de invoer.</p>
+      <div class="kies" id="vouw-bits" role="group" aria-label="Invoer, vier bits"></div>
+      <figure class="plaat"><svg id="vouw" viewBox="0 0 760 330" role="img" aria-labelledby="vouw-tekst"></svg></figure>
+      <p id="vouw-tekst" aria-live="polite"></p>
+      <p>Adrien Doerig en collega’s maakten hiervan in 2019 een bezwaar, het <b>uitvouwargument</b>. Bij elk netwerk met terugkoppeling bestaat een vooruitlopend netwerk met dezelfde invoer en uitvoer. Alles wat een proefpersoon meldt, is uitvoer. Geen experiment kan de twee dus uit elkaar houden, terwijl IIT zegt dat hun bewustzijn verschilt. Dan is de theorie óf onjuist óf niet te toetsen.</p>
+      <p>Aanhangers van IIT antwoorden dat gedrag nooit de definitie van bewustzijn was. Zo keert de oude vraag van Turing en Block terug: bewijst gedrag iets, of alleen de binnenkant? Dit voorbeeld met vier bits is een illustratie; we hebben Φ hier niet uitgerekend.</p>
+    </div></details>
     <div class="oordeel" data-oordeel="chips"></div>
   </article>
 
   <article class="tegen" id="binnen" hidden>
-    <h2 tabindex="-1">Kijk dan ook in je eigen hoofd</h2>
-    <p>Iemand stoot zijn teen en roept ‘au’. Een chatbot schrijft ‘au’. Zoek bij allebei de pijn. Hoe dieper je schuift, hoe verder je naar binnen gaat.</p>
-    <figure class="plaat"><svg id="diep" viewBox="0 0 760 320" role="img" aria-labelledby="diep-tekst"></svg></figure>
-    <label for="laag">Inzoomen <output id="o-laag" for="laag"></output></label>
+    <h2 tabindex="-1">Zoek de pijn in een brein</h2>
+    <p>Iemand stoot zijn teen en zegt ‘au’. Een chatbot schrijft ‘au’. Zoom bij allebei in en kijk op welk niveau de pijn te zien is.</p>
+    <figure class="plaat"><svg id="zoom" viewBox="0 0 760 320" role="img" aria-labelledby="zoom-tekst"></svg></figure>
+    <label for="laag">Niveau <output id="o-laag" for="laag"></output></label>
     <input type="range" id="laag" min="0" max="3" value="0">
-    <p class="weerwoord" id="diep-tekst" aria-live="polite"></p>
+    <p class="weerwoord" id="zoom-tekst" aria-live="polite"></p>
     <div class="fotorij">
       <figure class="foto"><img src="foto/zenuwcel.jpg" width="611" height="715" loading="lazy" alt="Oude inkttekening van twee zenuwcellen met fijn vertakte takken."><figcaption>Zenuwcellen uit de kleine hersenen, getekend in 1899. Beeld: <a href="https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg">Santiago Ramón y Cajal</a>, publiek domein.</figcaption></figure>
       <div>
         <h3>De molen van Leibniz</h3>
-        <p>Dit probleem is ouder dan de computer. In 1714 vroeg Gottfried Leibniz je een denkende machine voor te stellen, zo groot als een molen. Je loopt naar binnen. Je ziet onderdelen die tegen elkaar duwen, maar nergens een gedachte of een gevoel.</p>
-        <p><b>Niets zien bewijst dus niet dat er niets is.</b> Anders was er bij jou ook niemand thuis.</p>
+        <p>Gottfried Leibniz beschreef het probleem in 1714. Stel dat een machine kan denken en voelen, en vergroot haar tot je erin kunt lopen als in een molen. Je treft onderdelen aan die tegen elkaar duwen, en nergens iets wat een waarneming verklaart.</p>
+        <p>Leibniz concludeerde dat waarneming niet uit mechaniek kan bestaan. De voorzichtiger conclusie: <b>niets zien bewijst niet dat er niets is</b>. Anders zouden mensen ook niets ervaren.</p>
       </div>
       <figure class="foto"><img src="foto/vleermuis.jpg" width="617" height="375" loading="lazy" alt="Een vliegende vleermuis met grote oren tegen een donkere lucht."><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Big-eared-townsend-fledermaus.jpg">National Park Service</a>, publiek domein.</figcaption></figure>
       <div>
         <h3>Hoe is het om een vleermuis te zijn?</h3>
-        <p>Thomas Nagel vroeg dat in 1974. Een vleermuis ‘ziet’ met echo’s. Je kunt alles meten aan zijn oren en hersenen, en dan nog weet je niet hoe dat voor hem is.</p>
-        <p>Dat is wat mensen met <b>bewustzijn</b> bedoelen: het is op een bepaalde manier om jou te zijn. Is het ook op een bepaalde manier om een chatbot te zijn?</p>
+        <p>Thomas Nagel stelde die vraag in 1974. Een vleermuis neemt de ruimte waar met echo’s. Ook met volledige kennis van zijn oren en hersenen weten we niet hoe dat voor de vleermuis is.</p>
+        <p>Daarmee gaf hij de gangbare omschrijving van <b>bewustzijn</b>: een wezen is bewust als het op een bepaalde manier ís om dat wezen te zijn. Voor een steen is er niets dat zo is. En voor een chatbot?</p>
       </div>
     </div>
+
+    <details class="diep"><summary>Het moeilijke probleem, en vier manieren om ermee om te gaan</summary><div class="diep-in">
+      <p>Chalmers onderscheidde in 1995 twee soorten vragen. De ‘makkelijke’ gaan over functies: hoe hersenen prikkels onderscheiden, informatie samenbrengen, aandacht richten, over zichzelf berichten. Moeilijk genoeg, maar we weten wat voor verklaring we zoeken, namelijk een mechanisme. Het <b>moeilijke probleem</b> blijft daarna over: waarom gaat het uitvoeren van die functies samen met ervaring?</p>
+      <p>Nagel trok geen conclusie tegen het materialisme. Hij schreef dat het een vergissing zou zijn om daaruit af te leiden dat het onjuist is. Zijn punt is dat we nog niet begrijpen hoe het waar kan zijn. Ook merkte hij al op dat je functionele toestanden kunt toeschrijven aan robots die zich als mensen gedragen en niets ervaren, met in een voetnoot de twijfel of zulke robots wel echt mogelijk zijn.</p>
+      <dl class="paren">
+        <dt>Functionalisme</dt><dd>Een geestelijke toestand ís zijn rol: wat hem veroorzaakt en wat hij teweegbrengt. Voor een machine: ervaring kan, als de organisatie klopt.</dd>
+        <dt>Identiteit met biologie</dt><dd>Pijn is een bepaald hersenproces, zoals water H₂O is. Voor een machine: imitatie van het gedrag is niet genoeg.</dd>
+        <dt>Illusionisme</dt><dd>Er is geen extra ervaring naast de functies. Te verklaren valt waarom wij zo zeker weten van wel. Voor een machine: de vraag is of zij dezelfde zelfbeschrijving opbouwt.</dd>
+        <dt>Panpsychisme</dt><dd>Iets van ervaring hoort bij alle materie. Voor een machine: de vraag is of de stukjes een geheel vormen.</dd>
+      </dl>
+      <p>Geen van de vier is weerlegd, en elk geeft een ander antwoord over de chatbot. Wie zegt het zeker te weten, zegt dus ook het moeilijke probleem te hebben opgelost.</p>
+    </div></details>
+
+    <details class="diep"><summary>Toch meten: veertien kenmerken uit de hersenwetenschap</summary><div class="diep-in">
+      <p>In 2023 kozen negentien onderzoekers, onder wie Patrick Butlin en Robert Long, een praktische weg. Zij lazen in de belangrijkste wetenschappelijke theorieën welke eigenschappen een bewust systeem zou moeten hebben, en zochten die in bestaande AI.</p>
+      <dl class="paren">
+        <dt>Terugkerende verwerking</dt><dd>2 kenmerken. Signalen lopen terug naar eerdere stappen en vormen een samenhangend waarnemingsbeeld.</dd>
+        <dt>Mondiale werkruimte</dt><dd>4 kenmerken. Gespecialiseerde modules delen een krappe werkruimte, en wat daarin staat, wordt overal beschikbaar.</dd>
+        <dt>Hogere-ordetheorieën</dt><dd>4 kenmerken. Het systeem bewaakt zijn eigen waarnemingen en scheidt betrouwbare signalen van ruis.</dd>
+        <dt>Aandachtsschema</dt><dd>1 kenmerk. Het heeft een model van zijn eigen aandacht.</dd>
+        <dt>Voorspellende verwerking</dt><dd>1 kenmerk. Waarneming werkt met voorspellingen die worden bijgesteld.</dd>
+        <dt>Handelen en lichaam</dt><dd>2 kenmerken. Het streeft doelen na en houdt rekening met wat zijn eigen bewegingen met de waarneming doen.</dd>
+      </dl>
+      <p>Hun conclusie: geen van de toen bekende systemen leek bewust, en er waren geen duidelijke technische hindernissen om systemen te bouwen die aan de kenmerken voldoen.</p>
+      <p>De methode heeft een open fundament. Zij neemt aan dat het juiste type berekening voldoende is voor bewustzijn. De auteurs noemen dat zelf een werkhypothese, gekozen om praktische redenen. Volgens IIT en Seth is juist die aanname onjuist, en dan zegt een hoge score niets. Gedrag telt bewust niet mee, omdat een taalmodel is getraind op teksten van mensen die over hun ervaringen schrijven.</p>
+    </div></details>
     <div class="oordeel" data-oordeel="binnen"></div>
   </article>
 
   <article class="tegen" id="kiest" hidden>
-    <h2 tabindex="-1">Bewijs het: kies iets onvoorspelbaars</h2>
-    <p>Druk steeds op links of rechts, zo willekeurig als je kunt. Voordat je drukt, heeft dit programmaatje al geraden wat je gaat doen. Raadt het duidelijk vaker goed dan de helft, dan zit er een patroon in jouw vrije keuze.</p>
+    <h2 tabindex="-1">Hoe voorspelbaar is een vrije keuze?</h2>
+    <p>Druk minstens dertig keer op links of rechts, zo willekeurig mogelijk. Vóór elke druk legt een klein programma vast wat je gaat doen, op basis van je eerdere keuzes. Tegen echt toeval haalt het gemiddeld 50 procent.</p>
     <div class="raad">
       <div class="raad-knoppen"><button type="button" data-z="0">← Links</button><button type="button" data-z="1">Rechts →</button></div>
-      <svg id="raad-plaat" viewBox="0 0 760 210" role="img" aria-label="Lijn met het deel van je keuzes dat het programma goed raadde. De streep in het midden is puur toeval."></svg>
+      <svg id="raad-plaat" viewBox="0 0 760 210" role="img" aria-label="Lijn met het deel van je keuzes dat het programma goed voorspelde. De streep in het midden is toeval."></svg>
       <p class="weerwoord" id="raad-tekst" aria-live="polite"></p>
       <div class="kies"><button type="button" id="munt">Laat een munt 100 keer kiezen</button><button type="button" id="raad-weg">Begin opnieuw</button></div>
     </div>
     <div class="tweeluik">
-      <p>Claude Shannon, een van de grondleggers van de computer, bouwde in 1953 al zo’n ‘gedachtelezer’. Dit programma kijkt alleen wat je eerder deed na dezelfde laatste drukken. Mensen wisselen meestal te vaak af.</p>
-      <p>Een munt is wél onvoorspelbaar. Is een munt dan vrijer dan jij? Vast niet. David Hume zocht vrijheid daarom ergens anders: je bent vrij als je doet wat je <b>zelf wilt</b>, zonder ketenen, ook al heeft dat willen een oorzaak. Blijft over: wil een chatbot iets?</p>
+      <p>Bij Bell Labs bouwden David Hagelbarger en Claude Shannon rond 1953 al zulke machines. Mensen blijken slecht in willekeur: ze wisselen te vaak af en vallen terug in patronen die ze zelf niet opmerken.</p>
+      <p>Onvoorspelbaar zijn is alleen geen vrijheid, want een munt is het ook. David Hume zocht vrijheid elders: je bent vrij als je handelt zoals je <b>zelf wilt</b>, zonder dwang, ook als dat willen oorzaken heeft. Dan is niet de vraag of een chatbot een berekening volgt, maar of hij iets wil.</p>
     </div>
+
+    <details class="diep"><summary>Hoe zeker is jouw uitslag? De rekensom achter de voorspeller</summary><div class="diep-in">
+      <p>Ook bij puur toeval haalt een voorspeller soms 60 procent, zeker bij weinig pogingen. De toets is daarom: hoe groot is de kans op minstens dit aantal treffers als elke druk een muntworp was? Bij <i>k</i> treffers uit <i>n</i> pogingen is dat</p>
+      <p class="formule"><math display="block"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>k</mi></mrow><mi>n</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>i</mi></mfrac><mo>)</mo></mrow><msup><mrow><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mi>n</mi></msup></math></p>
+      <p>oftewel: tel alle reeksen met <i>k</i> of meer treffers en deel door het totale aantal reeksen.</p>
+      <p class="uitslag" id="raad-diep" aria-live="polite"></p>
+      <p>Ter vergelijking: Hagelbargers machine SEER won 5.218 van de 9.795 spelletjes. Dat is maar 53,3 procent, maar bij zoveel spelletjes ligt het 6,5 standaardafwijkingen boven toeval. Een klein effect kan dus zeer zeker zijn, en een groot effect in dertig drukken onzeker.</p>
+      <p>Het programma hier kijkt naar wat er eerder volgde op dezelfde laatste een tot vier keuzes. Langere en recentere overeenkomsten tellen zwaarder. Het bewijst niet dat je keuzes vastliggen, alleen dat ze regelmaat bevatten.</p>
+    </div></details>
+
+    <details class="diep"><summary>Vrije wil: het gevolgargument, Frankfurt en de verzoening van Hume</summary><div class="diep-in">
+      <p>Het sterkste argument tegen de verzoening van vrijheid en natuurwetten is het <b>gevolgargument</b>:</p>
+      <ol class="stappen"><li>Niemand heeft macht over het verleden en de natuurwetten.</li><li>Als alles volgens vaste wetten verloopt, volgt elke handeling uit dat verleden en die wetten.</li><li>Dus heeft niemand macht over zijn eigen handelingen.</li></ol>
+      <p>Wie dit aanvaardt en toch in vrije wil gelooft (een <b>libertariër</b>, los van de politieke betekenis), moet stap 2 ontkennen en daarna uitleggen waarom toeval in de hersenen vrijheid zou zijn. Wie in navolging van Hume een <b>compatibilist</b> is, zegt dat ‘macht hebben over’ iets anders betekent: je had anders gehandeld als je anders had gewild.</p>
+      <p>Harry Frankfurt viel in 1969 een aanname aan die beide kampen deelden: dat je alleen verantwoordelijk bent als je anders had gekund. Zijn voorbeeld: Black wil dat Jones iets doet en staat klaar om in te grijpen zodra Jones iets anders dreigt te besluiten. Jones doet het uit zichzelf, dus Black doet niets. Jones kon niet anders, en toch is het zijn daad.</p>
+      <p>Frankfurt zocht vrijheid in de structuur van het willen. Een verslaafde kan verlangen naar een middel en tegelijk verlangen dat dát verlangen hem niet beweegt. Vrij is wie wil wat hij wil willen. Een andere lijn noemt vrij wie gevoelig is voor redenen: iemand die anders zou handelen als er een goede reden voor was.</p>
+      <p>Toegepast op een taalmodel: het reageert tot op zekere hoogte op redenen die je het geeft. Of er een eigen verlangen achter zit, en of het iets over dat verlangen vindt, is precies wat de tekst alleen niet uitwijst.</p>
+    </div></details>
+
+    <details class="diep"><summary>Besluiten de hersenen eerder dan jij? Libet opnieuw doorgerekend</summary><div class="diep-in">
+      <p>Benjamin Libet liet proefpersonen in de jaren tachtig hun pols bewegen wanneer ze wilden, en vroeg wanneer ze de drang voelden. Die drang kwam ongeveer 0,2 seconde vóór de beweging. Het hersensignaal, de <b>bereidheidspotentiaal</b>, begon gemiddeld al 0,5 tot 1 seconde ervoor. De populaire conclusie: je hersenen beslissen eerst, jij hoort het later.</p>
+      <p>Aaron Schurger en collega’s gaven in 2012 een andere verklaring. Hersenactiviteit schommelt vanzelf. Stel dat je beweegt zodra die schommeling een drempel haalt. Dan ga je bij het middelen terug vanaf het moment van bewegen, en selecteer je dus steeds stukken die naar de drempel toe klimmen. Hun model:</p>
+      <p class="formule"><math display="block"><mi>Δ</mi><mi>x</mi><mo>=</mo><mo>(</mo><mi>I</mi><mo>−</mo><mi>k</mi><mi>x</mi><mo>)</mo><mi>Δ</mi><mi>t</mi><mo>+</mo><mi>c</mi><mi>ξ</mi><msqrt><mrow><mi>Δ</mi><mi>t</mi></mrow></msqrt></math></p>
+      <p>De activiteit <i>x</i> krijgt een zwakke constante duw <i>I</i>, lekt weg met snelheid <i>k</i> en schommelt door ruis <i>ξ</i> met sterkte <i>c</i>. Dit is dat model met hun waarden (0,11, 0,5 en 0,1, drempel 0,298). Elke dunne lijn is één beweging.</p>
+      <div class="kies" id="rp-kies" role="group" aria-label="Waarop worden de metingen uitgelijnd?"><button type="button" data-l="drempel" aria-pressed="true">Lijn uit op de beweging</button><button type="button" data-l="los" aria-pressed="false">Lijn uit op een willekeurig moment</button></div>
+      <label for="rp-n">Aantal gemiddelde bewegingen <output id="o-rp-n" for="rp-n"></output></label><input type="range" id="rp-n" min="1" max="200" value="40">
+      <figure class="plaat"><svg id="rp" viewBox="0 0 760 330" role="img" aria-labelledby="rp-tekst"></svg></figure>
+      <p id="rp-tekst" aria-live="polite"></p>
+      <p>De klim ontstaat dus zonder dat er seconden vooraf iets is besloten. Het besluit valt in dit model pas bij de drempel, ongeveer 0,15 seconde voor de beweging. Daarbij past een proef van Matthias Schultze-Kraft en collega’s (2016): mensen konden een beweging nog afbreken tot ongeveer 0,2 seconde voor het begin, ook als het signaal al liep.</p>
+      <p>Het model bewijst geen vrije wil. Het haalt een veelgebruikt bewijs ertegen onderuit. Ook gaat het om een betekenisloze polsbeweging, wat iets anders is dan een baan kiezen. Onze berekening gebruikt stappen van 0,01 seconde, tien keer grover dan het artikel, en laat de vertaling naar een gemeten spanning weg.</p>
+    </div></details>
     <div class="oordeel" data-oordeel="kiest"></div>
   </article>
 
   <article class="schuld" id="schuld">
-    <h2>En als het misgaat, wie was het dan?</h2>
-    <p class="smal">Een ziekenhuis laat een programma naar longfoto’s kijken. Het programma zegt ‘niets te zien’. De arts neemt dat over. Er was wel iets te zien. Verdeel tien blokken schuld, en verander dan de feiten.</p>
+    <h2>Wie is verantwoordelijk als het misgaat?</h2>
+    <p class="smal">Een ziekenhuis gebruikt een programma dat longfoto’s beoordeelt. Het meldt ‘geen afwijking’, de arts neemt dat over en een tumor blijft onopgemerkt. Verdeel tien punten verantwoordelijkheid en verander daarna de feiten.</p>
     <div class="feiten" id="feiten" role="group" aria-label="Verander de feiten"></div>
     <div class="beklaagden" id="beklaagden"></div>
     <div class="over"><p>Nog niet verdeeld: <b id="over"></b></p><div id="over-blok" class="blokken" aria-hidden="true"></div></div>
     <p class="weerwoord" id="schuld-tekst" aria-live="polite"></p>
     <div class="tweeluik">
-      <p>Blijven er blokken liggen omdat iedereen een goed verhaal heeft? Dat gat heet de <b>verantwoordelijkheidskloof</b>. Andreas Matthias gaf het in 2004 die naam: een machine die zelf leert, doet dingen die geen mens zo heeft bedacht of kon voorzien.</p>
-      <p>De wet wacht niet op de filosofen. Voor producten die sinds 9 december 2026 op de markt komen, geldt software in Nederland ook als product. Raakt iemand gewond door een gebrek erin, dan kan de fabrikant moeten betalen, ook zonder dat hij iets verkeerd deed. Dat gaat over wie betaalt. Wie zich moet schamen, staat er niet in.</p>
+      <p>Voor verwijt gelden van oudsher twee voorwaarden: je had controle, en je kon weten wat er zou gebeuren. Bij een zelflerend programma heeft soms niemand allebei. Andreas Matthias noemde dat in 2004 de <b>verantwoordelijkheidskloof</b>.</p>
+      <p>Het recht vult een deel van die kloof zonder schuldvraag. Voor producten die sinds 9 december 2026 in de Europese Unie op de markt komen, telt software als product. Veroorzaakt een gebrek letsel, dan is de fabrikant aansprakelijk, ook als hem niets te verwijten valt. Dat regelt wie betaalt, niet wie moreel tekortschoot.</p>
     </div>
+
+    <details class="diep"><summary>Is er wel een kloof? Matthias, vier soorten verantwoordelijkheid en een tegenstem</summary><div class="diep-in">
+      <p>Matthias’ redenering: verantwoordelijkheid veronderstelt controle; bij lerende automaten kan de maker of gebruiker het latere gedrag in beginsel niet voorspellen; dus kan hij er niet verantwoordelijk voor zijn. De machine zelf komt ook niet in aanmerking. Er blijft schade over zonder verantwoordelijke.</p>
+      <p>Filippo Santoni de Sio en Giulio Mecacci wezen er in 2021 op dat ‘de’ kloof uit vier verschillende problemen bestaat, met elk een eigen aanpak:</p>
+      <dl class="paren">
+        <dt>Schuld</dt><dd>Wie valt iets te verwijten? In het voorbeeld: misschien niemand.</dd>
+        <dt>Moreel verantwoording afleggen</dt><dd>Wie kan de patiënt uitleggen waarom dit gebeurde? Lastig als ook de arts het programma niet kan navolgen.</dd>
+        <dt>Publiek verantwoording afleggen</dt><dd>Wie legt een toezichthouder of rechter uit hoe het besluit tot stand kwam?</dd>
+        <dt>Actieve verantwoordelijkheid</dt><dd>Wie had vooraf de taak om schade te voorkomen, en wist die persoon dat?</dd>
+      </dl>
+      <p>Critici vinden dat het woord ‘kloof’ te snel vrijspreekt. Wie een onvoorspelbaar systeem inzet, kiest voor dat risico en kan daarop worden aangesproken. Je hoeft een hond niet te kunnen voorspellen om verantwoordelijk te zijn als je hem loslaat.</p>
+      <p>John Danaher keert het in 2022 om: sommige kloven zijn welkom. Bij tragische keuzes, zoals wie het laatste ziekenhuisbed krijgt, is elke uitkomst slecht. Een mens aanwijzen als schuldige kan dan onrechtvaardig zijn, en een deel van de last overdragen kan beter zijn. Het risico is dat organisaties zich met hetzelfde argument aan verwijt onttrekken.</p>
+    </div></details>
+
+    <details class="diep"><summary>Wat het recht regelt: Richtlijn (EU) 2024/2853</summary><div class="diep-in">
+      <dl class="paren">
+        <dt>Product</dt><dd>Software valt eronder, ook AI (artikel 4). Vrije en opensourcesoftware buiten een handelsactiviteit niet (artikel 2).</dd>
+        <dt>Schade</dt><dd>Overlijden en letsel, ook medisch erkende psychische schade, en schade aan spullen die niet uitsluitend voor het beroep dienen, en verlies van niet-zakelijke gegevens (artikel 6). Dus geen vergoeding voor een los financieel verlies.</dd>
+        <dt>Gebrek</dt><dd>Bij de beoordeling telt mee dat een product na verkoop kan blijven leren (artikel 7).</dd>
+        <dt>Bewijs</dt><dd>De benadeelde toont gebrek, schade en oorzakelijk verband aan. Is dat door technische ingewikkeldheid buitensporig moeilijk, dan kan de rechter gebrek of verband vermoeden als het waarschijnlijk is. De fabrikant mag dat weerleggen (artikel 10).</dd>
+        <dt>Verweer</dt><dd>Een gebrek dat pas na de verkoop ontstond, telt normaal niet mee. Voor software en updates die de fabrikant in de hand houdt, vervalt dat verweer. Wel kan hij aanvoeren dat het gebrek met de kennis van dat moment niet te ontdekken was (artikel 11).</dd>
+      </dl>
+      <p>Het laatste punt raakt direct aan Matthias. ‘Het programma heeft dit later zelf geleerd’ bevrijdt de fabrikant niet vanzelf. Hoe rechters dit bij AI toepassen, moet nog blijken. Nederland voerde de richtlijn in met een wet van 11 november 2026 (Staatsblad 2026, 422). Een voorstel voor een aparte Europese richtlijn over AI-aansprakelijkheid werd in 2025 ingetrokken. Voor arts en ziekenhuis gelden andere regels, die hier buiten beeld blijven.</p>
+    </div></details>
   </article>
 
   <article class="twijfel">
-    <h2>Je weet het niet zeker. Wat doe je?</h2>
-    <p class="smal">Je kunt je op twee manieren vergissen. Je behandelt iemand als een ding. Of je offert van alles op voor een ding waar niemand in zit. Leg het op de weegschaal.</p>
+    <h2>Handelen zonder zekerheid</h2>
+    <p class="smal">Voorlopig is de vraag niet beslist, maar we moeten wel handelen. Er zijn twee fouten mogelijk: een ervarend wezen behandelen als ding, of veel opgeven voor een ding dat niets ervaart. De weegschaal zet het verwachte leed af tegen de prijs van voorzichtigheid.</p>
     <div class="tweeluik breed-links">
-      <figure class="plaat"><svg id="schaal" viewBox="0 0 560 330" role="img" aria-label="Een weegschaal met links het risico dat je iemand kwaad doet en rechts wat voorzichtig zijn kost."></svg></figure>
+      <figure class="plaat"><svg id="schaal" viewBox="0 0 560 330" role="img" aria-label="Een weegschaal met links het verwachte leed en rechts de prijs van voorzichtigheid."></svg></figure>
       <div>
         <div class="kies" id="gevallen" role="group" aria-label="Kies een voorbeeld"></div>
-        <label for="kans">Kans dat er iemand is <output id="o-kans" for="kans"></output></label><input type="range" id="kans" min="0" max="100" value="3">
-        <label for="kwaad">Hoe erg als je je vergist <output id="o-kwaad" for="kwaad"></output></label><input type="range" id="kwaad" min="0" max="10" value="6">
-        <label for="moeite">Wat voorzichtig zijn kost <output id="o-moeite" for="moeite"></output></label><input type="range" id="moeite" min="0" max="10" value="1">
+        <label for="kans">Kans dat het iets ervaart <output id="o-kans" for="kans"></output></label><input type="range" id="kans" min="0" max="100" value="3">
+        <label for="moeite">Prijs van voorzichtigheid <output id="o-moeite" for="moeite"></output></label><input type="range" id="moeite" min="0" max="10" value="1">
         <p class="weerwoord" id="schaal-tekst" aria-live="polite"></p>
-        <p class="bij">De beginstanden zijn voorbeelden, geen metingen. Verschuif ze naar wat jij vindt.</p>
+        <p class="bij">De beginstanden zijn voorbeelden, geen metingen. De ernst van het mogelijke leed staat vast per voorbeeld en is te wijzigen in de verdieping.</p>
       </div>
     </div>
     <div class="hommel">
       <figure class="foto"><img src="foto/hommel.jpg" width="960" height="720" loading="lazy" alt="Een hommel hangt aan een witgele lindebloem."><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bombus_terrestris_queen_-_Tilia_cordata_-_Keila.jpg">Ivar Leidus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
       <div>
-        <h3>De lijst van wie meetelt is al vaker langer geworden</h3>
-        <p>In 2022 zagen onderzoekers hommels met balletjes rollen, zonder beloning. Ze noemden het spelen. Twee jaar later schreven tientallen wetenschappers dat bij insecten een reële mogelijkheid van bewustzijn bestaat.</p>
-        <p>En AI? In 2020 dacht ongeveer 3 procent van de ondervraagde filosofen dat de AI van toen bewust was. 39 procent dacht dat latere AI dat kan worden. Een groep onderzoekers liep in 2023 de bekendste theorieën na: geen enkel systeem van dat moment leek bewust, maar ze zagen ook geen duidelijke technische hindernis.</p>
+        <h3>De kring van wie meetelt, is vaker verschoven</h3>
+        <p>In 2022 zagen onderzoekers hommels herhaaldelijk balletjes rollen zonder dat dit iets opleverde, gedrag dat aan de criteria voor spel voldoet. In 2024 schreven tientallen wetenschappers in de Verklaring van New York dat er bij insecten ten minste een reële mogelijkheid van bewuste ervaring is.</p>
+        <p>Over AI lopen de meningen uiteen. In een enquête uit 2020 hield ongeveer 3 procent van de filosofen de AI van dat moment voor bewust, tegen 82 procent die dat afwees. Over toekomstige AI was het 39 tegen 27 procent.</p>
       </div>
     </div>
+
+    <details class="diep"><summary>De formule achter de weegschaal, en waar zij tekortschiet</summary><div class="diep-in">
+      <p>De weegschaal rekent met <b>verwachte waarde</b>. Voorzichtigheid loont als</p>
+      <p class="formule"><math display="block"><mi>p</mi><mo>·</mo><mi>S</mi><mo>&gt;</mo><mi>K</mi><mspace width="1.4em"/><mtext>dus als</mtext><mspace width="1.4em"/><mi>p</mi><mo>&gt;</mo><mfrac><mi>K</mi><mi>S</mi></mfrac></math></p>
+      <p>met <i>p</i> de kans op ervaring, <i>S</i> de ernst van het leed als er ervaring is, en <i>K</i> de prijs van voorzichtigheid.</p>
+      <label for="kwaad">Ernst van het mogelijke leed <output id="o-kwaad" for="kwaad"></output></label><input type="range" id="kwaad" min="0" max="10" value="6">
+      <p class="uitslag" id="drempel" aria-live="polite"></p>
+      <p>Het model dwingt je om aannames uit te spreken, maar heeft drie zwakke plekken:</p>
+      <dl class="paren">
+        <dt>Kleine kans, enorme inzet</dt><dd>Maak <i>S</i> groot genoeg en elke kans boven nul wint. Dan kan iedereen met een extreem verhaal je beleid bepalen. Een redelijke beslisregel moet zulke argumenten begrenzen.</dd>
+        <dt>Eén maat</dt><dd>Leed en prijs staan hier op dezelfde schaal van 0 tot 10. Of ze zo te vergelijken zijn, is zelf een ethisch standpunt. Volgens een plichtenethiek zijn sommige dingen verboden, hoe voordelig ook.</dd>
+        <dt>Waar komt <i>p</i> vandaan?</dt><dd>Er is geen steekproef van bewuste machines. De kans meet onze onzekerheid tussen theorieën, geen frequentie.</dd>
+      </dl>
+      <p>Jonathan Birch kiest daarom in <i>The Edge of Sentience</i> (2024) een andere regel. Een wezen is een <b>kandidaat</b> zodra er een realistische, op onderzoek gebaseerde mogelijkheid is dat het kan lijden. Dan zijn voorzorgsmaatregelen verplicht die in verhouding staan tot het risico. Welke dat zijn, wordt niet uitgerekend maar besproken, onder meer in burgerberaden.</p>
+    </div></details>
+
+    <details class="diep"><summary>Waarom je het een taalmodel niet kunt vragen, en wat onderzoekers verwachten</summary><div class="diep-in">
+      <p>Bij dieren geldt gedrag als aanwijzing: een krab die een wond verzorgt, doet dat niet omdat hij over pijn heeft gelezen. Een taalmodel is getraind op miljarden zinnen van mensen die hun gevoel beschrijven, en daarna bijgestuurd op wat gebruikers waarderen. Het kan de kenmerken van gevoel dus voortbrengen, of er gevoel is of niet. Birch noemt dit het <b>imitatieprobleem</b> (<i>gaming problem</i>). Ontkennen is evenmin bewijs, want ook dat kan zijn aangeleerd. Hij zoekt daarom naar kenmerken diep in de berekening, waarop niet is getraind.</p>
+      <p>Mensen laten zich intussen wel overtuigen. In een Amerikaans onderzoek onder 300 volwassenen, gepubliceerd in 2024, achtte 67 procent enige ervaring bij ChatGPT mogelijk. Wie het vaker gebruikte, schreef er meer aan toe.</p>
+      <p>In een peiling onder AI-onderzoekers was de middelste schatting van de kans dat er al AI met subjectieve ervaring bestaat 1 procent. Voor 2034 was dat 25 procent en voor 2100 70 procent. Zulke cijfers meten overtuigingen van een beroepsgroep, geen bewustzijn.</p>
+      <p>Robert Long, Jeff Sebo en acht medeauteurs, onder wie Birch en Chalmers, vragen AI-bedrijven sinds 2024 om drie stappen: erken dat het welzijn van AI een serieuze vraag is, onderzoek systemen op aanwijzingen, en leg beleid klaar. Zij stellen nadrukkelijk niet dat AI bewust is. Het gevaar loopt twee kanten op: onterecht negeren, en onterecht zorg besteden die elders nodig is.</p>
+    </div></details>
   </article>
 
   <article class="slot">
-    <h2>Kijk nog eens naar je rij</h2>
-    <p class="smal">Zo heb je hem achtergelaten. Verander wat je nu anders ziet.</p>
-    <div class="rij klein" id="rij2" role="group" aria-label="Bij wie brandt er van binnen licht, na alle proeven?"></div>
+    <h2>Hoe samenhangend is je standpunt?</h2>
+    <p class="smal">Dit is je rij uit het begin. Pas aan wat je nu anders beoordeelt. Daaronder staat waar je antwoorden elkaar tegenspreken.</p>
+    <div class="rij klein" id="rij2" role="group" aria-label="Wat ervaart er iets, na alle argumenten?"></div>
     <div class="stand" id="stand" aria-live="polite"></div>
   </article>
 
+  <article class="lezen">
+    <h2>Verder lezen</h2>
+    <p class="smal">Begin met Nagel en Turing: allebei kort, helder en zonder techniek. De volledige lijst staat hieronder, in de volgorde van de pagina.</p>
+    <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in">
+      <ol class="literatuur">
+        <li>A. M. Turing, <a href="https://www.cs.princeton.edu/courses/archive/fall23/cos109/turingpaper.pdf">Computing Machinery and Intelligence</a>, <i>Mind</i>, 1950. Vooral om de negen bezwaren die hij zelf bespreekt.</li>
+        <li>C. Jones en B. Bergen, <a href="https://arxiv.org/abs/2503.23674v1">Large Language Models Pass the Turing Test</a>, 2025. Voor de proefopzet en de rol van het personage.</li>
+        <li>G. Oppy en D. Dowe, <a href="https://plato.stanford.edu/ENTRIES/turing-test/">The Turing Test</a>, Stanford Encyclopedia. Overzicht, met Blocks opzoektabel (<i>Psychologism and Behaviorism</i>, 1981).</li>
+        <li>J. Searle, <a href="https://cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/Searle/searle80.html">Minds, Brains, and Programs</a>, 1980. De kamer, met zijn antwoorden op zes tegenwerpingen.</li>
+        <li>E. Bender en A. Koller, <a href="https://aclanthology.org/2020.acl-main.463.pdf">Climbing towards NLU</a>, 2020. De octopus, en het onderscheid tussen vorm en betekenis.</li>
+        <li>K. Li e.a., <a href="https://arxiv.org/abs/2210.13382">Emergent World Representations</a>, 2022. Het Othello-model: hoe je in een netwerk een inwendig beeld aantoont.</li>
+        <li>D. Chalmers, <a href="https://consc.net/papers/qualia.html">Absent Qualia, Fading Qualia, Dancing Qualia</a>, 1995. Een voorbeeld van hoe ver een gedachte-experiment kan dragen.</li>
+        <li>G. Tononi en C. Koch, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4387509">Consciousness: here, there and everywhere?</a>, 2015. IIT door de bedenkers zelf.</li>
+        <li>A. Doerig e.a., <a href="https://core.ac.uk/download/215800523.pdf">The unfolding argument</a>, 2019. Waarom een theorie over bewustzijn toetsbaar moet zijn.</li>
+        <li>A. Seth, <a href="https://sussex.figshare.com/articles/journal_contribution/Conscious_artificial_intelligence_and_biological_naturalism/28649519">Conscious artificial intelligence and biological naturalism</a>, 2025. De sterkste recente verdediging van het belang van leven.</li>
+        <li>T. Nagel, <a href="https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F">What Is It Like to Be a Bat?</a>, 1974. Het artikel waar bijna iedereen in dit vak naar verwijst.</li>
+        <li>D. Chalmers, <a href="https://personal.lse.ac.uk/robert49/teaching/ph103/pdf/chalmers1995.pdf">Facing Up to the Problem of Consciousness</a>, 1995. De oorsprong van het ‘moeilijke probleem’.</li>
+        <li>P. Butlin, R. Long e.a., <a href="https://arxiv.org/abs/2308.08708">Consciousness in Artificial Intelligence</a>, 2023. De veertien kenmerken, toegepast op bestaande systemen.</li>
+        <li>M. McKenna en D. Coates, <a href="https://plato.stanford.edu/entries/compatibilism">Compatibilism</a>, Stanford Encyclopedia. Het gevolgargument, Frankfurt en wat daarna kwam.</li>
+        <li>A. Schurger, J. Sitt en S. Dehaene, <a href="https://core.ac.uk/download/215800611.pdf">An accumulator model for spontaneous neural activity</a>, 2012. Het rekenmodel uit de verdieping. Het <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8192467">overzicht uit 2021</a> zet de discussie op een rij.</li>
+        <li>A. Matthias, <a href="https://link.springer.com/content/pdf/10.1007/s10676-004-3422-1.pdf">The responsibility gap</a>, 2004, naast F. Santoni de Sio en G. Mecacci, <a href="https://link.springer.com/content/pdf/10.1007/s13347-021-00450-x.pdf">Four Responsibility Gaps</a>, 2021, en J. Danaher, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8967079">Tragic Choices and the Virtue of Techno-Responsibility Gaps</a>, 2022.</li>
+        <li>J. Birch, <a href="https://library.oapen.org/handle/20.500.12657/93755">The Edge of Sentience</a>, 2024, vrij te downloaden. Over beslissen bij blijvende onzekerheid, van krabben tot AI.</li>
+        <li>R. Long, J. Sebo e.a., <a href="https://arxiv.org/abs/2411.00986">Taking AI Welfare Seriously</a>, 2024. Het pleidooi richting bedrijven.</li>
+      </ol>
+    </div></details>
+  </article>
+
   <footer>
-    <p>Geschreven op 24 december 2026. De gesprekken met Eliza en Li en het verhaal over het ziekenhuis zijn voor deze pagina gemaakt. Wat je hier typt of kiest, wordt niet bewaard of verstuurd.</p>
-    <p>Bronnen: <a href="https://en.wikipedia.org/wiki/Mechanical_Turk">de schaakmachine</a>, <a href="https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot">Eliza (IEEE Spectrum)</a>, <a href="https://web.mit.edu/practicum/www/turingab.htm">Turings artikel uit 1950, ingekort</a>, <a href="https://arxiv.org/abs/2503.23674v1">de Turingtest met GPT-4.5</a> en <a href="https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds">de toelichting van UC San Diego, mei 2026</a>, <a href="https://plato.stanford.edu/entries/chinese-room">Searles kamer en de molen van Leibniz (Stanford)</a>, <a href="https://web-archive.southampton.ac.uk/cogprints.org/318/index.html">Chalmers over chips in je hoofd</a>, <a href="https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F">Nagels vleermuis</a>, <a href="https://arxiv.org/abs/1909.12701">Shannons gedachtelezer</a>, <a href="https://plato.stanford.edu/entries/hume-freewill/">Hume over vrije wil (Stanford)</a>, <a href="https://link.springer.com/content/pdf/10.1007/s10676-004-3422-1.pdf">Matthias over de kloof</a>, <a href="https://www.aiblik.nl/regelgeving/productaansprakelijkheid-software-ai">de nieuwe regels voor productaansprakelijkheid (AI Blik)</a>, <a href="https://www.quantamagazine.org/insects-and-other-animals-have-consciousness-experts-declare-20240419/">hommels en de verklaring van New York (Quanta)</a>, <a href="https://arxiv.org/pdf/2303.07103v3">de enquête onder filosofen, aangehaald door Chalmers</a> en <a href="https://arxiv.org/abs/2308.08708">het onderzoek naar bewustzijn bij AI uit 2023</a>. Bijna alles in het Engels.</p>
+    <p>Geschreven op 24 december 2026. De gesprekken met Eliza en Li en het voorbeeld van het ziekenhuis zijn voor deze pagina gemaakt. Wat je typt of kiest, wordt niet bewaard of verstuurd.</p>
+    <p>Overige bronnen: <a href="https://en.wikipedia.org/wiki/Mechanical_Turk">de schaakmachine</a>, <a href="https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot">Eliza (IEEE Spectrum)</a>, <a href="https://cs.fit.edu/~mmahoney/dissertation/entropy1.html">Shannons schatting per letter</a>, <a href="https://plato.stanford.edu/entries/chinese-room">de Chinese kamer en de molen van Leibniz (Stanford)</a>, <a href="https://arxiv.org/pdf/1909.12701">de cijfers van SEER</a>, <a href="https://plato.stanford.edu/entries/hume-freewill/">Hume over vrije wil (Stanford)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4743787">het afbreken van een beweging</a>, <a href="https://eur-lex.europa.eu/eli/dir/2024/2853/2024-11-18/eng/pdf">de Europese richtlijn</a> en <a href="https://www.aiblik.nl/regelgeving/productaansprakelijkheid-software-ai">de Nederlandse invoering (AI Blik)</a>, <a href="https://www.quantamagazine.org/insects-and-other-animals-have-consciousness-experts-declare-20240419/">hommels en de Verklaring van New York (Quanta)</a>, <a href="https://arxiv.org/pdf/2303.07103v3">de enquête onder filosofen, aangehaald door Chalmers</a>, <a href="https://arxiv.org/pdf/2506.11945">de peiling onder AI-onderzoekers</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11008499">het onderzoek naar oordelen over ChatGPT</a>. Vrijwel alles in het Engels.</p>
     <p>Hoe een chatbot technisch werkt, lees je op <a href="https://x4b5.github.io/ai-vanaf-de-basis/">AI vanaf de basis</a>.</p>
   </footer>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="teken.js?v=1"></script>
-<script src="denkproeven.js?v=1"></script>
-<script src="verder.js?v=1"></script>
+<script src="teken.js?v=2"></script>
+<script src="denkproeven.js?v=2"></script>
+<script src="verder.js?v=2"></script>
+<script src="modellen.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
 </body>
 </html>

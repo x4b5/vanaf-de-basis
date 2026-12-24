@@ -76,18 +76,18 @@
     ruim: { veld: [348, 152], dicht: [140, 24], open: [[34, 26], [146, 22], [262, 18]] },
     smal: { veld: [204, 176], dicht: [68, 36], open: [[2, 44], [70, 38], [138, 30]] },
     delen: [
-      { id: 'scherm', naam: 'Scherm', tekst: 'Miljoenen puntjes, elk met een beetje rood, groen en blauw. Onder het glas ligt een raster dat merkt waar je vinger is. Een letter op het toetsenbord is dus eigenlijk een plek op het glas.', naar: 'bits' },
-      { id: 'processor', naam: 'Processor', tekst: 'Voert opdrachten uit, regel voor regel en miljarden per seconde. Dit is waar het rekenen gebeurt.', naar: 'processor' },
-      { id: 'geheugen', naam: 'Werkgeheugen', tekst: 'Hier ligt waar je nu mee bezig bent, zoals je bericht. Snel, maar zonder stroom is alles weg. Vergelijk het met je bureau.', naar: 'processor' },
-      { id: 'opslag', naam: 'Opslag', tekst: 'Hier staan je foto’s en je contacten, ook als de telefoon uit is. Trager dan werkgeheugen, wel veel groter. Vergelijk het met de kast.', naar: 'zoeken' },
-      { id: 'radio', naam: 'Antennechip', tekst: 'Maakt van stukjes bericht radiogolven, en andersom. Hier gaat je bericht straks de deur uit.', naar: 'internet' },
-      { id: 'bord', naam: 'Moederbord', tekst: 'De plaat met koperen baantjes die alles verbindt. Een spoorkaart voor stroompjes.', naar: 'poorten' },
-      { id: 'accu', naam: 'Accu', tekst: 'Neemt de meeste ruimte in. Elke schakelaar die omgaat, kost een beetje stroom.' },
-      { id: 'achterkant', naam: 'Achterkant', tekst: 'Met de camera’s, en vaak een spoel voor draadloos laden. Een camera maakt van licht een lange lijst getallen.', naar: 'bits' }
+      { id: 'scherm', naam: 'Scherm', tekst: 'Miljoenen beeldpunten, elk opgebouwd uit rood, groen en blauw. Onder het glas meet een raster waar een vinger de elektrische lading verandert. Een toetsaanslag is dus eerst een positie op het scherm.', naar: 'bits' },
+      { id: 'processor', naam: 'Processor', tekst: 'Voert opdrachten uit, miljarden per seconde. Op dezelfde chip zitten meestal ook aparte schakelingen voor beeld en beveiliging.', naar: 'processor' },
+      { id: 'geheugen', naam: 'Werkgeheugen', tekst: 'Bevat de gegevens waar nu aan gewerkt wordt, zoals je bericht. Toegang kost ongeveer 100 nanoseconden. Zonder stroom gaat de inhoud verloren.', naar: 'processor' },
+      { id: 'opslag', naam: 'Opslag', tekst: 'Flashgeheugen voor foto’s, apps en contacten. Het bewaart gegevens zonder stroom, is veel groter dan het werkgeheugen en ongeveer duizend keer zo traag.', naar: 'zoeken' },
+      { id: 'radio', naam: 'Antennechip', tekst: 'Zet pakketten om in radiogolven en omgekeerd, voor wifi en mobiel netwerk.', naar: 'internet' },
+      { id: 'bord', naam: 'Moederbord', tekst: 'Verbindt alle chips via koperen banen in meerdere lagen.', naar: 'poorten' },
+      { id: 'accu', naam: 'Accu', tekst: 'Neemt de meeste ruimte in. Elke omklappende schakelaar kost een klein beetje energie, en dat bepaalt hoe snel een telefoon mag rekenen.' },
+      { id: 'achterkant', naam: 'Achterkant', tekst: 'Met camera’s en vaak een spoel voor draadloos laden. Een beeldsensor meet licht per punt en levert een lange rij getallen.', naar: 'bits' }
     ],
     lagen: [
       { dicht: 0, delen: [{ id: 'scherm', x: 0, y: 0, diep: 2, boven: K.g3, zij: K.g3, punt: [26, 1], cijfer: [-16, -18], v: rondeHoek(vel(56, 100, v => {
-        v.r(3, 3, 50, 94, K.lucht).r(3, 3, 50, 12, K.roze).t(8, 7, 'OMA', K.wit).r(24, 1, 8, 1, K.g3).k(40, 6, 9, 6, K.wit, K.roze);
+        v.r(3, 3, 50, 94, K.lucht).r(3, 3, 50, 12, K.roze).t(8, 7, 'EVA', K.wit).r(24, 1, 8, 1, K.g3).k(40, 6, 9, 6, K.wit, K.roze);
         v.k(7, 20, 30, 12, K.wit).r(10, 23, 22, 2, K.g3).r(10, 27, 15, 2, K.g3).k(17, 38, 32, 16, K.munt).r(20, 41, 24, 2, K.ti).r(20, 45, 20, 2, K.ti).r(20, 49, 12, 2, K.ti);
         v.r(3, 62, 50, 35, K.g2); for (let r = 0; r < 4; r++) for (let k = 0; k < 8 - (r === 2) * 1; k++) if (r < 3 || (k > 1 && k < 6)) v.r(5 + k * 6 + (r === 2) * 3, 65 + r * 8, 5, 6, K.wit).r(5 + k * 6 + (r === 2) * 3, 70 + r * 8, 5, 1, K.g3); v.r(17, 89, 23, 6, K.wit).k(42, 88, 10, 8, K.roze, K.rozediep);
       }, K.ti), 56, 100) }] },
@@ -114,12 +114,12 @@
     ruim: { veld: [340, 140], dicht: [114, 32], open: [[12, 40], [122, 34], [238, 26]] },
     smal: { veld: [204, 262], dicht: [60, 80], open: [[6, 30], [108, 28], [56, 154]] },
     delen: [
-      { id: 'besturing', naam: 'Besturing', tekst: 'Leest de volgende opdracht en zet de juiste schakelaars om. De kok die het recept volgt.' },
-      { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de optelpoorten van de vorige halte, met tientallen naast elkaar.', naar: 'poorten' },
-      { id: 'hand', naam: 'Registers', tekst: 'Een paar piepkleine vakjes voor het getal waar het nu om gaat. In het proefje hieronder heet dit "de hand".' },
-      { id: 'cache', naam: 'Cache', tekst: 'Klein, supersnel geheugen vlak naast het rekenwerk. Wat je vaak nodig hebt, ligt op het aanrecht en niet in de kelder.' },
-      { id: 'deksel', naam: 'Deksel', tekst: 'Metaal dat de warmte afvoert. Miljarden schakelaars die steeds omgaan, worden samen flink heet.' },
-      { id: 'voet', naam: 'Contactpunten', tekst: 'Honderden aansluitingen aan de onderkant. Hier komen stroom en getallen binnen.' }
+      { id: 'besturing', naam: 'Besturing', tekst: 'Haalt opdrachten op, ontleedt ze en stuurt de juiste onderdelen aan.' },
+      { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de optellers van de vorige halte, 64 bits breed en in meervoud.', naar: 'poorten' },
+      { id: 'hand', naam: 'Registers', tekst: 'Enkele tientallen geheugenplaatsen in de rekenkern zelf, bereikbaar binnen één kloktik. In het proefje hieronder is er één.' },
+      { id: 'cache', naam: 'Cache', tekst: 'Klein, snel geheugen naast het rekenwerk met kopieën van recent gebruikte gegevens. Toegang kost ongeveer één nanoseconde, tegen honderd voor het werkgeheugen.' },
+      { id: 'deksel', naam: 'Deksel', tekst: 'Voert warmte af. Warmte is de belangrijkste grens aan de kloksnelheid. In een telefoon ontbreekt het deksel meestal.' },
+      { id: 'voet', naam: 'Contactpunten', tekst: 'Honderden tot duizenden aansluitingen voor stroom en gegevens.' }
     ],
     lagen: [
       { dicht: 0, delen: [
@@ -147,10 +147,10 @@
     ruim: { veld: [392, 124], dicht: [140, 34], open: [[8, 40], [106, 36], [204, 32], [302, 28]] },
     smal: { veld: [200, 216], dicht: [50, 70], open: [[4, 28], [106, 22], [4, 130], [106, 124]] },
     delen: [
-      { id: 'inhoud', naam: 'Inhoud', tekst: 'Een klein stukje van jouw bericht, hooguit zo’n 1.500 tekens. Als je veilig verbonden bent, is dit versleuteld.' },
-      { id: 'tcp', naam: 'Volgnummer', tekst: 'Hoort bij TCP. Het nummer zegt waar dit stukje in het geheel past. Er staat ook een controlegetal op, om schade te ontdekken.' },
-      { id: 'ip', naam: 'Adressen', tekst: 'Hoort bij IP. Van welk apparaat komt dit, en waar moet het heen? Elke tussenstop leest alleen dit.' },
-      { id: 'lokaal', naam: 'Eerstvolgende stop', tekst: 'De buitenste envelop geldt alleen voor het eerste stuk, zoals de wifi tot je router. Bij elke tussenstop komt er een nieuwe omheen.' }
+      { id: 'inhoud', naam: 'Inhoud', tekst: 'Een deel van het bericht, in de praktijk tot ongeveer 1.400 bytes. Bij een beveiligde verbinding is dit versleuteld.' },
+      { id: 'tcp', naam: 'Volgnummer', tekst: 'Hoort bij TCP. Het nummer geeft de plaats in het geheel aan. Een controlegetal ontdekt de meeste beschadigingen.' },
+      { id: 'ip', naam: 'Adressen', tekst: 'Hoort bij IP: het adres van afzender en ontvanger. Tussenstations lezen in beginsel alleen deze laag.' },
+      { id: 'lokaal', naam: 'Eerstvolgende stop', tekst: 'Geldt alleen voor het eerstvolgende stuk, zoals de wifi tot je router. Bij elk tussenstation wordt deze laag vervangen.' }
     ],
     lagen: [
       { dicht: 0, delen: [{ id: 'lokaal', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.oranje, punt: [42, 1], cijfer: [-24, -24], v: vel(86, 56, v => { v.l(0, 55, 34, 28, K.oranje).l(85, 55, 51, 28, K.oranje).v([[0, 0], [86, 0], [43, 34]], '#ffe58a').l(0, 0, 43, 33, K.oranje, 2).l(85, 0, 43, 33, K.oranje, 2).o(43, 32, 6, 6, K.roze).o(42, 31, 3, 3, K.rozelicht).t(19, 46, 'NAAR ROUTER', K.ti); }, K.geel) }] },
@@ -162,8 +162,8 @@
 
   /* ---------- doorsnede van een transistor ---------- */
   const t = $('d-transistor'), knop = $('d-spanning'), tekst = $('d-ttekst');
-  const TDEEL = [['Bron', 'Hier komt de stroom binnen. In dit stukje silicium zitten met opzet andere stofjes, zodat het wel geleidt.'], ['Afvoer', 'Hier gaat de stroom er weer uit, naar de volgende schakelaar.'], ['Stuurplaatje', 'De knop van de schakelaar. Hij wordt niet ingedrukt, er komt alleen spanning op.'], ['Isolatie', 'Een heel dun laagje dat geen stroom doorlaat. De spanning werkt er wel doorheen.'], ['Silicium', 'Gemaakt van zand. Uit zichzelf geleidt het nauwelijks. Met spanning erboven ontstaat er een bruggetje.']];
-  // de weg van de stroom, in pixels: vanaf de bron door het kanaal en via de lamp terug
+  const TDEEL = [['Source', 'Hier komen de elektronen binnen. Dit silicium bevat met opzet fosfor of arseen en geleidt daardoor goed.'], ['Drain', 'Hier verlaten de elektronen de schakelaar, op weg naar de rest van de schakeling.'], ['Gate', 'De stuurelektrode. Ze raakt het kanaal niet, maar trekt met een elektrisch veld elektronen aan.'], ['Isolatie', 'Een laag van enkele nanometers die geen stroom hoort door te laten. Het veld werkt er wel doorheen.'], ['Silicium', 'Een halfgeleider. Zonder spanning op de gate zijn er te weinig vrije elektronen. Met spanning ontstaat er een dun geleidend kanaal.']];
+  // de weg van de stroom, in pixels: vanaf de source door het kanaal en via de lamp terug
   const WEG = []; { const h = [[37, 16], [37, 71], [153, 71], [153, 16], [37, 16]]; for (let i = 0; i < 4; i++) { const [a, b] = h[i], [c, d] = h[i + 1], n = Math.abs(c - a) + Math.abs(d - b); for (let k = 0; k < n; k++) WEG.push([a + Math.sign(c - a) * k, b + Math.sign(d - b) * k]); } }
   let aan = false, deel = 2, stap = 0, klok = 0;
   function beeldT() {
@@ -185,8 +185,8 @@
     const maat = Math.max(16, 14.5 / (t.clientWidth / 760)), smal = t.clientWidth < 480;
     verf();
     t.querySelector('svg').innerHTML = [[76, 372, 100, 310], [660, 372, 640, 310], [470, 140, 440, 184, true], [226, 138, 214, 252], [380, 392]].map(([x, y, a, b], i) => bordje({ x, y, n: i + 1, naam: smal ? '' : TDEEL[i][0], naar: a && [a, b], maat, aan: deel === i, links: i === 1 })).join('');
-    knop.setAttribute('aria-pressed', String(aan)); knop.textContent = aan ? 'Haal de spanning eraf' : 'Zet spanning op het stuurplaatje';
-    tekst.textContent = aan ? 'Aan. De spanning trekt ladingen naar boven. Er ontstaat een bruggetje en de stroom loopt van bron naar afvoer. De lamp brandt.' : 'Uit. Tussen bron en afvoer zit silicium dat niet geleidt. Er loopt geen stroom.';
+    knop.setAttribute('aria-pressed', String(aan)); knop.textContent = aan ? 'Haal de spanning eraf' : 'Zet spanning op de gate';
+    tekst.textContent = aan ? 'Aan. Het veld trekt elektronen naar het grensvlak. Er ontstaat een kanaal tussen source en drain, en de lamp brandt.' : 'Uit. Tussen source en drain is er geen geleidend kanaal. Er loopt vrijwel geen stroom.';
     $('d-tdeel').textContent = TDEEL[deel][1];
     [...$('d-tdelen').children].forEach((k, i) => k.setAttribute('aria-pressed', String(deel === i)));
   }

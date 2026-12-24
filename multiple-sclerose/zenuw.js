@@ -31,7 +31,7 @@
     const vx = b - 72, vy = y[y.length - 1];
     s += pad(`M${vx - 14} ${vy - 74}V${vy + 8}Q${vx - 14} ${vy + 34} ${vx + 6} ${vy + 34}H${vx + 48}Q${vx + 60} ${vy + 34} ${vx + 56} ${vy + 18}Q${vx + 50} ${vy + 2} ${vx + 26} ${vy - 8}V${vy - 74}Z`, '#ffe2c9', 3) + `<g id="teen">${pad(`M${vx + 46} ${vy + 16}q14 0 12 14`, 'none', 4, '#d98b78')}</g>`;
     const m = Math.max(17, 15 / ((svg.clientWidth || b) / b)), t = (x, ty, w, a = 'middle') => `<text x="${x}" y="${ty}" text-anchor="${a}" style="font-size:${f1(m)}px;font-weight:600">${w}</text>`;
-    s += smal ? t(20, 40, 'Van de hersenen', 'start') + t(b - 20, h - 24, 'naar je grote teen', 'end') : t(58, y[0] + 76, 'Hersenen') + t(vx, vy + 76, 'Grote teen') + t(x0, 46, 'Isolatie (myeline): tik om weg te halen', 'start');
+    s += smal ? t(20, 40, 'Van de hersenen', 'start') + t(b - 20, h - 24, 'naar je grote teen', 'end') : t(58, y[0] + 76, 'Hersenen') + t(vx, vy + 76, 'Grote teen') + t(x0, 46, 'Myeline: tik om een stuk weg te halen', 'start');
     s += `<g id="sein" visibility="hidden">${rond(0, 0, 24, '#1f6fe0', 0)}${pad('M4 -15L-8 3H0L-4 16L9 -4H1Z', '#fff', 0)}</g>`;
     svg.innerHTML = s;
   }
@@ -43,9 +43,9 @@
     return { ms: Math.round(ms) };
   }
   function meld(r, klaar) {
-    if (!klaar) uit.textContent = kaal.size ? 'Stuur een seintje en kijk hoe ver het komt.' : 'De isolatie is heel. Stuur maar een seintje.';
-    else if (r.strand !== undefined) uit.textContent = Number(warm.value) >= 37.5 && Math.max(...Array.from({ length: N }, (_, i) => rij(i))) < 3 ? 'Gestrand. Bij 37 graden kwam dit seintje nog wel aan. Koel maar af en probeer het opnieuw.' : 'Gestrand. De teen beweegt niet, terwijl er met de teen niets mis is.';
-    else uit.textContent = r.ms <= 20 ? 'Aangekomen na 20 milliseconden. Het seintje springt van opening naar opening.' : `Aangekomen, maar pas na ${r.ms} milliseconden. Dat is ${Math.round(r.ms / 20)} keer zo lang.`;
+    if (!klaar) uit.textContent = kaal.size ? 'Een deel van het myeline ontbreekt. Stuur een signaal en kijk hoe ver het komt.' : 'Het myeline is intact.';
+    else if (r.strand !== undefined) uit.textContent = Number(warm.value) >= 37.5 && Math.max(...Array.from({ length: N }, (_, i) => rij(i))) < 3 ? 'Het signaal dooft uit. Bij 37 graden kwam het met dezelfde schade nog wel aan.' : 'Het signaal dooft uit. De spier krijgt geen opdracht, terwijl de spier zelf gezond is.';
+    else uit.textContent = r.ms <= 20 ? 'Aangekomen na 20 milliseconden. Het signaal springt van opening naar opening.' : `Aangekomen, maar pas na ${r.ms} milliseconden. Dat is ${Math.round(r.ms / 20)} keer zo lang.`;
   }
   function stuur() {
     const r = stand(), sein = svg.querySelector('#sein'), mij = ++bezig, eind = r.strand ?? N - 1;

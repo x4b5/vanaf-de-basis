@@ -1,4 +1,4 @@
-/* Halte 5: de tokamak met vier knoppen.
+/* Halte 5: de tokamak. Grootte en magneetveld staan in de hoofdlijn; temperatuur en dichtheid in de verdieping. Zolang de lezer die niet aanraakt, volgt de dichtheid het veld (zie vanzelf).
    Rekenmodel: dichtheid n in 10^20 deeltjes per m³ en één gemiddelde temperatuur, 2/3 van die in het hart. De kans op fusie komt uit de formule van Bosch en Hale (1992).
    Het volume en de tijd dat de warmte binnenblijft schalen vanaf ITER (6,2 m, 5,3 tesla). De factor 3,2 s en de macht 1,7 zijn zo gekozen dat ITER op 500 MW en Q = 10 uitkomt. */
 (function () {
@@ -15,21 +15,22 @@
     const druk = 2 * n * 1e20 * T * 1.602e-16 / 1e5, houdt = 3.4 * (b / 5.3) ** 2, erin = Math.max(0, weg - fusie / 5);
     return { fusie, erin, tau, druk, houdt, los: druk > houdt, Q: erin > 0 ? fusie / erin : Infinity };
   }
-  window.Reactor = { reken };
+  window.Reactor = { reken, kans, bij: null };
 
   const DELEN = [
-    ['Plasma', 'Hier gebeurt het. Het gas is ruim honderdduizend keer dunner dan lucht, en toch drukt het door de hitte even hard als een paar keer de lucht om je heen. Er zit maar een paar gram brandstof tegelijk in.'],
-    ['D-magneten', 'Deze staan als hoepels om de ring. Ze maken het sterke veld dat rondloopt. Ze werken pas goed als ze bijna 270 graden onder nul zijn, een paar meter van het heetste plasma.'],
+    ['Plasma', 'Hier vindt de fusie plaats. Het gas is ruim honderdduizend keer dunner dan lucht. Door de hitte is de druk toch een paar keer zo hoog als die van de buitenlucht. Er zit minder dan een gram brandstof tegelijk in.'],
+    ['D-magneten', 'Deze staan rechtop om de ring. Ze maken het sterke veld dat rondloopt. Ze werken pas goed als ze bijna 270 graden onder nul zijn, een paar meter van het heetste plasma.'],
     ['Ringmagneten', 'Deze liggen plat om de hele machine. Ze houden het plasma op zijn plek en geven het zijn vorm.'],
-    ['Middenspoel', 'Deze magneet verandert steeds van sterkte en trekt zo een stroom door het plasma. Die stroom draait de magneetlijnen, zoals de strepen op een zuurstok.'],
+    ['Middenspoel', 'Deze magneet verandert steeds van sterkte en trekt zo een stroom door het plasma. Die stroom draait de magneetlijnen. Omdat dat niet eindeloos kan, werkt een tokamak in pulsen.'],
     ['Wand', 'De neutronen vliegen hierin en maken hem heet. In een echte centrale zit er lithium in, dat nieuwe brandstof maakt. ITER test dat met een paar proefstukken.'],
-    ['Uitlaat', 'Hier gaan het helium en andere rommel eruit, zoals as uit een kachel. Dit is de plek die het het zwaarst heeft. Daarom is hij van wolfraam.'],
-    ['Verwarming', 'Snelle deeltjes en microgolven stoken het plasma op. Dat is de energie die je erin stopt.']
+    ['Uitlaat', 'Hier verlaten het helium en verontreinigingen het plasma. Geen ander onderdeel krijgt zo veel warmte te verwerken. Daarom is het van wolfraam.'],
+    ['Verwarming', 'Snelle deeltjes en microgolven verwarmen het plasma. Dat is de energie die erin gaat.']
   ];
-  const MACHINES = { klein: 'Tafelmodel', jet: 'JET', iter: 'ITER', sparc: 'SPARC' }, STAND = { klein: [50, 0.5, 3, 1], jet: [120, 0.4, 3.4, 2.95], iter: [150, 1, 5.3, 6.2], sparc: [150, 3.5, 12.2, 1.85] };
+  const MACHINES = { klein: 'Klein, 1 meter', jet: 'JET', iter: 'ITER', sparc: 'SPARC' }, STAND = { klein: [50, 0.5, 3, 1], jet: [120, 0.4, 3.4, 2.95], iter: [150, 1, 5.3, 6.2], sparc: [150, 3.5, 12.2, 1.85] };
   const UITLEG = { klein: '', jet: 'JET stond in Engeland en stopte in 2023. ', iter: 'ITER wordt gebouwd in Frankrijk. ', sparc: 'SPARC wordt gebouwd in Amerika. ' };
-  const DOEL = [['Haal er evenveel uit als je erin stopt (Q = 1)', (m) => m.Q >= 1], ['Haal Q = 10', m => m.Q >= 10], ['Haal Q = 10 met een kleine reactor: hooguit 2 meter', (m, s) => m.Q >= 10 && s.r <= 2]];
-  const svg = $('p-reactor'), af = new Set(); let gekozen = 1, m, s, naam = 'klein', smal = false;
+  // dichtheid bij een gekozen magneetveld: zo dat ITER op 1 en SPARC op 3,5 uitkomt, en bij zwakke velden onder de drukgrens
+  const vanzelf = b => { const x = b / 5.3; return Math.min(5, x ** (x < 1 ? 2 : 1.5)); };
+  const svg = $('p-reactor'), mijn = { t: 150, n: 1, vrij: false }; let gekozen = 1, m, s, naam = 'jet', smal = false;
 
   const UIT = 45; // zo ver staan de twee sneden uit het midden, zodat je de achterkant van de ring ziet
   // een D, met de rechte kant naar het midden; de linkerhelft is het spiegelbeeld
@@ -68,22 +69,22 @@
 
   const mw = v => v === 0 ? '0 MW' : v < 0.1 ? 'bijna 0' : getal(v, v < 10 ? 1 : 0) + ' MW';
   function toon() {
-    s = { t: +$('r-t').value, n: +$('r-n').value, b: +$('r-b').value, r: +$('r-r').value }; m = reken(s);
-    $('o-t').textContent = getal(s.t) + ' miljoen °C'; $('o-n').textContent = getal(Number((250 / s.n).toPrecision(2)) * 1000) + '× dunner dan lucht'; $('o-b').textContent = getal(s.b, 1) + ' tesla'; $('o-r').textContent = getal(s.r, 1) + ' meter';
+    s = { t: mijn.t, n: mijn.n, b: +$('r-b').value, r: +$('r-r').value }; m = reken(s);
+    $('r-t').value = s.t; $('r-n').value = s.n; $('o-t').textContent = getal(s.t) + ' miljoen °C'; $('o-n').textContent = getal(s.n, 1) + ' · 10²⁰ per m³'; $('o-b').textContent = getal(s.b, 1) + ' tesla'; $('o-r').textContent = getal(s.r, 1) + ' meter';
     const { fusie, erin, los } = m, Q = los ? 0 : m.Q, uit = los ? 0 : fusie, groot = Math.max(erin, uit, 0.001);
     $('q').textContent = Q === Infinity ? '∞' : getal(Q, Q < 10 ? (Q < 0.1 ? 2 : 1) : 0);
     $('in-b').style.width = erin / groot * 100 + '%'; $('uit-b').style.width = uit / groot * 100 + '%'; $('in-t').textContent = mw(erin); $('uit-t').textContent = mw(uit);
-    $('q-tekst').textContent = (UITLEG[naam] || '') + (los ? 'Het plasma drukt harder dan de magneten aankunnen. Het slaat tegen de wand en dooft. Neem sterkere magneten, minder gas of minder hitte.'
-      : Q === Infinity ? 'Het brandt vanzelf: het helium houdt het plasma heet genoeg. Zo ver is nog niemand.'
-      : Q >= 10 ? 'Tien keer zoveel eruit als erin. Hier mikken ITER en SPARC op.'
-      : Q >= 1 ? 'Er komt meer uit dan je erin stopt. Voor een centrale is dit nog te weinig.'
-      : Q >= 0.1 ? 'Er is fusie, maar je stopt er meer in dan je terugkrijgt.'
-      : s.t < 60 ? 'Bijna niets. Het plasma is te koud, of het verliest zijn warmte te snel.' : 'Bijna niets. De warmte lekt sneller weg dan jij kunt stoken. Hoe lang houdt een kleine kop thee zich warm, en hoe lang een vol bad?');
-    if (!los) DOEL.forEach(([, f], i) => { if (f(m, s)) af.add(i); }); $('doelen').innerHTML = DOEL.map(([t], i) => `<li class="${af.has(i) ? 'af' : ''}">${t}${af.has(i) ? ' <span class="alleen">(gelukt)</span>' : ''}</li>`).join('');
+    $('q-tekst').textContent = (UITLEG[naam] || '') + (los ? 'De druk van het plasma is groter dan de magneten aankunnen. Het raakt de wand en dooft. Sterkere magneten, minder gas of een lagere temperatuur helpen.'
+      : Q === Infinity ? 'Het helium houdt het plasma heet genoeg, zonder verwarming van buiten. Dat heeft nog geen enkele machine met magneten bereikt.'
+      : Q >= 10 ? 'Er komt minstens tien keer zo veel uit als erin gaat. Dat is het doel van ITER en SPARC.'
+      : Q >= 1 ? 'Er komt meer uit het plasma dan erin gaat. Voor een centrale is dit nog te weinig.'
+      : Q >= 0.1 ? 'Er is fusie, maar er gaat meer energie in dan eruit komt.'
+      : s.t < 60 ? 'Er is bijna geen fusie. Het plasma is te koud.' : 'Er is bijna geen fusie. Een klein plasma verliest zijn warmte te snel, zoals een kop thee sneller afkoelt dan een vol bad.');
     const gloei = Math.min(1, 0.25 + s.t / 200); svg.querySelector('#r-achter').style.opacity = los ? 0.1 : gloei * 0.85; svg.querySelectorAll('.snee').forEach(g => { g.style.opacity = los ? 0.25 : gloei; });
     svg.querySelectorAll('.spoel').forEach(g => { g.style.filter = `saturate(${(0.35 + s.b / 13).toFixed(2)}) brightness(${(1.25 - s.b / 45).toFixed(2)})`; });
     svg.querySelector('#r-flits').innerHTML = los ? [[787, 220], [787, 350], [113, 220], [113, 350]].map(([x, y]) => pad(Array.from({ length: 9 }, (_, i) => { const h = i / 9 * 6.283, r = i % 2 ? 14 : 32; return (i ? 'L' : 'M') + (x + Math.cos(h) * r).toFixed(1) + ' ' + (y + Math.sin(h) * r).toFixed(1); }).join('') + 'Z', GEEL, 4)).join('') : '';
     svg.querySelector('#r-mens').innerHTML = mens();
+    if (window.Reactor.bij) window.Reactor.bij(s, m);
   }
   // neutronen vliegen uit het plasma de wand in; hoe meer fusie, hoe meer
   let vlieg = [], tel = 0;
@@ -93,14 +94,20 @@
     vlieg = vlieg.filter(v => (v.r += dt * 210) < 92 + Math.abs(Math.sin(v.h)) * 60);
     svg.querySelector('#r-vlieg').innerHTML = vlieg.map(v => rond(v.x + Math.cos(v.h) * v.r, v.y + Math.sin(v.h) * v.r, 5.5, '#fff', 2.6)).join('');
   }
-  const zetMachine = k => { naam = k; const [t, n, b, r] = STAND[k]; $('r-t').value = t; $('r-n').value = n; $('r-b').value = b; $('r-r').value = r; toon(); };
+  const zetMachine = k => { naam = k; const [t, n, b, r] = STAND[k]; Object.assign(mijn, { t, n, vrij: false }); $('r-b').value = b; $('r-r').value = r; toon(); };
   function maak() { smal = svg.clientWidth < 640; svg.setAttribute('viewBox', smal ? '0 0 900 600' : '-100 0 1080 600'); if (!svg.firstChild) svg.innerHTML = basis(); toon(); labels(); }
 
   $('delen').innerHTML = DELEN.map(([n], i) => `<button type="button"><b>${i + 1}</b>${n}</button>`).join('');
   [...$('delen').children].forEach((k, i) => k.addEventListener('click', () => kiesDeel(i + 1)));
   svg.addEventListener('click', e => { const g = e.target.closest('[data-cijfer]'); if (g) kiesDeel(+g.dataset.cijfer); });
   svg.innerHTML = basis();
-  const kies = keuze($('machines'), MACHINES, zetMachine, 'klein');
-  ['r-t', 'r-n', 'r-b', 'r-r'].forEach(id => $(id).addEventListener('input', () => { naam = ''; kies(null); toon(); }));
+  const kies = keuze($('machines'), MACHINES, zetMachine, 'jet');
+  ['r-t', 'r-n', 'r-b', 'r-r'].forEach(id => $(id).addEventListener('input', () => {
+    naam = ''; kies(null);
+    if (id === 'r-t' || id === 'r-n') Object.assign(mijn, { t: +$('r-t').value, n: +$('r-n').value, vrij: true });
+    else if (!mijn.vrij) Object.assign(mijn, { t: 150, n: vanzelf(+$('r-b').value) });
+    toon();
+  }));
+  window.Reactor.toon = toon;
   addEventListener('resize', maak); maak(); kiesDeel(1); loop(svg, beweeg);
 })();

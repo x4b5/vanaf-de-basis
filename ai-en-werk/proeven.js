@@ -1,153 +1,132 @@
-/* De proefjes na de maandag: het voordeel verdelen, vroeger, de starters, het CBS en UWV, de torens en je eigen stapel. */
+/* De rekenmodellen: foutkans, vraag, starters, CBS en UWV, de schatting voor de hele economie, en een eigen werkweek. */
 (function () {
   'use strict';
-  const { blok, pop, doos, plank, woord, teken, op, komma, TRUI, $ } = window.Blokken;
-  const kleuren = Object.values(TRUI);
-  const druk = (vak, f) => vak.addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b); });
+  const { blok, plank, woord, lijn, punt, pad, assen, teken, op, komma, druk, kies, AI, AI2, ROOD, T, $ } = window.Blokken;
+  const v = id => Number($(id).value), zet = (id, t) => { $('o-' + id).textContent = t; }, ZACHT = 'color-mix(in srgb, var(--ti) 38%, #fff)';
+  const reken = (ids, f) => { ids.forEach(i => $(i).addEventListener('input', f)); teken(f); }, reeks = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 
-  /* Wat doe je met het voordeel? Werk per bestelling wordt 1 / m. Bij een lagere prijs groeit de vraag met m ^ trek. */
+  /* Uitbesteden of zelf doen: 10 minuten zelf, 1 minuut controle */
+  reken(['s-fout', 's-herstel'], () => {
+    const p = v('s-fout') / 100, h = v('s-herstel'), t = q => 1 + q * h, grens = 9 / h, top = 40, a = assen($('foutplaat'), 260, { x: [0, 0.6], y: [0, top], xs: [0, 0.2, 0.4, 0.6], ys: [0, 10, 20, 30, 40], fx: x => Math.round(x * 100) + '%', xn: 'kans op een fout', yn: 'verwachte minuten' }), eind = Math.min(0.6, (top - 1) / h);
+    zet('s-fout', Math.round(p * 100) + '%'); zet('s-herstel', h + ' minuten');
+    let s = a.s + lijn(`M${a.X(0)} ${a.Y(10)}H${a.X(0.6)}`, T, 2.5, 'stroke-dasharray="7 7"') + woord(a.X(0.6), a.Y(10) - 8, 'zelf doen', 14, 'text-anchor="end" class="vet halo"') + lijn(pad([[a.X(0), a.Y(1)], [a.X(eind), a.Y(t(eind))]]), AI2, 5);
+    if (grens < 0.6) s += lijn(`M${a.X(grens)} ${a.Y(10)}V${a.Y(0)}`, T, 1.6, 'stroke-dasharray="3 5"');
+    if (t(p) <= top) s += punt(a.X(p), a.Y(t(p)), t(p) < 10 ? AI : ROOD);
+    op($('foutplaat'), a.B, 260, s);
+    $('fout-tekst').textContent = `Verwacht: 1 + ${komma(p, 2)} × ${h} = ${komma(t(p))} minuten. ` + (grens >= 1 ? 'Herstel is zo snel dat uitbesteden altijd loont.' : `Het kantelpunt ligt bij een foutkans van 9 / ${h} = ${Math.round(grens * 100)} procent. `) + (grens < 1 ? t(p) < 9.95 ? 'Uitbesteden loont.' : t(p) > 10.05 ? 'Zelf doen is sneller.' : 'Beide keuzes zijn even duur.' : '');
+  });
+
+  /* De vraag: banen = 10 × q^(ε − 1) */
   let voordeel = 'prijs';
+  const L = (b, e) => 10 * Math.pow(1 / (1 - b), e - 1);
   function vraag() {
-    const snel = Number($('s-snel').value) / 100, trek = Number($('s-trek').value), m = 1 / (1 - snel), groei = voordeel === 'prijs' ? Math.pow(m, trek) : 1;
-    const mensen = voordeel === 'week' ? 10 : Math.round(10 * groei / m), orders = Math.round(100 * groei);
-    $('o-snel').textContent = Math.round(snel * 100) + '%';
-    $('o-trek').textContent = trek < 0.4 ? 'nauwelijks' : trek < 0.95 ? 'een beetje' : trek < 1.1 ? 'precies genoeg' : trek < 1.6 ? 'hard' : 'heel hard';
+    const b = v('s-snel') / 100, e = v('s-trek'), q = 1 / (1 - b), eps = voordeel === 'prijs' ? e : 0, week = voordeel === 'week', banen = week ? 10 : L(b, eps), n = Math.round(banen);
+    zet('s-snel', Math.round(b * 100) + '%'); zet('s-trek', (e < 0.45 ? 'laag' : e < 0.95 ? 'matig' : e < 1.05 ? 'evenwicht' : e < 1.55 ? 'hoog' : 'zeer hoog') + ', ' + komma(e));
     $('vak-trek').hidden = voordeel !== 'prijs';
-
-    const svg = $('vraagplaat'), klein = svg.clientWidth < 700, B = klein ? 390 : 1180, maat = klein ? 16 : 18, dm = klein ? 25 : 36, per = klein ? 13 : 25, n = Math.round(orders / 25);
-    let s = woord(12, 28, `${orders} bestellingen per dag`, maat, 'class="vet"');
-    for (let i = 0; i < n; i++) s += doos(12 + (i % per) * (dm + (klein ? 3 : 9)), 42 + Math.floor(i / per) * (dm * 0.8 + 5), dm);
-    const y1 = 42 + (klein ? 2 : 1) * (dm * 0.8 + 5) + 34, week = voordeel === 'week' ? `, elk ${komma(5 / m)} dagen per week` : '';
-    s += woord(12, y1, `${mensen} mensen${week}`, maat, 'class="vet"');
-    const pp = klein ? 9 : 25, pw = (B - 24) / pp, ph = klein ? 62 : 80, tot = Math.max(10, mensen), rh = ph + 18;
-    for (let r = 0; r < (klein ? 3 : 1); r++) s += plank(6, y1 + 14 + ph + r * rh, B - 12, 9);
-    for (let i = 0; i < tot; i++) s += pop(12 + (i % pp + 0.5) * pw, y1 + 14 + ph + Math.floor(i / pp) * rh, ph, kleuren[i % 5], i >= mensen);
-    op(svg, B, y1 + 14 + (klein ? 3 : 1) * rh + 4, s);
-
-    const t = snel === 0 ? 'Nog geen AI, dus er verandert niets. Schuif de bovenste schuif naar rechts.'
-      : voordeel === 'winst' ? `Je houdt de prijs gelijk en steekt het verschil in je zak. Er komen geen klanten bij, dus voor hetzelfde werk heb je nog ${mensen} mensen nodig. De vraag wordt nu wie er van die winst profiteert.`
-        : voordeel === 'week' ? `Niemand hoeft weg. Iedereen werkt ${komma(5 / m)} dagen voor hetzelfde loon. Dat kan, maar dan moet je concurrent niet met hetzelfde voordeel zijn prijs verlagen.`
-          : mensen < 10 ? `Je bent goedkoper, maar daar komen te weinig klanten op af. Je hebt nog ${mensen} van de 10 mensen nodig. Iedereen heeft maar één ketting nodig.`
-            : mensen > 10 ? `Je bent zo veel goedkoper dat het storm loopt. Elke bestelling kost minder werk, en toch heb je nu ${mensen} mensen nodig in plaats van 10.`
-              : trek === 1 ? 'Hier ligt het kantelpunt. Er komen net genoeg klanten bij om iedereen aan het werk te houden.' : 'Het verschil is nog te klein voor een hele baan.';
-    $('vraag-tekst').textContent = t;
+    const a = assen($('vraagplaat'), 340, { x: [0, 0.7], y: [0, 25], xs: [0, 0.2, 0.4, 0.6], ys: [0, 5, 10, 15, 20, 25], fx: x => Math.round(x * 100) + '%', xn: 'besparing op arbeid per bestelling', yn: 'banen' });
+    const kromme = z => { const d = []; for (let i = 0; i <= 70; i++) { const y = L(i / 100, z); if (y <= 25) d.push([a.X(i / 100), a.Y(y)]); } return pad(d); };
+    let s = a.s;
+    if (voordeel === 'prijs') {
+      s += [0, 0.5, 1.5, 2].map(z => lijn(kromme(z), ZACHT, 1.8)).join('') + lijn(kromme(1), T, 2, 'stroke-dasharray="7 7"');
+      s += woord(a.X(0.7), a.Y(10) + (e > 0.95 ? 20 : -8), 'vraag en besparing in evenwicht', 14, 'text-anchor="end" class="halo"') + lijn(kromme(e), AI2, 5);
+    } else s += lijn(week ? `M${a.X(0)} ${a.Y(10)}H${a.X(0.7)}` : kromme(0), AI2, 5);
+    if (banen <= 25) s += punt(a.X(b), a.Y(banen), banen < 9.95 ? ROOD : AI) + woord(a.X(b), a.Y(banen) + (banen < 9.95 ? 30 : -18), `${n} banen`, 16, `text-anchor="${b > 0.55 ? 'end' : b < 0.1 ? 'start' : 'middle'}" class="vet halo"`);
+    op($('vraagplaat'), a.B, 340, s);
+    const meer = Math.round((Math.pow(q, eps) - 1) * 100);
+    $('vraag-tekst').textContent = b === 0 ? 'Zonder besparing verandert er niets: tien banen.'
+      : voordeel === 'winst' ? `De prijs blijft gelijk en er komen geen klanten bij. Voor dezelfde bestellingen zijn ${n} van de 10 mensen nodig. De opbrengst gaat naar de eigenaar.`
+        : week ? `Alle tien banen blijven, met een werkweek van ${komma(5 / q)} dagen voor hetzelfde loon. Een concurrent die wel de prijs verlaagt, kan dan klanten weglokken.`
+          : Math.abs(e - 1) < 0.01 ? `Er zijn ${meer} procent meer bestellingen. Dat compenseert precies de besparing: tien banen, bij elk tempo van de techniek.`
+            : `De lagere prijs levert ${meer} procent meer bestellingen op. Dat is ${e < 1 ? 'te weinig om de besparing goed te maken' : 'meer dan de besparing'}: van 10 naar ${n} banen.`;
+    $('vraag-diep').textContent = `Met de huidige schuiven: q = ${komma(q, 2)} en ε = ${komma(eps)}. ${week ? 'Bij een kortere werkweek daalt het aantal uren per persoon met factor q en blijft L gelijk aan 10.' : `L = 10 × ${komma(q, 2)}^(${komma(eps - 1)}) = ${komma(banen)} banen.`}`;
   }
-  druk($('voordeel'), b => { voordeel = b.dataset.v; [...$('voordeel').children].forEach(k => k.setAttribute('aria-pressed', k === b)); vraag(); });
-  ['s-snel', 's-trek'].forEach(i => $(i).addEventListener('input', vraag));
-  teken(vraag);
+  druk($('voordeel'), b => { voordeel = b.dataset.v; kies($('voordeel'), b); vraag(); });
+  reken(['s-snel', 's-trek'], vraag);
 
-  /* Vroeger: eerst raden, dan lezen */
-  const verhalen = [...document.querySelectorAll('.vroeger article')];
-  verhalen.forEach(a => {
-    const vak = a.querySelector('.gok');
-    vak.innerHTML = '<button type="button" data-g="bij">Banen erbij</button><button type="button" data-g="af">Banen eraf</button>';
-    druk(vak, b => {
-      const goed = a.dataset.goed, ja = goed === b.dataset.g;
-      vak.innerHTML = `<p class="gegokt">Jij zei ‘${b.textContent.toLowerCase()}’. ${goed === 'beide' ? 'Het ligt eraan wanneer je kijkt.' : ja ? 'Klopt.' : 'Het ging anders.'}</p>`;
-      a.querySelector('.antwoord').hidden = false; a.classList.add('open');
-      if (verhalen.every(v => v.classList.contains('open'))) $('vroeger-les').hidden = false;
-    });
+  /* Starters: E(t+1) = (1 − u) E(t) + h(t + 1 − d) */
+  const NODIG = 15, EIND = 15;
+  reken(['s-start', 's-vanaf', 's-uit', 's-leer'], () => {
+    const h = v('s-start'), vanaf = v('s-vanaf') - 1, u = v('s-uit') / 100, d = v('s-leer'), E = [20];
+    for (let t = 0; t < EIND; t++) E.push(E[t] * (1 - u) + (t + 1 - d >= vanaf ? h : 0));
+    zet('s-start', komma(h, h % 1 ? 2 : 0)); zet('s-vanaf', `jaar ${vanaf + 1}`); zet('s-uit', Math.round(u * 100) + '%'); zet('s-leer', `${d} jaar`);
+    const top = 30, a = assen($('jaren'), 340, { x: [0, EIND], y: [0, top], xs: a0(), ys: [0, 5, 10, 15, 20, 25, 30], fx: x => x + 1, xn: 'jaar', yn: 'ervaren mensen' }), P = E.map((e, t) => [a.X(t), a.Y(Math.min(top, e))]);
+    // rood vlak tussen de lijn en wat nodig is, alleen waar het tekort is
+    let vlak = ''; for (let t = 0; t < EIND; t++) { let [x0, e0, x1, e1] = [t, E[t], t + 1, E[t + 1]]; if (e0 >= NODIG && e1 >= NODIG) continue; const k = t + (e0 - NODIG) / (e0 - e1); if (e0 > NODIG) { x0 = k; e0 = NODIG; } if (e1 > NODIG) { x1 = k; e1 = NODIG; } vlak += `<path d="${pad([[a.X(x0), a.Y(NODIG)], [a.X(x1), a.Y(NODIG)], [a.X(x1), a.Y(e1)], [a.X(x0), a.Y(e0)]])}Z" fill="#ffc9be"/>`; }
+    op($('jaren'), a.B, 340, vlak + a.s + lijn(`M${a.X(0)} ${a.Y(NODIG)}H${a.X(EIND)}`, T, 2.5, 'stroke-dasharray="7 7"') + woord(a.X(EIND), a.Y(NODIG) - 8, 'nodig: 15', 14, 'text-anchor="end" class="vet halo"') + lijn(pad(P), '#2f7fd0', 5) + P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="#2f7fd0" stroke-width="3"/>`).join(''));
+    const kort = E.map((e, t) => e < NODIG - 0.01 ? t + 1 : 0).filter(Boolean), diepst = Math.min(...E);
+    $('jaren-tekst').textContent = !kort.length ? `Er is nooit een tekort.${h * EIND > 0 && E[EIND] > 19 ? ' Er ontstaat wel een ruime reserve, en die kost geld.' : ''}`
+      : h === 0 ? `De loonkosten dalen meteen. Het tekort begint pas in jaar ${kort[0]}. Wie dan begint met aannemen, heeft de eerste ervaren kracht ${d} jaar later.`
+        : `Vanaf jaar ${kort[0]} zijn er te weinig ervaren mensen, op het laagste punt ${komma(NODIG - diepst)} te weinig. ${E[EIND] >= NODIG - 0.01 ? 'Later herstelt het.' : h < u * NODIG - 0.001 ? 'Met deze instroom komt de groep ook later niet op peil.' : 'Na vijftien jaar is het nog niet hersteld.'}`;
+    const ster = u * NODIG;
+    $('voorraad-diep').textContent = `h* = ${komma(u, 2)} × 15 = ${komma(ster, 2)} starters per jaar. Met ${komma(h, 2)} starters per jaar gaat de groep op den duur naar h / u = ${komma(h / u)} ervaren mensen. Het gat tussen besluit en gevolg is de leertijd: ${d} jaar.`;
+  });
+  function a0() { return [0, 2, 4, 6, 8, 10, 12, 14]; }
+
+  /* Stanford, augustus 2026, tabel 1: 22 tot 25 jaar, meest tegen minst blootgestelde vijfde. Schatting en standaardfout in procenten. */
+  teken(() => {
+    const R = [['zonder correctie', -17.9, 3.6], ['rente', -17.8, 4.1], ['thuiswerken', -15.2, 4.6], ['opleiding', -9.1, 5.3], ['alles samen', -8, 5.7]], svg = $('bos'), B = Math.max(260, svg.clientWidth), smal = B < 560, L0 = smal ? 14 : 170, X = p => L0 + (p + 30) / 36 * (B - L0 - 14), rij = smal ? 58 : 42, H = R.length * rij + 46;
+    let s = lijn(`M${X(0)} 6V${H - 34}`, T, 2) + [-30, -20, -10, 0].map(p => woord(X(p), H - 12, komma(p, 0) + '%', 14, `text-anchor="${p === -30 ? 'start' : 'middle'}"`)).join('');
+    R.forEach(([naam, m, se], i) => { const y = 24 + i * rij + (smal ? 18 : 0), nul = m + 1.96 * se > 0; s += woord(smal ? 4 : 8, smal ? y - 16 : y + 5, naam, 15, 'class="vet"') + lijn(`M${X(m - 1.96 * se)} ${y}H${X(m + 1.96 * se)}`, nul ? ZACHT : AI2, 6) + punt(X(m), y, nul ? '#fff' : AI); });
+    op(svg, B, H, s);
   });
 
-  /* Tien jaar met of zonder starters */
-  const NODIG = 6, LEER = 3, nieuw = Array(10).fill(0), jaren = $('jaren');
-  const stand = t => ({ ervaren: Math.max(0, 8 - t + nieuw.reduce((n, a, k) => n + (k + LEER <= t ? a : 0), 0)), starters: nieuw.reduce((n, a, k) => n + (k <= t && k + LEER > t ? a : 0), 0) });
-  function tienJaar() {
-    const klein = jaren.clientWidth < 700, per = klein ? 5 : 10, B = klein ? 390 : 1180, vak = (B - 16) / per, ph = klein ? 34 : 38, rh = ph * 1.02, H = 7 * rh + 110, maat = klein ? 15 : 17;
-    let s = '';
-    for (let t = 0; t < 10; t++) {
-      const { ervaren, starters } = stand(t), x = 8 + (t % per) * vak, y0 = Math.floor(t / per) * H, voet = y0 + 7 * rh, mid = x + vak / 2, tekort = ervaren < NODIG;
-      s += `<rect x="${x + 2}" y="${y0 + 4}" width="${vak - 4}" height="${H - 10}" rx="10" fill="${tekort ? '#ffd9d1' : '#fff'}"/>`;
-      // ervaren in twee kolommen links, starters klein rechts
-      const st = ph * 0.66;
-      for (let i = 0; i < ervaren; i++) s += pop(x + vak * (0.24 + 0.26 * (i % 2)), voet - Math.floor(i / 2) * rh, ph, '#4d9df0');
-      for (let i = ervaren; i < NODIG; i++) s += pop(x + vak * (0.24 + 0.26 * (i % 2)), voet - Math.floor(i / 2) * rh, ph, '', true);
-      for (let i = 0; i < starters; i++) s += pop(x + vak * 0.8, voet - i * (st + 2), st, TRUI.starter);
-      s += woord(mid, y0 + 26, tekort ? `${NODIG - ervaren} te kort` : 'genoeg', maat, `text-anchor="middle"${tekort ? ' class="vet"' : ''}`);
-      s += plank(x + 6, voet, vak - 12, 7) + woord(mid, voet + 28, `jaar ${t + 1}`, maat, 'text-anchor="middle" class="vet"');
-      s += `<g class="neem" role="button" tabindex="0" data-t="${t}" aria-label="Jaar ${t + 1}: ${nieuw[t]} starters aangenomen. Klik voor meer."><rect x="${mid - 33}" y="${voet + 40}" width="66" height="44" rx="10"/>${woord(mid, voet + 68, nieuw[t] ? '+' + nieuw[t] : '+', 20, 'text-anchor="middle"')}</g>`;
-    }
-    op(jaren, B, H * (10 / per), s);
-    const kort = nieuw.map((_, t) => stand(t).ervaren < NODIG ? t + 1 : 0).filter(Boolean), som = nieuw.reduce((a, b) => a + b, 0);
-    $('jaren-tekst').textContent = som === 0 ? 'Je bespaart, en drie jaar lang is er niets aan de hand. In jaar 4 kom je ineens mensen te kort. Wie dan pas starters aanneemt, moet nog drie jaar wachten.'
-      : kort.length ? `Je komt iemand te kort in jaar ${kort.join(', ').replace(/, (\d+)$/, ' en $1')}. Een starter telt pas na drie jaar mee, dus je moet eerder beginnen.`
-        : som > 7 ? `Nooit te kort, met ${som} starters. Kan het ook met minder?` : `Gelukt, met ${som} starters. Het tekort kwam pas in jaar 4, maar je moest er in jaar 1 al iets aan doen.`;
-  }
-  const neem = t => { nieuw[t] = (nieuw[t] + 1) % 3; tienJaar(); };
-  jaren.addEventListener('click', e => { const g = e.target.closest('.neem'); if (g) neem(Number(g.dataset.t)); });
-  jaren.addEventListener('keydown', e => { const g = e.target.closest('.neem'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const t = g.dataset.t; neem(Number(t)); jaren.querySelector(`[data-t="${t}"]`).focus(); } });
-  $('leeg').addEventListener('click', () => { nieuw.fill(0); tienJaar(); });
-  $('elk').addEventListener('click', () => { nieuw.fill(1); tienJaar(); });
-  teken(tienJaar);
-
-  /* CBS, november 2026: van de bedrijven die AI gebruiken. Een bedrijf kon meer antwoorden geven. */
-  const CBS = [[54, 'productiever'], [30, 'het werk zelf veranderde'], [25, 'geen effect'], [16, 'minder personeel nodig'], [4, 'nieuwe functies nodig']];
-  function honderd(n) { $('honderd').innerHTML = Array.from({ length: 100 }, (_, i) => blok(8 + (i % 10) * 41, 8 + Math.floor(i / 10) * 41, 35, 35, i < n ? 'a' : '')).join(''); }
-  function gok() { const n = Number($('s-gok').value); $('o-gok').textContent = `${n} van de 100`; honderd(n); }
-  $('s-gok').addEventListener('input', gok); gok();
-  function toon(i, eerst = '') {
-    const [n, t] = CBS[i]; honderd(n);
-    [...$('antwoorden').children].forEach((k, j) => k.setAttribute('aria-pressed', i === j));
-    $('honderd-tekst').textContent = eerst + (i === 3 ? '16 van de 100 bedrijven met AI zeggen dat ze minder personeel nodig hebben.' : `${i === 2 ? 'Ongeveer ' : ''}${n} van de 100 kozen ‘${t}’.`) + (eerst ? ' Bekijk ook de andere antwoorden. Een bedrijf mocht er meer dan één geven.' : i === 4 ? ' Dat is een kwart van het aantal dat minder mensen nodig heeft.' : '');
-  }
-  $('antwoorden').innerHTML = CBS.map(([n, t]) => `<button type="button" aria-pressed="false">${t[0].toUpperCase() + t.slice(1)}</button>`).join('');
-  druk($('antwoorden'), b => toon([...$('antwoorden').children].indexOf(b)));
-  $('gok-klaar').addEventListener('click', () => {
-    const n = Number($('s-gok').value); $('gokvak').hidden = true; $('antwoorden').hidden = false;
-    toon(3, `Jij zei ${n}. ${Math.abs(n - 16) < 4 ? 'Heel dichtbij! ' : n > 16 ? 'Het zijn er minder. ' : 'Het zijn er meer. '}`);
-  });
+  /* CBS, november 2026: aandeel van de bedrijven die AI gebruiken. Een bedrijf kon meer gevolgen noemen. */
+  const CBS = [[16, 'Minder personeel nodig', '16 procent zegt minder personeel nodig te hebben.'], [54, 'Productiever', '54 procent noemt een hogere productiviteit. Dat is ruim drie keer zoveel als het aandeel dat minder personeel nodig heeft.'], [30, 'Ander werk', 'Bij 30 procent veranderde de inhoud van het werk.'], [4, 'Nieuwe functies', 'Bij 4 procent zijn nieuwe functies nodig. Dat is een kwart van het aandeel dat minder personeel nodig heeft.'], [25, 'Geen gevolg', 'Ongeveer een kwart merkt geen gevolg.']];
+  $('antwoorden').innerHTML = CBS.map(c => `<button type="button">${c[1]}</button>`).join('');
+  function cbs(i) { $('honderd').innerHTML = reeks(99, k => blok(8 + Math.round(k * 99) % 10 * 41, 8 + Math.floor(Math.round(k * 99) / 10) * 41, 35, 35, Math.round(k * 99) < CBS[i][0] ? 'a' : '')).join(''); kies($('antwoorden'), $('antwoorden').children[i]); $('honderd-tekst').textContent = CBS[i][2]; }
+  druk($('antwoorden'), b => cbs([...$('antwoorden').children].indexOf(b))); cbs(0);
 
   /* UWV, 9 december 2026 */
   const PLANKEN = [
-    { kop: 'AI is duidelijk te zien', soort: 'a', wie: [
-      ['Klantcontact', 'Sinds 2024 komen er opvallend veel mensen uit dit beroep in de WW, en sinds halverwege dat jaar dalen de vacatures harder dan gemiddeld.'],
-      ['Vertalers', 'Aan de WW-cijfers zie je weinig, want veel vertalers zijn zzp’er en krijgen geen WW. Voor tolken is het effect beperkt, onder meer vanwege de privacy van wat er gezegd wordt.'],
+    { kop: 'Sterke aanwijzingen voor AI', soort: 'a', wie: [
+      ['Klantcontact', 'Sinds 2024 stijgt het aantal mensen met een WW-uitkering uit dit beroep relatief sterk. Sinds halverwege dat jaar dalen ook de vacatures meer dan gemiddeld.'],
+      ['Vertalers', 'De WW en de vacatures zijn redelijk stabiel, maar veel vertalers zijn zelfstandig en vallen buiten die cijfers. Bij tolken is het effect beperkt, onder meer door eisen aan privacy.'],
       ['Auteurs', 'Het aantal werkenden daalde met 8 procent tussen 2022/2023 en 2024/2025.'],
       ['Fotografen', 'Het aantal werkenden daalde met ongeveer 10 procent tussen 2022/2023 en 2024/2025.'],
-      ['Grafisch ontwerpers', 'Het aantal ontwerpers in de WW steeg tussen juni 2022 en februari 2024 met de helft. Ongeveer 40 procent van de ontwerpers werkt als zzp’er.'],
+      ['Ontwerpers', 'Het aantal WW-uitkeringen steeg tussen juni 2022 en februari 2024 met de helft. Ongeveer 40 procent van de ontwerpers werkt als zelfstandige.'],
       ['Reclame en marketing', 'Het aantal WW-uitkeringen is sinds eind 2022 ruim verdubbeld. Het aantal vacatures daalde met een vijfde.'],
-      ['Financieel analisten', 'Net als bij controllers stijgt de WW en is er minder vraag. UWV ziet sterke aanwijzingen dat dit voor een groot deel door AI komt.']] },
-    { kop: 'AI speelt mee, maar niet alleen', soort: 's', wie: [
-      ['ICT’ers', 'De WW steeg tussen januari 2023 en juli 2026 met 94 procent, tegen 30 procent bij iedereen samen. Toch werken er nu 5 procent méér ICT’ers dan in 2023. De groei gaat alleen langzamer.'],
-      ['Juristen', 'Er zitten 80 procent meer juristen in de WW dan begin 2023. Reorganisaties en bezuinigingen spelen ook mee.'],
-      ['Transportplanners', 'De WW steeg met ruim 60 procent, naar 445 mensen. Dat is een kleine groep, dus het cijfer schommelt snel.'],
-      ['Financieel adviseurs', 'Hier lijkt AI iets te versnellen wat al bezig was, zoals reorganisaties.']] },
-    { kop: 'Geen duidelijk effect', soort: 'h', wie: [
-      ['Administratie', 'Verrassend, want AI kan hier juist veel. UWV denkt dat de grote klap al eerder viel: gewone software nam dit werk al jaren over, dus er was minder te halen.'],
-      ['Data-invoer', 'Ook hier was het meeste al geautomatiseerd voordat de AI van nu er was.'],
-      ['Salarisadministratie', 'Het aantal banen daalde wel, maar dat was al langer bezig.'],
+      ['Financieel analisten', 'Net als bij controllers ziet UWV hier sterke aanwijzingen dat AI voor een groot deel de oorzaak is van de slechtere cijfers.']] },
+    { kop: 'AI naast andere oorzaken', soort: 's', wie: [
+      ['ICT', 'De WW steeg tussen januari 2023 en juli 2026 met 94 procent, tegen 30 procent gemiddeld. Toch groeide het aantal werkenden sinds 2023 met 5 procent.'],
+      ['Juristen', 'Het aantal WW-uitkeringen steeg met 80 procent sinds begin 2023, tegen 26 procent gemiddeld. Reorganisaties en bezuinigingen spelen mee.'],
+      ['Transportplanners', 'De WW steeg met ruim 60 procent, naar 445 mensen. Bij zo’n kleine groep schommelt het percentage snel.'],
+      ['Financieel adviseurs', 'AI lijkt hier eerder te versnellen wat al gaande was dan de oorzaak te zijn.']] },
+    { kop: 'Geen duidelijk effect van AI', soort: 'h', wie: [
+      ['Administratie', 'Opvallend, want de blootstelling is hoog. Een mogelijke verklaring van UWV: de digitalisering begon hier jaren eerder, dus veel winst was al geboekt.'],
+      ['Data-invoer', 'Ook hier was een groot deel van het werk al geautomatiseerd voordat er taalmodellen waren.'],
+      ['Loonadministratie', 'Samen met de financiële administratie daalde het aantal werkenden tussen 2022 en 2025 met ruim 16 procent. UWV schrijft dat niet duidelijk aan AI toe.'],
       ['Advocaten', 'De vraag naar advocaten is sinds 2023 alleen maar gestegen.']] }
   ];
-  $('planken').innerHTML = PLANKEN.map((p, i) => `<div class="plankvak ${p.soort}"><h4>${p.kop}</h4><div>${p.wie.map((w, j) => `<button type="button" aria-pressed="false" data-i="${i}" data-j="${j}">${w[0]}</button>`).join('')}</div></div>`).join('');
-  druk($('planken'), b => {
-    $('planken').querySelectorAll('button').forEach(k => k.setAttribute('aria-pressed', k === b));
-    const [n, t] = PLANKEN[b.dataset.i].wie[b.dataset.j]; $('beroep-tekst').innerHTML = `<b>${n}.</b> ${t}`;
-  });
+  $('planken').innerHTML = PLANKEN.map((p, i) => `<div class="plankvak ${p.soort}"><h4>${p.kop}</h4><div>${p.wie.map((w, j) => `<button type="button" data-i="${i}" data-j="${j}">${w[0]}</button>`).join('')}</div></div>`).join('');
+  const beroep = b => { kies($('planken'), b); const [n, t] = PLANKEN[b.dataset.i].wie[b.dataset.j]; $('beroep-tekst').innerHTML = `<b>${n}.</b> ${t}`; };
+  druk($('planken'), beroep); beroep($('planken').querySelector('[data-i="2"]'));
 
-  /* Twee schattingen op dezelfde schaal: één blok is één procent */
-  teken(() => {
-    const svg = $('torens'), klein = svg.clientWidth < 700, B = klein ? 390 : 900, bh = 21, bb = klein ? 110 : 170, voet = 15 * bh + 24, xs = [B * 0.27, B * 0.73], maat = klein ? 16 : 18;
-    let s = plank(8, voet, B - 16, 12) + blok(xs[0] - bb / 2, voet - 0.66 * bh, bb, 0.66 * bh, 'a');
-    for (let i = 1; i <= 15; i++) s += blok(xs[1] - bb / 2 + (i % 2 ? 2 : -2), voet - i * bh, bb, bh, 'a');
-    s += woord(xs[0], voet - 34, 'hoogstens 0,66%', maat + 2, 'text-anchor="middle" class="vet"') + woord(xs[1] - bb / 2 - 14, 46, klein ? '15%' : 'ongeveer 15%', maat + 2, 'text-anchor="end" class="vet"');
-    s += woord(xs[0], voet + 38, 'Acemoglu', maat, 'text-anchor="middle"') + woord(xs[1], voet + 38, 'Goldman Sachs', maat, 'text-anchor="middle"');
-    op(svg, B, voet + 52, s);
-  });
+  /* De hele economie: TFP = taken × besparing × aandeel arbeid */
+  function macro() {
+    const t = v('s-taken'), b = v('s-spaar'), knop = [...$('schatting').children].find(k => Number(k.dataset.t) === t && Number(k.dataset.b) === b), al = knop && b === 27 ? 0.535 : 0.57, tfp = t * b / 100 * al;
+    kies($('schatting'), knop); zet('s-taken', komma(t) + '%'); zet('s-spaar', Math.round(b) + '%');
+    const a = assen($('macro'), 320, { x: [0, 50], y: [0, 60], xs: [0, 10, 20, 30, 40, 50], ys: [0, 20, 40, 60], fx: x => x + '%', fy: y => y + '%', xn: 'deel van de taken', yn: 'besparing' }), vak = (x, y, vul, o = '') => `<rect x="${a.X(0)}" y="${a.Y(y)}" width="${a.X(x) - a.X(0)}" height="${a.Y(0) - a.Y(y)}" ${vul} ${o}/>`;
+    op($('macro'), a.B, 320, a.s + vak(t, b, `fill="${AI}" stroke="${T}" stroke-width="2.6"`) + vak(30, 40, `fill="none" stroke="${ZACHT}" stroke-width="2" stroke-dasharray="6 6"`) + vak(4.6, 27, `fill="none" stroke="${T}" stroke-width="2" stroke-dasharray="6 6"`) + woord(a.X(Math.min(t, 30)) + 12, a.Y(b) - 10 < 34 ? 52 : a.Y(b) - 10, `+${komma(tfp, tfp < 1 ? 2 : 1)}% in tien jaar`, 17, 'class="vet halo"'));
+    $('macro-tekst').textContent = `De economie haalt na tien jaar ${komma(tfp, tfp < 1 ? 2 : 1)} procent meer uit dezelfde mensen en machines, ofwel ${komma(tfp / 10, 2)} procentpunt per jaar.` + (knop ? b === 27 ? ' Dat is de schatting van Acemoglu, die hij als bovengrens ziet.' : ' Dat is de middelste schatting van Aghion en Bunel, ongeveer tien keer zo hoog.' : '');
+    $('macro-diep').textContent = `Met de huidige schuiven: b · r = ${komma(t)} procent, s = ${Math.round(b)} procent en α = ${komma(al, al === 0.57 ? 2 : 3)}. Samen ${komma(t / 100, 3)} × ${komma(b / 100, 2)} × ${komma(al, 3)} = ${komma(tfp, 2)} procent.`;
+  }
+  druk($('schatting'), k => { $('s-taken').value = k.dataset.t; $('s-spaar').value = k.dataset.b; macro(); });
+  reken(['s-taken', 's-spaar'], macro);
 
-  /* Je eigen stapel */
-  const SLEUTEL = 'ai-en-werk-stapel', VRAGEN = [['scherm', 'Het gebeurt op een scherm'], ['zicht', 'Een fout zie je meteen'], ['mens', 'Er moet echt iemand bij zijn of voor instaan']];
-  const IDEE = [['Mail beantwoorden', 1, 1, 0], ['Vergaderen', 0, 0, 1], ['Notulen maken', 1, 1, 0], ['Iemand verzorgen', 0, 1, 1], ['Lesgeven', 0, 0, 1], ['Koken', 0, 1, 0], ['Cijfers uitzoeken', 1, 0, 0]];
+  /* Een eigen werkweek */
+  const SLEUTEL = 'ai-en-werk-stapel', VRAGEN = [['scherm', 'Het is werk op een scherm'], ['zicht', 'Een fout is meteen zichtbaar'], ['mens', 'Een mens moet aanwezig of verantwoordelijk zijn']];
+  const IDEE = [['Mail beantwoorden', 1, 1, 0], ['Vergaderen', 0, 0, 1], ['Notulen maken', 1, 1, 0], ['Zorg verlenen', 0, 1, 1], ['Lesgeven', 0, 0, 1], ['Cijfers analyseren', 1, 0, 0], ['Contracten beoordelen', 1, 0, 1]];
   let mijn = [];
   try { const b = JSON.parse(localStorage.getItem(SLEUTEL)); if (Array.isArray(b)) mijn = b.filter(k => k && typeof k.naam === 'string').slice(0, 8); } catch (e) { /* geen opslag: dan begin je leeg */ }
   const soort = k => !k.scherm ? 'h' : k.zicht && !k.mens ? 'a' : 's';
   function stapel() {
-    const svg = $('mijn'), H = 8 * 34 + 150; let s = plank(20, H - 24, 320, 12) + pop(180, H - 24, 112, TRUI.starter);
-    mijn.forEach((k, i) => { s += blok(110 + (i % 2 ? 2 : -2), H - 24 - 112 - (i + 1) * 34, 140, 34, soort(k)); });
-    op(svg, 360, H, s);
-    const tel = x => mijn.filter(k => soort(k) === x), namen = l => l.map(k => k.naam).join(', ');
-    $('mijn-tekst').textContent = !mijn.length ? 'Je stapel is nog leeg.'
-      : [tel('a').length ? `Dit kun je als eerste uitproberen met AI: ${namen(tel('a'))}. Bedenk ook wat je met de vrije tijd doet, voordat iemand anders dat bedenkt.` : '', tel('s').length ? `Hier helpt AI, maar moet jij kunnen zien of het klopt: ${namen(tel('s'))}. Blijf het dus ook zelf oefenen.` : '', tel('h').length ? `Dit blijft voorlopig van jou: ${namen(tel('h'))}.` : ''].filter(Boolean).join(' ');
-    $('klus').disabled = mijn.length >= 8; $('klus').placeholder = mijn.length >= 8 ? 'Je stapel is vol' : 'Bijvoorbeeld: offertes maken';
+    const H = 8 * 36 + 40; let s = plank(20, H - 22, 320);
+    mijn.forEach((k, i) => { s += blok(100, H - 22 - (i + 1) * 36, 160, 36, soort(k)); });
+    op($('mijn'), 360, H, s);
+    const lijst = x => mijn.filter(k => soort(k) === x).map(k => k.naam).join(', '), [a, b, c] = ['a', 's', 'h'].map(lijst);
+    $('mijn-tekst').textContent = !mijn.length ? 'Nog geen taken ingevoerd.'
+      : [a && `Goed te automatiseren, met controle: ${a}.`, b && `AI kan helpen, maar beoordelen vraagt vakkennis: ${b}. Wie dit werk helemaal uit handen geeft, kan die kennis kwijtraken.`, c && `Voorlopig mensenwerk: ${c}.`].filter(Boolean).join(' ');
+    $('klus').disabled = mijn.length >= 8; $('klus').placeholder = mijn.length >= 8 ? 'Maximaal acht taken' : 'Bijvoorbeeld: offertes maken';
     try { localStorage.setItem(SLEUTEL, JSON.stringify(mijn)); } catch (e) { /* niet erg */ }
   }
   function lijst() {
@@ -155,8 +134,8 @@
     mijn.forEach((k, i) => {
       const li = document.createElement('li'), kop = document.createElement('p'), weg = document.createElement('button');
       kop.append(Object.assign(document.createElement('b'), { textContent: k.naam }));
-      weg.type = 'button'; weg.textContent = 'Haal weg'; weg.setAttribute('aria-label', 'Haal weg: ' + k.naam); weg.onclick = () => { mijn.splice(i, 1); lijst(); }; kop.append(weg); li.append(kop);
-      VRAGEN.forEach(([v, t]) => { const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!k[v]; c.onchange = () => { k[v] = c.checked; stapel(); }; l.append(c, ' ' + t); li.append(l); });
+      weg.type = 'button'; weg.textContent = 'Verwijder'; weg.setAttribute('aria-label', 'Verwijder: ' + k.naam); weg.onclick = () => { mijn.splice(i, 1); lijst(); }; kop.append(weg); li.append(kop);
+      VRAGEN.forEach(([w, t]) => { const l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!k[w]; c.onchange = () => { k[w] = c.checked; stapel(); }; l.append(c, ' ' + t); li.append(l); });
       vak.append(li);
     });
     stapel();

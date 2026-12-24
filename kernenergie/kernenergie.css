@@ -48,8 +48,6 @@ main > .halte > * + .twee, main > .halte > * + .paneel { margin-top: 32px; } mai
 #kern-tekst { margin-top: 10px; }
 .bediening { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 12px; } .bediening button { min-height: 48px; background: var(--fel); color: var(--ti); border-color: var(--ti); } .staafschuif { grid-column: 1 / -1; }
 .drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; align-items: start; margin-top: 40px; } main > .halte > .drie { margin-top: 40px; }
-.doelen { list-style: none; padding: 0 !important; margin-top: 14px; } .doelen li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
-.doelen li::before { content: ''; width: 24px; height: 24px; border: 2.5px solid var(--inkt); border-radius: 6px; } .doelen li.klaar::before { content: '✓'; display: grid; place-items: center; background: var(--inkt); color: var(--papier); font-weight: 700; line-height: 1; }
 
 /* 2. de centrale */
 #centrale { height: auto; }
@@ -64,7 +62,7 @@ main > .halte > * + .twee, main > .halte > * + .paneel { margin-top: 32px; } mai
 
 /* in de tekening staan de namen er al bij; de lijst verschijnt op een breed scherm alleen voor wie met het toetsenbord bladert */
 @media (min-width: 861px) { #deel-lijst:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
-main > .halte > .paneel.dienst { margin-top: 18px; } #schatting { margin-top: 14px; }
+main > .halte > .paneel.dienst { margin-top: 18px; }
 
 /* 3. de week */
 #week { height: 330px; } .sleutels { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; } .sleutels span { display: inline-flex; align-items: center; gap: 8px; } .sleutels i { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--inkt); }
@@ -77,8 +75,6 @@ main > .halte > .paneel.dienst { margin-top: 18px; } #schatting { margin-top: 14
 .beloofd dd span { display: flex; align-items: center; gap: 10px; white-space: nowrap; } .beloofd i { height: 28px; border-radius: 5px; background: var(--inkt); } .beloofd .later i { background: #c92a1b; }
 
 /* 5. gevaar */
-.rang { display: grid; gap: 8px; } .rang button { display: grid; grid-template-columns: 34px 7.5em minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; min-height: 46px; padding: 4px 12px 4px 8px; text-align: left; background: var(--papier); color: var(--inkt); }
-.rang b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--inkt); } .rang [data-plek] b { background: var(--inkt); color: var(--papier); }
 .rang .staaf { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .rang .staaf i { height: 24px; min-width: 2px; border-radius: 3px; background: #6d7f9c; } .rang .kern { box-shadow: 0 0 0 3px #ff9d3c; } .rang .kern i { background: #ff7a1a; }
 .rampen { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
 
@@ -94,6 +90,20 @@ main > .halte > .paneel.dienst { margin-top: 18px; } #schatting { margin-top: 14
   .lat a { font-size: 0; padding: 26px 0 8px; } .lat a.hier { font-size: .9375rem; overflow: visible; } .lat li:first-child a.hier { text-align: left; } .lat li:last-child a.hier { display: flex; justify-content: flex-end; }
   main > .halte { padding-top: 48px; scroll-margin-top: 44px; }
   .weging { grid-template-columns: minmax(0, 1fr); } .jaren li { grid-template-columns: 6.6em 1fr; gap: 12px; }
-  .rang button { grid-template-columns: 32px 6.4em minmax(0, 1fr); } .paneel { margin-inline: -8px; }
+  .paneel { margin-inline: -8px; }
 }
 @media (prefers-reduced-motion: reduce) { .loop, .draait { animation: none; } #staven-g { transition: none; } }
+
+/* de vergelijking per bron */
+.rang { display: grid; gap: 6px; }
+.rang p { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; align-items: center; min-height: 38px; padding: 2px 10px; margin: 0 !important; border-radius: 6px; background: var(--papier); } .rang p span:first-child { font-weight: 600; }
+
+/* de verdieping: dicht tot je haar opent */
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+details.diep { border: 0; padding: 0; border-radius: 12px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); } main > .halte > details.diep { max-width: 50rem; margin-top: 12px !important; } main > .halte > :not(.diep) + details.diep, .kop details.diep { max-width: 50rem; margin-top: 28px !important; } main > .halte > .diep + :not(.diep) { margin-top: 40px !important; } @media (min-width: 861px) { .twee > p + p { margin-top: 0; } }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 18px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 6px 18px 24px; } .diep-in > * { max-width: 46rem; margin-inline: 0; } .diep-in > * + * { margin-top: 16px !important; } .diep .uitkomst { min-height: 0; font-size: 1.125rem; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; } .formule { padding: 14px 18px; border-radius: 10px; background: #fff; color: #10213f; box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { font-size: .9375rem; line-height: 1.5; margin: 0 !important; }
+.grafiek { display: block; width: 100%; } .literatuur { display: grid; gap: 10px; padding-left: 1.2em !important; }
+@media (max-width: 480px) { .formule { padding: 12px; } .formule math { font-size: 1rem; } .diep-in { padding-inline: 12px; } }

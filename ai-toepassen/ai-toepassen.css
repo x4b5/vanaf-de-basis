@@ -39,9 +39,9 @@ input[type=text]::placeholder { color: var(--zacht); font-style: italic; opacity
 .deel .plek, .pen .plek { opacity: 0; } .plek > * { fill: rgb(255 255 255 / .45); stroke: #7d63b3; stroke-width: 2.4; stroke-dasharray: 2 7; stroke-linecap: round; } .deel .plek path { fill: none; }
 .deel .ding, .deel .plek { transition: opacity .3s; }
 .deel.uit .ding, .pen.uit .ding { opacity: 0; } .deel.uit .plek, .pen.uit .plek { opacity: 1; }
-#doorsnede .bezig { animation: knik .5s ease-in-out infinite alternate; }
+#doorsnede .bezig .regels { animation: knik .5s ease-in-out infinite alternate; }
 #doorsnede #d-lamp.alarm { --lamp: #ff1f4b; }
-@keyframes knik { to { transform: translateY(6px); } }
+@keyframes knik { to { opacity: .25; } }
 #stap { min-height: 2.2em; color: var(--inkt); font-weight: 600; font-size: 1.125rem; }
 /* links de kamer, rechts wat hij inlevert en wat je hem kunt geven */
 .werkplek { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
@@ -67,7 +67,7 @@ main > section > .lab { grid-column: 2; position: relative; display: flex; flex-
 .lab::before { content: ""; position: absolute; left: 0; bottom: calc(100% + 7px); width: 148px; height: 17px; border-radius: 10px 10px 0 0; background: var(--hulp); }
 main > .breed > .lab { grid-column: 1; }
 main > section > h3 { margin-top: 30px; }
-main > section > .tabel, main > section > .twee, main > section > .maten, main > section > .gilde, main > section > .anatomie, main > section > .lus { max-width: none; }
+main > section > .tabel, main > section > .twee, main > section > .maten, main > section > .anatomie, main > section > .lus { max-width: none; }
 .lab h3 { margin-bottom: 8px; }
 .lab > p, .lab > label { max-width: 46rem; } .lab > label:not(.onder-elkaar) { max-width: none; }
 .lab > details { margin-top: 8px !important; padding-bottom: 0; }
@@ -220,7 +220,7 @@ main .trap { counter-reset: trap; list-style: none; padding: 0; gap: 0; }
   .anatomie > div { grid-template-columns: minmax(0, 1fr); }
   .brief { padding: 20px; } .kant .foto img { max-height: 420px; object-fit: cover; }
 }
-@media (prefers-reduced-motion: reduce) { .poort span, .deel .ding, .deel .plek, .schuif, .meter i { transition: none; } #doorsnede .bezig { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .poort span, .deel .ding, .deel .plek, .schuif, .meter i { transition: none; } #doorsnede .bezig .regels { animation: none; } }
 
 main > section > details { margin-top: 20px !important; }
 .foto img { border-radius: 6px; box-shadow: var(--val); }
@@ -233,3 +233,19 @@ h2 .nr { display: grid; place-items: center; width: 52px; height: 52px; margin-b
 @media (max-width: 860px) { .werkplek { grid-template-columns: minmax(0, 1fr); } #kamer { width: 100%; max-width: 560px; margin-inline: auto; } .brief { min-height: 0; } }
 @media (max-width: 420px) { .schakelaars { gap: 8px; } .schakelaars label { padding: 8px; gap: 9px; border-left-width: 9px; font-size: .875rem; } }
 .klussen button { background: var(--papier); } .klussen [aria-pressed=true] { background: var(--inkt); color: var(--papier); }
+
+/* ---------- de verdieping: dicht tot de lezer haar opent ---------- */
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 4px 0 28px; } .leeswijzer p { flex: 1 1 20em; max-width: 46rem; }
+details.diep { border: 0; padding: 0; margin-top: 14px !important; border-radius: 14px; background: color-mix(in srgb, var(--hulp) 13%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--inkt); color: var(--papier); font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: "−"; }
+.diep-in { padding: 4px 18px 20px; } .diep-in > * + * { margin-top: 14px; } .diep-in ul:not([class]), .literatuur { padding-left: 1.2em; display: grid; gap: 8px; }
+.diep-in pre { background: var(--papier); }
+.diep .lab { display: flex; flex-direction: column; gap: 8px; padding: 14px 0 4px; } .diep .lab::before { display: none; } .diep .uitkomst { min-height: 0; }
+.formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--hulp); overflow-x: auto; }
+math { font-family: "STIX Two Math", "Cambria Math", math; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.grafiek { display: block; width: 100%; border-radius: 12px; background: #fff; } .grafiek text { font: 500 14.5px/1 var(--tekst); fill: var(--ti); }
+.zin-af { font: 500 1.375rem/1.35 var(--titel); min-height: 2.7em; } .kies { justify-content: start !important; align-items: center; gap: 12px; cursor: pointer; min-height: 44px; }
+.balken .baan span { transition: width .2s; }
+@media (max-width: 480px) { .diep-in { padding-inline: 14px; } .formule { padding-inline: 12px; } .formule math { font-size: 1.05rem; } }
+@media (max-width: 375px) { .formule math { font-size: .95rem; } }

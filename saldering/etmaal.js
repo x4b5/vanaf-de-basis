@@ -6,7 +6,7 @@
   const DELEN = [
     ['Te veel', 'Midden op de dag maken de panelen veel meer dan je gebruikt. Alles boven de dikke lijn gaat het stroomnet op.'],
     ['Zelf gebruikt', 'Alleen hier, onder de dikke lijn en onder de zon, gebruik je je eigen stroom op het moment dat hij gemaakt wordt.'],
-    ['Te weinig', '’s Avonds kook je, brandt het licht en is de zon weg. Wat je dan nodig hebt, komt uit het stroomnet.']
+    ['Te weinig', '’s Avonds is het verbruik het hoogst en de opwek nul. Dat tekort komt uit het stroomnet.']
   ];
   const GROND = 500, H = 580, AS = 330;
   let gekozen = 1;

@@ -4,22 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saldering vanaf de basis</title>
-<meta name="description" content="Leg de energierekening van 2026 naast die van 2027 en klik op een regel. Wat is salderen, waarom stopt het en wat scheelt dat bij jou?">
+<meta name="description" content="Leg de energierekening van 2026 naast die van 2027 en volg elke regel. Wat is salderen, waarom stopt het en wat scheelt dat bij jou?">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
 <link rel="stylesheet" href="../energie/papier.css?v=1">
-<link rel="stylesheet" href="saldering.css?v=8">
+<link rel="stylesheet" href="../energie/verdieping.css?v=1">
+<link rel="stylesheet" href="saldering.css?v=9">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../energie/">← Energie</a>
-    <h1>Zelfde huis, zelfde zon, een heel andere rekening</h1>
-    <p class="lede">Tot en met 31 december 2026 mag je zonnestroom wegstrepen tegen de stroom die je 's avonds koopt. Dat heet salderen. Een dag later mag het niet meer. Klik op een regel van de rekening om te zien wat er gebeurt.</p>
+    <h1>Dezelfde opwek, een andere rekening: het einde van salderen</h1>
+    <p class="lede">Tot en met 31 december 2026 mag je zonnestroom wegstrepen tegen de stroom die je 's avonds koopt. Dat heet salderen. Een dag later mag het niet meer. Hieronder staan beide jaren naast elkaar. Bij elke regel hoort een uitleg.</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
   </div>
 </header>
 
@@ -41,35 +43,47 @@
       <button type="button" class="regel totaal" data-blad="verschil" aria-pressed="false"><span>Te betalen</span><b id="r-totaal-26"></b><b id="r-totaal-27"></b></button>
       <p class="bon-voet" id="bon-verschil"></p>
     </div>
-    <p class="bij">Een verzonnen huis met de prijzen van eind december 2026. Bij veel regels zit een schuif waarmee je er je eigen rekening van maakt.</p>
+    <p class="bij">Een verzonnen huis met de prijzen van eind december 2026. Bij veel regels staat een schuif waarmee je eigen getallen invult.</p>
   </div>
   <div class="rechts" id="rechts">
   <article class="blad" id="probleem" aria-labelledby="probleem-kop">
     <p class="bij-regel">Bij de regel: <b>je panelen maakten</b></p>
-    <h2 id="probleem-kop" tabindex="-1">Waarom had zonnestroom hulp nodig?</h2>
-    <p>Zonnepanelen waren duur, en ze leveren stroom op het verkeerde moment. Midden op de dag maken ze te veel. 's Avonds, als je kookt en de lampen aan zijn, maken ze niets. Zonder hulp verdiende je panelen maar langzaam terug.</p>
+    <h2 id="probleem-kop" tabindex="-1">Waarom zonnestroom steun kreeg</h2>
+    <p>Toen salderen werd ingevoerd, waren zonnepanelen duur. Ze leveren bovendien het meest rond het middaguur, terwijl een huishouden 's avonds het meest gebruikt. Zonder steun duurde het lang voordat een installatie was terugverdiend. Salderen maakte elke opgewekte kilowattuur evenveel waard als een gekochte.</p>
     <label for="opwek">Jouw panelen maken per jaar <output id="o-opwek" for="opwek"></output></label>
     <input type="range" id="opwek" min="0" max="8000" step="100" value="3000">
-    <p class="bij">Dit staat in de app van je panelen. Beweeg de schuif en kijk op de rekening welke regels meegaan.</p>
-    <h3>Haal een paneel uit elkaar</h3>
-    <p>Waarom levert het 's avonds niets? Trek het open en kijk waar de stroom vandaan komt.</p>
+    <p class="bij">Dit getal staat in de app van de panelen. De rekening rekent direct mee.</p>
+    <h3>De opbouw van een paneel</h3>
+    <p>De stroom ontstaat in één laag: plakken silicium van minder dan een vijfde millimeter dik. De andere lagen beschermen die plakken en voeren de stroom af.</p>
     <svg id="paneel" role="img" aria-label="Een zonnepaneel in lagen: glas, folie, zonnecellen, folie, achterkant en aansluitdoos."></svg>
-    <label for="open">Trek het uit elkaar <output id="o-open" for="open"></output></label>
+    <label for="open">Lagen uit elkaar <output id="o-open" for="open"></output></label>
     <input type="range" id="open" min="0" max="100" value="100">
     <div class="cijferlijst" id="lagen" role="group" aria-label="Kies een laag"></div>
     <div class="uitleg" aria-live="polite"><h3 id="laag-naam"></h3><p id="laag-tekst"></p></div>
     <p class="bij">Vereenvoudigde tekening, niet op schaal. In het echt liggen de lagen strak op elkaar en is een paneel maar een paar centimeter dik.</p>
     <figure class="foto"><img src="foto/dak.jpg" width="789" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog. Bovenop de goot zit iemand klaar om het aan te pakken." loading="lazy"><figcaption>Nieuwe zonnepanelen in Vleuten, bij Utrecht, in 2012. Toen was salderen nog heel gewoon. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
+    <details class="diep"><summary>Van licht naar stroom, en waarom een paneel nooit alles omzet</summary><div class="diep-in">
+<p>Licht bestaat uit fotonen, pakketjes met een vaste hoeveelheid energie. In silicium maakt een foton een elektron los als het genoeg energie heeft. Die drempel heet de bandafstand: 1,12 elektronvolt (eV).</p>
+<div class="formule"><math display="block"><mrow><msub><mi>E</mi><mtext>foton</mtext></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>λ</mi></mrow></mfrac></mrow></math><math display="block"><mrow><msub><mi>λ</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><mrow><mn>1240</mn><mspace width=".25em"/><mtext>eV nm</mtext></mrow><mrow><mn>1,12</mn><mspace width=".25em"/><mtext>eV</mtext></mrow></mfrac><mo>≈</mo><mn>1107</mn><mspace width=".25em"/><mtext>nm</mtext></mrow></math><p>De energie van een foton volgt uit de constante van Planck <i>h</i>, de lichtsnelheid <i>c</i> en de golflengte λ. Licht met een langere golflengte dan 1.107 nanometer, diep in het infrarood, gaat door silicium heen zonder stroom te maken.</p></div>
+<p>Een foton met te weinig energie levert niets. Een foton met meer energie levert ook maar één elektron; het overschot wordt warmte. Een kleine bandafstand vangt veel fotonen maar verspilt veel per foton. Een grote bandafstand doet het omgekeerde. Ergens ertussen ligt een optimum.</p>
+<label for="gat">Bandafstand <output id="o-gat" for="gat"></output></label>
+<input type="range" id="gat" min="0.5" max="3" step="0.02" value="1.12">
+<svg class="grafiek" id="g-gat" role="img" aria-label="Hoogst haalbaar aandeel van de zonne-energie tegen de bandafstand. De kromme heeft een top van 44 procent rond 1,1 elektronvolt."></svg>
+<p id="g-gat-tekst" aria-live="polite"></p>
+<div class="formule"><math display="block"><mrow><mi>u</mi><mo stretchy="false">(</mo><msub><mi>E</mi><mi>g</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mi>g</mi></msub><msubsup><mo>∫</mo><mrow><msub><mi>E</mi><mi>g</mi></msub></mrow><mrow><mo>∞</mo></mrow></msubsup><mi>n</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mi>d</mi><mi>E</mi></mrow><mrow><msubsup><mo>∫</mo><mrow><mn>0</mn></mrow><mrow><mo>∞</mo></mrow></msubsup><mi>E</mi><mi>n</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">)</mo><mi>d</mi><mi>E</mi></mrow></mfrac></mrow></math><p>Tel alle fotonen boven de drempel <i>E</i><sub>g</sub> en geef elk precies <i>E</i><sub>g</sub>. Deel dat door alle energie van de zon. <i>n</i>(<i>E</i>) is het aantal fotonen per energie, hier van een gloeiend lichaam van 6.000 kelvin.</p></div>
+<p>De top van 44 procent bij 1,1 eV is dezelfde als in het artikel van Shockley en Queisser uit 1961. Daarna gaat er nog meer af, omdat een cel zelf licht uitstraalt en dus elektronen verliest. Hun volledige grens ligt rond een derde. Voor silicium, waar nog een extra verliesproces speelt, is de grens berekend op 29,4 procent. Goede panelen in de winkel zitten daar een aantal procentpunten onder.</p>
+<p>De gebruikelijke uitweg is stapelen: bovenop een laag voor blauw licht, daaronder silicium voor rood en infrarood. Voor zulke tandemcellen ligt de grens hoger.</p>
+</div></details>
   </article>
   <article class="blad" id="dag" aria-labelledby="dag-kop">
     <p class="bij-regel">Bij de regel: <b>meteen zelf gebruikt</b></p>
-    <h2 id="dag-kop" tabindex="-1">Deze regel heb je zelf in de hand</h2>
-    <p>Stroom die je gebruikt terwijl de zon schijnt, gaat niet langs de meter. Je koopt hem niet, je verkoopt hem niet en je betaalt er niets over. Gemiddeld is dat zo'n 30 procent van je zonnestroom, volgens Milieu Centraal.</p>
+    <h2 id="dag-kop" tabindex="-1">Direct verbruik: de regel die het eenvoudigst te veranderen is</h2>
+    <p>Stroom die je gebruikt terwijl de zon schijnt, gaat niet langs de meter. Er wordt niets gekocht of verkocht, en er is geen belasting over verschuldigd. Gemiddeld is dat zo'n 30 procent van je zonnestroom, volgens Milieu Centraal.</p>
     <label for="zelf">Van je zonnestroom gebruik je meteen zelf <output id="o-zelf" for="zelf"></output></label>
     <input type="range" id="zelf" min="0" max="100" step="5" value="30">
     <p id="zelf-tekst" class="uitkomst" aria-live="polite"></p>
-    <h3>Hoe krijg je die 30 omhoog?</h3>
-    <p>Hier is een zonnige dag, met drie apparaten die allemaal 's avonds draaien. Schuif ze naar een ander uur en zoek de laagste rekening zonder salderen.</p>
+    <h3>Verbruik verplaatsen</h3>
+    <p>Een zonnige dag met drie apparaten die 's avonds draaien. Zet ze op een ander uur en vergelijk de kosten met en zonder salderen.</p>
     <svg id="dagspel" role="img" aria-label="De zonnestroom en het verbruik per uur. De blokken verschuiven als je een apparaat op een ander uur zet."></svg>
     <ul class="sleutel"><li><svg viewBox="0 0 34 18" class="d-zon"><rect x="1" y="1" width="32" height="16"/></svg>zonnestroom</li><li><svg viewBox="0 0 34 18" class="d-basis"><rect x="1" y="1" width="32" height="16"/></svg>koken, licht, koelkast</li><li><svg viewBox="0 0 34 18" class="d-was"><rect x="1" y="1" width="32" height="16"/></svg>wasmachine</li><li><svg viewBox="0 0 34 18" class="d-vaat"><rect x="1" y="1" width="32" height="16"/></svg>vaatwasser</li><li><svg viewBox="0 0 34 18" class="d-auto"><rect x="1" y="1" width="32" height="16"/></svg>auto</li></ul>
     <form>
@@ -86,90 +100,162 @@
     </div>
     <p id="d-oordeel" ><!-- --></p>
     <p class="bij">Een verzonnen zonnige dag, met 30 cent voor kopen en 3 cent voor verkopen, na kosten. Per heel uur gerekend.</p>
-    <p>Schuiven kost niets. Een warmtepomp of elektrische boiler kan ook een deel van je zonnestroom gebruiken. In de winter, als je het meeste verwarmt, leveren panelen wel het minst.</p>
+    <p>Verplaatsen kost niets. Een warmtepomp of elektrische boiler kan ook een deel van je zonnestroom gebruiken. In de winter, als je het meeste verwarmt, leveren panelen wel het minst.</p>
+    <details class="diep"><summary>Wat salderen deed met het gedrag</summary><div class="diep-in">
+<p>Per uur telt alleen wat gelijktijdig gebeurt.</p>
+<div class="formule"><math display="block"><mrow><mi>D</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><mtext>min</mtext><mo stretchy="false">(</mo><msub><mi>P</mi><mi>t</mi></msub><mo>,</mo><msub><mi>H</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math><p><i>D</i> is het direct gebruikte deel: elk uur het kleinste van opwek <i>P</i> en verbruik <i>H</i>. Alles daarboven gaat het net op, alles eronder komt eraf.</p></div><div class="formule"><math display="block"><mrow><msub><mi>K</mi><mtext>met</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo stretchy="false">(</mo><mi>H</mi><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><msub><mi>K</mi><mtext>zonder</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo stretchy="false">(</mo><mi>H</mi><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>p</mi><mtext>terug</mtext></msub><mo stretchy="false">(</mo><mi>P</mi><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><mfrac><mrow><mo>∂</mo><msub><mi>K</mi><mtext>zonder</mtext></msub></mrow><mrow><mo>∂</mo><mi>D</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>terug</mtext></msub><mo stretchy="false">)</mo></mrow></math><p>De kosten met salderen hangen alleen af van de jaartotalen. Het uur <i>t</i> komt er niet in voor, en verplaatsen levert dus niets op. Zonder salderen daalt de rekening met het verschil tussen beide prijzen voor elke kWh die je verplaatst.</p></div>
+<p>De eerste twee regels gelden zolang de opwek kleiner is dan het verbruik. Met 30 en 3 cent is de prikkel 27 cent per kWh.</p>
+<p>Prijzen hebben ook invloed op het totale verbruik. Boccard en Gautier bekeken de meterstanden van ongeveer 63.000 huishoudens in Wallonië, waar salderen mocht en overschotten niets opbrachten. Eigenaren met een te grote installatie gingen na de plaatsing ruim 3 kWh per dag meer gebruiken. Een kilowattuur die niets opbrengt, wordt blijkbaar gemakkelijk verbruikt.</p>
+<p class="bij">Dit is een vergelijking voor en na de plaatsing, geen experiment met loting. Wie een verandering verwacht, zoals een elektrische auto, koopt misschien juist daarom meer panelen. Dat kan een deel van de stijging verklaren.</p>
+</div></details>
   </article>
   <article class="blad" id="net" aria-labelledby="net-kop">
     <p class="bij-regel">Bij de regel: <b>het net op en van het net</b></p>
-    <h2 id="net-kop" tabindex="-1">Overdag te veel, 's&nbsp;avonds te weinig</h2>
-    <p>Wat je niet meteen gebruikt, gaat het stroomnet op. En wat je 's avonds tekortkomt, haal je er weer af. Klik in de tekening op een cijfer.</p>
+    <h2 id="net-kop" tabindex="-1">Twee stromen: overdag het net op, 's&nbsp;avonds eraf</h2>
+    <p>Wat niet direct wordt gebruikt, gaat het stroomnet op. Het tekort in de avond komt van datzelfde net. Over een jaar kunnen beide stromen even groot zijn, terwijl ze op geen enkel uur samenvallen.</p>
     <figure class="plaat"><svg id="etmaal" role="img" aria-label="Een dag bij een huis met zonnepanelen. De zonnestroom piekt rond het middaguur, het verbruik piekt 's avonds. Alleen waar ze overlappen gebruik je je eigen stroom."></svg>
     <figcaption>Getekend voorbeeld van een zonnige dag. Gemiddeld gebruikt een huishouden zo'n 30 procent van zijn zonnestroom meteen zelf, volgens Milieu Centraal.</figcaption></figure>
     <div id="etmaal-lijst" class="cijferlijst" role="group" aria-label="Kies een deel van de dag"></div><p id="etmaal-tekst" aria-live="polite"></p>
     <label for="verbruik">Jouw huis gebruikt per jaar <output id="o-verbruik" for="verbruik"></output></label>
     <input type="range" id="verbruik" min="500" max="8000" step="100" value="3000">
-    <p class="bij">Dit staat op je jaarrekening. Samen met je opwek bepaalt het hoe groot de twee stapels zijn: wat eraf gaat en wat erbij komt.</p>
+    <p class="bij">Dit getal staat op de jaarrekening. Samen met de opwek bepaalt het hoe groot beide stromen zijn.</p>
+    <details class="diep"><summary>Het hele land op een zonnige dag: de residuele vraag</summary><div class="diep-in">
+<p>Alle panelen in Nederland pieken op hetzelfde uur. Eind 2025 lag er 29,4 gigawattpiek. De residuele vraag is wat er na aftrek van de zon overblijft voor wind, centrales, opslag en buitenland.</p>
+<label for="gw">Zonnepanelen in Nederland <output id="o-gw" for="gw"></output></label>
+<input type="range" id="gw" min="0" max="45" step="1" value="29">
+<svg class="grafiek" id="g-eend" role="img" aria-label="Landelijke stroomvraag per uur en wat daarvan overblijft na aftrek van zonnestroom. Met veel panelen zakt de middag onder nul en stijgt de avond steil."></svg>
+<p id="g-eend-tekst" aria-live="polite"></p>
+<p>In vakliteratuur heet deze vorm de <i>duck curve</i>, naar de buik in de middag en de nek in de avond. Beide zijn lastig: overdag moet er stroom weg, en rond zonsondergang moet in enkele uren veel ander vermogen bijkomen.</p>
+<p class="bij">De vraag is een vaste, getekende dagvorm met een gemiddelde van ongeveer 13 gigawatt. Op een zonnige dag levert het park hier op de top 65 procent van zijn piekvermogen, omdat daken verschillend liggen en panelen warm worden. Wind, uitvoer en panelen die zijn uitgezet ontbreken.</p>
+</div></details>
+    <details class="diep"><summary>Waarom zonnestroom minder opbrengt dan de gemiddelde stroomprijs</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><msub><mi>p</mi><mi>t</mi></msub><msub><mi>Z</mi><mi>t</mi></msub><mo>/</mo><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><msub><mi>Z</mi><mi>t</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>t</mi></mrow><mrow></mrow></munderover><msub><mi>p</mi><mi>t</mi></msub><mo>/</mo><mi>N</mi></mrow></mfrac></mrow></math><p>De profielfactor <i>f</i>: de gemiddelde prijs op de uren dat de zon levert, gewogen met de opwek <i>Z</i>, gedeeld door de gemiddelde prijs over alle uren <i>N</i>.</p></div>
+<p>Het Planbureau voor de Leefomgeving berekent dit elk jaar. In 2025 was de gemiddelde groothandelsprijs 9,2 cent per kWh.</p>
+<table class="maten"><tbody><tr><td>Gemiddelde prijs over alle uren</td><td>9,2 cent</td></tr><tr><td>Lagere prijs op zonnige uren (profielkosten)</td><td>− 3,3 cent</td></tr><tr><td>Afwijking van de voorspelling (onbalanskosten)</td><td>− 1,3 cent</td></tr><tr><td><b>Marktwaarde van een kWh zonnestroom</b></td><td><b>4,5 cent</b></td></tr></tbody></table>
+<p>Zonnestroom was dus ongeveer de helft waard van een gemiddelde kilowattuur. De cijfers gelden voor grotere installaties met subsidie. Voor daken van huishoudens is de richting dezelfde.</p>
+<p>Lion Hirth voorspelde dit in 2013. Hoe meer zon er in een systeem komt, hoe meer de prijs juist op zonnige uren daalt. Bij 15 procent zon in de stroomvoorziening kwam hij uit op 50 tot 80 procent van de gemiddelde prijs. In Nederland was het aandeel in 2025 ongeveer 19 procent van de productie. Opslag, flexibele vraag en verbindingen met het buitenland remmen de daling.</p>
+</div></details>
   </article>
   <article class="blad" id="streep" aria-labelledby="streep-kop">
     <p class="bij-regel">Bij de regel: <b>weggestreept</b></p>
-    <h2 id="streep-kop" tabindex="-1">Het net was een gratis batterij</h2>
-    <p>Dit is salderen. Je energiebedrijf legt de twee stapels naast elkaar: wat je aan het net gaf en wat je ervan kreeg. Die streept het tegen elkaar weg. Alleen over het verschil reken je af.</p>
-    <p>Bij oude meters zag je het gebeuren. Ging er stroom het net op, dan draaide de schijf terug. Loop een dag door en kijk wat de oude en de nieuwe manier van tellen doen.</p>
+    <h2 id="streep-kop" tabindex="-1">Wegstrepen: het net als kosteloze opslag</h2>
+    <p>Dit is salderen. Het energiebedrijf telt over een jaar op wat er naar het net ging en wat er vanaf kwam. Het kleinste van die twee getallen valt aan beide kanten weg. Alleen over het verschil wordt afgerekend.</p>
+    <p>Bij oude meters gebeurde dit vanzelf: de schijf draaide terug zodra er stroom het net op ging. De tekening vergelijkt dat met een meter die beide richtingen apart telt.</p>
     <svg id="meter" role="img" aria-label="Links een oude meter met een draaischijf die terugloopt als de zon schijnt. Rechts een nieuwe meter met twee tellers, een voor kopen en een voor verkopen."></svg>
     <label for="meter-uur">Het is <output id="o-meter-uur" for="meter-uur"></output></label>
     <input type="range" id="meter-uur" min="0" max="24" step="1" value="0">
-    <button type="button" id="meter-speel">Speel de dag af</button>
+    <button type="button" id="meter-speel">Doorloop de dag</button>
     <p id="meter-tekst" class="uitkomst" aria-live="polite"></p>
     <figure class="foto"><img src="foto/meter.jpg" width="829" height="1100" alt="Een geopende elektriciteitsmeter met een ronde metalen schijf, spoelen en telwerk." loading="lazy"><figcaption>Een oude meter, opengemaakt. De schijf draait mee met je verbruik. Leverden je panelen meer dan je gebruikte, dan draaide hij bij zo’n meter terug. Dat was salderen, letterlijk. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Drehstromzaehler_offen.jpg">MdE</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.nl">CC BY-SA 3.0 de</a>, verkleind en bijgesneden.</figcaption></figure>
+    <details class="diep"><summary>Waarom de schijf van een oude meter terugdraaide</summary><div class="diep-in">
+<p>In een draaistroommeter, ook wel ferrarismeter, zitten twee spoelen rond een aluminium schijf. Door de ene loopt een stroom die hoort bij de netspanning, door de andere de stroom naar het huis. Samen maken ze een veld dat over de schijf schuift en daarin wervelstromen opwekt. Dat geeft een draaiend koppel.</p>
+<div class="formule"><math display="block"><mrow><msub><mi>M</mi><mtext>aandrijving</mtext></msub><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub><mi>U</mi><mi>I</mi><mtext>cos</mtext><mi>φ</mi><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub><mi>P</mi></mrow></math><math display="block"><mrow><msub><mi>M</mi><mtext>rem</mtext></msub><mo>=</mo><msub><mi>k</mi><mn>2</mn></msub><mi>ω</mi></mrow></math><math display="block"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mn>1</mn></msub></mrow><mrow><msub><mi>k</mi><mn>2</mn></msub></mrow></mfrac><mi>P</mi></mrow></math><p>Het aandrijvende koppel <i>M</i> is evenredig met spanning <i>U</i>, stroom <i>I</i> en de cosinus van de faseverschuiving φ: precies het werkelijke vermogen <i>P</i>. Een magneet remt evenredig met de draaisnelheid ω. In evenwicht draait de schijf dus evenredig met het vermogen.</p></div>
+<p>Levert het huis meer dan het gebruikt, dan keert de stroom om. <i>P</i> wordt negatief en ω ook. Het telwerk telt omwentelingen en berekent daarmee de integraal van <i>P</i> over de tijd. Wegstrepen was bij zo'n meter een eigenschap van het instrument.</p>
+<p>Een slimme meter meet spanning en stroom digitaal en houdt voor elke richting een eigen telwerk bij. Daarmee wordt wegstrepen een afspraak op de rekening, en kan de wet het afschaffen.</p>
+</div></details>
+    <details class="diep"><summary>Salderen als formule</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><mi>S</mi><mo>=</mo><mtext>min</mtext><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>T</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><msub><mi>K</mi><mn>2026</mn></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>S</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>p</mi><mtext>terug</mtext></msub><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><msub><mi>K</mi><mn>2027</mn></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mi>A</mi><mo>−</mo><msub><mi>p</mi><mtext>terug</mtext></msub><mi>T</mi></mrow></math><math display="block"><mrow><msub><mi>K</mi><mn>2027</mn></msub><mo>−</mo><msub><mi>K</mi><mn>2026</mn></msub><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>terug</mtext></msub><mo stretchy="false">)</mo></mrow></math><p><i>A</i> is wat er in een jaar van het net komt, <i>T</i> wat er teruggaat en <i>S</i> wat wordt weggestreept.</p></div>
+<p>Het nadeel is dus een product van twee dingen: hoeveel er werd weggestreept, en hoe ver de prijzen uit elkaar liggen. Hier is <math><msub><mi>p</mi><mtext>terug</mtext></msub></math> de vergoeding min de kosten voor terugleveren.</p>
+<p id="som-live" aria-live="polite"></p>
+<p>Boven een bepaald punt helpt extra opwek niet meer. Is <i>T</i> groter dan <i>A</i>, dan wordt <i>S</i> begrensd door het verbruik. Daarom waren ook onder salderen zeer grote installaties niet lonend.</p>
+</div></details>
   </article>
   <article class="blad" id="waarom" aria-labelledby="waarom-kop">
     <p class="bij-regel">Bij de regel: <b>vervallen per 1 januari 2027</b></p>
-    <h2 id="waarom-kop" tabindex="-1">Waarom staat hier een streep door?</h2>
-    <p>Omdat de oplossing zelf een probleem werd. Van wie is welk probleem? Klik ze open.</p>
-    <details><summary>Van je buurman zonder panelen</summary><p>Salderen kost energiebedrijven geld. Dat rekenen ze door, ook aan mensen zonder panelen.</p></details>
-    <details><summary>Van de overheid</summary><p>Die loopt belasting mis over de weggestreepte stroom.</p></details>
-    <details><summary>Van niemand meer: panelen kopen</summary><p>Zonnepanelen zijn goedkoper en beter geworden. De steun is minder nodig.</p></details>
-    <details><summary>Van het stroomnet</summary><p>Wie gratis kan wegstrepen, heeft geen reden om stroom te gebruiken als de zon schijnt.</p></details>
-    <p>De Eerste Kamer nam de wet aan op 17 december 2024. Het wegstrepen stopt in één keer, zonder afbouw. Op 31 december 2026 mag het nog, een dag later niet meer.</p>
+    <h2 id="waarom-kop" tabindex="-1">Waarom de regeling stopt</h2>
+    <p>De regeling was bedoeld om zonnepanelen op gang te brengen. Halverwege 2024 lagen ze op bijna drie miljoen woningen. Vier argumenten gaven de doorslag.</p>
+    <dl class="redenen">
+      <div><dt>De steun was minder nodig</dt><dd>Panelen zijn goedkoper en beter geworden. Wie in 2020 of 2021 investeerde, had de installatie volgens het kabinet binnen vijf jaar terugverdiend.</dd></div>
+      <div><dt>De kosten kwamen bij anderen terecht</dt><dd>Leveranciers maken extra kosten voor klanten die salderen. Lange tijd verdeelden ze die over alle klanten, ook over mensen zonder panelen.</dd></div>
+      <div><dt>De schatkist miste inkomsten</dt><dd>Over weggestreepte stroom wordt geen belasting betaald. Het kabinet schatte dat op € 574 miljoen in 2027.</dd></div>
+      <div><dt>Er was geen reden om op de zon te letten</dt><dd>Wie alles mag wegstrepen, heeft geen voordeel van verbruik op zonnige uren. Dat vergroot de drukte op het net.</dd></div>
+    </dl>
+    <p>De Eerste Kamer nam de wet aan op 17 december 2024. Het wegstrepen stopt in één keer, zonder afbouw. 31 december 2026 is de laatste dag.</p>
+    <details class="diep"><summary>Wie betaalde de steun? Een kruissubsidie uitgerekend</summary><div class="diep-in">
+<p>Salderen stond nooit als subsidie op een begroting. Het was impliciete steun: een korting die ontstond doordat een kilowattuur in de middag voor evenveel telde als een in de avond.</p>
+<div class="formule"><math display="block"><mrow><mtext>steun</mtext><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo></mrow></math><p>De steun per huishouden is wat er werd weggestreept maal het verschil tussen de betaalde prijs en de werkelijke waarde <i>w</i> van de geleverde stroom. Bij 2.100 kWh, 30 cent en een waarde van 4,5 cent is dat ongeveer € 535 per jaar. Ruim de helft daarvan is gemiste belasting.</p></div><div class="formule"><math display="block"><mrow><mtext>opslag per klant</mtext><mo>=</mo><mi>a</mi><mi>k</mi></mrow></math><p>Slaat een leverancier de kosten <i>k</i> per klant met panelen om over iedereen, dan betaalt elke klant een deel dat meegroeit met het aandeel <i>a</i> dat panelen heeft.</p></div>
+<p>Bij enkele procenten zonnedaken valt zo'n opslag niet op. Bij een derde wel. Daarom liep het probleem op naarmate de regeling beter werkte. Eid en collega's beschreven dit mechanisme al in 2014 voor netkosten: huishoudens met panelen betalen minder per kWh, waarna het tarief stijgt voor wie ze niet heeft.</p>
+<p>Over de omvang en de eerlijkheid lopen de meningen uiteen. Panelen vermijden ook uitstoot, en een deel van de belasting op stroom is juist bedoeld om verbruik van het net te verminderen. Of iemand die zelf opwekt die belasting ontwijkt of er het doel van bereikt, is een politieke vraag.</p>
+<h4>Verdienen panelen zich nog terug?</h4>
+<p>CE Delft en TNO kwamen zonder salderen op 9 tot 17 jaar voor een gemiddeld huishouden, afhankelijk van eigen verbruik en terugleverkosten. Berenschot kwam op 8,1 tot 15,5 jaar voor investeringen vanaf 2027. Panelen gaan doorgaans 25 jaar of langer mee. De verschillen komen vooral uit aannames over de stroomprijs.</p>
+</div></details>
   </article>
   <article class="blad" id="koop" aria-labelledby="koop-kop">
     <p class="bij-regel">Bij de regel: <b>gekocht</b></p>
-    <h2 id="koop-kop" tabindex="-1">Bijna de helft van de prijs is belasting</h2>
+    <h2 id="koop-kop" tabindex="-1">Kopen: bijna de helft van de prijs is belasting</h2>
     <p>In 2026 betaal je alleen voor wat er na het wegstrepen overblijft. In 2027 betaal je alles wat je van het net haalt, ook als je overdag evenveel weggaf.</p>
     <dl class="prijzen">
       <div><dt>Je verkoopt overdag voor <b>€ 0,08</b></dt><dd><span class="zonstroom" style="--cent:8"><em>8 cent</em></span><i>geen belasting</i></dd></div>
       <div><dt>Je koopt 's avonds voor <b>€ 0,30</b></dt><dd><span class="stroom" style="--cent:16"><em>16 cent stroom</em></span><span class="belasting" style="--cent:14"><em>14 cent belasting</em></span></dd></div>
     </dl>
-    <p class="bij">Voorbeeld per kWh, afgerond. Kijk voor die van jou in je contract.</p>
-    <label for="koop-prijs">Jij koopt stroom voor <output id="o-koop-prijs" for="koop-prijs"></output></label>
+    <p class="bij">Voorbeeld per kWh, afgerond. Het werkelijke tarief staat in het contract.</p>
+    <label for="koop-prijs">Je koopt stroom voor <output id="o-koop-prijs" for="koop-prijs"></output></label>
     <input type="range" id="koop-prijs" min="0.1" max="0.5" step="0.01" value="0.3">
     <p><b>Je betaalt alleen belasting over stroom die je van het net koopt.</b> In dit voorbeeld is dat 14 van de 30 cent: 9 cent energiebelasting en 5 cent btw. Verkoop je stroom, dan krijg je alleen betaald voor de stroom zelf.</p>
     <p>Met salderen streepte je die belasting mee weg. Dat voordeel verdwijnt, en daarom is het verschil tussen de twee rekeningen zo groot.</p>
+    <details class="diep"><summary>De opbouw van de prijs, en wat belasting met de keuze doet</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><msub><mi>p</mi><mtext>koop</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><mi>k</mi><mo>+</mo><mi>e</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><mo stretchy="false">(</mo><mn>16</mn><mo>+</mo><mn>8,8</mn><mo stretchy="false">)</mo><mo>×</mo><mn>1,21</mn><mo>≈</mo><mn>30</mn><mspace width=".25em"/><mtext>cent</mtext></mrow></math><p>Het kale tarief <i>k</i> plus energiebelasting <i>e</i>, en daarover btw <i>b</i>. Met 16 cent, 8,8 cent en 21 procent komt dit uit op 30 cent.</p></div>
+<p>De energiebelasting voor de eerste 10.000 kWh is in 2027 volgens de tarieventabel van het Belastingplan 8,80 cent per kWh, zonder btw. Elk huishouden krijgt daarnaast een vaste belastingvermindering. Die verandert niet met het verbruik en telt hier dus niet mee.</p>
+<p>Belasting drijft een wig tussen wat een koper betaalt en wat een verkoper ontvangt. Zelf gebruikte stroom valt buiten die wig. Daardoor kan opslag of verplaatsing voor een huishouden lonend zijn, terwijl het voor het systeem als geheel weinig oplevert.</p>
+<div class="formule"><math display="block"><mrow><mtext>privé</mtext><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>terug</mtext></msub></mrow></math><math display="block"><mrow><mtext>samen</mtext><mo>=</mo><msub><mi>w</mi><mtext>avond</mtext></msub><mo>−</mo><msub><mi>w</mi><mtext>middag</mtext></msub></mrow></math><p>Een huishouden kijkt naar het verschil in eindprijzen. Voor de samenleving telt alleen het verschil in marktwaarde tussen avond en middag. In dit voorbeeld is het eerste 27 cent, het tweede meestal veel kleiner.</p></div>
+</div></details>
   </article>
   <article class="blad" id="verkoop" aria-labelledby="verkoop-kop">
     <p class="bij-regel">Bij de regel: <b>verkocht en kosten voor terugleveren</b></p>
-    <h2 id="verkoop-kop" tabindex="-1">Je krijgt iets, en er gaat weer iets af</h2>
-    <p><b>Wat je krijgt</b> bepaalt je energieleverancier, maar hij mag niet zomaar iets kiezen. Tot 2030 moet hij je minstens de helft geven van wat de stroom zelf kost, zonder belasting. In ons voorbeeld kost de stroom zelf 16 cent. Hij moet je dus minstens 8 cent geven.</p>
+    <h2 id="verkoop-kop" tabindex="-1">Verkopen: een vergoeding en de kosten die ervan afgaan</h2>
+    <p><b>Wat je krijgt</b> bepaalt je energieleverancier, binnen een wettelijke ondergrens. Tot 2030 moet hij je minstens de helft geven van wat de stroom zelf kost, zonder belasting. In ons voorbeeld kost de stroom zelf 16 cent. Hij moet je dus minstens 8 cent geven.</p>
     <p><b>Wat eraf gaat</b> heet terugleverkosten. Het kost je leverancier geld om jouw stroom te verwerken, en dat mag hij bij jou in rekening brengen.</p>
     <label for="krijg">Je krijgt per kWh <output id="o-krijg" for="krijg"></output></label>
     <input type="range" id="krijg" min="0" max="20" step="1" value="8">
     <label for="kosten">Er gaat vanaf <output id="o-kosten" for="kosten"></output></label>
     <input type="range" id="kosten" min="0" max="20" step="1" value="5">
     <p class="som"><span><b id="s-krijg"></b> krijg je</span><i aria-label="min">−</i><span><b id="s-kosten"></b> kosten</span><i aria-label="is">=</i><span><b id="s-over"></b> <span id="s-woord"></span></span></p>
-    <p>Hij mag alleen kosten rekenen die hij echt maakt. Toch kunnen ze zo hoog zijn dat je niets overhoudt, of zelfs moet bijbetalen. Vergelijk je leveranciers? Kijk dan naar wat je overhoudt, niet alleen naar wat je krijgt. Bij de meeste leveranciers met een bekend tarief voor 2027 is dat 0 tot 4 cent.</p>
+    <p>Hij mag alleen kosten rekenen die hij echt maakt. Toch kunnen ze zo hoog zijn dat je niets overhoudt, of zelfs moet bijbetalen. Voor een vergelijking van leveranciers telt het bedrag dat overblijft, en niet alleen de vergoeding. Bij de meeste leveranciers met een bekend tarief voor 2027 is dat 0 tot 4 cent.</p>
+    <details class="diep"><summary>Zijn terugleverkosten redelijk? Een schatting met marktcijfers</summary><div class="diep-in">
+<div class="formule"><math display="block"><mrow><mi>v</mi><mo>≥</mo><mn>0,5</mn><mi>k</mi></mrow></math><math display="block"><mrow><msub><mi>p</mi><mtext>terug</mtext></msub><mo>=</mo><mi>v</mi><mo>−</mo><mi>c</mi></mrow></math><p>De wettelijke ondergrens tot 2030: minstens de helft van het kale leveringstarief <i>k</i>. De kosten <i>c</i> staan daar los van. Wat overblijft, <i>p</i><sub>terug</sub>, kan daardoor lager zijn en zelfs onder nul komen.</p></div>
+<p>Een leverancier moet teruggeleverde stroom doorverkopen op het moment dat hij binnenkomt. In 2025 was de gemiddelde groothandelsprijs 9,2 cent. Voor zonnestroom bleef daarvan volgens de berekening van het Planbureau voor de Leefomgeving ongeveer 4,5 cent over, na de lagere prijs op zonnige uren en de kosten van onbalans.</p>
+<p>Een netto vergoeding van 0 tot 4 cent ligt dus iets onder die marktwaarde. Een verschil kan komen door administratie, risico en winst. Het kan ook komen doordat leveranciers verschillend rekenen: de een verlaagt de vergoeding, de ander rekent hogere kosten. Toezichthouder ACM controleert of de kosten redelijk zijn.</p>
+<p>Bij een vaste vergoeding draagt de leverancier het prijsrisico, bij een dynamisch contract de klant. In 2025 was de prijs 584 uur negatief. Met een dynamisch contract kost terugleveren op zo'n uur geld, en loont het om de panelen uit te schakelen.</p>
+</div></details>
   </article>
   <article class="blad" id="verschil" aria-labelledby="verschil-kop">
     <p class="bij-regel">Bij de regel: <b>te betalen</b></p>
-    <h2 id="verschil-kop" tabindex="-1">En nu?</h2>
+    <h2 id="verschil-kop" tabindex="-1">Het verschil tussen beide jaren</h2>
     <p id="uitleg" class="uitkomst" aria-live="polite"></p>
-    <p>Je kunt het gat kleiner maken door meer stroom zelf te gebruiken op het moment dat de zon schijnt. Dat kan op twee manieren.</p>
-    <div class="keuzes"><a href="#dag"><b>Schuiven</b>Was, vaat en auto overdag. Kost niets.</a><a href="../thuisbatterij/"><b>Bewaren</b>Overdag een batterij vullen, 's avonds gebruiken. Je betaalt vooraf, dus reken eerst of dat uitkomt.</a></div>
-    <p>Wil je zien wat die ene kWh op elke route waard is? Dat staat op <a href="../energie/">het overzicht van Energie</a>.</p>
+    <p>Het verschil wordt kleiner als een groter deel van de opwek in huis blijft. Daar zijn twee manieren voor.</p>
+    <div class="keuzes"><a href="#dag"><b>Verplaatsen</b>Was, vaat en auto overdag. Dit kost niets.</a><a href="../thuisbatterij/"><b>Bewaren</b>Overdag een batterij laden en 's avonds gebruiken. De aanschaf gaat vooraf aan de besparing, dus een berekening is nodig.</a></div>
+    <p>De waarde van één kWh op elk van de routes staat op <a href="../energie/">het overzicht van Energie</a>.</p>
     <p class="bij">Een schatting met één vaste prijs per kWh. Vaste kosten, netbeheer en kortingen tellen niet mee. Bij een dynamisch contract verschilt de prijs per uur. In 2026 rekenden veel leveranciers ook al terugleverkosten. Hier tellen ze dat jaar alleen mee voor wat je na het wegstrepen overhoudt.</p>
+    <details class="diep"><summary>De oorspronkelijke artikelen en andere bronnen</summary><div class="diep-in">
+<ol class="literatuur">
+<li>Kabinet, <a href="https://zoek.officielebekendmakingen.nl/kst-36611-3.pdf">Memorie van toelichting bij wetsvoorstel 36.611</a> (2024). De redenering, de belastingderving en de terugverdientijden, met de aannames erbij.</li>
+<li>Shockley en Queisser, Detailed balance limit of efficiency of p-n junction solar cells (Journal of Applied Physics, 1961). De theoretische grens van een zonnecel. Een toegankelijke afleiding staat in <a href="https://booksite.elsevier.com/samplechapters/9780123859341/Chapter_3.pdf">dit boekhoofdstuk</a>, de grens voor silicium in <a href="https://en.wikipedia.org/wiki/Shockley%E2%80%93Queisser_limit">het overzicht op Wikipedia</a>.</li>
+<li>Hirth, <a href="https://econpapers.repec.org/RePEc:eee:eneeco:v:38:y:2013:i:c:p:218-236">The market value of variable renewables</a> (Energy Economics, 2013). Waarom zon en wind hun eigen prijs drukken.</li>
+<li>Eid e.a., <a href="https://econpapers.repec.org/RePEc:eee:enepol:v:75:y:2014:i:c:p:244-254">The economic effect of electricity net-metering with solar PV</a> (Energy Policy, 2014). Wie de netkosten betaalt als een deel van de klanten saldeert.</li>
+<li>Boccard en Gautier, <a href="https://orbi.uliege.be/bitstream/2268/232427/1/Rebound_final.pdf">Solar rebound: the unintended consequences of subsidies</a> (2021). Meterstanden uit Wallonië voor en na de plaatsing van panelen.</li>
+<li>PBL, <a href="https://www.pbl.nl/downloads/pbl-2026-advies-definitieve-correctiebedragen-2025-6006pdf">Advies definitieve correctiebedragen 2025</a> (2026). De profiel- en onbalanskosten van zonnestroom.</li>
+<li>CBS, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau">Elektriciteitsproductie op recordniveau</a>, RVO, <a href="https://www.rvo.nl/nieuws/minder-groei-zonne-energie-2025">Zonne-energie in 2025</a>, ESB, <a href="https://esb.nu/elektriciteitsprijzen-vaker-negatief-maar-minder-diep/">Negatieve prijzen</a>, en Financiën, <a href="https://www.rijksfinancien.nl/sites/default/files/bestanden/belastingplan-2027/pakket-belastingplan-2027/Fiscale-sleuteltabel-2027-incl-correctie-tarieven-energiebelasting-zelfstandigenaftrek.pdf">Tarieven 2027</a>.</li>
+</ol>
+<p class="bij">De artikelen van Hirth en van Eid e.a. zijn op basis van hun samenvatting gebruikt. Leerboekkennis, zoals de werking van de draaistroommeter en de energie van een foton, is niet per zin van een bron voorzien.</p>
+</div></details>
   </article>
   <button type="button" class="terug-bon" id="terug-bon">↑ Terug naar de rekening</button>
   </div>
   <p class="stand" id="stand" aria-hidden="true"></p>
   <footer>
-    <p>Geschreven in december 2026. Regels kunnen veranderen. Dit is uitleg, geen financieel advies.</p>
+    <p>Geschreven in december 2026, uitgebreid op 24 december 2026. Regels kunnen veranderen. Dit is uitleg, geen financieel advies.</p>
     <p>Bronnen: <a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling">Rijksoverheid</a>, <a href="https://www.eerstekamer.nl/wetsvoorstel/36611_wet_beeindiging">Eerste Kamer (wet 36.611)</a>, <a href="https://www.milieucentraal.nl/energie-besparen/zonnepanelen/salderingsregeling-voor-zonnepanelen/">Milieu Centraal</a>, <a href="https://www.energievergelijk.nl/energieprijzen/stroomprijs">Energievergelijk over de stroomprijs en de belasting in 2027</a> en <a href="https://www.salderingswijzer.nl/terugleverkosten-2027">Salderingswijzer over de vergoeding per leverancier</a>. De laatste twee zijn vergelijkingssites.</p>
   </footer>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="../energie/papier.js?v=1"></script>
-<script src="etmaal.js?v=3"></script>
-<script src="paneel.js?v=4"></script>
-<script src="dagspel.js?v=4"></script>
-<script src="meter.js?v=1"></script>
-<script src="saldering.js?v=4"></script>
+<script src="etmaal.js?v=4"></script>
+<script src="paneel.js?v=5"></script>
+<script src="dagspel.js?v=5"></script>
+<script src="meter.js?v=2"></script>
+<script src="../energie/grafiek.js?v=1"></script>
+<script src="diep.js?v=1"></script>
+<script src="saldering.js?v=5"></script>
+<script src="../energie/verdieping.js?v=1"></script>
 </body>
 </html>

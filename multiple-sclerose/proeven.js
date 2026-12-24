@@ -1,4 +1,4 @@
-/* De proefjes van Noors verhaal: de weken na een schub, het bewijs voor de arts, duizend mensen, de reserve en een donderdag.
+/* De proefjes van Noors verhaal: de weken na een schub, het bewijs voor de arts, duizend mensen, de reserve en een dag met punten.
    Getallen die niet uit onderzoek komen maar zijn verzonnen om iets te laten zien, staan hieronder bij elkaar en worden op de pagina zo genoemd. */
 (function () {
   'use strict';
@@ -6,10 +6,10 @@
   const $ = id => document.getElementById(id), ja = (k, a) => k.setAttribute('aria-pressed', a);
 
   /* ---------- zoekvragen ---------- */
-  maak($('zoek-1'), { zoek: 'oogzenuw', vraag: '<h2>Noor is 29 en ziet een vlek</h2><p>In een week tijd wordt het zicht in haar linkeroog steeds waziger. Rood lijkt roze. Opzij kijken doet pijn. Met haar andere oog is niets aan de hand.</p><p><b>Waar zit de plek? Tik op een onderdeel.</b></p>',
-    leeg: 'Fout kiezen geeft niets. Je ziet dan wat die plek zou doen.', goed: 'Haar oog zelf is gezond. De kabel tussen oog en hersenen is ontstoken. Bekijk gerust ook de andere plekken: het is steeds dezelfde ziekte.' });
-  maak($('zoek-2'), { zoek: 'ruggenmerg', vraag: '<p>Noor is nu 31. Haar benen tintelen al vijf dagen. Eerst alleen haar voeten, nu tot aan haar middel. De stoep voelt alsof er watten op liggen.</p><p><b>Waar zit de nieuwe plek?</b></p>',
-    leeg: 'Let op: het zit in allebei haar benen, en daarboven voelt ze niets geks.', goed: 'Door het ruggenmerg lopen alle draden naar allebei de benen. Eén ontstoken plekje raakt ze dus samen. Aan haar benen zelf mankeert niets.' });
+  maak($('zoek-1'), { zoek: 'oogzenuw', vraag: '<h2>Noor, 29 jaar: één oog wordt wazig</h2><p>In een week verslechtert het zicht in haar linkeroog. Rood lijkt fletser en kijken naar opzij doet pijn. Het andere oog werkt normaal.</p><p><b>Welk onderdeel past bij deze klachten?</b></p>',
+    leeg: 'Kies een onderdeel. Bij elke plaats horen andere klachten.', goed: 'Het oog zelf is gezond. De zenuw tussen oog en hersenen is ontstoken: een neuritis optica. Ook de andere plaatsen kunnen bij MS ontstoken raken.' });
+  maak($('zoek-2'), { zoek: 'ruggenmerg', vraag: '<p>Noor is nu 31. Haar benen tintelen sinds vijf dagen. Het begon in haar voeten en reikt nu tot haar middel. Boven haar middel voelt alles normaal.</p><p><b>Waar zit de nieuwe plek?</b></p>',
+    leeg: 'Let op de grens bij het middel, en op het feit dat beide benen meedoen.', goed: 'In het ruggenmerg liggen de banen van beide benen dicht bij elkaar. Eén ontstoken plek raakt ze samen, tot aan een duidelijke grens op de romp.' });
 
   /* ---------- de weken na een schub ---------- */
   const dag = $('dag'), kuur = $('kuur');
@@ -33,12 +33,12 @@
     // afweercellen
     const n = Math.round(vuur * 9);
     s += reeks(n, i => { const x = 196 + (i * 71) % 180, y = 150 + (i * 43) % 70; return cel(x, y, 15, i % 3 ? '#e3264a' : '#ff9d45'); }) + (vuur > .3 ? cel(280, 100, 14, '#e3264a') : '');
-    s += `<text x="16" y="82" style="font-weight:600">Bloedvat</text><text x="16" y="324" style="font-weight:600">Oogzenuw, één draad</text>`;
-    s += n ? '<text x="544" y="324" text-anchor="end" style="font-weight:600">Rood: afweercellen</text>' : herstel > .3 ? '<text x="544" y="324" text-anchor="end" style="font-weight:600">Nieuwe, dunnere isolatie</text>' : '';
+    s += `<text x="16" y="82" style="font-weight:600">Bloedvat</text><text x="16" y="324" style="font-weight:600">Oogzenuw, één axon</text>`;
+    s += n ? '<text x="544" y="324" text-anchor="end" style="font-weight:600">Rood: afweercellen</text>' : herstel > .3 ? '<text x="544" y="324" text-anchor="end" style="font-weight:600">Nieuw, dunner myeline</text>' : '';
     $('schub-binnen').innerHTML = s;
     const X = t => 10 + t / 70 * 540, Y = v => 104 - v * 88;
     $('schub-lijn').innerHTML = pad(`M10 104${reeks(71, i => `L${f1(X(i))} ${f1(Y(wazig(i)))}`)}L550 104Z`, '#ffc58c') + pad(reeks(71, i => `${i ? 'L' : 'M'}${f1(X(i))} ${f1(Y(wazig(i)))}`), 'none', 4, ROOD) + rond(X(d), Y(w), 9, '#ffe14d', 3) + '<text x="550" y="22" text-anchor="end" style="font-weight:600">Hoe wazig Noor ziet</text>';
-    $('schub-tekst').textContent = d < 2 ? 'Er gaat iets mis, maar Noor merkt nog weinig.' : d < 8 ? 'Afweercellen kruipen door de vaatwand en breken de isolatie af. Het zicht wordt elke dag slechter.' : d < 14 ? 'Dit is het dieptepunt. Vanaf hier dooft de ontsteking.' : dicht ? 'De ontsteking is weg. De nieuwe isolatie is dunner dan de oude. Het zicht is bijna terug, maar niet altijd helemaal.' : 'De wand gaat weer dicht en de zwelling zakt. Er komt nieuwe isolatie, en seintjes leren om de plek heen te lopen.';
+    $('schub-tekst').textContent = d < 2 ? 'De ontsteking begint. De klachten zijn nog gering.' : d < 8 ? 'Afweercellen passeren de vaatwand en breken het myeline af. Het zicht neemt dagelijks af.' : d < 14 ? 'Dit is het dieptepunt. Vanaf hier dooft de ontsteking.' : dicht ? 'De ontsteking is verdwenen. Het nieuwe myeline is dunner dan het oude. Het zicht is grotendeels terug, maar niet altijd helemaal.' : 'De vaatwand sluit en de zwelling neemt af. Er ontstaat nieuw myeline, en de hersenen passen zich aan het zwakkere signaal aan.';
   }
   dag.addEventListener('input', schub); kuur.addEventListener('change', schub); schub();
 
@@ -47,11 +47,11 @@
   let gekozen = [];
   function oordeel() {
     const n = gekozen.length, uit = $('oordeel');
-    const [kop, t] = n === 0 ? ['Nog geen bewijs', 'Zet in het hoofd aan waar op de scan een plekje zit.']
-      : n === 1 ? ['Nog geen MS', 'Eén plek kan ook een eenmalige ontsteking zijn. Er moeten er op minstens twee van de vijf plaatsen zitten.']
-      : n >= 4 ? ['Dit past bij MS', 'Op vier van de vijf plaatsen is zo typisch dat een tweede moment niet meer nodig is. Dat is nieuw sinds de regels van 2024.']
-      : bewijs.tijd || bewijs.vocht ? ['Dit past bij MS', bewijs.tijd ? 'Meer dan één plaats en meer dan één moment. Daar komt “multiple” vandaan.' : 'Meer dan één plaats, en in het hersenvocht zie je dat de afweer daar al langer bezig is. Dat telt als tweede moment.']
-      : ['Bijna, maar nog niet', 'De plaatsen kloppen. Nu nog bewijs dat het vaker dan één keer is gebeurd.'];
+    const [kop, t] = n === 0 ? ['Nog geen bewijs', 'Geef in het hoofd aan waar de scan een plek toont.']
+      : n === 1 ? ['Meestal niet genoeg', 'Eén plaats kan ook een eenmalige ontsteking zijn. Alleen met extra, strenge MRI-kenmerken is de diagnose dan mogelijk.']
+      : n >= 4 ? ['Dit past bij MS', 'Vier of vijf plaatsen vormen zo’n typisch patroon dat een tweede moment niet nodig is. Dat is nieuw sinds 2024.']
+      : bewijs.tijd || bewijs.vocht ? ['Dit past bij MS', bewijs.tijd ? 'Spreiding in plaats en in tijd: de klassieke basis voor de diagnose.' : 'Spreiding in plaats, en in het hersenvocht tekenen dat de afweer daar al langer actief is. Dat vervangt het tweede moment.']
+      : ['Nog niet rond', 'De spreiding in plaats klopt. Er ontbreekt bewijs voor een tweede moment, of een ander aanvullend kenmerk.'];
     uit.innerHTML = `<p class="kopje">${kop}</p><p>${t}</p>`; uit.classList.toggle('ja', kop === 'Dit past bij MS');
   }
   maak($('bewijs-hoofd'), { meer: true, leeg: 'Tik een plaats aan of uit.', na: a => { gekozen = a; oordeel(); } });
@@ -60,16 +60,16 @@
   /* ---------- duizend mensen ---------- */
   const GROEP = {
     virus: { n: 950, kleur: '#8f6fd1', t: '<b>950 van de 1.000</b> volwassenen dragen het epstein-barrvirus bij zich, de veroorzaker van pfeiffer. Meestal merk je daar niets van.' },
-    iedereen: { n: 2, kleur: ROOD, t: '<b>2 van de 1.000</b> mensen in Nederland hebben MS. Bijna iedereen heeft dus het virus, en bijna niemand krijgt MS.' },
+    iedereen: { n: 2, kleur: ROOD, t: '<b>2 van de 1.000</b> mensen in Nederland hebben MS. Vrijwel iedereen draagt het virus, en vrijwel niemand krijgt MS.' },
     ouder: { n: 30, kleur: ROOD, t: '<b>20 tot 40 van de 1.000</b> kinderen van een ouder met MS krijgen het zelf ook. Er staan er hier 30. De andere 970 krijgen het niet.' },
-    tweeling: { n: 200, kleur: ROOD, t: '<b>200 van de 1.000</b> mensen met een eeneiige tweelingbroer of -zus met MS krijgen het zelf ook. Precies hetzelfde DNA, en toch krijgt 4 van de 5 het niet. Aanleg alleen is dus niet genoeg.' }
+    tweeling: { n: 200, kleur: ROOD, t: '<b>200 van de 1.000</b> mensen met een eeneiige tweelingbroer of -zus met MS krijgen het zelf ook. Het DNA is vrijwel gelijk, en toch krijgt 4 van de 5 het niet. Aanleg alleen verklaart MS dus niet.' }
   };
   const volg = Array.from({ length: 1000 }, (_, i) => i); { let z = 11; for (let i = 999; i; i--) { z = z * 16807 % 2147483647; const j = z % (i + 1); [volg[i], volg[j]] = [volg[j], volg[i]]; } }
   let groep = 'virus';
   function mensen() {
     const svg = $('mensen'), kol = svg.clientWidth < 560 ? 25 : 50, m = 22, g = GROEP[groep], rood = new Set(volg.slice(0, g.n));
     svg.setAttribute('viewBox', `0 0 ${kol * m} ${1000 / kol * m}`);
-    svg.innerHTML = reeks(1000, i => { const x = i % kol * m + 11, y = Math.floor(i / kol) * m + 11, k = rood.has(i) ? g.kleur : '#dccbe0'; return `<circle cx="${x}" cy="${y - 4}" r="4" fill="${k}"/><path d="M${x - 7} ${y + 9}q0 -9 7 -9t7 9Z" fill="${k}"/>`; }) +
+    svg.innerHTML = reeks(1000, i => { const x = i % kol * m + 11, y = Math.floor(i / kol) * m + 11, k = rood.has(i) ? g.kleur : '#dccbe0'; return `<circle cx="${x}" cy="${y}" r="7" fill="${k}"/>`; }) +
       (g.n === 2 ? volg.slice(0, 2).map(i => rond(i % kol * m + 11, Math.floor(i / kol) * m + 11, 17, 'none', 3.5, ROOD)).join('') : '');
     $('mensen-tekst').innerHTML = g.t;
     document.querySelectorAll('[data-groep]').forEach(k => ja(k, k.dataset.groep === groep));
@@ -98,36 +98,36 @@
     let s = `<rect width="${B}" height="${H}" fill="#fff"/><rect x="${L}" y="${f1(D)}" width="${R - L}" height="${f1(O - D)}" fill="#ffe0e4"/>`;
     s += pad(`${lijn}L${R} ${O}L${L} ${O}Z`, '#a9d0fb') + (door ? `<clipPath id="r-onder"><rect x="${f1(X(door[0]))}" y="${f1(D)}" width="${B}" height="${H}"/></clipPath><g clip-path="url(#r-onder)">${pad(`M${f1(X(door[0]))} ${f1(D)}H${R}V${O}H${f1(X(door[0]))}Z`, '#f58a9c')}${pad(`${lijn}L${R} ${O}L${L} ${O}Z`, '#a9d0fb')}</g>` : '');
     s += pad(lijn, 'none', 5, '#1f6fe0') + pad(`M${L} ${f1(D)}H${R}`, 'none', 3, ROOD, 'stroke-dasharray="9 8"');
-    if (rem !== 'geen') s += pad(`M${f1(X(start))} ${T - 14}V${O}`, 'none', 3, INKT) + tk(X(start) + (start > 17 ? -8 : 8), T - 20, 'Start van de rem', start > 17 ? 'end' : 'start');
+    if (rem !== 'geen') s += pad(`M${f1(X(start))} ${T - 14}V${O}`, 'none', 3, INKT) + tk(X(start) + (start > 17 ? -8 : 8), T - 20, 'Start behandeling', start > 17 ? 'end' : 'start');
     s += schubs.map(j => pad(`M${f1(X(j) - 9)} ${O + 30}L${f1(X(j))} ${O + 6}L${f1(X(j) + 9)} ${O + 30}Z`, ROOD)).join('');
-    s += tk(L + 10, O - 12, 'Reserve') + tk(R - 8, D + m + 8, 'Hieronder merk je het blijvend', 'end', 'stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round') + tk(L, H - 14, 'Noor is 29') + tk(R, H - 14, '64', 'end') + (smal ? '' : tk(B / 2, H - 14, 'Rood driehoekje: een schub', 'middle'));
+    s += tk(L + 10, O - 12, 'Reserve') + tk(R - 8, D + m + 8, 'Hieronder: blijvende klachten', 'end', 'stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round') + tk(L, H - 14, 'Noor is 29') + tk(R, H - 14, '64', 'end') + (smal ? '' : tk(B / 2, H - 14, 'Rood driehoekje: een schub', 'middle'));
     svg.innerHTML = s;
-    $('o-begin').textContent = rem === 'geen' ? 'geen rem' : start ? `na ${start} jaar` : 'meteen'; $('begin').disabled = rem === 'geen';
-    $('reserve-tekst').textContent = `In dit voorbeeld: ${schubs.length} schubs, en ${door ? `blijvende klachten vanaf ongeveer haar ${Math.round(29 + door[0])}e.` : 'de reserve houdt het vol tot na haar 64e.'}`;
+    $('o-begin').textContent = rem === 'geen' ? 'geen behandeling' : start ? `na ${start} jaar` : 'meteen'; $('begin').disabled = rem === 'geen';
+    $('reserve-tekst').textContent = `In dit model: ${schubs.length} schubs, en ${door ? `blijvende klachten vanaf ongeveer het ${Math.round(29 + door[0])}e jaar.` : 'geen blijvende klachten vóór het 64e jaar.'}`;
     document.querySelectorAll('[data-rem]').forEach(k => ja(k, k.dataset.rem === rem));
   }
   document.querySelectorAll('[data-rem]').forEach(k => k.addEventListener('click', () => { rem = k.dataset.rem; reserve(); }));
   $('begin').addEventListener('input', reserve);
 
-  /* ---------- een donderdag: de getallen zijn verzonnen ---------- */
-  const DOEN = [['Douchen en aankleden', 2, '#ffd24d'], ['Kind naar school brengen', 2, '#ffb46b'], ['Ochtend werken', 4, '#8fc1f7'], ['Middag werken', 4, '#6aa7ee'], ['Boodschappen', 2, '#9fdcb8'], ['Koken', 2, '#f8b3c4'], ['Zwemmen', 2, '#7fd6cb'], ['Uit eten met vrienden', 3, '#c4a2f2']];
-  const DAGEN = { zonder: [22, 'Zonder MS'], gewoon: [12, 'Een gewone dag met MS'], slecht: [7, 'Warm, en slecht geslapen'] };
-  let soort = 'gewoon', keus = new Set([0, 1, 2]), rust = false;
+  /* ---------- een donderdag met de Activiteitenweger: per half uur 1, 2 of 3 punten, ontspanning geeft er 1 terug ---------- */
+  // [naam, halve uren, punten per half uur, kleur]; de zwaarte is een voorbeeld
+  const DOEN = [['Douchen en aankleden', 1, 3, '#ffd24d'], ['Kind naar school brengen', 1, 2, '#ffb46b'], ['Ochtend werken', 6, 2, '#8fc1f7'], ['Middag werken', 6, 2, '#6aa7ee'], ['Boodschappen', 2, 3, '#9fdcb8'], ['Koken', 2, 2, '#f8b3c4'], ['Zwemmen', 2, 3, '#7fd6cb'], ['Uit eten met vrienden', 4, 2, '#c4a2f2']];
+  const punten = i => DOEN[i][1] * DOEN[i][2], RUST = 2, uren = n => n === 1 ? '½ uur' : `${n / 2} uur`;
+  let keus = new Set([0, 1, 2, 5]), rust = false;
   function donderdag() {
-    const heeft = DAGEN[soort][0] + (rust ? 2 : 0), kost = [...keus].reduce((s, i) => s + DOEN[i][1], 0), breed = Math.max(24, kost);
-    $('dag-doen').innerHTML = DOEN.map(([t, k], i) => `<button type="button" data-doe="${i}" aria-pressed="${keus.has(i)}"><i style="background:${DOEN[i][2]}"></i>${t}<b>${k}</b></button>`).join('') + `<button type="button" data-doe="rust" aria-pressed="${rust}"><i style="background:#fff"></i>Uur liggen<b>+2</b></button>`;
-    $('dag-baan').innerHTML = `<div class="blokken">${[...keus].map(i => `<span style="width:${DOEN[i][1] / breed * 100}%;background:${DOEN[i][2]}"></span>`).join('')}</div><div class="grens" style="left:${heeft / breed * 100}%"><em>energie op</em></div><div class="teveel" style="left:${Math.min(kost, heeft) / breed * 100}%;width:${Math.max(0, kost - heeft) / breed * 100}%"></div>`;
-    $('dag-baan').querySelector('.grens').classList.toggle('rechts', heeft / breed > .7);
-    const af = DOEN.length - keus.size;
-    $('dag-tekst').textContent = kost > heeft ? `Dit past niet. Je komt ${kost - heeft} tekort, en dat merk je morgen ook nog. Wat laat je vallen?` : !af ? 'Alles past. Zo ziet een gewone donderdag eruit als je er niet over na hoeft te denken.' : `Dit past, met ${heeft - kost} over. ${af === 1 ? 'Eén ding doe' : `${af} dingen doe`} je niet. Niemand ziet dat aan je.`;
-    document.querySelectorAll('[data-soort]').forEach(k => ja(k, k.dataset.soort === soort));
+    const basis = Number($('basis').value), bruto = [...keus].reduce((s, i) => s + punten(i), 0), kost = Math.max(0, bruto - (rust ? RUST : 0)), grens = basis + (rust ? RUST : 0), breed = Math.max(grens, bruto, 1) * 1.04;
+    $('o-basis').textContent = `${basis} punten`;
+    $('dag-doen').innerHTML = DOEN.map(([t, u,, k], i) => `<button type="button" data-doe="${i}" aria-pressed="${keus.has(i)}"><i style="background:${k}"></i>${t}, ${uren(u)}<b>${punten(i)}</b></button>`).join('') + `<button type="button" data-doe="rust" aria-pressed="${rust}"><i style="background:#fff"></i>Ontspannen, 1 uur<b>−${RUST}</b></button>`;
+    $('dag-baan').innerHTML = `<div class="blokken">${[...keus].map(i => `<span style="width:${punten(i) / breed * 100}%;background:${DOEN[i][3]}"></span>`).join('')}</div><div class="grens" style="left:${grens / breed * 100}%"><em>basisniveau${rust ? ' plus rust' : ''}</em></div><div class="teveel" style="left:${Math.min(bruto, grens) / breed * 100}%;width:${Math.max(0, bruto - grens) / breed * 100}%"></div>`;
+    $('dag-baan').querySelector('.grens').classList.toggle('rechts', grens / breed > .5);
+    const af = DOEN.length - keus.size, alles = DOEN.reduce((s, _, i) => s + punten(i), 0);
+    $('dag-tekst').textContent = kost > basis ? `${kost} punten, ${kost - basis} boven het basisniveau. Volgens deze methode betaal je dat de dagen erna terug.` : !af ? `Alle activiteiten samen, ${kost} punten, passen in deze dag.` : `${kost} punten, binnen het basisniveau. ${af === 1 ? 'Eén activiteit valt' : `${af} activiteiten vallen`} af. Alles samen zou ${alles} punten kosten.`;
   }
   $('dag-doen').addEventListener('click', e => { const k = e.target.closest('[data-doe]'); if (!k) return; const i = k.dataset.doe; if (i === 'rust') rust = !rust; else keus.has(+i) ? keus.delete(+i) : keus.add(+i); donderdag(); $('dag-doen').querySelector(`[data-doe="${i}"]`).focus({ preventScroll: true }); });
-  document.querySelectorAll('[data-soort]').forEach(k => k.addEventListener('click', () => { soort = k.dataset.soort; donderdag(); }));
-  donderdag();
+  $('basis').addEventListener('input', donderdag); donderdag();
 
   /* ---------- honderd mensen per groep: het nieuwe middel ---------- */
-  $('honderd').innerHTML = [['Met een neppil', 31], ['Met het nieuwe middel', 23]].map(([t, n]) => `<div><p><b>${n} van de 100</b> gingen achteruit</p><div class="raster" role="img" aria-label="${n} van de 100 stippen zijn rood">${reeks(100, i => `<i${i < n ? ' class="r"' : ''}></i>`)}</div><p>${t}</p></div>`).join('');
+  $('honderd').innerHTML = [['Placebo', 31], ['Tolebrutinib', 23]].map(([t, n]) => `<div><p><b>${n} van de 100</b> gingen achteruit</p><div class="raster" role="img" aria-label="${n} van de 100 stippen zijn rood">${reeks(100, i => `<i${i < n ? ' class="r"' : ''}></i>`)}</div><p>${t}</p></div>`).join('');
 
   const alles = () => { mensen(); reserve(); };
   window.addEventListener('resize', alles); alles();

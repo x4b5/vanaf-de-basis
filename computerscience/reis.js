@@ -1,4 +1,4 @@
-/* De reis: wat je onderweg verandert (je bericht, je tekening, de stoel) gaat mee en komt bij oma terug.
+/* De reis: wat je onderweg verandert (je bericht, je tekening, de teller) gaat mee en komt bij Eva terug.
    Bouwt ook de wegkaart, de balk bovenaan en de platen, en onthoudt bij welke haltes je bent geweest. */
 (function () {
   'use strict';
@@ -6,11 +6,11 @@
   const $ = id => document.getElementById(id);
   const maak = (tag, klas, tekst) => { const e = document.createElement(tag); if (klas) e.className = klas; if (tekst != null) e.textContent = tekst; return e; };
   const stil = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // De lampjes kennen alleen tekens tot en met 255. Rechte aanhalingstekens in plaats van kromme, en de rest valt weg.
+  // De bits kennen alleen tekens tot en met 255. Rechte aanhalingstekens in plaats van kromme, en de rest valt weg.
   const schoon = t => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s/g, ' ').replace(/[^\x20-\xff]/g, '');
 
-  /* typ: wat je zelf schreef. tekst: wat er na je lampjes van over is, en dus verstuurd wordt. */
-  const REIS = window.REIS = { typ: schoon($('woord').value) || 'Dag oma', tekst: '', tekening: null, stoel: null, luister: [], zet(t) { REIS.tekst = t; REIS.luister.forEach(f => f()); } };
+  /* typ: wat je zelf schreef. tekst: wat er na het omzetten van bits van over is, en dus verstuurd wordt. */
+  const REIS = window.REIS = { typ: schoon($('woord').value) || 'Tot zo', tekst: '', tekening: null, teller: null, kaart: null, sorteer: null, luister: [], zet(t) { REIS.tekst = t; REIS.luister.forEach(f => f()); } };
   REIS.tekst = REIS.typ;
   const teller = () => { $('s-teller').textContent = $('woord').value.length + ' van 40 tekens'; };
   $('woord').addEventListener('input', () => { teller(); const t = schoon($('woord').value); if (t.trim()) { REIS.typ = t; REIS.zet(t); } });
@@ -18,7 +18,7 @@
   $('s-form').addEventListener('submit', e => {
     e.preventDefault(); if (!schoon($('woord').value).trim()) return $('woord').focus();
     $('s-gesprek').querySelectorAll('.naar').forEach(x => x.remove());
-    $('s-gesprek').append(maak('p', 'bel naar', REIS.typ), maak('p', 'naar status', 'Onderweg. De tijd staat stil.'));
+    $('s-gesprek').append(maak('p', 'bel naar', REIS.typ), maak('p', 'naar status', 'Wordt verstuurd'));
     setTimeout(() => { $('kaart').scrollIntoView({ behavior: stil() ? 'auto' : 'smooth' }); $('kaart-kop').tabIndex = -1; $('kaart-kop').focus({ preventScroll: true }); }, stil() ? 0 : 700);
   });
 
@@ -60,27 +60,27 @@
   addEventListener('scroll', () => { if (!wacht) wacht = requestAnimationFrame(kijk); }, { passive: true });
   addEventListener('blad', kijk);
 
-  /* ---- bij oma ---- */
+  /* ---- bij Eva ---- */
   function tekening({ lijn }) {
     const c = maak('canvas', 'meegestuurd'); c.width = c.height = 320; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Jouw tekening');
     const g = c.getContext('2d'), xs = lijn.map(q => q[0]), ys = lijn.map(q => q[1]), l = Math.min(...xs), t = Math.min(...ys), b = Math.max(...xs) - l, h = Math.max(...ys) - t, s = 270 / Math.max(b, h, 1);
     g.fillStyle = '#fff'; g.fillRect(0, 0, 320, 320); g.strokeStyle = '#ff4f98'; g.lineWidth = 5; g.beginPath();
     lijn.forEach((q, i) => g[i ? 'lineTo' : 'moveTo']((320 - b * s) / 2 + (q[0] - l) * s, (320 - h * s) / 2 + (q[1] - t) * s)); g.stroke(); return c;
   }
-  function antwoord() {
-    const uit = [], anders = [...REIS.tekst].filter((c, i) => c !== REIS.typ[i]).length;
-    uit.push(anders ? 'Er staat een rare letter in je bericht. Heb jij aan de lampjes gezeten?' : 'Je bericht is heel aangekomen, letter voor letter!');
-    if (REIS.tekening) uit.push({ ster: 'Wat een mooie ster!', vierkant: 'Dank je voor het vierkant. Is dat een koekje?', figuur: 'Wat een prachtig figuur, die komt op de koelkast.', krabbel: 'Wat een lieve krabbel. Is hij al af?' }[REIS.tekening.soort]);
-    uit.push(REIS.stoel === 'dubbel' ? 'Maar nu komen jij én Bram, en ik heb maar één stoel. Hoe kan dat nou?' : REIS.stoel === 'Jij' ? 'Er staat een stoel voor je klaar.' : REIS.stoel === 'Bram' ? 'Bram had de laatste stoel. Kom jij dan maandag?' : 'Kom je zondag? Er is nog één stoel.');
-    return uit;
+  // verschillen tussen wat je schreef en wat er aankwam
+  function verslag() {
+    const anders = [...REIS.tekst].map((c, i) => [REIS.typ[i], c]).filter(([a, b]) => a !== b), n = REIS.typ.length, naam = c => c.charCodeAt(0) > 32 && (c.charCodeAt(0) < 127 || c.charCodeAt(0) > 160) ? '“' + c + '”' : c === ' ' ? 'een spatie' : 'een onzichtbaar teken';
+    return [
+      ['Tekst', anders.length ? anders.length + ' van de ' + n + ' tekens ' + (anders.length === 1 ? 'is' : 'zijn') + ' veranderd: ' + anders.slice(0, 3).map(([a, b]) => naam(a) + ' werd ' + naam(b)).join(', ') + (anders.length > 3 ? ' en meer' : '') + '. Dat komt door de bits die je hebt omgezet.' : 'Alle ' + n + ' tekens zijn gelijk aan wat je schreef.', !anders.length],
+      ['Bijlage', REIS.tekening ? 'De tekening is meegekomen: ' + { ster: 'een ster', vierkant: 'een vierkant', figuur: 'een gesloten figuur', krabbel: 'een open figuur' }[REIS.tekening.soort] + '.' : 'Geen. Je kunt er een toevoegen bij de halte Een programma schrijven.', true],
+      ['Teller', REIS.teller === 4 ? 'Er zijn 5 ongelezen berichten, maar de teller toont 4. De ene server overschreef de andere.' : REIS.teller === 5 ? 'Vijf ongelezen berichten, en de teller toont 5.' : 'Nog niet bijgewerkt. Dat gebeurt bij de halte Twee schrijvers tegelijk.', REIS.teller !== 4]
+    ];
   }
-  let loopt = 0;
   $('a-loop').addEventListener('click', () => {
-    const ik = ++loopt, vlug = stil(), na = (f, ms) => setTimeout(() => { if (ik === loopt) f(); }, vlug ? 0 : ms), g = $('a-gesprek');
-    $('a-lijst').replaceChildren(); g.replaceChildren(maak('p', 'leeg', 'Tik, tik, tik.')); $('oma-telefoon').classList.remove('ping'); $('a-loop').disabled = true;
-    const stappen = haltes.slice(0, -1); stappen.forEach((h, i) => na(() => $('a-lijst').append(maak('li', '', h.dataset.naam)), 160 * i));
-    const t = 160 * stappen.length + 200;
-    na(() => { $('oma-telefoon').classList.add('ping'); g.replaceChildren(maak('p', 'bel van', REIS.tekst)); if (REIS.tekening) g.append(tekening(REIS.tekening)); }, t);
-    antwoord().forEach((z, i, a) => na(() => { g.append(maak('p', 'bel naar', z)); if (i === a.length - 1) { $('a-loop').disabled = false; $('a-loop').textContent = 'Nog een keer'; } }, t + 900 * (i + 1)));
+    const g = $('a-gesprek'), t = $('eva-telefoon');
+    g.replaceChildren(maak('p', 'bel van', REIS.tekst)); if (REIS.tekening) g.append(tekening(REIS.tekening));
+    $('a-badge').hidden = REIS.teller == null; $('a-badge').textContent = REIS.teller; $('a-badge').setAttribute('aria-label', REIS.teller + ' ongelezen');
+    $('a-lijst').replaceChildren(...verslag().map(([kop, z, goed]) => { const li = maak('li', goed ? '' : 'mis'); li.append(maak('b', '', kop), maak('span', '', z)); return li; }));
+    t.classList.remove('ping'); void t.offsetWidth; t.classList.add('ping'); $('a-loop').textContent = 'Lever opnieuw af';
   });
 })();

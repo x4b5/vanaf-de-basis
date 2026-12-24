@@ -3,10 +3,10 @@
   'use strict';
   const { canvas, loop, keuze, INKT, ROZE, BLAUW } = window.Neon, $ = id => document.getElementById(id), el = $('p-magneet'), TAU = 6.2832;
   const TEKST = {
-    geen: ['De deeltjes vliegen rechtdoor, tot ze de wand raken. Daar koelen ze meteen af.', 'Alles is weg. Zonder magneten heb je geen pan.'],
-    buis: ['Beter: naar opzij kunnen ze niet meer weg. Let op de uiteinden.', 'Ze zijn er aan de uiteinden uitgelopen. Hoe maak je een buis zonder uiteinden?'],
-    ring: ['Een ring heeft geen uiteinden. Toch gaat er iets mis: de deeltjes drijven langzaam naar buiten.', 'Aan de binnenkant van de bocht zitten de magneten dichter op elkaar. Daardoor trekt het veld scheef en drijft alles naar buiten.'],
-    draai: ['Nu lopen de lijnen als de strepen op een zuurstok. Een deeltje is dan eens buiten en dan weer binnen, en drijft niet meer weg.', 'Ze blijven. In een tokamak draait een stroom door het plasma de lijnen. In een stellarator zijn de magneten zelf gedraaid.']
+    geen: ['De deeltjes vliegen rechtdoor, tot ze de wand raken. Daar koelen ze meteen af.', 'Alle deeltjes hebben de wand geraakt. Zonder magneten is er geen opsluiting.'],
+    buis: ['Opzij kunnen ze niet meer weg. Langs de veldlijnen nog wel.', 'Ze zijn aan de uiteinden ontsnapt. Een buis zonder uiteinden is een ring.'],
+    ring: ['Een ring heeft geen uiteinden. Toch drijven de deeltjes langzaam naar buiten.', 'Aan de binnenkant van de bocht zitten de magneten dichter op elkaar en is het veld sterker. Door dat verschil drijft het plasma naar buiten.'],
+    draai: ['De veldlijnen lopen nu als een wenteltrap rond. Een deeltje is afwisselend aan de buitenkant en de binnenkant, en het wegdrijven heft zichzelf op.', 'De deeltjes blijven binnen. Dit is het principe van alle grote fusiemachines met magneten.']
   };
   let vorm = 'geen', deel = [], tijd = 0;
   function begin(v) { vorm = v; tijd = 0; deel = Array.from({ length: 60 }, (_, i) => ({ s: ((i * 0.7549) % 1), r: Math.sqrt(((i * 0.5698) % 1)) * 0.62, a: i * 2.4, g: i * 1.7, k: i % 2 ? 1 : -1, x: (i * 0.7549) % 1 * 0.5 + 0.25, y: (i * 0.5698) % 1 * 0.5 + 0.25, v: 0.8 + (i * 0.27) % 0.5, uit: 0 })); $('magneet-tekst').textContent = TEKST[v][0]; }
