@@ -1,18 +1,18 @@
-/* Wat je zelf kunt doen, en welk stuk tekst bij welke plaat hoort. S is de stand waar platen.js naar kijkt. */
+/* Wat de lezer zelf kan doen, en welk stuk tekst bij welke plaat hoort. S is de stand waar platen.js naar kijkt. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), alle = (s, in_ = document) => [...in_.querySelectorAll(s)];
   const P = window.Platen, Z = window.Zoom, C = window.Teken.C, klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const getal = n => n.toLocaleString('nl-NL');
+  const getal = (n, d = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: d }), pct = (v, d = 0) => getal(v * 100, d) + '%';
   const S = {
-    station: '', ziek: 0, anti: 0, dag: 0, soort: 'zwak', vol: 1, cel: 'los', vlucht: 0, mrna: 1, stekels: 0, deel: 0, letter: 34, recept: 'griep',
-    rna: [], echt: [], lees: 0, keten: [], klaar: false, vermomd: true, klier: 'zoek', mis: [], aantal: 1, af: false, klacht: 'moe', dorp: []
+    station: '', ziek: 0, anti: 0, dag: 0, soort: 'zwak', vol: 1, cel: 'los', vlucht: 0, mrna: 1, stekels: 0, deel: 0, letter: 34, recept: 'griep', proton: 0,
+    rna: [], echt: [], lees: 0, keten: [], klaar: false, vermomd: true, gc: [], klacht: 'moe', dorp: []
   };
   Z.met(() => S);
-  const zeg = (id, tekst, soort = '') => { const e = $(id); e.textContent = tekst; e.className = 'gevolg ' + soort; };
+  const zeg = (id, tekst, soort = '') => { const e = $(id); e.innerHTML = tekst; e.className = 'gevolg ' + soort; };
   const druk = (knoppen, gekozen) => knoppen.forEach(b => b.setAttribute('aria-pressed', b === gekozen));
+  const lijn = (ptn, kleur, stippel) => `<path d="M${ptn.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="${kleur}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"${stippel ? ' stroke-dasharray="1 8"' : ''}/>`;
 
-  /* een proefje dat vanzelf loopt; een volgend proefje stopt het vorige */
   let loop = 0;
   function speel(duur, doe, einde = () => {}) {
     cancelAnimationFrame(loop);
@@ -22,200 +22,219 @@
     loop = requestAnimationFrame(stap);
   }
 
-  /* ---- 1. te laat: virus tegen antistof ----
-     Een versimpeld model. De antistoffen volgen een vaste kromme: de eerste keer rond dag 10, na oefenen rond dag 3. */
-  const DAGEN = 16;
-  const anti = (d, geoefend) => geoefend ? 0.12 + 0.88 / (1 + Math.exp(-(d - 3.2) * 1.7)) : 1 / (1 + Math.exp(-(d - 9.6) * 1.15));
-  function verloop(geoefend) { const r = []; let v = 0.02; for (let i = 0; i <= DAGEN * 20; i++) { if (i % 5 === 0) r.push([v, anti(i / 20, geoefend)]); v = klem(v + (1.15 * v * (1 - v) - 3.4 * anti(i / 20, geoefend) * v) / 20, 0, 1); } return r; }
-  const LOOP = [verloop(false), verloop(true)];
-  let geoefend = 0;
-  function dag() {
-    const d = Number($('dag').value), r = LOOP[geoefend]; [S.ziek, S.anti] = r[Math.round(d * 4)]; S.dag = d;
-    $('dag-uit').textContent = d === 0 ? 'net besmet' : `dag ${String(d).replace('.', ',')}`;
-    const x = i => 8 + i / (DAGEN * 4) * 384, y = v => 112 - v * 96, lijn = k => 'M' + r.map((p, i) => `${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join('L');
-    $('dag-lijnen').innerHTML = `<path d="M8 112H392" stroke="currentColor" stroke-width="1.5"/><path d="${lijn(0)}" fill="none" stroke="${C.stekel}" stroke-width="5" stroke-dasharray="1 8" stroke-linecap="round"/><path d="${lijn(1)}" fill="none" stroke="${C.anti}" stroke-width="5" stroke-linecap="round"/><path d="M${x(d * 4)} 8V112" stroke="currentColor" stroke-width="2.5"/>`;
-    zeg('dag-tekst', geoefend
-      ? d < 1 ? 'Er komt evenveel virus binnen als de eerste keer. Maar er liggen antistoffen klaar.' : d < 5 ? 'Binnen een paar dagen maakt je lichaam er veel meer. Het virus komt niet op gang.' : 'Klaar. Misschien heb je er niets van gemerkt.'
-      : d < 2 ? 'Een paar virusdeeltjes in je longen. Je merkt nog niets.' : d < 8 ? 'Het virus maakt kopieën, en die maken ook weer kopieën. De passende antistof is er nog niet.' : d < 12 ? 'Daar komen de antistoffen. Je wint, maar je bent al dagen ziek.' : 'Gewonnen. En je afweer onthoudt welke antistof paste.', geoefend ? 'ok' : d >= 2 && d < 12 ? 'fout' : '');
-    Z.teken();
+  /* ---- 1. virusdynamica: het model met beperkte doelcellen ----
+     dU = -bUV, dI = bUV - dI, dV = pI - cV. Parameters van Hernandez-Vargas en Velasco-Hernandez (2020), besmetting 3 dagen voor klachten.
+     Antistoffen verlagen b met een factor 1 - e(t). */
+  const B = 4.71e-8, DELTA = 1.07, PP = 3.07, CC = 2.4, U0 = 4e8, R0 = U0 * PP * B / (CC * DELTA), DAGEN = 16; let baan = [], PIEK = 0;
+  const eps = (t, start, dag) => Math.max(start, .995 / (1 + Math.exp(-(t - dag) * 1.8)));
+  function model() {
+    const start = Number($('eps').value) / 100, dag = Number($('respons').value), dt = .004; let U = U0, I = 0, V = .31; baan = []; let top = 0;
+    for (let i = 0; i <= DAGEN / dt; i++) { const t = i * dt, e = eps(t, start, dag); if (i % 25 === 0) baan.push([t, V, e]); top = Math.max(top, V); const inf = B * (1 - e) * U * V; U = Math.max(0, U - inf * dt); I += (inf - DELTA * I) * dt; V += (PP * I - CC * V) * dt; }
+    PIEK = PIEK || top; // de eerste keer staat het model op 'geen afweer'
+    const x = t => 40 + t / DAGEN * 350, y = v => 132 - klem(Math.log10(Math.max(v, 1e-2)) + 1, 0, 10) / 10 * 118, r = R0 * (1 - start);
+    $('eps-uit').textContent = $('eps').value + '%'; $('respons-uit').textContent = 'dag ' + dag;
+    $('baan').innerHTML = [0, 3, 6].map(e => `<path d="M40 ${y(10 ** e)}H390" stroke="${C.inkt}" stroke-opacity=".18"/><text x="34" y="${y(10 ** e) + 4}" text-anchor="end">10<tspan dy="-5" font-size="10">${e}</tspan></text>`).join('') + [0, 4, 8, 12, 16].map(d => `<text x="${x(d)}" y="150" text-anchor="middle">${d}</text>`).join('') + lijn(baan.map(p => [x(p[0]), y(p[1])]), C.stekel) + lijn(baan.map(p => [x(p[0]), 132 - p[2] * 118]), C.anti, 1) + `<path id="nu-lijn" d="" stroke="${C.inkt}" stroke-width="2"/>`;
+    const deel = 1 - U / U0;
+    zeg('model-tekst', r < 1 ? 'Het virus komt niet op gang. Er zijn al zoveel antistoffen dat elke besmette cel gemiddeld minder dan één andere besmet.' : top > 1e7 ? `De piek ligt rond de 10<sup>${Math.round(Math.log10(top))}</sup> virusdeeltjes per milliliter. Bijna alle cellen die het virus kan bereiken, raken besmet. De antistoffen komen te laat.` : `Je raakt wel besmet, maar de piek is ongeveer ${getal(Number((PIEK / top).toPrecision(1)))} keer lager dan zonder afweer. Van de bereikbare cellen raakt ${deel < .001 ? 'minder dan 0,1%' : pct(deel, deel < .01 ? 1 : 0)} besmet.`, r < 1 ? 'ok' : top > 1e7 ? 'fout' : '');
+    $('model-r').innerHTML = `Reproductiegetal bij besmetting: ${getal(R0, 1)} × (1 − ${getal(start, 2)}) = <b>${getal(r, 1)}</b>. Besmet: ${pct(deel, deel < .01 ? 2 : 0)} van de vatbare cellen.`; dagzet();
   }
-  $('dag').addEventListener('input', dag);
-  alle('#keer button').forEach((b, i) => b.addEventListener('click', () => { geoefend = i; druk(alle('#keer button'), b); dag(); }));
+  function dagzet() { const d = Number($('dag').value), [, v, e] = baan[Math.min(baan.length - 1, Math.round(d * 10))], x = 40 + d / DAGEN * 350; S.dag = d; S.ziek = klem((Math.log10(Math.max(v, 1)) - .5) / 7); S.anti = e; $('dag-uit').textContent = 'dag ' + String(d).replace('.', ','); $('nu-lijn').setAttribute('d', `M${x} 10V132`); Z.teken(); }
+  ['eps', 'respons'].forEach(i => $(i).addEventListener('input', () => { alle('#keer button').forEach(b => b.setAttribute('aria-pressed', false)); model(); }));
+  $('dag').addEventListener('input', dagzet);
+  alle('#keer button').forEach(b => b.addEventListener('click', () => { [$('eps').value, $('respons').value] = b.dataset.keer.split(','); model(); druk(alle('#keer button'), b); }));
 
-  /* ---- 2. wat zit er in de spuit? ---- */
+  /* ---- 2. platforms ---- */
   const SPUIT = {
-    zwak: ['Een virus dat nog leeft, maar te zwak is om een gezond mens ziek te maken. Je afweer oefent met het echte werk. Is je afweer erg zwak, dan kan het niet.', 'Bijvoorbeeld: bof, mazelen en rodehond (BMR), waterpokken, gele koorts.'],
-    dood: ['Een virus dat met warmte of een stofje is uitgeschakeld. Het ziet er nog uit als de vijand, maar kan niets meer.', 'Bijvoorbeeld: de prik tegen polio.'],
-    stuk: ['Alleen het onderdeel waar je afweer op let. Zonder de rest valt er niets te kopiëren.', 'Bijvoorbeeld: hepatitis B en HPV.'],
-    mrna: ['Helemaal geen virus, en ook geen stukje ervan. Alleen het recept voor één stukje. Je eigen cellen maken het.', 'Bijvoorbeeld: de prik tegen corona, en in Europa sinds 2026 ook een prik tegen corona en griep samen.']
+    zwak: ['Een virus dat zich nog kan vermeerderen, maar je nauwelijks ziek maakt. Het gedraagt zich als een echte besmetting en is dus vanzelf verdacht. De bescherming is vaak sterk en duurt lang.', 'Niet geschikt bij een ernstig verzwakte afweer of in de zwangerschap. Voorbeelden: BMR, waterpokken, gele koorts.', 'Het virus besmet cellen, dus het antigeen verschijnt op MHC I én MHC II. Zijn eigen RNA of DNA activeert het aangeboren afweersysteem.'],
+    dood: ['Hele virusdeeltjes, onschadelijk gemaakt met bijvoorbeeld formaldehyde. Ze besmetten geen cellen meer. Je hebt daardoor vaak meer prikken nodig.', 'Voorbeeld: de prik tegen polio.', 'Het antigeen komt vooral van buiten op MHC II. De respons bestaat vooral uit CD4-T-cellen en antistoffen. De behandeling kan epitopen, de herkenningsplekken, vervormen.'],
+    stuk: ['Eén gezuiverd eiwit van het virus. Dat is op zichzelf niet verdacht. Daarom gaat er een hulpstof bij die de afweer wekt, een <b>adjuvans</b>. Dat is bijvoorbeeld een aluminiumzout.', 'Voorbeelden: hepatitis B en HPV.', 'Geeft weinig CD8-T-cellen. De eiwitten worden meestal in gist- of insectencellen gemaakt. Bij HPV vormen ze lege virusmantels.'],
+    mrna: ['Alleen de bouwinstructie voor één eiwit. Je eigen cellen maken het antigeen. Het vetdeeltje eromheen geeft het teken van gevaar.', 'Moet koud bewaard worden en geeft vrij vaak korte klachten. Voorbeelden: de vaccins tegen COVID-19 van Pfizer/BioNTech en Moderna.', 'Het antigeen komt via het cytosol op MHC I, en na afgifte of celdood ook op MHC II. Het lipidedeeltje werkt zelf als adjuvans.']
   };
-  alle('#soort button').forEach(b => b.addEventListener('click', () => {
-    S.soort = b.dataset.soort; druk(alle('#soort button'), b); const [t, v] = SPUIT[S.soort]; zeg('soort-tekst', t); $('soort-bij').textContent = v;
-    speel(900, f => { S.vol = f; Z.teken(); });
-  }));
+  alle('#soort button').forEach(b => b.addEventListener('click', () => { S.soort = b.dataset.soort; druk(alle('#soort button'), b); const [t, v, d] = SPUIT[S.soort]; zeg('soort-tekst', t); $('soort-bij').textContent = v; $('soort-diep').textContent = d; speel(900, f => { S.vol = f; Z.teken(); }); }));
 
-  /* ---- 3. hoe komt het recept in de cel? ---- */
+  /* ---- 3. de cel in ---- */
   const CELTEKST = {
-    los: ['Dat ging mis. Buiten je cellen zwemmen enzymen rond die los RNA in stukken knippen. Bovendien laat de celwand zo’n lange streng niet door.', 'fout'],
-    vet: ['Binnen. De cel hapt het bolletje op, want de wand van de cel is zelf ook van vet. Het bolletje valt open en de recepten komen vrij. Bij veel bolletjes mislukt die laatste stap, dus er gaan er heel veel in één prik.', 'ok'],
-    kern: ['Het recept blijft buiten. In de kern ligt je DNA, en vaccin-mRNA wordt daar niet binnengelaten. Het heeft er ook niets te zoeken: de keuken van de cel ligt buiten de kern.', '']
+    los: ['Enzymen buiten de cel knippen het RNA in stukken. Wat heel blijft, komt niet binnen: de streng is groot en negatief geladen, en kan niet door de vette wand van de cel.', 'fout'],
+    vet: ['De wand van de cel stulpt naar binnen en neemt het deeltje op in een blaasje, het <b>endosoom</b>. Daar moet het RNA nog uit. Bij een vergelijkbaar deeltje lukte dat maar 1 tot 2%.', 'ok'],
+    kern: ['Het blijft buiten de kern. Om naar binnen te gaan is een signaal nodig dat dit molecuul niet heeft. Het hoeft er ook niet heen, want de ribosomen zitten buiten de kern.', '']
   };
-  let binnen = false;
   alle('#cel-proef button').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.cel; S.cel = k; druk(alle('#cel-proef button'), b); zeg('cel-tekst', k === 'kern' ? 'Eén recept gaat op weg naar de kern…' : 'Daar gaat het…');
-    speel(k === 'kern' ? 2200 : 3400, f => { S.vlucht = f; Z.teken(); }, () => { zeg('cel-tekst', ...CELTEKST[k]); if (k === 'vet') { binnen = true; $('naar-kern').disabled = false; } });
+    const k = b.dataset.cel; S.cel = k; druk(alle('#cel-proef button'), b); zeg('cel-tekst', 'Bekijk de tekening.');
+    speel(k === 'kern' ? 2200 : 3400, f => { S.vlucht = f; Z.teken(); }, () => { zeg('cel-tekst', ...CELTEKST[k]); if (k === 'vet') $('naar-kern').disabled = false; });
   }));
 
-  /* ---- 4. het bolletje ---- */
+  /* ---- 4. het lipidenanodeeltje ---- */
   const DEELTEKST = [
-    'De paarse slingers zijn het mRNA. In een bolletje passen er maar een paar.',
-    'Dit vet is de slimste van het stel. In de fabriek plakt het aan het mRNA. In de cel verandert zijn lading, en dan helpt het om de deur naar buiten open te zetten.',
-    'Hetzelfde soort vet als in de wand van je eigen cellen. Het geeft het bolletje een buitenkant.',
-    'Cholesterol, dat je lichaam zelf ook maakt. Het vult de gaatjes in de wand, zodat het bolletje heel blijft.',
-    'Lange haartjes die voorkomen dat bolletjes aan elkaar klonteren. Daardoor blijven ze klein genoeg.'
+    'De bouwinstructie: één streng van 4.284 letters, sterk negatief geladen.',
+    'Het vet dat van lading wisselt, bij dit vaccin <b>ALC-0315</b>. Positief houdt het RNA vast, neutraal valt het in het bloed niet op. Het is bijna de helft van alle vetmoleculen.',
+    '<b>DSPC</b>, familie van de vetten in de wand van een cel. Het vormt mee de buitenlaag en houdt het deeltje stabiel.',
+    '<b>Cholesterol</b> vult de gaten tussen de andere vetten en regelt hoe stijf het deeltje is.',
+    '<b>PEG</b>, een laagje haartjes dat voorkomt dat deeltjes aan elkaar plakken. Het wordt genoemd als mogelijke oorzaak van sommige allergische reacties. Bewezen is dat niet.'
   ];
   $('delen').innerHTML = P.DELEN.map(([, naam], i) => `<button type="button" data-cijfer="${i + 1}"><b>${i + 1}</b>${naam}</button>`).join('');
   function deel(i) { S.deel = i; druk(alle('#delen button'), alle('#delen button')[i]); zeg('deel-tekst', DEELTEKST[i]); Z.teken(); }
   alle('#delen button').forEach((b, i) => b.addEventListener('click', () => deel(i)));
+  function zuur() {
+    const pH = Number($('ph').value), pK = Number($('pka').value), f = 1 / (1 + 10 ** (pH - pK)), x = p => 40 + (p - 4) / 5 * 350, y = v => 116 - v * 104; S.proton = f;
+    $('ph-uit').textContent = 'pH ' + pH.toFixed(1).replace('.', ','); $('pka-uit').textContent = 'pKa ' + pK.toFixed(1).replace('.', ',');
+    $('zuur').innerHTML = `<rect x="${x(7.35)}" y="10" width="${x(7.45) - x(7.35)}" height="106" fill="${C.stekel}" opacity=".35"/><rect x="${x(5)}" y="10" width="${x(6.5) - x(5)}" height="106" fill="#ffe1d3"/><text x="${x(5.75)}" y="24" text-anchor="middle">endosoom</text><text x="${x(7.5)}" y="24">bloed</text><path d="M40 116H390" stroke="${C.inkt}" stroke-opacity=".3"/>` + [4, 5, 6, 7, 8, 9].map(p => `<text x="${x(p)}" y="134" text-anchor="middle">${p}</text>`).join('') + lijn(Array.from({ length: 51 }, (_, i) => { const p = 4 + i / 10; return [x(p), y(1 / (1 + 10 ** (p - pK)))]; }), '#e8590c') + `<circle cx="${x(pH)}" cy="${y(f)}" r="8" fill="#ffe04d" stroke="${C.inkt}" stroke-width="3"/>`;
+    const bloed = 1 / (1 + 10 ** (7.4 - pK)), endo = 1 / (1 + 10 ** (5.5 - pK));
+    zeg('zuur-tekst', `Geladen: <b>${pct(f, f < .1 ? 1 : 0)}</b> bij deze pH. Met deze pKa is ${pct(bloed, bloed < .1 ? 1 : 0)} geladen in bloed en ${pct(endo)} in een laat endosoom. ${bloed > .3 ? 'Te veel lading in het bloed: het deeltje kleeft aan eiwitten en celmembranen.' : endo < .5 ? 'Te weinig lading in het endosoom: het RNA blijft opgesloten.' : 'Dat is de schakelaar die je zoekt.'}`, bloed > .3 || endo < .5 ? 'fout' : 'ok'); Z.teken();
+  }
+  ['ph', 'pka'].forEach(i => $(i).addEventListener('input', zuur));
 
-  /* ---- 5. letters lezen ---- */
+  /* ---- 5. translatie ---- */
   const CODE = { UUU: 'F', UUC: 'F', UUA: 'L', UUG: 'L', CUU: 'L', CUC: 'L', CUA: 'L', CUG: 'L', AUU: 'I', AUC: 'I', AUA: 'I', AUG: 'M', GUU: 'V', GUC: 'V', GUA: 'V', GUG: 'V', UCU: 'S', UCC: 'S', UCA: 'S', UCG: 'S', AGU: 'S', AGC: 'S', CCU: 'P', CCC: 'P', CCA: 'P', CCG: 'P', ACU: 'T', ACC: 'T', ACA: 'T', ACG: 'T', GCU: 'A', GCC: 'A', GCA: 'A', GCG: 'A', UAU: 'Y', UAC: 'Y', CAU: 'H', CAC: 'H', CAA: 'Q', CAG: 'Q', AAU: 'N', AAC: 'N', AAA: 'K', AAG: 'K', GAU: 'D', GAC: 'D', GAA: 'E', GAG: 'E', UGU: 'C', UGC: 'C', UGG: 'W', CGU: 'R', CGC: 'R', CGA: 'R', CGG: 'R', AGA: 'R', AGG: 'R', GGU: 'G', GGC: 'G', GGA: 'G', GGG: 'G', UAA: '*', UAG: '*', UGA: '*' };
-  const NAAM = { F: ['Fen', 'fenylalanine'], L: ['Leu', 'leucine'], I: ['Ile', 'isoleucine'], M: ['Met', 'methionine'], V: ['Val', 'valine'], S: ['Ser', 'serine'], P: ['Pro', 'proline'], T: ['Thr', 'threonine'], A: ['Ala', 'alanine'], Y: ['Tyr', 'tyrosine'], H: ['His', 'histidine'], Q: ['Gln', 'glutamine'], N: ['Asn', 'asparagine'], K: ['Lys', 'lysine'], D: ['Asp', 'asparaginezuur'], E: ['Glu', 'glutaminezuur'], C: ['Cys', 'cysteïne'], W: ['Trp', 'tryptofaan'], R: ['Arg', 'arginine'], G: ['Gly', 'glycine'] };
-  const ECHT = 'AUGUUCGUGUUCCUGGUGCUGCUGCCUCUGGUGUCC'.split(''), SOORTEN = Object.keys(NAAM);
+  const NAAM = { F: ['Phe', 'fenylalanine'], L: ['Leu', 'leucine'], I: ['Ile', 'isoleucine'], M: ['Met', 'methionine'], V: ['Val', 'valine'], S: ['Ser', 'serine'], P: ['Pro', 'proline'], T: ['Thr', 'threonine'], A: ['Ala', 'alanine'], Y: ['Tyr', 'tyrosine'], H: ['His', 'histidine'], Q: ['Gln', 'glutamine'], N: ['Asn', 'asparagine'], K: ['Lys', 'lysine'], D: ['Asp', 'asparaginezuur'], E: ['Glu', 'glutaminezuur'], C: ['Cys', 'cysteïne'], W: ['Trp', 'tryptofaan'], R: ['Arg', 'arginine'], G: ['Gly', 'glycine'] };
+  const ECHT = 'AUGUUCGUGUUCCUGGUGCUGCUGCCUCUGGUGUCC'.split(''), SOORTEN = Object.keys(NAAM), SYN = b => Object.values(CODE).filter(v => v === b).length;
   const woord = (rna, i) => rna.slice(i * 3, i * 3 + 3).join(''), steen = b => ({ b, kort: NAAM[b][0], k: P.BOUW[SOORTEN.indexOf(b) % P.BOUW.length] });
-  function opnieuw() { S.rna = [...ECHT]; S.echt = ECHT; begin(); zeg('lees-tekst', 'Boven het ribosoom is nog niets te zien. Laat het de eerste drie letters lezen.'); }
+  function opnieuw() { S.rna = [...ECHT]; S.echt = ECHT; begin(); zeg('lees-tekst', 'Het ribosoom staat bij AUG. Dat betekent: begin hier.'); }
   function begin() { S.lees = 0; S.keten = []; S.klaar = false; }
   function leesStap(stil) {
     if (S.klaar) return false;
     const w = woord(S.rna, S.lees), b = CODE[w];
-    if (b === '*') { S.klaar = true; zeg('lees-tekst', `${w} betekent stop. Het ribosoom laat los, en het eiwit is ${S.keten.length === 1 ? 'maar één bouwsteen' : `maar ${S.keten.length} bouwstenen`} lang. Daar heeft je afweer niets aan.`, 'fout'); return false; }
+    if (b === '*') { S.klaar = true; zeg('lees-tekst', `${w} betekent stop. Het eiwit is na ${S.keten.length} ${S.keten.length === 1 ? 'bouwsteen' : 'bouwstenen'} afgekapt en onbruikbaar.`, 'fout'); return false; }
     S.keten.push(steen(b)); S.lees++;
     if (S.lees === ECHT.length / 3) {
-      S.klaar = true;
-      const fout = S.keten.filter((k, i) => k.b !== CODE[woord(ECHT, i)]).length, anders = S.rna.some((l, i) => l !== ECHT[i]);
-      zeg('lees-tekst', fout ? `Klaar, maar ${fout === 1 ? 'er zit één verkeerde bouwsteen' : `er zitten ${fout} verkeerde bouwstenen`} in. Soms maakt dat weinig uit, soms klapt het eiwit in een andere vorm.` : anders ? 'Klaar, en goed! Je hebt letters veranderd, maar de bouwstenen zijn hetzelfde. Voor veel bouwstenen zijn er meerdere woorden.' : 'Dit zijn de eerste twaalf bouwstenen van de stekel. Er volgen er nog 1261.', fout ? 'fout' : 'ok');
-    } else if (!stil) zeg('lees-tekst', `${w} betekent ${NAAM[b][1]}. Die bouwsteen gaat aan de ketting.`);
+      S.klaar = true; const fout = S.keten.filter((k, i) => k.b !== CODE[woord(ECHT, i)]).length, anders = S.rna.some((l, i) => l !== ECHT[i]);
+      zeg('lees-tekst', fout ? `${fout === 1 ? 'Eén bouwsteen is' : fout + ' bouwstenen zijn'} anders dan in het vaccin. Of het eiwit dan nog werkt, hangt af van de plek.` : anders ? 'De letters zijn anders, het eiwit is gelijk. Dat kan, omdat er meer drietallen zijn dan bouwstenen. Ontwerpers gebruiken die vrijheid om de streng stabieler en beter leesbaar te maken.' : 'Foutloos. Dit begin is een adreslabel: het stuurt het eiwit naar de goede plek in de cel en wordt er later afgeknipt.', fout ? 'fout' : 'ok');
+    } else if (!stil) zeg('lees-tekst', `${w} staat voor de bouwsteen ${NAAM[b][1]}. ${SYN(b) === 1 ? 'Dit is het enige drietal daarvoor.' : `Daarvoor bestaan ${SYN(b)} drietallen.`}`);
     return !S.klaar;
   }
-  let lezer = 0;
-  const stopLezer = () => clearTimeout(lezer);
+  let lezer = 0; const stopLezer = () => clearTimeout(lezer);
   $('lees').addEventListener('click', () => { stopLezer(); if (S.klaar) begin(); leesStap(); Z.teken(); });
-  $('lees-alles').addEventListener('click', () => { stopLezer(); if (S.klaar) begin(); zeg('lees-tekst', 'Het ribosoom leest…'); const door = () => { const meer = leesStap(true); Z.teken(); if (meer) lezer = setTimeout(door, Z.rustig() ? 0 : 420); }; door(); });
+  $('lees-alles').addEventListener('click', () => { stopLezer(); if (S.klaar) begin(); const door = () => { const meer = leesStap(true); Z.teken(); if (meer) lezer = setTimeout(door, Z.rustig() ? 0 : 420); }; door(); });
   $('lees-terug').addEventListener('click', () => { stopLezer(); opnieuw(); Z.teken(); });
   function wissel(i) {
     stopLezer(); S.rna[i] = { A: 'U', U: 'G', G: 'C', C: 'A' }[S.rna[i]]; const b = Math.floor(i / 3), w = woord(S.rna, b), oud = CODE[woord(ECHT, b)], nieuw = CODE[w];
     if (b < S.lees || S.klaar) begin();
-    zeg('lees-tekst', `${w} betekent ${nieuw === '*' ? 'stop' : NAAM[nieuw][1]}. ${nieuw === oud ? 'Dat is dezelfde bouwsteen als in het echte recept.' : nieuw === '*' ? 'Laat het maar eens lezen.' : `In het echte recept staat hier ${NAAM[oud][1]}.`}`, nieuw === oud ? 'ok' : 'fout'); Z.teken();
+    zeg('lees-tekst', `${w} staat voor ${nieuw === '*' ? 'stop' : NAAM[nieuw][1]}. ${nieuw === oud ? 'Dat is dezelfde bouwsteen als in het vaccin.' : `In het vaccin staat hier ${NAAM[oud][1]}.`}`, nieuw === oud ? 'ok' : 'fout'); Z.teken();
     document.querySelector(`[data-letter="${i}"]`)?.focus({ preventScroll: true });
   }
   alle('#vermomming button').forEach((b, i) => b.addEventListener('click', () => {
     S.vermomd = i === 1; druk(alle('#vermomming button'), b); Z.teken();
-    zeg('vermom-tekst', S.vermomd ? 'Het alarm slaapt. De letter U draagt een hoedje: een kleine verandering die in je eigen RNA ook voorkomt. Het ribosoom leest hem gewoon als U.' : 'Alarm! De cel denkt dat een virus zijn RNA naar binnen smokkelt. Je krijgt een ontsteking, en de cel maakt veel minder eiwit.', S.vermomd ? 'ok' : 'fout');
+    zeg('vermom-tekst', S.vermomd ? 'Het ribosoom leest de aangepaste letter gewoon als U, maar de sensor TLR7 herkent hem slecht. Er komt minder ontsteking en veel meer eiwit.' : 'De sensor TLR7 herkent het RNA als vreemd en slaat alarm. De cel remt dan haar eiwitproductie. Het vaccin schakelt zo zichzelf uit.', S.vermomd ? 'ok' : 'fout');
   }));
 
-  /* ---- 6. van recept tot stekel, in de tijd ---- */
-  const TIJD = [[0, 'net geprikt'], [0.25, '6 uur'], [1, '1 dag'], [2, '2 dagen'], [4, '4 dagen'], [7, '1 week'], [14, '2 weken'], [21, '3 weken']];
-  function tijd() {
-    const [d, naam] = TIJD[$('tijd').value]; $('tijd-uit').textContent = naam;
-    S.mrna = Math.exp(-d / 1.6); S.stekels = klem((1 - Math.exp(-d * 2.6)) * Math.exp(-Math.max(0, d - 1.5) / 6), 0, 1);
-    zeg('tijd-tekst', ['Tien recepten in de cel. Er is nog niets gekookt.', 'De ribosomen draaien. De eerste stekels steken door de wand naar buiten.', 'De cel zit vol stekels. Voor je afweer is dat niet te missen.', 'Ondertussen slijten de recepten. De cel knipt ze in stukken, net als haar eigen mRNA.', 'Bijna alle recepten zijn op. Nieuwe stekels komen er nauwelijks meer bij.', 'De recepten zijn weg. De stekels worden opgeruimd.', 'Er zijn nog maar weinig stekels over.', 'Recept en stekels zijn zo goed als verdwenen. Wat blijft, zit ergens anders: in je lymfeklieren.'][$('tijd').value], $('tijd').value > 6 ? 'ok' : ''); Z.teken();
+  /* ---- 6. kinetiek van mRNA en eiwit: dm = -Lm, dE = km - GE ---- */
+  function kinetiek() {
+    const hm = Number($('hm').value) / 24, he = Number($('he').value) / 24, L = Math.LN2 / hm, G = Math.LN2 / he * (Math.abs(he - hm) < 1e-6 ? 1.001 : 1), E = t => (Math.exp(-L * t) - Math.exp(-G * t)) / (G - L), top = Math.log(L / G) / (L - G), d = Number($('tijd').value), x = t => 14 + t / 21 * 376, y = v => 116 - v * 104, r = Array.from({ length: 169 }, (_, i) => i / 8);
+    S.mrna = Math.exp(-L * d); S.stekels = klem(E(d) / E(top)); const u = v => v < 48 ? v + ' uur' : getal(v / 24, 1) + ' dagen';
+    $('hm-uit').textContent = u(+$('hm').value); $('he-uit').textContent = u(+$('he').value); $('tijd-uit').textContent = d < 1 ? `${getal(d * 24)} uur` : `dag ${getal(d, 1)}`;
+    $('kin').innerHTML = `<path d="M14 116H390" stroke="${C.inkt}" stroke-opacity=".3"/>` + [0, 7, 14, 21].map(t => `<text x="${x(t)}" y="134" text-anchor="${t ? t === 21 ? 'end' : 'middle' : 'start'}">dag ${t}</text>`).join('') + lijn(r.map(t => [x(t), y(Math.exp(-L * t))]), C.recept, 1) + lijn(r.map(t => [x(t), y(E(t) / E(top))]), C.stekel) + `<path d="M${x(d)} 8V116" stroke="${C.inkt}" stroke-width="2"/>`;
+    zeg('tijd-tekst', `Er is nog ${pct(S.mrna, S.mrna < .01 ? 2 : 0)} van het mRNA. De hoeveelheid eiwit is ${pct(S.stekels, S.stekels < .01 ? 2 : 0)} van de piek, en die ligt na ${top < 2 ? getal(top * 24) + ' uur' : getal(top, 1) + ' dagen'}.`); $('tijd-diep').textContent = `Op de lange duur bepaalt ${hm > he ? 'het mRNA' : 'het eiwit'} het tempo van de afname, want dat heeft hier de langste halfwaardetijd.`; Z.teken();
   }
-  $('tijd').addEventListener('input', tijd);
+  ['hm', 'he', 'tijd'].forEach(i => $(i).addEventListener('input', kinetiek));
 
-  /* ---- 7. de cel die past ---- */
-  function kiesCel(i) {
-    if (S.klier !== 'zoek') return;
-    if (i !== P.RAAK) { if (!S.mis.includes(i)) S.mis.push(i); zeg('klier-tekst', S.mis.length < 3 ? 'Past niet. Kijk naar het witte bakje boven op de cel.' : `Past ook niet. Dat waren er al ${S.mis.length}. Zoek een bakje met een punt naar beneden, aan beide kanten even schuin.`, 'fout'); Z.teken(); document.querySelector(`[data-cel="${i}"]`)?.focus({ preventScroll: true }); return; }
-    S.klier = 'deel'; S.aantal = 1; S.af = false; $('deel-knop').hidden = false; $('zoek-knop').hidden = true;
-    zeg('klier-tekst', `Raak!${S.mis.length ? '' : ' In één keer.'} Deze cel had dit bakje al, nog voor de stekel er was. Nu hij past, mag hij zich delen.`, 'ok'); Z.teken(); $('deel-knop').focus({ preventScroll: true });
+  /* ---- 7. affiniteitsrijping ----
+     200 B-cellen, elk met log10(KD in nM). Per ronde: deling, mutatie (kwart dodelijk, meestal slechter), dan selectie op bezetting van de receptor. */
+  const NC = 200, norm = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random()); let pop = [], ronde = 0, spoor = [];
+  const mediaan = l => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)], KD = k => { const n = 10 ** k; return n >= 1000 ? `${getal(n / 1000, n < 1e4 ? 1 : 0)} µM` : `${getal(n, n < 10 ? 1 : 0)} nM`; };
+  const AG = () => 10 ** (Number($('ag').value) / 4), bezet = k => { const a = AG(); return a / (a + 10 ** k); };
+  function gcNieuw() { pop = Array.from({ length: NC }, () => 3.8 + Math.random() * 1.07); ronde = 0; spoor = [mediaan(pop)]; gcToon(); }
+  function gcRonde() {
+    if (!pop.length) return; const dochters = [];
+    pop.forEach(k => { for (let i = 0; i < 2; i++) { if (Math.random() < .5) { if (Math.random() < .25) continue; dochters.push(Math.max(-1, k + .12 + .42 * norm())); } else dochters.push(k); } });
+    const hulp = dochters.reduce((s, k) => s + bezet(k), 0) / dochters.length;
+    if (hulp < .002) { pop = []; ronde++; spoor.push(null); return; }
+    pop = dochters.map(k => [Math.random() ** (1 / bezet(k) ** 1.5), k]).sort((a, b) => b[0] - a[0]).slice(0, NC).map(p => p[1]); ronde++; spoor.push(mediaan(pop));
   }
-  $('deel-knop').addEventListener('click', () => {
-    S.aantal *= 2; if (S.aantal >= 32) { S.aantal = 33; S.af = true; $('deel-knop').hidden = true; $('klier-weer').hidden = false; $('variant-blok').hidden = false; }
-    zeg('klier-tekst', S.af ? 'De meeste worden fabriekjes die antistoffen maken, de losse groenblauwe Y’s. De gele cellen met een ster doen nu niets. Zij onthouden de vorm, soms jarenlang.' : `${S.aantal} dezelfde cellen. En weer verder.`, S.af ? 'ok' : ''); Z.teken();
-  });
-  $('zoek-knop').addEventListener('click', () => kiesCel(P.RAAK));
-  $('klier-weer').addEventListener('click', () => { S.klier = 'zoek'; S.mis = []; $('klier-weer').hidden = true; $('zoek-knop').hidden = false; $('deel-knop').hidden = true; zeg('klier-tekst', 'Welke cel past op de stekel?'); Z.teken(); });
-  function variant() {
-    const v = Number($('variant').value), b = 20 - v * 2.2, past = v < 3 ? 'ok' : v < 7 ? '' : 'fout';
-    $('pas').innerHTML = `<path d="M10 92V60H56L80 100L104 60H150V92Q150 132 118 132H42Q10 132 10 92Z" fill="${C.anti}" stroke="${C.antiD}" stroke-width="5" stroke-linejoin="round"/><path d="M56 ${4}H104V${54 - v * 1.5}L${80 + b * 0.5 + v * 1.2} ${94 - v * 3.4}L${80 - v * 1.6 - b * 0.2} ${94 - v * 2}L56 ${54 - v * 2.6}Z" transform="translate(0 ${-v * 0.8})" fill="${C.stekel}" stroke="${C.stekelD}" stroke-width="5" stroke-linejoin="round"/>`;
-    $('variant-uit').textContent = v < 1 ? 'geen' : v < 4 ? 'een beetje' : v < 7 ? 'flink' : 'heel veel';
-    zeg('variant-tekst', v < 3 ? 'De antistof sluit goed aan.' : v < 7 ? 'Er komt ruimte tussen. De antistof houdt minder goed vast, dus je kunt weer ziek worden. Vaak wel minder ernstig, want je afweer herkent nog genoeg.' : 'De antistof glijdt eraf. Tijd voor een nieuw recept.', past);
+  function gcToon() {
+    S.gc = Array.from({ length: pop.length ? 33 : 0 }, (_, i) => pop[Math.floor(i * pop.length / 33)]); const stand = Number($('ag').value); $('ag-uit').textContent = stand < 7 ? 'heel weinig' : stand < 11 ? 'weinig' : stand < 17 ? 'gemiddeld' : 'veel';
+    const x = k => 20 + (5.5 - k) / 6.5 * 360, bak = Array(26).fill(0); pop.forEach(k => { bak[klem(Math.floor((5.5 - k) / .25), 0, 25)]++; }); const top = Math.max(20, ...bak);
+    $('gc').innerHTML = bak.map((n, i) => `<rect x="${x(5.5 - i * .25)}" y="${112 - n / top * 92}" width="13" height="${n / top * 92}" fill="${P.tint(5.4 - i * .25)}" stroke="${n ? C.antiD : 'none'}" stroke-width="1"/>`).join('') + lijn(Array.from({ length: 53 }, (_, i) => { const k = 5.5 - i / 8; return [x(k), 112 - bezet(k) * 92]; }), C.stekel, 1) + `<path d="M20 112H380" stroke="${C.inkt}" stroke-opacity=".4"/>` + [[20, 'start', 'past slecht'], [380, 'end', 'past goed']].map(([q, a, t]) => `<text x="${q}" y="130" text-anchor="${a}">${t}</text>`).join('');
+    const nu = spoor.at(-1), f = 10 ** (spoor[0] - (nu ?? 0));
+    zeg('gc-tekst', nu === null ? 'Uitgestorven. Met zo weinig antigeen kreeg geen enkele cel genoeg hulp. Begin opnieuw met meer.' : ronde ? f > 1.3 ? `Ronde ${ronde}: de middelste cel bindt nu <b>${getal(Number(f.toPrecision(2)))} keer sterker</b> dan bij het begin.` : `Ronde ${ronde}: nauwelijks beter dan bij het begin. Als iedereen hulp krijgt, is er geen selectie.` : 'Dit is het begin: geen enkele cel past goed.', nu === null ? 'fout' : f > 10 ? 'ok' : '');
+    $('gc-maat').innerHTML = `Antigeen: ${KD(Math.log10(AG()))}. ${nu === null ? '' : `Mediane K<sub>D</sub> van de cellen in de grafiek: <b>${KD(nu)}</b>. De horizontale as loopt van ongeveer 300 µM links tot 0,1 nM rechts. De stippellijn is θ.`}`; Z.teken();
   }
-  $('variant').addEventListener('input', variant);
+  $('gc-1').addEventListener('click', () => { gcRonde(); gcToon(); }); $('gc-5').addEventListener('click', () => { for (let i = 0; i < 5; i++) gcRonde(); gcToon(); }); $('gc-0').addEventListener('click', gcNieuw); $('ag').addEventListener('input', gcToon);
 
-  /* ---- 8. bijwerkingen: een veld van 10.000 mensen ---- */
+  /* ---- 8. werkzaamheid: beta-binomiaal, zoals in de proef (prior beta(0,700102; 1)) ---- */
+  const T1 = 2.214, T0 = 2.222;
+  function werkzaam() {
+    const v = Number($('vz').value), n = Number($('pz').value), a = .700102 + v, b = 1 + n, M = 8000; $('vz-uit').textContent = v; $('pz-uit').textContent = n;
+    let lg = [], top = -Infinity; for (let i = 1; i < M; i++) { const t = i / M, l = (a - 1) * Math.log(t) + (b - 1) * Math.log(1 - t); lg.push([t, l]); top = Math.max(top, l); }
+    const w = lg.map(([t, l]) => [1 - t / (1 - t) * T0 / T1, Math.exp(l - top)]), som = w.reduce((s, p) => s + p[1], 0); let c = 0, laag = null, hoog = null;
+    for (const [ve, g] of w) { c += g / som; if (hoog === null && c >= .025) hoog = ve; if (laag === null && c >= .975) laag = ve; }
+    const ve = 1 - (v / T1) / (n / T0), ar0 = n / 17511, ar1 = v / 17411, x = q => 20 + (klem(q, -.5, 1) + .5) / 1.5 * 360;
+    $('ve-uit').innerHTML = `Werkzaamheid: ${pct(ve, 1)} <span class="bij">(marge ${pct(laag, 1)} tot ${pct(hoog, 1)})</span>`.replace(/-(\d)/g, (m, d, i, s) => s[i - 1] === '9' || s[i - 1] === '%' ? m : '−' + d);
+    $('ve-lat').innerHTML = `<path d="M20 34H380" stroke="${C.inkt}" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/><path d="M${x(laag)} 34H${x(hoog)}" stroke="${C.anti}" stroke-width="12" stroke-linecap="round"/><circle cx="${x(ve)}" cy="34" r="8" fill="#ffe04d" stroke="${C.inkt}" stroke-width="3"/>` + [-.5, 0, .5, 1].map(q => `<text x="${x(q)}" y="66" text-anchor="middle">${q < 0 ? '−50%' : q * 100 + '%'}</text>`).join('') + `<path d="M${x(0)} 18V50" stroke="${C.inkt}" stroke-width="2" stroke-dasharray="3 4"/>`;
+    const ard = ar0 - ar1;
+    zeg('ve-tekst', laag <= 0 ? 'De marge loopt tot onder 0%. Met zo weinig gevallen kan het verschil toeval zijn. Je weet dan niet of het vaccin iets doet.' : laag > .8 ? 'De hele marge ligt ver boven 0%. Toeval is hier geen redelijke verklaring.' : 'De hele marge ligt boven 0%, maar hoe goed het vaccin precies werkt, is nog onzeker.', laag > 0 ? 'ok' : 'fout');
+    $('ve-abs').innerHTML = ard > 0 ? `Absoluut verschil: ${pct(ar0, 2)} − ${pct(ar1, 2)} = ${getal(ard * 100, 2)} procentpunt. In deze periode waren er dus ongeveer <b>${getal(Math.round(1 / ard))}</b> vaccinaties nodig om één ziektegeval te voorkomen.` : 'In de vaccingroep waren niet minder zieken dan in de placebogroep.';
+  }
+  ['vz', 'pz'].forEach(i => $(i).addEventListener('input', werkzaam)); $('ve-echt').addEventListener('click', () => { $('vz').value = 8; $('pz').value = 162; werkzaam(); }); $('ve-klein').addEventListener('click', () => { $('vz').value = 2; $('pz').value = 6; werkzaam(); });
+
+  /* ---- 9. bijwerkingen ---- */
   const KLACHT = {
-    moe: { n: 5900, nep: 2300, tekst: '5.900 van de 10.000 voelden zich moe. Maar van de mensen met een nepprik was dat ook 2.300. Een deel van de moeheid komt dus niet door het vaccin.' },
-    koorts: { n: 1600, tekst: '1.600 van de 10.000 kregen koorts, 38 graden of meer. Koorts is je afweer die hard werkt. Na een paar dagen is het meestal over.' },
-    allergie: { n: 0, tekst: 'Een heftige allergische reactie komt bij ongeveer 5 op de miljoen prikken voor. In dit veld zie je dus niets. Je hebt 20 van zulke velden nodig voor één stip. Het gebeurt bijna altijd binnen een half uur en is goed te behandelen. Daarom blijf je een kwartier zitten.' },
-    hart: { n: 0, tekst: 'Een ontsteking van de hartspier treft vooral jonge mannen. Bij mannen van 16 tot 24 waren het na de tweede prik van Pfizer 0,57 extra gevallen per 10.000, en bij Moderna 1,9. Dat is één stip op twee velden, of twee stippen op één veld.', }
+    moe: { n: 5900, nep: 2300, tekst: '59% was moe na het vaccin, maar ook 23% na de nepprik. Alleen het verschil, 36 van de 100 mensen, komt door het vaccin.', diep: 'Klachten na placebo komen deels door verwachting, het nocebo-effect, en deels door iets anders dat toevallig in die week viel.' },
+    koorts: { n: 1600, tekst: '16% kreeg 38 °C of hoger. Koorts laat zien dat de afweer reageert, maar zegt weinig over de bescherming. Wie geen koorts krijgt, is niet slechter beschermd.', diep: 'Signaaleiwitten zoals interleukine-6 verhogen in de hypothalamus de ingestelde lichaamstemperatuur.' },
+    allergie: { n: 0, tekst: 'Ongeveer 5 per miljoen prikken. In dit veld hoort dus meestal geen enkele stip. Een proef met tienduizenden mensen is te klein om zoiets te vinden. Daarom gaat het tellen na de toelating door.', diep: 'Anafylaxie: 5 per miljoen doses, dat is 0,05 per 10.000. De bewaking gebeurt met meldsystemen en registers.' },
+    hart: { n: 0, tekst: 'Ongeveer 0,3 tot 2 extra gevallen per 10.000 jonge mannen, vooral na de tweede prik. Bij Moderna vaker dan bij Pfizer.', diep: 'Een Noordse registerstudie vond bij mannen van 16 tot 24 binnen 28 dagen 0,57 extra gevallen per 10.000 na Pfizer en 1,9 na Moderna. Een Franse studie vond bij 12 tot 29 jaar binnen 7 dagen 0,26 en 1,3. De leeftijd en het tijdvenster verschillen, dus de getallen ook.' }
   };
   let nep = false;
   function klacht(k = S.klacht) {
     S.klacht = k; druk(alle('#klacht button'), document.querySelector(`#klacht [data-klacht=${k}]`)); const d = KLACHT[k], c = $('veld').getContext('2d'), n = nep && d.nep ? d.nep : d.n;
     c.fillStyle = '#fff'; c.fillRect(0, 0, 600, 600);
     for (let i = 0; i < 10000; i++) { c.fillStyle = i < n ? (nep ? C.inkt : C.stekel) : '#f3d3c4'; c.beginPath(); c.arc(3 + (i % 100) * 6, 3 + Math.floor(i / 100) * 6, i < n ? 2.7 : 2, 0, 7); c.fill(); }
-    $('nep').hidden = !d.nep; $('nep').setAttribute('aria-pressed', nep); $('veld-uit').textContent = n ? `${getal(n)} van de 10.000 ${nep && d.nep ? 'na een nepprik' : 'na het vaccin'}` : k === 'hart' ? 'Minder dan 1 van de 10.000 na Pfizer' : 'Veel minder dan 1 van de 10.000'; zeg('klacht-tekst', d.tekst); Z.teken();
+    $('nep').hidden = !d.nep; $('nep').setAttribute('aria-pressed', nep); $('veld-uit').textContent = n ? `${getal(n)} per 10.000 ${nep && d.nep ? 'met nepprik' : 'met vaccin'}` : k === 'hart' ? '0,3 tot 2 per 10.000 jonge mannen' : '0,05 per 10.000'; zeg('klacht-tekst', d.tekst); $('klacht-diep').textContent = d.diep; Z.teken();
   }
-  alle('#klacht button').forEach(b => b.addEventListener('click', () => { nep = false; klacht(b.dataset.klacht); }));
-  $('nep').addEventListener('click', () => { nep = !nep; klacht(); });
+  alle('#klacht button').forEach(b => b.addEventListener('click', () => { nep = false; klacht(b.dataset.klacht); })); $('nep').addEventListener('click', () => { nep = !nep; klacht(); });
 
-  /* ---- 9. het dorp ----
-     Elke zieke komt vijftien mensen tegen (de richtlijn noemt 12 tot 18). Wie twee keer geprikt is, is voor 99% beschermd. */
-  const AANTAL = 400; let ronde = 0, vorige = [];
-  const hussel = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
-  const RIJ = hussel(Array.from({ length: AANTAL }, (_, i) => i));
+  /* ---- 10. de bevolking: 400 mensen die elkaar willekeurig tegenkomen ---- */
+  const AANTAL = 400; let klok = 0, vorige = [];
+  const hussel = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }, RIJ = hussel(Array.from({ length: AANTAL }, (_, i) => i));
+  const stand = () => ({ R: Number($('r0').value), E: Number($('ve').value) / 100, v: Number($('graad').value) / 100 });
+  const eind = (R, s0) => { let z = s0; for (let i = 0; i < 400; i++) z = s0 * (1 - Math.exp(-R * z)); return z; };
   function dorp() {
-    clearTimeout(ronde); const p = Number($('graad').value); $('graad-uit').textContent = p + '%';
-    S.dorp = Array(AANTAL).fill('vrij'); RIJ.slice(0, Math.round(p / 100 * AANTAL)).forEach(i => { S.dorp[i] = 'prik'; }); Z.teken();
+    clearTimeout(klok); const { R, E, v } = stand(), pc = (1 - 1 / R) / E, Re = R * (1 - E * v); $('graad-uit').textContent = pct(v); $('r0-uit').textContent = getal(R, 1); $('ve2-uit').textContent = pct(E);
+    S.dorp = Array(AANTAL).fill('vrij'); RIJ.slice(0, Math.round(v * AANTAL)).forEach(i => { S.dorp[i] = 'prik'; }); Z.teken();
+    $('drempel').innerHTML = pc > 1 ? 'Drempel: onhaalbaar, zelfs bij 100%' : `Drempel: ${pct(pc, 1)}`;
+    $('re-uit').innerHTML = `R<sub>e</sub> = ${getal(R, 1)} × (1 − ${getal(E, 2)} × ${getal(v, 2)}) = <b>${getal(Re, 2)}</b>`;
+    $('drempel').dataset.z = eind(R, 1 - E * v);
   }
-  $('graad').addEventListener('input', () => { dorp(); zeg('dorp-tekst', `${Math.round((100 - $('graad').value) / 100 * AANTAL)} van de 400 mensen zijn niet geprikt.`); });
-  alle('[data-graad]').forEach(b => b.addEventListener('click', () => { $('graad').value = b.dataset.graad; $('graad').dispatchEvent(new Event('input')); }));
+  ['graad', 'r0', 've'].forEach(i => $(i).addEventListener('input', () => { alle('[data-ziekte]').forEach(b => b.setAttribute('aria-pressed', false)); vorige = []; $('dorp-lijst').innerHTML = ''; dorp(); zeg('dorp-tekst', 'Laat één besmetting binnen en kijk wat er gebeurt.'); }));
+  alle('[data-ziekte]').forEach(b => b.addEventListener('click', () => { const [r, e, g] = b.dataset.ziekte.split(','); $('r0').value = r; $('ve').value = e; $('graad').value = g; $('r0').dispatchEvent(new Event('input')); druk(alle('[data-ziekte]'), b); }));
   $('uitbraak').addEventListener('click', () => {
-    dorp(); const p = Number($('graad').value), kwetsbaar = S.dorp.map(s => s === 'vrij' || Math.random() < 0.01), eerste = RIJ[AANTAL - 1]; let ziek = [eerste], totaal = 1, rondes = 0; kwetsbaar[eerste] = false; S.dorp[eerste] = 'ziek'; Z.teken();
-    zeg('dorp-tekst', 'Eén kind met mazelen gaat naar school…');
+    dorp(); const { R, E, v } = stand(), vat = S.dorp.map(s => s === 'vrij' || Math.random() > E), eerste = RIJ[AANTAL - 1]; let ziek = [eerste], totaal = 1, g = 0; vat[eerste] = false; S.dorp[eerste] = 'ziek'; Z.teken(); zeg('dorp-tekst', 'Eén besmetting.');
     const stap = () => {
-      const nieuw = []; ziek.forEach(i => { S.dorp[i] = 'beter'; for (let k = 0; k < 15; k++) { const j = Math.floor(Math.random() * AANTAL); if (kwetsbaar[j]) { kwetsbaar[j] = false; S.dorp[j] = 'ziek'; nieuw.push(j); } } });
-      ziek = nieuw; totaal += nieuw.length; rondes++; Z.teken();
-      if (ziek.length) { zeg('dorp-tekst', `Ronde ${rondes}: ${totaal} zieken tot nu toe.`); ronde = setTimeout(stap, 750); return; }
-      vorige.push([p, totaal]); vorige = vorige.slice(-5);
-      zeg('dorp-tekst', totaal === 1 ? 'Het bleef bij één zieke. Iedereen die het kind tegenkwam, was beschermd.' : totaal < 12 ? `Het doofde uit. ${totaal} mensen werden ziek.` : `${totaal} mensen werden ziek. Bijna iedereen die niet geprikt was, kreeg het.`, totaal < 12 ? 'ok' : 'fout');
-      $('dorp-lijst').innerHTML = vorige.map(([a, b]) => `<li>${a}% geprikt: <b>${b} ziek</b></li>`).join('');
+      const nieuw = []; ziek.forEach(i => { S.dorp[i] = 'beter'; const n = Math.floor(R) + (Math.random() < R % 1 ? 1 : 0); for (let k = 0; k < n; k++) { const j = Math.floor(Math.random() * AANTAL); if (vat[j]) { vat[j] = false; S.dorp[j] = 'ziek'; nieuw.push(j); } } });
+      ziek = nieuw; totaal += nieuw.length; g++; Z.teken();
+      if (ziek.length) { zeg('dorp-tekst', `Ronde ${g}: ${totaal} besmettingen.`); klok = setTimeout(stap, 650); return; }
+      vorige.push(totaal); vorige = vorige.slice(-8); const z = eind(R, 1 - E * v) * AANTAL;
+      zeg('dorp-tekst', `${totaal} ${totaal === 1 ? 'besmetting' : 'besmettingen'} op 400 mensen. ${z < 4 ? 'Boven de drempel loopt een uitbraak vanzelf dood.' : totaal < 12 ? 'Dit keer liep het door toeval goed af. Probeer het nog eens.' : 'Onder de drempel vindt het virus steeds nieuwe mensen.'}`, totaal < 12 ? 'ok' : 'fout');
+      $('dorp-lijst').innerHTML = `<li>Vorige uitbraken: <b>${vorige.join(', ')}</b></li>`;
     };
-    ronde = setTimeout(stap, 900);
+    klok = setTimeout(stap, 800);
   });
 
-  /* ---- 10. nog een recept ---- */
+  /* ---- 11. wat komt ---- */
   const STRAKS = {
-    griep: ['Bijna zover', 'Griep verandert elk jaar, dus fabrieken moeten maanden vooruit gokken. Een recept schrijf je sneller. In een onderzoek bij mensen van 50 en ouder kregen 27% minder mensen griep dan met een gewone griepprik. In Amerika mag de prik sinds augustus 2026. In Europa kwam er op 11 december een positief advies, maar het besluit volgt nog.', 'half'],
-    samen: ['Toegelaten in Europa', 'Twee recepten in één prik, dus één keer een zere arm. De Europese Unie liet hem in april 2026 toe voor mensen van 50 en ouder. Dat betekent nog niet dat je hem in Nederland kunt krijgen.', 'ja'],
-    kanker: ['Werkt in een grote proef, nog niet toegelaten', 'Dit is geen prik om ziekte te voorkomen, maar een behandeling. Artsen zoeken uit wat er aan jouw tumor anders is, en zetten tot 34 van die kenmerken in een recept dat alleen voor jou is. In een proef met 1.137 mensen bij wie een melanoom (huidkanker) was weggehaald, was na twee jaar 82% nog vrij van de ziekte. Met alleen de gewone medicijnen was dat 70%. Of mensen er langer door leven, is nog niet zeker.', 'nee']
+    griep: ['In Europa: positief advies, besluit volgt', 'Gewone griepvaccins worden meestal in eieren gekweekt, en de keuze voor een variant valt maanden vooruit. mRNA heeft geen eieren nodig. In een grote proef bij mensen van 50 en ouder was er 26,6% minder griep dan met een gewoon griepvaccin.', 'half'],
+    samen: ['Toegelaten in de EU sinds april 2026', 'Twee bouwinstructies in één prik, voor mensen van 50 en ouder. De toelating steunt op hoeveel antistoffen mensen maakten, niet op hoeveel er ziek werden.', 'ja'],
+    kanker: ['Grote proef gedaan, nog niet toegelaten', 'Een behandeling voor mensen bij wie een melanoom is verwijderd. Het mRNA wordt per patiënt gemaakt en leert de afweer de eigen tumor herkennen. Na twee jaar was 82% vrij van terugkeer, tegen 70% met alleen het gewone middel. Of mensen er langer door leven, is nog niet aangetoond.', 'nee']
   };
-  alle('#recept button').forEach(b => b.addEventListener('click', () => { S.recept = b.dataset.recept; druk(alle('#recept button'), b); const [s, t, k] = STRAKS[S.recept]; $('recept-stand').textContent = s; $('recept-stand').className = 'stempel ' + k; $('recept-tekst').textContent = t; Z.teken(); }));
+  alle('#recept button').forEach(b => b.addEventListener('click', () => { S.recept = b.dataset.recept; druk(alle('#recept button'), b); const [s, t, k] = STRAKS[S.recept]; $('recept-stand').textContent = s; $('recept-stand').className = 'stempel ' + k; zeg('recept-tekst', t); Z.teken(); }));
 
-  /* ---- klikken in de plaat ---- */
-  Z.svg.addEventListener('click', e => {
-    const c = e.target.closest('[data-cijfer]'), l = e.target.closest('[data-letter]'), b = e.target.closest('[data-cel]');
-    if (c) deel(c.dataset.cijfer - 1); else if (l) wissel(Number(l.dataset.letter)); else if (b) kiesCel(Number(b.dataset.cel));
-  });
-  Z.svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-letter], [data-cel]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+  Z.svg.addEventListener('click', e => { const c = e.target.closest('[data-cijfer]'), l = e.target.closest('[data-letter]'); if (c) deel(c.dataset.cijfer - 1); else if (l) wissel(Number(l.dataset.letter)); });
+  Z.svg.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-letter]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 
-  /* ---- het duikprofiel: hoe diep je zit, en klikken om ergens heen te gaan ---- */
+  /* ---- het duikprofiel ---- */
   const STUKKEN = alle('[data-plaat]'), DIEP = { land: 0, mens: 1, arm: 2, klier: 2.3, cel: 3, bolletje: 4, letters: 4.6 };
-  $('duik').innerHTML = STUKKEN.map((s, i) => `<a href="#${s.id}" style="--x:${(i + 0.5) / STUKKEN.length * 100}%;--y:${14 + DIEP[s.dataset.plaat] / 4.6 * 72}%"><span class="lees">${s.dataset.kort}</span></a>`).join('') + `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${STUKKEN.map((s, i) => `${(i + 0.5) / STUKKEN.length * 100} ${14 + DIEP[s.dataset.plaat] / 4.6 * 72}`).join('L')}" vector-effect="non-scaling-stroke"/></svg>`;
+  $('duik').innerHTML = STUKKEN.map((s, i) => `<a href="#${s.id}" title="${s.dataset.kort}" style="--x:${(i + 0.5) / STUKKEN.length * 100}%;--y:${14 + DIEP[s.dataset.plaat] / 4.6 * 72}%"><span class="lees">${s.dataset.kort}</span></a>`).join('') + `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${STUKKEN.map((s, i) => `${(i + 0.5) / STUKKEN.length * 100} ${14 + DIEP[s.dataset.plaat] / 4.6 * 72}`).join('L')}" vector-effect="non-scaling-stroke"/></svg>`;
   let hier = null;
   function kijk() {
     const smal = innerWidth <= 900, grens = smal ? $('toneel').getBoundingClientRect().bottom + (innerHeight - $('toneel').getBoundingClientRect().bottom) * 0.45 : innerHeight * 0.55;
     const s = STUKKEN.filter(e => e.getBoundingClientRect().top < grens).pop() || STUKKEN[0];
     if (s === hier) return;
-    hier = s; cancelAnimationFrame(loop); stopLezer(); clearTimeout(ronde); S.vol = 1; S.station = s.id; if (S.vlucht > 0 && S.vlucht < 1) S.vlucht = 0;
+    hier = s; cancelAnimationFrame(loop); stopLezer(); clearTimeout(klok); S.vol = 1; S.station = s.id; if (S.vlucht > 0 && S.vlucht < 1) S.vlucht = 0;
     STUKKEN.forEach((e, i) => { e.classList.toggle('hier', e === s); $('duik').children[i].toggleAttribute('aria-current', e === s); });
     $('maat').textContent = P[s.dataset.plaat].maat; $('waar').textContent = s.dataset.kort; Z.svg.setAttribute('aria-label', s.dataset.beeld);
     Z.ga(s.dataset.plaat);
   }
   const maat = () => { const b = Z.svg.getBoundingClientRect(); S.letter = Math.max(30, 15 / (Math.min(b.width, b.height) / 1080)); Z.teken(); kijk(); };
 
-  opnieuw(); S.dag = 0; S.dorp = Array(AANTAL).fill('vrij'); RIJ.slice(0, 349).forEach(i => { S.dorp[i] = 'prik'; }); [S.ziek, S.anti] = LOOP[0][0];
-  kijk(); $('dag').value = 0; dag(); tijd(); deel(0); variant(); klacht('moe'); zeg('soort-tekst', SPUIT.zwak[0]); $('soort-bij').textContent = SPUIT.zwak[1]; $('graad').value = 87; dorp(); alle('#recept button')[0].click(); maat();
+  opnieuw(); S.dorp = Array(AANTAL).fill('vrij'); pop = Array(33).fill(4); S.gc = pop;
+  kijk(); model(); deel(0); zuur(); kinetiek(); gcNieuw(); werkzaam(); klacht('moe'); zeg('soort-tekst', SPUIT.zwak[0]); $('soort-bij').textContent = SPUIT.zwak[1]; $('soort-diep').textContent = SPUIT.zwak[2]; dorp(); alle('#recept button')[0].click(); maat();
   addEventListener('scroll', kijk, { passive: true }); addEventListener('resize', maat);
 })();
