@@ -1,0 +1,72 @@
+/* Een geel schrijfblok en een blauwe balpen. Oranje telt mee, blauw telt tegen: overal op de pagina. */
+:root { --voor: #ef6a1a; --tegen: #2f5be0; }
+[hidden] { display: none !important; }
+h1, h2 { font-weight: 400; letter-spacing: 0; }
+h1 { font-size: clamp(1.75rem, 4.1vw, 3.3rem); line-height: 1.5; } h2 { font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.65; }
+.opening { margin: 18px 0 0; align-items: center; } .kop { padding-bottom: 24px; }
+
+.werkbank { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 0 56px; align-items: start; }
+.machine { position: sticky; top: 16px; margin-top: 28px; padding: 18px 20px 16px; border-radius: 18px; background: #fdfbe3; color: var(--ti); box-shadow: inset 0 0 0 2px var(--ti); user-select: none; -webkit-user-select: none; }
+.binnen { position: relative; display: grid; grid-template-columns: minmax(0, 220px) auto minmax(96px, 1fr); gap: 0 clamp(26px, 3.4vw, 50px); align-items: start; }
+#draden { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.deel { position: relative; } .wat { font-size: .9375rem; font-weight: 600; margin-bottom: 6px; }
+#blok { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff27a; box-shadow: 0 0 0 2px var(--ti); touch-action: none; cursor: crosshair; }
+.hint { position: absolute; inset: auto 0 14% 0; text-align: center; pointer-events: none; font: 400 1rem/1.6 var(--titel); }
+.cellen { display: grid; grid-template-columns: repeat(4, 40px); gap: 5px; }
+.cellen button { min-height: 0; padding: 0; width: 40px; height: 40px; border: 0; border-radius: 5px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #a9aec4; }
+.cellen canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.cellen .wakker { box-shadow: 0 0 0 2.5px var(--ti); } .cellen [aria-pressed=true] { box-shadow: 0 0 0 4px var(--fel); }
+.antwoord { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+.antwoord li { display: grid; grid-template-columns: 1.1em minmax(0, 1fr); gap: 6px; align-items: center; height: 20px; padding: 0 5px; border-radius: 5px; font-weight: 600; font-size: .9375rem; line-height: 1; }
+.antwoord i, .staven i { display: block; background: var(--ti); }
+.antwoord i { height: 9px; border-radius: 0 3px 3px 0; transform-origin: left; transform: scaleX(0); }
+.antwoord .wint { background: var(--fel); }
+.zegt { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; min-height: 48px; } .zegt p { font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+.machine button { color: var(--ti); border-color: var(--ti); }
+.loep { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 8px; font-size: .9375rem; line-height: 1.4; }
+.loep canvas { width: 92px; height: 92px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--ti); background: #fff; }
+.examen { margin-top: 14px; padding-top: 10px; border-top: 2px solid var(--ti); font-size: .9375rem; }
+.staven { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.staven div { text-align: center; font-weight: 600; line-height: 1.3; }
+.staven span { position: relative; display: block; height: 46px; border-radius: 4px; overflow: hidden; background: #e4e5d6; }
+.staven i { position: absolute; inset: 0; transform-origin: bottom; transform: scaleY(0); background: #6f7fd0; } .staven .zakt i { background: var(--voor); }
+.staven u { position: absolute; left: 0; right: 0; height: 2px; background: var(--ti); }
+
+main.verhaal > section { display: block; margin-top: 64px; padding-top: 0; border: 0; } main.verhaal > section:first-child { margin-top: 28px; }
+main.verhaal > section > * { margin-top: 14px; max-width: none; } main.verhaal > section > h2, main.verhaal > section > h2 + * { margin-top: 0; } main.verhaal > section > h2 { margin-bottom: 10px; }
+.uitkomst { padding: 12px 16px; border-radius: 10px; background: var(--papier-diep); font-weight: 600; }
+.opdracht { font-weight: 600; }
+.voor, .tegen { padding: 0 5px; border-radius: 4px; color: #1a1205; background: #ffb184; } .tegen { background: #a9bcff; }
+.knoppen, .keuzes, .cijfers { display: flex; flex-wrap: wrap; gap: 10px; }
+.keuzes { gap: 6px; } .cijfers { gap: 5px; } .cijfers button { min-width: 40px; padding: 4px; flex: 0 1 44px; }
+button { border-radius: 8px; } .hoofd { background: var(--inkt); color: var(--papier); } .hoofd:hover { background: var(--al); color: #fff; } button:disabled { opacity: .5; cursor: default; }
+.muur { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+.cel-lab { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+#raster { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; touch-action: none; cursor: crosshair; box-shadow: 0 0 0 2px var(--ti); }
+.cel-hulp .keuzes { flex-direction: column; align-items: stretch; } .cel-hulp button { display: flex; align-items: center; gap: 9px; }
+.cel-hulp i { width: 18px; height: 18px; border: 1.5px solid var(--ti); background: #fff; border-radius: 3px; } .cel-hulp .v-voor { background: var(--voor); } .cel-hulp .v-tegen { background: var(--tegen); }
+.gemiddeld { display: flex; gap: 10px; margin-top: 14px; } .gemiddeld canvas { display: block; width: 64px; height: 64px; background: #fff; border-radius: 4px; } .gemiddeld figcaption { margin-top: 4px; font-size: .8125rem; line-height: 1.3; }
+.verdeling, .lijn, .meetlint { border-radius: 10px; background: #fff; } main svg text { fill: var(--ti); font-size: 14.5px; }
+.vink { display: flex; justify-content: flex-start; align-items: center; gap: 10px; min-height: 44px; } .vink input { width: 20px; height: 20px; accent-color: var(--al); }
+.stapel { display: flex; flex-wrap: wrap; gap: 6px; } .stapel:empty { display: none; } .stapel figure { width: 44px; text-align: center; font-weight: 600; font-size: .875rem; } .stapel canvas { display: block; width: 44px; height: 44px; border-radius: 4px; background: #fff27a; image-rendering: pixelated; }
+.eerst:not(:empty) { padding: 14px 16px; margin-bottom: 14px !important; border-radius: 10px; background: var(--fel); color: var(--ti); } .eerst button { margin-top: 8px; border-color: var(--ti); }
+.foto img { border-radius: 10px; }
+footer { display: grid; }
+
+@media (max-width: 1080px) and (min-width: 861px) { .werkbank { gap: 0 32px; } .cellen { grid-template-columns: repeat(4, 30px); } .cellen button { width: 30px; height: 30px; } .binnen { gap: 0 22px; } .antwoord li { height: 16px; } .cel-lab { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 861px) and (max-height: 700px) { .loep { display: none; } }
+/* Op een telefoon blijft de machine bovenaan in beeld, klein genoeg om eronder te lezen. */
+@media (max-width: 860px) {
+  .werkbank { grid-template-columns: minmax(0, 1fr); }
+  .machine { top: 0; z-index: 2; margin: 14px calc(var(--rand) * -1) 0; padding: 8px 16px 8px; border-radius: 0; box-shadow: 0 2px 0 var(--ti), 0 -2px 0 var(--ti); }
+  .binnen { grid-template-columns: minmax(0, 138px) auto minmax(60px, 1fr); gap: 0 18px; }
+  .wat, .loep, .examen p b { display: none; }
+  .cellen { grid-template-columns: repeat(4, 24px); gap: 4px; } .cellen button { width: 24px; height: 24px; }
+  .antwoord { gap: 0; } .antwoord li { height: 13.8px; font-size: .8125rem; padding: 0 3px; } .antwoord i { height: 7px; }
+  .hint { font-size: .8125rem; }
+  .zegt { margin-top: 4px; min-height: 44px; } .zegt p { font-size: 1rem; } .zegt button { min-height: 40px; padding: 4px 14px; }
+  .examen { margin-top: 2px; padding-top: 4px; border-width: 1px; font-size: .8125rem; } .staven { margin-top: 2px; } .staven div { display: flex; gap: 3px; align-items: center; } .staven span { flex: 1; height: 18px; }
+  main.verhaal > section { scroll-margin-top: 260px; }
+}
+@media (max-width: 460px) { .cel-lab { grid-template-columns: minmax(0, 1fr); } .cel-hulp .keuzes { flex-direction: row; } .cel-hulp button { padding: 6px 10px; } .cijfers button { flex: 1 1 0; min-width: 28px; } }
+@media (max-width: 860px) and (max-height: 520px) { .machine { position: relative; } }

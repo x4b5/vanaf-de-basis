@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="ai-en-werk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI en werk vanaf de basis</title>
+<meta name="description" content="Jij runt een webwinkel met tien mensen, en maandag begint de AI. Verdeel het werk, kijk wie er overblijft en ontdek wat er in Nederland al van te zien is.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="werk.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Maandag begint de AI. Wie kan er naar huis?</h1>
+      <p class="lede">Jij runt De Trapper, een webwinkel in fietsonderdelen met tien mensen. Iedereen draagt zijn werkweek als een stapel blokken: één blok is één dag. Klik iemand aan en kijk wat er in de stapel zit.</p>
+    </div>
+    <figure class="plaat"><svg id="winkel" role="group" aria-label="Tien houten poppetjes, elk met een stapel van vijf blokken op het hoofd."></svg></figure>
+    <div class="onder-winkel">
+      <div>
+        <button type="button" id="toon" class="groot" aria-pressed="false">Laat zien wat AI kan</button>
+        <ul class="sleutel" id="sleutel" hidden>
+          <li><svg viewBox="0 0 46 26" aria-hidden="true" data-blok="a"></svg>AI doet het grotendeels, jij kijkt na</li>
+          <li><svg viewBox="0 0 46 26" aria-hidden="true" data-blok="s"></svg>samen: AI helpt, een mens beslist</li>
+          <li><svg viewBox="0 0 46 26" aria-hidden="true" data-blok="h"></svg>mensenwerk</li>
+        </ul>
+        <p id="winkel-tekst" aria-live="polite">Wie zit er volgens jou straks zonder werk? Kies iemand, en kijk dan of het klopt.</p>
+      </div>
+      <div class="kaart" id="persoon" aria-live="polite"></div>
+    </div>
+    <p class="bij">De winkel, de mensen en de verdeling van hun werk zijn verzonnen. De cijfers over echte bedrijven en beroepen verderop niet. De bronnen staan onderaan.</p>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="maandag">
+    <h2>Geef Samira’s maandag weg</h2>
+    <p>Een baan verdwijnt niet in één keer. Er gaan blokken uit de stapel. Welke, dat bepaal jij. Samira doet de klantenservice en heeft acht uur werk voor zich. Kies per klus wie het doet en draai dan de dag.</p>
+    <div class="dag">
+      <div id="klussen" class="klussen"></div>
+      <div class="dag-uitslag">
+        <svg id="dagbalk" role="img" aria-label="De acht uur van Samira"></svg>
+        <button type="button" id="draai" class="groot">Draai de dag</button>
+        <div id="dag-tekst" aria-live="polite"><p>Lukt het je om vier uur vrij te spelen?</p></div>
+      </div>
+    </div>
+    <p id="dag-les" hidden>De AI is overal snel. Maar wat fout gaat, komt later op de dag terug, en dan kost het meer. Daarom gaat het niet alleen om wat AI kan. Het gaat er ook om of je een fout op tijd ziet, en of er iemand moet zijn die ervoor instaat. De uren in dit spel zijn verzonnen, maar het patroon is precies waar bedrijven nu op puzzelen.</p>
+  </section>
+
+  <section class="breed" id="keuze">
+    <h2>Er is tijd over. Wat doe je ermee?</h2>
+    <p>Nu komt de vraag waar het om draait. Dezelfde winkel kan met dezelfde AI mensen ontslaan óf aannemen. Dat ligt aan twee dingen: wat jij met het voordeel doet, en hoeveel klanten erop afkomen.</p>
+    <div class="keuzerij" id="voordeel" role="group" aria-label="Wat doe je met het voordeel?">
+      <button type="button" data-v="prijs" aria-pressed="true">De prijs omlaag</button>
+      <button type="button" data-v="winst" aria-pressed="false">De winst omhoog</button>
+      <button type="button" data-v="week" aria-pressed="false">De werkweek korter</button>
+    </div>
+    <figure class="plaat"><svg id="vraagplaat" role="img" aria-label="Het aantal bestellingen als dozen, en het aantal medewerkers als poppetjes."></svg></figure>
+    <div class="schuiven">
+      <div><label for="s-snel">Zoveel werk scheelt AI per bestelling <output id="o-snel" for="s-snel"></output></label><input type="range" id="s-snel" min="0" max="60" step="5" value="30"></div>
+      <div id="vak-trek"><label for="s-trek">Zo hard lopen klanten voor een lagere prijs <output id="o-trek" for="s-trek"></output></label><input type="range" id="s-trek" min="0" max="2" step="0.25" value="0.5"></div>
+    </div>
+    <p id="vraag-tekst" class="uitkomst" aria-live="polite"></p>
+    <details><summary>Hoe rekent dit?</summary><p>We doen alsof de prijs alleen uit werk bestaat. Scheelt AI de helft van het werk, dan halveert dus de prijs. Staat de onderste schuif in het midden, dan verkoop je bij een halve prijs precies twee keer zoveel. Het werk per bestelling halveert, het aantal bestellingen verdubbelt, en je houdt tien mensen. Echte winkels betalen ook spullen, huur en post, dus daar gaat het minder hard.</p></details>
+  </section>
+
+  <section class="breed" id="vroeger">
+    <h2>Dit is eerder gebeurd. Raad eens hoe het afliep</h2>
+    <p>Machines hebben vaker een groot deel van een beroep overgenomen. Kwamen er daarna banen bij in dat beroep, of gingen ze eraf?</p>
+    <div class="vroeger">
+      <article data-goed="bij">
+        <figure class="foto"><img src="foto/weven.jpg" width="960" height="620" loading="lazy" alt="Gravure van een fabriekszaal met lange rijen weefmachines, waar vrouwen tussen staan."><figcaption>Weefzaal in 1835. Tekening: T. Allom, gravure: J. Tingle, <a href="https://commons.wikimedia.org/wiki/File:Powerloom_weaving_in_1835.jpg">publiek domein</a>, bijgesneden.</figcaption></figure>
+        <h3>De wevers</h3>
+        <p>In de negentiende eeuw nam de weefmachine 98 procent over van het werk aan een lap stof.</p>
+        <div class="gok"></div>
+        <div class="antwoord" hidden><p><b>Erbij.</b> Stof werd zo goedkoop dat mensen er veel meer van kochten. In de Verenigde Staten groeide het aantal wevers.</p><p>Maar wie thuis met de hand weefde, had daar weinig aan. In Groot-Brittannië waren er rond 1820 zo’n 240.000 handwevers. In 1860 nog 10.000.</p></div>
+      </article>
+      <article data-goed="beide">
+        <figure class="foto"><img src="foto/pin.jpg" width="960" height="620" loading="lazy" alt="Een geldautomaat van Mister Cash in de muur."><figcaption>Geldautomaat in de jaren tachtig, waarschijnlijk in België. Foto: <a href="https://commons.wikimedia.org/wiki/File:Mister_Cash_(37490023174).jpg">Fernando Moital</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bijgesneden.</figcaption></figure>
+        <h3>De mensen aan de bankbalie</h3>
+        <p>De geldautomaat gaf voortaan het geld. Een Amerikaans bankfiliaal in de stad had in 1988 nog 20 baliemedewerkers, in 2004 nog 13.</p>
+        <div class="gok"></div>
+        <div class="antwoord" hidden><p><b>Eerst niet, later wel eraf.</b> Een filiaal werd goedkoper, dus openden banken er 43 procent meer. Het totaal bleef tot ongeveer 2010 redelijk gelijk.</p><p>Toen kwam het bankieren op je telefoon. Nu hoefde niemand meer naar een filiaal. In 2025 waren er in de VS 339.200 baliemedewerkers, en de overheid daar verwacht er in 2035 nog eens 13 procent minder.</p></div>
+      </article>
+      <article data-goed="af">
+        <figure class="foto"><img src="foto/telefoon.jpg" width="960" height="620" loading="lazy" alt="Een lange rij vrouwen met koptelefoons steekt snoeren in een schakelbord."><figcaption>Telefonistes van Bell verbinden gesprekken met het buitenland, tijdens de Tweede Wereldoorlog. Foto: <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Women_Working_at_a_Bell_System_Telephone_Switchboard_(3660047829).jpg">U.S. National Archives</a>, geen bekend auteursrecht, bijgesneden.</figcaption></figure>
+        <h3>De telefonistes</h3>
+        <p>Vroeger verbond een telefoniste elk gesprek met de hand. Tussen 1920 en 1940 kregen veel Amerikaanse steden een automatische centrale.</p>
+        <div class="gok"></div>
+        <div class="antwoord" hidden><p><b>Eraf.</b> In zo’n stad daalde het aantal jonge telefonistes met 50 tot 80 procent.</p><p>De meisjes die daarna van school kwamen, vonden ander werk, zoals op kantoor of in de horeca. De telefonistes die er al zaten waren slechter af. Tien jaar later hadden ze vaker een slechter betaalde baan, of geen.</p></div>
+      </article>
+    </div>
+    <p id="vroeger-les" hidden>Kijk nog eens naar de drie antwoorden. ‘Hoe gaat het met de banen’ is eigenlijk drie vragen: hoe gaat het met het <b>beroep</b>, met het <b>land</b> en met de <b>mensen die er nu zitten</b>. Bij de telefonistes ging het met het land goed, en met de mensen die er zaten niet.</p>
+  </section>
+
+  <section class="breed" id="starter">
+    <h2>En Noor dan, die net begint?</h2>
+    <p>Kijk nog eens naar Noor in de stapels bovenaan. Haar blokken zijn het simpele werk waarmee je een vak leert, en juist dat kan de AI. Je hoeft haar niet te ontslaan. Je neemt gewoon niemand meer aan zoals zij. Dat scheelt meteen geld, en niemand merkt er iets van.</p>
+    <p>Speel tien jaar. Je hebt acht ervaren mensen en elk jaar gaat er één weg. Je hebt er minstens zes nodig. Een starter is na drie jaar ervaren. Klik bij een jaar om starters aan te nemen.</p>
+    <figure class="plaat"><svg id="jaren" role="img" aria-label="Tien jaren naast elkaar, met per jaar de ervaren mensen en de starters."></svg></figure>
+    <div class="keuzerij"><button type="button" id="leeg">Neem niemand aan</button><button type="button" id="elk">Elk jaar één</button></div>
+    <p id="jaren-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="tweeluik">
+      <div><h3>In Amerika lijkt dit te gebeuren</h3><p>Onderzoekers van Stanford volgen de loonadministratie van miljoenen Amerikanen. In beroepen waar AI veel kan, werken nu zo’n 19 procent minder 22- tot 25-jarigen dan wanneer ze gelijk op waren gegaan met leeftijdgenoten in andere beroepen. Bij ervaren mensen is dat gat er niet. Het komt vooral doordat er minder jongeren worden aangenomen, niet door meer ontslagen. Of AI de oorzaak is, kunnen ze nog niet bewijzen.</p></div>
+      <div><h3>In Europa is het minder duidelijk</h3><p>In Denemarken hebben werkplekken die een chatbot invoerden niet minder starters dan andere. UWV vindt ook voor Nederland geen eenduidig bewijs dat jongeren harder worden geraakt. Wel hoort het van brancheorganisaties dat startersfuncties onder druk staan, bijvoorbeeld in de financiële analyse en de reclame.</p></div>
+    </div>
+  </section>
+
+  <section class="breed" id="nederland">
+    <h2>Wat merken echte bedrijven?</h2>
+    <p>Van de Nederlandse bedrijven met minstens twee mensen gebruikt 41 procent AI. Een jaar eerder was dat 18 procent. Het CBS vroeg ze wat het oplevert. Stel dat er honderd van die bedrijven voor je staan. Hoeveel zeggen er dat ze <b>minder personeel</b> nodig hebben?</p>
+    <div class="honderd">
+      <svg id="honderd" viewBox="0 0 420 420" role="img" aria-label="Honderd blokken, elk is één bedrijf dat AI gebruikt."></svg>
+      <div>
+        <div id="gokvak"><label for="s-gok">Jouw gok <output id="o-gok" for="s-gok"></output></label><input type="range" id="s-gok" min="0" max="100" step="1" value="50"><button type="button" id="gok-klaar" class="groot">Kijk of het klopt</button></div>
+        <div id="antwoorden" class="antwoorden" hidden></div>
+        <p id="honderd-tekst" class="uitkomst" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h3>En welke beroepen?</h3>
+    <p>UWV vergeleek in december 2026 voor tientallen beroepen het aantal WW-uitkeringen, de vacatures en het aantal werkenden. Er kwamen drie planken uit. Raad eerst zelf: waar horen administratief medewerkers, denk je? Klik daarna op een blok.</p>
+    <div id="planken" class="planken"></div>
+    <p id="beroep-tekst" class="uitkomst" aria-live="polite">Klik op een beroep.</p>
+  </section>
+
+  <section class="breed" id="onzeker">
+    <h2>De kenners zijn het grondig oneens</h2>
+    <p>Hoeveel meer krijgen we met AI gedaan? Hieronder staan twee schattingen op dezelfde schaal.</p>
+    <figure class="plaat"><svg id="torens" role="img" aria-label="Twee torens van blokken. Acemoglu: hoogstens 0,66 procent. Goldman Sachs: ongeveer 15 procent."></svg>
+    <figcaption>De twee meten niet precies hetzelfde. Acemoglu kijkt tien jaar vooruit naar wat de hele economie uit mensen en machines samen haalt. Goldman Sachs kijkt naar wat iemand per uur werk voor elkaar krijgt, als AI overal is ingevoerd.</figcaption></figure>
+    <p>Econoom Daron Acemoglu denkt dat AI voorlopig maar een klein deel van alle taken goedkoper maakt. De bank Goldman Sachs denkt dat AI op den duur bijna overal in zit. In dat geval raakt 6 tot 7 procent van de Amerikaanse werkenden zijn baan kwijt, volgens de bank meestal tijdelijk.</p>
+    <p>Niemand kan nu zeggen wie gelijk krijgt. De Nederlandsche Bank ziet in Nederland nog geen bewezen winst voor hele bedrijven of de hele economie. In Denemarken was twee jaar na de komst van ChatGPT aan lonen en gewerkte uren niets te zien. Wel veranderde het werk zelf.</p>
+  </section>
+
+  <section class="breed" id="jij">
+    <h2>Bouw je eigen stapel</h2>
+    <p>Wat zit er in jouw week? Of in die van je kind, je ouder of je buurman? Zet er een paar klussen in en beantwoord per blok drie vragen.</p>
+    <div class="bouw">
+      <figure class="plaat"><svg id="mijn" role="img" aria-label="Jouw stapel blokken"></svg></figure>
+      <div>
+        <form id="nieuw"><label for="klus">Een klus uit de week</label><div class="invoer"><input id="klus" type="text" maxlength="32" placeholder="Bijvoorbeeld: offertes maken" autocomplete="off"><button type="submit">Leg erop</button></div></form>
+        <div class="ideeen" id="ideeen" role="group" aria-label="Of kies een voorbeeld"></div>
+        <ol id="mijn-lijst" class="mijn-lijst"></ol>
+      </div>
+    </div>
+    <p id="mijn-tekst" class="uitkomst" aria-live="polite"></p>
+    <p class="bij">Dit is een denkhulp en geen voorspelling. Wat je invult blijft in je eigen browser.</p>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Nagekeken in december 2026. Deze cijfers veranderen snel.</p>
+    <ul>
+      <li>Beroepen in Nederland: UWV, <a href="https://www.uwv.nl/assets-kai/files/0d270a28-fb80-4a4d-8b2a-a34c47e49c8b/impact-van-ai-op-beroepen-wat-we-nu-weten.pdf">Impact van AI op beroepen: wat we nu weten</a> en <a href="https://www.uwv.nl/nl/nieuws/uwv-effecten-van-ai-nu-al-zichtbaar-op-nederlandse-arbeidsmarkt">het nieuwsbericht erbij</a>, 9 december 2026.</li>
+      <li>AI bij bedrijven: CBS, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/48/ai-gebruik-bedrijven-ruim-verdubbeld-sterkste-toename-in-mkb">AI-gebruik bedrijven ruim verdubbeld</a>, november 2026, voorlopige cijfers.</li>
+      <li>Nederlandse economie: De Nederlandsche Bank, <a href="https://www.dnb.nl/media/4hpb51p3/publicatie-dnb-analyse-ai-in-nederland-def.pdf">De economische impact van AI in Nederland</a>, 2026.</li>
+      <li>Starters in de VS: Brynjolfsson, Chandar en Chen, <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Canaries in the Coal Mine</a>, augustus 2026.</li>
+      <li>Denemarken: Humlum en Vestergaard, <a href="https://www.rfberlin.com/wp-content/uploads/2026/03/26078.pdf">Still Waters, Rapid Currents</a>, maart 2026.</li>
+      <li>Wevers: Bessen, <a href="https://cepr.org/voxeu/columns/how-computer-automation-affects-occupations-technology-jobs-and-skills">How computer automation affects occupations</a>. Handwevers: Allen, <a href="https://ora.ox.ac.uk/objects/uuid:91793a57-9a64-47cc-8b57-189f1c775939">The hand-loom weaver and the power loom</a>, 2017.</li>
+      <li>Bankbalie: Bessen, <a href="https://www.imf.org/external/pubs/ft/fandd/2015/03/bessen.htm">Toil and Technology</a>, 2015. Tot 2010: <a href="https://www.vanguardsouthamerica.com/en/home/insights/economic-market-outlook/ai-and-jobs-still-in-an-atm-phase">Vanguard</a>, 2026. Nu: <a href="https://www.bls.gov/ooh/office-and-administrative-support/tellers.htm">U.S. Bureau of Labor Statistics</a>.</li>
+      <li>Telefonistes: Feigenbaum en Gross, <a href="https://www.nber.org/papers/w28061">Answering the Call of Automation</a>, 2020, herzien in 2024.</li>
+      <li>Schattingen: Acemoglu, <a href="https://www.nber.org/papers/w32487">The Simple Macroeconomics of AI</a>, 2024. Goldman Sachs, <a href="https://www.goldmansachs.com/insights/articles/how-will-ai-affect-the-global-workforce">How will AI affect the global workforce?</a>, augustus 2025.</li>
+    </ul>
+    <p>Meer weten over de machine zelf? Kijk bij <a href="https://x4b5.github.io/ai-vanaf-de-basis/">AI vanaf de basis</a>.</p>
+  </footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="blokken.js?v=1"></script>
+<script src="winkel.js?v=1"></script>
+<script src="proeven.js?v=1"></script>
+</body>
+</html>
