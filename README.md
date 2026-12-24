@@ -12,6 +12,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
+- Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -67,6 +68,11 @@ komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee sites. 
 met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
+
+In `multiple-sclerose/` staan alle teksten en bronnen in `index.html`. `lichaam.js` tekent het hoofd, de persoon en het venster
+"Kijk mee"; de vijf plekken en hun klachten staan in `PLEKKEN`. `zenuw.js` is de draad met isolatie en `proeven.js` de andere proefjes.
+Verzonnen getallen (de reserve, de donderdag) staan daar bij elkaar en worden op de pagina ook verzonnen genoemd. Laat dat zo.
+De medische feiten zijn van december 2026. Het snelst verouderen de medicijnen, vooral of tolebrutinib in Nederland te krijgen is.
 
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.

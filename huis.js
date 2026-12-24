@@ -14,7 +14,8 @@
     { id: 'ai-toepassen', aan: 'huis', bij: [196, 556], naar: [218, 456], kort: 'Claude', naam: 'Het briefje op de koelkast', vraag: 'Hoe werk je een nieuwe collega in die Claude heet?', onderwerp: 'werken met Claude', url: 'ai-toepassen/' },
     { id: 'computerscience', aan: 'huis', bij: [340, 20], naar: [332, 258], klein: [350, 34], kort: 'Computer science', naam: 'De lamp', vraag: 'Hoe kan een schakelaar optellen?', onderwerp: 'computer science', url: 'computerscience/' },
     { id: 'git', aan: 'huis', bij: [176, 20], naar: [252, 150], klein: [190, 34], kort: 'Git', naam: 'De dozen op zolder', vraag: 'Hoe haal je een oude versie terug?', onderwerp: 'Git en GitHub', url: 'git/' },
-    { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' }
+    { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' },
+    { id: 'multiple-sclerose', aan: 'schuur', bij: [104, 556], naar: [103, 412], klein: [104, 556], links: true, kort: 'MS', naam: 'Het snoer met de kale plek', vraag: 'Wat merk je als de isolatie van een zenuw stukgaat?', onderwerp: 'multiple sclerose', url: 'multiple-sclerose/' }
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -87,6 +88,8 @@
     let s = `<g transform="translate(${x})">` + pad('M6 352L70 312L134 352V494H6Z', '#fff3d9', 0) + vlek('M6 494l16 -16H118l16 16Z', '#f3dcbd');
     s += ding('energie', pad('M20 372l9 -7h50v106l-9 7Z', A, 3, T) + vak(20, 372, 50, 106, WIT, 3, 4, T) + vak(27, 380, 36, 90, '#e8f3ec', 2, 2, T) + vak(27, 412, 36, 58, K, 2, 2, T) + pad('M48 392l-13 26h9l-4 20l15 -27h-9l5 -19Z', '#ff9a5c', 2.4, T));
     s += rond(96, 474, 14, 'none', 2.4, STIL) + rond(122, 474, 14, 'none', 2.4, STIL) + pad('M96 474l7 -22h14l6 22M103 452l8 22h-15M117 452l-6 22M99 450h9M117 452l-3 -9h8', 'none', 2.4, STIL);
+    // het verlengsnoer aan de wand, met een plek waar de isolatie weg is
+    s += ding('multiple-sclerose', pad('M103 366v10', 'none', 4, T) + rond(103, 396, 21, 'none', 12, T) + rond(103, 396, 21, 'none', 7, K) + pad('M89 411.6A21 21 0 0 0 117 411.6', 'none', 12, T) + pad('M90 412.4A21 21 0 0 0 116 412.4', 'none', 6, '#cfe6ff') + rond(103, 417, 4.5, '#e3264a', 2, T) + pad('M122 404q4 16 -2 30', 'none', 9, T) + pad('M122 404q4 16 -2 30', 'none', 4.5, K) + vak(112, 432, 16, 13, K, 2.6, 3, T) + pad('M116 445v6M124 445v6', 'none', 3, T));
     s += vak(0, 350, 10, 146, MUUR, 2) + vak(130, 350, 10, 146, MUUR, 2) + vak(-8, 494, 156, 14, '#d5dde2', 2) + pad('M-22 360L70 300L162 360L154 371L70 317L-14 371Z', '#f08a74', 2.2);
     return s + '</g>';
   }
