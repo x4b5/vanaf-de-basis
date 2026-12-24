@@ -63,3 +63,22 @@ main > section.stuk > * + .twee-kolom, main > section.stuk > .twee-kolom + * { m
   .plaat { border-radius: 0; } main > section.stuk { margin-top: 60px; } .bak .plaat { border-radius: 0; } #regel-tekst { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stroomt { animation: none; } }
+
+/* een volwassener titelletter, en het echte gen in plaats van een zin */
+[data-onderwerp=dna] { --titel: "Literata", Georgia, serif; } h1, h2, h3 { letter-spacing: -.015em; } button { border-width: 2px; border-radius: 12px; }
+.uitkomst { font: 600 1.125rem/1.45 var(--tekst); } .uitkomst.klein { font-size: 1rem; min-height: 0; } #zin-tekst { min-height: 3em; }
+.woord { display: block; padding: 6px 6px 8px; text-align: center; } .woord > span { display: flex; gap: 3px; } .woord b { display: block; margin-top: 6px; color: var(--ti); font-size: .875rem; font-weight: 600; line-height: 1.2; }
+.woord button { width: 36px; min-height: 48px; font-size: 1.375rem; } .woord button[data-l=A] { background: #b9e6c3; } .woord button[data-l=C] { background: #c0dffa; } .woord button[data-l=G] { background: #ffe993; } .woord button[data-l=T] { background: #ffc3bc; } .woord button.nieuw { background: #8f1d5e; }
+.woord.mis { background: #f3d3e3; } .woord.na-stop { opacity: .5; } .zin { gap: 8px; padding-bottom: 6px; min-height: 0; } #keten { height: auto; } #keten-tekst { margin-top: 6px; min-height: 3.2em; }
+
+/* de verdieping: dicht tot je haar opent */
+math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 12px; } .formule > p { font-size: .9375rem; line-height: 1.5; }
+details.diep { max-width: 46rem !important; border: 0; padding: 0; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); } details.diep { margin-top: 24px !important; } details.diep + details.diep { margin-top: 12px !important; } main > section.stuk > .voortegen { margin-top: 32px; }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 18px; } .diep-in > * + *, .diep-in p + p { margin-top: 14px; } .diep .proef > * + * { margin-top: 12px; } .diep .proef label { margin-top: 0; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; } .leeswijzer p { flex: 1 1 14em; font-size: .9375rem; line-height: 1.45; }
+.grafiek { padding: 12px; border-radius: 12px; background: #fff; } .grafiek svg, #ci { display: block; width: 100%; height: auto; } .diep svg text { font: 400 13px var(--tekst); fill: var(--ti); }
+.opbouw { display: flex; height: 40px; border-radius: 8px; overflow: hidden; } .opbouw-namen { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .9375rem; } .opbouw-namen span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; background: var(--k); }
+.literatuur, .open { display: grid; gap: 10px; }
+@media (max-width: 640px) { .woord button { width: 32px; min-height: 46px; font-size: 1.1875rem; } .zin { gap: 8px; } .woord { padding: 5px 4px 7px; } .woord b { font-size: .75rem; letter-spacing: -.02em; } }

@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DNA aanpassen vanaf de basis</title>
-<meta name="description" content="Eén verkeerde letter in je DNA kan je ziek maken. Zoek die letter, knip er zelf in, en ontdek wat er kan en mag bij een tomaat, een patiënt en een embryo. CRISPR en genetische modificatie in gewone taal.">
+<meta name="description" content="Genbewerking met CRISPR, van één letter in het gen voor hemoglobine tot de behandeling, de stamboom en de Europese wet. Je begint zonder voorkennis; de modellen en het bewijs staan in uitklapblokken.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Literata:opsz,wght@7..72,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="dna.css?v=1">
+<link rel="stylesheet" href="dna.css?v=2">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="aanloop">
-      <h1>Eén verkeerde letter</h1>
-      <p class="lede">DNA is een recept van drie miljard letters. Hieronder zie je er negen, uit het recept voor bloed. Eén van de 27 mogelijke veranderingen maakt je ernstig ziek. Klik op de kralen en zoek hem.</p>
+      <h1>Eén letter verschil</h1>
+      <div><p class="lede">DNA is een bouwinstructie van drie miljard letters. Hieronder staan er negen, uit het gen voor hemoglobine, het eiwit dat zuurstof door je bloed vervoert. Van de 27 mogelijke veranderingen veroorzaakt er één sikkelcelziekte. Klik op een letter om hem te veranderen.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en onderzoek staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
     </div>
     <div class="gen">
       <svg id="vat" viewBox="0 0 760 222" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Een bloedvat van opzij, met de bloedcellen die bij deze letters horen. De tekst eronder vertelt wat er gebeurt."></svg>
@@ -29,108 +30,120 @@
         <div class="knoppen"><button type="button" id="gen-terug">Zet terug</button><button type="button" id="gen-toon">Laat hem zien</button></div>
       </div>
     </div>
-    <p class="namen">Er zijn maar vier letters: A, C, G en T. Drie op een rij staan samen voor één bouwsteen van het lichaam. Zo'n verkeerde letter opzoeken en veranderen heet <b>gene-editing</b>, of genbewerking. Het bekendste gereedschap ervoor heet <b>CRISPR</b>. <b>Genetische modificatie</b> is de naam voor alles waarbij mensen DNA aanpassen, ook met oudere technieken.</p>
+    <p class="namen">Er zijn vier letters: A, C, G en T. Drie op een rij staan voor één <b>aminozuur</b>, een bouwsteen van een eiwit. Een <b>gen</b> is een stuk DNA met de instructie voor zo'n eiwit. Een letter gericht opzoeken en veranderen heet <b>genbewerking</b>, en het bekendste gereedschap daarvoor is <b>CRISPR</b>. <b>Genetische modificatie</b> is de bredere naam, waar ook oudere technieken onder vallen.</p>
   </div>
 </header>
 
 <main class="kolom">
   <section class="stuk twee-kolom om" id="malaria">
     <div class="tekst">
-      <h2>Waarom bestaat die fout nog?</h2>
-      <p>Van elk recept heb je er twee, één van je vader en één van je moeder. Ziek word je pas als de verkeerde letter in allebei staat. Heb je er één, dan merk je er meestal weinig van.</p>
-      <p>Sterker nog: met één verkeerde letter ben je beter beschermd tegen ernstige malaria. De arts Tony Allison ontdekte dat rond 1953 in Oost-Afrika. Waar veel malaria was, hielp de letter mensen overleven, en dus bleef hij bestaan. Wat in het ene lichaam een fout is, is in het andere een voordeel.</p>
-      <p>In Nederland hebben tussen de 1.300 en 2.000 mensen sikkelcelziekte.</p>
-      <p class="bron">Bronnen: <a href="https://ncbi.nlm.nih.gov/clinvar/RCV000016574.81">ClinVar over deze letter</a>, <a href="https://medlineplus.gov/ency/article/000572.htm">MedlinePlus over hemoglobine C</a>, <a href="https://en.wikipedia.org/wiki/Sickle_cell_disease">Wikipedia over sikkelcelziekte en malaria</a> en <a href="https://nos.nl/l/2509145">NOS, februari 2024</a>.</p>
+      <h2>Waarom de mutatie niet verdween</h2>
+      <p>Van elk gen heb je er twee, één van je vader en één van je moeder. Sikkelcelziekte krijg je pas als de afwijkende letter in allebei staat. Met één afwijkend gen ben je <b>drager</b>. Dragers hebben meestal weinig klachten.</p>
+      <p>Dragers hebben bovendien ongeveer 90 procent minder kans op ernstige malaria. De arts Tony Allison legde dat verband begin jaren vijftig in Oost-Afrika. Waar veel malaria heerst, overleven dragers dus vaker, en zij geven de letter door. Tegelijk sterven er kinderen die hem van beide ouders krijgen. Die twee krachten houden elkaar in evenwicht.</p>
+      <p>Of een mutatie een fout is, hangt dus af van de omgeving. In Nederland, zonder malaria, blijft alleen het nadeel over. Hier hebben tussen de 1.300 en 2.000 mensen sikkelcelziekte.</p>
+      <details class="diep"><summary>Waarom één aminozuur de cel vervormt</summary><div class="diep-in"><p>Hemoglobine is een <b>tetrameer</b>: twee α-ketens en twee β-ketens, elk met een heemgroep die zuurstof bindt. Op plaats 6 van de β-keten staat normaal glutaminezuur. Dat is negatief geladen en zit graag aan de waterige buitenkant. Bij hemoglobine S staat daar valine, dat juist water mijdt.</p><p>Als het eiwit zijn zuurstof afgeeft, verandert het van vorm. Er komt dan op een naburig molecuul een holte vrij waar die valine in past. De moleculen rijgen zich aaneen tot stijve vezels, en die vervormen de cel. Met zuurstof erop lossen de vezels weer op. Hoe snel dat rijgen begint, hangt extreem sterk af van de concentratie. Dat komt terug bij de behandeling.</p><p>In databanken heet dezelfde mutatie ook p.Glu7Val. Daar telt men het startaminozuur mee, dat later van de keten af gaat.</p></div></details><details class="diep"><summary>Reken het evenwicht na</summary><div class="diep-in"><p>De populatiegenetica beschrijft dit met één getal, q: het aandeel van alle β-globinegenen dat de sikkelletter draagt. Mensen zonder de letter hebben door malaria een overlevingsnadeel s, mensen met twee een nadeel t. Dragers zijn de maatstaf.</p><div class="formule"><math display="block"><mrow><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mi>q</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mi>q</mi><mo>)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><mi>t</mi><msup><mi>q</mi><mn>2</mn></msup></mrow></mfrac></mrow></math><math display="block"><mrow><msup><mi>q</mi><mo>*</mo></msup><mo>=</mo><mfrac><mi>s</mi><mrow><mi>s</mi><mo>+</mo><mi>t</mi></mrow></mfrac></mrow></math><p>De eerste formule geeft het aandeel in de volgende generatie, q′. De tweede geeft het punt waar niets meer verandert, q*. Dat evenwicht hangt niet af van de beginwaarde.</p></div><div class="proef"><div><label for="sel-s">Nadeel zonder sikkelletter, s <output id="sel-s-uit" for="sel-s"></output></label><input type="range" id="sel-s" min="0" max="30" step="0.1" value="13.6"></div><div><label for="sel-t">Nadeel met twee, t <output id="sel-t-uit" for="sel-t"></output></label><input type="range" id="sel-t" min="0" max="100" step="1" value="100"></div><div class="grafiek"><svg id="sel" viewBox="0 0 400 180" role="img" aria-label="Aandeel van de sikkelletter per generatie, vanaf een lage en een hoge beginwaarde"></svg></div><p class="uitkomst klein" id="sel-tekst" aria-live="polite"></p></div><p>De beginstand hoort bij een studie uit 2018 naar volledige genomen. Die schatte het voordeel van dragers op 15,8 procent, wat hier een s van 13,6 procent is, en kwam uit op een evenwicht van 12,0 procent. De mutatie zou één keer zijn ontstaan, ongeveer 7.300 jaar geleden (95%-interval: 3.400 tot 11.100 jaar).</p><p>Het model neemt een oneindig grote, gemengde bevolking aan en een malariadruk die nooit verandert. Migratie en toeval ontbreken.</p></div></details><details class="diep"><summary>Hoe sterk is het bewijs voor de bescherming?</summary><div class="diep-in"><p>Een meta-analyse uit 2012 bundelde onderzoek waarin kinderen met ernstige malaria werden vergeleken met gezonde kinderen. Voor dragers was de <b>oddsratio</b> 0,09, met een 95%-betrouwbaarheidsinterval van 0,06 tot 0,12. De kansverhouding op ernstige malaria is dus ongeveer elf keer zo klein.</p><p>Tegen gewone, niet-ernstige malaria is het effect veel kleiner (verhouding 0,69) en tegen besmetting zonder klachten is geen bescherming gevonden. De letter houdt de parasiet dus niet buiten, maar beperkt vooral hoe ernstig het wordt. Voor hemoglobine C, de andere bekende variant op dezelfde plaats, is de bescherming bij dragers klein (0,83).</p></div></details>
+      <p class="bron">Bronnen: <a href="https://ncbi.nlm.nih.gov/clinvar/RCV000016574.81">ClinVar over deze letter</a>, <a href="https://medlineplus.gov/ency/article/000572.htm">MedlinePlus over hemoglobine C</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3404513">meta-analyse over malaria</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/13115700/">Allison, 1954</a> en <a href="https://nos.nl/l/2509145">NOS, februari 2024</a>.</p>
     </div>
-    <div><figure class="foto"><img src="foto/sikkel.jpg" width="960" height="720" loading="lazy" alt="Bloed onder de microscoop: ronde rode cellen, met daartussen een paar smalle, kromme cellen."><figcaption>Echt bloed van iemand met sikkelcelziekte. Zoek de smalle, kromme cellen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Sickle_Cell_Blood_Smear.JPG">Keith Chambers</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    <div><figure class="foto"><img src="foto/sikkel.jpg" width="960" height="720" loading="lazy" alt="Bloed onder de microscoop: ronde rode cellen, met daartussen een paar smalle, kromme cellen."><figcaption>Bloed van iemand met sikkelcelziekte. De smalle, kromme cellen zijn de sikkelcellen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Sickle_Cell_Blood_Smear.JPG">Keith Chambers</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
     <figure class="foto laag"><img src="foto/safari.jpg" width="960" height="947" loading="lazy" alt="Een tent onder een paar bomen op een droge grasvlakte, met twee oude auto’s ernaast."><figcaption>Het kamp waar Tony Allison in 1953 bloed verzamelde. Foto: <a href="https://commons.wikimedia.org/wiki/File:Blood_collecting_safari,_1953.jpg">Tony Allison</a>, publiek domein, bijgesneden.</figcaption></figure></div>
   </section>
 
   <section class="stuk" id="zoeken">
     <div class="tekst">
-      <h2>Vind die ene plek in drieduizend boeken</h2>
-      <p>Druk je DNA af met een miljoen letters per boek, dan vul je er drieduizend. In één daarvan staat de regel die je zoekt. Bladeren duurt te lang. CRISPR zoekt daarom met een <b>zoekcode</b>: een kort snoertje dat alleen blijft plakken waar de letters erbij passen. Hoe lang moet die code zijn?</p>
+      <h2>Eén adres in drie miljard letters</h2>
+      <p>Afgedrukt met een miljoen letters per boek vult je DNA drieduizend boeken. Een behandeling moet op één plaats in één van die boeken uitkomen. CRISPR gebruikt daarvoor een <b>gids</b>: een kort stukje RNA dat alleen goed hecht waar de letters erbij passen. Een te korte gids past op te veel plaatsen. Hoe lang moet hij zijn?</p>
     </div>
     <div class="bak">
       <div class="schuiven">
-        <div><label for="lengte">Lengte van de zoekcode <output id="o-lengte" for="lengte"></output></label><input type="range" id="lengte" min="1" max="20" value="6"></div>
+        <div><label for="lengte">Lengte van de gids <output id="o-lengte" for="lengte"></output></label><input type="range" id="lengte" min="1" max="20" value="6"></div>
         <div><label for="fout">Letters die mogen afwijken <output id="o-fout" for="fout"></output></label><input type="range" id="fout" min="0" max="3" value="0"></div>
       </div>
       <div class="code" id="code" aria-hidden="true"></div>
       <p class="uitkomst" id="zoek-tekst" aria-live="polite"></p>
-      <div class="kastvlak"><svg id="kast" role="img" aria-label="Een kast met drieduizend boeken. Gekleurd zijn de boeken waarin de zoekcode ook op een verkeerde plek past."></svg></div>
+      <div class="kastvlak"><svg id="kast" role="img" aria-label="Een kast met drieduizend boeken. Gekleurd zijn de boeken waarin de gids ook op een verkeerde plek past."></svg></div>
       <ul class="legenda"><li><i style="background:#8f1d5e"></i>de goede plek</li><li><i style="background:#ff8a3d"></i>past hier ook, maar dat is de verkeerde plek</li></ul>
     </div>
     <div class="twee-kolom">
       <div>
-        <p>Echte zoekcodes zijn twintig letters lang. Toch is dat geen garantie. De schaar neemt soms genoegen met een code die bijna klopt. Zet de tweede schuif maar eens op drie. Knippen op een verkeerde plek is een belangrijk risico van CRISPR.</p>
-        <p class="bron">Dit is een kansberekening alsof de letters willekeurig staan. Echt DNA herhaalt zichzelf vaker. Daar staat tegenover dat de schaar ook nog een vast herkenningsteken naast de plek nodig heeft. Bronnen: <a href="https://genome.gov/about-genomics/fact-sheets/A-Brief-Guide-to-Genomics">NHGRI</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8484971">Vicente e.a., 2021</a>.</p>
+        <p>De gids van het meest gebruikte enzym, Cas9, heeft twintig letters. Dat is in theorie ruim genoeg. In de praktijk knipt het enzym soms ook waar een paar letters afwijken. Zulke knippen op een verkeerde plaats, <b>off-target</b>, zijn een van de belangrijkste risico’s van de techniek.</p>
+        <p class="bron">Dit is een kansberekening alsof de letters willekeurig staan. Echt DNA herhaalt zichzelf vaker. Daar staat tegenover dat Cas9 ook een vast herkenningsteken naast de plaats nodig heeft. Bronnen: <a href="https://genome.gov/about-genomics/fact-sheets/A-Brief-Guide-to-Genomics">NHGRI</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8484971">Vicente e.a., 2021</a>.</p>
       </div>
-      <figure class="foto"><img src="foto/nobel.jpg" width="960" height="455" loading="lazy" alt="Twee portretten naast elkaar: Emmanuelle Charpentier en Jennifer Doudna."><figcaption>De schaar is niet uitgevonden maar gevonden. Bacteriën knippen er virussen mee kapot. Emmanuelle Charpentier (links) en Jennifer Doudna maakten er gereedschap van en kregen in 2020 de Nobelprijs. Foto's: <a href="https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg">Bianca Fioretti (Hallbauer &amp; Fioretti) en Duncan Hull (The Royal Society)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <figure class="foto"><img src="foto/nobel.jpg" width="960" height="455" loading="lazy" alt="Twee portretten naast elkaar: Emmanuelle Charpentier en Jennifer Doudna."><figcaption>Cas9 komt uit bacteriën, die er het DNA van virussen mee doorknippen. Emmanuelle Charpentier (links) en Jennifer Doudna maakten er gereedschap van en kregen in 2020 de Nobelprijs. Foto's: <a href="https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg">Bianca Fioretti (Hallbauer &amp; Fioretti) en Duncan Hull (The Royal Society)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
     </div>
+    <details class="diep"><summary>De formule achter de kast</summary><div class="diep-in"><p>Bij willekeurige letters is de kans op een treffer op één plaats 1 op 4 per letter. Mogen er k letters afwijken, dan tel je alle manieren op waarop dat kan.</p><div class="formule"><math display="block"><mrow><mi>E</mi><mo>=</mo><mi>N</mi><mo>·</mo><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>k</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>i</mi></mfrac><mo>)</mo></mrow><mfrac><msup><mn>3</mn><mi>i</mi></msup><msup><mn>4</mn><mi>n</mi></msup></mfrac></mrow></math><p>E is het verwachte aantal toevallige treffers, n de lengte van de gids en k het aantal toegestane afwijkingen. N is het aantal beginplaatsen: zes miljard, want de gids kan op beide strengen passen. Voor elke afwijkende plaats zijn er drie andere letters.</p></div><p>Bij n = 20 en k = 0 is E ongeveer 0,005. Bij k = 3 is het bijna 180. Het herkenningsteken NGG verlaagt dat met een factor 16. Herhalingen in echt DNA verhogen het weer, en daarom zoekt men mogelijke treffers altijd op in het werkelijke genoom.</p></div></details>
+    <details class="diep"><summary>Waarom de plaats van de afwijking telt</summary><div class="diep-in"><p>Cas9 zoekt eerst naar een kort herkenningsteken, de <b>PAM</b>. Bij het gangbare enzym is dat NGG: een willekeurige letter gevolgd door twee keer G. Pas daar opent het de dubbele streng. De gids paart dan letter voor letter, te beginnen bij de PAM.</p><p>De eerste zeven tot twaalf letters heten de <b>seed</b>. Een afwijking daar laat het enzym meestal weer los. Verderop is het toleranter: er zijn knippen gezien met tot vijf afwijkingen ver van de PAM. Structuuronderzoek uit 2022 laat zien waarom. Pas bij ongeveer zeventien gepaarde letters draait het knippende deel van het eiwit in de juiste stand. Afwijkingen op plaats 19 en 20 houden dat niet meer tegen.</p><p>De twee knippende delen, HNH en RuvC, nemen elk één streng, drie letters vóór de PAM. Er bestaan aangepaste Cas9-varianten die minder afwijkingen verdragen.</p></div></details>
+    <details class="diep"><summary>Hoe toon je aan dat er niets misging?</summary><div class="diep-in"><p>Helemaal aantonen kan niet. Voor de gids van Casgevy verzamelden onderzoekers 223 verdachte plaatsen: 171 met een computer, op basis van gelijkenis, en 52 met GUIDE-seq, een laboratoriumtest die knippen in cellen merkt. Daarna lazen zij die plaatsen gemiddeld ruim 15.000 keer af in cellen van vier gezonde donoren. Er werd geen bewerking buiten het doel gevonden.</p><p>De ondergrens van die meting was 0,2 procent. Op een miljoen kopieën kunnen dus tot 2.000 afwijkingen onder de meetgrens blijven, en een patiënt krijgt honderden miljoenen cellen. Zeldzame DNA-varianten van een patiënt kunnen bovendien een treffer opleveren die bij vier donoren niet voorkomt. Daarom worden behandelde mensen jarenlang gevolgd.</p></div></details>
   </section>
 
   <section class="stuk" id="knippen">
     <div class="tekst">
-      <h2>Knippen is makkelijk. Netjes plakken niet.</h2>
-      <p>Een cel leest DNA per drie letters, zonder spaties. Deze zin werkt net zo. Knip erin en kijk wat ervan overblijft.</p>
+      <h2>Knippen lukt meestal, herstellen veel minder vaak</h2>
+      <p>Hier staat het begin van het gen voor β-globine, het deel van hemoglobine waar het om gaat, zoals het is bij sikkelcelziekte. De cel leest het per drie letters, zonder spaties. Kies een gereedschap en klik op een letter.</p>
     </div>
     <div class="bak">
-      <div class="knoppen" id="gereedschap" role="group" aria-label="Kies je gereedschap"><button type="button" data-g="schaar">De schaar</button><button type="button" data-g="voorbeeld">Schaar met voorbeeld</button><button type="button" data-g="gum">Gum en potlood</button></div>
-      <div class="knoppen" id="inkt" role="group" aria-label="Welke letter schrijf je?"><span>Schrijf een</span><button type="button">R</button><button type="button">V</button><button type="button">M</button><button type="button">A</button></div>
-      <div class="zin" id="zin" role="group" aria-label="De zin, per drie letters"></div>
+      <div class="knoppen" id="gereedschap" role="group" aria-label="Kies een gereedschap"><button type="button" data-g="schaar">Knippen</button><button type="button" data-g="voorbeeld">Knippen met voorbeeld</button><button type="button" data-g="base">Letter omzetten</button><button type="button" data-g="prime">Letter herschrijven</button></div>
+      <div class="knoppen" id="inkt" role="group" aria-label="Welke letter wordt het?"><span>Nieuwe letter</span><button type="button">A</button><button type="button">C</button><button type="button">G</button><button type="button">T</button></div>
+      <div class="zin" id="zin" role="group" aria-label="De eerste acht drietallen van het gen, na het startteken"></div>
+      <svg id="keten" viewBox="0 0 740 40" role="img" aria-label="Lengte van het eiwit dat uit dit gen komt"></svg>
       <p class="uitkomst" id="zin-tekst" aria-live="polite"></p>
-      <ul class="klussen"><li id="klus-uit"><b>Klus 1:</b> zet het recept uit. Maak de zin onleesbaar. <i></i></li><li id="klus-rat"><b>Klus 2:</b> maak van de KAT een RAT en laat de rest heel. <i></i></li></ul>
-      <div class="knoppen"><button type="button" id="zin-terug">Nieuwe zin</button></div>
+      <p id="keten-tekst" aria-live="polite"></p>
+      <ul class="klussen"><li id="klus-uit"><b>Doel 1:</b> schakel het gen uit. <i></i></li><li id="klus-heel"><b>Doel 2:</b> maak er weer een gen van dat werkt. <i></i></li></ul>
+      <div class="knoppen"><button type="button" id="zin-terug">Begin opnieuw</button></div>
     </div>
-    <p class="tekst na">Iets kapotmaken lukt met de schaar bijna altijd. Eén gemiste letter en alles erachter verschuift. Iets herstellen is veel lastiger. Dat verschil bepaalt wat artsen nu kunnen, en het leidde tot een slimme omweg.</p>
+    <p class="tekst na">Een gen uitschakelen lukt met knippen meestal, desnoods na een tweede keer. De cel plakt de einden slordig aan elkaar, en één letter te veel of te weinig verschuift alles wat erachter staat. Netjes herstellen is veel onzekerder. Dat verschil bepaalde welke behandeling er als eerste kwam.</p>
+    <p class="bron">De letters zijn die van het echte gen (HBB), zonder de tussenstukken die de cel eruit knipt. Bronnen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6949135">Allen e.a., 2018</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8266759">Newby e.a., 2021</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10989687/">Chen en Liu, 2022</a>.</p>
+    <details class="diep"><summary>Hoe een cel een breuk repareert</summary><div class="diep-in"><p>Een cel kent meerdere routes om een dubbele breuk te herstellen:</p><ul><li><b>NHEJ</b> (non-homologous end joining) plakt de einden direct aan elkaar. Dat is snel en werkt altijd, maar er gaan letters verloren of er komen letters bij.</li><li><b>MMEJ</b> gebruikt korte, gelijke stukjes aan beide kanten van de breuk. Alles daartussen verdwijnt.</li><li><b>HDR</b> (homology-directed repair) kopieert een voorbeeld. Deze route is nauwkeurig, maar werkt alleen in delende cellen en verliest het meestal van NHEJ.</li></ul><p>Een onderzoek met ruim 40.000 gidsen bracht de uitkomsten in kaart. Van alle mutaties was 13 procent een invoeging van één letter en 18 procent een deletie van één of twee letters. Bij 58 procent verdwenen er drie of meer, en ruim de helft daarvan ging via MMEJ. Welke uitkomst je krijgt, hangt sterk af van de letters rond de knip en is daardoor redelijk te voorspellen.</p><p>Het proefje gebruikt die percentages. De precieze lengte van de langere deleties, de resterende 11 procent en de kans van 30 procent op HDR zijn aannames. Een invoeging of deletie die niet door drie deelbaar is, verschuift het <b>leesraam</b>. Meestal volgt dan snel een stopteken, en de cel breekt het RNA vaak voortijdig af.</p></div></details>
+    <details class="diep"><summary>Bewerken zonder dubbele breuk</summary><div class="diep-in"><p>Een dubbele breuk kan ook grote deleties en verplaatste stukken chromosoom geven. Twee nieuwere methoden vermijden dat.</p><p><b>Base editing</b> koppelt een verlamd Cas9 aan een enzym dat één letter chemisch omzet. Dat kan C in T veranderen, of A in G. Via de andere streng wordt dat ook G in A en T in C. Voor sikkelcelziekte is dat net niet genoeg: van GTG terug naar GAG vraagt om T naar A.</p><p>Er is een omweg. T naar C maakt GCG, dat voor alanine codeert. Die variant bestaat van nature, heet hemoglobine Makassar en is niet ziekteverwekkend. In menselijke stamcellen werd ongeveer 80 procent van de genen zo omgezet. Het aandeel hemoglobine S daalde in de rode bloedcellen daarvan van 87 naar 17 procent.</p><p><b>Prime editing</b> knipt één streng en schrijft met een ingebouwd enzym de nieuwe letters over van een verlengde gids. Alle twaalf letterwissels zijn mogelijk, en kleine invoegingen en deleties ook. De methode is veelzijdiger, maar het complex is groter en de opbrengst verschilt sterk per plaats.</p></div></details>
   </section>
 
   <section class="stuk" id="behandeling">
     <div class="tekst">
-      <h2>De behandeling die de fout laat staan</h2>
-      <p>Baby's met sikkelcelziekte hebben de eerste maanden weinig last. Voor de geboorte gebruikt een kind namelijk ander hemoglobine, uit een ander recept, en daar zit geen fout in. Schuif de leeftijd omhoog en kijk wat er dan gebeurt.</p>
+      <h2>De eerste behandeling laat de mutatie staan</h2>
+      <p>Kinderen met sikkelcelziekte hebben de eerste maanden weinig klachten. Voor de geboorte maakt een kind namelijk <b>foetaal hemoglobine</b>, vanaf een ander gen, en daar zit de mutatie niet in. Na de geboorte zet een rem dat gen bijna uit. Verschuif de leeftijd en zie het bloed veranderen.</p>
     </div>
     <div class="twee-kolom om">
       <div class="fabriek">
-        <figure class="plaat"><svg id="fabriek" viewBox="0 0 760 420" role="group" aria-label="Twee fabriekjes maken hemoglobine voor dezelfde bloedcel. Tussen de twee zit een rem."></svg></figure>
-        <svg id="bloed" viewBox="0 0 760 74" role="img" aria-label="Een rij bloedcellen. Hoe minder hemoglobine uit de babyfabriek, hoe meer kromme cellen."></svg>
+        <figure class="plaat"><svg id="fabriek" viewBox="0 0 760 420" role="group" aria-label="Een stuk DNA met twee genen voor hemoglobine, die samen één bloedcel vullen. Op het foetale gen kan een rem zitten."></svg></figure>
+        <svg id="bloed" viewBox="0 0 760 74" role="img" aria-label="Een rij bloedcellen. Hoe minder foetaal hemoglobine, hoe meer kromme cellen."></svg>
       </div>
       <div>
         <label for="leeftijd">Leeftijd <output id="o-leeftijd" for="leeftijd"></output></label>
         <input type="range" id="leeftijd" min="0" max="24" value="0">
         <p class="uitkomst" id="fabriek-tekst" aria-live="polite"></p>
-        <div class="knoppen"><button type="button" class="vol" id="knip-rem">Knip de rem door</button></div>
+        <div class="knoppen"><button type="button" class="vol" id="knip-rem">Schakel de rem uit</button></div>
         <div class="cijferlijst" id="fabriek-lijst" role="group" aria-label="Uitleg bij de tekening"></div>
         <p class="na" id="fabriek-deel" aria-live="polite"></p>
-        <p class="bron">De verhoudingen zijn een schets, geen meting.</p>
+        <p class="bron">Het verloop na de geboorte is een schets. De 44 procent na behandeling is gemeten.</p>
       </div>
     </div>
     <div class="tekst na">
-      <p>Repareren hoeft dus niet. Artsen gebruiken de schaar waar hij goed in is: iets uitzetten. Ze maken de rem kapot, en de babyfabriek gaat weer draaien. Het middel heet Casgevy. Het was in 2023 het eerste goedgekeurde medicijn met CRISPR ter wereld.</p>
+      <p>De mutatie herstellen is dus niet nodig. Knippen is vooral goed in uitschakelen, en dat is hier genoeg: zonder rem gaat het foetale gen weer aan. Het middel heet Casgevy en werd eind 2023 als eerste CRISPR-medicijn ter wereld goedgekeurd.</p>
+      <details class="diep"><summary>Waar er precies geknipt wordt</summary><div class="diep-in"><p>De rem is het eiwit <b>BCL11A</b>. Het herkent de letters TGACCA, 115 letters vóór het begin van de foetale γ-globinegenen, en onderdrukt ze daar. Mensen met een erfelijke verandering op die plaats houden hun leven lang foetaal hemoglobine, meestal zonder klachten. Dat was de aanwijzing dat deze aanpak veilig kon zijn.</p><p>BCL11A helemaal uitschakelen kan niet, want andere cellen hebben het nodig. De knip zit daarom niet in het eiwitdeel van het gen, maar in een <b>enhancer</b>: een schakelaar die alleen in voorlopers van rode bloedcellen werkt. Daar bindt normaal het eiwit GATA1. Na de knip kan dat niet meer, en in die cellen valt BCL11A grotendeels weg.</p></div></details><details class="diep"><summary>Hoeveel foetaal hemoglobine is genoeg?</summary><div class="diep-in"><p>Hemoglobinehelften wisselen voortdurend van partner. Bij een aandeel f foetaal hemoglobine ontstaan daardoor drie soorten, in de verhouding van een toevallige trekking:</p><div class="formule"><math display="block"><mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo>)</mo></mrow><mo>+</mo><msup><mi>f</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></math><p>De eerste term is het zuivere hemoglobine S, dat vezels vormt. De tweede is gemengd en doet dat veel minder. De derde is zuiver foetaal en doet niet mee.</p></div><div class="proef"><div><label for="mix-f">Aandeel foetaal hemoglobine, f <output id="mix-f-uit" for="mix-f"></output></label><input type="range" id="mix-f" min="0" max="60" step="1" value="30"></div><div class="opbouw" id="mix" role="img" aria-label="Verdeling van de drie soorten hemoglobine"></div><p class="opbouw-namen" id="mix-namen"></p></div><p>Bij f = 30 procent geeft dit 49, 42 en 9 procent, dezelfde getallen als in het overzicht van Eaton en Bunn (2017).</p><p>Waarom helpt verdunnen zo goed? Voordat vezels ontstaan, is er een wachttijd. Die hangt af van ongeveer de dertigste macht van de concentratie hemoglobine S:</p><div class="formule"><math display="block"><mrow><mfrac><mi>τ</mi><msub><mi>τ</mi><mn>0</mn></msub></mfrac><mo>≈</mo><msup><mrow><mo>(</mo><mfrac><msub><mi>c</mi><mn>0</mn></msub><mi>c</mi></mfrac><mo>)</mo></mrow><mn>30</mn></msup></mrow></math><p>τ is de wachttijd, c de concentratie en de 0 geeft de beginwaarde aan. Een cel is ongeveer een seconde onderweg door de kleinste vaten. Duurt de wachttijd langer, dan is de cel er al voorbij voordat zij verstijft.</p></div><div class="proef"><div><label for="tau">Daling van de concentratie <output id="tau-uit" for="tau"></output></label><input type="range" id="tau" min="0" max="20" step="1" value="8"></div><p class="uitkomst klein" id="tau-tekst" aria-live="polite"></p></div><p>De twee sommen staan los van elkaar. Hoe sterk het gemengde soort nog meedoet, zit er niet in, en ook niet dat foetaal hemoglobine ongelijk over de cellen verdeeld kan zijn. In een studie bij volwassenen trok bij zuurstofgebrek nog 13 procent van de cellen met foetaal hemoglobine krom, tegen 20 procent van de cellen zonder.</p></div></details>
     </div>
-    <h3 class="na">Een prik is het niet</h3>
-    <figure class="plaat na"><svg id="reis" viewBox="0 0 760 236" role="group" aria-label="De behandeling in vier stappen: stamcellen eruit, knippen in het lab, plaatsmaken met chemokuur, en terug in het merg."></svg></figure>
+    <h3 class="na">Een ingreep van maanden</h3>
+    <figure class="plaat na"><svg id="reis" viewBox="0 0 760 236" role="group" aria-label="De behandeling in vier stappen: stamcellen eruit, bewerken in het lab, plaatsmaken met chemotherapie, en terug in het merg."></svg></figure>
     <div class="cijferlijst" id="reis-lijst" role="group" aria-label="De vier stappen"></div>
     <p class="tekst na" id="reis-tekst" aria-live="polite"></p>
     <div class="twee-kolom">
       <div>
-        <h3>28 van de 29</h3>
-        <svg class="uitslag na" id="uitslag" viewBox="0 0 540 78" role="img" aria-label="29 bloedcellen, waarvan er één krom is."></svg>
-        <p class="na">Van de 29 mensen met sikkelcelziekte die lang genoeg gevolgd waren, hadden er 28 minstens een jaar geen ernstige pijnaanval meer. Of het een leven lang werkt, weet nog niemand.</p>
+        <h3>29 van de 30</h3>
+        <svg class="uitslag na" id="uitslag" viewBox="0 0 540 78" role="img" aria-label="30 bloedcellen, waarvan er één krom is."></svg>
+        <p class="na">Van de 30 mensen met sikkelcelziekte die lang genoeg waren gevolgd, hadden er 29 minstens een jaar geen ernstige pijnaanval. Vooraf hadden zij er minstens twee per jaar. De behandeling is zwaar: bijna iedereen had ernstige bijwerkingen, vooral door de chemotherapie. Of het effect levenslang blijft, is nog niet bekend.</p>
       </div>
       <div>
         <h3>En in Nederland?</h3>
-        <p class="na">Goedgekeurd is nog niet vergoed. De prijs in Amerika ligt rond de twee miljoen dollar. Het Zorginstituut adviseerde in februari 2026 om het middel alleen te vergoeden als de prijs flink daalt. De adviescommissie noemde minstens 24 procent. In juli 2026 zijn afspraken gemaakt over welke patiënten het dan krijgen. Of het middel inmiddels wordt vergoed, was op 24 december 2026 niet terug te vinden.</p>
-        <p class="bron">Bronnen: <a href="https://www.ema.europa.eu/en/news/first-gene-editing-therapy-treat-beta-thalassemia-and-severe-sickle-cell-disease">EMA over werking en resultaten</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4569336">onderzoek naar baby-hemoglobine</a>, <a href="https://www.zorginstituutnederland.nl/documenten/2026/02/13/acp-advies-exagamglogene-autotemcel-casgevy-voor-de-behandeling-ernstige-sikkelcelziekte">advies over de prijs</a>, <a href="https://www.zorginstituutnederland.nl/documenten/2026/07/06/weesgeneesmiddelenarrangement-exagamglogene-autotemcel-casgevy">afspraken over patiënten</a> en <a href="https://www.horizonscangeneesmiddelen.nl/geneesmiddelen/exagamglogene-autotemcel?versie=versie-8">Horizonscan over de kosten</a>.</p>
+        <p class="na">Goedgekeurd is niet hetzelfde als vergoed. De prijs in Amerika ligt rond de twee miljoen dollar. Het Zorginstituut adviseerde in februari 2026 om het middel alleen te vergoeden als de prijs flink daalt. De adviescommissie noemde minstens 24 procent. In juli 2026 zijn afspraken gemaakt over welke patiënten het dan krijgen. Of het middel inmiddels wordt vergoed, was op 24 december 2026 niet te vinden.</p>
+        <p class="bron">Bronnen: <a href="https://pubmed.ncbi.nlm.nih.gov/38661449/">Frangoul e.a., 2024</a>, <a href="https://www.ema.europa.eu/en/news/first-gene-editing-therapy-treat-beta-thalassemia-and-severe-sickle-cell-disease">EMA over werking en resultaten</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4569336">onderzoek naar foetaal hemoglobine</a>, <a href="https://www.zorginstituutnederland.nl/documenten/2026/02/13/acp-advies-exagamglogene-autotemcel-casgevy-voor-de-behandeling-ernstige-sikkelcelziekte">advies over de prijs</a>, <a href="https://www.zorginstituutnederland.nl/documenten/2026/07/06/weesgeneesmiddelenarrangement-exagamglogene-autotemcel-casgevy">afspraken over patiënten</a> en <a href="https://www.horizonscangeneesmiddelen.nl/geneesmiddelen/exagamglogene-autotemcel?versie=versie-8">Horizonscan over de kosten</a>.</p>
       </div>
     </div>
+    <details class="diep"><summary>Wat 29 van de 30 wel en niet bewijst</summary><div class="diep-in"><p>Het onderzoek was een fase 3-studie met één groep: 44 mensen van 12 tot 35 jaar kregen het middel, zonder loting en zonder controlegroep. Dat is hier te verdedigen, omdat aanvallen bij deze mensen vanzelf vrijwel nooit een jaar wegblijven. Het maakt wel dat je bijwerkingen op lange termijn nergens mee kunt vergelijken.</p><p>Bij kleine aantallen hoort een ruime foutmarge. Het exacte 95%-interval vind je door te vragen bij welke werkelijke kans p de uitkomst nog net aannemelijk is:</p><div class="formule"><math display="block"><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mi>x</mi></mrow><mi>n</mi></munderover><mrow><mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>i</mi></mfrac><mo>)</mo></mrow><msup><mi>p</mi><mi>i</mi></msup><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></msup><mo>=</mo><mn>0,025</mn></mrow></math><p>n is het aantal deelnemers en x het aantal zonder aanval. De p die hieraan voldoet, is de ondergrens. De bovengrens volgt net zo, vanaf de andere kant. Dit heet de methode van Clopper en Pearson.</p></div><div class="proef"><div><label for="ci-n">Deelnemers, n <output id="ci-n-uit" for="ci-n"></output></label><input type="range" id="ci-n" min="5" max="300" step="1" value="30"></div><div><label for="ci-m">Met een aanval, n − x <output id="ci-m-uit" for="ci-m"></output></label><input type="range" id="ci-m" min="0" max="10" step="1" value="1"></div><svg id="ci" viewBox="0 0 400 70" role="img" aria-label="Betrouwbaarheidsinterval op een schaal van 50 tot 100 procent"></svg><p class="uitkomst klein" id="ci-tekst" aria-live="polite"></p></div><p>Bij 29 van de 30 is dat 83 tot 100 procent, gelijk aan het gepubliceerde interval. De Europese toezichthouder rekende eerder met 28 van de 29. Het onderzoek is betaald en geanalyseerd door de fabrikanten.</p></div></details>
+    <details class="diep"><summary>Hoeveel cellen zijn er bewerkt?</summary><div class="diep-in"><p>Een half jaar na de behandeling was in het beenmerg 86 procent van de genkopieën bewerkt. Elke cel heeft er twee. Zijn de knippen onafhankelijk, dan volgt het aandeel cellen met minstens één bewerkte kopie uit:</p><div class="formule"><math display="block"><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math><p>Met e = 0,86 is dat 98 procent van de cellen. Bij 74 procent zijn beide kopieën bewerkt.</p></div><p>Gemeten bevatte ruim 93 procent van de rode bloedcellen foetaal hemoglobine. Van alle hemoglobine was na een half jaar gemiddeld 43,9 procent foetaal, met een standaarddeviatie van 8,6. De bewerking bleef daarna stabiel. Dat wijst erop dat ook langlevende stamcellen zijn geraakt, en niet alleen hun kortlevende nakomelingen.</p></div></details>
   </section>
 
   <section class="stuk" id="erven">
     <div class="tekst">
-      <h2>Welke cel je aanpast, maakt alles uit</h2>
-      <p>De schaar is steeds dezelfde. Maar de ene aanpassing verdwijnt met de patiënt, en de andere gaat mee naar mensen die nog niet geboren zijn. Kies een cel.</p>
+      <h2>De gekozen cel bepaalt wie de verandering erft</h2>
+      <p>De techniek is steeds dezelfde, het gevolg niet. Een verandering in lichaamscellen eindigt bij de patiënt. Een verandering in een embryo kan worden doorgegeven aan mensen die nog niet geboren zijn, en die er dus niet mee konden instemmen.</p>
     </div>
     <div class="knoppen" id="cellen" role="group" aria-label="Welke cel pas je aan?"><button type="button" data-cel="lever">Levercellen van een baby</button><button type="button" data-cel="bloed">Stamcellen in het merg</button><button type="button" data-cel="embryo">Een embryo van één cel</button></div>
     <div class="twee-kolom om na">
@@ -139,24 +152,26 @@
         <h3 id="erf-kop"></h3>
         <p id="erf-verhaal"></p>
         <p class="uitkomst" id="erf-tekst" aria-live="polite"></p>
-        <div class="knoppen"><button type="button" id="erf-weer">Laat het lot opnieuw kiezen</button></div>
+        <div class="knoppen"><button type="button" id="erf-weer">Nieuwe trekking</button></div>
         <p class="bron">Bronnen: <a href="https://www.chop.edu/news/one-year-anniversary-worlds-first-personalized-crispr-gene-therapy-child-rare-genetic-disease">kinderziekenhuis CHOP</a> en <a href="https://www.pennmedicine.org/news/worlds-first-patient-treated-with-personalized-crispr-therapy">Penn Medicine</a> over KJ, <a href="https://www.scientificamerican.com/article/crispr-babies-scientist-sentenced-to-3-years-in-prison/">Scientific American</a> over He Jiankui, <a href="https://www.eerstekamer.nl/overig/20261201/embryowet_geconsolideerd/document">artikel 24 van de Embryowet</a> en <a href="https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zwangerschap-en-geboorte/regels-voor-handelingen-met-embryos">Rijksoverheid</a>.</p>
       </div>
     </div>
-    <p class="tekst na">De volgende stap is een infuus dat in het lichaam zelf knipt, zonder laboratorium en zonder chemokuur. Tegen erfelijk angio-oedeem, een ziekte met gevaarlijke zwellingen, is zo'n middel ver. In het onderzoek daalde het aantal aanvallen met 87 procent. De Amerikaanse toezichthouder beslist er uiterlijk 10 maart 2027 over. <a href="https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fda-acceptance-biologics-license">Dat meldt de maker zelf</a>.</p>
+    <p class="tekst na">De ontwikkeling gaat naar middelen die in het lichaam zelf werken, zonder laboratorium en zonder chemotherapie. Het verst is een middel tegen erfelijk angio-oedeem, een ziekte met gevaarlijke zwellingen. In het laatste onderzoek lag het aantal aanvallen 87 procent lager dan met een placebo. De Amerikaanse toezichthouder beslist er uiterlijk op 10 maart 2027 over. <a href="https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-fda-acceptance-biologics-license">Die cijfers komen van de fabrikant</a>.</p>
+    <details class="diep"><summary>Een middel voor één patiënt</summary><div class="diep-in"><p>KJ had van zijn vader een letter die het gen CPS1 voortijdig laat stoppen (Q335X) en van zijn moeder een andere fout in hetzelfde gen. Zijn lever kon daardoor ammoniak niet omzetten. De eerste is een C die een T werd. Een base editor kan dat via de andere streng terugdraaien.</p><p>De behandeling was een infuus met lipidenanodeeltjes, vol RNA voor de editor en de gids. De eerste dosis was 0,1 milligram per kilo, de tweede 0,3. Daarna verdroeg hij meer eiwit en kon een medicijn worden gehalveerd. Hoeveel levercellen zijn hersteld, is niet gemeten: een leverbiopsie vonden de artsen te gevaarlijk. Het bewijs is dus indirect, bij één patiënt en zonder vergelijking.</p></div></details>
+    <details class="diep"><summary>Waarom embryo’s zo moeilijk te bewerken zijn</summary><div class="diep-in"><p>In een embryo moet het in één keer goed gaan. Drie problemen staan dat in de weg:</p><ul><li><b>Mozaïek.</b> Deelt de cel voordat het knippen klaar is, dan krijgen niet alle cellen dezelfde letters. Een test op een paar cellen ziet dat niet altijd.</li><li><b>Chromosoomverlies.</b> In onderzoek uit 2020 bleef bij embryo’s ongeveer de helft van de breuken ongerepareerd. Vaak ging daarna een heel chromosoom of een arm ervan verloren.</li><li><b>Onbekende varianten.</b> He Jiankui wilde het gen CCR5 uitschakelen, dat hiv als ingang gebruikt. Sommige mensen missen daarin van nature 32 letters. Die variant kregen de meisjes niet. Bij één van hen bleef één kopie intact en miste de andere vijftien letters, waarvan niemand de gevolgen kende.</li></ul><p>Er is meestal ook een alternatief. Ouders met een erfelijke ziekte kunnen vaak kiezen voor embryoselectie, waarbij niets wordt veranderd. Dat werkt niet als alle embryo’s de ziekte zouden krijgen, bijvoorbeeld als beide ouders sikkelcelziekte hebben.</p></div></details>
   </section>
 
   <section class="stuk" id="eten">
     <div class="twee-kolom om">
       <div class="tekst">
-        <h2>En de tomaat op je bord?</h2>
-        <p>Boeren veranderen al duizenden jaren het DNA van planten, zonder het te weten. Ze zaaiden steeds de zaden van de beste plant. Zo werd een taai gras met een paar harde korrels langzaam mais.</p>
-        <p>Met CRISPR kan zoiets gericht en in veel minder tijd. In Japan is sinds 2021 een tomaat te koop waarin één gen is uitgezet. Daardoor maakt hij vier tot vijf keer zoveel GABA, een stof die volgens de maker goed is voor je bloeddruk.</p>
+        <h2>Dezelfde techniek in voedsel</h2>
+        <p>Mensen veranderen al duizenden jaren het DNA van planten, door steeds zaad van de beste planten te gebruiken. Zo ontstond mais uit teosinte, een gras met een paar harde korrels.</p>
+        <p>Met CRISPR kan dat gericht en veel sneller. In Japan is sinds 2021 een tomaat te koop waarin één gen is ingekort. Hij bevat vier tot vijf keer zoveel GABA, een stof die volgens de fabrikant de bloeddruk verlaagt. De Europese Unie krijgt in 2028 nieuwe regels voor zulke planten.</p>
       </div>
       <figure class="foto laag"><img src="foto/mais.jpg" width="960" height="595" loading="lazy" alt="Drie aren onder elkaar: boven een dun sprietje met een paar korrels, in het midden een kleine aar, onder een grote maiskolf."><figcaption>Boven teosinte, het wilde gras. Onder mais. In het midden een kruising van die twee. Foto: <a href="https://commons.wikimedia.org/wiki/File:Maize-teosinte.jpg">John Doebley</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind.</figcaption></figure>
     </div>
     <div class="bak" id="tomaat">
-      <h3>Maak een tomaat en kijk wat er op het bordje moet</h3>
+      <h3>Welke regels gelden voor deze tomaat?</h3>
       <div class="twee-kolom om na">
         <div>
           <figure class="plaat"><svg id="winkel" viewBox="0 0 640 330" role="img" aria-label="Een zak zaad en een kist tomaten met een bordje. De tekst eronder zegt of er genetisch gemodificeerd op moet staan."></svg></figure>
@@ -167,9 +182,9 @@
           <input type="range" id="aantal" min="1" max="40" value="1">
           <fieldset class="keus"><legend>Waar komt het DNA vandaan?</legend>
             <label><input type="radio" name="herkomst" value="eigen" checked>Van de tomaat zelf, of een plant waarmee hij kan kruisen</label>
-            <label><input type="radio" name="herkomst" value="vreemd">Van een heel andere soort, zoals een bacterie</label></fieldset>
-          <fieldset class="keus"><legend>Wat kan hij?</legend>
-            <label><input type="checkbox" id="spuit">Hij kan tegen onkruidverdelger</label></fieldset>
+            <label><input type="radio" name="herkomst" value="vreemd">Van een andere soort, zoals een bacterie</label></fieldset>
+          <fieldset class="keus"><legend>Eigenschap</legend>
+            <label><input type="checkbox" id="spuit">Verdraagt een onkruidverdelger</label></fieldset>
           <fieldset class="keus"><legend>Wanneer?</legend>
             <label><input type="radio" name="wanneer" value="nu">Nu</label>
             <label><input type="radio" name="wanneer" value="straks" checked>Vanaf 17 juli 2028</label></fieldset>
@@ -178,31 +193,68 @@
       <p class="bron">Vereenvoudigd. In de wet gelden ook grenzen per gen en per soort aanpassing. Planten die met deze nieuwe technieken zijn gemaakt, mogen niet in de biologische landbouw.</p>
     </div>
     <div class="voortegen">
-      <div><h3>Waarom mensen dit willen</h3><ul><li>Planten die zelf tegen een ziekte kunnen, hoeven minder bespoten te worden.</li><li>Een ras aanpassen aan droogte of hitte duurt korter dan met kruisen.</li><li>Met lichtere regels kunnen ook kleine kwekers meedoen.</li></ul></div>
-      <div><h3>Waarom mensen twijfelen</h3><ul><li>Zonder etiket kun je in de winkel niet zelf kiezen.</li><li>Grote bedrijven kunnen octrooi vragen op de aangepaste planten.</li><li>Sommige onderzoekers vinden dat ook kleine aanpassingen een veiligheidstoets nodig hebben.</li></ul></div>
+      <div><h3>Argumenten voor</h3><ul><li>Planten die zelf tegen een ziekte kunnen, hoeven minder bespoten te worden.</li><li>Een ras aanpassen aan droogte of hitte duurt korter dan met kruisen.</li><li>Met lichtere regels kunnen ook kleine kwekers meedoen.</li></ul></div>
+      <div><h3>Argumenten tegen</h3><ul><li>Zonder etiket kun je in de winkel niet zelf kiezen.</li><li>Grote bedrijven kunnen octrooi vragen op de aangepaste planten.</li><li>Sommige onderzoekers vinden dat ook kleine aanpassingen een veiligheidstoets nodig hebben.</li></ul></div>
     </div>
     <p class="bron">Bronnen: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601388">Verordening (EU) 2026/1388</a>, <a href="https://www.bvl.bund.de/EN/Tasks/GeneticEngineering/1_Tasks/08_New_Genomic_Techniques/02_LegislativeInitiatives_to_Regulate_NGT_Organisms/regulations_NGT_node.html">uitleg van de Duitse toezichthouder BVL</a>, <a href="https://www.preprints.org/manuscript/202609.2120">de grens van twintig</a>, <a href="https://food.ec.europa.eu/plants/new-genomic-techniques_en">Europese Commissie</a>, <a href="https://nos.nl/l/2627448">NOS, augustus 2026</a>, <a href="https://www.bnnvara.nl/zembla/artikelen/genetische-modificatie-uitgelegd-wat-wil-de-eu-veranderen">Zembla over de twijfels</a>, <a href="https://www.t-pirc.tsukuba.ac.jp/wp/wp-content/uploads/2021/12/GABA-enriched-tomato-is-first-CRISPR-edited-food-to-enter-market.pdf">Nature Biotechnology over de tomaat</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2702805">onderzoek naar mais</a>.</p>
+    <details class="diep"><summary>Hoe je een plant meer GABA laat maken</summary><div class="diep-in"><p>Het enzym GAD maakt GABA uit glutamaat. Aan het eind van dat eiwit zit een staart die het enzym afremt, tot calcium en calmoduline eraan binden. Onderzoekers in Tsukuba plaatsten met Cas9 een stopteken vlak voor die staart, in het gen SlGAD3. Het enzym mist dan 37 aminozuren en staat altijd aan.</p><p>In hun proefplanten steeg het GABA-gehalte 7 tot 15 keer. Het ras in de winkel zit op vier tot vijf keer. Het gen is dus niet uitgezet, het verloor zijn rem. Dat is dezelfde gedachte als bij de behandeling van sikkelcelziekte, op eiwitniveau.</p></div></details>
+    <details class="diep"><summary>De Europese grens van twintig</summary><div class="diep-in"><p>Verordening (EU) 2026/1388 noemt een plant gelijkwaardig aan gewone veredeling (categorie 1) als:</p><ul><li>er hooguit 20 aanpassingen zijn per <b>monoploïd genoom</b>, dat is één volledige set chromosomen;</li><li>elke vervanging of invoeging hooguit 20 letters telt, terwijl een deletie elke lengte mag hebben;</li><li>er in elk eiwitcoderend stuk hooguit drie aanpassingen zitten;</li><li>langere stukken DNA alleen uit planten komen waarmee gekruist kan worden, en geen bestaand gen onderbreken.</li></ul><p>Een aardappel met vier sets chromosomen mag er dus meer hebben dan een tomaat met twee. De telling geeft problemen. De wet zegt niet hoe ver twee aanpassingen uit elkaar moeten liggen om als twee te tellen. Ook is achteraf niet altijd te zien of een verandering door de techniek kwam of vanzelf ontstond. Dat laatste maakt controle op import lastig.</p><p>Het onderliggende meningsverschil gaat over de vraag wat je beoordeelt: de methode waarmee een plant is gemaakt, of de eigenschap die eruit komt. Het aantal veranderde letters zegt weinig over het effect. De eerste proef op deze pagina laat dat zien.</p></div></details>
   </section>
 
   <section class="stuk" id="grens-trekken">
     <div class="tekst">
-      <h2>Waar trek jij de grens?</h2>
-      <p>Zes keer dezelfde techniek. Er is geen goed antwoord. Kies eerst zelf, dan zie je wat nu mag.</p>
+      <h2>Waar ligt de grens?</h2>
+      <p>Zes toepassingen van genetische modificatie. Bepaal per toepassing je eigen standpunt. Daarna zie je wat nu is toegestaan.</p>
     </div>
     <ul class="grens" id="grens"></ul>
     <p class="uitkomst" id="grens-tekst" aria-live="polite">Je keuzes worden niet bewaard.</p>
-    <p class="bron">Bronnen: <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/biotechnologie/kansen-en-risicos-biotechnologie">Rijksoverheid over biotechnologie</a> en <a href="https://www.repository.cam.ac.uk/handle/1810/342599">onderzoek naar DNA en lengte</a>. De andere bronnen staan hierboven.</p>
+    <details class="diep"><summary>Waarom je lengte niet kunt bestellen</summary><div class="diep-in"><p>Sikkelcelziekte hangt af van één letter. De meeste eigenschappen zijn <b>polygeen</b>: heel veel plaatsen dragen elk een klein beetje bij. Een studie met 5,4 miljoen mensen vond 12.111 plaatsen die samenhangen met lengte. Samen verklaren ze ongeveer 40 procent van de verschillen tussen mensen van Europese afkomst, en in andere bevolkingsgroepen 10 tot 20 procent.</p><p>Een <b>associatie</b> is nog geen oorzaak. Vaak ligt de gevonden letter alleen dicht bij de letter die het werk doet. Veel plaatsen beïnvloeden ook meer dan één eigenschap, zodat een verandering onbedoelde gevolgen kan hebben. En elke extra knip brengt nieuwe risico’s mee. Voor eigenschappen als lengte of intelligentie ontbreekt dus de kennis, los van de vraag of je het zou willen.</p></div></details>
+    <p class="bron">Bronnen: <a href="https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/biotechnologie/kansen-en-risicos-biotechnologie">Rijksoverheid over biotechnologie</a> en <a href="https://www.repository.cam.ac.uk/handle/1810/342599">onderzoek naar DNA en lengte</a>. De andere bronnen staan hierboven en hieronder.</p>
+  </section>
+
+  <section class="stuk" id="open">
+    <div class="tekst">
+      <h2>Wat nog niet vaststaat</h2>
+      <ul class="open">
+        <li><b>Hoe lang het werkt.</b> De eerste mensen met sikkelcelziekte zijn pas sinds 2019 behandeld. Aangepaste stamcellen kunnen in theorie een leven lang meegaan, maar dat is nog niet gezien.</li>
+        <li><b>Hoe zeldzaam schade is.</b> Een risico van één op de duizend valt niet op bij enkele tientallen patiënten.</li>
+        <li><b>Voor wie het beschikbaar komt.</b> De meeste mensen met sikkelcelziekte wonen in Afrika bezuiden de Sahara. Een behandeling met stamcellen en chemotherapie is daar zelden haalbaar.</li>
+        <li><b>Wat de nieuwe plantenregels veranderen.</b> Of lichtere regels vooral kleine kwekers helpen of juist de grote octrooihouders, blijkt pas na 2028.</li>
+      </ul>
+    </div>
+    <details class="diep"><summary>De oorspronkelijke artikelen</summary><div class="diep-in"><ol class="literatuur">
+      <li>M. Jinek e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6286148">A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity</a> (Science, 2012). Het artikel waarmee Cas9 van een bacterieel afweersysteem een programmeerbaar gereedschap werd.</li>
+      <li>W.A. Eaton en H.F. Bunn, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5437829">Treating sickle cell disease by targeting HbS polymerization</a> (Blood, 2017). Verklaart de wachttijd, de dertigste macht en de rol van foetaal hemoglobine.</li>
+      <li>A.C. Allison, <a href="https://pubmed.ncbi.nlm.nih.gov/13115700/">Protection afforded by sickle-cell trait against subtertian malareal infection</a> (BMJ, 1954). Het eerste bewijs voor natuurlijke selectie door een ziekte bij mensen.</li>
+      <li>S.M. Taylor e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3404513">Impact of haemoglobinopathies on the clinical epidemiology of malaria</a> (Lancet Infectious Diseases, 2012). De meta-analyse achter de 90 procent.</li>
+      <li>D. Shriner en C.N. Rotimi, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5985360">Whole-genome-sequence-based haplotypes reveal single origin of the sickle allele</a> (AJHG, 2018). Ouderdom en evenwicht van de mutatie.</li>
+      <li>M. Pacesa e.a., <a href="https://link.springer.com/article/10.1038/s41586-022-05114-0">R-loop formation and conformational activation mechanisms of Cas9</a> (Nature, 2022). Laat stap voor stap zien hoe het enzym een plaats controleert.</li>
+      <li>M.M. Vicente e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8484971">overzicht van off-target-effecten</a> (2021), en I.M. Slaymaker e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4714946">Rationally engineered Cas9 nucleases with improved specificity</a> (Science, 2016).</li>
+      <li>F. Allen e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6949135">Predicting the mutations generated by repair of Cas9-induced double-strand breaks</a> (Nature Biotechnology, 2018). De verdeling in het knipproefje.</li>
+      <li>P.J. Chen en D.R. Liu, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10989687/">Prime editing for precise and highly versatile genome manipulation</a> (Nature Reviews Genetics, 2022). Goed startpunt voor de nieuwere methoden.</li>
+      <li>G.A. Newby e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8266759">Base editing of haematopoietic stem cells rescues sickle cell disease in mice</a> (Nature, 2021). De omweg via hemoglobine Makassar.</li>
+      <li>N. Liu e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5889339">Direct promoter repression by BCL11A controls the fetal to adult hemoglobin switch</a> (Cell, 2018), en M.C. Canver e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/26375006/">BCL11A enhancer dissection by Cas9-mediated in situ saturating mutagenesis</a> (Nature, 2015).</li>
+      <li>H. Frangoul e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/33283989/">CRISPR-Cas9 gene editing for sickle cell disease and β-thalassemia</a> (NEJM, 2021), met de controle op off-target-knippen, en <a href="https://pubmed.ncbi.nlm.nih.gov/38661449/">Exagamglogene autotemcel for severe sickle cell disease</a> (NEJM, 2024), met de uitkomsten.</li>
+      <li>K.Y. Fertrin e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4123428">Incomplete resistance of human sickle F-cells to ex vivo hypoxia-induced sickling</a> (Blood, 2014).</li>
+      <li>K. Musunuru e.a., <a href="https://www.med.upenn.edu/cstr/assets/user-content/Fall%202025/Patient-Specific%20In%20Vivo%20Gene%20Editing%20to%20Treat%20a%20Rare%20Genetic%20Disease.pdf">Patient-specific in vivo gene editing to treat a rare genetic disease</a> (NEJM, 2025). De behandeling van KJ.</li>
+      <li>M.V. Zuccaro e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/33125898/">Allele-specific chromosome removal after Cas9 cleavage in human embryos</a> (Cell, 2020), en H. Wang en H. Yang, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6490877">Gene-edited babies: what went wrong and what could go wrong</a> (PLoS Biology, 2019).</li>
+      <li>S. Nonaka e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5539196">Efficient increase of GABA content in tomato fruits by targeted mutagenesis</a> (Scientific Reports, 2017).</li>
+      <li>L. Yengo e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9605867/">A saturated map of common genetic variants associated with human height</a> (Nature, 2022).</li>
+      <li>Over de telregels in de verordening: <a href="https://www.preprints.org/manuscript/202609.2120">voorpublicatie uit september 2026</a>, nog niet door vakgenoten beoordeeld.</li>
+    </ol></div></details>
   </section>
 
   <footer>
     <p>Geschreven op 24 december 2026. Regels, prijzen en behandelingen veranderen snel. Dit is uitleg, geen medisch advies. Heb je vragen over een erfelijke ziekte, ga dan naar je huisarts.</p>
   </footer>
 </main>
-<noscript><p class="kolom">De proefjes op deze pagina hebben JavaScript nodig.</p></noscript>
+<noscript><p class="kolom">De modellen op deze pagina hebben JavaScript nodig.</p></noscript>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="teken.js?v=1"></script>
-<script src="letters.js?v=1"></script>
-<script src="cel.js?v=1"></script>
-<script src="regels.js?v=1"></script>
+<script src="letters.js?v=2"></script>
+<script src="cel.js?v=2"></script>
+<script src="regels.js?v=2"></script>
+<script src="modellen.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
 </body>
 </html>
