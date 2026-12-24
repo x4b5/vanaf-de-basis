@@ -22,7 +22,7 @@ De tekenstijl zelf staat in de map van het thema, niet hier.
 <html lang="nl" data-onderwerp="mcp">
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=2">
 <link rel="stylesheet" href="mcp.css?v=3">
 ...
 <script src="../stijl/helder.js?v=1"></script>
@@ -44,12 +44,13 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Thuisbatterij | aqua met zongeel | Red Hat Display | Opengewerkt huis: dunne donkere omtrek, felle techniek, bleke meubels |
 | MCP | mintgroen | Schibsted Grotesk | Metrokaart: dikke gekleurde lijnen, ronde haltes, stekkers en stopcontacten |
 | Kortste dag | lichtblauw met avondoranje | Familjen Grotesk | Landschap: kleurverlopen in de lucht, silhouetten, een grote zon |
+| Vaccins en mRNA | zalmroze | Baloo 2 | Bobbels en kralen: alles bestaat uit bolletjes, en de platen passen in elkaar als je inzoomt |
 | Wat komt eraan? | koraal | Gabarito | Maquette: schuine blokken met drie tinten per blok, als speelgoed op tafel |
 | Werken met Claude | lila | Funnel Display | Bureau van boven: briefjes, mappen en potloden, los neergelegd |
 | Computer science | roze met munt | Handjet | Pixels: alles op een raster van vierkantjes, zonder ronde hoeken |
 | Git en GitHub | appelgroen | Lexend | Stickers: dikke ronde omtrek, taart, foto's en een map met kelder |
 | Digitale veiligheid | cyaan met geel | Zilla Slab | Slotenmaker: sloten en sleutels doorgezaagd, metaal in twee tinten, pinnen elk een kleur |
-| Vaccins en mRNA | zalmroze | Baloo 2 | Bobbels en kralen: alles bestaat uit bolletjes, platen die in elkaar passen als je inzoomt |
+| Quantumcomputer | abrikoos met paars | Syne | Rimpels in water: ringen en bulten zonder omtrek, oranje is omhoog en paars omlaag |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

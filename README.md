@@ -7,11 +7,13 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Energie: een thema met een overzicht in `energie/` en twee pagina's, Saldering in `saldering/` en Thuisbatterij in `thuisbatterij/`
 - MCP: één pagina, staat in deze repo in `mcp/`
 - De kortste dag: één pagina, staat in deze repo in `kortste-dag/`
+- Vaccins en mRNA: je zoomt van een mens naar de letters van het recept en weer uit tot een dorp, staat in deze repo in `vaccins/`
 - Wat komt eraan?: één pagina over zes technologische ontwikkelingen, staat in deze repo in `ontwikkelingen/`
 - Werken met Claude: één pagina over CLAUDE.md, MCP, skills, subagents, hooks, artifacts en het vak eromheen, staat in deze repo in `ai-toepassen/`
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
+- De quantumcomputer: je zoekt een sleutel in acht kluisjes, eerst zelf en dan met golven, staat in deze repo in `quantumcomputer/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -59,6 +61,11 @@ Wikimedia Commons; maker en licentie staan in het onderschrift.
 `git/` is een verhaal in plaats van een pagina met hoofdstukken: één verslag dat van maandag tot vrijdag misgaat. Alle momenten, teksten en keuzes
 staan in het lijstje `MOMENTEN` in `verhaal.js`, het gereedschap dat je onderweg krijgt in `GEREEDSCHAP`, en de werktafel in `platen.js`.
 
+In `vaccins/` hoort bij elk stuk tekst een plaat (`data-plaat`), en de platen zitten in elkaar: dorp, mens, arm of lymfeklier, cel, en daarin het vetbolletje
+en het ribosoom. `platen.js` tekent ze, `zoom.js` is de camera, `proeven.js` heeft de proefjes met hun cijfers en teksten, `teken.js` het gereedschap en de vaste
+kleuren. De cijfers zijn van december 2026. Vooral de vaccinatiegraad (elk jaar in juni) en de stukjes over griep en kanker (`STRAKS` in `proeven.js`) verouderen snel.
+De foto's in `vaccins/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
 
 De tekst van `digitale-veiligheid/` komt van [digi-fort.nl](https://digi-fort.nl/) en is daarna losgeknipt: een wijziging daar
@@ -73,3 +80,8 @@ een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met 
 
 Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.
+
+In `quantumcomputer/` speelt de lezer één spel twee keer: een sleutel zoeken in acht kluisjes. `kluisjes.js` is het spel bovenaan, `machine.js` de zoekmachine
+(het algoritme van Grover, doorgerekend), `proeven.js` heeft de proefjes ertussen en `binnenkant.js` de opengewerkte machine. Oranje is overal een golf omhoog, paars een golf
+omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de meetlat (`LAT` in `proeven.js`) en de tekst onder "Hoe ver zijn we?" aan. De foto's in
+`quantumcomputer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
