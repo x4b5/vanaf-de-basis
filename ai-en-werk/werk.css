@@ -1,0 +1,51 @@
+/* AI en werk: een houten blokkendoos. Een baan is een stapel blokken. Turkoois is overal AI, hout is een mens, rood is herstellen of tekort. */
+[hidden] { display: none !important; }
+h1, h2, h3, h4 { font-weight: 600; } h4 { margin: 0; font: 600 1.125rem/1.25 var(--titel); }
+button { border: 2px solid var(--inkt); border-radius: 12px; }
+.groot { padding: 10px 22px; background: var(--ti); color: #fff; border-color: var(--ti); } .groot:hover { background: var(--al); }
+.groot[aria-pressed=true] { background: var(--fel); color: var(--ti); }
+svg text.vet { font-weight: 600; }
+.uitkomst { min-height: 3.2em; font-size: 1.1875rem; } main > .breed > .uitkomst { max-width: 50rem; }
+.keuzerij { display: flex; flex-wrap: wrap; gap: 8px; }
+.keuzerij [aria-pressed=true], .antwoorden [aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+main > .breed > .plaat { margin-top: 20px; } main > .breed > details { margin-top: 12px !important; } main .plaat svg { background: color-mix(in srgb, var(--kleur) 34%, #fff); border-radius: 18px; }
+
+#winkel { background: #fff4e3; border-radius: 18px; }
+.mens { cursor: pointer; outline: none; } .mens .achter { fill: transparent; } .mens:hover .achter { fill: #ffe6c4; } .mens.aan .achter { fill: #ffd9a6; } .mens:focus-visible .achter { stroke: var(--ti); stroke-width: 3; }
+.onder-winkel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; margin: 24px 0; align-items: start; }
+.onder-winkel p { margin-top: 14px; } #winkel-tekst { font-size: 1.1875rem; }
+.sleutel { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; } .sleutel li, .kaart li { display: flex; align-items: center; gap: 12px; } .sleutel svg, .kaart li svg { flex: none; width: 46px; }
+.kaart { padding: 22px 26px; border-radius: 18px; background: #fff; color: var(--ti); min-height: 21rem; } .kaart h2 { font-size: 1.5rem; }
+.kaart ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; } .kaart i { margin-left: auto; font-style: normal; font-size: .9375rem; text-align: right; }
+
+.dag { max-width: none !important; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 48px; align-items: start; }
+.klus { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 12px 0; border-bottom: 1px solid var(--lijn); } .klus span { color: var(--zacht); white-space: nowrap; } .klus button { padding-inline: 14px; }
+.dag-uitslag { position: sticky; top: 16px; padding: 22px; border-radius: 18px; background: color-mix(in srgb, var(--kleur) 34%, #fff); color: var(--ti); } .dag-uitslag .groot { margin-top: 10px; }
+#dagbalk text { fill: var(--ti); }
+#dag-tekst { margin-top: 14px; min-height: 8em; } #dag-tekst ul { margin: 10px 0 0; gap: 6px; } #dag-tekst li::marker { color: var(--ti); }
+.schuiven { max-width: none !important; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; }
+
+.vroeger { max-width: none !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } .vroeger article > * + * { margin-top: 12px; }
+.vroeger img { aspect-ratio: 960 / 620; object-fit: cover; border-radius: 14px; } .vroeger figcaption { min-height: 4.4em; } .gok { display: flex; flex-wrap: wrap; gap: 8px; } .gegokt { font-weight: 600; } .antwoord p + p { margin-top: 10px; }
+.neem { cursor: pointer; outline: none; } .neem rect { fill: var(--fel); stroke: var(--ti); stroke-width: 2.4; } .neem:hover rect { fill: #fff; } .neem:focus-visible rect { stroke-width: 5; } svg .neem text { font-weight: 600; }
+.tweeluik { max-width: none !important; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; } .tweeluik p { margin-top: 8px; }
+
+.honderd { max-width: none !important; display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px 56px; align-items: center; } .honderd > svg { background: color-mix(in srgb, var(--kleur) 34%, #fff); border-radius: 18px; }
+.antwoorden { display: flex; flex-wrap: wrap; gap: 8px; } .honderd .uitkomst { margin-top: 18px; }
+.planken { max-width: none !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .plankvak { display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 0; border-radius: 18px 18px 6px 6px; border-bottom: 12px solid #c98b4a; background: color-mix(in srgb, var(--kleur) 34%, #fff); color: var(--ti); }
+.plankvak > div { margin-top: auto; display: flex; flex-wrap: wrap; align-items: end; } .plankvak button { flex: 1 1 auto; border-color: var(--ti); border-radius: 5px; color: var(--ti); }
+.plankvak.a button { background: #7fe0d3; } .plankvak.s button { background: linear-gradient(100deg, #ffe9cb 50%, #7fe0d3 50.5%); } .plankvak.h button { background: #ffe9cb; } .plankvak button[aria-pressed=true], .plankvak button:hover { background: var(--fel); }
+
+.bouw { max-width: none !important; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
+.invoer { display: flex; gap: 8px; margin-top: 6px; } .invoer input { flex: 1; min-width: 0; min-height: 44px; padding: 6px 12px; border: 2px solid var(--inkt); border-radius: 12px; background: var(--papier); color: var(--inkt); font: 400 1rem var(--tekst); } .invoer button { white-space: nowrap; }
+.ideeen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; } .ideeen button { border-width: 1px; font-weight: 400; }
+.mijn-lijst { list-style: none; padding: 0; margin: 18px 0 0; gap: 0; } .mijn-lijst li { padding: 12px 0; border-top: 1px solid var(--lijn); } .mijn-lijst p { display: flex; justify-content: space-between; align-items: center; gap: 12px; overflow-wrap: anywhere; } .mijn-lijst p button { flex: none; border-width: 1px; font-weight: 400; }
+.mijn-lijst label { justify-content: flex-start; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; } .mijn-lijst input { flex: none; width: 20px; height: 20px; accent-color: var(--al); }
+footer h2 { font-size: 1.5rem; } footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+@media (max-width: 860px) {
+  .onder-winkel, .dag, .schuiven, .tweeluik, .honderd, .bouw { grid-template-columns: minmax(0, 1fr); }
+  .vroeger, .planken { grid-template-columns: minmax(0, 1fr); } .vroeger figcaption { min-height: 0; }
+  .dag-uitslag { position: static; } .kaart { padding: 18px; min-height: 0; } .bouw .plaat { max-width: 320px; margin-inline: auto; }
+}
+@media (max-width: 700px) { main .plaat svg, #winkel { border-radius: 0; } .bouw .plaat svg { border-radius: 18px; } }
