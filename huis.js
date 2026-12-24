@@ -8,7 +8,7 @@
     { id: 'ai', aan: 'huis', bij: [180, 342], naar: [142, 300], kort: 'AI', naam: 'De computer', vraag: 'Wat doe je als je de regels niet kunt opschrijven?', onderwerp: 'AI', url: 'https://x4b5.github.io/ai-vanaf-de-basis/' },
     { id: 'hoe-ai-leert', aan: 'huis', bij: [-34, 196], klein: [6, 150], naar: [118, 196], links: true, kort: 'Hoe AI leert', naam: 'Het schoolbord op zolder', vraag: 'Waarom leest AI jouw 1 als een 9?', onderwerp: 'hoe AI leert', url: 'hoe-ai-leert/' },
     { id: 'economie', aan: 'huis', bij: [12, 512], klein: [34, 512], naar: [84, 440], kort: 'Economie', naam: 'De spaarpot', vraag: 'Waar komt nieuw geld vandaan?', onderwerp: 'economie', url: 'https://x4b5.github.io/economie-vanaf-de-basis/' },
-    { id: 'energie', aan: 'huis', bij: [96, 68], klein: [84, 76], naar: [136, 118], links: true, ook: { aan: 'schuur', bij: [62, 262], naar: [45, 392] }, kort: 'Energie', naam: 'De zonnepanelen en de batterij', vraag: 'Wat is je zonnestroom ’s avonds nog waard?', onderwerp: 'energie', url: 'energie/' },
+    { id: 'energie', aan: 'huis', bij: [96, 68], klein: [84, 76], naar: [136, 118], links: true, ook: { aan: 'schuur', bij: [48, 262], naar: [45, 392], links: true }, kort: 'Energie', naam: 'De zonnepanelen en de batterij', vraag: 'Wat is je zonnestroom ’s avonds nog waard?', onderwerp: 'energie', url: 'energie/' },
     { id: 'mcp', aan: 'huis', bij: [408, 556], naar: [432, 440], kort: 'MCP', naam: 'De telefoon aan de lader', vraag: 'Hoe komt AI met één stekker bij al je apps?', onderwerp: 'MCP', url: 'mcp/' },
     { id: 'kortste-dag', aan: 'huis', bij: [470, 122], naar: [456, 262], kort: 'Kortste dag', naam: 'Het slaapkamerraam', vraag: 'Waarom blijft het na de kortste dag ’s ochtends nog donker?', onderwerp: 'de kortste dag', url: 'kortste-dag/' },
     { id: 'ontwikkelingen', aan: 'mast', bij: [-84, 72], naar: [0, 130], klein: [-4, 72], kort: 'Wat komt eraan?', naam: 'De hoogspanningsmast', vraag: 'Waarom sta je in de rij voor stroom?', onderwerp: 'wat eraan komt', url: 'ontwikkelingen/' },
@@ -19,7 +19,8 @@
     { id: 'quantumcomputer', aan: 'schuur', bij: [150, 312], klein: [112, 316], naar: [106, 392], kort: 'Quantum', naam: 'Het sleutelkastje in de schuur', vraag: 'Hoe vind je een sleutel in acht kluisjes zonder ze allemaal te openen?', onderwerp: 'de quantumcomputer', url: 'quantumcomputer/' },
     { id: 'ai-en-werk', aan: 'huis', bij: [392, 194], naar: [390, 270], kort: 'AI en werk', naam: 'De werktas aan de haak', vraag: 'Welke blokken gaan er uit jouw werkweek?', onderwerp: 'AI en werk', url: 'ai-en-werk/' },
     { id: 'dna', aan: 'huis', bij: [100, 556], naar: [152, 446], kort: 'DNA', naam: 'De tomatenplant', vraag: 'Wat als er in je DNA één letter verkeerd staat?', onderwerp: 'DNA aanpassen', url: 'dna/' },
-    { id: 'filosofie', aan: 'huis', bij: [296, 556], naar: [312, 414], kort: 'Filosofie', naam: 'De spiegel boven de bank', vraag: 'Is daar iemand?', onderwerp: 'AI en filosofie', url: 'filosofie/' }
+    { id: 'filosofie', aan: 'huis', bij: [296, 556], naar: [312, 414], kort: 'Filosofie', naam: 'De spiegel boven de bank', vraag: 'Is daar iemand?', onderwerp: 'AI en filosofie', url: 'filosofie/' },
+    { id: 'kernfusie', aan: 'schuur', bij: [118, 200], naar: [118, 262], kort: 'Kernfusie', naam: 'De ster op de schuur', vraag: 'Hoe houd je iets vast van 150 miljoen graden?', onderwerp: 'kernfusie', url: 'kernfusie/' }
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -92,7 +93,8 @@
   }
 
   function schuur(x) {
-    let s = `<g transform="translate(${x})">` + pad('M6 352L70 312L134 352V494H6Z', '#fff3d9', 0) + vlek('M6 494l16 -16H118l16 16Z', '#f3dcbd');
+    // de ster op het dak
+    let s = `<g transform="translate(${x})">` + ding('kernfusie', pad('M118 340V284', 'none', 6, T) + pad(reeks(10, i => { const h = i * 0.6283 - 1.5708, r = i % 2 ? 12 : 27; return (i ? 'L' : 'M') + f1(118 + Math.cos(h) * r) + ' ' + f1(262 + Math.sin(h) * r); }) + 'Z', '#ff4fc8', 3, T) + rond(118, 262, 6, WIT, 0)) + pad('M6 352L70 312L134 352V494H6Z', '#fff3d9', 0) + vlek('M6 494l16 -16H118l16 16Z', '#f3dcbd');
     s += ding('energie', pad('M20 372l9 -7h50v106l-9 7Z', A, 3, T) + vak(20, 372, 50, 106, WIT, 3, 4, T) + vak(27, 380, 36, 90, '#e8f3ec', 2, 2, T) + vak(27, 412, 36, 58, K, 2, 2, T) + pad('M48 392l-13 26h9l-4 20l15 -27h-9l5 -19Z', '#ff9a5c', 2.4, T));
     s += ding('quantumcomputer', vak(82, 384, 46, 44, K, 3, 4, T) + reeks(8, i => vak(86 + (i % 4) * 10, 389 + Math.floor(i / 4) * 18, 8, 15, i === 5 ? '#ffe14d' : A, 1.4, 1.5, T)));
     s += rond(96, 474, 14, 'none', 2.4, STIL) + rond(122, 474, 14, 'none', 2.4, STIL) + pad('M96 474l7 -22h14l6 22M103 452l8 22h-15M117 452l-6 22M99 450h9M117 452l-3 -9h8', 'none', 2.4, STIL);

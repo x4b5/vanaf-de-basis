@@ -54,6 +54,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | AI en werk | blank hout met turkoois | Fredoka | Blokkendoos: houten poppetjes die hun werk als stapel blokken dragen |
 | DNA aanpassen | oranje met pruim | Fredoka | Kralensnoer: elke letter een kraal met een vaste kleur, cellen als zachte vormen zonder omtrek, paars is veranderd |
 | AI en filosofie | oranje met paarse inkt | Young Serif | Lantaarns: effen figuren zonder omtrek, elk met een rond raampje. Geel licht betekent dat daar iemand iets meemaakt |
+| Kernfusie | orchidee met neonroze | Tilt Neon | Neonbuizen: dikke glazen lijnen met een witte kern. Roze is plasma, blauw is magneet, groen is de wand, oranje is warmte |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
