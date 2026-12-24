@@ -20,10 +20,10 @@
     svg.innerHTML = s;
   }
   function zeg(t) {
-    if (t < 1000) return 'Ze komen niet eens in de buurt. Kamertemperatuur is voor kernen slenteren.';
-    if (t < 5e6) return 'Ze ketsen af. De afstoting wint het nog met gemak.';
-    if (t < 50e6) return 'Al dichterbij. In de zon lukt het bij deze hitte een enkele keer, maar daar kun je geen centrale op laten draaien.';
-    return 'Raak! Ze smelten samen tot helium. Er schiet een neutron weg, met de meeste energie. In het echt lukt dit zelfs bij deze hitte maar bij een klein deel van de botsingen.';
+    if (t < 1000) return 'Bij kamertemperatuur keren ze al om voor ze bij elkaar in de buurt zijn.';
+    if (t < 5e6) return 'De afstoting is nog veel te sterk. De kernen ketsen af.';
+    if (t < 50e6) return 'Ze komen dichterbij. In de zon lukt het bij deze temperatuur een enkele keer. Voor een centrale is dat veel te weinig.';
+    return 'De kernen smelten samen tot helium. Een neutron vliegt weg met de meeste energie. In werkelijkheid lukt dit ook bij deze temperatuur maar bij een klein deel van de botsingen.';
   }
   function schiet() {
     const t = temp(), raak = t >= 50e6, dicht = raak ? 0 : Math.max(0.06, 0.8 - 0.76 * Math.log(t / 20) / Math.log(50e6 / 20)), duur = 900 - 500 * schuif.value / 1000, beurt = ++bezig, start = performance.now();

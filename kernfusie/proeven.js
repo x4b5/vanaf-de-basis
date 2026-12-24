@@ -7,7 +7,7 @@
   /* iemand van 1,75 m, op een schaal van px pixels per meter */
   const mens = (x, y, px) => { const u = px * 1.75 / 100, p = (a, b) => `${(x + a * u).toFixed(1)} ${(y - b * u).toFixed(1)}`; return rond(x, y - 90 * u, (9 * u).toFixed(1), '#ffd9b8', 2.4) + pad(`M${p(-13, 76)}Q${p(0, 82)} ${p(13, 76)}L${p(10, 40)}L${p(9, 0)}L${p(2, 0)}L${p(0, 34)}L${p(-2, 0)}L${p(-9, 0)}L${p(-10, 40)}Z`, '#8f6bd8', 2.4); };
 
-  /* de pan */
+  /* het vat */
   const PAN = { koper: ['Koper', 1085, [226, 138, 84]], staal: ['IJzer', 1538, [160, 170, 186]], wolfraam: ['Wolfraam', 3422, [110, 104, 128]] }; let pan = 'koper';
   function tekenPan() {
     const t = +$('pan').value, [naam, punt, kl] = PAN[pan], b = doek($('p-pan'), 300), m = b / 2, w = Math.min(120, b * 0.28), f = Math.max(0, Math.min(1, (t - punt) / 260)), zak = f * 62;
@@ -18,7 +18,7 @@
     s += buis(`M${m - w - 26 * f} ${66 + zak}Q${m - w - 10 * f} ${120 + zak} ${m - w + 4} ${170 + zak * 0.55}Q${m - w + 6} ${216 + zak * 0.35} ${m - w + 46} ${218 + zak * 0.35}H${m + w - 46}Q${m + w - 6} ${216 + zak * 0.35} ${m + w - 4} ${170 + zak * 0.55}Q${m + w + 10 * f} ${120 + zak} ${m + w + 26 * f} ${66 + zak}`, kleur, 20);
     if (f > 0.3) s += [-0.6, 0.1, 0.7].map((a, i) => pad(`M${m + a * w} ${246 + i * 4}q-9 15 0 18q9 -3 0 -18Z`, kleur, 3)).join('');
     s += tekst(m, 32, f > 0 ? 'gesmolten' : `${naam} smelt bij ${getal(punt)} °C`, { vet: 600 }); $('p-pan').innerHTML = s; $('o-pan').textContent = graden(t);
-    $('pan-tekst').textContent = f > 0 ? (pan === 'wolfraam' ? 'Zelfs wolfraam, het metaal dat de meeste hitte verdraagt, is nu vloeibaar. En je moet nog 150 miljoen graden verder.' : `${naam} smelt. Pak een sterkere pan.`) : t > punt * 0.7 ? 'Hij gloeit al. Nog even doorstoken.' : 'De pan houdt het nog.';
+    $('pan-tekst').textContent = f > 0 ? (pan === 'wolfraam' ? 'Ook wolfraam, het metaal met het hoogste smeltpunt, is nu vloeibaar. Voor fusie is 150 miljoen graden nodig.' : `${naam} is gesmolten. Kies een materiaal met een hoger smeltpunt.`) : t > punt * 0.7 ? 'Het metaal gloeit en wordt zwakker.' : 'Het metaal is nog vast.';
   }
   const kiesPan = keuze($('pannen'), { koper: 'Koper', staal: 'IJzer', wolfraam: 'Wolfraam' }, k => { pan = k; tekenPan(); }, 'koper'); $('pan').addEventListener('input', tekenPan); opnieuw.push(tekenPan);
 
@@ -33,7 +33,7 @@
     s += tekst(b - 14, 34, kracht(W), { aan: 'end', maat: 24, vet: 600 }) + tekst(b - 14, 58, 'warmte, dag en nacht', { aan: 'end' });
     $('p-blok').innerHTML = s; $('o-blok').textContent = getal(z, 1) + ' meter';
     const wacht = `Een liter water kookt erop in ${duur(335000 / W)}.`;
-    $('blok-tekst').textContent = blok === 'zon' ? `${wacht} Per blok geeft de zon ongeveer evenveel warmte als een composthoop.` : blok === 'lijf' ? `${wacht} Een blok vol mensen geeft meer warmte dan een even groot blok uit het hart van de zon. Echt waar.` : `${wacht} Zo fel moet het in een fusiereactor branden: ruim tweeduizend keer zo fel als in de zon.`;
+    $('blok-tekst').textContent = blok === 'zon' ? `${wacht} Per kubieke meter geeft het hart van de zon ongeveer evenveel warmte als een composthoop.` : blok === 'lijf' ? `${wacht} Per kubieke meter geeft een menselijk lichaam ruim vier keer zo veel warmte als het hart van de zon.` : `${wacht} Dat is per kubieke meter ruim tweeduizend keer zo veel als in het hart van de zon.`;
   }
   keuze($('blokken'), Object.fromEntries(Object.entries(BLOK).map(([k, v]) => [k, v[0]])), k => { blok = k; tekenBlok(); }, 'zon'); $('blok').addEventListener('input', tekenBlok); opnieuw.push(tekenBlok);
 
@@ -55,7 +55,7 @@
   const zegLaser = t => { $('laser-tekst').textContent = t; };
   function vuur() {
     const ik = ++beurt, start = performance.now(), n = aan.filter(Boolean).length; if (!n) { zegLaser('Er brandt geen enkele straal.'); return; }
-    const klaar = () => zegLaser(n === 8 ? 'Raak. Alles kwam tegelijk in het midden aan. In het echt duurt het branden minder dan een miljardste seconde.' : `Mis. ${n === 1 ? 'Er duwde maar één straal' : `Er duwden maar ${n} van de 8 stralen`}. De brandstof glipt weg langs de kant waar niets drukt, zoals een waterballon tussen je vingers.`);
+    const klaar = () => zegLaser(n === 8 ? 'De druk kwam van alle kanten tegelijk en de brandstof ontstak. In werkelijkheid duurt de verbranding minder dan een miljardste seconde.' : `Geen ontsteking. ${n === 1 ? 'Er duwde maar één straal' : `Er duwden maar ${n} van de 8 stralen`}. De brandstof ontsnapt aan de kant waar de druk ontbreekt.`);
     zegLaser(''); if (rustig) { tekenLaser(1); klaar(); return; }
     (function stap(nu) { if (ik !== beurt) return; const p = Math.min(1, (nu - start) / 1500); tekenLaser(Math.max(0.001, p)); if (p < 1) requestAnimationFrame(stap); else klaar(); })(start);
   }
@@ -65,12 +65,12 @@
   zegLaser('Tik op een straal om hem uit te zetten.'); tekenLaser(); opnieuw.push(() => tekenLaser());
   keuze($('meten'), { licht: 'Alleen het laserlicht', net: 'Alle stroom uit het net' }, k => {
     const erin = k === 'licht' ? 2.08 : 300; $('m-in').style.width = Math.min(100, erin / Math.max(erin, 8.6) * 100) + '%'; $('m-uit').style.width = 8.6 / Math.max(erin, 8.6) * 100 + '%'; $('m-in-t').textContent = getal(erin, k === 'licht' ? 2 : 0) + ' MJ'; $('m-uit-t').textContent = '8,6 MJ';
-    $('meet-tekst').textContent = k === 'licht' ? 'Vier keer zoveel eruit als erin. Zo staat het in het nieuws, en het klopt.' : 'De lasers slurpen per schot ongeveer 300 megajoule stroom. Dan krijg je nog geen 3 procent terug. Dat klopt ook.';
+    $('meet-tekst').textContent = k === 'licht' ? 'Er komt ruim vier keer zo veel uit als erin ging. Zo staat het in het nieuws, en dat klopt.' : 'De lasers gebruiken per schot ongeveer 300 megajoule stroom. Dan komt er nog geen 3 procent terug. Dat klopt ook. De installatie is gebouwd voor onderzoek, niet om zuinig te zijn.';
   }, 'licht');
 
   /* de wand: x van 0 tot 1 is de weg van plasma naar achterkant */
   const VUL = { staal: ['Staal', '#b9b3c9'], water: ['Water', '#9fd8ff'], lithium: ['Lithium', '#8df0bd'] }; let vul = 'staal', N = [], T3 = [], n3 = 0, klok = 0, warm = 0, keer = 0;
-  const WANDTEKST = { staal: 'De wand wordt heet, dat is mooi. Maar er komt geen brandstof terug, en het staal wordt langzaam radioactief.', water: 'Water remt neutronen goed af en neemt de warmte mee. Nieuwe brandstof maakt het niet.', lithium: 'Raak. Een neutron breekt een lithiumkern in helium en tritium: precies de brandstof die je nodig hebt. Omdat er onderweg neutronen verloren gaan, meng je er een stof bij die er extra maakt, zoals beryllium of lood.' };
+  const WANDTEKST = { staal: 'De wand vangt de warmte op. Er komt geen brandstof terug, en het staal wordt langzaam radioactief.', water: 'Water remt neutronen goed af en neemt de warmte mee. Nieuwe brandstof maakt het niet.', lithium: 'Een neutron breekt een lithiumkern in helium en tritium, en dat is de gezochte brandstof. Omdat er neutronen verloren gaan, is er ook een stof nodig die er extra maakt, zoals beryllium of lood.' };
   function wand(dt) {
     const b = doek($('p-wand'), 260), x0 = b * 0.34, x1 = b * 0.72; klok += dt; warm = Math.min(1, warm + dt * 0.12);
     if (klok > 0.42 && N.length < 9) { klok = 0; keer++; N.push({ x: 0.1, y: 40 + (keer * 0.7549 % 1) * 180, stop: x0 / b + 0.05 + (keer * 0.5698 % 1) * 0.26, na: 0 }); }
@@ -91,12 +91,12 @@
     const xe = x(Math.min(eind, top)), ye = y(Math.max(0, 20 + per * Math.min(eind, top)));
     s += pad(`M${x(0)} ${y(20)}L${xe} ${ye}V${y(0)}H${x(0)}Z`, '#b9f5d6') + buis(`M${x(0)} ${y(20)}L${xe} ${ye}`, per < 0 ? ROOD : GROEN, 8) + tekst(x(0) + 6, 18, 'kilo tritium', { aan: 'start', maat: 15, vet: 600 });
     $('p-voorraad').innerHTML = s; $('o-broed').textContent = r;
-    $('broed-tekst').textContent = r > 100 ? 'De voorraad groeit. Met wat je overhoudt, kun je een volgende centrale starten.' : r === 100 ? 'Precies genoeg, zolang er nergens iets lekt of blijft hangen. In het echt wil je dus boven de 100 zitten.' : op > 1.5 ? `Na ${getal(op, 1)} jaar is alles op.` : `Na ${getal(op * 12, op * 12 < 3 ? 1 : 0)} maanden is al het tritium van de wereld op.`;
+    $('broed-tekst').textContent = r > 100 ? 'De voorraad groeit. Met het overschot kan een volgende centrale starten.' : r === 100 ? 'Precies genoeg, zolang er nergens iets lekt of blijft hangen. In de praktijk moet het dus boven de 100 liggen.' : op > 1.5 ? `Na ${getal(op, 1)} jaar is alles op.` : `Na ${getal(op * 12, op * 12 < 3 ? 1 : 0)} maanden is de hele wereldvoorraad op.`;
   }
   $('broed').addEventListener('input', voorraad); voorraad(); opnieuw.push(voorraad);
 
   /* de pech: de lijnen zijn geschetst */
-  const PECH = { niets: ['Niets stuk', t => 150, 'Hij brandt rustig door.'], gas: ['Draai de brandstof dicht', t => 150 * Math.exp(-t / 1.5), 'Er zit maar een paar gram brandstof in. Zonder nieuw gas dooft het plasma in een paar seconden.'], magneet: ['Zet een magneet uit', t => t < 0.15 ? 150 : 0, 'Het plasma slaat tegen de wand en is meteen koud. Die klap kan de machine flink beschadigen. Voor de bouwers is dit een van de grootste zorgen, voor de buurt is het geen ramp.'], lucht: ['Prik een gaatje in het vat', t => t < 0.05 ? 150 : 0, 'Er stroomt lucht naar binnen en het plasma is direct weg. Er is wel tritium in het gebouw. Daarom staat er een tweede, dicht gebouw omheen.'], koeling: ['Stop het koelwater', t => t < 2 ? 150 : 150 * Math.exp(-(t - 2) / 0.8), 'De reactor schakelt uit. De wand geeft daarna nog wat warmte na, omdat hij radioactief is geworden. Dat is veel minder dan bij een kerncentrale die splijt.'] }; let pech = 'niets';
+  const PECH = { niets: ['Geen storing', t => 150, 'Het plasma blijft op temperatuur.'], gas: ['Brandstof valt weg', t => 150 * Math.exp(-t / 1.5), 'Er zit minder dan een gram brandstof in het vat. Zonder nieuw gas dooft het plasma in een paar seconden.'], magneet: ['Magneet valt uit', t => t < 0.15 ? 150 : 0, 'Het plasma raakt de wand en is meteen koud. De klap kan de machine zwaar beschadigen. Dit is een van de grootste zorgen van de bouwers. Voor de omgeving is het gevaar klein.'], lucht: ['Lek in het vat', t => t < 0.05 ? 150 : 0, 'Er stroomt lucht naar binnen en het plasma is direct weg. Er is wel tritium in het gebouw. Daarom staat er een tweede, dicht gebouw omheen.'], koeling: ['Koelwater valt weg', t => t < 2 ? 150 : 150 * Math.exp(-(t - 2) / 0.8), 'De reactor schakelt uit. De wand geeft daarna nog wat warmte na, omdat hij radioactief is geworden. Dat is veel minder dan bij een kerncentrale die splijt.'] }; let pech = 'niets';
   function tekenPech() {
     const b = doek($('p-pech'), 230), x = t => 58 + t / 10 * (b - 78), y = g => 190 - g / 150 * 150, f = PECH[pech][1]; let d = ''; for (let i = 0; i <= 200; i++) d += (i ? 'L' : 'M') + x(i / 20).toFixed(1) + ' ' + y(f(i / 20)).toFixed(1);
     $('p-pech').innerHTML = [0, 50, 100, 150].map(g => pad(`M58 ${y(g)}H${b - 20}`, 'none', 1.4, GRIJS) + tekst(50, y(g) + 5, g, { aan: 'end', maat: 15 })).join('') + tekst(62, 22, 'miljoen graden', { aan: 'start', maat: 15, vet: 600 }) + [0, 5, 10].map(t => tekst(x(t), 216, t === 10 ? '10 seconden' : t, { maat: 15, aan: t === 10 ? 'end' : 'middle' })).join('') + buis(d, ROZE, 9);
@@ -117,17 +117,17 @@
   }
   ['kwh', 'jaren'].forEach(i => $(i).addEventListener('input', lepel)); lepel(); opnieuw.push(lepel);
 
-  /* de jaartallen: vol is gelukt, half is gepland, open is hoop */
+  /* de jaartallen: vol is gelukt, half is gepland, open is een ambitie */
   const JAREN = [[2022, 'Laser: meer eruit dan het licht erin', 0], [2023, 'JET: record van 69 megajoule', 0], [2027, 'SPARC: eerste plasma', 1], [2032, 'ARC: eerste centrale aan het net', 2], [2034, 'ITER: eerste proeven', 1], [2039, 'ITER: echte fusiebrandstof', 1]];
   function jaren() {
     const g = +$('gok').value, b = doek($('p-jaren'), 330), x = j => 16 + (j - 2020) / 60 * (b - 32); let s = [2020, 2040, 2060, 2080].map(j => pad(`M${x(j)} 34V300`, 'none', 1.4, GRIJS) + tekst(x(j), 322, j, { maat: 15, aan: j === 2020 ? 'start' : j === 2080 ? 'end' : 'middle' })).join('');
     const smal = b < 480; s += buis(`M${x(g)} 36V300`, ROZE, 8) + JAREN.map(([j, t, z], i) => { const y = 62 + i * 41, r = rond(x(j), y, 9, z === 0 ? GROEN : z === 1 ? GEEL : '#fff', 3), w = window.Helder.wijd(t) * (smal ? 14.5 : 16); return (z === 2 ? r.replace('/>', ' stroke-dasharray="4 4"/>') : r) + `<rect x="${x(j) + 14}" y="${y - 13}" width="${w + 12}" height="26" rx="13" fill="#fff7fe"/>` + tekst(x(j) + 20, y + 5, t, { aan: 'start', maat: smal ? 14.5 : 16, vet: 400 }); }).join('');
-    s += [['gelukt', GROEN], ['gepland', GEEL], ['hoop', '#fff']].map(([t, k], i) => { const q = 18 + i * 96, r = rond(q, 16, 7, k, 2.6); return (i === 2 ? r.replace('/>', ' stroke-dasharray="4 3"/>') : r) + tekst(q + 13, 21, t, { aan: 'start', maat: 15 }); }).join('');
+    s += [['gelukt', GROEN], ['gepland', GEEL], ['ambitie', '#fff']].map(([t, k], i) => { const q = 18 + i * 96, r = rond(q, 16, 7, k, 2.6); return (i === 2 ? r.replace('/>', ' stroke-dasharray="4 3"/>') : r) + tekst(q + 13, 21, t, { aan: 'start', maat: 15 }); }).join('');
     $('p-jaren').innerHTML = s; $('o-gok').textContent = g;
-    $('gok-tekst').textContent = g < 2032 ? 'Dat is sneller dan de grootste optimisten beloven. SPARC is voor ongeveer driekwart klaar en moet eerst nog laten zien dat het werkt.'
+    $('gok-tekst').textContent = g < 2032 ? 'Dat is sneller dan zelfs de bedrijven in deze sector beloven. SPARC is voor ongeveer driekwart klaar en moet eerst nog laten zien dat het werkt.'
       : g < 2039 ? 'Dan moet het bedrijf achter SPARC gelijk krijgen. Dat wil begin jaren dertig een centrale aan het net hebben. Er is nog geen enkele gebouwd.'
       : g < 2055 ? 'ITER heeft dan met echte brandstof gedraaid, als alles volgens plan gaat. Het plan is al vaak verschoven: de eerste proeven stonden ooit voor 2025. ITER levert zelf geen stroom, dus daarna moet er nog een centrale komen.'
-      : 'Je rekent op tegenslag. Dat is niet gek: de wand, de brandstof en de prijs zijn nog niet opgelost. Niemand kan je een zeker jaartal geven.';
+      : 'Dan is er ruimte voor tegenslag. Die is goed mogelijk: de wand, de brandstof en de kosten zijn nog niet opgelost. Een zeker jaartal is niet te geven.';
   }
   $('gok').addEventListener('input', jaren); jaren(); opnieuw.push(jaren);
 })();
