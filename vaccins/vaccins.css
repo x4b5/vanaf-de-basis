@@ -50,3 +50,24 @@ input[type=range] { background: linear-gradient(var(--inkt), var(--inkt)) center
 }
 @media (max-width: 480px) { .passen { grid-template-columns: 72px minmax(0, 1fr); gap: 10px; } #veld { max-width: 300px; } .foto { grid-template-columns: minmax(0, 1fr); } .proef { padding: 16px 14px; } }
 @media (prefers-reduced-motion: no-preference) { #plaat .strook { transition: transform .35s; } html { scroll-behavior: smooth; } }
+
+/* een volwassener titelletter en ruimte voor formules */
+[data-onderwerp=vaccins] { --titel: "Newsreader", Georgia, serif; } h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; } .tekst h2 { font-size: clamp(1.9rem, 3vw, 2.625rem); }
+button { border-width: 2px; border-radius: 12px; } .proef { border-radius: 16px; } .gevolg { min-height: 6.4em; }
+.proef > p:first-child, .maatbord b, #veld-uit { font-weight: 600; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; } .formule { padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { font-size: .9375rem; line-height: 1.5; }
+.grafiek svg text { font-size: 13px; fill: var(--ti); } .grafiek p { flex-wrap: wrap; gap: 2px 20px; } .cijfers { font-variant-numeric: tabular-nums; } .rij2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+.opbouw { display: flex; height: 40px; border-radius: 8px; overflow: hidden; } .opbouw i { display: block; min-width: 5px; } .opbouw-namen { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .9375rem; } .opbouw-namen span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; background: var(--k); }
+.kruis { width: 100%; border-collapse: collapse; background: var(--papier); border-radius: 12px; font-variant-numeric: tabular-nums; } .kruis th, .kruis td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--lijn); } .kruis th:first-child { text-align: left; } .kruis tr:last-child > * { border: 0; }
+.uit { font: 600 1.375rem/1.3 var(--titel); } .onder .literatuur { padding-left: 1.3em; display: grid; gap: 10px; margin-bottom: 40px; } .onder > p { max-width: 46rem; margin-bottom: 18px; } .tekst ul.weten { list-style: none; padding: 0; display: grid; gap: 12px; }
+#duik a::before { box-sizing: border-box; }
+@media (max-width: 480px) { .rij2 { grid-template-columns: minmax(0, 1fr); } }
+.grafiek p .doorlopend::before { border-top-style: solid !important; border-top-width: 5px !important; } .grafiek p .stip::before { border-top: 6px dotted #12b3a0; } .grafiek p .paars::before { border-color: #7a4fe0; } .grafiek p .rood::before { border-color: #ee3f55; } .grafiek p .blok::before { width: 14px; height: 14px; border: 0; background: #78d6c4; }
+
+/* de verdieping: dicht tot je haar opent */
+details.diep { border: 0; padding: 0; margin-top: 14px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 18px; } .diep-in > * + * { margin-top: 14px; } .diep-in p { margin-top: 0; } .diep-in > * + p, .diep-in p + p { margin-top: 14px; } .diep .literatuur { margin-bottom: 0; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; } .leeswijzer p { flex: 1 1 16em; font-size: .9375rem; line-height: 1.45; }
+.gevolg.klein { min-height: 0; } .kop .leeswijzer { max-width: 46rem; } .diep > .diep-in > .proef { padding: 0; background: none; } .diep .gevolg:not(.ok, .fout) { background: var(--papier); } .onder .diep { margin-bottom: 40px; }
