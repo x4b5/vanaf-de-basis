@@ -12,6 +12,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
+- De quantumcomputer: je zoekt een sleutel in acht kluisjes, eerst zelf en dan met golven, staat in deze repo in `quantumcomputer/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -78,3 +79,8 @@ een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met 
 
 Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/`, `kernenergie/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.
+
+In `quantumcomputer/` speelt de lezer één spel twee keer: een sleutel zoeken in acht kluisjes. `kluisjes.js` is het spel bovenaan, `machine.js` de zoekmachine
+(het algoritme van Grover, doorgerekend), `proeven.js` heeft de proefjes ertussen en `binnenkant.js` de opengewerkte machine. Oranje is overal een golf omhoog, paars een golf
+omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de meetlat (`LAT` in `proeven.js`) en de tekst onder "Hoe ver zijn we?" aan. De foto's in
+`quantumcomputer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.

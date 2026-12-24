@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="quantumcomputer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De quantumcomputer vanaf de basis</title>
+<meta name="description" content="Zoek een sleutel in acht kluisjes, eerst zelf en dan met een quantumcomputer. Je draait aan een qubit, laat golven elkaar uitdoven en ontdekt wat zo'n machine wel en niet kan.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=3">
+<link rel="stylesheet" href="quantumcomputer.css?v=1">
+</head>
+<body>
+<header class="kop" id="kluis">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>In één van deze acht kluisjes ligt de sleutel</h1>
+    <p class="lede">Zoek hem. Je kunt maar één kluisje tegelijk openen, net als een gewone computer.</p>
+    <svg id="kluisjes" role="group" aria-label="Acht kluisjes. In één ligt een sleutel."></svg>
+    <div class="spelregel">
+      <p id="kluis-tekst" class="uitkomst" aria-live="polite"></p>
+      <div class="keus"><button type="button" id="kluis-nieuw">Nieuw potje</button><button type="button" id="kluis-honderd">Speel 100 potjes voor mij</button></div>
+      <p id="stand" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="kolom">
+  <section class="stuk">
+    <div class="praat">
+      <h2>Een quantumcomputer hoeft maar twee keer te vragen</h2>
+    </div>
+    <div class="praat">
+      <p>Bij acht kluisjes open je er gemiddeld vier of vijf. Bij een miljoen kluisjes een half miljoen. Slimmer kan niet, want aan de buitenkant zie je niets.</p>
+      <p>Een <b>quantumcomputer</b> speelt hetzelfde spel met golven. Na twee rondes wijst hij bijna altijd het goede kluisje aan. Verderop bedien je hem zelf. Daarvoor heb je eerst drie dingen nodig: iets om te draaien, golven die elkaar uitdoven, en genoeg golven voor alle kluisjes.</p>
+    </div>
+  </section>
+
+  <section class="stuk om" id="qubit-draaien">
+    <div class="proef" role="group" aria-label="Proef met een munt en een qubit">
+      <div class="tweetal licht">
+        <div><h3>Gewone munt</h3><svg id="munt" role="img" aria-label="Een munt met een 0 en een 1, soms onder een beker"></svg></div>
+        <div><h3>Qubit</h3><svg id="qubit" role="img" aria-label="Een wijzerplaat met een pijl. Boven staat 0, rechts staat 1."></svg><div class="kans" id="q-kans" aria-hidden="true"></div><p class="kans-tekst" id="q-kans-tekst"></p></div>
+      </div>
+      <div class="keus"><button type="button" class="groot" id="draai">Draaien</button><button type="button" class="groot" id="kijk">Kijken</button><button type="button" id="opnieuw">Begin opnieuw</button></div>
+      <ol class="rijtje" id="rijtje" aria-label="Jouw stappen"></ol>
+      <p class="uitkomst" id="munt-tekst" aria-live="polite"></p>
+      <button type="button" id="honderd">Herhaal dit rijtje 100 keer</button>
+      <div class="licht" id="honderd-uit" hidden></div>
+    </div>
+    <div class="praat">
+      <h2>Een munt die je terug kunt draaien</h2>
+      <p>Een gewone computer rekent met bits: 0 of 1. Een quantumcomputer rekent met <b>qubits</b>. Zo'n qubit kun je zien als een pijl. Omhoog is 0, opzij is 1, en hij mag ook schuin staan.</p>
+      <p>Kijk je naar een schuine pijl, dan springt hij naar 0 of naar 1. Welke van de twee is toeval. Dat klinkt als een munt opgooien. Toch is er een verschil, en daar draait alles om.</p>
+      <p>Draaien doet met de munt en de qubit hetzelfde: de munt wordt geschud onder een beker, de pijl gaat een stukje rond. <b>Probeer dit rijtje: draaien, draaien, kijken.</b> Herhaal het honderd keer.</p>
+      <details><summary>Dus een qubit is 0 en 1 tegelijk?</summary><p>Dat hoor je vaak. Beter is: de pijl staat schuin, en in die stand zit een beetje van allebei. Het is geen geheime 0 of 1 die je nog niet kent. Bij de munt onder de beker wel.</p><p>De echte pijl kan ook nog naar voren en naar achteren wijzen. Voor dit verhaal is een platte wijzerplaat genoeg.</p></details>
+    </div>
+  </section>
+
+  <section class="stuk" id="golven-uitdoven">
+    <div class="praat">
+      <h2>Golven die elkaar uitdoven</h2>
+      <p>Bij de qubit verdween de 0 na twee keer draaien helemaal. Dat kan alleen als kansen elkaar kunnen opheffen. Gewone kansen doen dat niet, golven wel.</p>
+      <p>Hier vallen steeds druppels op twee plekken. Oranje is een bult in het water, paars een kuil. <b>Leg het bootje op een plek waar het stil ligt</b>, terwijl het er omheen golft. Zet het daarna in het midden en probeer het met de schuif.</p>
+      <figure class="foto"><img src="foto/golven.jpg" width="960" height="840" alt="Donker water met twee groepen kringen die door elkaar lopen. Tussen de kringen lopen vlakke, stille banen." loading="lazy"><figcaption>In het echt, in een bak water. Waar de kringen door elkaar lopen, zie je banen waar het water vlak blijft. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Two-point-interference-ripple-tank.JPG">Armedblowfish</a>, <a href="https://nl.wikipedia.org/wiki/BSD-licentie">BSD-licentie</a>, bijgesneden.</figcaption></figure>
+    </div>
+    <div class="proef" role="group" aria-label="Proef met golven">
+      <div id="watervak"><canvas id="water" aria-hidden="true"></canvas><span class="bron-stip" style="left:30%;top:18.9%"></span><span class="bron-stip" style="left:70%;top:18.9%"></span>
+        <button type="button" id="boot"><svg viewBox="0 0 74 62" aria-hidden="true"><path d="M36 4V40" stroke="#2b1252" stroke-width="5" stroke-linecap="round"/><path d="M40 6L64 36H40Z" fill="#fff" stroke="#2b1252" stroke-width="4" stroke-linejoin="round"/><path d="M32 14L14 36H32Z" fill="#ffe14d" stroke="#2b1252" stroke-width="4" stroke-linejoin="round"/><path d="M5 42H69Q62 58 48 58H26Q11 58 5 42Z" fill="#fff" stroke="#2b1252" stroke-width="4" stroke-linejoin="round"/></svg></button></div>
+      <p>Deining bij het bootje: <output id="o-deining"></output></p>
+      <p class="uitkomst" id="boot-tekst" aria-live="polite"></p>
+      <label for="fase">De rechter druppels vallen <output id="o-fase" for="fase">tegelijk</output></label>
+      <input type="range" id="fase" min="0" max="100" step="5" value="0">
+    </div>
+  </section>
+
+  <section class="stuk om" id="aantal-golven">
+    <div class="proef" role="group" aria-label="Proef met het aantal qubits">
+      <label for="aantal">Aantal <output id="o-aantal" for="aantal"></output></label>
+      <input type="range" id="aantal" min="1" max="60" step="1" value="3">
+      <p class="groot-getal"><span id="golven"></span> <small>golven. <span id="per"></span></small></p>
+      <div class="licht"><svg id="blokjes" role="img" aria-label="Eén blokje per golf"></svg></div>
+      <p id="geheugen"></p>
+      <button type="button" class="groot" id="meet-een">Kijk naar de qubits</button>
+      <p class="uitkomst" id="meet-tekst" aria-live="polite">Je ziet ze hier allemaal. Maar wat krijg je als je kijkt?</p>
+    </div>
+    <div class="praat">
+      <h2>Drie qubits zijn genoeg voor acht kluisjes</h2>
+      <p>Met één qubit heb je twee mogelijkheden, dus twee golven: een voor 0 en een voor 1. Met twee qubits zijn het er vier: 00, 01, 10 en 11. Elke qubit erbij verdubbelt het aantal. Drie qubits geven acht golven. Dat is er precies één per kluisje.</p>
+      <p><b>Schuif door naar 30, en dan naar 50.</b> Een gewone computer die dit wil nadoen, moet al die golven bijhouden. Dat loopt snel uit de hand.</p>
+      <p>Kijk daarna naar de qubits. Dan blijkt waarom “hij probeert alle antwoorden tegelijk” maar het halve verhaal is.</p>
+      <details><summary>Hoe is dat geheugen berekend?</summary><p>Met 16 bytes per golf, de rechttoe-rechtaan manier. Er bestaan slimmere manieren die voor sommige berekeningen met veel minder toekunnen.</p></details>
+    </div>
+  </section>
+</div>
+
+<section class="band" id="machine-bedienen">
+  <div class="kolom">
+    <div class="top">
+      <h2>Nu mag jij de machine bedienen</h2>
+      <div>
+        <p>Boven elk kluisje staat een golf. Hoe hoger of dieper de golf, hoe groter de kans dat de machine dat kluisje opent als je kijkt. Bij het gele vak ligt de sleutel. Een ronde bestaat uit twee stappen:</p>
+        <ol><li><b>Keer de sleutelgolf om.</b> De machine stelt aan alle golven samen één vraag: ben jij de goede? Alleen de golf die ja zegt, klapt om.</li><li><b>Spiegel om het gemiddelde.</b> Wat boven de stippellijn staat, komt er even ver onder, en andersom.</li></ol>
+        <p>Het lastige is weten wanneer je moet stoppen. Zoek het beste moment.</p>
+      </div>
+    </div>
+    <div class="licht"><svg id="machine" role="img" aria-label="Acht golven boven acht kluisjes, met de kans per kluisje eronder"></svg></div>
+    <div class="bediening">
+      <div>
+        <div class="keus"><button type="button" id="omkeren">1. Keer de sleutelgolf om</button><button type="button" id="spiegelen">2. Spiegel om het gemiddelde</button><button type="button" id="meten">Kijk</button><button type="button" id="m-nieuw">Nieuw potje</button></div>
+        <p class="uitkomst" id="m-tekst" aria-live="polite"></p>
+        <p id="m-stand"></p>
+      </div>
+      <div><h3>Kans op de sleutel na elke ronde</h3><ol class="rondes" id="rondes" aria-label="Kans per aantal rondes"></ol></div>
+    </div>
+    <p id="jij"></p>
+    <button type="button" id="m-honderd">Laat de machine 100 potjes spelen met twee rondes</button>
+    <h3>En als er meer kluisjes zijn?</h3>
+    <label for="hoeveel">Aantal kluisjes <output id="o-hoeveel" for="hoeveel"></output></label>
+    <input type="range" id="hoeveel" min="0" max="8" step="1" value="0">
+    <div class="vergelijk" aria-live="polite"><p>Eén voor één, gemiddeld <b id="v-gewoon"></b> vragen</p><p>Met golven <b id="v-quantum"></b> vragen</p><p>Dat is <b id="v-keer"></b></p></div>
+    <p class="bij">Dit recept heet het algoritme van Grover, uit 1996. Jij ziet alle golven; in het echt kan dat niet, want kijken laat er maar één over. Minder vragen is ook niet meteen sneller klaar. Een quantumcomputer doet over elke vraag veel langer dan een gewone chip, dus voor zoekklussen als deze is de winst in de praktijk vaak weg.</p>
+  </div>
+</section>
+
+<div class="kolom">
+  <section class="stuk" id="storing-herstellen">
+    <div class="praat">
+      <h2>In het echt vallen qubits steeds om</h2>
+      <p>In de tekening ging alles goed. Een echte qubit raakt al van slag door een beetje warmte of een zwerfgolfje. Na een paar honderd of een paar duizend stappen is er bijna altijd wel iets misgegaan. Nuttige sommen hebben er miljoenen of miljarden nodig.</p>
+      <p>De oplossing is samenwerken. Laat een groep qubits samen één waarde bewaren en laat de meeste stemmen gelden. Iedereen in de groep hoort op 0 te staan.</p>
+      <p><b>Maak de groep groter en kijk of dat helpt.</b> Zet de storing daarna eens boven de 50.</p>
+      <details><summary>Werkt het in een echte machine ook zo?</summary><p>Het idee wel, de uitvoering is lastiger. Een qubit kun je niet kopiëren, en ernaar kijken mag niet. Daarom vergelijken machines alleen buren met elkaar: zijn jullie nog gelijk? De grens ligt ook veel lager dan 50. Bij een veelgebruikte manier moet er al minder dan ongeveer 1 op de 100 stappen misgaan voordat een grotere groep helpt.</p><p>Google liet eind 2024 zien dat het kan. Bij elke stap groter halveerde de fout ongeveer. De grootste groep had 101 qubits, samen goed voor één betrouwbare. Zo’n groep heet een <b>logische qubit</b>.</p></details>
+    </div>
+    <div class="proef" role="group" aria-label="Proef met storing">
+      <label for="storing">Een qubit valt om <output id="o-storing" for="storing"></output></label>
+      <input type="range" id="storing" min="1" max="70" step="1" value="20">
+      <h3>Zo vaak zit de groep ernaast</h3>
+      <div class="licht"><svg id="groep" role="group" aria-label="Kies een groepsgrootte"></svg></div>
+      <p id="groep-les" class="uitkomst"></p>
+      <div class="leden" id="leden" aria-hidden="true"></div>
+      <p id="groep-tekst" aria-live="polite"></p>
+      <button type="button" id="stoor">Stoor de groep nog een keer</button>
+    </div>
+  </section>
+
+  <section class="vol" id="binnenkant">
+    <h2>Zo ziet de machine er vanbinnen uit</h2>
+    <p>Vooral koelkast, en onderin een heel klein chipje. Klik op een onderdeel.</p>
+    <figure class="plaat"><div class="licht"><svg id="binnen" role="img" aria-label="Een opengewerkte quantumcomputer: een laptop, een kast met elektronica, kabels, een koelkast met verdiepingen en onderin een chip. Twee vergrootglazen tonen de chip en één qubit."></svg></div></figure>
+    <div class="cijferlijst" id="binnen-lijst" role="group" aria-label="Kies een onderdeel"></div>
+    <div class="onder">
+      <div class="praat"><div aria-live="polite" style="min-height:11em"><h3 id="binnen-naam"></h3><p id="binnen-tekst"></p></div>
+        <p>Dit is de soort die in Delft staat, en ook bij Google en IBM. Er zijn andere. Quantinuum en IonQ gebruiken losse atomen die zweven tussen elektroden. Daar is geen chip met kruisjes voor nodig, maar wel lasers en een luchtledige ruimte.</p>
+        <p class="bij">De tekening is vereenvoudigd en niet op schaal. Hoe koud elke verdieping is, probeer je uit bij <a href="../ontwikkelingen/#quantum">Wat komt eraan?</a></p></div>
+      <div class="duo">
+        <figure class="foto"><img src="foto/koelkast.jpg" width="900" height="1117" alt="Een hangend bouwwerk van goudkleurige platen boven elkaar, met tientallen dunne kabels ertussen." loading="lazy"><figcaption>Het binnenwerk van een koelkast bij IBM in Yorktown Heights. Beeld: <a href="https://commons.wikimedia.org/wiki/File:IBM_and_The_Future_of_Computing_Reporting_Tour_-_54299246740.jpg">Foreign Press Centers</a>, publiek domein, bijgesneden.</figcaption></figure>
+        <figure class="foto"><img src="foto/chip.jpg" width="1000" height="820" alt="Een vierkant chipje met vier velden in regenboogkleuren. In elk veld staan zes kruisjes met slingerende lijntjes." loading="lazy"><figcaption>Een chip met 24 qubits. Elk kruisje is er een. Beeld: <a href="https://commons.wikimedia.org/wiki/File:24_Transmon_Qubits_Patterned_by_Direct_Write_LASER_Lithography.jpg">OJB Quantum</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, bijgesneden.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="vol" id="waarvoor">
+    <h2>Is dit iets voor een quantumcomputer?</h2>
+    <p>Een quantumcomputer is geen snellere computer. Hij helpt alleen als je de verkeerde antwoorden tegen elkaar kunt laten wegvallen, zoals bij de kluisjes. Raad per klus of dat lukt.</p>
+    <ul class="klussen" id="klussen"></ul>
+    <p class="uitkomst" id="klus-stand" aria-live="polite"></p>
+  </section>
+
+  <section class="vol" id="hoe-ver">
+    <h2>Hoe ver zijn we?</h2>
+    <p>De bekendste klus is het openbreken van een veelgebruikt digitaal slot, RSA-2048. Er is nog geen machine die dat kan. Het aantal qubits dat je ervoor nodig denkt te hebben, daalt wel snel. Klik op een regel.</p>
+    <div class="keus" role="group" aria-label="Kies een schaal"><button type="button" data-schaal="sprong">Sprongen van tien</button><button type="button" data-schaal="gewoon">Gewone schaal</button></div>
+    <p id="schaal-tekst"></p>
+    <div><div class="lat" id="lat"></div><div class="lat-as" id="lat-as" aria-hidden="true"></div></div>
+    <p class="legenda"><span>machines van nu</span><span>nodig voor het slot, volgens berekeningen</span></p>
+    <p class="uitkomst" id="lat-tekst" aria-live="polite"></p>
+    <div class="onder">
+      <figure class="foto"><img src="foto/bouw.jpg" width="1100" height="733" alt="Drie mensen in witte pakken met mondkapjes werken aan een goudkleurig binnenwerk vol draden." loading="lazy"><figcaption>Onderzoekers zetten het koude deel van een quantumcomputer in elkaar. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Measuring_a_qubit_leaves_no_room_for_error.jpg">Sergey Kushlevich, FMNLab</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure>
+      <div class="praat">
+        <p>Alleen qubits tellen zegt niet alles. Honderd nauwkeurige qubits kunnen meer dan duizend slordige. Daarom letten onderzoekers vooral op het herstellen van fouten. In december 2026 meldde een Chinese groep een berekening met foutherstel tussen logische qubits op een chip. Die ging in 55 van de 100 keer goed. Dat is een begin, nog geen bruikbare rekenmachine.</p>
+        <p>Experts die het Nationaal Cyber Security Centrum aanhaalt, verwachten machines die oude sloten breken tussen 2030 en 2040. De Europese Unie wil dat de belangrijkste systemen uiterlijk eind 2030 nieuwe sloten hebben.</p>
+        <p><b>Wat moet jij doen?</b> Je apparaten en apps bijwerken. De nieuwe sloten komen met die updates mee. Waarom er nu al haast bij is, zie je bij <a href="../ontwikkelingen/#quantum">de bank in Wat komt eraan?</a></p>
+        <p>Wil je zelf op een echte quantumcomputer rekenen? Dat kan gratis bij <a href="https://www.quantum-inspire.com/">Quantum Inspire</a> uit Delft. Je hebt er wel wat programmeerkennis voor nodig.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="vol slot">
+    <h2>Als iemand zegt: hij probeert alles tegelijk</h2>
+    <p>Dan weet jij nu wat er ontbreekt. Alle kluisjes krijgen inderdaad tegelijk een golf. Maar kijk je dan, dan is het net zo goed gokken als bij jouw eerste potje. Het knappe zit in wat daarna komt: de golven zo sturen dat de foute elkaar uitdoven en de goede overblijft. En dan op het juiste moment kijken.</p>
+    <p><a href="#machine-bedienen">Speel nog een potje met de machine</a></p>
+  </section>
+
+  <footer>
+    <p>Geschreven in december 2026. De proefjes met de pijl, de golven en de kluisjes zijn echt doorgerekend, zonder storing. De groep qubits is een vereenvoudigd model.</p>
+    <p>Bronnen, vooral Engels: het zoekrecept van <a href="https://arxiv.org/abs/quant-ph/9605043">Grover</a>, <a href="https://azure.microsoft.com/en-us/blog/quantum/2023/05/01/quantum-advantage-hope-and-hype/">Microsoft over waar een quantumcomputer wel en niet helpt</a>, <a href="https://arxiv.org/abs/2408.13687">Google over foutherstel</a>, <a href="https://quantumzeitgeist.com/ustc-quantum-error-corrected-operations-superconducting/">Quantum Zeitgeist over de Chinese proef</a>, <a href="https://www.ibm.com/quantum/blog/goldeneye-cryogenic-concept-system">IBM over de koelkast</a>, <a href="https://www.natureasia.com/en/info/press-releases/detail/9362">Nature over Helios</a>, <a href="https://www.dutchitchannel.nl/news/755727/delftse-quantumcomputer-tuna-17-nu-gratis-online-te-gebruiken">Dutch IT Channel over Tuna-17</a>, de schattingen uit <a href="https://arxiv.org/abs/2505.15917">2019 en 2025</a> en <a href="https://arxiv.org/abs/2602.11457">2026</a>, het <a href="https://www.ncsc.nl/en/quantumveilige-cryptografie/maak-je-organisatie-quantumveilig">Nationaal Cyber Security Centrum</a> en de <a href="https://digital-strategy.ec.europa.eu/nl/policies/post-quantum-cryptography">Europese Commissie</a>.</p>
+  </footer>
+</div>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="kluisjes.js?v=1"></script>
+<script src="proeven.js?v=1"></script>
+<script src="machine.js?v=1"></script>
+<script src="binnenkant.js?v=1"></script>
+</body>
+</html>
