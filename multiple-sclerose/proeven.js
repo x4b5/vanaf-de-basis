@@ -69,7 +69,7 @@
   function mensen() {
     const svg = $('mensen'), kol = svg.clientWidth < 560 ? 25 : 50, m = 22, g = GROEP[groep], rood = new Set(volg.slice(0, g.n));
     svg.setAttribute('viewBox', `0 0 ${kol * m} ${1000 / kol * m}`);
-    svg.innerHTML = reeks(1000, i => { const x = i % kol * m + 11, y = Math.floor(i / kol) * m + 11, k = rood.has(i) ? g.kleur : '#e6b88c'; return `<circle cx="${x}" cy="${y - 4}" r="4" fill="${k}"/><path d="M${x - 7} ${y + 9}q0 -9 7 -9t7 9Z" fill="${k}"/>`; }) +
+    svg.innerHTML = reeks(1000, i => { const x = i % kol * m + 11, y = Math.floor(i / kol) * m + 11, k = rood.has(i) ? g.kleur : '#dccbe0'; return `<circle cx="${x}" cy="${y - 4}" r="4" fill="${k}"/><path d="M${x - 7} ${y + 9}q0 -9 7 -9t7 9Z" fill="${k}"/>`; }) +
       (g.n === 2 ? volg.slice(0, 2).map(i => rond(i % kol * m + 11, Math.floor(i / kol) * m + 11, 17, 'none', 3.5, ROOD)).join('') : '');
     $('mensen-tekst').innerHTML = g.t;
     document.querySelectorAll('[data-groep]').forEach(k => ja(k, k.dataset.groep === groep));

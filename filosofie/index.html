@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="filosofie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is daar iemand? AI en filosofie vanaf de basis</title>
+<meta name="description" content="Kan een machine denken, voelen of schuld hebben? Kies je reden, en kijk of hij overeind blijft bij de denkproeven van Turing, Searle, Leibniz en Chalmers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=3">
+<link rel="stylesheet" href="filosofie.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Is daar iemand?</h1>
+      <p class="lede">Een chatbot schrijft: ‘Wat fijn dat je er weer bent.’ Meent hij dat? Of klinkt het alleen zo? Bij wie brandt er van binnen licht: wie maakt echt iets mee? Klik ze aan of uit.</p>
+    </div>
+    <div class="rij" id="rij" role="group" aria-label="Bij wie brandt er van binnen licht?"></div>
+    <p class="weerwoord" id="rij-tekst" aria-live="polite"></p>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+  <article class="turk">
+    <figure class="foto"><img src="foto/turk.jpg" width="960" height="874" alt="Oude gekleurde prent van een pop met tulband achter een kist. De kist is opengewerkt: binnenin zit een man in een rode jas bij een schaakbord met kaarsen."><figcaption>Zo dacht Joseph Racknitz in 1789 dat het zat. Het echte zitje was slimmer verstopt. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg">Joseph Racknitz, Humboldt-Universiteit</a>, publiek domein.</figcaption></figure>
+    <div>
+      <h2>Eén keer was het antwoord ja</h2>
+      <p>In 1770 liet Wolfgang von Kempelen aan het hof in Wenen een schaakmachine zien. De pop won van bijna iedereen. Later speelde ook Napoleon tegen hem. Wie wilde, mocht eerst in de kist kijken en zag tandwielen.</p>
+      <p>Achter die tandwielen zat een mens op een schuivend stoeltje. Dat hield 84 jaar stand, tot de machine verbrandde.</p>
+      <p>In een chatbot zit geen mens verstopt. Daarom is de vraag nu lastiger. Kijken in de kist helpt niet meer. Je hebt een <b>reden</b> nodig om ja of nee te zeggen.</p>
+    </div>
+  </article>
+
+  <div class="redenen" id="redenen">
+    <h2>Wat is jouw reden?</h2>
+    <p>Filosofen doen iets eenvoudigs: ze nemen een reden serieus en zoeken een geval waarin hij niet klopt. Kies wat het meest op jouw gedachte lijkt. Daarna mag je de andere proberen.</p>
+    <div class="ballonnen" id="ballonnen" role="group" aria-label="Kies een reden">
+      <button type="button" data-reden="praat" aria-pressed="false" aria-controls="praat">Hij praat als een mens. Dan is er iemand.</button>
+      <button type="button" data-reden="tekens" aria-pressed="false" aria-controls="tekens">Hij schuift met tekens. Hij begrijpt er niets van.</button>
+      <button type="button" data-reden="chips" aria-pressed="false" aria-controls="chips">Hij is van chips. Voelen doe je met hersenen.</button>
+      <button type="button" data-reden="binnen" aria-pressed="false" aria-controls="binnen">Kijk erin: je ziet alleen rekenwerk, geen gevoel.</button>
+      <button type="button" data-reden="kiest" aria-pressed="false" aria-controls="kiest">Hij volgt gewoon zijn berekening. Ik kies zelf.</button>
+    </div>
+  </div>
+
+  <article class="tegen" id="praat" hidden>
+    <h2 tabindex="-1">Praat dan eerst eens met Eliza</h2>
+    <div class="tweeluik">
+      <div>
+        <p>Vertel haar hoe het met je gaat. Ze luistert, en vraagt door.</p>
+        <div class="gesprek">
+          <ol id="eliza" aria-live="polite"></ol>
+          <div class="voorzet" id="voorzet"><button type="button">Ik voel me moe</button><button type="button">Mijn baas luistert nooit</button><button type="button">Ik denk dat jij mij begrijpt</button></div>
+          <form id="eliza-form"><label for="eliza-in">Jouw zin</label><div><input id="eliza-in" type="text" maxlength="140" autocomplete="off" placeholder="Bijvoorbeeld: ik ben boos op mijn broer"><button type="submit">Zeg</button></div></form>
+        </div>
+        <button type="button" id="klep" aria-pressed="false">Doe de klep open</button>
+      </div>
+      <div>
+        <p id="klep-tekst">Wat denk je: luistert ze? Doe daarna de klep open.</p>
+        <div id="na-klep" hidden>
+          <p>Meer is het niet: een paar regels die jouw zin omdraaien. Joseph Weizenbaum maakte het origineel tussen 1964 en 1966. Zijn secretaresse had hem eraan zien bouwen. Toch vroeg ze hem de kamer uit te gaan, zodat ze alleen met Eliza kon praten.</p>
+          <p><b>Iemand horen is dus nog geen bewijs dat er iemand is.</b> Wij horen heel snel iemand.</p>
+        </div>
+      </div>
+    </div>
+    <div class="turing">
+      <h3>Maar wat is dan wél een bewijs?</h3>
+      <p>Alan Turing vond ‘Kan een machine denken?’ in 1950 te vaag. Hij maakte er een spel van: je typt met twee onbekenden, een mens en een machine. Kun jij ze niet uit elkaar houden, dan heeft de machine gewonnen. Dit antwoord komt uit zijn artikel.</p>
+      <blockquote><p>‘Tel 34957 en 70764 op.’</p><p>Stilte van ongeveer 30 seconden.</p><p>‘105621.’</p></blockquote>
+      <div class="kies" id="turing-kies" role="group" aria-label="Wie gaf dit antwoord?"><button type="button" data-t="mens" aria-pressed="false">Dit is een mens</button><button type="button" data-t="machine" aria-pressed="false">Dit is een machine</button></div>
+      <p class="weerwoord" id="turing-tekst" aria-live="polite"></p>
+    </div>
+    <div class="oordeel" data-oordeel="praat"></div>
+  </article>
+
+  <article class="tegen" id="tekens" hidden>
+    <h2 tabindex="-1">Ga zelf maar in de machine zitten</h2>
+    <p>Je zit in een kamer zonder ramen. Door een gleuf vallen briefjes in het Chinees. Jij hebt een regelboek. Zoek de tekens op en schuif het antwoord naar buiten.</p>
+    <figure class="plaat"><svg id="kamer" viewBox="0 0 760 330" role="img" aria-label="Een opengewerkte kamer. Links een gleuf waar een briefje binnenkomt, in het midden jij aan een tafel met een regelboek, rechts een gleuf naar buiten. Buiten staat Li."></svg></figure>
+    <div class="tweeluik boekwerk">
+      <div class="briefje" id="briefje" aria-live="polite"></div>
+      <div><h3>Het regelboek</h3><ul id="boek" class="boek"></ul></div>
+    </div>
+    <p class="weerwoord" id="kamer-tekst" aria-live="polite"></p>
+    <div id="kamer-na" hidden>
+      <div class="tweeluik">
+        <div><h3>Wat Li buiten meemaakte</h3><ol class="li-gesprek" id="li"></ol></div>
+        <div>
+          <p>Li weet zeker dat er binnen iemand Chinees spreekt. Jij weet beter. John Searle bedacht deze kamer in 1980. Zijn punt: een computer doet precies wat jij net deed, dus een computer begrijpt ook niets.</p>
+          <h3>En nu de tegenaanval</h3>
+          <div class="kies" id="kamer-kies" role="group" aria-label="Kies een tegenwerping"><button type="button" data-k="geheel" aria-pressed="false">Niet jij, maar de hele kamer begrijpt het</button><button type="button" data-k="robot" aria-pressed="false">Geef de kamer ogen en handen</button></div>
+          <p id="kamer-ant" class="weerwoord" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <div class="oordeel" data-oordeel="tekens"></div>
+  </article>
+
+  <article class="tegen" id="chips" hidden>
+    <h2 tabindex="-1">Dan vervangen we jouw hersenen, cel voor cel</h2>
+    <p>Elke zenuwcel krijgt signalen en geeft signalen door. Stel dat er een chipje bestaat dat precies hetzelfde doet. We zetten er één in jouw hoofd. Je merkt niets. Dan nog één. Schuif maar door.</p>
+    <div class="tweeluik breed-links">
+      <div>
+        <figure class="plaat"><svg id="ruil" viewBox="0 0 520 430" role="img" aria-label="Een hoofd van opzij, met binnenin honderd zenuwcellen. Ronde cellen worden een voor een vierkante chips."></svg></figure>
+        <label for="deel">Vervangen door chips <output id="o-deel" for="deel">0%</output></label>
+        <input type="range" id="deel" min="0" max="100" value="0">
+      </div>
+      <div>
+        <p id="deel-tekst"></p>
+        <div class="kies onder-elkaar" id="ruil-kies" role="group" aria-label="Wat gebeurt er met het licht van binnen?">
+          <button type="button" data-r="hier" aria-pressed="false">Hier, op dit punt, gaat het licht uit</button>
+          <button type="button" data-r="dooft" aria-pressed="false">Het dooft langzaam</button>
+          <button type="button" data-r="blijft" aria-pressed="false">Het blijft aan, tot en met 100%</button>
+        </div>
+        <p class="weerwoord" id="ruil-tekst" aria-live="polite"></p>
+        <p>David Chalmers werkte dit in 1995 uit. Hij vindt een licht dat stiekem dooft zo onwaarschijnlijk dat hij kiest voor ‘het blijft aan’. Dan telt niet waar je van gemaakt bent, maar hoe je in elkaar zit. Dat zegt nog niet dat een chatbot zo in elkaar zit.</p>
+      </div>
+    </div>
+    <div class="oordeel" data-oordeel="chips"></div>
+  </article>
+
+  <article class="tegen" id="binnen" hidden>
+    <h2 tabindex="-1">Kijk dan ook in je eigen hoofd</h2>
+    <p>Iemand stoot zijn teen en roept ‘au’. Een chatbot schrijft ‘au’. Zoek bij allebei de pijn. Hoe dieper je schuift, hoe verder je naar binnen gaat.</p>
+    <figure class="plaat"><svg id="diep" viewBox="0 0 760 320" role="img" aria-labelledby="diep-tekst"></svg></figure>
+    <label for="laag">Inzoomen <output id="o-laag" for="laag"></output></label>
+    <input type="range" id="laag" min="0" max="3" value="0">
+    <p class="weerwoord" id="diep-tekst" aria-live="polite"></p>
+    <div class="fotorij">
+      <figure class="foto"><img src="foto/zenuwcel.jpg" width="611" height="715" loading="lazy" alt="Oude inkttekening van twee zenuwcellen met fijn vertakte takken."><figcaption>Zenuwcellen uit de kleine hersenen, getekend in 1899. Beeld: <a href="https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg">Santiago Ramón y Cajal</a>, publiek domein.</figcaption></figure>
+      <div>
+        <h3>De molen van Leibniz</h3>
+        <p>Dit probleem is ouder dan de computer. In 1714 vroeg Gottfried Leibniz je een denkende machine voor te stellen, zo groot als een molen. Je loopt naar binnen. Je ziet onderdelen die tegen elkaar duwen, maar nergens een gedachte of een gevoel.</p>
+        <p><b>Niets zien bewijst dus niet dat er niets is.</b> Anders was er bij jou ook niemand thuis.</p>
+      </div>
+      <figure class="foto"><img src="foto/vleermuis.jpg" width="617" height="375" loading="lazy" alt="Een vliegende vleermuis met grote oren tegen een donkere lucht."><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Big-eared-townsend-fledermaus.jpg">National Park Service</a>, publiek domein.</figcaption></figure>
+      <div>
+        <h3>Hoe is het om een vleermuis te zijn?</h3>
+        <p>Thomas Nagel vroeg dat in 1974. Een vleermuis ‘ziet’ met echo’s. Je kunt alles meten aan zijn oren en hersenen, en dan nog weet je niet hoe dat voor hem is.</p>
+        <p>Dat is wat mensen met <b>bewustzijn</b> bedoelen: het is op een bepaalde manier om jou te zijn. Is het ook op een bepaalde manier om een chatbot te zijn?</p>
+      </div>
+    </div>
+    <div class="oordeel" data-oordeel="binnen"></div>
+  </article>
+
+  <article class="tegen" id="kiest" hidden>
+    <h2 tabindex="-1">Bewijs het: kies iets onvoorspelbaars</h2>
+    <p>Druk steeds op links of rechts, zo willekeurig als je kunt. Voordat je drukt, heeft dit programmaatje al geraden wat je gaat doen. Raadt het duidelijk vaker goed dan de helft, dan zit er een patroon in jouw vrije keuze.</p>
+    <div class="raad">
+      <div class="raad-knoppen"><button type="button" data-z="0">← Links</button><button type="button" data-z="1">Rechts →</button></div>
+      <svg id="raad-plaat" viewBox="0 0 760 210" role="img" aria-label="Lijn met het deel van je keuzes dat het programma goed raadde. De streep in het midden is puur toeval."></svg>
+      <p class="weerwoord" id="raad-tekst" aria-live="polite"></p>
+      <div class="kies"><button type="button" id="munt">Laat een munt 100 keer kiezen</button><button type="button" id="raad-weg">Begin opnieuw</button></div>
+    </div>
+    <div class="tweeluik">
+      <p>Claude Shannon, een van de grondleggers van de computer, bouwde in 1953 al zo’n ‘gedachtelezer’. Dit programma kijkt alleen wat je eerder deed na dezelfde laatste drukken. Mensen wisselen meestal te vaak af.</p>
+      <p>Een munt is wél onvoorspelbaar. Is een munt dan vrijer dan jij? Vast niet. David Hume zocht vrijheid daarom ergens anders: je bent vrij als je doet wat je <b>zelf wilt</b>, zonder ketenen, ook al heeft dat willen een oorzaak. Blijft over: wil een chatbot iets?</p>
+    </div>
+    <div class="oordeel" data-oordeel="kiest"></div>
+  </article>
+
+  <article class="schuld" id="schuld">
+    <h2>En als het misgaat, wie was het dan?</h2>
+    <p class="smal">Een ziekenhuis laat een programma naar longfoto’s kijken. Het programma zegt ‘niets te zien’. De arts neemt dat over. Er was wel iets te zien. Verdeel tien blokken schuld, en verander dan de feiten.</p>
+    <div class="feiten" id="feiten" role="group" aria-label="Verander de feiten"></div>
+    <div class="beklaagden" id="beklaagden"></div>
+    <div class="over"><p>Nog niet verdeeld: <b id="over"></b></p><div id="over-blok" class="blokken" aria-hidden="true"></div></div>
+    <p class="weerwoord" id="schuld-tekst" aria-live="polite"></p>
+    <div class="tweeluik">
+      <p>Blijven er blokken liggen omdat iedereen een goed verhaal heeft? Dat gat heet de <b>verantwoordelijkheidskloof</b>. Andreas Matthias gaf het in 2004 die naam: een machine die zelf leert, doet dingen die geen mens zo heeft bedacht of kon voorzien.</p>
+      <p>De wet wacht niet op de filosofen. Voor producten die sinds 9 december 2026 op de markt komen, geldt software in Nederland ook als product. Raakt iemand gewond door een gebrek erin, dan kan de fabrikant moeten betalen, ook zonder dat hij iets verkeerd deed. Dat gaat over wie betaalt. Wie zich moet schamen, staat er niet in.</p>
+    </div>
+  </article>
+
+  <article class="twijfel">
+    <h2>Je weet het niet zeker. Wat doe je?</h2>
+    <p class="smal">Je kunt je op twee manieren vergissen. Je behandelt iemand als een ding. Of je offert van alles op voor een ding waar niemand in zit. Leg het op de weegschaal.</p>
+    <div class="tweeluik breed-links">
+      <figure class="plaat"><svg id="schaal" viewBox="0 0 560 330" role="img" aria-label="Een weegschaal met links het risico dat je iemand kwaad doet en rechts wat voorzichtig zijn kost."></svg></figure>
+      <div>
+        <div class="kies" id="gevallen" role="group" aria-label="Kies een voorbeeld"></div>
+        <label for="kans">Kans dat er iemand is <output id="o-kans" for="kans"></output></label><input type="range" id="kans" min="0" max="100" value="3">
+        <label for="kwaad">Hoe erg als je je vergist <output id="o-kwaad" for="kwaad"></output></label><input type="range" id="kwaad" min="0" max="10" value="6">
+        <label for="moeite">Wat voorzichtig zijn kost <output id="o-moeite" for="moeite"></output></label><input type="range" id="moeite" min="0" max="10" value="1">
+        <p class="weerwoord" id="schaal-tekst" aria-live="polite"></p>
+        <p class="bij">De beginstanden zijn voorbeelden, geen metingen. Verschuif ze naar wat jij vindt.</p>
+      </div>
+    </div>
+    <div class="hommel">
+      <figure class="foto"><img src="foto/hommel.jpg" width="960" height="720" loading="lazy" alt="Een hommel hangt aan een witgele lindebloem."><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bombus_terrestris_queen_-_Tilia_cordata_-_Keila.jpg">Ivar Leidus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <div>
+        <h3>De lijst van wie meetelt is al vaker langer geworden</h3>
+        <p>In 2022 zagen onderzoekers hommels met balletjes rollen, zonder beloning. Ze noemden het spelen. Twee jaar later schreven tientallen wetenschappers dat bij insecten een reële mogelijkheid van bewustzijn bestaat.</p>
+        <p>En AI? In 2020 dacht ongeveer 3 procent van de ondervraagde filosofen dat de AI van toen bewust was. 39 procent dacht dat latere AI dat kan worden. Een groep onderzoekers liep in 2023 de bekendste theorieën na: geen enkel systeem van dat moment leek bewust, maar ze zagen ook geen duidelijke technische hindernis.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slot">
+    <h2>Kijk nog eens naar je rij</h2>
+    <p class="smal">Zo heb je hem achtergelaten. Verander wat je nu anders ziet.</p>
+    <div class="rij klein" id="rij2" role="group" aria-label="Bij wie brandt er van binnen licht, na alle proeven?"></div>
+    <div class="stand" id="stand" aria-live="polite"></div>
+  </article>
+
+  <footer>
+    <p>Geschreven op 24 december 2026. De gesprekken met Eliza en Li en het verhaal over het ziekenhuis zijn voor deze pagina gemaakt. Wat je hier typt of kiest, wordt niet bewaard of verstuurd.</p>
+    <p>Bronnen: <a href="https://en.wikipedia.org/wiki/Mechanical_Turk">de schaakmachine</a>, <a href="https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot">Eliza (IEEE Spectrum)</a>, <a href="https://web.mit.edu/practicum/www/turingab.htm">Turings artikel uit 1950, ingekort</a>, <a href="https://arxiv.org/abs/2503.23674v1">de Turingtest met GPT-4.5</a> en <a href="https://today.ucsd.edu/story/ai-can-seem-more-human-than-real-humans-in-a-classic-turing-test-study-finds">de toelichting van UC San Diego, mei 2026</a>, <a href="https://plato.stanford.edu/entries/chinese-room">Searles kamer en de molen van Leibniz (Stanford)</a>, <a href="https://web-archive.southampton.ac.uk/cogprints.org/318/index.html">Chalmers over chips in je hoofd</a>, <a href="https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F">Nagels vleermuis</a>, <a href="https://arxiv.org/abs/1909.12701">Shannons gedachtelezer</a>, <a href="https://plato.stanford.edu/entries/hume-freewill/">Hume over vrije wil (Stanford)</a>, <a href="https://link.springer.com/content/pdf/10.1007/s10676-004-3422-1.pdf">Matthias over de kloof</a>, <a href="https://www.aiblik.nl/regelgeving/productaansprakelijkheid-software-ai">de nieuwe regels voor productaansprakelijkheid (AI Blik)</a>, <a href="https://www.quantamagazine.org/insects-and-other-animals-have-consciousness-experts-declare-20240419/">hommels en de verklaring van New York (Quanta)</a>, <a href="https://arxiv.org/pdf/2303.07103v3">de enquête onder filosofen, aangehaald door Chalmers</a> en <a href="https://arxiv.org/abs/2308.08708">het onderzoek naar bewustzijn bij AI uit 2023</a>. Bijna alles in het Engels.</p>
+    <p>Hoe een chatbot technisch werkt, lees je op <a href="https://x4b5.github.io/ai-vanaf-de-basis/">AI vanaf de basis</a>.</p>
+  </footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="denkproeven.js?v=1"></script>
+<script src="verder.js?v=1"></script>
+</body>
+</html>
