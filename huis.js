@@ -15,7 +15,8 @@
     { id: 'ai-toepassen', aan: 'huis', bij: [196, 556], naar: [218, 456], kort: 'Claude', naam: 'Het briefje op de koelkast', vraag: 'Hoe werk je een nieuwe collega in die Claude heet?', onderwerp: 'werken met Claude', url: 'ai-toepassen/' },
     { id: 'computerscience', aan: 'huis', bij: [340, 20], naar: [332, 258], klein: [350, 34], kort: 'Computer science', naam: 'De lamp', vraag: 'Hoe kan een schakelaar optellen?', onderwerp: 'computer science', url: 'computerscience/' },
     { id: 'git', aan: 'huis', bij: [176, 20], naar: [252, 150], klein: [190, 34], kort: 'Git', naam: 'De dozen op zolder', vraag: 'Hoe haal je een oude versie terug?', onderwerp: 'Git en GitHub', url: 'git/' },
-    { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' }
+    { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' },
+    { id: 'quantumcomputer', aan: 'schuur', bij: [150, 312], klein: [112, 316], naar: [106, 392], kort: 'Quantum', naam: 'Het sleutelkastje in de schuur', vraag: 'Hoe vind je een sleutel in acht kluisjes zonder ze allemaal te openen?', onderwerp: 'de quantumcomputer', url: 'quantumcomputer/' }
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -88,6 +89,7 @@
   function schuur(x) {
     let s = `<g transform="translate(${x})">` + pad('M6 352L70 312L134 352V494H6Z', '#fff3d9', 0) + vlek('M6 494l16 -16H118l16 16Z', '#f3dcbd');
     s += ding('energie', pad('M20 372l9 -7h50v106l-9 7Z', A, 3, T) + vak(20, 372, 50, 106, WIT, 3, 4, T) + vak(27, 380, 36, 90, '#e8f3ec', 2, 2, T) + vak(27, 412, 36, 58, K, 2, 2, T) + pad('M48 392l-13 26h9l-4 20l15 -27h-9l5 -19Z', '#ff9a5c', 2.4, T));
+    s += ding('quantumcomputer', vak(82, 384, 46, 44, K, 3, 4, T) + reeks(8, i => vak(86 + (i % 4) * 10, 389 + Math.floor(i / 4) * 18, 8, 15, i === 5 ? '#ffe14d' : A, 1.4, 1.5, T)));
     s += rond(96, 474, 14, 'none', 2.4, STIL) + rond(122, 474, 14, 'none', 2.4, STIL) + pad('M96 474l7 -22h14l6 22M103 452l8 22h-15M117 452l-6 22M99 450h9M117 452l-3 -9h8', 'none', 2.4, STIL);
     s += vak(0, 350, 10, 146, MUUR, 2) + vak(130, 350, 10, 146, MUUR, 2) + vak(-8, 494, 156, 14, '#d5dde2', 2) + pad('M-22 360L70 300L162 360L154 371L70 317L-14 371Z', '#f08a74', 2.2);
     return s + '</g>';
