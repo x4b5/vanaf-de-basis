@@ -12,6 +12,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
+- DNA aanpassen: één pagina over CRISPR en genetische modificatie, staat in deze repo in `dna/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -68,8 +69,12 @@ met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
 
+`dna/` volgt één letter: je vindt hem, knipt erin, en kijkt bij wie dat mag. `letters.js` heeft de eerste drie proeven, `cel.js` de behandeling en de
+stamboom, `regels.js` de tomaat en de grens, `teken.js` de kralen, de bloedcellen en de genetische code. De feiten zijn van december 2026. Loop deze na:
+de Europese regels voor planten (gelden vanaf 17 juli 2028), of Casgevy in het basispakket zit, en het Amerikaanse besluit over het infuus (uiterlijk 10 maart 2027).
+
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
 
-Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
+Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `dna/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.
