@@ -18,6 +18,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - AI en werk: jij runt een webwinkel met tien mensen en verdeelt het werk met AI, staat in deze repo in `ai-en-werk/`
 - DNA aanpassen: één pagina over CRISPR en genetische modificatie, staat in deze repo in `dna/`
 - AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
+- Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -99,6 +100,11 @@ de Europese regels voor planten (gelden vanaf 17 juli 2028), of Casgevy in het b
 In `filosofie/` kiest de lezer een reden waarom een chatbot wel of niet iemand is; bij elke reden hoort een denkproef (`<article class="tegen">`). De figuren van
 de rij staan in `WEZENS` in `teken.js`, de vijf proeven in `denkproeven.js`, en schuld, weegschaal en eindstand in `verder.js`. De zinnen over botsende antwoorden
 staan in `stand()`. Er wordt niets bewaard. De cijfers over de Turingtest, de enquêtes en de wet zijn van december 2026.
+
+In `multiple-sclerose/` staan alle teksten en bronnen in `index.html`. `lichaam.js` tekent het hoofd, de persoon en het venster
+"Kijk mee"; de vijf plekken en hun klachten staan in `PLEKKEN`. `zenuw.js` is de draad met isolatie en `proeven.js` de andere proefjes.
+Verzonnen getallen (de reserve, de donderdag) staan daar bij elkaar en worden op de pagina ook verzonnen genoemd. Laat dat zo.
+De medische feiten zijn van december 2026. Het snelst verouderen de medicijnen, vooral of tolebrutinib in Nederland te krijgen is.
 
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
