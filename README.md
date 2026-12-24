@@ -3,6 +3,7 @@
 De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/vanaf-de-basis/**
 
 - [AI vanaf de basis](https://github.com/x4b5/ai-vanaf-de-basis)
+- Hoe AI leert: je leert een echt netwerk je eigen handschrift lezen, staat in deze repo in `hoe-ai-leert/`
 - [Economie vanaf de basis](https://github.com/x4b5/economie-vanaf-de-basis)
 - Energie: een thema met een overzicht in `energie/` en twee pagina's, Saldering in `saldering/` en Thuisbatterij in `thuisbatterij/`
 - MCP: één pagina, staat in deze repo in `mcp/`
@@ -14,6 +15,9 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
 - De quantumcomputer: je zoekt een sleutel in acht kluisjes, eerst zelf en dan met golven, staat in deze repo in `quantumcomputer/`
+- AI en werk: jij runt een webwinkel met tien mensen en verdeelt het werk met AI, staat in deze repo in `ai-en-werk/`
+- DNA aanpassen: één pagina over CRISPR en genetische modificatie, staat in deze repo in `dna/`
+- AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -66,6 +70,10 @@ en het ribosoom. `platen.js` tekent ze, `zoom.js` is de camera, `proeven.js` hee
 kleuren. De cijfers zijn van december 2026. Vooral de vaccinatiegraad (elk jaar in juni) en de stukjes over griep en kanker (`STRAKS` in `proeven.js`) verouderen snel.
 De foto's in `vaccins/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
+In `hoe-ai-leert/` leert een echt neuraal netwerk in de browser. `netwerk.js` is het rekenwerk, `machine.js` het beeld dat naast het verhaal blijft staan,
+`verhaal.js` de stappen en `meetlint.js` de vergelijking met grote modellen. De cijfers komen uit MNIST en staan als raster van 14 bij 14 hokjes in `oefen.png`
+(4.000 stuks) en `examen.png` (1.000 stuks): rij na rij, telkens 0 tot en met 9. De foto's in `foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
 De foto's in `git/foto/` komen van Wikimedia Commons. Maker en licentie staan onder elke foto op de pagina; laat die staan.
 
 De tekst van `digitale-veiligheid/` komt van [digi-fort.nl](https://digi-fort.nl/) en is daarna losgeknipt: een wijziging daar
@@ -75,10 +83,22 @@ met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
 
+De winkel in `ai-en-werk/` is verzonnen: mensen, klussen en uren staan in `winkel.js`. De cijfers over echte bedrijven en beroepen zijn van december
+2026 en staan in `CBS` en `PLANKEN` in `proeven.js` en in `index.html`, met de bronnen onderaan de pagina. UWV en het CBS komen elk jaar met nieuwe.
+Alle tekeningen komen uit `blokken.js`. De foto's in `foto/` komen van Wikimedia Commons; maker en licentie staan eronder.
+
+`dna/` volgt één letter: je vindt hem, knipt erin, en kijkt bij wie dat mag. `letters.js` heeft de eerste drie proeven, `cel.js` de behandeling en de
+stamboom, `regels.js` de tomaat en de grens, `teken.js` de kralen, de bloedcellen en de genetische code. De feiten zijn van december 2026. Loop deze na:
+de Europese regels voor planten (gelden vanaf 17 juli 2028), of Casgevy in het basispakket zit, en het Amerikaanse besluit over het infuus (uiterlijk 10 maart 2027).
+
+In `filosofie/` kiest de lezer een reden waarom een chatbot wel of niet iemand is; bij elke reden hoort een denkproef (`<article class="tegen">`). De figuren van
+de rij staan in `WEZENS` in `teken.js`, de vijf proeven in `denkproeven.js`, en schuld, weegschaal en eindstand in `verder.js`. De zinnen over botsende antwoorden
+staan in `stand()`. Er wordt niets bewaard. De cijfers over de Turingtest, de enquêtes en de wet zijn van december 2026.
+
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
 
-Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
+Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `dna/foto/`, `ontwikkelingen/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.
 
 In `quantumcomputer/` speelt de lezer één spel twee keer: een sleutel zoeken in acht kluisjes. `kluisjes.js` is het spel bovenaan, `machine.js` de zoekmachine
