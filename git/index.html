@@ -4,69 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git en GitHub vanaf de basis</title>
-<meta name="description" content="Een verslag dat vrijdag af moet, en alles gaat mis. Leer Git en GitHub kennen op het moment dat je ze nodig hebt.">
+<meta name="description" content="Versiebeheer aan de hand van één verslag met twee auteurs, met verdieping over hashes, diff, three-way merge en onderzoek naar samenwerken.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="git.css?v=12">
+<link rel="stylesheet" href="git.css?v=13">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="aanloop"><h1>Het verslag moet vrijdag af</h1>
-    <p class="lede">En er gaat van alles mis. Jij kiest wat er gebeurt.</p></div>
+    <p class="lede">Twee auteurs, één bestand en vijf dagen waarin werk verloren kan gaan. Git en GitHub zijn gemaakt om dat te voorkomen. Jij neemt de beslissingen.</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt onder het verhaal.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
 
     <div class="spel" id="spel">
-      <figure class="plaat toneel"><svg id="tafel" viewBox="0 0 760 520" role="img" aria-label="Je werktafel. Bovenop staan je laptop, later de kast van GitHub en de laptop van Anna. Onder het tafelblad kijk je in de map met je verslag en je foto's. De tekst ernaast vertelt wat er gebeurt."></svg></figure>
+      <figure class="plaat toneel"><svg id="tafel" viewBox="0 0 760 520" role="img" aria-label="Je werktafel. Bovenop staan je laptop, later de kast van GitHub en de laptop van Anna. Onder het tafelblad kijk je in de map met je verslag en je commits. De tekst ernaast vertelt wat er gebeurt."></svg></figure>
       <div class="verhaal">
         <div aria-live="polite"><h2 id="tijd" tabindex="-1"></h2><div id="tekst"></div><p id="melding" class="melding" hidden></p></div>
         <div id="paneel"></div>
         <div id="keuzes" class="keuzes"></div>
+        <a id="naar-diep" class="naar-diep" href="#verdieping" hidden></a>
         <noscript><p>Dit verhaal heeft JavaScript nodig. Zet het aan in je browser en laad de pagina opnieuw.</p></noscript>
       </div>
       <div class="verslag" id="verslag"><p class="naam" id="verslag-naam"></p><ul id="verslag-regels"></ul></div>
     </div>
-    <nav id="spoor" class="spoor" aria-label="Terug naar een eerder moment" hidden><p>Spijt van een keuze? Ga terug naar:</p><ol id="spoor-lijst"></ol></nav>
+    <nav id="spoor" class="spoor" aria-label="Terug naar een eerder moment" hidden><p>Terug naar een eerder moment:</p><ol id="spoor-lijst"></ol></nav>
   </div>
 </header>
 
 <main class="kolom">
-  <aside class="bijlage" data-bijlage="linus" hidden><figure class="foto"><img src="foto/linus-torvalds.jpg" width="720" height="885" loading="lazy" alt="Linus Torvalds zit buiten aan een tafel en praat met zijn hand omhoog."><figcaption>Linus Torvalds in 2004, een jaar voor Git. Foto: <a href="https://commons.wikimedia.org/wiki/File:Linus_Torvalds_talking.jpeg">Linuxmag.com</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bijgesneden.</figcaption></figure><div><h2>Git is zelf ook zo ontstaan</h2><p>Linus Torvalds en andere makers van Linux raakten in 2005 het programma kwijt waarmee ze hun versies bijhielden. Het was niet meer gratis. Met duizenden mensen aan dezelfde code konden ze niet zonder. Dus bouwden ze Git.</p></div></aside>
-  <aside class="bijlage" data-bijlage="mijn" hidden><figure class="foto"><img src="foto/mijn-spitsbergen.jpg" width="1280" height="839" loading="lazy" alt="Rode mijngebouwen in de sneeuw, met een weg ervoor en besneeuwde bergen aan de overkant van het water."><figcaption>Mijn 3 bij Longyearbyen op Spitsbergen, in 2012. Foto: <a href="https://commons.wikimedia.org/wiki/File:Longyearbyen_Gruve_3_IMG_8771_rk_136717.JPG">Bjoertvedt</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/no/deed.en">CC BY-SA 3.0 NO</a>.</figcaption></figure><div><h2>Hoe ver weg moet een kopie liggen?</h2><p>GitHub legde in 2020 een kopie van alle actieve openbare mappen in een oude kolenmijn op Spitsbergen. Op film, 250 meter diep in de berg. Het moet na duizend jaar nog leesbaar zijn.</p></div></aside>
-  <aside class="bijlage" data-bijlage="wissel" hidden><figure class="foto"><img src="foto/wissel.jpg" width="960" height="520" loading="lazy" alt="Een roestige spoorwissel van dichtbij: één spoor splitst zich in twee."><figcaption>Een wissel: hier splitst één spoor zich in twee. Een branch doet hetzelfde met je bestanden. Foto uit Benin: <a href="https://commons.wikimedia.org/wiki/File:Rails_de_trains.jpg">Houaito Affo Daniel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bijgesneden.</figcaption></figure><div><h2>Eén spoor wordt twee</h2><p>Bij een wissel splitst het spoor. Verderop komen de sporen weer bij elkaar. Zolang ze apart liggen, kan de ene trein de andere niet raken.</p></div></aside>
+  <aside class="bijlage" data-bijlage="linus" hidden><figure class="foto"><img src="foto/linus-torvalds.jpg" width="720" height="885" loading="lazy" alt="Linus Torvalds zit buiten aan een tafel en praat met zijn hand omhoog."><figcaption>Linus Torvalds in 2004, een jaar voor Git. Foto: <a href="https://commons.wikimedia.org/wiki/File:Linus_Torvalds_talking.jpeg">Linuxmag.com</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bijgesneden.</figcaption></figure><div><h2>Waarom Git bestaat</h2><p>De makers van Linux konden in 2005 hun versiebeheer niet langer gratis gebruiken. Linus Torvalds en anderen schreven daarop zelf een programma. Het moest snel zijn, duizenden parallelle lijnen aankunnen en zonder centrale computer werken. Die eisen verklaren veel van hoe Git nu in elkaar zit.</p></div></aside>
+  <aside class="bijlage" data-bijlage="mijn" hidden><figure class="foto"><img src="foto/mijn-spitsbergen.jpg" width="1280" height="839" loading="lazy" alt="Rode mijngebouwen in de sneeuw, met een weg ervoor en besneeuwde bergen aan de overkant van het water."><figcaption>Mijn 3 bij Longyearbyen op Spitsbergen, in 2012. Foto: <a href="https://commons.wikimedia.org/wiki/File:Longyearbyen_Gruve_3_IMG_8771_rk_136717.JPG">Bjoertvedt</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/no/deed.en">CC BY-SA 3.0 NO</a>.</figcaption></figure><div><h2>Hoe ver weg moet een kopie liggen?</h2><p>GitHub legde in 2020 een kopie van alle actieve openbare repositories in een oude kolenmijn op Spitsbergen. Ze staan op film, 250 meter diep in de berg, en moeten na duizend jaar nog leesbaar zijn. Voor een verslag volstaat een tweede exemplaar op een andere plek.</p></div></aside>
+  <aside class="bijlage" data-bijlage="wissel" hidden><figure class="foto"><img src="foto/wissel.jpg" width="960" height="520" loading="lazy" alt="Een roestige spoorwissel van dichtbij: één spoor splitst zich in twee."><figcaption>Een wissel: hier splitst één spoor zich in twee. Een branch doet iets vergelijkbaars met je versies. Foto uit Benin: <a href="https://commons.wikimedia.org/wiki/File:Rails_de_trains.jpg">Houaito Affo Daniel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bijgesneden.</figcaption></figure><div><h2>Eén spoor wordt twee</h2><p>Op een spoorlijn splitst een wissel het spoor, en verderop komen de sporen weer bijeen. Zolang ze apart liggen, rijden treinen elkaar niet in de weg. Daar houdt de vergelijking op: bij Git gaat er geen trein over het spoor, maar worden de veranderingen van beide lijnen samengevoegd tot één nieuwe versie.</p></div></aside>
 
   <div class="venster na-afloop" id="site" hidden><p class="balk" aria-hidden="true"><i></i><i></i><i></i><span id="site-adres"></span></p><div class="site"><svg id="site-taart" viewBox="0 0 200 130" aria-hidden="true"></svg><div id="site-tekst"></div></div></div>
 
   <section id="kist" class="breed" hidden>
-    <h2>Je gereedschap tot nu toe</h2>
+    <h2>Begrippen en opdrachten tot nu toe</h2>
     <ul id="kist-lijst" class="kist"></ul>
   </section>
 
+  <section id="verdieping" class="breed">
+    <h2>Hoe Git dit voor elkaar krijgt</h2>
+    <p>Het verhaal hierboven is zonder dit deel te volgen. Wil je weten waarom het werkt, dan vind je hier de bouw van een commit, de rekenmethoden achter vergelijken en samenvoegen, en wat onderzoek zegt over samenwerken.</p>
+
+    <details class="diep" id="diep-object"><summary>Hoe een commit is opgebouwd</summary><div class="diep-in">
+      <p>Git bewaart drie soorten objecten. Een <b>blob</b> is de inhoud van een bestand, zonder naam. Een <b>tree</b> is een map: een lijst namen met het nummer van elke blob. Een <b>commit</b> wijst naar één tree en naar zijn voorgangers. Het nummer van een object is een <b>hash</b>: een getal van vaste lengte dat uit de inhoud wordt berekend.</p>
+      <div class="formule"><math display="block"><mrow><mtext>nummer</mtext><mo>=</mo><mtext>SHA-1</mtext><mo stretchy="false">(</mo><mtext>soort</mtext><mo stretchy="false" lspace="0.3em" rspace="0.3em">‖</mo><mtext>lengte</mtext><mo stretchy="false" lspace="0.3em" rspace="0.3em">‖</mo><mn>0</mn><mo stretchy="false" lspace="0.3em" rspace="0.3em">‖</mo><mtext>inhoud</mtext><mo stretchy="false">)</mo></mrow></math><p>Het teken ‖ betekent: plak achter elkaar. De lengte is het aantal bytes, 0 is één nulbyte. SHA-1 levert 160 bits, geschreven als 40 cijfers van 0 tot en met f.</p></div>
+      <div class="proef">
+        <p id="ob-bron"></p>
+        <div class="keus" id="ob-kies" role="group" aria-label="Kies een commit"></div>
+        <div><label for="ob-tekst">Verander iets in het verslag</label><textarea id="ob-tekst" rows="6" spellcheck="false"></textarea></div>
+        <div class="objecten" id="ob-uit"></div>
+        <p class="gevolg" id="ob-zin" aria-live="polite"></p>
+      </div>
+      <p>Verander één letter, en van de 160 bits klapt ongeveer de helft om. Bij een goede hashfunctie gedraagt elke bit zich als een worp met een munt. Je verwacht er dus 80, met een standaardafwijking van √40 ≈ 6.</p>
+      <p>De nummers zijn echt. Zet dezelfde tekst in een bestand en typ <code>git hash-object verslag.md</code>, dan krijg je het nummer van de blob. Het model kent één bestand per map. Git legt verder ook ondertekeningen en bestandsrechten vast.</p>
+    </div></details>
+
+    <details class="diep" id="diep-keten"><summary>Waarom je een oude commit niet ongemerkt kunt wijzigen</summary><div class="diep-in">
+      <p>In elke commit staat het nummer van zijn voorganger, en dat telt mee in zijn eigen nummer. Verander je iets in een oude commit, dan verandert zijn nummer. Dan klopt de verwijzing in de volgende niet meer, dus die verandert ook, en zo door tot het eind. Dit heet een <b>Merkle-graaf</b>.</p>
+      <div class="proef">
+        <p>Kies een commit en wijzig er achteraf één teken in</p>
+        <ol class="keten" id="kt-lijst"></ol>
+        <p class="gevolg" id="kt-zin" aria-live="polite"></p>
+      </div>
+      <p>Vergelijk je het laatste nummer met dat van een ander, dan heb je daarmee de hele geschiedenis vergeleken. Dat bewijst dat de inhoud gelijk is, niet wie haar schreef: een naam in een commit kan iedereen invullen. Daarvoor bestaan ondertekende commits.</p>
+      <h3>Wat dit betekent voor een gelekt wachtwoord</h3>
+      <p>Je kunt de geschiedenis herschrijven, maar je maakt dan nieuwe commits. De oude blijven bestaan bij iedereen die ze al had. Ook in je eigen repository verdwijnen ze niet meteen: Git onthoudt standaard dertig dagen lang waar een branch stond, en ruimt losse objecten pas op als ze ouder zijn dan twee weken.</p>
+      <p>Onderzoekers volgden in 2017 en 2018 bijna een half jaar lang openbare commits op GitHub. Zij vonden geheimen in ruim 100.000 repositories. Hun eigen zoekopdracht vond een nieuw geheim na 20 seconden (mediaan). Van de gelekte geheimen stond ongeveer 81 procent er na twee weken nog. Geen van de gevolgde repositories had de geschiedenis herschreven. Ongeldig maken is daarom de eerste stap, opruimen de tweede.</p>
+    </div></details>
+
+    <details class="diep" id="diep-kans"><summary>Kunnen twee versies hetzelfde nummer krijgen?</summary><div class="diep-in">
+      <p>Er zijn meer mogelijke bestanden dan nummers, dus in theorie moet het kunnen. De vraag is hoe waarschijnlijk het is. Git kort nummers vaak af, meestal tot zeven cijfers, en dan is de kans snel merkbaar.</p>
+      <div class="formule"><math display="block"><mrow><mi>p</mi><mo>≈</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mo>·</mo><msup><mn>16</mn><mi>k</mi></msup></mrow></mfrac></mrow></msup></mrow></math><p>p is de kans dat er ergens een dubbel nummer is, n het aantal objecten en k het aantal cijfers. Het is dezelfde som als de vraag hoeveel mensen je nodig hebt voor twee gelijke verjaardagen: het gaat om het aantal paren, en dat groeit met n².</p></div>
+      <div class="proef">
+        <div><label for="kn">Aantal objecten <output id="kn-uit" for="kn"></output></label><input type="range" id="kn" min="1" max="12" step="0.02" value="3.12"></div>
+        <div><label for="kk">Lengte van het nummer <output id="kk-uit" for="kk"></output></label><input type="range" id="kk" min="4" max="40" step="1" value="7"></div>
+        <div class="licht"><svg id="kans-plaat" viewBox="0 0 560 200" role="img" aria-label="Kans op een dubbel nummer tegen het aantal objecten"></svg></div>
+        <p class="gevolg" id="kans-zin" aria-live="polite"></p>
+      </div>
+      <p>Toeval is niet het gevaar, opzet wel. In 2017 maakten onderzoekers twee verschillende pdf's met dezelfde SHA-1, met ongeveer 2<sup>63,1</sup> berekeningen. Op toeval zoeken zou er 2<sup>80</sup> kosten, ruim honderdduizend keer zoveel. In 2020 volgde een sterkere aanval, waarbij je het begin van beide bestanden zelf kiest.</p>
+      <p>Git gebruikt sinds 2017 een versie van SHA-1 die de bekende aanvallen herkent en weigert. De opvolger is SHA-256, met 64 cijfers. Dat wordt de standaard voor nieuwe repositories in Git 3.0, waarvoor nog geen datum is. GitHub biedt het sinds 3 december 2026 aan als openbare proef. Een bestaande repository kan er niet op overstappen.</p>
+    </div></details>
+
+    <details class="diep" id="diep-opslag"><summary>Waarom alle versies samen zo weinig ruimte kosten</summary><div class="diep-in">
+      <p>Elke commit verwijst naar de volledige inhoud, niet naar een lijst wijzigingen. Toch groeit de opslag langzaam. Gelijke inhoud heeft hetzelfde nummer en wordt maar één keer bewaard. En bij het inpakken schrijft Git een versie op als verschil met een andere die erop lijkt, een <b>delta</b>.</p>
+      <p>Deze site is zelf een repository. Op 24 december 2026 had de voorpagina 53 versies:</p>
+      <dl class="staven"><dt>53 versies los</dt><dd><i style="width:100%"></i><span>674 kB</span></dd><dt>alleen de nieuwste, los</dt><dd><i style="width:3.37%"></i><span>22,7 kB</span></dd><dt>53 versies, ingepakt</dt><dd><i style="width:2.75%"></i><span>18,5 kB</span></dd></dl>
+      <p>De hele geschiedenis past ingepakt dus in minder ruimte dan één gewone kopie van nu. Bij alle 735 versies van tekstbestanden samen was het een factor 12. Dat geldt niet voor foto's en video: die zijn al ingepakt en lijken per versie nauwelijks op elkaar. Van zulke bestanden komt vrijwel elke versie er in volle omvang bij, en iedereen die de repository ophaalt, krijgt ze standaard allemaal.</p>
+      <p class="bij">Gemeten met <code>git cat-file --batch-check</code> na <code>git repack -ad</code>, op commit 37bbfca.</p>
+    </div></details>
+
+    <details class="diep" id="diep-diff"><summary>Hoe Git het verschil tussen twee versies vindt</summary><div class="diep-in">
+      <p>Git bewaart geen wijzigingen, dus rood en groen in een voorstel worden achteraf berekend. De opgave: maak van versie A versie B door zo min mogelijk regels weg te halen en toe te voegen. Dat is hetzelfde als de langste reeks regels zoeken die in beide versies in dezelfde volgorde voorkomt.</p>
+      <div class="formule"><math display="block"><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mo>+</mo><mi>M</mi><mo>−</mo><mn>2</mn><mi>L</mi></mrow></math><p>N en M zijn de aantallen regels van A en B, L is de lengte van de langste gemeenschappelijke reeks, en D is het aantal regels dat weg moet of erbij komt.</p></div>
+      <p>Eugene Myers tekende dit in 1986 als een raster. Een stap naar rechts haalt een regel uit A weg, een stap omlaag voegt een regel uit B toe. Schuin mag alleen waar de regels gelijk zijn, en dat is gratis. De kortste diff is de route van linksboven naar rechtsonder met de meeste schuine stappen.</p>
+      <div class="proef">
+        <p>Elke letter staat voor een regel. Dit is het voorbeeld uit het artikel.</p>
+        <div class="duo"><div><label for="df-a">Versie A</label><input type="text" id="df-a" maxlength="12" value="abcabba" autocomplete="off" spellcheck="false"></div><div><label for="df-b">Versie B</label><input type="text" id="df-b" maxlength="12" value="cbabac" autocomplete="off" spellcheck="false"></div></div>
+        <div><label for="df-d">Zoek tot en met <output id="df-uit" for="df-d"></output></label><input type="range" id="df-d" min="0" max="5" step="1" value="5"></div>
+        <div class="licht"><svg id="df-plaat" viewBox="0 0 560 400" role="img" aria-label="Raster met de kortste route van versie A naar versie B"></svg></div>
+        <p class="diffuit" id="df-stappen"></p>
+        <p class="gevolg" id="df-zin" aria-live="polite"></p>
+      </div>
+      <p>De methode zoekt eerst alles af wat met nul stappen bereikbaar is, dan met één, en zo verder. Per diagonaal onthoudt hij alleen het verste punt. De rekentijd is in het slechtste geval evenredig met (N + M)·D. Lijken de versies op elkaar, dan is D klein en gaat het snel.</p>
+      <p>De kortste route is niet altijd de leesbaarste, en vaak zijn er meer van dezelfde lengte. Git heeft daarom ook andere methoden, zoals <code>histogram</code>, die eerst zeldzame regels aan elkaar koppelt. Bij samenvoegen is dat de standaard.</p>
+    </div></details>
+
+    <details class="diep" id="diep-merge"><summary>Wanneer samenvoegen vanzelf gaat, en wanneer het misgaat</summary><div class="diep-in">
+      <p>Met alleen jouw versie en die van Anna is bij een verschil niet te zien wie iets veranderde. Git zoekt daarom de <b>merge base</b>: de laatste commit die jullie gemeen hebben. Met die derde versie erbij is er een regel op te stellen, een <b>three-way merge</b>.</p>
+      <div class="formule"><math display="block"><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true">{</mo><mtable columnalign="left left"><mtr><mtd><mi>j</mi></mtd><mtd><mtext>als&nbsp;</mtext><mi>j</mi><mo>=</mo><mi>a</mi><mtext>&nbsp;of&nbsp;</mtext><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>a</mi></mtd><mtd><mtext>als&nbsp;</mtext><mi>j</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mtext>conflict</mtext></mtd><mtd><mtext>anders</mtext></mtd></mtr></mtable></mrow></mrow></math><p>b is een regel in de basis, j dezelfde regel bij jou, a bij Anna en m de uitkomst. In woorden: heeft maar één van beiden de regel veranderd, dan wint die wijziging.</p></div>
+      <div class="proef">
+        <p>Verander allebei iets, en zoek een samenvoeging die lukt en toch fout is</p>
+        <div class="duo" id="mg-in"></div>
+        <div class="schuif"><table class="merge" id="mg-tabel"><thead><tr><th>Basis</th><th>Jij</th><th>Anna</th><th>Uitkomst</th></tr></thead><tbody></tbody></table></div>
+        <p class="gevolg" id="mg-zin" aria-live="polite"></p>
+      </div>
+      <p>Git vergelijkt tekst en geen betekenis. Een samenvoeging zonder conflict kan daarom een verslag opleveren dat zichzelf tegenspreekt. Bij software controleren automatische tests dat, bij tekst een lezer.</p>
+      <p>Git werkt met blokken regels, niet met losse regels. Wijzigingen in twee regels direct onder elkaar geven daardoor meestal ook een conflict. Zijn er meer gemeenschappelijke voorouders waarvan er geen de laatste is, dan voegt Git die eerst samen en gebruikt het resultaat als basis.</p>
+      <h3>Terugdraaien is ook samenvoegen</h3>
+      <p>Bij <code>git revert</code> is de commit die je ongedaan maakt de basis, jouw huidige versie de ene kant en de voorganger van die commit de andere. Alles wat er daarna is veranderd, blijft zo staan. Een samenvoeging heeft twee voorgangers, vandaar <code>-m 1</code>: neem de eerste.</p>
+      <p>Hoe goed deze aanpak is, bleek lastig te bewijzen. Khanna, Kunal en Pierce lieten in 2007 zien dat aannemelijke eigenschappen niet altijd gelden. Zo kunnen wijzigingen in ver uit elkaar liggende stukken elkaar toch in de weg zitten.</p>
+    </div></details>
+
+    <details class="diep" id="diep-push"><summary>Waarom GitHub een push weigert</summary><div class="diep-in">
+      <p>Een branch is niet meer dan een naam die naar één commit wijst. Een push vraagt GitHub om die naam te verzetten. Dat mag zonder verlies als de oude commit bereikbaar blijft vanaf de nieuwe, door steeds de voorgangers te volgen. Dat heet een <b>fast-forward</b>.</p>
+      <div class="formule"><math display="block"><mrow><mtext>toegestaan</mtext><mo>⇔</mo><mi>s</mi><mo>∈</mo><mi>R</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><mtext>verlies</mtext><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∖</mo><mi>R</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math><p>s is de commit waar de branch op GitHub naar wijst, n de commit die jij stuurt. R(x) zijn alle commits die je vanaf x bereikt, x zelf inbegrepen. De tweede regel zegt welke commits uit beeld raken als je de push afdwingt.</p></div>
+      <div class="proef">
+        <p>GitHub wijst nu naar</p><div class="keus" id="ps-s" role="group" aria-label="Commit op GitHub"></div>
+        <p>Jij stuurt</p><div class="keus" id="ps-n" role="group" aria-label="Commit die jij stuurt"></div>
+        <div class="licht"><svg id="ps-plaat" viewBox="0 0 450 240" role="img" aria-label="Zes commits met pijlen naar hun voorgangers"></svg></div>
+        <p class="gevolg" id="ps-zin" aria-live="polite"></p>
+      </div>
+      <p>Dit is een bekend patroon uit gedistribueerde systemen: verander een waarde alleen als zij nog is wat je dacht dat zij was. Dezelfde controle zit in <code>git push --force-with-lease</code>. Die overschrijft wel, maar alleen als niemand intussen iets heeft gestuurd. Gewoon <code>--force</code> slaat de controle over.</p>
+      <p>Vastleggen gebeurt steeds op je eigen computer, zonder overleg. Daardoor werkt Git zonder verbinding, en daardoor lopen exemplaren onvermijdelijk uiteen. Samenvoegen is de prijs van die keuze.</p>
+    </div></details>
+
+    <details class="diep" id="diep-onderzoek"><summary>Wat onderzoek zegt over conflicten en beoordelen</summary><div class="diep-in">
+      <dl class="bevinding">
+        <dt>16%</dt><dd>van de samenvoegingen in negen openbare softwareprojecten gaf een conflict in de tekst. Van 399 samenvoegingen die wél schoon verliepen, gaf 33 procent daarna alsnog een fout bij het bouwen of testen. Dat tweede is gemeten bij drie van de negen projecten. <span>Brun e.a., 2013</span></dd>
+        <dt>10 tot 20%</dt><dd>van de samenvoegingen levert een conflict op, schrijven ook de onderzoekers die 2.731 Java-projecten bekeken, met uitschieters tot bijna de helft. Van de conflicten die zij onderzochten, werd 81 procent opgelost met regels die er al stonden, zonder iets nieuws te schrijven. <span>Ghiotto e.a., 2018</span></dd>
+        <dt>Minder fouten</dt><dd>dan verwacht komen er uit beoordelingen bij Microsoft. Ontwikkelaars noemden fouten vinden als belangrijkste doel. In de praktijk leverden beoordelingen vooral gedeelde kennis, overzicht en andere oplossingen op. <span>Bacchelli en Bird, 2013</span></dd>
+      </dl>
+      <p>Deze cijfers gaan over programmeerprojecten, vaak met veel deelnemers. Of ze ook gelden voor verslagen en andere teksten, is hiermee niet onderzocht. Ook binnen software lopen de uitkomsten per project sterk uiteen.</p>
+      <p>Open is nog hoe je betekenis meeneemt bij samenvoegen. Er bestaan programma's die de structuur van code vergelijken in plaats van regels. Git zelf doet dat standaard niet.</p>
+    </div></details>
+
+    <details class="diep" id="diep-literatuur"><summary>Verder lezen in de vakliteratuur</summary><div class="diep-in"><ul class="literatuur">
+      <li><a href="https://www.doi.org/10.1007/BF01840446">Myers (1986), An O(ND) Difference Algorithm and Its Variations</a>. Kort en goed te volgen. Hierin staat het raster met het voorbeeld van hierboven.</li>
+      <li><a href="https://www.cis.upenn.edu/~sanjeev/papers/fsttcs07_diff3.pdf">Khanna, Kunal en Pierce (2007), A Formal Investigation of Diff3</a>. Laat zien welke vermoedens over samenvoegen kloppen en welke niet, met tegenvoorbeelden.</li>
+      <li><a href="https://ir.cwi.nl/pub/26763">Stevens e.a. (2017), The first collision for full SHA-1</a>. De eerste twee bestanden met hetzelfde nummer, deels gemaakt bij het CWI in Amsterdam.</li>
+      <li><a href="https://eprint.iacr.org/2020/014">Leurent en Peyrin (2020), SHA-1 is a Shambles</a>. Waarom de aanval daarna praktisch bruikbaar werd.</li>
+      <li><a href="https://ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf">Meli, McNiece en Reaves (2019), How Bad Can It Git?</a>. De metingen over gelekte geheimen, met de manier waarop ze valse treffers uitsloten.</li>
+      <li><a href="https://homes.cs.washington.edu/~mernst/pubs/vc-conflicts-tse2013.pdf">Brun, Holmes, Ernst en Notkin (2013), Early Detection of Collaboration Conflicts and Risks</a>. Onderscheidt conflicten in tekst van conflicten in betekenis.</li>
+      <li><a href="https://neverworkintheory.org/2021/08/12/on-the-nature-of-merge-conflicts.html">Ghiotto e.a. (2018), On the Nature of Merge Conflicts</a>. Hoe conflicten eruitzien en hoe mensen ze oplossen. De link gaat naar een samenvatting, en daar komen de cijfers hierboven vandaan.</li>
+      <li><a href="https://2013.icse-conferences.org/content/expectations-outcomes-and-challenges-modern-code-review.html">Bacchelli en Bird (2013), Expectations, Outcomes, and Challenges of Modern Code Review</a>. Het verschil tussen wat men van beoordelen verwacht en wat het oplevert.</li>
+      <li><a href="https://git-scm.com/docs/hash-function-transition">Git: plan voor de overstap op SHA-256</a>. Een ontwerpdocument met de afwegingen, inclusief wat er niet kan.</li>
+    </ul></div></details>
+  </section>
+
   <section class="na-afloop breed" hidden>
-    <h2>Nu met een map van jezelf</h2>
-    <p>Neem iets kleins: een recept, een paklijst, een verslag. Je kunt het helemaal in je browser doen.</p>
+    <h2>Zelf beginnen</h2>
+    <p>Begin met een kleine tekst die je vaker aanpast. Het kan volledig in je browser.</p>
     <ol>
       <li>Maak een gratis account op <a href="https://github.com/signup">github.com</a> en zet inloggen in twee stappen aan.</li>
-      <li>Klik rechtsboven op het plusje en op <kbd>New repository</kbd>. Een repository is een map met een kelder. Zet <kbd>Add a README file</kbd> aan.</li>
-      <li>Open <code>README.md</code>, klik op het potlood, verander iets en klik op <kbd>Commit changes</kbd>. Dat is je eerste foto.</li>
-      <li>Klik op <kbd>History</kbd>. Daar liggen je foto's.</li>
+      <li>Klik rechtsboven op het plusje en op <kbd>New repository</kbd>. Zet <kbd>Add a README file</kbd> aan.</li>
+      <li>Open <code>README.md</code>, klik op het potlood, verander iets en klik op <kbd>Commit changes</kbd>. Dat is je eerste eigen commit.</li>
+      <li>Klik op <kbd>History</kbd>. Daar staan alle versies.</li>
     </ol>
-    <p>Werk je liever op je eigen computer? <a href="https://desktop.github.com/">GitHub Desktop</a> heeft voor alles een knop. De opdrachten hierboven typ je in een terminal, een venster waarin je je computer met woorden bestuurt.</p>
-    <p>De site die je nu leest, is ook zo'n map. Bekijk <a href="https://github.com/x4b5/vanaf-de-basis/commits/main/">alle foto's</a>.</p>
+    <p>Werk je liever op je eigen computer? <a href="https://desktop.github.com/">GitHub Desktop</a> heeft voor alles een knop. De opdrachten hierboven typ je in een terminal, een venster waarin je je computer met tekstopdrachten bestuurt.</p>
+    <p>Deze site is zelf ook een repository. Bekijk <a href="https://github.com/x4b5/vanaf-de-basis/commits/main/">alle commits</a>.</p>
   </section>
 
   <footer>
-    <p>Geschreven op 23 december 2026. GitHub verandert zijn knoppen soms, dus het kan er bij jou iets anders uitzien.</p>
-    <p>Bronnen: GitHub Docs over <a href="https://docs.github.com/en/get-started/using-github/hello-world">je eerste repository</a>, <a href="https://docs.github.com/en/get-started/learning-about-github/githubs-plans">gratis en betaald</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages instellen</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">een site maken</a>, <a href="https://docs.github.com/en/enterprise-server@3.22/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll">hoe Pages van een .md-bestand een webpagina maakt</a>, <a href="https://docs.github.com/articles/resolving-a-merge-conflict-on-github/">conflicten oplossen</a>, <a href="https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop">GitHub Desktop</a> en <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">gelekte gegevens</a>. Verder <a href="https://archiveprogram.github.com/arctic-vault">de kluis op Spitsbergen</a>, <a href="https://en.wikipedia.org/wiki/Arctic_World_Archive">de mijn waarin die ligt</a> en <a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git">de geschiedenis van Git</a>. Allemaal in het Engels.</p>
+    <p>Bijgewerkt op 24 december 2026. De namen van knoppen komen uit de documentatie van GitHub en kunnen veranderen. Het verslag en de proeven erin zijn verzonnen; de nummers van de commits zijn echt berekend.</p>
+    <p>Bronnen: GitHub Docs over <a href="https://docs.github.com/en/get-started/using-github/hello-world">je eerste repository</a>, <a href="https://docs.github.com/en/get-started/learning-about-github/githubs-plans">gratis en betaald</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Pages instellen</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">een site maken</a>, <a href="https://docs.github.com/en/enterprise-server@3.22/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll">hoe Pages van een .md-bestand een webpagina maakt</a>, <a href="https://docs.github.com/articles/resolving-a-merge-conflict-on-github/">conflicten oplossen</a>, <a href="https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop">GitHub Desktop</a> en <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">gelekte gegevens</a>. Verder <a href="https://archiveprogram.github.com/arctic-vault">de kluis op Spitsbergen</a>, <a href="https://en.wikipedia.org/wiki/Arctic_World_Archive">de mijn waarin die ligt</a> en <a href="https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git">de geschiedenis van Git</a>. Voor de verdieping: Git over <a href="https://git-scm.com/docs/git-merge">samenvoegen</a>, <a href="https://git-scm.com/docs/git-push">versturen</a>, <a href="https://git-scm.com/docs/git-gc">opruimen</a> en <a href="https://git-scm.com/docs/BreakingChanges">Git 3.0</a>, en GitHub over <a href="https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/">SHA-256</a>. De vakartikelen staan onder Verder lezen. Alles in het Engels.</p>
   </footer>
 </main>
 <p class="opnieuw kolom"><button type="button" id="herstart">Begin het verhaal opnieuw</button></p>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="platen.js?v=12"></script>
-<script src="verhaal.js?v=1"></script>
+<script src="platen.js?v=13"></script>
+<script src="model.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+<script src="verhaal.js?v=2"></script>
 </body>
 </html>
