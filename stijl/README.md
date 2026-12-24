@@ -39,6 +39,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Thema | Kleur | Titelletter | Hoe je tekent |
 |---|---|---|---|
 | AI | lichtblauw met kobalt | Spectral | Werkplaats: machines van binnen, witte panelen, gekleurde knoppen en draden |
+| Hoe AI leert | citroengeel met balpenblauw | Playwrite NL | Schrijfblok: geel papier, inkt in hokjes, oranje telt mee en blauw telt tegen |
 | Economie | hemelsblauw met goud | Outfit | Reisaffiche: grote vlakken zonder omtrek, markt, haven, munten en fabriek |
 | Energie, saldering | zonnegeel met bosgroen | Bricolage Grotesque | Knipwerk: lagen gekleurd papier over elkaar, met een klein schaduwrandje en geen omtrek |
 | Thuisbatterij | aqua met zongeel | Red Hat Display | Opengewerkt huis: dunne donkere omtrek, felle techniek, bleke meubels |

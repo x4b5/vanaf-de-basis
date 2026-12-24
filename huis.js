@@ -6,6 +6,7 @@
   'use strict';
   const PLEKKEN = [
     { id: 'ai', aan: 'huis', bij: [180, 342], naar: [142, 300], kort: 'AI', naam: 'De computer', vraag: 'Wat doe je als je de regels niet kunt opschrijven?', onderwerp: 'AI', url: 'https://x4b5.github.io/ai-vanaf-de-basis/' },
+    { id: 'hoe-ai-leert', aan: 'huis', bij: [-66, 424], klein: [-30, 444], naar: [136, 412], links: true, kort: 'Hoe AI leert', naam: 'De tekening aan de keukenmuur', vraag: 'Waarom leest AI jouw 1 als een 9?', onderwerp: 'hoe AI leert', url: 'hoe-ai-leert/' },
     { id: 'economie', aan: 'huis', bij: [34, 512], naar: [84, 440], kort: 'Economie', naam: 'De spaarpot', vraag: 'Waar komt nieuw geld vandaan?', onderwerp: 'economie', url: 'https://x4b5.github.io/economie-vanaf-de-basis/' },
     { id: 'energie', aan: 'huis', bij: [96, 68], klein: [84, 76], naar: [136, 118], links: true, ook: { aan: 'schuur', bij: [62, 262], naar: [45, 392] }, kort: 'Energie', naam: 'De zonnepanelen en de batterij', vraag: 'Wat is je zonnestroom ’s avonds nog waard?', onderwerp: 'energie', url: 'energie/' },
     { id: 'mcp', aan: 'huis', bij: [392, 556], naar: [432, 440], kort: 'MCP', naam: 'De telefoon aan de lader', vraag: 'Hoe komt AI met één stekker bij al je apps?', onderwerp: 'MCP', url: 'mcp/' },
@@ -29,7 +30,7 @@
   // Op een telefoon staan mast, huis en schuur dichter bij elkaar.
   const RUIM = { b: 1180, mast: 124, huis: 286, schuur: 884, boom: 1108 }, SMAL = { b: 800, mast: 44, huis: 100, schuur: 652, boom: 0 };
   const svg = $('huis');
-  let gekozen = 3, vast = '';
+  let gekozen = 4, vast = '';
 
   // Een ding dat bij een onderwerp hoort: het licht op als je het kiest en je kunt erop klikken.
   const ding = (id, tekening) => `<g class="ding" data-n="${PLEKKEN.findIndex(p => p.id === id) + 1}" data-onderwerp="${id}">${tekening}</g>`;
@@ -62,6 +63,7 @@
     // keuken: de spaarpot en het briefje op de koelkast
     s += poten([56, 462, 28], [152, 462, 28]) + vak(40, 456, 130, 8, HOUT, 1.6, 2, STIL);
     s += ding('economie', pad('M78 446v9h13v-7h22v7h13v-10q7 -4 9 -10h8v-14h-7q-3 -8 -9 -12l1 -11l-13 6q-8 -3 -17 -3q-27 0 -29 24q0 14 9 21Z', K, 3, T) + pad('M69 428q-9 0 -8 -8', 'none', 3, T) + rond(124, 420, 2.4, T, 0) + pad('M90 409q8 -3 17 -1', 'none', 3.5, T) + rond(99, 392, 11, '#ffb938', 3, T) + pad('M99 387v10', 'none', 2.4, T));
+    s += ding('hoe-ai-leert', `<g transform="rotate(4 156 408)">${vak(134, 382, 42, 52, K, 3, 2, T)}${pad('M146 410L158 394V422', 'none', 4.5, A)}</g>` + rond(156, 383, 4, '#ff6b5c', 2, T));
     s += vak(186, 396, 54, 92, WIT, 1.8, 5) + pad('M186 430h54M194 408v13M194 440v18', 'none', 2.4);
     s += ding('ai-toepassen', `<g transform="rotate(-5 218 452)">${vak(203, 436, 31, 34, K, 2.6, 1, T)}${pad('M209 447h19M209 454h19M209 461h11', 'none', 2.4, T)}</g>` + rond(218, 437, 4, '#ff6b5c', 2, T));
 

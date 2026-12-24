@@ -3,6 +3,7 @@
 De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/vanaf-de-basis/**
 
 - [AI vanaf de basis](https://github.com/x4b5/ai-vanaf-de-basis)
+- Hoe AI leert: je leert een echt netwerk je eigen handschrift lezen, staat in deze repo in `hoe-ai-leert/`
 - [Economie vanaf de basis](https://github.com/x4b5/economie-vanaf-de-basis)
 - Energie: een thema met een overzicht in `energie/` en twee pagina's, Saldering in `saldering/` en Thuisbatterij in `thuisbatterij/`
 - MCP: één pagina, staat in deze repo in `mcp/`
@@ -55,6 +56,10 @@ bewaart wat de lezer onderweg verandert (bericht, tekening, stoel) en laat dat b
 voortgang staan daar. `proefjes.js` heeft de proefjes, `doorsnede.js` de opengewerkte tekeningen en `platen.js` de getekende platen.
 Alle tekeningen zijn pixels: `pixels.js` bevat het raster, de vaste kleuren en de pixelletters. De foto's in `foto/` komen van
 Wikimedia Commons; maker en licentie staan in het onderschrift.
+
+In `hoe-ai-leert/` leert een echt neuraal netwerk in de browser. `netwerk.js` is het rekenwerk, `machine.js` het beeld dat naast het verhaal blijft staan,
+`verhaal.js` de stappen en `meetlint.js` de vergelijking met grote modellen. De cijfers komen uit MNIST en staan als raster van 14 bij 14 hokjes in `oefen.png`
+(4.000 stuks) en `examen.png` (1.000 stuks): rij na rij, telkens 0 tot en met 9. De foto's in `foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 `git/` is een verhaal in plaats van een pagina met hoofdstukken: één verslag dat van maandag tot vrijdag misgaat. Alle momenten, teksten en keuzes
 staan in het lijstje `MOMENTEN` in `verhaal.js`, het gereedschap dat je onderweg krijgt in `GEREEDSCHAP`, en de werktafel in `platen.js`.

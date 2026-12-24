@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="hoe-ai-leert">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoe AI leert, vanaf de basis</title>
+<meta name="description" content="Een leeg neuraal netwerk leert in je browser cijfers lezen. Schrijf zelf een 1, zie hoe het zich vergist en leer het jouw handschrift.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Playwrite+NL:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=2">
+<link rel="stylesheet" href="leren.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <div class="opening">
+    <h1>Leer een machine jouw handschrift</h1>
+    <p class="lede">Hieronder staat een neuraal netwerk dat nog niets kan. Jij gaat het cijfers leren lezen. Onderweg zie je waarom AI zo knap lijkt, en waarom het zich soms zo raar vergist.</p>
+  </div>
+</div></header>
+
+<div class="kolom werkbank">
+  <aside class="machine" id="machine" aria-label="Het netwerk">
+    <div class="binnen" id="binnen">
+      <svg id="draden" aria-hidden="true"></svg>
+      <div class="deel vel">
+        <p class="wat">Jouw cijfer</p>
+        <canvas id="blok" width="280" height="280" role="img" aria-label="Schrijfblok. Schrijf hier met je vinger of muis een cijfer."></canvas>
+        <p class="hint" id="hint">Schrijf hier</p>
+      </div>
+      <div class="deel">
+        <p class="wat">20 cellen</p>
+        <div class="cellen" id="cellen"></div>
+      </div>
+      <div class="deel">
+        <p class="wat">Antwoord</p>
+        <ol class="antwoord" id="antwoord"></ol>
+      </div>
+    </div>
+    <div class="zegt"><p id="zegt" aria-live="polite">Schrijf een cijfer op het blok.</p><button type="button" id="wis">Wis</button></div>
+    <div class="loep" id="loep"><canvas id="ziet" width="140" height="140" aria-hidden="true"></canvas><p id="loep-tekst">Dit ziet het netwerk van je tekening: 196 hokjes, elk met een getal voor hoeveel inkt erin zit.</p></div>
+    <div class="examen"><p><b>Examen</b> <span id="examen-tekst"></span></p><div class="staven" id="staven" aria-hidden="true"></div></div>
+  </aside>
+
+  <main class="verhaal">
+    <section id="leeg">
+      <h2>Vraag het iets</h2>
+      <p>Schrijf een cijfer op het gele blok. Het netwerk geeft meteen antwoord. Probeer er een paar.</p>
+      <p class="uitkomst" id="u-leeg" aria-live="polite">Het netwerk wacht op je eerste cijfer.</p>
+      <p>Er zitten 4.150 knoppen in deze machine, en die staan allemaal in een toevallige stand. Daarom gokt het. Op een examen met duizend cijfers haalt het ongeveer tien van de honderd. Dat haal je ook als je lootjes trekt.</p>
+    </section>
+
+    <section id="regels">
+      <h2>Kun je niet gewoon zeggen hoe een 4 eruitziet?</h2>
+      <p>Dat lijkt de snelste weg: schrijf op wat een 4 is, en laat de computer dat nakijken. Probeer maar eens een regel te bedenken die bij al deze vieren klopt, en bij geen enkele 9.</p>
+      <div class="cijfers" id="muur-kies" role="group" aria-label="Welk cijfer wil je zien?"></div>
+      <canvas id="muur" class="muur" role="img" aria-label="Zeventig keer hetzelfde cijfer, elke keer door iemand anders geschreven."></canvas>
+      <p>De ene is open, de andere dicht. Ze staan scheef, zijn dik of missen een stuk. Jij leest ze zonder moeite, maar hoe je dat doet kun je niet opschrijven. Een computer heeft dus iets anders nodig dan regels.</p>
+    </section>
+
+    <section id="cel">
+      <h2>Verf zelf één cel</h2>
+      <p>Zo’n cel in het midden van de machine is een sjabloon van 196 hokjes. Ligt er inkt op een <b class="voor">oranje</b> hokje, dan telt dat mee. Ligt er inkt op een <b class="tegen">blauw</b> hokje, dan telt dat tegen. Komt het totaal hoog genoeg uit, dan zegt de cel ja.</p>
+      <div class="keuzes" id="cel-paar" role="group" aria-label="Welke twee cijfers?">
+        <button type="button" data-paar="0,1" aria-pressed="true">0 of 1</button><button type="button" data-paar="3,8" aria-pressed="false">3 of 8</button><button type="button" data-paar="4,9" aria-pressed="false">4 of 9</button>
+      </div>
+      <p id="cel-opdracht" class="opdracht"></p>
+      <div class="cel-lab">
+        <canvas id="raster" width="336" height="336" role="img" aria-label="Het sjabloon van je cel. Verf hokjes oranje of blauw."></canvas>
+        <div class="cel-hulp">
+          <div class="keuzes" id="kwast" role="group" aria-label="Kwast"><button type="button" data-w="1" aria-pressed="true"><i class="v-voor"></i>Telt mee</button><button type="button" data-w="-1" aria-pressed="false"><i class="v-tegen"></i>Telt tegen</button><button type="button" data-w="0" aria-pressed="false"><i></i>Gum</button></div>
+          <div class="gemiddeld"><figure><canvas id="gem-a" width="14" height="14"></canvas><figcaption id="gem-a-t"></figcaption></figure><figure><canvas id="gem-b" width="14" height="14"></canvas><figcaption id="gem-b-t"></figcaption></figure></div>
+        </div>
+      </div>
+      <svg id="verdeling" class="verdeling" viewBox="0 0 440 120" role="img" aria-label="Alle examencijfers op volgorde van wat jouw cel ervan vindt."></svg>
+      <p class="uitkomst" id="u-cel" aria-live="polite"></p>
+      <div class="knoppen"><button type="button" class="hoofd" id="cel-leer">Laat de cel zelf leren</button><button type="button" id="cel-leeg">Begin leeg</button></div>
+      <p id="cel-na" hidden>Je zag de cel zichzelf verven. Hij krijgt steeds één cijfer te zien. Heeft hij het fout, dan schuiven de hokjes waar inkt lag een klein beetje van kleur. Verder weet hij niets. Na duizenden kleine schuifjes staat er een sjabloon dat niemand heeft bedacht.</p>
+    </section>
+
+    <section id="oefenen">
+      <h2>Nu alle knoppen tegelijk</h2>
+      <p>Twee cijfers uit elkaar houden lukt met één cel. Voor tien cijfers zijn er meer nodig, en iemand moet hun meningen samenvoegen. Daarom kijken hier twintig cellen naar dezelfde inkt, en telt de laatste rij op wat zij ervan vinden.</p>
+      <p>Verven doe je niet meer zelf. Geef het netwerk eerst één voorbeeld en kijk wat er gebeurt. Laat het daarna doorgaan.</p>
+      <div class="knoppen"><button type="button" id="leer-1">Eén voorbeeld</button><button type="button" class="hoofd" id="leer-door">Laat het oefenen</button><button type="button" id="leer-leeg">Begin opnieuw</button></div>
+      <p class="uitkomst" id="u-leer" aria-live="polite">Nog geen enkel voorbeeld gezien.</p>
+      <svg id="lijn" class="lijn" viewBox="0 0 440 210" role="img" aria-label="Het examencijfer tegenover het aantal voorbeelden."></svg>
+      <p>De eerste duizend voorbeelden leveren het meest op. Daarna gaat het steeds langzamer, want wat overblijft zijn de lastige gevallen. Op het examen staan alleen cijfers die niet bij het oefenen zaten. Anders weet je niet of het lezen kan of alleen heeft onthouden.</p>
+      <p>Kijk ook naar de cellen. Ze begonnen als ruis. Nu zie je bogen en strepen. Klik er een aan en je ziet hem over jouw cijfer liggen. Blijft een cel op ruis lijken, dan zweeg hij bij bijna elk cijfer. Een cel die zwijgt heeft geen schuld aan een fout, dus er wordt ook niet aan gedraaid.</p>
+      <details><summary>Hoe weet het netwerk aan welke knop het moet draaien?</summary><p>Het rekent de fout terug. Zei het netwerk «7» en was het een 2, dan krijgt elke cel die voor de 7 pleitte een deel van de schuld. Elk hokje in die cel krijgt weer een deel dáárvan, naar hoeveel inkt er lag. Elke knop schuift een klein stukje tegen zijn eigen schuld in. Dat heet <i>backpropagation</i>. Op de AI-site <a href="https://x4b5.github.io/ai-vanaf-de-basis/#backpropagation">zoek je zelf de schuldige</a> in een restaurantkeuken.</p></details>
+    </section>
+
+    <section id="jouw-1">
+      <h2>Schrijf een 1 zoals je die op school leerde</h2>
+      <div class="eerst"></div>
+      <p>Met een lange aanloop naar boven, en dan recht naar beneden. Zoals in het kopje hierboven.</p>
+      <p class="uitkomst" id="u-een" aria-live="polite">Schrijf je 1 op het blok.</p>
+      <p>Grote kans dat het netwerk een 9 leest. Aan jouw handschrift ligt dat niet. Dit zijn de enen waarvan het geleerd heeft:</p>
+      <canvas id="enen" class="muur" role="img" aria-label="Zeventig enen uit de oefenstapel. Bijna allemaal zijn het losse strepen, zonder aanloop."></canvas>
+      <p>Bijna allemaal losse strepen. De voorbeelden komen uit Amerika: de helft is geschreven door medewerkers van het Census Bureau, dat de volkstelling doet, de andere helft door middelbare scholieren. Een streep met iets bovenaan lijkt in deze stapel het meest op een 9.</p>
+      <figure class="foto"><img src="foto/census.jpg" width="1100" height="789" alt="Een enorme zaal met lange rijen bureaus waaraan tientallen mensen zitten te typen." loading="lazy"><figcaption>Medewerkers van het Census Bureau typen formulieren over, eind jaren zeventig. Later schreven collega’s van hen de cijfers waar jouw netwerk van leert. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Census_National_Processing_Center_employees_in_Jeffersonville,_Indiana.jpg">U.S. Census Bureau</a>, publiek domein, verkleind.</figcaption></figure>
+      <p>Een netwerk weet alleen wat er in zijn voorbeelden zat. Dus geef het jouw voorbeelden. Schrijf een cijfer, en zeg wat het was.</p>
+      <div class="cijfers" id="was" role="group" aria-label="Wat schreef je?"></div>
+      <div class="stapel" id="mijn" aria-label="Jouw stapel"></div>
+      <label class="vink"><input type="checkbox" id="meng"> Meng er oude voorbeelden doorheen</label>
+      <p class="uitkomst" id="u-mijn" aria-live="polite">Jouw stapel is nog leeg.</p>
+      <div class="knoppen"><button type="button" class="herstel">Zet het netwerk terug</button></div>
+      <p>Schrijf na een paar voorbeelden nog eens een 1. Kijk dan bij het examen naar de 9. Vaak gaat die omlaag: om jouw 1 goed te lezen, geeft het netwerk een paar negens op. Dezelfde 4.150 knoppen moeten alles tegelijk onthouden.</p>
+    </section>
+
+    <section id="vergeten">
+      <h2>Wat het niet meer ziet, vergeet het</h2>
+      <div class="eerst"></div>
+      <p>Stel, je wilt dat het beter wordt in de hoge cijfers. Je laat het dus alleen nog maar daarmee oefenen. Wat gebeurt er met de rest?</p>
+      <div class="cijfers" id="stapel-kies" role="group" aria-label="Welke cijfers liggen op de oefenstapel?"></div>
+      <label class="vink"><input type="checkbox" id="oud"> Leg er één oud cijfer bij op elke tien</label>
+      <div class="knoppen"><button type="button" class="hoofd" id="stapel-leer">Oefen 2.000 keer</button><button type="button" class="herstel">Zet het netwerk terug</button></div>
+      <p class="uitkomst" id="u-stapel" aria-live="polite">Op de stapel liggen alleen de 5 tot en met de 9.</p>
+      <p>In 1989 ontdekten Michael McCloskey en Neal Cohen dit met rekensommen. Hun netwerk kende alle sommen met +1. Daarna leerde het de sommen met +2, en al na één ronde kon het de eerste niet meer goed. Een kind dat de tafel van 2 leert, is de tafel van 1 niet meteen kwijt.</p>
+      <p>Een paar oude voorbeelden erdoorheen helpt al veel. Zet het vinkje aan en probeer het nog eens.</p>
+    </section>
+
+    <section id="zeker">
+      <h2>Teken een lachend gezichtje</h2>
+      <div class="eerst"></div>
+      <p>Twee ogen en een mond, zonder rondje eromheen. Teken daarna een huis, of de eerste letter van je naam.</p>
+      <p class="uitkomst" id="u-zeker" aria-live="polite">Teken iets wat geen cijfer is.</p>
+      <p>Het netwerk zegt nooit: dit is geen cijfer. Er zijn tien antwoorden, en samen moeten ze op honderd procent uitkomen. Het gezichtje lijkt het minst weinig op een 6, dus wordt het een 6, vaak voor meer dan 90 procent.</p>
+      <p>Dat percentage vertelt hoe ver het beste antwoord voorligt op de andere negen. Of het antwoord klopt, zegt het niet.</p>
+    </section>
+
+    <section id="groot">
+      <h2>Van een zandkorrel naar een marathon</h2>
+      <p>Stel dat de 4.150 knoppen van jouw netwerk samen één millimeter lang zijn. Schuif naar rechts en zie hoe lang de andere worden.</p>
+      <label for="schaal">Hoe ver kijk je? <output id="o-schaal" for="schaal"></output></label>
+      <input type="range" id="schaal" min="0" max="100" value="0">
+      <svg id="meetlint" class="meetlint" viewBox="0 0 440 250" role="img" aria-label="Een meetlint met netwerken als balken op schaal."></svg>
+      <p class="uitkomst" id="u-schaal" aria-live="polite"></p>
+      <figure class="foto"><img src="foto/post.jpg" width="1100" height="735" alt="Een vrouw zit achter een toetsenbord aan een lange sorteermachine vol vakjes. Naast haar staat een stapel enveloppen." loading="lazy"><figcaption>1965: een mens leest elke postcode en typt hem in, de machine sorteert. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Woman_Working_in_a_Mail_Processing_Center_(2536001835).jpg">Smithsonian Institution</a>, geen bekende auteursrechten, verkleind.</figcaption></figure>
+      <p>Een netwerk uit 1989 las postcodes op Amerikaanse enveloppen, met nog geen tienduizend knoppen. Een opvolger las rond 2001 naar schatting twintig miljoen bankcheques per dag.</p>
+      <p>Een taalmodel als GPT-3 oefent op dezelfde manier als het jouwe. Alleen raadt het geen cijfer, maar het volgende stukje tekst. Zit het ernaast, dan schuiven de knoppen een beetje. De vragen die je hier tegenkwam, kun je daar dus ook stellen: van wie heeft het geleerd, wat zat er niet bij, en is het zeker of heeft het gelijk?</p>
+      <p><a href="https://x4b5.github.io/ai-vanaf-de-basis/#volgend-woord">Raad zelf het volgende woord</a> op de AI-site, of <a href="https://x4b5.github.io/ai-vanaf-de-basis/#training">volg een taalmodel door zijn training</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer class="kolom">
+  <p>Alles wat het netwerk doet wordt echt uitgerekend, in je eigen browser. Je tekeningen gaan nergens heen en verdwijnen als je de pagina sluit. Elke keer begint het met andere toevallige knoppen, dus jouw uitkomsten kunnen afwijken van wat hier staat.</p>
+  <p>De cijfers: 4.000 oefenvoorbeelden en 1.000 examenvoorbeelden uit <a href="https://huggingface.co/datasets/ylecun/mnist">MNIST</a> van Yann LeCun, Corinna Cortes en Christopher Burges, door ons verkleind van 28 bij 28 naar 14 bij 14 hokjes.</p>
+  <p>Bronnen: <a href="https://en.wikipedia.org/wiki/MNIST_database">wie de cijfers schreef</a>, <a href="https://en.wikipedia.org/wiki/Regional_handwriting_variation">hoe mensen in verschillende landen een 1 schrijven</a>, <a href="https://en.wikipedia.org/wiki/Catastrophic_interference">vergeten in netwerken</a>, <a href="https://en.wikipedia.org/wiki/LeNet">postcodes en cheques lezen</a>, <a href="https://arxiv.org/abs/2005.14165">GPT-3</a>. Nagekeken op 24 december 2026.</p>
+</footer>
+<script src="netwerk.js?v=1"></script>
+<script src="machine.js?v=1"></script>
+<script src="verhaal.js?v=1"></script>
+<script src="meetlint.js?v=1"></script>
+</body>
+</html>
