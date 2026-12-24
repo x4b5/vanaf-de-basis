@@ -12,6 +12,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Computer science: je volgt één berichtje langs twaalf haltes, staat in deze repo in `computerscience/`
 - Git en GitHub: één pagina, staat in deze repo in `git/`
 - Digitale veiligheid: een verdacht telefoontje waarin jij kiest, met twintig hoofdstukken om op te zoeken, staat in deze repo in `digitale-veiligheid/`
+- AI en filosofie: je kiest een reden en test hem met een denkproef, staat in deze repo in `filosofie/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -67,6 +68,10 @@ komt hier niet vanzelf mee. Telefoonnummers van banken staan dus op twee sites. 
 met haar keuzes, en de tekening van beide kanten van de lijn. `veilig.css` is de opmaak van elke pagina, `onderdelen.css` en
 `onderdelen.js` horen bij de vaste onderdelen (huischeck, stappen, woordenboek), `proeven.js` bij het fort en de proeven, en
 `gegevens.js` bevat de vragen en stappen. Maker en licentie staan bij elke foto; laat die staan.
+
+In `filosofie/` kiest de lezer een reden waarom een chatbot wel of niet iemand is; bij elke reden hoort een denkproef (`<article class="tegen">`). De figuren van
+de rij staan in `WEZENS` in `teken.js`, de vijf proeven in `denkproeven.js`, en schuld, weegschaal en eindstand in `verder.js`. De zinnen over botsende antwoorden
+staan in `stand()`. Er wordt niets bewaard. De cijfers over de Turingtest, de enquêtes en de wet zijn van december 2026.
 
 Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
 een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
