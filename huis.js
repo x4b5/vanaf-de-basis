@@ -9,7 +9,7 @@
     { id: 'hoe-ai-leert', aan: 'huis', bij: [-66, 424], klein: [-30, 444], naar: [136, 412], links: true, kort: 'Hoe AI leert', naam: 'De tekening aan de keukenmuur', vraag: 'Waarom leest AI jouw 1 als een 9?', onderwerp: 'hoe AI leert', url: 'hoe-ai-leert/' },
     { id: 'economie', aan: 'huis', bij: [34, 512], naar: [84, 440], kort: 'Economie', naam: 'De spaarpot', vraag: 'Waar komt nieuw geld vandaan?', onderwerp: 'economie', url: 'https://x4b5.github.io/economie-vanaf-de-basis/' },
     { id: 'energie', aan: 'huis', bij: [96, 68], klein: [84, 76], naar: [136, 118], links: true, ook: { aan: 'schuur', bij: [62, 262], naar: [45, 392] }, kort: 'Energie', naam: 'De zonnepanelen en de batterij', vraag: 'Wat is je zonnestroom ’s avonds nog waard?', onderwerp: 'energie', url: 'energie/' },
-    { id: 'mcp', aan: 'huis', bij: [392, 556], naar: [432, 440], kort: 'MCP', naam: 'De telefoon aan de lader', vraag: 'Hoe komt AI met één stekker bij al je apps?', onderwerp: 'MCP', url: 'mcp/' },
+    { id: 'mcp', aan: 'huis', bij: [408, 556], naar: [432, 440], kort: 'MCP', naam: 'De telefoon aan de lader', vraag: 'Hoe komt AI met één stekker bij al je apps?', onderwerp: 'MCP', url: 'mcp/' },
     { id: 'kortste-dag', aan: 'huis', bij: [470, 122], naar: [456, 262], kort: 'Kortste dag', naam: 'Het slaapkamerraam', vraag: 'Waarom blijft het na de kortste dag ’s ochtends nog donker?', onderwerp: 'de kortste dag', url: 'kortste-dag/' },
     { id: 'ontwikkelingen', aan: 'mast', bij: [-84, 72], naar: [0, 130], klein: [-4, 72], kort: 'Wat komt eraan?', naam: 'De hoogspanningsmast', vraag: 'Waarom sta je in de rij voor stroom?', onderwerp: 'wat eraan komt', url: 'ontwikkelingen/' },
     { id: 'ai-toepassen', aan: 'huis', bij: [196, 556], naar: [218, 456], kort: 'Claude', naam: 'Het briefje op de koelkast', vraag: 'Hoe werk je een nieuwe collega in die Claude heet?', onderwerp: 'werken met Claude', url: 'ai-toepassen/' },
@@ -18,7 +18,8 @@
     { id: 'digitale-veiligheid', aan: 'huis', bij: [514, 556], naar: [522, 440], kort: 'Veiligheid', naam: 'Het slot op de voordeur', vraag: 'Elk account is een deur. Welke staan er bij jou open?', onderwerp: 'digitale veiligheid', url: 'digitale-veiligheid/' },
     { id: 'quantumcomputer', aan: 'schuur', bij: [150, 312], klein: [112, 316], naar: [106, 392], kort: 'Quantum', naam: 'Het sleutelkastje in de schuur', vraag: 'Hoe vind je een sleutel in acht kluisjes zonder ze allemaal te openen?', onderwerp: 'de quantumcomputer', url: 'quantumcomputer/' },
     { id: 'ai-en-werk', aan: 'huis', bij: [392, 194], naar: [390, 270], kort: 'AI en werk', naam: 'De werktas aan de haak', vraag: 'Welke blokken gaan er uit jouw werkweek?', onderwerp: 'AI en werk', url: 'ai-en-werk/' },
-    { id: 'dna', aan: 'huis', bij: [100, 556], naar: [152, 446], kort: 'DNA', naam: 'De tomatenplant', vraag: 'Wat als er in je DNA één letter verkeerd staat?', onderwerp: 'DNA aanpassen', url: 'dna/' }
+    { id: 'dna', aan: 'huis', bij: [100, 556], naar: [152, 446], kort: 'DNA', naam: 'De tomatenplant', vraag: 'Wat als er in je DNA één letter verkeerd staat?', onderwerp: 'DNA aanpassen', url: 'dna/' },
+    { id: 'filosofie', aan: 'huis', bij: [296, 556], naar: [312, 414], kort: 'Filosofie', naam: 'De spiegel boven de bank', vraag: 'Is daar iemand?', onderwerp: 'AI en filosofie', url: 'filosofie/' }
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -73,9 +74,9 @@
     s += vak(186, 396, 54, 92, WIT, 1.8, 5) + pad('M186 430h54M194 408v13M194 440v18', 'none', 2.4);
     s += ding('ai-toepassen', `<g transform="rotate(-5 218 452)">${vak(203, 436, 31, 34, K, 2.6, 1, T)}${pad('M209 447h19M209 454h19M209 461h11', 'none', 2.4, T)}</g>` + rond(218, 437, 4, '#ff6b5c', 2, T));
 
-    // woonkamer: de telefoon aan de lader
+    // woonkamer: de telefoon aan de lader en de spiegel
     s += pad('M288 454q0 -16 14 -16h64q14 0 14 16v26h-92Z', '#f9c9b3', 1.6, STIL) + pad('M278 462q0 -8 8 -8t8 8v8h80v-8q0 -8 8 -8t8 8v24H278Z', '#fcdccd', 1.6, STIL);
-    s += vak(296, 394, 32, 26, WIT, 1.6, 2, STIL) + pad('M300 416l8 -11l7 7l5 -6l5 10Z', '#cde8d8', 1.4, STIL);
+    s += ding('filosofie', `<ellipse cx="312" cy="404" rx="21" ry="27" fill="${K}" stroke="${T}" stroke-width="3"/><ellipse cx="312" cy="404" rx="14" ry="20" fill="#fff3c4" stroke="${T}" stroke-width="2"/>` + pad('M302 418q0 -9 10 -9t10 9q-10 8 -20 0Z', A, 0) + rond(312, 401, 6, A, 0));
     s += poten([420, 468, 24], [474, 468, 24]) + vak(408, 462, 78, 8, HOUT, 1.6, 2, STIL);
     s += ding('mcp', pad('M432 459v5q0 20 18 20h14q14 0 14 -14v-32', 'none', 4, A) + vak(416, 402, 32, 58, K, 3, 6, T) + vak(421, 409, 22, 40, WIT, 2, 2, T) + pad('M434 414l-8 15h7l-3 14l9 -17h-7Z', '#ffd84a', 2, T) + vak(468, 418, 20, 22, K, 3, 4, T) + pad('M473 418v-8M483 418v-8', 'none', 4, T));
 
