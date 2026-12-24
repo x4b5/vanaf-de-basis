@@ -45,7 +45,7 @@
   function zegHeet() {
     const t = temp(), m = MERK.reduce((a, b) => Math.abs(Math.log(b[0] / t)) < Math.abs(Math.log(a[0] / t)) ? b : a), scheel = t / m[0];
     $('o-heet').textContent = graden(t);
-    $('heet-tekst').textContent = `${scheel > 1.25 ? 'Heter dan ' : scheel < 0.8 ? 'Nog kouder dan ' : 'Zo heet als '}${m[1]}. Teken je kokend water als een streepje van 1 millimeter, dan is dit ${hoogte(t)} hoog.`;
+    $('heet-tekst').textContent = `${scheel > 1.25 ? 'Heter dan ' : scheel < 0.8 ? 'Nog kouder dan ' : 'Zo heet als '}${m[1]}. Op een thermometer waar kokend water 1 millimeter hoog staat, staat dit ${hoogte(t)} hoog.`;
   }
   function vat(dt) {
     const { c, b, h } = canvas(el), f = schuif.value / 1000, snel = 0.02 + f * f * 1.1, plasma = Math.max(0, Math.min(1, (f - 0.36) / 0.12));

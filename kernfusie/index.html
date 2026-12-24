@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kernfusie vanaf de basis</title>
-<meta name="description" content="Wat is kernfusie en waarom hebben we het nog niet? Stook zelf een ster: van kamertemperatuur naar 150 miljoen graden, en terug naar je stopcontact.">
+<meta name="description" content="Van twee waterstofkernen tot een energiecentrale: waarom kernfusie 150 miljoen graden vraagt, wat al gelukt is en wat nog niet. De hoofdlijn is zonder voorkennis te volgen, de natuurkunde klap je uit.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="kernfusie.css?v=1">
+<link rel="stylesheet" href="kernfusie.css?v=2">
 </head>
 <body>
 <div class="blad">
@@ -23,11 +23,13 @@
 <div class="verhaal">
 <header class="start" id="start">
   <a class="terug" href="../">← Alle onderwerpen</a>
-  <h1>Stook je eigen ster</h1>
-  <p class="lede">De zon plakt kleine deeltjes aan elkaar en daar komt licht en warmte bij vrij. Dat heet kernfusie. Mensen proberen het al sinds de jaren vijftig na te doen. Op deze pagina probeer jij het ook. Je klimt van kamertemperatuur naar 150 miljoen graden en daalt weer af naar je stopcontact.</p>
+  <h1>Een ster in een vat</h1>
+  <p class="lede">De zon haalt haar energie uit het samensmelten van lichte atoomkernen. Dat heet kernfusie. Sinds de jaren vijftig proberen onderzoekers er op aarde een energiebron van te maken.</p>
+  <p class="onderlede">Deze pagina volgt de temperatuur: van een gewone kamer naar 150 miljoen graden, en terug naar het stopcontact. Onderweg blijkt dat heet maken niet het moeilijkste is. Heet hóúden is dat wel.</p>
+  <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De natuurkunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
   <figure class="proef">
     <canvas id="p-heet" role="img" aria-label="Deeltjes in een vat. Hoe heter, hoe harder ze bewegen."></canvas>
-    <label for="heet">Zet de warmte open <output id="o-heet" for="heet"></output></label>
+    <label for="heet">Temperatuur <output id="o-heet" for="heet"></output></label>
     <input type="range" id="heet" min="0" max="1000" value="0">
     <p id="heet-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
@@ -35,45 +37,71 @@
 
 <main>
 <section class="halte" id="botsen" data-graden="20" data-naam="Twee kernen">
-  <h2>Twee kernen die niets van elkaar moeten hebben</h2>
+  <h2>Kernen stoten elkaar af, tot ze elkaar bijna raken</h2>
   <div class="tekst">
-    <p>Alles om je heen bestaat uit atomen, en in het midden van elk atoom zit een <b>kern</b>. Voor fusie gebruik je de kernen van waterstof, de lichtste stof die er is. Waterstof heeft twee zware broertjes: <b>deuterium</b>, met één extra deeltje in de kern, en <b>tritium</b>, met twee.</p>
-    <p>Die twee wil je aan elkaar plakken. Er is alleen een probleem: beide kernen zijn positief geladen. Ze duwen elkaar weg, zoals twee magneten met dezelfde kant naar elkaar toe. Pas als ze elkaar bijna raken, wint een andere kracht. Die plakt ze vast.</p>
-    <p>Hard gooien dus. Bij deeltjes is hard hetzelfde als heet.</p>
+    <p>In het midden van elk atoom zit een <b>kern</b>. Voor fusie gebruik je kernen van waterstof, de lichtste stof die er is. Waterstof bestaat ook in twee zwaardere soorten: <b>deuterium</b>, met één extra deeltje in de kern, en <b>tritium</b>, met twee.</p>
+    <p>Beide kernen zijn positief geladen en stoten elkaar af. Hoe dichterbij, hoe harder. Pas op een afstand van een paar miljoenste van een miljardste meter wint een andere kracht het, de sterke kernkracht. Die trekt ze samen.</p>
+    <p>De kernen moeten dus met grote snelheid botsen. Temperatuur is niets anders dan een maat voor die snelheid. Daarom begint fusie met hitte.</p>
   </div>
   <figure class="proef">
     <svg id="p-bots" role="img" aria-label="Een deuteriumkern en een tritiumkern die op elkaar af vliegen."></svg>
-    <label for="bots">Zo heet zijn de kernen <output id="o-bots" for="bots"></output></label>
+    <label for="bots">Temperatuur van de kernen <output id="o-bots" for="bots"></output></label>
     <input type="range" id="bots" min="0" max="1000" value="0">
-    <div class="knoppen"><button type="button" class="groot" id="schiet">Schiet ze op elkaar</button></div>
+    <div class="knoppen"><button type="button" class="groot" id="schiet">Laat ze botsen</button></div>
     <p id="bots-tekst" class="uitkomst" aria-live="polite">Begin bij 20 graden en kijk hoe dichtbij ze komen.</p>
   </figure>
-  <details><summary>Waar komt de energie vandaan?</summary><p>Leg je de kernen vooraf op een weegschaal en de brokstukken erna, dan is er bijna 0,4 procent gewicht weg. Dat stukje is energie geworden, volgens de bekende formule van Einstein: E = mc². Een heel klein beetje gewicht geeft heel veel energie. Bij een kerncentrale gebeurt het omgekeerde: daar <i>breekt</i> een grote, zware kern in stukken. Hoe dat gaat, lees je bij <a href="../kernenergie/">kernenergie</a>.</p></details>
+  <div class="tekst"><p>Na de botsing blijven een heliumkern en een los neutron over. Samen wegen die iets minder dan wat erin ging. Dat verschil komt vrij als energie. Bij <a href="../kernenergie/">kernsplijting</a> gebeurt iets vergelijkbaars, maar dan door een zware kern te breken.</p></div>
+  <details class="diep"><summary>Hoeveel energie: van massaverschil naar 17,6 MeV</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msup><mrow /><mrow><mn>2</mn></mrow></msup><mtext>H</mtext><mo>&#x0002B;</mo><msup><mrow /><mrow><mn>3</mn></mrow></msup><mtext>H</mtext><mo>&#x02192;</mo><msup><mrow /><mrow><mn>4</mn></mrow></msup><mtext>He</mtext><mo>&#x0002B;</mo><mtext>n</mtext><mo>&#x0002B;</mo><mn>17,6</mn><mtext>&#x000A0;</mtext><mtext>MeV</mtext></mrow></math><p>Deuterium en tritium worden helium en een neutron. MeV is een energiemaat voor losse deeltjes. Het helium krijgt 3,5 MeV, het neutron 14,1. Het lichte neutron krijgt vier vijfde van de energie mee, omdat beide brokstukken met evenveel impuls wegvliegen.</p></div>
+    <div class="formule"><math display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>&#x00394;</mi><mi>m</mi><mspace width="0.167em" /><msup><mi>c</mi><mn>2</mn></msup><mo>&#x02248;</mo><mn>17,6</mn><mtext>&#x000A0;</mtext><mtext>MeV</mtext></mrow></math><p>Δm is het massaverschil, c de lichtsnelheid en u de atomaire massa-eenheid. Deuterium en tritium wegen samen 2,0141 + 3,0160 = 5,0301 u. Helium en het neutron wegen 4,0026 + 1,0087 = 5,0113 u. Er verdwijnt dus 0,0189 u, bijna 0,4 procent.</p></div>
+    <p>Per gram brandstof is dat ongeveer 94.000 kWh warmte. De winst komt doordat helium-4 een uitzonderlijk stevig gebonden kern is. De bindingsenergie per kerndeeltje stijgt van waterstof tot aan ijzer. Daarom levert samensmelten aan de lichte kant energie op, en splijten aan de zware kant.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom het al lukt ver onder de drempel: tunnelen en de Gamow-piek</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msub><mi>E</mi><mi>C</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>&#x003C0;</mi><msub><mi>&#x003B5;</mi><mn>0</mn></msub><mspace width="0.167em" /><mi>r</mi></mrow></mfrac><mo>&#x02248;</mo><mn>0,4</mn><mtext>&#x000A0;</mtext><mtext>MeV</mtext></mrow></math><p>De energie die nodig is om twee kernen met lading e tot op afstand r te brengen, hier ongeveer 3 femtometer. ε₀ is een natuurconstante.</p></div>
+    <p>Dat komt overeen met miljarden graden. Toch is een tiende miljard graden al genoeg, om twee redenen. In een heet gas zijn altijd deeltjes die veel sneller zijn dan gemiddeld. En volgens de quantummechanica kan een deeltje met een kleine kans door een energieberg heen, ook als het er niet overheen kan. Dat heet <b>tunnelen</b>.</p>
+    <div class="formule"><math display="block"><mrow><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi></mrow></mfrac><mspace width="0.167em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><msub><mi>B</mi><mi>G</mi></msub><mo>&#x0002F;</mo><msqrt><mrow><mi>E</mi></mrow></msqrt></mrow></msup></mrow></math><p>σ is de werkzame doorsnede: hoe groot het doelwit effectief is. De e-macht is de tunnelkans, met B<sub>G</sub> = 34,4 √keV voor deuterium en tritium. S(E) bevat de kernfysica zelf en is gemeten met versnellers.</p></div>
+    <p>Vermenigvuldig het aantal botsingen per energie met de kans op fusie, en je krijgt een piek. Die ligt ver boven de gemiddelde energie: een kleine groep snelle deeltjes doet bijna al het werk.</p>
+    <svg id="p-gamow" role="img" aria-label="Drie krommen: hoeveel deeltjes er zijn per energie, de kans op fusie, en het product van die twee."></svg>
+    <label for="gam">Temperatuur <output id="o-gam" for="gam"></output></label>
+    <input type="range" id="gam" min="2" max="40" step="0.5" value="13">
+    <p id="gam-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Dit is een echte berekening met de formule van Bosch en Hale uit 1992, een samenvatting van versnellermetingen. Elke kromme is op haar eigen hoogte getekend. De doorsnede piekt op 5 barn bij 65 keV (1 barn is 10⁻²⁸ m²). Deuterium en tritium zijn zo gunstig doordat er net bij die energie een resonantie ligt, een kortlevende toestand van helium-5.</p>
+    <p>Natuurkundigen geven temperatuur in keV. 1 keV is 11,6 miljoen graden, dus 150 miljoen graden is 12,9 keV.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="vat" data-graden="3400" data-naam="Elk vat smelt">
-  <h2>Je zoekt een pan voor iets wat elke pan smelt</h2>
+  <h2>Geen enkel materiaal houdt dit tegen</h2>
   <div class="tekst">
-    <p>Je hebt dus een heet gas nodig, en iets om het in te doen. Kies een pan en zet het vuur open.</p>
+    <p>Een heet gas moet ergens in zitten. Kies een materiaal en verhoog de temperatuur.</p>
   </div>
   <figure class="proef">
-    <div class="knoppen" id="pannen" role="group" aria-label="Kies een pan"></div>
-    <svg id="p-pan" role="img" aria-label="Een pan met gloeiend gas die bij genoeg hitte smelt."></svg>
-    <label for="pan">Vuur <output id="o-pan" for="pan"></output></label>
+    <div class="knoppen" id="pannen" role="group" aria-label="Kies een materiaal"></div>
+    <svg id="p-pan" role="img" aria-label="Een vat met gloeiend gas dat bij genoeg hitte smelt."></svg>
+    <label for="pan">Temperatuur <output id="o-pan" for="pan"></output></label>
     <input type="range" id="pan" min="20" max="5000" step="10" value="20">
     <p id="pan-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <div class="tekst">
-    <p>In een echte fusiereactor speelt nog iets. Het gas is daar honderdduizenden keren dunner dan lucht. Denk aan een sterretje met oud en nieuw: de vonken zijn gloeiend heet, maar er zit zo weinig warmte in dat ze je hand nauwelijks verbranden. Raakt het gas de wand, dan is het vooral het <em>gas</em> dat verliest. Het koelt af en je vuurtje is uit.</p>
-    <p>Je zoekt dus een pan die niets aanraakt.</p>
+    <p>In een fusiereactor speelt nog iets. Het gas is daar honderdduizenden keren dunner dan lucht. In een vat zo groot als een flink huis zit minder dan een gram. Raakt dat gas de wand, dan koelt het vrijwel meteen af en stopt de fusie.</p>
+    <p>Aanraking is dus voor allebei slecht. De wand raakt beschadigd en het gas verliest zijn hitte. Er is een vat nodig dat niets aanraakt.</p>
   </div>
+  <details class="diep"><summary>Hoeveel energie er in dat ijle gas zit</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>W</mi><mo>&#x0003D;</mo><mn>3</mn><mspace width="0.167em" /><mi>n</mi><mspace width="0.167em" /><mi>T</mi><mspace width="0.167em" /><mi>V</mi></mrow></math><p>W is de warmte-inhoud, n het aantal kernen per kubieke meter, T de temperatuur in energie-eenheden en V het volume. De 3 is tweemaal 3/2: de kernen en de elektronen dragen allebei bij.</p></div>
+    <p>Voor ITER, de grote proefreactor in aanbouw, is n ongeveer 10²⁰ per m³, T gemiddeld bijna 9 keV en V 830 m³. Dat geeft ongeveer 350 megajoule, evenveel als in tien liter benzine. De brandstof zelf weegt dan een derde gram. Verspreid over de hele wand en over een paar seconden is die warmte goed op te vangen. Komt ze in enkele milliseconden vrij op een kleine plek, dan smelt er metaal. Het gaat dus niet alleen om de hoeveelheid, maar vooral om de tijd en het oppervlak.</p>
+  </div></details>
+  <details class="diep"><summary>Hoe je 150 miljoen graden meet</summary><div class="diep-in">
+    <p>Een thermometer kun je er niet in steken. De standaardmethode is <b>Thomsonverstrooiing</b>: je schiet een laserpuls door het gas, en een klein deel van het licht kaatst op losse elektronen. Bewegen die snel, dan verschuift de kleur van het teruggekaatste licht. Uit de breedte van dat kleurenspectrum volgt de temperatuur, uit de hoeveelheid licht de dichtheid.</p>
+    <p>Die methode besliste in 1969 een internationale discussie. Sovjetonderzoekers meldden dat hun tokamak T-3 veel heter werd dan andere machines, en in het Westen geloofde men dat niet. Vijf Britse onderzoekers reisden met een laser naar Moskou en maten ongeveer 10 miljoen graden. Daarna stapten laboratoria over de hele wereld over op dit ontwerp.</p>
+    <p>De temperatuur van de kernen meet men apart, onder meer uit de energie van de neutronen die eruit komen. Kernen en elektronen kunnen flink verschillen in temperatuur.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="magneten" data-graden="10000" data-naam="Magneten">
-  <h2>Boven tienduizend graden krijgt het gas een handvat</h2>
+  <h2>Heet gas luistert naar magneten</h2>
   <div class="tekst">
-    <p>Zo heet valt een atoom uit elkaar. De elektronen laten los van de kern. Zo'n gas van losse, geladen deeltjes heet <b>plasma</b>. Je kent het van bliksem en van neonreclame.</p>
-    <p>Geladen deeltjes luisteren naar magneten. Ze draaien in kleine rondjes om een magneetlijn heen, als een kraal om een draad. Zo houd je ze vast zonder ze aan te raken. Vind de vorm waarin ze binnen blijven.</p>
+    <p>Boven ongeveer tienduizend graden vallen atomen uit elkaar. De elektronen laten los van de kern. Zo'n gas van losse, geladen deeltjes heet <b>plasma</b>. Bliksem is plasma, en het licht in een neonbuis ook.</p>
+    <p>Een geladen deeltje kan niet dwars door een magneetveld heen. Het draait er in kleine cirkels omheen, als een kraal om een draad. Langs de draad kan het wel vrij bewegen. De vraag is dus welke vorm die draden moeten hebben.</p>
   </div>
   <figure class="proef">
     <div class="knoppen" id="vormen" role="group" aria-label="Kies een vorm"></div>
@@ -81,155 +109,272 @@
     <p class="tel"><b id="binnen"></b> van de 60 deeltjes zijn nog binnen</p>
     <p id="magneet-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <figure class="foto"><img src="foto/wendelstein.jpg" width="1280" height="1079" alt="Een enorme machine vol ronde openingen en steigers, met tientallen mensen eromheen." loading="lazy"><figcaption>De bouw van Wendelstein 7-X in Duitsland, in 2011. Dit is een stellarator: onder al dat staal zitten magneten die als een wokkel gedraaid zijn. In 2025 hield hij een heet plasma 43 seconden op recordniveau. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Wendelstein7-X_Torushall-2011.jpg">Max-Planck-Institut für Plasmaphysik, Tino Schulz</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+  <div class="tekst"><p>Er zijn twee manieren om de veldlijnen te draaien. In een <b>tokamak</b> doet een sterke stroom door het plasma dat. In een <b>stellarator</b> zijn de magneten zelf gedraaid. Dat is moeilijker te bouwen, maar het plasma is rustiger en kan in principe blijven branden.</p></div>
+  <details class="diep"><summary>Hoe klein die cirkels zijn, en waarom een gewone ring lekt</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>&#x003C1;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>m</mi><mspace width="0.167em" /><msub><mi>v</mi><mi>&#x027C2;</mi></msub></mrow><mrow><mi>q</mi><mspace width="0.167em" /><mi>B</mi></mrow></mfrac></mrow></math><p>De straal ρ van de cirkel. m is de massa, v⊥ de snelheid dwars op het veld, q de lading en B de sterkte van het magneetveld in tesla.</p></div>
+    <label for="lar-t">Temperatuur <output id="o-lar-t" for="lar-t"></output></label><input type="range" id="lar-t" min="1" max="30" step="1" value="10">
+    <label for="lar-b">Magneetveld <output id="o-lar-b" for="lar-b"></output></label><input type="range" id="lar-b" min="0.5" max="13" step="0.1" value="5.3">
+    <p id="lar-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>In een gebogen veld is de cirkel niet meer netjes rond, want aan de binnenkant van de ring is het veld sterker. Daardoor schuift het middelpunt langzaam op:</p>
+    <div class="formule"><math display="block"><mrow><msub><mi>v</mi><mi>d</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>m</mi></mrow><mrow><mi>q</mi><mspace width="0.167em" /><mi>B</mi><mspace width="0.167em" /><mi>R</mi></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msubsup><mi>v</mi><mo>&#x02225;</mo><mn>2</mn></msubsup><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><msubsup><mi>v</mi><mi>&#x027C2;</mi><mn>2</mn></msubsup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>R is de straal van de ring en v∥ de snelheid langs het veld. De richting hangt af van de lading: kernen gaan omhoog en elektronen omlaag, of andersom.</p></div>
+    <p>Boven en onder ontstaat zo een tegengestelde lading. Het elektrische veld daartussen duwt samen met het magneetveld het hele plasma naar buiten. Dat laatste is wat je in het proefje ziet. Draaien de veldlijnen, dan verbinden ze boven met onder en lekt het ladingsverschil weg.</p>
+    <div class="formule"><math display="block"><mrow><mi>q</mi><mo>&#x02248;</mo><mfrac><mrow><mi>a</mi><mspace width="0.167em" /><msub><mi>B</mi><mi>t</mi></msub></mrow><mrow><mi>R</mi><mspace width="0.167em" /><msub><mi>B</mi><mi>p</mi></msub></mrow></mfrac></mrow></math><p>De veiligheidsfactor q telt hoe vaak een veldlijn de lange weg rondgaat voor hij één keer om de korte kant is gedraaid. a is de straal van het plasma, B<sub>t</sub> het veld langs de ring en B<sub>p</sub> het veld eromheen.</p></div>
+    <p>Zakt q aan de rand onder 2, dan wordt een tokamak instabiel. ITER en SPARC mikken op ongeveer 3.</p>
+  </div></details>
+  <details class="diep"><summary>Wat er dan nog lekt: turbulentie</summary><div class="diep-in">
+    <p>Ook met perfecte veldlijnen verliest het plasma warmte. Botsingen in een ring geven een verlies dat goed te berekenen is, het <b>neoklassieke transport</b>. Bij stellarators was dat lang te groot. Wendelstein 7-X is met computers zo ontworpen dat het klein blijft. Een analyse in Nature uit 2021 liet zien dat de gemeten waarden zonder dat ontwerp niet haalbaar waren geweest.</p>
+    <p>In de meeste moderne machines overheerst nu <b>turbulentie</b>: kleine wervelingen die warmte naar buiten dragen, aangedreven door het temperatuurverschil zelf. Boven een bepaald verwarmingsvermogen vormt zich aan de rand vanzelf een dunne laag die de wervelingen onderdrukt. Deze <b>H-mode</b>, in 1982 ontdekt in Duitsland, houdt de warmte ongeveer twee keer zo lang vast. Waarom precies de overgang optreedt, is nog niet volledig begrepen.</p>
+  </div></details>
+  <figure class="foto"><img src="foto/wendelstein.jpg" width="1280" height="1079" alt="Een enorme machine vol ronde openingen en steigers, met tientallen mensen eromheen." loading="lazy"><figcaption>De bouw van de stellarator Wendelstein 7-X in Duitsland, in 2011. Onder het staal zitten de gedraaide magneten. In 2025 hield hij een heet plasma 43 seconden op recordniveau. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Wendelstein7-X_Torushall-2011.jpg">Max-Planck-Institut für Plasmaphysik, Tino Schulz</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
 </section>
 
 <section class="halte" id="zon" data-graden="15000000" data-naam="De zon">
-  <h2>Je bent nu zo heet als de zon. Dat is te koud.</h2>
+  <h2>De temperatuur van de zon is niet genoeg</h2>
   <div class="tekst">
-    <p>In het hart van de zon is het 15 miljoen graden. Daar lukt fusie, maar heel traag. De zon komt daarmee weg omdat ze zo groot is en miljarden jaren de tijd heeft. Hoe traag dat is, merk je als je er een blokje uit snijdt.</p>
+    <p>In het hart van de zon is het 15 miljoen graden. Daar vindt fusie plaats, maar heel traag. De zon geeft zo veel energie omdat ze zo groot is, niet omdat elk stukje zo fel brandt. Dat zie je als je er een blok uit neemt.</p>
   </div>
   <figure class="proef">
     <div class="knoppen" id="blokken" role="group" aria-label="Waar is het blok van?"></div>
-    <svg id="p-blok" role="img" aria-label="Een blok naast een mens en een waterkoker."></svg>
+    <svg id="p-blok" role="img" aria-label="Een blok naast een mens, met het vermogen erbij."></svg>
     <label for="blok">Zijde van het blok <output id="o-blok" for="blok"></output></label>
     <input type="range" id="blok" min="5" max="50" value="10">
     <p id="blok-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <div class="tekst"><p>Een centrale zo groot als de zon kun je niet bouwen, en wachten wil je ook niet. Dan blijft er één knop over: nog veel heter.</p></div>
+  <div class="tekst"><p>Een reactor op aarde kan niet zo groot zijn als de zon. Hij moet per kubieke meter duizenden keren zo veel leveren. Daarvoor zijn een andere brandstof en een tien keer zo hoge temperatuur nodig.</p></div>
+  <details class="diep"><summary>Waarom de zon zo traag is, en welke brandstoffen wij kunnen kiezen</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mtext>p</mtext><mo>&#x0002B;</mo><mtext>p</mtext><mo>&#x02192;</mo><msup><mrow /><mrow><mn>2</mn></mrow></msup><mtext>H</mtext><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mo>&#x0002B;</mo></mrow></msup><mo>&#x0002B;</mo><msub><mi>&#x003BD;</mi><mi>e</mi></msub></mrow></math><p>De eerste stap in de zon: twee protonen worden deuterium, een positron en een neutrino.</p></div>
+    <p>Hierbij moet een proton in een neutron veranderen tijdens de zeer korte botsing. Dat gaat via de zwakke kernkracht en lukt bijna nooit. De kans is ongeveer 25 ordes van grootte kleiner dan bij deuterium en tritium. Die traagheid is ook de reden dat de zon miljarden jaren meegaat. In het laboratorium is deze route onbruikbaar.</p>
+    <div class="tabelvak"><table><caption>Brandstoffen vergeleken met deuterium en tritium</caption><thead><tr><th>Brandstof</th><th>Gunstigste temperatuur</th><th>Nodig</th></tr></thead><tbody>
+      <tr><td>deuterium en tritium</td><td>15 keV</td><td>1 keer</td></tr><tr><td>deuterium en helium-3</td><td>50 keV</td><td>11 keer</td></tr><tr><td>alleen deuterium</td><td>20 keV</td><td>16 keer</td></tr><tr><td>waterstof en boor-11</td><td>140 keV</td><td>± 100 keer</td></tr></tbody></table></div>
+    <p>De laatste kolom vergelijkt voor ontsteking dichtheid × temperatuur × opsluittijd. Die maat komt terug bij de reactor. Boor geeft bijna geen neutronen, wat aantrekkelijk is, maar bij die temperatuur straalt het plasma vrijwel evenveel uit als het oplevert. Of dat ooit een centrale wordt, is omstreden. Bijna alle grote projecten kiezen daarom deuterium en tritium. Cijfers: <a href="https://www.ipp.mpg.de/5421080/2_Fusionsreaktionen_engl.pdf">Max-Planck-Institut für Plasmaphysik</a>.</p>
+  </div></details>
 </section>
 
 <section class="halte breed" id="reactor" data-graden="150000000" data-naam="De reactor">
-  <h2>150 miljoen graden: nu mag jij aan de knoppen</h2>
+  <h2>150 miljoen graden: de reactor</h2>
   <div class="tekst">
-    <p>Dit is een <b>tokamak</b>, een opengesneden ring vol plasma. Tik op een cijfer om te zien wat een onderdeel doet. Verwarmen kost energie, en fusie levert energie. De verhouding daartussen noemen onderzoekers <b>Q</b>. Bij Q = 1 krijg je evenveel terug als je erin stopt. Een centrale heeft veel meer nodig, want onderweg naar het stopcontact gaat er van alles verloren.</p>
+    <p>Dit is een tokamak, opengesneden. Tik op een cijfer om te zien wat een onderdeel doet.</p>
   </div>
   <figure class="proef">
     <svg id="p-reactor" role="img" aria-label="Opengesneden tokamak met plasma, magneten, wand en uitlaat."></svg>
     <div class="cijferlijst" id="delen" role="group" aria-label="Kies een onderdeel"></div>
     <p id="deel-tekst" class="deeltekst" aria-live="polite"></p>
   </figure>
+  <div class="tekst">
+    <p>Verwarmen kost energie en fusie levert energie. De verhouding daartussen heet <b>Q</b>. Bij Q = 1 komt er evenveel uit het plasma als je erin stopt. Een centrale heeft veel meer nodig, want bij het verwarmen en bij het maken van stroom gaat een groot deel verloren.</p>
+    <p>Er zijn twee manieren om Q te verhogen: een grotere machine, of sterkere magneten. Probeer ze allebei.</p>
+  </div>
   <div class="lessenaar">
     <div class="regelaars">
       <div class="knoppen" id="machines" role="group" aria-label="Stel in zoals een bestaande of geplande machine"></div>
-      <div><label for="r-t">Temperatuur in het hart <output id="o-t" for="r-t"></output></label><input type="range" id="r-t" min="10" max="400" step="5"></div>
-      <div><label for="r-n">Hoeveel gas <output id="o-n" for="r-n"></output></label><input type="range" id="r-n" min="0.1" max="5" step="0.1"></div>
-      <div><label for="r-b">Kracht van de magneten <output id="o-b" for="r-b"></output></label><input type="range" id="r-b" min="1" max="13" step="0.1"></div>
-      <div><label for="r-r">Van het midden tot het plasma <output id="o-r" for="r-r"></output></label><input type="range" id="r-r" min="1" max="9" step="0.05"></div>
+      <div><label for="r-r">Grootte: van het midden tot het plasma <output id="o-r" for="r-r"></output></label><input type="range" id="r-r" min="1" max="9" step="0.05"></div>
+      <div><label for="r-b">Sterkte van de magneten <output id="o-b" for="r-b"></output></label><input type="range" id="r-b" min="1" max="13" step="0.1"></div>
     </div>
     <div class="uitslag">
       <p class="q">Q = <b id="q"></b></p>
       <div class="balken"><span>Erin</span><i><u id="in-b"></u></i><b id="in-t"></b><span>Eruit</span><i><u id="uit-b"></u></i><b id="uit-t"></b></div>
       <p id="q-tekst" class="uitkomst" aria-live="polite"></p>
-      <ul id="doelen" class="doelen"></ul>
     </div>
   </div>
-  <p class="bij">Dit is een grof rekenmodel. Het volgt de echte natuurkunde van botsende kernen, maar rekent met één gemiddelde voor het hele plasma. Voor ITER en SPARC komt het in de buurt van wat de bouwers verwachten.</p>
-  <figure class="foto"><img src="foto/kstar.jpg" width="1280" height="960" alt="Een ronde, metalen machine van twee verdiepingen hoog in een grote hal." loading="lazy"><figcaption>Een echte tokamak van buiten: KSTAR in Zuid-Korea. Van de ring zie je niets, die zit in het vat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:KSTAR_tokamak.jpg">Michel Maccagnan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+  <div class="tekst"><p>ITER, in Frankrijk, koos voor groot. SPARC, van een Amerikaans bedrijf, kiest voor sterke magneten van een nieuw soort supergeleider en is daardoor veel kleiner. Geen van beide heeft al gedraaid. De getallen komen uit een vereenvoudigd rekenmodel dat voor beide in de buurt komt van wat de ontwerpers verwachten.</p></div>
+  <details class="diep"><summary>Het Lawsoncriterium: wanneer houdt het vuur zichzelf in stand?</summary><div class="diep-in">
+    <p>De Britse ingenieur John Lawson stelde in 1955 een eenvoudige vraag: wanneer levert een plasma meer op dan het verliest? Zijn balans is nog steeds het uitgangspunt.</p>
+    <div class="formule"><math display="block"><mrow><munder><munder><mrow><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mi>&#x027E8;</mi><mi>&#x003C3;</mi><mi>v</mi><mi>&#x027E9;</mi><msub><mi>E</mi><mi>&#x003B1;</mi></msub></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>helium</mtext></mrow></munder><mo>&#x0002B;</mo><munder><munder><mrow><msub><mi>P</mi><mrow><mi>h</mi></mrow></msub></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>van&#x000A0;buiten</mtext></mrow></munder><mo>&#x0003D;</mo><munder><munder><mrow><mfrac><mrow><mn>3</mn><mi>n</mi><mi>T</mi></mrow><mrow><msub><mi>&#x003C4;</mi><mi>E</mi></msub></mrow></mfrac></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>lek</mtext></mrow></munder><mo>&#x0002B;</mo><munder><munder><mrow><msub><mi>C</mi><mi>B</mi></msub><mspace width="0.167em" /><msup><mi>n</mi><mn>2</mn></msup><msqrt><mrow><mi>T</mi></mrow></msqrt></mrow><mo>&#x23DF;</mo></munder><mrow><mtext>straling</mtext></mrow></munder></mrow></math><p>Per kubieke meter. ⟨σv⟩ is de reactiviteit: de kans op fusie, gemiddeld over alle snelheden. P<sub>h</sub> is de verwarming. E<sub>α</sub> is de 3,5 MeV van de heliumkern, die in het plasma blijft. τ<sub>E</sub> is de <b>opsluittijd</b>: hoelang de warmte gemiddeld binnenblijft. De laatste term is de röntgenstraling van elektronen die langs kernen vliegen.</p></div>
+    <p>Los je dit op voor een gewenste Q, dan staat links een product van drie grootheden, en rechts alleen de temperatuur:</p>
+    <div class="formule"><math display="block"><mrow><mi>n</mi><mspace width="0.167em" /><mi>T</mi><mspace width="0.167em" /><msub><mi>&#x003C4;</mi><mi>E</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mi>&#x027E8;</mi><mi>&#x003C3;</mi><mi>v</mi><mi>&#x027E9;</mi><msub><mi>E</mi><mi>f</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>Q</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x02212;</mo><msub><mi>C</mi><mi>B</mi></msub><msqrt><mrow><mi>T</mi></mrow></msqrt></mrow></mfrac></mrow></math><p>E<sub>f</sub> is 17,6 MeV. Is Q oneindig, dan is er geen verwarming meer nodig. Dat heet <b>ontsteking</b>.</p></div>
+    <p>Dit <b>drievoudig product</b> is de maat waarmee machines worden vergeleken. Voor ontsteking is minstens 2,9 · 10²¹ keV·s/m³ nodig, bij 14 keV. Onder 4,3 keV lukt het nooit, hoe goed het plasma ook is opgesloten: dan verliest het alleen al door straling meer dan de fusie oplevert.</p>
+    <svg id="p-lawson" role="img" aria-label="Diagram van temperatuur tegen drievoudig product, met behaalde waarden van zeven machines en krommen voor Q is 1, Q is 10 en ontsteking."></svg>
+    <p class="legenda"><span><i style="background:#2ecf86"></i>gemeten</span><span><i style="background:#fff"></i>verwacht</span><span><i style="background:#ffe45c"></i>jouw instelling</span></p>
+    <p>Verander temperatuur en dichtheid en kijk waar jouw reactor terechtkomt. Beide schuiven werken ook op het proefje hierboven.</p>
+    <div class="regelaars">
+      <div><label for="r-t">Temperatuur in het hart <output id="o-t" for="r-t"></output></label><input type="range" id="r-t" min="10" max="400" step="5"></div>
+      <div><label for="r-n">Dichtheid <output id="o-n" for="r-n"></output></label><input type="range" id="r-n" min="0.1" max="5" step="0.1"></div>
+    </div>
+    <p id="r-som" class="som" aria-live="polite"></p>
+    <p>Tussen T-3 in 1969 en TFTR in 1995 groeide het drievoudig product met een factor 40.000. Let op bij het aflezen: de punten van de machines gebruiken de piekwaarden in het hart, de krommen en jouw punt een gemiddelde over het plasma. De punten liggen daardoor gunstiger dan ze zijn. JET, TFTR en JT-60U haalden hun beste waarden bovendien in korte pieken. Gegevens: <a href="https://arxiv.org/abs/2105.10954">Wurzel en Hsu</a>.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom groot en sterk helpen: opsluiting, druk en dichtheid</summary><div class="diep-in">
+    <p>De opsluittijd is niet uit eerste principes te voorspellen, want turbulentie is te ingewikkeld. Ontwerpers gebruiken een formule die is gepast op metingen aan meer dan duizend plasma's in H-mode:</p>
+    <div class="formule breed"><math display="block"><mrow><msub><mi>&#x003C4;</mi><mi>E</mi></msub><mo>&#x0003D;</mo><mn>0,0562</mn><mspace width="0.278em" /><msup><mi>I</mi><mrow><mn>0,93</mn></mrow></msup><msup><mi>B</mi><mrow><mn>0,15</mn></mrow></msup><msup><mi>P</mi><mrow><mo>&#x02212;</mo><mn>0,69</mn></mrow></msup><msup><mi>n</mi><mrow><mn>0,41</mn></mrow></msup></mrow></math><math display="block"><mrow><mo>&#x000D7;</mo><mspace width="0.278em" /><msup><mi>M</mi><mrow><mn>0,19</mn></mrow></msup><msup><mi>R</mi><mrow><mn>1,97</mn></mrow></msup><msup><mi>&#x003B5;</mi><mrow><mn>0,58</mn></mrow></msup><msup><mi>&#x003BA;</mi><mrow><mn>0,78</mn></mrow></msup></mrow></math><p>I is de plasmastroom (megaampère), B het veld (tesla), P het verliesvermogen (megawatt), n de dichtheid (10¹⁹ per m³), M de massa van de kernen, R de grote straal (meter), ε de verhouding tussen kleine en grote straal en κ de uitrekking in de hoogte. De formule heet IPB98(y,2).</p></div>
+    <p>Vul je ITER in (15 MA, 5,3 T, 87 MW, 10,1 · 10¹⁹ per m³, 6,2 m), dan komt er 3,6 seconden uit. De verwachting van ITER zelf is 3,7. Grootte telt dus bijna kwadratisch mee, en meer vermogen maakt de opsluiting slechter. Voor ITER is dit een sprong buiten de meetgegevens. Een herziening uit 2021, met machines die een metalen wand hebben, komt iets lager uit dan de oude formule.</p>
+    <p>Het magneetveld telt vooral indirect. Het bepaalt hoeveel druk en stroom het plasma verdraagt:</p>
+    <div class="formule"><math display="block"><mrow><mi>&#x003B2;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>p</mi></mrow><mrow><msup><mi>B</mi><mn>2</mn></msup><mo>&#x0002F;</mo><mn>2</mn><msub><mi>&#x003BC;</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x02272;</mo><msub><mi>&#x003B2;</mi><mi>N</mi></msub><mspace width="0.167em" /><mfrac><mrow><mi>I</mi></mrow><mrow><mi>a</mi><mspace width="0.167em" /><mi>B</mi></mrow></mfrac></mrow></math><p>Bèta is de druk p van het plasma, gedeeld door de druk van het magneetveld. De grens van Troyon ligt rond β<sub>N</sub> = 2,8, met β in procenten, I in megaampère en a in meter.</p></div>
+    <div class="formule"><math display="block"><mrow><msub><mi>n</mi><mi>G</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mi>I</mi></mrow><mrow><mi>&#x003C0;</mi><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></math><p>De grens van Greenwald voor de dichtheid, in 10²⁰ deeltjes per m³. Dit is een ervaringsregel. Erboven eindigt een plasma vaak plotseling.</p></div>
+    <p>Bij gelijke bèta neemt de druk toe met B², en het fusievermogen ruwweg met de druk in het kwadraat, dus met <b>B⁴</b>. Twee keer zo sterke magneten geven zestien keer zo veel vermogen per kubieke meter. Supergeleiders van REBCO, een keramisch materiaal op een metalen band, blijven werken bij veel sterkere velden dan het niobium-tin van ITER. Daarop is SPARC gebaseerd. De prijs is een enorme mechanische kracht op de spoelen, en minder ruimte voor een dikke wand.</p>
+    <p>De ontwerpers van SPARC rekenen op Q ≈ 11 en 140 MW als de opsluiting volgens de formule uitvalt. Valt ze 30 procent tegen, dan verwachten ze nog Q boven 2.</p>
+  </div></details>
+  <details class="diep"><summary>Wat ons rekenmodel weglaat</summary><div class="diep-in">
+    <p>Het model lost de energiebalans hierboven op met één gemiddelde temperatuur, twee derde van die in het hart. De reactiviteit komt uit Bosch en Hale. Het volume groeit met R³. De opsluittijd is geschaald vanaf ITER, met R<sup>1,7</sup> · B. Die macht en de beginwaarde van 3,2 seconden zijn gekozen, niet afgeleid. In de hoofdlijn volgt de dichtheid het magneetveld.</p>
+    <p>De uitkomst voor ITER is 449 MW bij Q = 11 (ontwerp: 500 MW en Q = 10). Voor SPARC is dat 146 MW bij Q = 12 (ontwerp: 140 MW en Q = 11). Voor JET geeft het 0,2, terwijl het record 0,37 is. JET haalde dat onder meer doordat snelle ingeschoten deeltjes zelf fuseerden, en dat zit niet in het model. Het model kent geen profielen, geen vervuiling, geen heliumas en geen instabiliteiten behalve een simpele druklimiet.</p>
+  </div></details>
+  <figure class="foto"><img src="foto/kstar.jpg" width="1280" height="960" alt="Een ronde, metalen machine van twee verdiepingen hoog in een grote hal." loading="lazy"><figcaption>Een tokamak van buiten: KSTAR in Zuid-Korea. De ring zelf zit verborgen in het vat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:KSTAR_tokamak.jpg">Michel Maccagnan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
 </section>
 
 <section class="halte" id="flits" data-graden="150000000" data-naam="Of in een flits">
-  <h2>Of doe het in een flits</h2>
+  <h2>De andere route: fusie in een flits</h2>
   <div class="tekst">
-    <p>Er is een tweede manier. Je houdt het plasma niet vast, je bent het gewoon te snel af. Bij de National Ignition Facility in Californië schieten 192 laserstralen op een houdertje met daarin een bolletje van twee millimeter. Dat klapt naar binnen en brandt op voordat het uit elkaar kan vliegen.</p>
-    <p>Er is wel een voorwaarde: je moet van alle kanten even hard duwen. Zet eens een paar stralen uit.</p>
+    <p>Er is een tweede aanpak. Je houdt het plasma niet vast, maar maakt het zo dicht dat het opbrandt voordat het uit elkaar kan vliegen. Bij de National Ignition Facility in Californië schieten 192 laserstralen op een metalen houder met daarin een bolletje van twee millimeter. Dat klapt naar binnen.</p>
+    <p>Dat werkt alleen als de druk van alle kanten gelijk is. Hier zijn het acht stralen. Zet er een paar uit en kijk wat er gebeurt.</p>
   </div>
   <figure class="proef">
     <svg id="p-laser" role="group" aria-label="Een bolletje brandstof met acht laserstralen eromheen."></svg>
     <div class="knoppen"><button type="button" class="groot" id="vuur">Vuur</button><button type="button" id="alles-aan">Alle stralen aan</button></div>
     <p id="laser-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <div class="tekst"><p>In december 2022 kwam er zo voor het eerst meer energie uit een fusieproef dan de lasers erin stopten. Het record staat op 8,6 megajoule, uit een schot van 2,08. In oktober 2026 lukte het voor de twaalfde keer. Vraag bij zulke cijfers altijd: wat is er meegeteld?</p></div>
+  <div class="tekst"><p>In december 2022 kwam er zo voor het eerst meer energie uit een fusieproef dan de lasers erin stopten. Het record staat op 8,6 megajoule, uit een schot van 2,08. Bij zulke cijfers is het van belang wat er is meegeteld.</p></div>
   <figure class="proef">
-    <h3>Reken je de laser mee, of ook het stopcontact?</h3>
+    <h3>Alleen het laserlicht, of ook het stopcontact?</h3>
     <div class="knoppen" id="meten" role="group" aria-label="Wat telt mee?"></div>
     <div class="balken groot-b"><span>Erin</span><i><u id="m-in"></u></i><b id="m-in-t"></b><span>Eruit</span><i><u id="m-uit"></u></i><b id="m-uit-t"></b></div>
     <p id="meet-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <figure class="foto"><img src="foto/laserkamer.jpg" width="1280" height="752" alt="Iemand in een wit pak staat in een blauwe, bolvormige kamer onder een lange metalen arm." loading="lazy"><figcaption>Binnen in de kamer waar de lasers schieten. De lange arm houdt het bolletje precies in het midden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg">Lawrence Livermore National Security</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+  <details class="diep"><summary>Hetzelfde criterium, met traagheid als vat</summary><div class="diep-in">
+    <p>Zonder magneten bepaalt de traagheid hoelang het duurt: zo lang als een geluidsgolf nodig heeft om door de brandstof te lopen, ongeveer een tiende miljardste seconde. De dichtheid moet dan enorm zijn. In plaats van n·τ gebruikt men de <b>oppervlaktedichtheid</b> ρR, dichtheid maal straal. Daaruit volgt welk deel van de brandstof verbrandt:</p>
+    <div class="formule"><math display="block"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C1;</mi><mi>R</mi></mrow><mrow><mi>&#x003C1;</mi><mi>R</mi><mo>&#x0002B;</mo><mn>6</mn><mtext>&#x000A0;</mtext><mtext>g/cm^2</mtext></mrow></mfrac></mrow></math><p>f is het verbrande deel. De 6 is een benadering die geldt rond 30 keV; bij andere temperaturen is hij hoger.</p></div>
+    <label for="rho">Oppervlaktedichtheid ρR <output id="o-rho" for="rho"></output></label><input type="range" id="rho" min="0.1" max="6" step="0.1" value="0.4">
+    <p id="rho-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Bij het schot van december 2022 was ρR in de hete kern 0,44 g/cm² en de temperatuur van de kernen 13 keV. Er verbrandde 4,3 procent van de brandstof. De opbrengst was 3,1 megajoule, uit 2,05 megajoule laserlicht. Die kern van heet gas verwarmt met zijn heliumkernen de koudere, dichte schil eromheen. Zo breidt de verbranding zich uit.</p>
+    <p>Het grootste gevaar is de <b>Rayleigh-Taylorinstabiliteit</b>. Een licht gas dat een zwaardere laag afremt, maakt van elke oneffenheid een groeiende uitstulping. Koud materiaal mengt dan met de hete kern. Het bolletje moet daarom vrijwel perfect glad zijn. Voor een centrale is dit schot nog ver weg: de installatie gebruikt ongeveer honderd keer zo veel energie als het laserlicht bevat, en een centrale moet meerdere keren per seconde schieten. NIF haalt er hooguit een paar per dag.</p>
+  </div></details>
+  <figure class="foto"><img src="foto/laserkamer.jpg" width="1280" height="752" alt="Iemand in een wit pak staat in een blauwe, bolvormige kamer onder een lange metalen arm." loading="lazy"><figcaption>De kamer waarin de lasers samenkomen. De lange arm houdt het bolletje in het midden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg">Lawrence Livermore National Security</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
 </section>
 
 <section class="halte" id="mantel" data-graden="500" data-naam="Warmte en brandstof">
-  <h2>Het vuur brandt. Nu nog warmte, en nieuwe brandstof</h2>
+  <h2>De wand maakt warmte én nieuwe brandstof</h2>
   <div class="tekst">
-    <p>Vanaf hier daal je af. Het helium blijft in het plasma en houdt het heet. Het losse <b>neutron</b> heeft geen lading, dus de magneten hebben er geen vat op. Het vliegt met de meeste energie recht de wand in. Die wordt warm, warmte maakt stoom, en stoom draait een turbine rond. Dat laatste stuk doet een gewone centrale ook.</p>
-    <p>Maar de wand moet nog iets doen. Deuterium haal je uit zeewater. Tritium komt in de natuur bijna niet voor, en het valt vanzelf uit elkaar: na twaalf jaar is de helft weg. Waar vul je de wand mee?</p>
+    <p>Het helium blijft in het plasma en houdt het heet. Het <b>neutron</b> heeft geen lading, dus de magneten hebben er geen vat op. Het vliegt met de meeste energie de wand in. Die wordt warm, de warmte maakt stoom, en de stoom drijft een turbine aan, net als in een gewone centrale.</p>
+    <p>De wand heeft nog een taak. Deuterium is te winnen uit zeewater, maar tritium komt in de natuur bijna niet voor. Het is radioactief en na twaalf jaar is de helft verdwenen. De reactor moet het dus zelf maken. Welk materiaal in de wand kan dat?</p>
   </div>
   <figure class="proef">
-    <div class="knoppen" id="vullingen" role="group" aria-label="Vul de wand"></div>
+    <div class="knoppen" id="vullingen" role="group" aria-label="Kies het materiaal in de wand"></div>
     <svg id="p-wand" role="img" aria-label="Neutronen vliegen vanuit het plasma de wand in."></svg>
     <p id="wand-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <figure class="proef">
-    <h3>Hoe lang kun je stoken?</h3>
-    <p>In de hele wereld ligt ongeveer 20 kilo tritium klaar. Een grote fusiecentrale verbruikt zo'n 125 kilo per jaar. Jij krijgt de hele voorraad.</p>
+    <h3>Hoelang is er genoeg tritium?</h3>
+    <p>In de hele wereld ligt ongeveer 20 kilo tritium klaar. Een grote fusiecentrale verbruikt naar schatting 125 kilo per jaar. Stel dat één centrale de hele voorraad krijgt.</p>
     <svg id="p-voorraad" role="img" aria-label="De voorraad tritium in vijf jaar."></svg>
     <label for="broed">Nieuw tritium per 100 verbruikte <output id="o-broed" for="broed"></output></label>
     <input type="range" id="broed" min="0" max="115" value="0">
     <p id="broed-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <div class="tekst"><p>Dit is nog nooit op grote schaal gelukt. ITER gaat het als eerste reactor in het klein proberen.</p></div>
+  <div class="tekst"><p>Een hele reactor die zijn eigen tritium maakt, heeft nog nooit bestaan. ITER gaat het in het klein beproeven, met een paar proefstukken in de wand.</p></div>
+  <details class="diep"><summary>Tritium kweken: reacties, marges en de kringloop</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msup><mrow /><mrow><mn>6</mn></mrow></msup><mtext>Li</mtext><mo>&#x0002B;</mo><mtext>n</mtext><mo>&#x02192;</mo><msup><mrow /><mrow><mn>4</mn></mrow></msup><mtext>He</mtext><mo>&#x0002B;</mo><msup><mrow /><mrow><mn>3</mn></mrow></msup><mtext>H</mtext><mo>&#x0002B;</mo><mn>4,8</mn><mtext>&#x000A0;</mtext><mtext>MeV</mtext></mrow></math><p>Lithium-6 vangt vooral trage neutronen en levert extra warmte.</p></div>
+    <div class="formule"><math display="block"><mrow><msup><mrow /><mrow><mn>7</mn></mrow></msup><mtext>Li</mtext><mo>&#x0002B;</mo><mtext>n</mtext><mo>&#x02192;</mo><msup><mrow /><mrow><mn>4</mn></mrow></msup><mtext>He</mtext><mo>&#x0002B;</mo><msup><mrow /><mrow><mn>3</mn></mrow></msup><mtext>H</mtext><mo>&#x0002B;</mo><msup><mtext>n</mtext><mi>&#x02032;</mi></msup><mo>&#x02212;</mo><mn>2,5</mn><mtext>&#x000A0;</mtext><mtext>MeV</mtext></mrow></math><p>Lithium-7 heeft een snel neutron nodig en kost energie, maar het neutron blijft over.</p></div>
+    <p>Elke fusie verbruikt één tritiumkern en geeft één neutron. Omdat er neutronen verloren gaan, is een vermenigvuldiger nodig, zoals beryllium of lood: die geeft na een botsing met een snel neutron twee neutronen af. De <b>kweekverhouding</b> (TBR) is het aantal gemaakte tritiumkernen per verbruikte. Voor de Europese ontwerpreactor DEMO is het doel 1,15. Daarvan is 1,05 nodig om verliezen aan te vullen en later een volgende centrale te starten. De rest is marge voor openingen in de wand die in de berekening ontbreken. Ontwerpen met keramisch lithium en beryllium komen in berekeningen op 1,20, ontwerpen met vloeibaar lood-lithium op ongeveer 1,10.</p>
+    <p>De kringloop is minstens zo lastig als het kweken. In één keer door het plasma verbrandt maar een klein deel. Voor ITER is berekend dat het bij een gewoon mengsel om 0,36 procent gaat. De rest moet uit de uitlaat worden gepompt, gezuiverd en opnieuw ingeschoten. Abdou en collega's berekenden dat een reactor van 3 GW fusievermogen 11 kilo tritium nodig heeft om te starten bij 2 procent verbranding en vier uur verwerking, en minder dan 5 kilo bij 5 procent en één uur. Staat de centrale meer dan de helft van de tijd stil, dan wordt zelfvoorziening onzeker.</p>
+    <p>Ons proefje laat het radioactief verval weg. Dat kost ruim 5 procent van de voorraad per jaar.</p>
+  </div></details>
+  <details class="diep"><summary>De uitlaat: veel warmte op een smalle strook</summary><div class="diep-in">
+    <p>De warmte die niet in neutronen zit, volgt de veldlijnen naar de uitlaat, de <b>divertor</b>. De laag waarin dat gebeurt, is heel dun. Uit metingen aan zes tokamaks leidden Eich en collega's in 2013 af dat die dikte vooral afhangt van het veld rond het plasma, en nauwelijks van de grootte van de machine. Voor ITER komt dat uit op ongeveer 1 millimeter.</p>
+    <p>Zonder maatregelen smelt de strook. De oplossing is een koude, dichte gaslaag voor de wand die de warmte als licht uitstraalt, zonder dat het hart van het plasma afkoelt. Hoe ver dat op te schalen is, is een van de open vragen. DIFFER in Eindhoven beproeft het wolfraam voor deze plek.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="uit" data-graden="20" data-naam="Als het misgaat">
-  <h2>Trek er eens een stekker uit</h2>
-  <div class="tekst"><p>Een kampvuur dooft als je er niets meer op legt. Is een ster in een ring gevaarlijk? Maak zelf iets stuk.</p></div>
+  <h2>Wat er gebeurt als er iets stukgaat</h2>
+  <div class="tekst"><p>Een fusiereactor is moeilijk aan te houden en makkelijk uit te krijgen. Kies een storing en volg de temperatuur.</p></div>
   <figure class="proef">
-    <div class="knoppen" id="pech" role="group" aria-label="Maak iets stuk"></div>
-    <svg id="p-pech" role="img" aria-label="Verloop van de temperatuur nadat er iets stukgaat."></svg>
+    <div class="knoppen" id="pech" role="group" aria-label="Kies een storing"></div>
+    <svg id="p-pech" role="img" aria-label="Verloop van de temperatuur na een storing."></svg>
     <p id="pech-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <div class="tekst">
-    <p>Op hol slaan kan een fusiereactor niet. Zodra er iets hapert, is het plasma binnen seconden koud. Helemaal schoon is hij ook niet. Tritium is radioactief en mag niet ontsnappen. En de neutronen maken de wand langzaam radioactief. Dat afval moet je veilig bewaren, al is het meeste volgens ITER binnen honderd jaar uitgestraald. Afval dat vele duizenden jaren gevaarlijk blijft, zoals bij kernsplijting, ontstaat er nauwelijks.</p>
+    <p>Een kettingreactie die uit de hand loopt, kan hier niet ontstaan. Hapert er iets, dan is het plasma binnen seconden koud. Zonder risico is de techniek niet. Tritium is radioactief en mag niet ontsnappen. De neutronen maken de wand langzaam radioactief. Dat afval moet veilig worden bewaard, al is het meeste volgens ITER binnen honderd jaar uitgestraald. Afval dat vele duizenden jaren gevaarlijk blijft, zoals bij kernsplijting, ontstaat er nauwelijks.</p>
   </div>
+  <details class="diep"><summary>Disrupties: het risico voor de machine zelf</summary><div class="diep-in">
+    <p>Verliest een tokamak plotseling zijn plasma, dan heet dat een <b>disruptie</b>. Eerst verdwijnt de warmte, in milliseconden. Daarna valt de plasmastroom weg. In ITER is dat 15 miljoen ampère. Het wegvallen moet tussen 50 en 150 milliseconden duren: sneller geeft te grote krachten op het vat, langzamer te veel smeltschade.</p>
+    <p>De dalende stroom wekt een elektrisch veld op dat elektronen kan versnellen tot bijna de lichtsnelheid. Zulke <b>wegloopelektronen</b> kunnen als bundel een gat in de wand branden. ITER wil hun stroom onder 150 kiloampère houden, en gaat daarvoor bevroren brokjes gas in het plasma schieten. Simulaties uit 2024 komen in de ongunstigste gevallen nog boven 4 miljoen ampère uit. Dit probleem is dus niet opgelost. Een stellarator heeft geen grote plasmastroom en kent het niet.</p>
+    <p>De lijnen in het proefje zijn geschetst op basis van de tijden in de literatuur. Ze zijn niet doorgerekend.</p>
+  </div></details>
+  <details class="diep"><summary>Radioactiviteit van de wand</summary><div class="diep-in">
+    <p>Bij kernsplijting ontstaat het afval in de brandstof zelf. Bij fusie hangt het af van het bouwmateriaal. Een neutron van 14 MeV slaat atomen in staal van hun plek en kan ze omzetten in andere, soms radioactieve stoffen. Daarom vervangen ontwerpers elementen als nikkel, molybdeen en niobium door wolfraam, vanadium en tantaal. Zulk <b>laagactiverend staal</b> is na ongeveer honderd jaar grotendeels uitgestraald.</p>
+    <p>Neutronen maken ook helium in het staal, waardoor het bros wordt. Er bestaat nog geen bron die sterk genoeg is om dat bij de juiste energie te testen. In Spanje wordt daarvoor IFMIF-DONES gebouwd.</p>
+  </div></details>
 </section>
 
-<section class="halte" id="stopcontact" data-graden="20" data-naam="Je stopcontact">
-  <h2>Een leven lang stroom op een theelepel</h2>
-  <div class="tekst"><p>Je bent terug op kamertemperatuur, bij je eigen stopcontact. Waarom doen mensen al die moeite? Schuif maar.</p></div>
+<section class="halte" id="stopcontact" data-graden="20" data-naam="Het stopcontact">
+  <h2>Een leven lang stroom uit een paar gram</h2>
+  <div class="tekst"><p>Waarom is deze techniek al die moeite waard? Dat zie je aan de hoeveelheid brandstof. Vergelijk fusie met aardgas voor het stroomverbruik van één huishouden.</p></div>
   <figure class="proef">
     <svg id="p-lepel" role="img" aria-label="Een theelepel met fusiebrandstof naast een blok aardgas."></svg>
-    <label for="kwh">Jouw stroom per jaar <output id="o-kwh" for="kwh"></output></label>
+    <label for="kwh">Stroom per jaar <output id="o-kwh" for="kwh"></output></label>
     <input type="range" id="kwh" min="500" max="6000" step="50" value="1750">
     <label for="jaren">Aantal jaren <output id="o-jaren" for="jaren"></output></label>
     <input type="range" id="jaren" min="1" max="100" value="80">
     <p id="lepel-tekst" class="uitkomst" aria-live="polite"></p>
-    <figcaption>Het CBS rekent voor 2026 met gemiddeld 1.750 kWh per huishouden. Wij rekenen met een centrale die een derde van de warmte in stroom omzet. Zo'n fusiecentrale bestaat nog niet.</figcaption>
+    <figcaption>Het CBS rekent voor 2026 met gemiddeld 1.750 kWh per huishouden. De berekening gaat uit van een centrale die een derde van de warmte in stroom omzet. Zo'n fusiecentrale bestaat nog niet.</figcaption>
   </figure>
+  <div class="tekst"><p>Weinig brandstof betekent niet vanzelf goedkope stroom. Bij fusie zitten de kosten in de machine, en daarover is nog weinig met zekerheid te zeggen.</p></div>
+  <details class="diep"><summary>Welke Q heeft een centrale nodig?</summary><div class="diep-in">
+    <p>Q vergelijkt alleen wat er in en uit het plasma gaat. Een centrale moet ook haar eigen verwarming van stroom voorzien.</p>
+    <div class="formule"><math display="block"><mrow><mfrac><mrow><msub><mi>P</mi><mrow><mtext>net</mtext></mrow></msub></mrow><mrow><msub><mi>P</mi><mrow><mtext>bruto</mtext></mrow></msub></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>&#x003B7;</mi><mi>e</mi></msub><mspace width="0.167em" /><msub><mi>&#x003B7;</mi><mi>h</mi></msub><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math><p>Het deel van de stroom dat overblijft voor het net. η<sub>e</sub> is het rendement van warmte naar stroom, η<sub>h</sub> dat van stroom naar verwarming van het plasma. Beide zijn hier op 40 procent gesteld.</p></div>
+    <label for="qe">Q van het plasma <output id="o-qe" for="qe"></output></label><input type="range" id="qe" min="1" max="50" step="1" value="10">
+    <div class="balken"><span>Eigen gebruik</span><i><u id="qe-e"></u></i><b id="qe-et"></b><span>Naar het net</span><i><u id="qe-n"></u></i><b id="qe-nt"></b></div>
+    <p id="qe-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Koeling, pompen en de magneten vragen ook stroom en zitten niet in deze som. Daarom mikken ontwerpen voor centrales op een Q van enkele tientallen, of op een plasma dat vrijwel zichzelf in stand houdt.</p>
+  </div></details>
 </section>
 
 <section class="halte" id="wanneer" data-graden="20" data-naam="Wanneer?">
-  <h2>En wanneer kookt je ei erop?</h2>
-  <div class="tekst"><p>Er is een oude grap: fusie is altijd nog dertig jaar weg. Wat denk jij? Zet je eigen jaartal en kijk wat er voor die tijd nog moet gebeuren.</p></div>
+  <h2>Wanneer komt er fusiestroom?</h2>
+  <div class="tekst"><p>Fusie zou altijd nog dertig jaar weg zijn, zeggen critici. Kies een jaartal en kijk wat er voor die tijd nog moet lukken.</p></div>
   <figure class="proef">
-    <svg id="p-jaren" role="img" aria-label="Tijdlijn met wat gelukt is, wat gepland is en wat hoop is."></svg>
-    <label for="gok">Fusiestroom uit jouw stopcontact in <output id="o-gok" for="gok"></output></label>
+    <svg id="p-jaren" role="img" aria-label="Tijdlijn met wat gelukt is, wat gepland is en wat een ambitie is."></svg>
+    <label for="gok">Fusiestroom uit het stopcontact in <output id="o-gok" for="gok"></output></label>
     <input type="range" id="gok" min="2027" max="2080" value="2050">
     <p id="gok-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <div class="tekst">
     <h3>Wat al gelukt is</h3>
     <ul>
-      <li><b>De meeste energie:</b> JET in Engeland maakte in 2023 in ruim vijf seconden 69 megajoule, uit 0,2 milligram brandstof. Er moest nog wel meer in dan eruit kwam.</li>
-      <li><b>Het langst:</b> de Franse WEST hield in februari 2025 een plasma ruim 22 minuten vast. Daar zat geen fusiebrandstof in die energie leverde.</li>
+      <li><b>De meeste energie:</b> JET in Engeland maakte in 2023 in ruim vijf seconden 69 megajoule, uit 0,2 milligram brandstof. Er ging bijna drie keer zo veel verwarming in als er aan fusie uit kwam.</li>
+      <li><b>Het langst:</b> de Franse WEST hield in februari 2025 een plasma ruim 22 minuten vast. Daar zat geen brandstofmengsel in dat energie levert.</li>
       <li><b>De meeste winst:</b> de lasers in Californië, met ruim vier keer de energie van het laserlicht.</li>
     </ul>
-    <p>Niemand heeft die drie nog tegelijk: genoeg energie, lang genoeg, en meer dan de hele machine verbruikt. Daar gaat het nu om. In Nederland test DIFFER in Eindhoven of het metaal van de uitlaat het volhoudt. Voor de komende jaren helpt fusie het klimaat dus nog niet. Daarvoor zijn we aangewezen op wat er al is.</p>
+    <p>Geen enkele machine combineert die drie. Daar gaat het nu om: genoeg energie, lang genoeg, en meer dan de hele installatie verbruikt. Voor de klimaatdoelen van de komende jaren komt fusie te laat. Daarvoor zijn we aangewezen op technieken die er al zijn.</p>
   </div>
+  <details class="diep"><summary>Vier vragen die nog open zijn</summary><div class="diep-in"><ul class="weten">
+    <li><b>Gedraagt een brandend plasma zich zoals verwacht?</b> In alle tokamaks tot nu toe kwam de meeste warmte van buiten. Bij Q = 10 levert het helium zelf twee derde. Snelle heliumkernen kunnen golven opwekken die ze weer naar buiten jagen. Hoe sterk, weet je pas als het brandt.</li>
+    <li><b>Zijn disrupties te voorkomen?</b> Een proefmachine kan er af en toe een hebben. Een centrale bijna nooit.</li>
+    <li><b>Hoelang houdt de wand het vol?</b> Materiaal dat jarenlang snelle neutronen opvangt, is nog nooit bij de juiste energie en dosis getest.</li>
+    <li><b>Sluit de brandstofkringloop?</b> Kweken, terugwinnen en opnieuw gebruiken van tritium is als geheel nog niet gedemonstreerd.</li>
+  </ul><p>Bedrijven verwachten sneller resultaat dan de publieke programma's. Hun planning berust op rekenmodellen en onderdelen die apart zijn getest. SPARC moet als eerste laten zien of die aanpak klopt.</p></div></details>
+</section>
+
+<section class="verder" id="verder">
+  <h2>Verder lezen</h2>
+  <div class="tekst"><p>Een toegankelijk leerboek is F.F. Chen, <i>Introduction to Plasma Physics and Controlled Fusion</i>. Wie de reactor zelf wil doorrekenen, kan daarna verder met J.P. Freidberg, <i>Plasma Physics and Fusion Energy</i>.</p></div>
+  <details class="diep"><summary>De oorspronkelijke artikelen</summary><div class="diep-in"><ol class="literatuur">
+    <li>J.D. Lawson, <a href="https://doi.org/10.1088/0370-1301/70/1/303">Some criteria for a power producing thermonuclear reactor</a> (1957). Vijf bladzijden, en nog steeds de basis van alle vergelijkingen.</li>
+    <li>S.E. Wurzel en S.C. Hsu, <a href="https://arxiv.org/abs/2105.10954">Progress toward fusion energy breakeven and gain as measured against the Lawson criterion</a> (2022), met een <a href="https://arxiv.org/abs/2505.03834">vervolg</a> tot en met 2025. Alle machines op één schaal, met uitleg over wat je wel en niet mag vergelijken.</li>
+    <li>H.-S. Bosch en G.M. Hale, <a href="https://inis.iaea.org/records/4crxt-2ed10">Improved formulas for fusion cross-sections and thermal reactivities</a> (Nuclear Fusion, 1992). De formules achter onze proefjes.</li>
+    <li>N.J. Peacock e.a., <a href="https://www.nature.com/articles/224488a0.pdf">Measurement of the electron temperature by Thomson scattering in tokamak T3</a> (Nature, 1969). De meting die de tokamak wereldwijd op de kaart zette.</li>
+    <li>G. Verdoolaege e.a., <a href="https://collaborate.princeton.edu/en/publications/the-updated-itpa-global-h-mode-confinement-database-description-a/">The updated ITPA global H-mode confinement database</a> (Nuclear Fusion, 2021). Hoe onzeker de voorspelling voor ITER is.</li>
+    <li>A.J. Creely e.a., <a href="https://eprints.whiterose.ac.uk/166980/1/overview_of_the_sparc_tokamak.pdf">Overview of the SPARC tokamak</a> (Journal of Plasma Physics, 2020). Het ontwerp met alle aannames erbij.</li>
+    <li>C.D. Beidler e.a., <a href="https://www.nature.com/articles/s41586-021-03687-w">Demonstration of reduced neoclassical energy transport in Wendelstein 7-X</a> (Nature, 2021). Het bewijs dat een berekende magneetvorm doet wat hij moet doen.</li>
+    <li>J. Nuckolls e.a., <a href="https://www.nature.com/articles/239139a0.pdf">Laser compression of matter to super-high densities</a> (Nature, 1972). Het begin van de route met lasers.</li>
+    <li>H. Abu-Shawareb e.a., <a href="https://api.creol.ucf.edu/Publications/18162.pdf">Achievement of target gain larger than unity in an inertial fusion experiment</a> (Physical Review Letters, 2024). Het schot van december 2022, met alle meetfouten.</li>
+    <li>T. Eich e.a., <a href="https://nstx.pppl.gov/DragNDrop/Publications_Presentations/Publications/2013%20Papers/2013_locked/Eich_NF.pdf">Scaling of the tokamak near the scrape-off layer H-mode power width and implications for ITER</a> (Nuclear Fusion, 2013). Waarom de uitlaat zo zwaar wordt belast.</li>
+    <li>M. Abdou e.a., <a href="https://www.osti.gov/biblio/1787501">Physics and technology considerations for the deuterium-tritium fuel cycle</a> (Nuclear Fusion, 2021). Een nuchtere rekensom over de brandstof.</li>
+  </ol></div></details>
 </section>
 </main>
 
 <footer>
-  <p>Geschreven in december 2026. Cijfers over ITER komen van <a href="https://www.iter.org/faq">ITER zelf</a>, de planning ook uit <a href="https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/">Physics World</a> en de stand van de bouw uit <a href="https://www.neimagazine.com/news/iter-installs-seventh-tokamak-module/">NEI</a>. De laserproeven: <a href="https://lmf.llnl.gov/science/achieving-fusion-ignition">Lawrence Livermore</a> en, voor de stroom uit het net, <a href="https://en.wikipedia.org/wiki/National_Ignition_Facility">Wikipedia</a>. Het record van JET: <a href="https://www.gov.uk/government/news/jets-final-tritium-experiments-yield-new-fusion-energy-record">Britse overheid</a>. WEST en brandstof: <a href="https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power">World Nuclear Association</a>. SPARC en ARC: <a href="https://www.techjournal.uk/p/commonwealth-fusion-systems-targets">Tech Journal</a>. Tritium: <a href="https://www.neimagazine.com/analysis/answering-the-big-tritium-question/">NEI</a>; andere schattingen van het verbruik liggen lager, rond 55 kilo per jaar. Wendelstein 7-X: <a href="https://euro-fusion.org/eurofusion-news/wendelstein-7-x-sets-world-record-for-long-plasma-triple-product/">EUROfusion</a>. De zon: <a href="https://en.wikipedia.org/wiki/Solar_core">Wikipedia</a>. De uitlaat: <a href="https://www.differ.nl/news/wall-material-for-fusion-reactor-survives-hellish-conditions">DIFFER</a>. Stroomverbruik: <a href="https://www.cbs.nl/nl-nl/nieuws/2026/09/energierekening-gemiddeld-iets-lager">CBS</a>. De meeste bronnen zijn Engels.</p>
+  <p>Geschreven in december 2026. Cijfers over ITER komen van <a href="https://www.iter.org/faq">ITER zelf</a>, de planning ook uit <a href="https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/">Physics World</a>. De laserproeven: <a href="https://lmf.llnl.gov/science/achieving-fusion-ignition">Lawrence Livermore</a> en, voor de stroom uit het net, <a href="https://en.wikipedia.org/wiki/National_Ignition_Facility">Wikipedia</a>. Het record van JET: <a href="https://www.gov.uk/government/news/jets-final-tritium-experiments-yield-new-fusion-energy-record">Britse overheid</a>. De meting in Moskou: <a href="https://www.ukaea.org/news/mission-to-moscow-50-years-on/">UKAEA</a>. WEST en brandstof: <a href="https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power">World Nuclear Association</a>. De planning van SPARC en ARC: <a href="https://www.techjournal.uk/p/commonwealth-fusion-systems-targets">Tech Journal</a>. Tritium: <a href="https://www.neimagazine.com/analysis/answering-the-big-tritium-question/">NEI</a>; andere schattingen van het verbruik liggen lager, rond 55 kilo per jaar. De kweekverhouding: <a href="https://publikationen.bibliothek.kit.edu/1000092721/45114129">Karlsruher Institut für Technologie</a>. De opsluitformule: <a href="https://arxiv.org/pdf/1412.5935">overzicht van schalingen</a>. Disrupties: <a href="https://arxiv.org/html/2401.14167v1">simulaties voor ITER</a>. Wendelstein 7-X: <a href="https://euro-fusion.org/eurofusion-news/wendelstein-7-x-sets-world-record-for-long-plasma-triple-product/">EUROfusion</a>. De zon: <a href="https://en.wikipedia.org/wiki/Solar_core">Wikipedia</a>. De uitlaat: <a href="https://www.differ.nl/news/wall-material-for-fusion-reactor-survives-hellish-conditions">DIFFER</a>. Stroomverbruik: <a href="https://www.cbs.nl/nl-nl/nieuws/2026/09/energierekening-gemiddeld-iets-lager">CBS</a>. De meeste bronnen zijn Engels.</p>
 </footer>
 </div>
 </div>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="teken.js?v=1"></script>
-<script src="thermometer.js?v=1"></script>
-<script src="botsen.js?v=1"></script>
-<script src="magneten.js?v=1"></script>
-<script src="reactor.js?v=1"></script>
-<script src="proeven.js?v=1"></script>
+<script src="thermometer.js?v=2"></script>
+<script src="botsen.js?v=2"></script>
+<script src="magneten.js?v=2"></script>
+<script src="reactor.js?v=2"></script>
+<script src="proeven.js?v=2"></script>
+<script src="diep.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
 </body>
 </html>
