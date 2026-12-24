@@ -1,4 +1,4 @@
-/* Halte 6: schuif het pilletje de toekomst in, en kijk net zo ver terug. Links het afval, rechts wat er zo lang geleden was. */
+/* Halte 6: verplaats het afval in de tijd, en kijk net zo ver terug. Links het afval, rechts wat er zo lang geleden was. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), { f1 } = window.Helder, svg = $('diep'), T = '#10213f';
@@ -16,14 +16,14 @@
     vuistbijl: pad('M200 44q56 60 50 116q-4 44 -50 44t-50 -44q-6 -56 50 -116Z', '#8d99aa') + pad('M200 44l-14 52l22 30l-26 34l20 44M186 96l-26 20M208 126l36 -8M182 160l-28 6M202 180l34 -8', 'none', 2.4)
   };
   const HALTES = [
-    { j: 0, naam: 'vandaag', toen: 'nu', nu: 'Het pilletje komt na ongeveer vijf jaar uit de reactor. Wie er zonder bescherming naast gaat staan, krijgt binnen korte tijd een dodelijke dosis. Het moet meteen onder water.', kijk: 'Dit is vandaag.' },
+    { j: 0, naam: 'vandaag', toen: 'nu', nu: 'De splijtstof komt na ongeveer vijf jaar uit de reactor. Wie er onbeschermd naast staat, krijgt binnen korte tijd een dodelijke dosis. Hij gaat direct onder water.', kijk: 'Het beginpunt.' },
     { j: 40, naam: '40 jaar', toen: 'beeldbuis', nu: 'Er is nog ongeveer een duizendste van de straling over. Het afval ligt nu in een oranje gebouw van COVRA in Nieuwdorp, vlak bij Borssele. Om de twintig jaar wordt dat gebouw lichter geverfd, omdat het afval afkoelt.', kijk: '40 jaar terug was de ramp in Tsjernobyl net gebeurd, in 1986. Bijna niemand had een computer thuis.' },
-    { j: 100, naam: '100 jaar', toen: 'auto', nu: 'Het gebouw is wit geworden en het afval geeft nauwelijks nog warmte. Rond nu moet het naar een plek diep onder de grond. Die plek is er nog niet.', kijk: '100 jaar terug reden de eerste auto\'s door de straat. Niemand wist nog dat je een atoom kunt splijten. Dat ontdekte men eind 1938.' },
-    { j: 1000, naam: '1.000 jaar', toen: 'kasteel', nu: 'De felste stralers zijn verdwenen. Wat overblijft straalt zwakker, maar heel lang. Vooral binnenkrijgen is gevaarlijk.', kijk: '1.000 jaar terug: ridders en burchten. Welk land of bedrijf van toen bestaat er nu nog?' },
-    { j: 2000, naam: '2.000 jaar', toen: 'tempel', nu: 'Beton en staal zijn waarschijnlijk vergaan. Daarom moet de klei of het zout eromheen het werk doen. Zulke lagen liggen al miljoenen jaren stil.', kijk: '2.000 jaar terug lag de grens van het Romeinse Rijk langs de Rijn.' },
-    { j: 5000, naam: '5.000 jaar', toen: 'hunebed', nu: 'Hoogradioactief afval zit nu, afhankelijk van het soort, ergens op weg naar de straling van het erts waar het uit kwam. Dat duurt volgens de kernindustrie 1.000 tot 10.000 jaar.', kijk: '5.000 jaar terug bouwden mensen in Drenthe hunebedden. We weten niet hoe hun taal klonk.' },
-    { j: 20000, naam: '20.000 jaar', toen: 'mammoet', nu: 'Hoe waarschuw je iemand die jouw taal niet kent? Moet er een bord staan, of kun je de plek beter laten vergeten? Daar wordt echt over nagedacht.', kijk: '20.000 jaar terug was het ijstijd. Je kon lopend naar Engeland.' },
-    { j: 100000, naam: '100.000 jaar', toen: 'vuistbijl', nu: 'Zo lang moet gebruikte splijtstof volgens de Finnen afgesloten blijven. Zij hebben als eerste een opslag klaar, ruim 400 meter diep in graniet.', kijk: '100.000 jaar terug leefden hier neanderthalers.' }
+    { j: 100, naam: '100 jaar', toen: 'auto', nu: 'Het gebouw is wit geworden en het afval geeft nauwelijks nog warmte. Volgens de planning gaat het nu naar een berging diep onder de grond. Een locatie daarvoor is nog niet gekozen.', kijk: '100 jaar terug reden de eerste auto\'s door de straat. Niemand wist nog dat je een atoom kunt splijten. Dat ontdekte men eind 1938.' },
+    { j: 1000, naam: '1.000 jaar', toen: 'kasteel', nu: 'De sterkste stralers zijn vervallen. Wat overblijft straalt zwakker maar zeer lang, en is vooral gevaarlijk als je het binnenkrijgt.', kijk: '1.000 jaar terug waren dit de eerste stenen burchten. Vrijwel geen instelling uit die tijd bestaat nog.' },
+    { j: 2000, naam: '2.000 jaar', toen: 'tempel', nu: 'Beton en staal zijn waarschijnlijk vergaan. Vanaf hier moet de klei of het zout de stoffen vasthouden. Zulke lagen liggen al miljoenen jaren onverstoord.', kijk: '2.000 jaar terug lag de grens van het Romeinse Rijk langs de Rijn.' },
+    { j: 5000, naam: '5.000 jaar', toen: 'hunebed', nu: 'Afval na opwerking, zoals het Nederlandse, is ongeveer terug op het niveau van het erts waar het uit kwam. Bronnen noemen daarvoor 1.000 tot 10.000 jaar.', kijk: '5.000 jaar terug bouwden mensen in Drenthe hunebedden. Van hun taal is niets overgeleverd.' },
+    { j: 20000, naam: '20.000 jaar', toen: 'mammoet', nu: 'Een waarschuwing moet langer leesbaar blijven dan enige taal ooit deed. Of je de plek beter markeert of laat vergeten, is een serieus onderzoeksveld.', kijk: '20.000 jaar terug was het koudste deel van de laatste ijstijd. De Noordzee lag droog.' },
+    { j: 100000, naam: '100.000 jaar', toen: 'vuistbijl', nu: 'Zo lang moet hele, niet opgewerkte splijtstof afgesloten blijven. Finland bergt die ruim 400 meter diep in graniet.', kijk: '100.000 jaar terug leefden hier neanderthalers.' }
   ];
   function teken() {
     const i = Number($('jaren').value), h = HALTES[i], smal = svg.clientWidth < 620, B = smal ? 440 : 940, H = smal ? 840 : 480, onder = i > 2;
