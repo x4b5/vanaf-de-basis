@@ -11,6 +11,7 @@
     { id: 'energie', aan: 'huis', bij: [96, 68], klein: [84, 76], naar: [136, 118], links: true, ook: { aan: 'schuur', bij: [62, 262], naar: [45, 392] }, kort: 'Energie', naam: 'De zonnepanelen en de batterij', vraag: 'Wat is je zonnestroom ’s avonds nog waard?', onderwerp: 'energie', url: 'energie/' },
     { id: 'mcp', aan: 'huis', bij: [408, 556], naar: [432, 440], kort: 'MCP', naam: 'De telefoon aan de lader', vraag: 'Hoe komt AI met één stekker bij al je apps?', onderwerp: 'MCP', url: 'mcp/' },
     { id: 'kortste-dag', aan: 'huis', bij: [470, 122], naar: [456, 262], kort: 'Kortste dag', naam: 'Het slaapkamerraam', vraag: 'Waarom blijft het na de kortste dag ’s ochtends nog donker?', onderwerp: 'de kortste dag', url: 'kortste-dag/' },
+    { id: 'vaccins', aan: 'huis', bij: [348, 366], naar: [376, 400], kort: 'Vaccins', naam: 'De verbanddoos', vraag: 'Hoe leert je lichaam een virus kennen zonder ziek te worden?', onderwerp: 'vaccins en mRNA', url: 'vaccins/' },
     { id: 'ontwikkelingen', aan: 'mast', bij: [-84, 72], naar: [0, 130], klein: [-4, 72], kort: 'Wat komt eraan?', naam: 'De hoogspanningsmast', vraag: 'Waarom sta je in de rij voor stroom?', onderwerp: 'wat eraan komt', url: 'ontwikkelingen/' },
     { id: 'ai-toepassen', aan: 'huis', bij: [196, 556], naar: [218, 456], kort: 'Claude', naam: 'Het briefje op de koelkast', vraag: 'Hoe werk je een nieuwe collega in die Claude heet?', onderwerp: 'werken met Claude', url: 'ai-toepassen/' },
     { id: 'computerscience', aan: 'huis', bij: [340, 20], naar: [332, 258], klein: [350, 34], kort: 'Computer science', naam: 'De lamp', vraag: 'Hoe kan een schakelaar optellen?', onderwerp: 'computer science', url: 'computerscience/' },
@@ -75,6 +76,7 @@
 
     // woonkamer: de telefoon aan de lader en de spiegel
     s += pad('M288 454q0 -16 14 -16h64q14 0 14 16v26h-92Z', '#f9c9b3', 1.6, STIL) + pad('M278 462q0 -8 8 -8t8 8v8h80v-8q0 -8 8 -8t8 8v24H278Z', '#fcdccd', 1.6, STIL);
+    s += ding('vaccins', pad('M376 396v-6q0 -4 4 -4h12q4 0 4 4v6', 'none', 3, T) + vak(362, 396, 46, 34, K, 3, 5, T) + rond(385, 413, 11, WIT, 2, T) + pad('M385 407v12M379 413h12', 'none', 4.5, A));
     s += ding('filosofie', `<ellipse cx="312" cy="404" rx="21" ry="27" fill="${K}" stroke="${T}" stroke-width="3"/><ellipse cx="312" cy="404" rx="14" ry="20" fill="#fff3c4" stroke="${T}" stroke-width="2"/>` + pad('M302 418q0 -9 10 -9t10 9q-10 8 -20 0Z', A, 0) + rond(312, 401, 6, A, 0));
     s += poten([420, 468, 24], [474, 468, 24]) + vak(408, 462, 78, 8, HOUT, 1.6, 2, STIL);
     s += ding('mcp', pad('M432 459v5q0 20 18 20h14q14 0 14 -14v-32', 'none', 4, A) + vak(416, 402, 32, 58, K, 3, 6, T) + vak(421, 409, 22, 40, WIT, 2, 2, T) + pad('M434 414l-8 15h7l-3 14l9 -17h-7Z', '#ffd84a', 2, T) + vak(468, 418, 20, 22, K, 3, 4, T) + pad('M473 418v-8M483 418v-8', 'none', 4, T));

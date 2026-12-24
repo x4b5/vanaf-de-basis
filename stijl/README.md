@@ -46,6 +46,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Kernenergie | oranje met lichtblauw | Barlow Semi Condensed | Technische doorsnede: dikke gekleurde leidingen met donkere rand, per kring een kleur |
 | MCP | mintgroen | Schibsted Grotesk | Metrokaart: dikke gekleurde lijnen, ronde haltes, stekkers en stopcontacten |
 | Kortste dag | lichtblauw met avondoranje | Familjen Grotesk | Landschap: kleurverlopen in de lucht, silhouetten, een grote zon |
+| Vaccins en mRNA | zalmroze | Baloo 2 | Bobbels en kralen: alles bestaat uit bolletjes, en de platen passen in elkaar als je inzoomt |
 | Wat komt eraan? | koraal | Gabarito | Maquette: schuine blokken met drie tinten per blok, als speelgoed op tafel |
 | Werken met Claude | lila | Funnel Display | Bureau van boven: briefjes, mappen en potloden, los neergelegd |
 | Computer science | roze met munt | Handjet | Pixels: alles op een raster van vierkantjes, zonder ronde hoeken |
