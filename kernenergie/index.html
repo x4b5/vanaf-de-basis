@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="kernenergie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernenergie vanaf de basis</title>
+<meta name="description" content="Volg één pilletje uranium: van een splijting in een flits tot afval dat honderdduizend jaar gevaarlijk blijft. Bestuur een reactor, doe een noodstop en reken een centrale door.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="kernenergie.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../energie/">← Energie</a>
+    <div class="boven">
+      <div>
+        <h1>Eén pilletje uranium, een jaar lang stroom</h1>
+        <p class="lede">Het is zo groot als het topje van je pink en weegt ongeveer 10 gram. Er zit genoeg energie in voor de stroom van een huishouden, ruim een jaar lang. Daarna blijft het afval honderdduizend jaar gevaarlijk.</p>
+        <p class="lede">Reis met dat pilletje mee. Je begint bij iets dat korter duurt dan een flits. Elke halte daarna duurt langer.</p>
+      </div>
+      <figure>
+        <svg id="berg" class="tekening" viewBox="0 0 660 370" role="img" aria-label="Een mens met een paar pilletjes in de hand, naast een berg kolen met evenveel energie."></svg>
+        <label for="huizen">Stroom voor een jaar, voor <output id="o-huizen" for="huizen"></output></label>
+        <input type="range" id="huizen" min="0" max="9" step="1" value="0">
+        <figcaption id="berg-tekst" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="lat" aria-label="Hoe lang duurt elke halte?"><ol>
+  <li><a href="#flits">een flits</a></li><li><a href="#dag">een dag</a></li><li><a href="#week-halte">een week</a></li><li><a href="#bouwen">15 jaar</a></li><li><a href="#gevaar">60 jaar</a></li><li><a href="#afval">100.000 jaar</a></li>
+</ol></nav>
+
+<main class="kolom">
+<section class="halte" id="flits">
+  <h2>Een flits</h2>
+  <p class="lede">Je kijkt naar een stukje reactor, enorm vergroot en sterk vertraagd. In het echt duurt één stap minder dan een duizendste seconde.</p>
+  <div class="twee breedlinks">
+    <figure>
+      <canvas id="kern" role="img" aria-label="Oranje atomen in staven splijtstof, met water ertussen. Neutronen vliegen rond en splijten atomen. Donkere regelstaven zakken van boven tussen de splijtstof."></canvas>
+      <svg id="verloop" class="tekening" role="img" aria-label="Het aantal splijtingen in de afgelopen halve minuut, met een groene band voor een rustige reactie."></svg>
+      <div class="bediening">
+        <button type="button" id="schiet">Schiet neutronen af</button>
+        <label class="schakel"><input type="checkbox" id="water" checked> Water tussen de splijtstof</label>
+        <div class="staafschuif"><label for="regel">Regelstaven <output id="o-regel" for="regel"></output></label>
+        <input type="range" id="regel" min="0" max="100" step="1" value="60"></div>
+      </div>
+      <p id="kern-tekst" class="uitkomst" aria-live="polite"></p>
+      <figcaption>Rode stippen zijn snelle neutronen, blauwe zijn langzaam. Donkere balken zijn regelstaven. De lijn telt hoeveel atomen er breken.</figcaption>
+    </figure>
+    <div>
+      <h3>Schiet een atoom kapot</h3>
+      <p>Een uraniumatoom kan breken als er een <b>neutron</b> tegenaan vliegt, een heel klein deeltje. Daarbij komt warmte vrij. En er vliegen twee of drie nieuwe neutronen uit, die weer andere atomen kunnen breken. Dat heet een <b>kettingreactie</b>.</p>
+      <ul class="doelen">
+        <li id="doel-1">Laat de reactie op hol slaan, tot ver boven de groene band.</li>
+        <li id="doel-2">Houd de lijn tien tellen in de groene band.</li>
+        <li id="doel-3">Haal het water weg terwijl het hard gaat. Wat had je verwacht?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="drie">
+    <figure class="foto"><img src="foto/pilletjes.jpg" width="960" height="626" alt="Een hand in een witte handschoen houdt vier kleine grijze pilletjes vast, boven rijen met nog veel meer pilletjes." loading="lazy"><figcaption>Dit zijn ze echt. Nieuwe pilletjes kun je met handschoenen gewoon vasthouden. Pas na gebruik zijn ze levensgevaarlijk. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Nuclear_Fuel_Pellets_(14492225000).jpg">Nuclear Regulatory Commission</a>, publiek domein, verkleind.</figcaption></figure>
+    <div>
+      <h3>Waarom dooft het zonder water?</h3>
+      <p>Een snel neutron vliegt meestal langs een atoom heen. Water remt het af, en een langzaam neutron raakt veel vaker raak. Het water koelt dus niet alleen, het houdt de reactie ook gaande.</p>
+      <p>Dat is een ingebouwde rem. Wordt het water te heet, dan remt het minder goed en zakt de reactie vanzelf in. De reactor in Tsjernobyl was anders gebouwd: daar ging de reactie juist harder als het water verdampte.</p>
+    </div>
+    <div>
+      <h3>Kan dit ontploffen als een atoombom?</h3>
+      <p>Nee. Maar ongeveer 0,7% van het uranium uit de grond is het soort dat makkelijk splijt. Voor een centrale maken ze daar 3 tot 5% van. Voor een bom is ongeveer 90% nodig.</p>
+      <p>Een reactor kan wel oververhit raken. Dan kan er stoom of waterstof ontploffen, en dan kunnen er radioactieve stoffen naar buiten komen. Hoe dat gaat, probeer je hieronder.</p>
+    </div>
+  </div>
+</section>
+
+<section class="halte" id="dag">
+  <h2>Een dag</h2>
+  <p class="lede">Nu de hele centrale, opengezaagd. Eigenlijk is het een heel grote waterkoker met een fietsdynamo eraan vast. Jij hebt vandaag dienst.</p>
+  <figure class="plaat">
+    <svg id="centrale" class="tekening" role="group" aria-label="Een kerncentrale in doorsnede. In de koepel het reactorvat, een pomp en de stoomgenerator. Daarnaast de turbine, de generator, de condensor en een hoogspanningsmast aan het water."></svg>
+    <figcaption id="deel-tekst" aria-live="polite"></figcaption>
+  </figure>
+  <div class="cijferlijst" id="deel-lijst" role="group" aria-label="Onderdelen van de centrale"></div>
+  <div class="paneel twee dienst">
+    <div>
+      <label for="c-staven">Regelstaven <output id="o-staven" for="c-staven"></output></label>
+      <input type="range" id="c-staven" min="0" max="100" step="5" value="0">
+      <label class="schakel"><input type="checkbox" id="koeling" checked> De koelpompen draaien</label>
+      <p style="margin-top:14px"><button type="button" id="stop">Noodstop</button></p>
+      <div id="na-vak" hidden><label for="na" style="margin-top:18px">Kijk <output id="o-na" for="na"></output></label>
+      <input type="range" id="na" min="0" max="3" step="1" value="0"></div>
+    </div>
+    <div>
+      <div class="meters"><p><span>Warmte</span><b id="m-warmte"></b></p><p><span>Stroom</span><b id="m-stroom"></b></p><p><span>Huizen</span><b id="m-huizen"></b></p></div>
+      <p id="c-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
+      <p id="ketels" class="ketels"></p>
+    </div>
+  </div>
+  <div class="twee">
+    <div>
+      <h3>Uit is niet meteen uit</h3>
+      <p>De stukken van gebroken atomen vallen zelf ook weer uit elkaar. Dat geeft warmte, en daar bestaat geen knop voor. Je kunt alleen blijven koelen. Dat heet <b>nawarmte</b>, en het is de reden dat een centrale zoveel reservepompen heeft.</p>
+      <p>In Fukushima stopten de reactoren in 2011 netjes na een aardbeving. Daarna sloeg een vloedgolf de noodstroom uit. De pompen vielen stil en drie kernen smolten.</p>
+      <p>Borssele heeft daarom vijf vaste noodgeneratoren, grote voorraden water in een bunker en acht putten met grondwater.</p>
+    </div>
+    <figure class="foto"><img src="foto/gloed.jpg" width="960" height="1262" alt="Een reactorkern onder water geeft felblauw licht." loading="lazy"><figcaption>Zo ziet een draaiende kern er echt uit. Het blauwe licht ontstaat doordat deeltjes sneller door het water schieten dan het licht daar zelf gaat. Dit is een proefreactor in Idaho. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Advanced_Test_Reactor.jpg">Argonne National Laboratory</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
+  </div>
+</section>
+
+<section class="halte" id="week-halte">
+  <h2>Een week</h2>
+  <p class="lede">Zon en wind maken samen al ruim 40% van onze stroom. Waarom dan nog kernenergie? Kijk naar een week waarin het niet waait. Daarna naar een week waarin alles tegelijk levert.</p>
+  <div class="paneel">
+    <div class="keuzes" id="seizoen" role="group" aria-label="Kies een week"><button type="button" data-s="januari" aria-pressed="true">Grijze week in januari</button><button type="button" data-s="juni" aria-pressed="false">Zonnige week in juni</button></div>
+    <svg id="week" class="tekening" style="height:330px;margin-top:14px" role="img" aria-label="Het stroomverbruik in een week, met daaronder wat kerncentrales, wind en zon leveren."></svg>
+    <p class="sleutels"><span><i style="background:#ff7a1a"></i>kernenergie</span><span><i style="background:#5cc3c7"></i>wind</span><span><i style="background:#ffd23f"></i>zon</span><span><i style="background:repeating-linear-gradient(45deg,#6d7f9c 0 4px,#c6cfdd 4px 7px)"></i>ontbreekt</span><span><i style="background:var(--ti);height:5px"></i>wat we gebruiken, in gigawatt</span></p>
+    <div class="twee" style="margin-top:16px;gap:8px 48px">
+      <div><label for="aantal">Kerncentrales <output id="o-aantal" for="aantal"></output></label><input type="range" id="aantal" min="0" max="7" step="1" value="1"></div>
+      <div><label for="groei">Zon en wind <output id="o-groei" for="groei"></output></label><input type="range" id="groei" min="1" max="4" step="0.5" value="1"></div>
+    </div>
+    <p id="week-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
+  </div>
+  <div class="twee">
+    <p>Een kerncentrale levert dag en nacht bijna evenveel. Dat helpt als de wind wegvalt. Op een zonnige middag zit diezelfde stroom juist in de weg. Hij kan wel zachter, maar dan verdient hij minder, terwijl de kosten gewoon doorlopen.</p>
+    <p>Meer windmolens helpen veel in een gewone week en weinig in een windstille. Daarvoor heb je iets anders nodig: opslag, stroom uit het buitenland, een centrale op gas of een kerncentrale. Hoeveel van elk is de echte vraag. <a href="../energie/">Wat je thuis met stroom over doet</a>, staat op een andere pagina.</p>
+  </div>
+  <p class="bij">De week is nagemaakt. Zon en wind zijn ongeveer zo groot als wat er nu staat. Een grote centrale telt hier voor 1,5 gigawatt. Borssele leverde in 2025 zo'n 3% van de stroom die Nederland maakte.</p>
+</section>
+
+<section class="halte" id="bouwen">
+  <h2>Vijftien jaar</h2>
+  <p class="lede">Zo lang moet er ruimte zijn voor de bouw van nieuwe centrales in Nederland: 10 tot 15 jaar. Al die tijd geef je miljarden uit en verdien je niets. Wat kost de stroom dan?</p>
+  <div class="paneel twee">
+    <div>
+      <label for="kosten">De bouw kost <output id="o-kosten" for="kosten"></output></label><input type="range" id="kosten" min="4" max="24" step="0.5" value="12.5">
+      <label for="duur">De bouw duurt <output id="o-duur" for="duur"></output></label><input type="range" id="duur" min="5" max="20" step="1" value="10">
+      <label for="rente">Rente op de lening <output id="o-rente" for="rente"></output></label><input type="range" id="rente" min="0" max="10" step="0.5" value="4">
+      <label for="uren">Daarna draait hij <output id="o-uren" for="uren"></output></label><input type="range" id="uren" min="40" max="95" step="5" value="90">
+    </div>
+    <div>
+      <p class="prijs-groot" id="prijs"></p>
+      <div class="prijsbalk" style="margin-top:14px" aria-hidden="true"><i id="i-bouw" class="p-bouw"></i><i id="i-rente" class="p-rente"></i><i id="i-draai" class="p-draai"></i></div>
+      <p class="sleutels"><span><i class="p-bouw"></i>bouw <b id="t-bouw"></b></span><span><i class="p-rente"></i>rente <b id="t-rente"></b></span><span><i class="p-draai"></i>draaien <b id="t-draai"></b></span></p>
+      <p id="prijs-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
+      <p class="bij">Een eenvoudige som voor één centrale van 1,5 gigawatt die 60 jaar draait. De 12,5 miljard is de helft van het midden van de Nederlandse schatting. De 3 cent voor het draaien is een aanname. Netkosten en belasting tellen niet mee.</p>
+    </div>
+  </div>
+  <div class="twee">
+    <div>
+      <h3>De rente is de verborgen hoofdrol</h3>
+      <p>Schuif de rente van 4 naar 8 procent en laat de rest staan. Dezelfde centrale, dezelfde stroom, en toch een heel andere prijs. Daarom gaat de discussie zo vaak over de vraag wie de lening geeft. Leent de staat, dan is de rente lager. Maar dan draagt iedereen het risico als het misgaat.</p>
+      <p>Bij uitstel loopt de rente door terwijl er nog niets verdiend wordt. Ook dat zie je als je de bouw langer laat duren.</p>
+    </div>
+    <div>
+      <h3>Beloofd en geworden</h3>
+      <dl class="beloofd">
+        <div><dt>Flamanville, Frankrijk: 12 jaar later klaar</dt><dd><span style="display:block">beloofd</span><span><i style="width:8%"></i>3,3 mld euro</span><span style="display:block">geworden</span><span class="later"><i style="width:57%"></i>23,7 mld euro</span></dd></div>
+        <div><dt>Hinkley Point, Engeland: van 2025 naar 2030</dt><dd><span style="display:block">beloofd</span><span><i style="width:31%"></i>18 mld pond</span><span style="display:block">verwacht</span><span class="later"><i style="width:60%"></i>35 mld pond</span></dd></div>
+      </dl>
+      <p class="bij">Flamanville is één reactor. De 23,7 miljard is in euro's van 2023 en met rente, dus de twee bedragen zijn niet helemaal eerlijk te vergelijken. Hinkley Point krijgt twee reactoren, en beide bedragen zijn in ponden van 2015.</p>
+    </div>
+  </div>
+</section>
+
+<section class="halte" id="gevaar">
+  <h2>Zestig jaar</h2>
+  <p class="lede">Zo lang draait een nieuwe centrale ongeveer. En zo lang maken we wereldwijd al op grote schaal kernstroom. Lang genoeg om te tellen wat er misging.</p>
+  <div class="twee">
+    <div class="paneel">
+      <h3>Wat kost de meeste levens?</h3>
+      <p>Klik van gevaarlijkst naar veiligst. Het gaat om doden door ongelukken en vuile lucht, bij evenveel stroom. Pas als je alles hebt gehad, zie je de cijfers.</p>
+      <div class="rang" id="rang" style="margin-top:14px"></div>
+      <p id="rang-tekst" class="uitkomst" style="margin-top:14px" aria-live="polite"></p>
+      <div id="schatting" hidden>
+        <p>Over het aantal doden door Tsjernobyl zijn onderzoekers het niet eens. Kies een andere schatting en kijk wat er verandert.</p>
+        <div class="keuzes" id="tsj" role="group" aria-label="Doden door Tsjernobyl" style="margin:10px 0"><button type="button" data-n="433" aria-pressed="true">433</button><button type="button" data-n="4000" aria-pressed="false">4.000</button><button type="button" data-n="16000" aria-pressed="false">16.000</button></div>
+        <p class="bij">Doden per terawattuur, de jaarstroom van ongeveer 400.000 huishoudens. 433 komt van Our World in Data, 4.000 van de WHO in 2005 en 16.000 uit een berekening van het IARC voor heel Europa tot 2065.</p>
+        <p style="margin-top:12px"><button type="button" id="opnieuw">Nog een keer</button></p>
+      </div>
+    </div>
+    <div>
+      <figure class="foto"><img src="foto/tsjernobyl.jpg" width="960" height="1475" alt="De verwoeste reactor van Tsjernobyl van boven, kort na de ramp." loading="lazy"><figcaption>Reactor 4 van Tsjernobyl na de ontploffing in 1986. Beeld: <a href="https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg">IAEA Imagebank</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure>
+    </div>
+  </div>
+  <div class="rampen" style="margin-top:32px">
+    <div><h3>Tsjernobyl, 1986</h3>
+      <p>Tijdens een proef sloeg de reactor op hol en ontplofte hij door stoom. Er stond geen stevig gebouw omheen. Kort erna stierven 30 mensen. Later kregen duizenden mensen die toen kind waren schildklierkanker. Daarvan waren er tot 2005 15 overleden.</p></div>
+    <div><h3>Fukushima, 2011</h3>
+      <p>Eén dode door straling is officieel erkend. Maar door de haastige evacuatie stierven ruim 2.300 mensen, vooral door stress en doordat zorg wegviel. Weghalen kan dus ook levens kosten. Dat is sindsdien een belangrijke les.</p></div>
+  </div>
+  <div class="paneel" style="margin-top:32px">
+    <h3>Hoeveel straling is veel?</h3>
+    <p>Straling is overal. Elk vierkant hieronder is zo groot als de dosis. Klik ze aan.</p>
+    <svg id="dosis" class="tekening" style="margin-top:14px" role="group" aria-label="Zes stralingsdoses als vierkanten, van een longfoto tot een evacuatie bij Tsjernobyl"></svg>
+    <p id="dosis-tekst" style="margin-top:14px;min-height:3.2em" aria-live="polite"></p>
+    <p class="bij">In millisievert. Het RIVM rekent met ongeveer 0,005% extra kans op kanker per millisievert.</p>
+  </div>
+</section>
+
+<section class="halte" id="afval">
+  <h2>Honderdduizend jaar</h2>
+  <p class="lede">Het pilletje is op. Nu begint het langste stuk van de reis. Schuif vooruit, en kijk meteen net zo ver terug. Dan voel je pas hoe lang het duurt.</p>
+  <figure class="plaat"><svg id="diep" class="tekening" role="img" aria-label="Links het afval, eerst in een gebouw van COVRA en later diep in de klei. Rechts een beeld van net zo lang geleden. De tekst staat eronder."></svg></figure>
+  <label for="jaren" style="margin-top:14px">Spring vooruit: <output id="o-jaren" for="jaren"></output></label>
+  <input type="range" id="jaren" min="0" max="7" step="1" value="0">
+  <div class="twee toen" style="margin-top:14px" aria-live="polite"><p id="straks" style="font-weight:600"></p><p id="toen"></p></div>
+  <div class="twee">
+    <div>
+      <h3>Hoeveel is het?</h3>
+      <p>Van het gevaarlijkste afval lag er eind 2020 ongeveer 110 kubieke meter in Nederland. Dat past in een flinke woonkamer. Daarnaast is er zo'n 12.000 kubieke meter minder gevaarlijk afval, ook uit ziekenhuizen en laboratoria. Dat is bijna vijf olympische zwembaden.</p>
+      <p>De pilletjes uit Borssele gaan eerst naar Frankrijk. Daar halen ze eruit wat opnieuw gebruikt kan worden. De rest smelten ze samen met glas tot blokken, en die komen terug naar Zeeland.</p>
+    </div>
+    <div>
+      <h3>Waar moet het heen?</h3>
+      <p>Diep in een laag klei of zout, is het idee. Waar precies weet nog niemand. Het kabinet wil dat rond 2050 besluiten. Rond 2130 moet de berging in gebruik zijn. De kosten worden geschat op 11,1 miljard euro.</p>
+      <p>Finland is het verst. Daar kreeg de opslag Onkalo in oktober 2026 een vergunning. Eind oktober lag er nog geen afval in: eerst volgen de laatste tests.</p>
+    </div>
+  </div>
+</section>
+
+<section class="halte" id="nu">
+  <h2>En nu, in Nederland</h2>
+  <p class="lede">Op 11 december 2026 koos het kabinet Terneuzen als plek voor twee grote kerncentrales. Er is nog geen vergunning, geen bouwer en geen sluitende rekening.</p>
+  <div class="twee">
+    <ul class="jaren">
+      <li><b>1973</b><span>Borssele gaat aan. Het is nu de enige kerncentrale in Nederland die stroom levert.</span></li>
+      <li><b>september 2026</b><span>De wet verandert: Borssele mag na 2033 openblijven. Er is nog wel een nieuwe vergunning nodig. De staat wil 70% van de aandelen kopen.</span></li>
+      <li><b>december 2026</b><span>Terneuzen is de gekozen plek. Tijdens de bouw werken er gemiddeld 5.000 mensen.</span></li>
+      <li class="straks"><b>2027</b><span>Het kabinet wil duidelijk maken of het er twee worden of toch één. Een grote vraag is of het stroomnet het aankan.</span></li>
+      <li class="straks"><b>eind jaren dertig</b><span>Op zijn vroegst draait dan de eerste nieuwe centrale. Eerder was 2035 het doel.</span></li>
+      <li class="straks"><b>2050</b><span>Het doel is 7 gigawatt kernenergie, ruim 14 keer Borssele.</span></li>
+    </ul>
+    <figure class="foto"><img src="foto/borssele.jpg" width="960" height="634" alt="De kerncentrale van Borssele met haar witte koepel." loading="lazy"><figcaption>Kerncentrale Borssele in 1986. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Kerncentrale_Borssele_(exterieur),_Bestanddeelnr_933-7536.jpg">Rob Croes / Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind.</figcaption></figure>
+  </div>
+  <div class="paneel" style="margin-top:32px">
+    <h3>Wat weegt voor jou het zwaarst?</h3>
+    <p>Voor en tegen hebben allebei goede redenen. Kies wat jij het belangrijkst vindt en lees de sterkste van elke kant.</p>
+    <div class="keuzes" id="weeg" role="group" aria-label="Kies wat het zwaarst weegt" style="margin-top:14px"><button type="button" data-w="klimaat" aria-pressed="true">Het klimaat</button><button type="button" data-w="geld" aria-pressed="false">Het geld</button><button type="button" data-w="zekerheid" aria-pressed="false">Altijd stroom</button><button type="button" data-w="veiligheid" aria-pressed="false">Veiligheid</button><button type="button" data-w="later" aria-pressed="false">Mensen na ons</button></div>
+    <div class="weging" aria-live="polite"><div><h3>Daarom wel</h3><p id="voor"></p></div><div><h3>Daarom niet</h3><p id="tegen"></p></div></div>
+  </div>
+  <figure class="foto" style="margin-top:32px"><img src="foto/blokkade.jpg" width="960" height="637" alt="Mensen zitten in het gras en op de weg voor de kerncentrale van Borssele. Er hangen spandoeken aan het hek." loading="lazy"><figcaption>De discussie is niet nieuw: een blokkade bij Borssele in april 1987. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Blokkade_kerncentrale_Borssele,_Bestanddeelnr_933-9618.jpg">Rob Bogaerts / Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind en bijgesneden.</figcaption></figure>
+</section>
+
+<footer>
+  <p>Geschreven op 24 december 2026, met de cijfers en plannen van dat moment.</p>
+  <p><b>Nederland:</b> <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/12/11/kabinet-kiest-terneuzen-als-locatie-voor-nieuwe-kerncentrales">keuze voor Terneuzen</a> en <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/09/23/nederlandse-staat-neemt-aandelen-kerncentrale-borssele-over">aandelen Borssele</a> (Rijksoverheid), <a href="https://www.eerstekamer.nl/wetsvoorstel/36847_bedrijfsduurverlenging">de wet over Borssele</a> (Eerste Kamer), <a href="https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?id=2025Z09636&amp;did=2025D22012">kosten en planning</a> (Kamerbrief, mei 2025), <a href="https://www.rvo.nl/sites/default/files/2026-02/Vastgestelde-NRD-30-januari-2026-Nieuwbouw-Kerncentrales.pdf">bouwtijd en vermogen</a> (RVO), <a href="https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau">stroomproductie in 2025</a> en <a href="https://www.cbs.nl/nl-nl/longread/aanvullende-statistische-diensten/2026/de-energierekening-januari-2026?onepage=true">verbruik per huishouden</a> (CBS).</p>
+  <p><b>Techniek:</b> <a href="https://epz.nl/app/uploads/2024/07/20240423_Blik-in-de-bol-mei-2024-def.pdf">de binnenkant van Borssele</a> (EPZ), <a href="https://world-nuclear.org/nuclear-reactor-database/details/BORSSELE">vermogen en productie</a> (World Nuclear Association, van de kernindustrie), <a href="https://www.nei.org/fundamentals/nuclear-fuel">wat er in een pilletje zit</a> (NEI, ook van de kernindustrie), <a href="https://whatisnuclear.com/calcs/energy-equivalents-of-one-fuel-pellet.html">de som erachter</a> en <a href="https://en.wikipedia.org/wiki/Decay_heat">nawarmte</a> (Wikipedia). Een pilletje van 10 gram geeft bijna 10.000 kWh warmte. Ongeveer een derde daarvan wordt stroom.</p>
+  <p><b>Kosten:</b> <a href="https://www.vie-publique.fr/en-bref/296850-nucleaire-la-filiere-epr-face-des-risques-persistants">Flamanville</a> (Franse Rekenkamer, via Vie publique) en <a href="https://en.wikipedia.org/wiki/Hinkley_Point_C_nuclear_power_station">Hinkley Point</a> (Wikipedia, naar het jaarverslag van EDF).</p>
+  <p><b>Gevaar:</b> <a href="https://ourworldindata.org/safest-sources-of-energy">doden per bron</a> en <a href="https://ourworldindata.org/what-was-the-death-toll-from-chernobyl-and-fukushima">de twee rampen</a> (Our World in Data), <a href="https://www.who.int/news-room/questions-and-answers/item/radiation-the-chernobyl-accident">Tsjernobyl</a> (WHO), <a href="https://www.rivm.nl/straling-en-radioactiviteit/uitleg/risicos-in-perspectief">straling</a> en <a href="https://www.rivm.nl/sites/default/files/2024-04/4224%20RIVM%20Infographic%20Straling%20TG2%202%20%282%29.pdf">doses</a> (RIVM). CO₂ per kWh: <a href="https://world-nuclear.org/information-library/energy-and-the-environment/carbon-dioxide-emissions-from-electricity">cijfers van het IPCC</a>, via de World Nuclear Association.</p>
+  <p><b>Afval:</b> <a href="https://www.covra.nl/app/uploads/2022/10/Nationale-Radioactief-Afval-Inventarisatie.pdf">hoeveelheden</a>, <a href="https://covra.nl/app/uploads/2025/03/Publiekssamenvatting-veiligheidsstudies-2025.pdf">de berging</a> en <a href="https://covra.nl/en/veelgestelde-vragen/about-covra">het oranje gebouw</a> (COVRA), <a href="https://www.tweedekamer.nl/downloads/document?id=2026D56166">planning en kosten</a> (Tweede Kamer, november 2026), <a href="https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-waste/radioactive-wastes-myths-and-realities">afname van de straling</a> (World Nuclear Association) en <a href="https://www.neimagazine.com/news/finland-grants-posiva-repository-licence/">de Finse opslag</a> (Nuclear Engineering International).</p>
+</footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="kernenergie.js?v=1"></script>
+<script src="flits.js?v=1"></script>
+<script src="centrale.js?v=1"></script>
+<script src="rekenen.js?v=1"></script>
+<script src="afval.js?v=1"></script>
+</body>
+</html>

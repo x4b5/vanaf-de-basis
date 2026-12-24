@@ -1,0 +1,99 @@
+/* Kernenergie: je volgt één pilletje uranium, en elke halte duurt langer dan de vorige. Bladspiegel en labels komen uit ../stijl.
+   Oranje is splijtstof en hitte, rood is heet water, lichtblauw is koel water, grijsblauw is stoom, paars is stroom. */
+:root { --heet: #ef4b32; --koel: #2aa7e8; --stoom: #8fa3c9; --stroomkleur: #8a4fe0; --gloed: #ff7a1a; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; }
+h1 { max-width: 13em; }
+button, select { border: 2px solid var(--inkt); border-radius: 6px; }
+output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.foto img { border-radius: 10px; }
+.knop { display: inline-block; padding: 10px 18px; border-radius: 6px; background: var(--accent); color: var(--op-accent); font-weight: 600; text-decoration: none; }
+input[type=range] { background: linear-gradient(var(--inkt), var(--inkt)) center / 100% 5px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 22px; height: 32px; border: 3px solid var(--ti); border-radius: 7px; background: #ff9d3c; box-shadow: 0 0 0 2px var(--papier); }
+input[type=range]::-moz-range-thumb { width: 16px; height: 26px; border: 3px solid var(--ti); border-radius: 7px; background: #ff9d3c; box-shadow: 0 0 0 2px var(--papier); }
+.tekening { border-radius: 14px; background: #fff; } .tekening text { fill: var(--ti); }
+svg.tekening { height: auto; }
+.uitkomst { font: 700 1.25rem/1.35 var(--titel); min-height: 2.7em; }
+.keuzes { display: flex; flex-wrap: wrap; gap: 8px; }
+.keuzes button { min-height: 44px; background: var(--papier); color: var(--inkt); } .keuzes [aria-pressed=true] { background: var(--inkt); color: var(--papier); }
+
+/* kop: het pilletje naast de berg kolen */
+.kop .boven { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: center; margin-top: 24px; }
+.kop .lede { margin-top: 18px; }
+.kop figcaption, .kop label { color: var(--inkt); } .kop label { margin-top: 12px; }
+
+/* de tijdlat: blijft in beeld en laat zien hoe lang de halte duurt waar je bent */
+.lat { position: sticky; top: 0; z-index: 5; background: var(--ti); color: #fff; }
+.lat ol { max-width: 1240px; margin: 0 auto; padding: 0 var(--rand); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; list-style: none; }
+.lat a { position: relative; display: block; padding: 25px 4px 9px; color: #fff; text-decoration: none; text-align: center; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.lat a::before { content: ''; position: absolute; left: 0; right: 0; top: 14px; height: 4px; background: rgb(255 255 255 / .35); }
+.lat a::after { content: ''; position: absolute; left: 50%; top: 9px; width: 14px; height: 14px; margin-left: -7px; border-radius: 4px; background: #fff; }
+.lat a.geweest::before { background: #ff9d3c; } .lat a.hier::after { width: 18px; height: 24px; margin-left: -9px; top: 1px; border-radius: 6px; background: #ff9d3c; box-shadow: 0 0 0 3px var(--ti), 0 0 14px 6px rgb(255 157 60 / .6); }
+.lat a.hier { color: #ffc58a; } .lat a:hover { text-decoration: underline; text-underline-offset: 4px; } .lat a:focus-visible { outline-color: #fff; outline-offset: -3px; }
+
+main > .halte { display: block; margin-top: 0; padding: 64px 0 0; border: 0; scroll-margin-top: 40px; }
+main > .halte > * { max-width: none; margin-top: 0; }
+.halte > h2 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; } .halte > h2 + .lede { margin: 12px 0 26px; max-width: 40em; }
+.halte h3 { font-size: 1.625rem; line-height: 1.2; } .halte p + p, .halte h3 + p { margin-top: 12px; }
+.twee { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; }
+.twee.breedlinks { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+main > .halte > * + .twee, main > .halte > * + .paneel { margin-top: 32px; } main > .halte > .lede + .twee, main > .halte > .lede + .paneel { margin-top: 0; }
+.paneel { padding: clamp(18px, 2.6vw, 32px); border-radius: 18px; background: var(--papier-diep); }
+.bij, main > .halte > .bij { margin-top: 12px; }
+
+/* 1. de kettingreactie */
+#kern { display: block; width: 100%; height: auto; border-radius: 14px; touch-action: manipulation; cursor: crosshair; }
+#verloop { margin-top: 10px; height: 110px; border: 2px solid var(--lijn); }
+.schakel { display: flex; align-items: center; gap: 10px; min-height: 44px; justify-content: start; cursor: pointer; } .schakel input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+#kern-tekst { margin-top: 10px; }
+.bediening { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 8px 24px; margin-top: 12px; } .bediening button { min-height: 48px; background: var(--fel); color: var(--ti); border-color: var(--ti); } .staafschuif { grid-column: 1 / -1; }
+.drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; align-items: start; margin-top: 40px; } main > .halte > .drie { margin-top: 40px; }
+.doelen { list-style: none; padding: 0 !important; margin-top: 14px; } .doelen li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.doelen li::before { content: ''; width: 24px; height: 24px; border: 2.5px solid var(--inkt); border-radius: 6px; } .doelen li.klaar::before { content: '✓'; display: grid; place-items: center; background: var(--inkt); color: var(--papier); font-weight: 700; line-height: 1; }
+
+/* 2. de centrale */
+#centrale { height: auto; }
+.buis { fill: none; stroke-linejoin: round; stroke-linecap: butt; } .loop { fill: none; stroke: #fff; stroke-opacity: .85; stroke-width: 4; stroke-dasharray: 10 16; stroke-linejoin: round; animation: loop var(--tempo, 1s) linear infinite; }
+.stil .loop.a, .geenstoom .loop.b { animation: none; stroke-opacity: .2; }
+@keyframes loop { to { stroke-dashoffset: -26; } }
+#staven-g { transition: transform .5s ease-in; }
+.draait { animation: draai 1s linear infinite; transform-box: fill-box; transform-origin: center; } .geenstoom .draait.t, .stil .draait.p { animation: none; } .blad { animation: blad .5s ease-in-out infinite alternate; } @keyframes blad { from { transform: scaleY(.25); } to { transform: scaleY(1); } } @keyframes draai { to { transform: rotate(1turn); } }
+.meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; } .meters p { margin: 0 !important; } .meters span { display: block; } .meters b { display: block; font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.1 var(--titel); font-variant-numeric: tabular-nums; }
+#stop { background: #c92a1b; color: #fff; border-color: var(--ti); min-height: 52px; padding-inline: 24px; font-size: 1.125rem; }
+.ketels { margin-top: 14px; }
+
+/* in de tekening staan de namen er al bij; de lijst verschijnt op een breed scherm alleen voor wie met het toetsenbord bladert */
+@media (min-width: 861px) { #deel-lijst:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+main > .halte > .paneel.dienst { margin-top: 18px; } #schatting { margin-top: 14px; }
+
+/* 3. de week */
+#week { height: 330px; } .sleutels { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; } .sleutels span { display: inline-flex; align-items: center; gap: 8px; } .sleutels i { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--inkt); }
+
+/* 4. de rekening */
+.prijsbalk { display: flex; height: 64px; border-radius: 10px; overflow: hidden; background: var(--papier); } .prijsbalk i { display: block; height: 100%; transition: width .15s; }
+.p-bouw { background: #ff9d3c; } .p-rente { background: #c92a1b; } .p-draai { background: #2aa7e8; }
+.prijs-groot { font: 700 clamp(2.5rem, 6vw, 4rem)/1.05 var(--titel); }
+.beloofd { display: grid; gap: 18px; } .beloofd dt { font-weight: 700; } .beloofd dd { margin: 6px 0 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 6px 10px; align-items: center; }
+.beloofd dd span { display: flex; align-items: center; gap: 10px; white-space: nowrap; } .beloofd i { height: 28px; border-radius: 5px; background: var(--inkt); } .beloofd .later i { background: #c92a1b; }
+
+/* 5. gevaar */
+.rang { display: grid; gap: 8px; } .rang button { display: grid; grid-template-columns: 34px 7.5em minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; min-height: 46px; padding: 4px 12px 4px 8px; text-align: left; background: var(--papier); color: var(--inkt); }
+.rang b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--inkt); } .rang [data-plek] b { background: var(--inkt); color: var(--papier); }
+.rang .staaf { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; } .rang .staaf i { height: 24px; min-width: 2px; border-radius: 3px; background: #6d7f9c; } .rang .kern { box-shadow: 0 0 0 3px #ff9d3c; } .rang .kern i { background: #ff7a1a; }
+.rampen { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; }
+
+/* 6. honderdduizend jaar */
+#diep { height: auto; } .toen { min-height: 9em; }
+
+/* 7. nu */
+.jaren { list-style: none; padding: 0 !important; gap: 0 !important; } .jaren li { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 12px 0; border-top: 1.5px solid var(--lijn); } .jaren b { font: 700 1.1875rem/1.35 var(--titel); } .jaren .straks b { color: var(--accent); }
+.weging { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; min-height: 11em; } .weging div { padding: 18px 20px; border-radius: 12px; background: var(--papier); }
+
+@media (max-width: 860px) { .kop .boven, .drie, .twee, .twee.breedlinks, .rampen { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .lat a { font-size: 0; padding: 26px 0 8px; } .lat a.hier { font-size: .9375rem; overflow: visible; } .lat li:first-child a.hier { text-align: left; } .lat li:last-child a.hier { display: flex; justify-content: flex-end; }
+  main > .halte { padding-top: 48px; scroll-margin-top: 44px; }
+  .weging { grid-template-columns: minmax(0, 1fr); } .jaren li { grid-template-columns: 6.6em 1fr; gap: 12px; }
+  .rang button { grid-template-columns: 32px 6.4em minmax(0, 1fr); } .paneel { margin-inline: -8px; }
+}
+@media (prefers-reduced-motion: reduce) { .loop, .draait { animation: none; } #staven-g { transition: none; } }
