@@ -4,8 +4,8 @@
   const $ = id => document.getElementById(id);
   const DELEN = [
     ['De kap', 'Beschermt de binnenkant tegen stof, water en stoten. Er zit niets in dat stroom bewaart.'],
-    ['De bewaker (BMS)', 'Een printplaat die spanning, stroom en temperatuur in de gaten houdt. Wordt iets te warm of te vol, dan schakelt hij de batterij uit. Let hierop bij het kopen: de brandweer noemt het als eerste.'],
-    ['De cellen', 'Hier zit de stroom. In een batterij van 5 kWh zitten vaak 16 platte cellen achter elkaar, elk ongeveer 3,2 volt en 0,3 kWh. Eén cel is dus genoeg om een halve liter water vijf keer te koken.'],
+    ['De bewaker (BMS)', 'Een printplaat die spanning, stroom en temperatuur in de gaten houdt. Wordt iets te warm of te vol, dan schakelt hij de batterij uit. De brandweer noemt het als eerste punt om op te letten bij de aanschaf.'],
+    ['De cellen', 'Hier is de energie opgeslagen. In een batterij van 5 kWh zitten vaak 16 platte cellen achter elkaar, elk ongeveer 3,2 volt en 0,3 kWh. Eén cel bevat genoeg energie om ongeveer drie liter water aan de kook te brengen.'],
     ['De omvormer', 'Batterijen en panelen werken met gelijkstroom, je stopcontacten met wisselstroom. De omvormer vertaalt, en bij elke vertaling gaat iets verloren als warmte. De ribbels voeren die warmte af. Bij sommige merken hangt hij los naast de batterij.'],
     ['De achterplaat', 'Hangt aan een muur die niet kan branden, met ruimte eromheen om af te koelen.']
   ];
@@ -84,21 +84,21 @@
     ionen.forEach((c, i) => { const [x, y] = i < links ? thuisL(i) : thuisR(i); c.style.transform = `translate(${x}px,${y}px)`; });
     $('o-lading').textContent = vol + '% vol';
     $('cel').classList.toggle('geeft', vol < vorig);
-    $('cel-tekst').textContent = vol === 100 ? 'Vol. Al het lithium zit links in het grafiet. Er past niets meer bij: de bewaker stopt het laden.'
-      : vol === 0 ? 'Leeg. Al het lithium zit weer rechts. Er valt niets meer te halen.'
-      : vol > vorig ? 'Je laadt. De zonnestroom duwt lithium naar links, het grafiet in.'
-      : vol < vorig ? 'Je ontlaadt. Het lithium wil terug naar rechts. De elektronen moeten via de draad, en dat is de stroom waar je lamp op brandt.'
+    $('cel-tekst').textContent = vol === 100 ? 'Vol. Het beschikbare lithium zit in het grafiet. De bewaker stopt het laden.'
+      : vol === 0 ? 'Leeg. Het lithium zit weer in het ijzerfosfaat.'
+      : vol > vorig ? 'De cel laadt. De spanning van buiten drijft het lithium naar links, het grafiet in.'
+      : vol < vorig ? 'De cel ontlaadt. Het lithium gaat terug naar het ijzerfosfaat, omdat het daar een lagere energie heeft. De elektronen gaan door de draad en laten de lamp branden.'
       : 'Schuif naar rechts om te laden en naar links om stroom te gebruiken.';
     vorig = vol;
   }
   $('lading').addEventListener('input', tekenCel);
 
-  /* ---- De foto: eerst raden, dan klikken ---- */
+  /* ---- De foto: een cijfer per onderdeel ---- */
   const FOTO = [
     [25, 19, 'Een omvormer voor de zonnepanelen. Rechts hangt er nog een. Die maakt van de gelijkstroom van het dak wisselstroom.'],
-    [63, 19, 'Bijna. Dit is de omvormer van de batterij. Bij dit merk hangt hij los, en niet in de kast zelf.'],
+    [63, 19, 'De omvormer van de batterij. Bij dit merk hangt hij los, en niet in de kast zelf.'],
     [25, 69, 'Een kast met schakelaars en zekeringen. Daarmee zet een installateur alles veilig uit.'],
-    [62, 80, 'Ja, dit is de batterij. Je ziet de stapel: elke witte laag is een blok met cellen. Wil je meer opslag, dan komt er een laag bij.']
+    [62, 80, 'De batterij. Elke witte laag is een blok met cellen. Wil je meer opslag, dan komt er een laag bij.']
   ];
   $('stippen').innerHTML = FOTO.map((f, i) => `<button type="button" aria-label="Nummer ${i + 1}" aria-pressed="false" style="left:${f[0]}%;top:${f[1]}%">${i + 1}</button>`).join('');
   [...$('stippen').children].forEach((k, i, alle) => k.addEventListener('click', () => {

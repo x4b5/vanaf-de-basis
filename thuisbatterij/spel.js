@@ -1,4 +1,4 @@
-/* Het spel: stuur de batterij in acht blokken van drie uur. Alle 6.561 mogelijke dagen worden doorgerekend, zodat je ziet hoe dicht je bij de beste zit. */
+/* Een laadschema maken: stuur de batterij in acht blokken van drie uur. Alle 6.561 mogelijke dagen worden doorgerekend, zodat je ziet hoe dicht je bij de beste zit. */
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), B = window.Batterij;
@@ -8,8 +8,8 @@
     zomer: { maand: 5, weer: 1.2, kaal: [0.09, 0.085, 0.1, 0.02, -0.02, 0.04, 0.17, 0.12] },
     winter: { maand: 11, weer: 0.8, kaal: [0.07, 0.065, 0.14, 0.12, 0.1, 0.17, 0.24, 0.11] }
   };
-  const STANDEN = ['Wacht', 'Laad', 'Geef'];
-  let dag = 'zomer', plan = Array(8).fill(0), pogingen = 0, best;
+  const STANDEN = ['Wacht', 'Laad', 'Lever'];
+  let dag = 'zomer', plan = Array(8).fill(0), best;
   const euro = x => (x < -0.004 ? '−' : '') + '€\u00a0' + Math.abs(x).toFixed(2).replace('.', ',');
   const cent = x => Math.round(x * 100);
 
@@ -53,23 +53,20 @@
     $('spel-winst').textContent = euro(winst);
     $('spel-best').textContent = euro(top);
     $('spel-balk').style.width = score + '%';
-    $('spel-pogingen').textContent = pogingen;
-    $('spel-tekst').textContent = !pogingen ? 'Klik op een blok: eerst Laad, dan Geef, dan weer Wacht.'
-      : score >= 100 ? 'Beter kan niet. Dit is de beste dag van alle 6.561 mogelijkheden.'
-      : winst < -0.004 ? 'Je maakt de dag duurder. Laad je op een duur moment, of laad je zonder daarna iets te geven?'
-      : score < 50 ? 'Het begin is er. Kijk waar de prijs het laagst is, en waar het hoogst.'
-      : score < 85 ? 'Goed bezig. Raakt de batterij helemaal vol, en ook weer leeg?'
-      : 'Bijna. Nog één of twee blokken kunnen beter.';
+    $('spel-tekst').textContent = !plan.some(Boolean) ? 'Het schema is nog leeg. Klik op een blok om te wisselen tussen laden, leveren en wachten.'
+      : score >= 100 ? 'Dit is het beste van alle 6.561 mogelijke schema\'s.'
+      : winst < -0.004 ? 'Dit schema maakt de dag duurder. Er wordt geladen op een duur uur, of geladen zonder daarna te leveren.'
+      : `Dit schema haalt ${score}% van het mogelijke voordeel. ` + (score < 85 ? 'Meer voordeel ontstaat door op de laagste prijs te laden en op de hoogste te leveren.' : 'Eén of twee blokken kunnen nog beter.');
   }
   $('spelbord').addEventListener('click', e => {
     const k = e.target.closest('.blok'); if (!k) return;
-    const i = Number(k.dataset.i); plan[i] = (plan[i] + 1) % 3; pogingen++; toon();
+    const i = Number(k.dataset.i); plan[i] = (plan[i] + 1) % 3; toon();
     $('spelbord').children[i].focus();
   });
   document.querySelectorAll('[data-spel]').forEach(k => k.addEventListener('click', () => {
-    dag = k.dataset.spel; plan = Array(8).fill(0); pogingen = 0; best = undefined;
+    dag = k.dataset.spel; plan = Array(8).fill(0); best = undefined;
     document.querySelectorAll('[data-spel]').forEach(x => x.setAttribute('aria-pressed', x === k)); toon();
   }));
-  $('spel-wis').addEventListener('click', () => { plan = Array(8).fill(0); pogingen = 0; toon(); });
+  $('spel-wis').addEventListener('click', () => { plan = Array(8).fill(0); toon(); });
   toon();
 })();
