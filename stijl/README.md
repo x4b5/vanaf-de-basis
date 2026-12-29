@@ -59,6 +59,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Kernfusie | neonroze met paarse inkt | Tilt Neon | Neonbuizen: dikke glazen lijnen met een witte kern. Roze is plasma, blauw is magneet, groen is de wand, oranje is warmte |
 | Multiple sclerose | orchidee met aubergine | DM Serif Text | Anatomische les: bleke huid en kleren, elk onderdeel van het zenuwstelsel één volle kleur, rood is altijd een ontsteking |
 | Software engineering | fluorgeel met grafiet | JetBrains Mono | Veiligheidshesje: dikke donkere omtrek en vlakke signaalkleuren. Groen is aantoonbaar goed, rood is fout, paars is van de agent |
+| Muziekproductie | metergroen met nachtblauw | Unbounded | Golfvormen en lampjes: elk spoor één vaste kleur, op lichte panelen als van een mengtafel. Groen, geel en rood is altijd niveau |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

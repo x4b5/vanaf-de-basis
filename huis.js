@@ -24,6 +24,7 @@
     { id: 'filosofie', aan: 'huis', bij: [296, 556], naar: [312, 414], kort: 'Filosofie', naam: 'De spiegel boven de bank', vraag: 'Is daar iemand?', onderwerp: 'AI en filosofie', url: 'filosofie/' },
     { id: 'multiple-sclerose', aan: 'huis', bij: [222, 380], naar: [218, 307], klein: [230, 388], kort: 'MS', naam: 'Het snoer met de kale plek', vraag: 'Wat merk je als de isolatie van een zenuw stukgaat?', onderwerp: 'multiple sclerose', url: 'multiple-sclerose/' },
     { id: 'software-engineering', aan: 'schuur', bij: [66, 556], naar: [104, 474], kort: 'Software', naam: 'Het veiligheidshesje in de schuur', vraag: 'Hoe weet je dat code klopt, wie haar ook schreef?', onderwerp: 'software engineering', url: 'software-engineering/' },
+    { id: 'muziekproductie', aan: 'huis', bij: [-34, 290], klein: [6, 290], naar: [66, 303], links: true, kort: 'Muziek', naam: 'De luidspreker op het bureau', vraag: 'Wat gebeurt er tussen de opname en het nummer dat je hoort?', onderwerp: 'muziekproductie', url: 'muziekproductie/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -63,6 +64,8 @@
     s += poten([72, 330, 20], [212, 330, 20]) + vak(60, 325, 166, 8, HOUT, 1.6, 2, STIL);
     s += pad('M34 292q0 -6 6 -6t6 6v28h24q5 0 5 5t-5 5H40q-6 0 -6 -6Z', '#c5d8ea', 1.6, STIL) + pad('M54 331v14M42 351l12 -6l12 6', 'none', 3, STIL);
 
+    // op het bureau, naast de computer: een luidspreker
+    s += ding('muziekproductie', vak(62, 278, 32, 47, K, 3, 4, T) + rond(78, 290, 5, '#ffcf33', 2.4, T) + rond(78, 309, 10, WIT, 3, T) + rond(78, 309, 4, A, 0));
     // aan de wand: een verlengsnoer met een plek waar de isolatie weg is
     s += ding('multiple-sclerose', pad('M218 264v8', 'none', 4, T) + rond(218, 290, 17, 'none', 11, T) + rond(218, 290, 17, 'none', 6, K) + pad('M207 303A17 17 0 0 0 229 303', 'none', 11, T) + pad('M208 303.6A17 17 0 0 0 228 303.6', 'none', 5, '#cfe6ff') + rond(218, 307, 4.5, '#e3264a', 2, T) + pad('M235 292q8 8 6 18', 'none', 8, T) + pad('M235 292q8 8 6 18', 'none', 4, K) + vak(234, 308, 14, 10, K, 2.4, 3, T) + pad('M238 318v5M244 318v5', 'none', 3, T));
     // slaapkamer: de lamp en het raam

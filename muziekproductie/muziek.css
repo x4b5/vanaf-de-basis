@@ -1,0 +1,88 @@
+/* Muziekproductie: één nummer dat van ruwe opname tot master gaat, met onderaan een speler die altijd in beeld blijft.
+   Tekenstijl: golfvormen en lampjes. Elk spoor heeft één vaste kleur (SPOREN in klank.js), groen-geel-rood is altijd niveau. Kleuren en letter komen uit ../stijl/helder.css. */
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; hyphens: manual; }
+body { padding-bottom: 92px; }
+.kop h1 { font-size: clamp(2.05rem, 6.2vw, 4.9rem); line-height: 1.02; margin: 30px 0 18px; }
+.kop .lede { max-width: 40rem; } .kop .lede + .lede { margin-top: 12px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
+.vast { --inkt: var(--ti); --zacht: #55537a; --papier: #fff; --lijn: #c9cadd; color: var(--ti); }
+.kopspeler { margin-top: 28px; padding: 14px; border-radius: 14px; background: #fff; } .kopspeler canvas { height: 270px; border-radius: 6px; }
+.kopspeler .rij { margin-top: 12px; } #kop-tekst { margin-top: 10px; min-height: 3.2em; font-weight: 600; }
+
+main > section { display: block; margin-top: 96px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 46rem; margin-top: 18px; } main > section > h2 { font-size: clamp(1.6rem, 3.5vw, 2.7rem); line-height: 1.12; max-width: 24ch; margin: 0; }
+main > section > h2 + * { margin-top: 20px; } main > section > h3 { margin-top: 56px; font-size: 1.25rem; line-height: 1.3; } main > section > .proef, main > section > .tafel, main > section > .diep, main > section > .met-foto { max-width: none; }
+canvas { display: block; width: 100%; } svg text { fill: var(--ti); }
+button { border: 2px solid var(--inkt); border-radius: 8px; } button[aria-pressed=true] { background: var(--ti); color: #fff; border-color: var(--ti); }
+.vast button { background: #fff; } .vast button:hover { background: #e9e8f5; } .vast button[aria-pressed=true] { background: var(--ti); }
+button.hoor { background: var(--fel); color: var(--ti); border-color: var(--ti); padding-inline: 20px; } button.hoor:hover { background: #ffe189; } button.hoor.klinkt { background: var(--ti); color: #fff; } button:disabled { opacity: .5; cursor: default; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; }
+.proef { padding: clamp(14px, 2.4vw, 26px); border-radius: 14px; background: #e4e6f6; } .proef > * + *, .proef .kant > * + * { margin-top: 14px; }
+.proef.breed2 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px 32px; align-items: start; } .proef.breed2 > * { margin-top: 0; }
+.uitkomst { font-weight: 600; min-height: 3.2em; } output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+label.vink { justify-content: flex-start; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; } input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--ti); }
+input[type=range]:not(.fader) { background: linear-gradient(#fff, #fff) center / 100% 8px no-repeat; }
+.diep input[type=range]:not(.fader) { background: linear-gradient(#c9cadd, #c9cadd) center / 100% 8px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 20px; height: 32px; border: 2.5px solid var(--ti); border-radius: 5px; background: linear-gradient(90deg, var(--fel) 38%, var(--ti) 38% 62%, var(--fel) 62%); box-shadow: none; }
+input[type=range]::-moz-range-thumb { width: 16px; height: 27px; border: 2.5px solid var(--ti); border-radius: 5px; background: linear-gradient(90deg, var(--fel) 38%, var(--ti) 38% 62%, var(--fel) 62%); box-shadow: none; }
+
+#p-mic { border-radius: 10px; } .golfje { animation: none; } .klinkt .golfje { animation: puls .9s ease-in-out infinite; } @keyframes puls { 50% { stroke-width: 8; } }
+#p-niveau { height: 170px; background: #fff; border-radius: 6px; } #p-eigen { height: 90px; background: #fff; border-radius: 6px; }
+.vast .cijferlijst button, .vast .cijferlijst button:hover, .vast .cijferlijst button[aria-pressed=true] { background: none; color: var(--ti); } .vast .cijferlijst [aria-pressed=true] { text-decoration-color: var(--ti); }
+.takes { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; } .kopje { font-weight: 600; font-size: .9375rem; }
+.takes button { padding: 0; height: 68px; overflow: hidden; border-width: 2px; border-color: #b9bbd3; } .takes button canvas { height: 64px; } .takes button[aria-pressed=true] { background: #fff; border-color: var(--ti); border-width: 3px; } .takes button.klinkt { outline: 4px solid var(--fel); outline-offset: 0; }
+#p-toon { height: 300px; border-radius: 6px; } #p-maat { background: #fff; border-radius: 6px; }
+
+/* de mengtafel */
+.tafel { padding: clamp(12px, 2vw, 24px); border-radius: 14px; background: #c9cde8; } .tafel > * + * { margin-top: 14px; }
+.tafel .boven { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; } #p-mix { height: 340px; background: #fff; border-radius: 8px; touch-action: pan-y; } .boven .bij { margin-top: 8px; }
+.stroken { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .stroken[data-n="6"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.strook { padding: 8px 6px 8px; border-radius: 6px; background: #f6f6fc; border-top: 9px solid var(--s); text-align: center; min-width: 0; } .strook .naam { font-weight: 600; white-space: nowrap; overflow: hidden; } .strook .stand { font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.baan { display: flex; justify-content: center; gap: 4px; height: 206px; margin: 6px 0; } .baan canvas { width: 13px; height: 206px; }
+.fader { appearance: none; -webkit-appearance: none; writing-mode: vertical-lr; direction: rtl; width: 44px !important; height: 206px !important; background: linear-gradient(#1c1a3a, #1c1a3a) center / 5px 100% no-repeat !important; touch-action: none; }
+input.fader::-webkit-slider-thumb { width: 40px; height: 24px; background: linear-gradient(var(--s) 38%, var(--ti) 38% 62%, var(--s) 62%); } input.fader::-moz-range-thumb { width: 35px; height: 19px; background: linear-gradient(var(--s) 38%, var(--ti) 38% 62%, var(--s) 62%); }
+.klein { min-height: 36px; padding: 3px 4px; font-size: .9375rem; border-width: 1.5px; border-radius: 5px; width: 100%; } .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.verslag { padding: 14px 18px; border-radius: 8px; background: #fff; } .verslag h3 { font-size: 1rem; letter-spacing: -.02em; } .verslag ul { margin: 8px 0 0; }
+
+#p-master { height: 240px; background: #fff; border-radius: 8px; } .meters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .meters div { padding: 12px 14px; border-radius: 8px; background: #fff; } .meters b { display: block; font: 700 clamp(1.3rem, 3.6vw, 2rem)/1.1 var(--titel); letter-spacing: -.04em; white-space: nowrap; } .meters span { font-size: .9375rem; line-height: 1.35; display: block; margin-top: 6px; }
+
+/* het clipraster */
+.raster { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, .9fr); gap: 4px; } .raster .kopje { padding: 6px 8px; border-top: 7px solid var(--s, #8f94b8); background: #f6f6fc; white-space: nowrap; overflow: hidden; }
+.raster button { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 5px 9px; border: 2px solid transparent; border-radius: 4px; font-size: .9375rem; line-height: 1.2; text-align: left; } .raster .clip[data-n], .raster .clip[data-n][aria-pressed=true] { background: var(--v, var(--s)); color: var(--ti); font-weight: 600; } .raster .clip:hover { filter: brightness(1.08); } .clip[data-n=bas] { --v: #8bb0ff; } .clip[data-n=toetsen] { --v: #c5a5f7; } .clip[data-n=zang] { --v: #ff9dbd; }
+.raster .clip i { flex: none; border: 7px solid transparent; border-left: 11px solid var(--ti); border-right: 0; } .raster .leeg { background: #dfe1ef; } .raster .leeg i { width: 10px; height: 10px; background: #8f94b8; } .raster .scene { background: var(--ti); color: #fff; font-weight: 600; } .raster .kopje.scene { background: #f6f6fc; color: var(--ti); } .raster .scene:hover { background: #3a3768; }
+.raster .clip.aan { border-color: var(--ti); box-shadow: inset 0 0 0 3px #fff; } .raster .clip.aan i { border-left-color: #0b7a2e; } .raster .clip.wacht i { animation: knipper .3s steps(2) infinite; } @keyframes knipper { 50% { opacity: 0; } }
+#p-tijdlijn { height: 206px; background: #fff; border-radius: 6px; }
+
+main > section > .met-foto:not(:nth-child(2)) { margin-top: 56px; } .met-foto + .diep { margin-top: 40px !important; }
+.met-foto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 44px; align-items: start; } .met-foto > * + * { margin-top: 0; } .tekst > * + * { margin-top: 14px; } .foto img { border-radius: 12px; max-height: 440px; object-fit: cover; }
+.stappen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0; list-style: none; max-width: none !important; } .stappen li { padding: 16px; border-radius: 10px; background: var(--papier-diep); } .stappen b { display: block; font: 700 1.125rem/1.2 var(--titel); letter-spacing: -.03em; margin-bottom: 8px; } .stappen a { text-decoration-thickness: 2px; }
+.tabelvak { overflow-x: auto; } .tabelvak table { width: 100%; border-collapse: collapse; } .tabelvak caption { text-align: left; font-weight: 600; padding-bottom: 8px; } .tabelvak th, .tabelvak td { padding: 10px 14px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lijn); }
+
+/* de verdieping: altijd donkere tekst op een licht vlak, want de tekeningen zijn dat ook */
+details.diep { --inkt: var(--ti); --zacht: #55537a; --papier: #fff; --papier-diep: #eceefa; --lijn: #c9cadd; border: 0; padding: 0; margin-top: 12px !important; border-radius: 12px; background: #dff7e2; color: var(--ti); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 10px 16px; font-weight: 600; line-height: 1.35; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--ti); color: #fff; font: 600 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 18px 22px; } .diep-in > * + * { margin-top: 14px; } .diep-in > p, .diep-in > ul, .diep-in > ol { max-width: 46rem; } .diep a { color: var(--al); } .diep canvas { height: 210px; border-radius: 6px; background: #fff; } .diep .uitkomst { min-height: 0; } .diep button { background: #fff; } .diep button[aria-pressed=true] { background: var(--ti); } .diep button.hoor { background: var(--fel); } .diep button.hoor.klinkt { background: var(--ti); }
+.diep .foto { max-width: 400px; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; } .formule { padding: 14px 18px; border-radius: 8px; background: #fff; overflow-x: auto; } .formule math { display: block; font-size: 1.22rem; margin: 2px 0 10px; } .formule > p { font-size: .9375rem; line-height: 1.5; }
+.literatuur { padding-left: 1.4em; display: grid; gap: 10px; }
+
+/* de speler onderaan */
+.balk { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px max(var(--rand), calc((100vw - 1240px) / 2 + var(--rand))) calc(10px + env(safe-area-inset-bottom)); background: #1c1a3a; color: #fff; }
+.balk button { background: none; color: #fff; border-color: transparent; } .balk button:hover { background: #3a3768; } .balk #standen button[aria-pressed=true] { background: #7fe58a; color: #1c1a3a; border-color: #7fe58a; } .balk #speel { min-width: 84px; background: #ffcf33; color: #1c1a3a; } .balk .rij { gap: 2px; flex-wrap: nowrap; } #versie { font-size: .9375rem; white-space: nowrap; }
+#voortgang { position: absolute; inset: 0 0 auto; height: 4px; background: #7fe58a; transform: scaleX(0); transform-origin: left; } .balk :focus-visible { outline-color: #ffcf33; }
+footer { max-width: 46rem; }
+
+@media (max-width: 860px) { .proef.breed2, .tafel .boven, .met-foto { grid-template-columns: minmax(0, 1fr); } .stappen { grid-template-columns: 1fr 1fr; } #p-mix { height: 300px; } }
+@media (max-width: 700px) {
+  main > section { margin-top: 72px; } .proef, .tafel, .kopspeler { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 16px var(--rand); } .kopspeler canvas { height: 230px; }
+  .balk { grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; padding-top: 9px; } #versie { display: none; } .balk .rij { justify-content: space-between; } .balk .rij button { padding: 6px 5px; font-size: .9375rem; letter-spacing: -.01em; } .balk #speel { min-width: 66px; padding-inline: 8px; }
+  .kopspeler .rij { display: grid; grid-template-columns: 1fr 1fr; } .uitkomst { min-height: 4.8em; } .diep-in { padding-inline: 14px; } .formule { padding-inline: 12px; } .formule math { font-size: 1rem; }
+  .strook { padding-inline: 2px; } .strook .naam, .strook .stand { font-size: .875rem; letter-spacing: -.02em; } .stroken { gap: 4px; } .baan canvas { width: 9px; } .baan { gap: 0; } .duo { grid-template-columns: 1fr; } .klein { font-size: .875rem; }
+  .tabelvak { font-size: .9375rem; } .tabelvak th, .tabelvak td { padding-right: 9px; } .raster .clip.scene, .raster button.scene { letter-spacing: -.05em; font-size: .8125rem; padding-inline: 3px; }
+  .takes { gap: 4px; } .takes .kopje { font-size: .875rem; } .meters { gap: 6px; } .meters div { padding: 10px; } .meters span { font-size: .875rem; hyphens: auto; }
+  .raster { gap: 3px; } .raster .clip span { font-size: .8125rem; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; } .raster .clip i { display: none; } .raster .clip { justify-content: center; text-align: center; padding: 4px 2px; min-height: 56px; } .raster .clip.wacht { animation: knipper .3s steps(2) infinite; } .raster .leeg { justify-content: center; } .raster .kopje, .raster .scene { padding-inline: 4px; font-size: .8125rem; letter-spacing: -.02em; }
+}
+@media (max-width: 460px) { .stappen { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .klinkt .golfje, .raster .clip.wacht i, .raster .clip.wacht { animation: none; } .raster .clip.wacht { outline: 3px dashed var(--ti); } }

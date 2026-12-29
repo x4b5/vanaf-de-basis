@@ -21,6 +21,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Kernfusie: je klimt langs een thermometer naar 150 miljoen graden en weer terug, staat in deze repo in `kernfusie/`
 - Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
+- Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, en speelt met clips zoals in Ableton Live, staat in deze repo in `muziekproductie/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -133,6 +134,11 @@ In `quantumcomputer/` heeft elk onderwerp zijn eigen rekenmodel: `qubit.js` (de 
 `shor.js` en `ruis.js` (foutcorrectie, en de schattingen voor RSA). `binnenkant.js` tekent de opengewerkte machine. Oranje is overal een golf omhoog, paars een golf
 omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de meetlat (`LAT` in `ruis.js`) en de tekst onder "Hoe ver is het kraken van RSA?" aan. De foto's in
 `quantumcomputer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `muziekproductie/` zit geen enkel geluidsbestand. `klank.js` berekent de vijf sporen, de bewerkingen (filters, compressor, limiter, tijd rekken) en de meters, zonder browser, dus ook in Node na te rekenen.
+`band.js` is de speler: ruw, geëdit, gemixt en gemasterd, met de voorbeeldinstellingen in `VOORBEELD`. `opnemen.js`, `editen.js`, `mixen.js`, `masteren.js` en `ableton.js` horen elk bij hun deel van de pagina,
+`balk.js` bij de speler onderaan en `diep.js` bij de verdieping. De drie takes en hun fouten staan in `TAKES` in `klank.js`. Snel verouderen de versies en prijzen van Ableton Live (Live 13 was in december 2026 in bèta),
+de streefwaarden van de streamingdiensten, de gratis programma's en de cijfers over AI-muziek. De foto's in `muziekproductie/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
 testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.
