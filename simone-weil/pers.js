@@ -1,5 +1,5 @@
 /* Denken in de maat van een machine: elke tel een stuk persen terwijl er woord voor woord een verhaaltje langskomt.
-   Het tempo is van ons en komt niet uit haar dagboek. */
+   Het tempo is van ons: sneller dan bij Renault, en veel korter. */
 (function () {
   'use strict';
   const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, lijn, pad, vak, zet, $ } = T;
@@ -25,6 +25,6 @@
   $('pers-lees').addEventListener('click', () => { stop(); staat = 'rust'; geperst = false; $('druk').disabled = true; $('pers-vraag').hidden = true; $('woord').textContent = ''; $('pers-tekst').textContent = VERHAAL; teken(); });
   $('pers-antwoord').addEventListener('click', e => {
     const k = e.target.closest('button'); if (!k) return; const juist = k.dataset.a === '1', n = goed + mis, half = mis > n / 4; $('pers-vraag').hidden = true;
-    $('pers-tekst').textContent = `${goed} van de ${n} stukken geperst. ` + (juist ? (half ? 'Het verhaal klopt, en de stukken liepen weg. Je hebt gekozen voor denken. Een stukloon had je dat betaald gezet.' : 'En het verhaal klopt ook. Dat lukt een halve minuut. Een werkdag telde duizenden stukken, en daarbij keek een chef mee.') : 'Het antwoord was: omdat niemand hem heeft gezegd dat hij weg mag. ' + (half ? 'Handen en hoofd zaten elkaar in de weg.' : 'De handen hielden het bij en het verhaal glipte weg. Dat is precies de ruil die Weil beschrijft.'));
+    $('pers-tekst').textContent = `${goed} van de ${n} stukken geperst. ` + (juist ? (half ? 'Het verhaal klopt, en de stukken liepen weg. Je hebt gekozen voor denken. Een stukloon had je dat betaald gezet.' : 'En het verhaal klopt ook. Dat lukt een halve minuut. Een werkdag telde duizenden stukken, en er werd bijgehouden hoeveel.') : 'Het antwoord was: omdat niemand hem heeft gezegd dat hij weg mag. ' + (half ? 'Handen en hoofd zaten elkaar in de weg.' : 'De handen hielden het bij en het verhaal glipte weg. Dat is precies de ruil die Weil beschrijft.'));
   });
 })();
