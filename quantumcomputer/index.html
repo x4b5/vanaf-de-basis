@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&family=STIX+Two+Math&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="quantumcomputer.css?v=3">
 </head>
 <body>
@@ -26,7 +26,7 @@
         <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De wiskunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
       </div>
       <div class="proef" role="group" aria-label="Eén qubit op een bol">
-        <div class="licht"><svg id="bol" role="img" aria-label="Een bol met de toestand van de qubit als pijl. Boven ligt 0, onder ligt 1. Sleep om de bol te draaien."></svg>
+        <p class="kijkwijzer">De pijl is de stand van de qubit. Wijst hij omhoog, dan meet je zeker een 0, omlaag zeker een 1. Ertussenin is het kans. De knoppen draaien de pijl.</p><div class="licht"><svg id="bol" role="img" aria-label="Een bol met de toestand van de qubit als pijl. Boven ligt 0, onder ligt 1. Sleep om de bol te draaien."></svg>
         <div class="kans" id="psi-kans" aria-hidden="true"></div><p id="psi-kans-t"></p></div>
         <div class="keus poorten" role="group" aria-label="Bewerkingen"><button type="button" data-poort="H">H</button><button type="button" data-poort="X">X</button><button type="button" data-poort="Z">Z</button><button type="button" id="bol-meet">Meten</button><button type="button" id="bol-nul">Opnieuw</button></div>
         <p class="keten" id="bol-keten"></p>
@@ -51,6 +51,7 @@
 
   <section class="stuk om" id="interferentie">
     <div class="proef" role="group" aria-label="Interferometer">
+      <p class="kijkwijzer">Boven zie je de stappen van links naar rechts. Eronder staan de twee uitkomsten, elk met twee pijlen. Wijzen die dezelfde kant op, dan is de kans groot. Wijzen ze tegen elkaar in, dan vallen ze weg.</p>
       <div class="licht"><svg id="paden" role="img" aria-label="Schakeling van H, fase en H, met per uitkomst twee pijlen die worden opgeteld"></svg></div>
       <p class="legenda paden"><span>pad via 0</span><span>pad via 1</span></p>
       <label for="fi">Fase tussen de twee paden <output id="o-fi" for="fi"></output></label>
@@ -70,9 +71,10 @@
   <section class="stuk" id="golfbak">
     <div class="praat">
       <h3>Hetzelfde in water</h3>
-      <p>Twee bronnen maken golven. Versleep het meetpunt en zoek een plek waar het water stil blijft. Daar valt een top altijd op een dal.</p>
+      <p>Golven in water doen hetzelfde als de paden hierboven. Waar het water stil blijft, valt een top altijd op een dal.</p>
       <p>Uitwijking op het meetpunt: <output id="o-golf"></output></p><p class="uitkomst" id="golf-tekst" aria-live="polite"></p>
       <p>De vergelijking houdt ergens op. Watergolven zie je liggen. De golven van een quantumcomputer niet: daarvan krijg je alleen de meetuitkomst.</p>
+      <p class="kijkwijzer">Twee bronnen maken golven. Oranje is een top, paars een dal, en in de lichte banen blijft het water stil. Versleep het meetpunt en zoek zo’n stille baan.</p>
     </div>
     <div class="tweeluik">
       <div id="watervak"><canvas id="water" aria-hidden="true"></canvas><button type="button" id="meetpunt"></button></div>
@@ -82,6 +84,7 @@
 
   <section class="stuk om" id="toestandsruimte">
     <div class="proef" role="group" aria-label="Omvang van de toestandsruimte">
+      <p class="kijkwijzer">De balk is hoeveel geheugen een gewone computer nodig heeft om de qubits na te rekenen. De strepen zijn een laptop en een supercomputer. Eén qubit erbij verdubbelt het.</p>
       <label for="aantal">Aantal qubits <output id="o-aantal" for="aantal"></output></label>
       <input type="range" id="aantal" min="1" max="60" step="1" value="30">
       <p class="groot-getal"><span id="golven"></span> <small>getallen om de toestand te beschrijven</small></p>
@@ -107,6 +110,7 @@
         <p>Dat hoeft nog niet vreemd te zijn. Stop een paar handschoenen in twee koffers, en wie de linker vindt, weet dat de ander de rechter heeft. Maar bij handschoenen lag het vooraf vast. Bij qubits niet, en dat kun je meten.</p>
       </div>
     </div>
+    <p class="kijkwijzer">De pijlen links en rechts zijn de richtingen waarin je meet. De schaal eronder is de score S. Komt S in het paarse deel, dan kan er vooraf niets vast hebben gelegen.</p>
     <div class="bediening gelijk">
       <div class="licht"><svg id="chsh" role="img" aria-label="Twee meetrichtingen per kant, en de score S op een schaal van min 4 tot 4"></svg></div>
       <div>
@@ -130,6 +134,7 @@
     <h2>Een sleutel zoeken in minder stappen</h2>
     <p>Stel, je zoekt één geheime code en je kunt alleen controleren of een gok klopt. Bij een miljoen mogelijkheden heb je gemiddeld een half miljoen pogingen nodig. Lov Grover vond in 1996 een manier met ongeveer achthonderd. Elke staaf hieronder is een mogelijk antwoord. Hoe langer de staaf, hoe groter de kans dat je het meet.</p>
     <div class="proef" role="group" aria-label="Het algoritme van Grover">
+      <p class="kijkwijzer">Elke staaf is een mogelijk antwoord, de donkere is het goede. Hoe hoger, hoe groter de kans dat je hem meet. Druk om en om op Markeer en Spiegel, en stop op tijd: de lijn eronder daalt daarna weer.</p>
       <div class="keus"><span class="vraag">Zoekruimte</span><button type="button" data-qubits="3" aria-pressed="true">8</button><button type="button" data-qubits="4" aria-pressed="false">16</button><button type="button" data-qubits="5" aria-pressed="false">32</button><button type="button" data-qubits="6" aria-pressed="false">64</button><button type="button" data-qubits="8" aria-pressed="false">256</button></div>
       <div class="licht"><svg id="amplitudes" role="img" aria-label="Staaf per mogelijk antwoord, met het gemiddelde als stippellijn"></svg></div>
       <div class="keus"><button type="button" id="g-orakel">1. Markeer</button><button type="button" id="g-spiegel">2. Spiegel</button><button type="button" id="g-meet">Meten</button><button type="button" id="g-nieuw">Opnieuw</button></div>
@@ -149,6 +154,7 @@
     <p>Veel beveiliging op internet steunt op RSA. Dat werkt omdat twee grote priemgetallen vermenigvuldigen makkelijk is, en het product weer splitsen bijna onmogelijk. Peter Shor vond in 1994 een omweg.</p>
     <p>Neem een klein getal en vermenigvuldig het steeds met zichzelf: 2, 4, 8, 16, 32. Deel elke uitkomst door het getal dat je wilt splitsen, en schrijf alleen de rest op. Die resten gaan zich herhalen. Wie de lengte van de herhaling kent, kan de factoren uitrekenen.</p>
     <div class="proef" role="group" aria-label="Het algoritme van Shor voor kleine getallen">
+      <p class="kijkwijzer">Links staan de resten van de machten, en die herhalen zich. Rechts maakt de quantumcomputer daar pieken van. De afstand tussen de pieken verraadt hoe lang één herhaling is.</p>
       <div class="keus"><span class="vraag">Splits het getal</span><button type="button" data-n="15">15</button><button type="button" data-n="21">21</button><button type="button" data-n="33">33</button><button type="button" data-n="35">35</button><label class="inlijn" for="s-a">met machten van <select id="s-a"></select></label></div>
       <div class="shorduo">
         <div class="licht"><h3>De resten herhalen zich</h3><svg id="s-rij" role="img" aria-label="De resten van de machten, met een patroon dat zich herhaalt"></svg><p class="cijferrij" id="s-reeks"></p></div>
@@ -170,6 +176,7 @@
   <section class="vol" id="ruis">
     <h2>Fouten herstellen zonder te kijken</h2>
     <p>Tot nu toe ging niets mis. In een echte machine mislukt ongeveer 1 op de 1.000 bewerkingen, terwijl het kraken van RSA er miljarden vraagt. Een reservekopie maken kan niet, want een onbekende quantumtoestand is niet te kopiëren. Tussendoor kijken vernietigt hem. Toch is er een oplossing.</p>
+    <p class="kijkwijzer">Elk rondje is een qubit, elk gekleurd vlak een controle van de buren. Klik op een qubit om er een fout op te zetten en kijk welke vlakken aanslaan.</p>
     <div class="stuk plat">
       <div class="proef" role="group" aria-label="De oppervlaktecode">
         <div class="keus"><span class="vraag">Rooster</span><button type="button" data-d="3" aria-pressed="false">3 × 3</button><button type="button" data-d="5" aria-pressed="true">5 × 5</button><button type="button" data-d="7" aria-pressed="false">7 × 7</button></div>
@@ -199,6 +206,7 @@
         <p>Een groter rooster kan meer fouten verdragen, maar heeft ook meer plekken waar het misgaat. Zijn de losse qubits goed genoeg, dan wint het eerste. Zijn ze te slecht, dan maak je het met extra qubits alleen erger. Zoek de foutkans waarbij het omslaat.</p>
         <p>Eind 2024 liet Google als eerste overtuigend zien dat een chip aan de goede kant van die drempel zit. Met elke stap, van 3 naar 5 naar 7, halveerde de fout ongeveer. Dat was een geheugen dat iets onthoudt, nog geen rekenmachine.</p>
         <details class="diep"><summary>De drempelstelling en de schaalwet</summary><div class="diep-in"><p>Onder de drempel daalt de logische fout exponentieel met de afstand:</p><div class="formule"><math display="block"><mrow><msub><mi>p</mi><mi>L</mi></msub><mo>&#x02248;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>03</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>p</mi></mrow><mrow><msub><mi>p</mi><mrow><mtext>dr</mtext></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math><p>Benadering uit Fowler e.a. (2012), met p<sub>dr</sub> ≈ 0,57% per stap.</p></div>
+        <p class="kijkwijzer">Naar rechts maken de qubits meer fouten, naar boven blijven er na herstel meer over. Elke lijn is een groter rooster. Links van de stippellijn helpt een groter rooster, rechts maakt het de zaak erger.</p>
         <div class="licht"><svg id="wet" role="img" aria-label="Logische fout tegen fysieke fout, voor verschillende afstanden. Alle lijnen snijden elkaar bij de drempel."></svg></div>
         <label for="w-p">Fysieke fout per stap <output id="o-w-p" for="w-p"></output></label><input type="range" id="w-p" min="20" max="40" step="1" value="30" class="om">
         <label for="w-d">Afstand van de code <output id="o-w-d" for="w-d"></output></label><input type="range" id="w-d" min="1" max="15" step="1" value="3">
@@ -210,7 +218,8 @@
 
   <section class="vol" id="binnenkant">
     <h2>Een atoom op een chip</h2>
-    <p>De bekendste qubits zijn elektrische schakelingen die zich als een atoom gedragen. Ze heten <b>transmons</b>. Een transmon werkt alleen als hij kouder is dan de ruimte tussen de sterren. Daarom bestaat een quantumcomputer vooral uit koeling en kabels. Kies een onderdeel.</p>
+    <p>De bekendste qubits zijn elektrische schakelingen die zich als een atoom gedragen. Ze heten <b>transmons</b>. Een transmon werkt alleen als hij kouder is dan de ruimte tussen de sterren. Daarom bestaat een quantumcomputer vooral uit koeling en kabels.</p>
+    <p class="kijkwijzer">Kies een onderdeel. Je ziet hem van buiten naar binnen: eerst de besturing, dan de koelkast en ten slotte twee vergrotingen.</p>
     <figure class="plaat"><div class="licht"><svg id="binnen" role="img" aria-label="Opengewerkte quantumcomputer: besturing, pulsgenerator, kabels, koelkast met verdiepingen en onderin een chip. Twee vergrotingen tonen de chip en één transmon."></svg></div></figure>
     <div class="cijferlijst" id="binnen-lijst" role="group" aria-label="Kies een onderdeel"></div>
     <div class="onder">

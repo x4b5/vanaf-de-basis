@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="git.css?v=13">
 </head>
 <body>
@@ -21,6 +21,7 @@
     <p class="lede">Twee auteurs, één bestand en vijf dagen waarin werk verloren kan gaan. Git en GitHub zijn gemaakt om dat te voorkomen. Jij neemt de beslissingen.</p>
     <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt onder het verhaal.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
 
+    <p class="kijkwijzer">In het kaartje lees je wat er gebeurt en kies je wat je doet. Boven op tafel staat je laptop, eronder kijk je in de map met je verslag. Let op wat er in die map verdwijnt of erbij komt.</p>
     <div class="spel" id="spel">
       <figure class="plaat toneel"><svg id="tafel" viewBox="0 0 760 520" role="img" aria-label="Je werktafel. Bovenop staan je laptop, later de kast van GitHub en de laptop van Anna. Onder het tafelblad kijk je in de map met je verslag en je commits. De tekst ernaast vertelt wat er gebeurt."></svg></figure>
       <div class="verhaal">
@@ -82,6 +83,7 @@
     <details class="diep" id="diep-kans"><summary>Kunnen twee versies hetzelfde nummer krijgen?</summary><div class="diep-in">
       <p>Er zijn meer mogelijke bestanden dan nummers, dus in theorie moet het kunnen. De vraag is hoe waarschijnlijk het is. Git kort nummers vaak af, meestal tot zeven cijfers, en dan is de kans snel merkbaar.</p>
       <div class="formule"><math display="block"><mrow><mi>p</mi><mo>≈</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mo>·</mo><msup><mn>16</mn><mi>k</mi></msup></mrow></mfrac></mrow></msup></mrow></math><p>p is de kans dat er ergens een dubbel nummer is, n het aantal objecten en k het aantal cijfers. Het is dezelfde som als de vraag hoeveel mensen je nodig hebt voor twee gelijke verjaardagen: het gaat om het aantal paren, en dat groeit met n².</p></div>
+      <p class="kijkwijzer">Naar rechts worden het meer objecten, naar boven wordt de kans op een dubbel nummer groter. De stip is jouw keuze. Maak het nummer langer en kijk hoe ver de lijn naar rechts schuift.</p>
       <div class="proef">
         <div><label for="kn">Aantal objecten <output id="kn-uit" for="kn"></output></label><input type="range" id="kn" min="1" max="12" step="0.02" value="3.12"></div>
         <div><label for="kk">Lengte van het nummer <output id="kk-uit" for="kk"></output></label><input type="range" id="kk" min="4" max="40" step="1" value="7"></div>
@@ -104,6 +106,7 @@
       <p>Git bewaart geen wijzigingen, dus rood en groen in een voorstel worden achteraf berekend. De opgave: maak van versie A versie B door zo min mogelijk regels weg te halen en toe te voegen. Dat is hetzelfde als de langste reeks regels zoeken die in beide versies in dezelfde volgorde voorkomt.</p>
       <div class="formule"><math display="block"><mrow><mi>D</mi><mo>=</mo><mi>N</mi><mo>+</mo><mi>M</mi><mo>−</mo><mn>2</mn><mi>L</mi></mrow></math><p>N en M zijn de aantallen regels van A en B, L is de lengte van de langste gemeenschappelijke reeks, en D is het aantal regels dat weg moet of erbij komt.</p></div>
       <p>Eugene Myers tekende dit in 1986 als een raster. Een stap naar rechts haalt een regel uit A weg, een stap omlaag voegt een regel uit B toe. Schuin mag alleen waar de regels gelijk zijn, en dat is gratis. De kortste diff is de route van linksboven naar rechtsonder met de meeste schuine stappen.</p>
+      <p class="kijkwijzer">Boven staat de oude versie, links de nieuwe. Een stap naar rechts haalt een regel weg, een stap naar beneden voegt er een toe, en schuin betekent dat de regel gelijk bleef. De dikke lijn is de route met de minste wijzigingen.</p>
       <div class="proef">
         <p>Elke letter staat voor een regel. Dit is het voorbeeld uit het artikel.</p>
         <div class="duo"><div><label for="df-a">Versie A</label><input type="text" id="df-a" maxlength="12" value="abcabba" autocomplete="off" spellcheck="false"></div><div><label for="df-b">Versie B</label><input type="text" id="df-b" maxlength="12" value="cbabac" autocomplete="off" spellcheck="false"></div></div>
@@ -135,6 +138,7 @@
     <details class="diep" id="diep-push"><summary>Waarom GitHub een push weigert</summary><div class="diep-in">
       <p>Een branch is niet meer dan een naam die naar één commit wijst. Een push vraagt GitHub om die naam te verzetten. Dat mag zonder verlies als de oude commit bereikbaar blijft vanaf de nieuwe, door steeds de voorgangers te volgen. Dat heet een <b>fast-forward</b>.</p>
       <div class="formule"><math display="block"><mrow><mtext>toegestaan</mtext><mo>⇔</mo><mi>s</mi><mo>∈</mo><mi>R</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><mtext>verlies</mtext><mo>=</mo><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∖</mo><mi>R</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math><p>s is de commit waar de branch op GitHub naar wijst, n de commit die jij stuurt. R(x) zijn alle commits die je vanaf x bereikt, x zelf inbegrepen. De tweede regel zegt welke commits uit beeld raken als je de push afdwingt.</p></div>
+      <p class="kijkwijzer">Elk rondje is een bewaarde versie, en de pijl wijst naar de versie ervoor. Kies waar GitHub staat en wat jij stuurt. Alleen als je via de pijlen bij GitHub uitkomt, wordt het aangenomen.</p>
       <div class="proef">
         <p>GitHub wijst nu naar</p><div class="keus" id="ps-s" role="group" aria-label="Commit op GitHub"></div>
         <p>Jij stuurt</p><div class="keus" id="ps-n" role="group" aria-label="Commit die jij stuurt"></div>

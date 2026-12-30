@@ -140,6 +140,21 @@ De rest volgt daaruit: `--band`, `--inkt`, `--zacht`, `--lijn`, `--papier`, `--p
   `--inkt` of `--papier`, want die draaien om. Nacht is middenblauw, geen zwart.
 - Zet een grote tekening in `<figure class="plaat">` met een `<figcaption>`.
 
+## De kijkwijzer: eerst uitleg, dan de tekening
+
+Boven elke tekening, grafiek, kaart en proef staat een korte uitleg, dus niet eronder: `<p class="kijkwijzer">`, boven de knoppen
+en schuiven die erbij horen. De stijl staat in `helder.css`.
+
+- Een tot vier korte zinnen: wat zie je, hoe lees je het, wat kun je doen of waar let je op.
+- Leg uit wat een lijn, stip, hoogte of kleur betekent. Bij een grafiek: wat staat er naar rechts, wat naar boven.
+- Verklap de uitkomst niet als de lezer die zelf kan ontdekken.
+- Doet de alinea erboven dit al, geef die dan de class in plaats van het nog eens te zeggen.
+- Een `figcaption` onder de tekening is voor bron, maker en kleine lettertjes.
+- Zet hem vlak boven de tekening, in dezelfde kolom. Staat er tekst tussen, dan raakt de uitleg op een telefoon los van het beeld.
+- Zegt de tekst links en rechts, en komen die vakken op een telefoon onder elkaar, gebruik dan `class="kijkwijzer stapelt"`:
+  er komt vanzelf een zin bij. Bij stappen: schrijf "op volgorde" in plaats van "van links naar rechts".
+- Maakt JavaScript de tekening, zet de uitleg dan mee in het sjabloon. Foto's en versiering hebben geen kijkwijzer nodig.
+
 ## Genummerde labels
 
 - `Helder.bordje({ x, y, n, naam, tekst, naar: [x, y], maat, aan, links })` tekent een cijfer met een naam, zo nodig een getal en een

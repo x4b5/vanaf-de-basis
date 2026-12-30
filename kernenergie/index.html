@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="kernenergie.css?v=2">
 </head>
 <body>
@@ -25,6 +25,7 @@
         <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules, meetgegevens en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
       </div>
       <figure>
+        <p class="kijkwijzer">Links in het rondje ligt splijtstof voor een jaar stroom, sterk vergroot. Rechts ligt de hoop kolen die je voor evenveel stroom verbrandt. Verschuif het aantal huishoudens en vergelijk.</p>
         <svg id="berg" class="tekening" viewBox="0 0 660 370" role="img" aria-label="Tabletten splijtstof, uitvergroot, naast een berg kolen met evenveel energie en een mens op dezelfde schaal."></svg>
         <label for="huizen">Stroom voor een jaar, voor <output id="o-huizen" for="huizen"></output></label>
         <input type="range" id="huizen" min="0" max="9" step="1" value="0">
@@ -35,6 +36,7 @@
     <p>Een atoomkern weegt minder dan de losse deeltjes waaruit hij bestaat. Dat verschil is de <b>bindingsenergie</b>. Per kerndeeltje is die het grootst rond ijzer, en kleiner bij zware kernen als uranium. Breekt een zware kern in twee middelgrote, dan komt het verschil vrij.</p>
     <div class="formule"><math display="block"><mrow><mrow><mi>B</mi><mo>=</mo><msub><mi>a</mi><mi>V</mi></msub><mi>A</mi><mo>&#x2212;</mo><msub><mi>a</mi><mi>S</mi></msub><msup><mi>A</mi><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>&#x2212;</mo><msub><mi>a</mi><mi>C</mi></msub><mfrac><mrow><mi>Z</mi><mo stretchy="false">(</mo><mi>Z</mi><mo>&#x2212;</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><msup><mi>A</mi><mrow><mn>1</mn><mo>/</mo><mn>3</mn></mrow></msup></mfrac></mrow></mrow></math><math display="block"><mrow><mrow><mo>&#x2212;</mo><msub><mi>a</mi><mi>A</mi></msub><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>A</mi><mo>&#x2212;</mo><mn>2</mn><mi>Z</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mi>A</mi></mfrac><mo>+</mo><mi>δ</mi></mrow></mrow></math><p>De formule van Bethe en Weizsäcker, op twee regels. A is het aantal kerndeeltjes, Z het aantal protonen. De termen staan voor volume, oppervlak, afstoting tussen protonen, een teveel aan neutronen, en paarvorming. De coëfficiënten zijn aan gemeten kernmassa’s gefit.</p></div>
     <div><label for="deling">Lichtste brokstuk <output id="o-deling" for="deling"></output></label><input type="range" id="deling" min="60" max="117" step="1" value="95"></div>
+    <p class="kijkwijzer">Naar rechts worden de kernen zwaarder, naar boven zitten hun deeltjes vaster aan elkaar. De brokstukken liggen hoger dan uranium. Dat verschil komt vrij als warmte.</p>
     <svg id="binding" class="tekening grafiek" role="img" aria-label="Bindingsenergie per kerndeeltje tegen het aantal kerndeeltjes, met uranium-236 en de twee brokstukken"></svg>
     <p id="binding-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Gemeten komt er per splijting ongeveer 200 MeV vrij, een deel daarvan pas later, als de brokstukken vervallen. Het model zit daar dicht bij. Het voorspelt ook dat een deling in twee gelijke helften het meest oplevert. Toch breekt uranium-235 meestal ongelijk, rond 95 en 140. Dat komt door gesloten schillen in de kern, en die zitten niet in dit druppelmodel.</p>
@@ -50,7 +52,7 @@
 <main class="kolom">
 <section class="halte" id="flits">
   <h2>Een flits</h2>
-  <p class="lede">Een neutron doet er minder dan een duizendste seconde over om van de ene splijting bij de volgende te komen. Hieronder zie je dat sterk vertraagd, in een stukje reactorkern.</p>
+  <p class="kijkwijzer lede">Een neutron doet er minder dan een duizendste seconde over om van de ene splijting bij de volgende te komen. Hieronder zie je dat sterk vertraagd, in een stukje reactorkern. Oranje zijn uraniumkernen, de donkere balken remmen de reactie. Rood is een snel neutron, blauw een langzaam neutron.</p>
   <div class="twee breedlinks">
     <figure>
       <canvas id="kern" role="img" aria-label="Oranje uraniumkernen in staven splijtstof, met water ertussen. Neutronen bewegen rond en splijten kernen. Donkere regelstaven zakken van boven tussen de splijtstof."></canvas>
@@ -77,6 +79,7 @@
     <p>Dat een reactor toch te besturen is, komt door een detail. Ongeveer 0,64% van de neutronen komt niet bij de splijting zelf vrij, maar pas seconden tot een minuut later uit vervallende brokstukken. Zolang ρ kleiner is dan dat deel β, moet elke groei op die <b>nakomende neutronen</b> wachten.</p>
     <div class="formule"><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ρ</mi><mo>&#x2212;</mo><mi>β</mi></mrow><mi>Λ</mi></mfrac><mi>P</mi><mo>+</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub></mrow></mrow></math><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><msub><mi>C</mi><mi>i</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>β</mi><mi>i</mi></msub><mi>Λ</mi></mfrac><mi>P</mi><mo>&#x2212;</mo><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>C</mi><mi>i</mi></msub></mrow></mrow></math><p>De puntkinetische vergelijkingen. P is het vermogen, C<sub>i</sub> de voorraad van zes groepen brokstukken die later een neutron afgeven, λ<sub>i</sub> hun vervalsnelheid.</p></div>
     <div><label for="rho">Reactiviteit <output id="o-rho" for="rho"></output></label><input type="range" id="rho" min="-300" max="700" step="10" value="80"></div>
+    <p class="kijkwijzer">Naar rechts gaat de tijd, naar boven het vermogen. Elke streep omhoog is honderd keer zoveel. Oranje is wat er echt gebeurt, de stippellijn wat er zou gebeuren zonder de trage neutronen.</p>
     <svg id="kinetiek" class="tekening grafiek" role="img" aria-label="Vermogen in de eerste minuut na een stap in reactiviteit, op een logaritmische schaal"></svg><p class="sleutels"><span><i style="background:#e2570a"></i>met nakomende neutronen</span><span><i style="background:#6d7f9c"></i>zonder</span></p>
     <p id="kinetiek-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Het model rekent met zes groepen (Keepin) en Λ = 10⁻⁴ s. Bij 50 pcm hoort een verdubbelingstijd van ongeveer 90 seconden en bij 80 pcm van ongeveer 50, en dat klopt met gepubliceerde waarden. Het laat terugkoppeling door temperatuur weg. Vanaf ρ = β is de reactor <b>promptkritisch</b>: dan groeit het vermogen ook zonder de nakomende neutronen.</p>
@@ -104,6 +107,7 @@
 <section class="halte" id="dag">
   <h2>Een dag</h2>
   <p class="lede">De warmte uit de kern maakt stoom, de stoom drijft een turbine aan. Dat deel verschilt weinig van een gascentrale. Het verschil zit in wat er gebeurt als je hem uitzet.</p>
+  <p class="kijkwijzer">Een kerncentrale, opengewerkt. Rood water is heet, blauw is afgekoeld. Volg de warmte van de splijtstof tot de hoogspanningsmast. Klik op een cijfer voor uitleg.</p>
   <figure class="plaat">
     <svg id="centrale" class="tekening" role="group" aria-label="Een kerncentrale in doorsnede. In de koepel het reactorvat, een pomp en de stoomgenerator. Daarnaast de turbine, de generator, de condensor en een hoogspanningsmast aan het water."></svg>
     <figcaption id="deel-tekst" aria-live="polite"></figcaption>
@@ -137,6 +141,7 @@
     <p>Honderden soorten brokstukken vervallen elk met hun eigen halveringstijd. Opgeteld lijkt dat niet op één e-macht, maar op een langzame machtsfunctie:</p>
     <div class="formule"><math display="block"><mrow><mrow><mfrac><mi>P</mi><msub><mi>P</mi><mn>0</mn></msub></mfrac><mo>=</mo><mn>0,066</mn><mo>[</mo><msup><mi>t</mi><mrow><mo>&#x2212;</mo><mn>0,2</mn></mrow></msup><mo>&#x2212;</mo><msup><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><mrow><mo>&#x2212;</mo><mn>0,2</mn></mrow></msup><mo>]</mo></mrow></mrow></math><p>De benadering van Way en Wigner, hier met de coëfficiënt van Borst en Wheeler. t is de tijd na het stoppen en T de tijd dat de reactor heeft gedraaid, beide in seconden. Geldig van ongeveer 1 seconde tot 12 dagen.</p></div>
     <div><label for="nat">Tijd na de noodstop <output id="o-nat" for="nat"></output></label><input type="range" id="nat" min="0" max="6" step="0.05" value="3.55"></div>
+    <p class="kijkwijzer">Naar rechts is de reactor langer uit, naar boven maakt hij nog meer warmte. Bij allebei is elke stap een veelvoud van de vorige. Verschuif de tijd en kijk hoe lang koelen nodig blijft.</p>
     <svg id="nawarmte" class="tekening grafiek" role="img" aria-label="Nawarmte als deel van het vermogen, tegen de tijd na de noodstop, beide logaritmisch"></svg>
     <p id="nat-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Reken je de warmte om naar water dat aan de kook blijft, dan volgt hoeveel er per uur bij moet: de verdampingswarmte is 2,26 megajoule per kilo. De formule wijkt op sommige momenten tientallen procenten af. Na een uur geeft ze ongeveer 1,1%, terwijl in de hoofdlijn de vaker genoemde 1,5% staat. Voor een vergunning gebruikt men de norm ANS-5.1, die per nuclide optelt.</p>
@@ -145,6 +150,7 @@
     <p>Eén brokstuk verstoort de reactie zelf. <b>Xenon-135</b> neemt langzame neutronen op met een trefoppervlak van 2,6 miljoen barn, tegen ongeveer 600 voor splijting van uranium-235. Het ontstaat vooral uit jodium-135, met uren vertraging.</p>
     <div class="formule"><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><mi>I</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>γ</mi><mi>I</mi></msub><mi>Σ</mi><mi>φ</mi><mo>&#x2212;</mo><msub><mi>λ</mi><mi>I</mi></msub><mi>I</mi></mrow></mrow></math><math display="block"><mrow><mrow><mfrac><mrow><mi>d</mi><mi>X</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>γ</mi><mi>X</mi></msub><mi>Σ</mi><mi>φ</mi><mo>+</mo><msub><mi>λ</mi><mi>I</mi></msub><mi>I</mi><mo>&#x2212;</mo><msub><mi>λ</mi><mi>X</mi></msub><mi>X</mi><mo>&#x2212;</mo><mi>σ</mi><mi>φ</mi><mi>X</mi></mrow></mrow></math><p>I is jodium, X is xenon, φ de neutronenflux, γ de opbrengst per splijting. Alleen de laatste term verdwijnt meteen als de reactor stopt: xenon wordt dan niet meer weggebrand, terwijl het jodium het blijft aanvullen.</p></div>
     <div><label for="xe">Vermogen voor de stop <output id="o-xe" for="xe"></output></label><input type="range" id="xe" min="10" max="100" step="5" value="100"></div>
+    <p class="kijkwijzer">Naar rechts gaan de uren na de noodstop, naar boven staat hoeveel xenon er in de kern zit. Xenon slokt neutronen op. Zolang de lijn hoog is, krijg je de reactor niet meer aan.</p>
     <svg id="xenon" class="tekening grafiek" role="img" aria-label="Hoeveelheid xenon-135 in de eerste drie dagen na een noodstop, vergeleken met het evenwicht op vol vermogen"></svg>
     <p id="xe-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Is de piek hoger dan de regelstaven kunnen compenseren, dan is de reactor een dag of langer niet te starten. In Tsjernobyl zakte het vermogen vóór de proef door tot 30 megawatt en bouwde xenon zich op. Om toch verder te kunnen, werden vrijwel alle regelstaven uit de kern getrokken. Dit model neemt een flux van 3 × 10¹³ per vierkante centimeter per seconde bij vol vermogen en rekent zonder verschillen binnen de kern.</p>
@@ -157,7 +163,8 @@
 
 <section class="halte" id="week-halte">
   <h2>Een week</h2>
-  <p class="lede">Zon en wind leveren samen al ruim 40% van de Nederlandse stroom, maar niet op bestelling. Vergelijk een week waarin het niet waait met een week waarin alles tegelijk levert.</p>
+  <p class="lede">Zon en wind leveren samen al ruim 40% van de Nederlandse stroom, maar niet op bestelling.</p>
+  <p class="kijkwijzer lede">Vergelijk een week waarin het niet waait met een week waarin alles tegelijk levert. De donkere lijn is wat we gebruiken. De kleuren eronder zijn wat er wordt gemaakt, en het gestreepte deel ontbreekt.</p>
   <div class="paneel">
     <div class="keuzes" id="seizoen" role="group" aria-label="Kies een week"><button type="button" data-s="januari" aria-pressed="true">Windstille week in januari</button><button type="button" data-s="juni" aria-pressed="false">Zonnige week in juni</button></div>
     <svg id="week" class="tekening" style="height:330px;margin-top:14px" role="img" aria-label="Het stroomverbruik in een week, met daaronder wat kerncentrales, wind en zon leveren."></svg>
@@ -174,7 +181,7 @@
   </div>
   <p class="bij">De week is een rekenvoorbeeld, geen meting. Zon en wind zijn ongeveer zo groot als wat er nu staat. Een grote centrale telt hier voor 1,5 gigawatt. Borssele leverde in 2025 zo'n 3% van de stroom die Nederland maakte.</p>
   <details class="diep"><summary>Het restant op volgorde: de belastingduurkromme</summary><div class="diep-in">
-    <p>Trek van elk uur de productie van de vraag af en zet de uren op volgorde van hoog naar laag. Dan zie je twee dingen die in de weekgrafiek door elkaar lopen: hoeveel <b>vermogen</b> er klaar moet staan (de hoogte links) en hoeveel <b>energie</b> dat levert (de oppervlakte).</p>
+    <p class="kijkwijzer">Trek van elk uur de productie van de vraag af en zet de uren op volgorde van hoog naar laag. Dan zie je twee dingen die in de weekgrafiek door elkaar lopen: hoeveel <b>vermogen</b> er klaar moet staan (de hoogte links) en hoeveel <b>energie</b> dat levert (de oppervlakte).</p>
     <svg id="duur-kromme" class="tekening grafiek" role="img" aria-label="Restvraag per uur, gesorteerd van hoog naar laag, voor de gekozen week"></svg>
     <p id="kromme-tekst" class="uitkomst" aria-live="polite"></p>
     <p>De grafiek volgt de week en de schuiven hierboven. Meer wind en zon verkleinen vooral de oppervlakte. De piek links zakt nauwelijks, want windstilte treft alle molens in de regio tegelijk. Een centrale verlaagt de hele kromme met zijn volle vermogen, ook op uren dat er al te veel is.</p>
@@ -288,7 +295,8 @@
 
 <section class="halte" id="afval">
   <h2>Honderdduizend jaar</h2>
-  <p class="lede">Het tablet is op en gaat uit de reactor. Verplaats de tijd vooruit, en vergelijk die met evenveel jaren terug.</p>
+  <p class="lede">Het tablet is op en gaat uit de reactor.</p>
+  <p class="kijkwijzer lede stapelt">Verplaats de tijd vooruit, en vergelijk die met evenveel jaren terug. Links ligt het afval, rechts zie je de wereld van net zo lang geleden.</p>
   <figure class="plaat"><svg id="diep" class="tekening" role="img" aria-label="Links het afval, eerst in een gebouw van COVRA en later diep in de klei. Rechts een beeld van net zo lang geleden. De tekst staat eronder."></svg></figure>
   <label for="jaren" style="margin-top:14px">Tijd na gebruik: <output id="o-jaren" for="jaren"></output></label>
   <input type="range" id="jaren" min="0" max="7" step="1" value="0">
@@ -310,6 +318,7 @@
     <div class="formule"><math display="block"><mrow><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>e</mi><mi>i</mi></msub><msub><mi>λ</mi><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></mrow></math><p>Als maat geldt meestal het natuurlijke uranium, met al zijn vervalproducten, dat nodig was om de splijtstof te maken.</p></div>
     <div class="keuzes" id="toxkeus" role="group" aria-label="Wat gaat er de berging in?"><button type="button" data-v="direct" aria-pressed="true">Hele splijtstof</button><button type="button" data-v="glas" aria-pressed="false">Zonder uranium en plutonium</button><button type="button" data-v="splijt" aria-pressed="false">Alleen brokstukken</button></div>
     <div><label for="toxt">Tijd na het begin <output id="o-toxt" for="toxt"></output></label><input type="range" id="toxt" min="0" max="6" step="0.05" value="3"></div>
+    <p class="kijkwijzer">Naar rechts gaat de tijd, naar boven is het afval gevaarlijker. De lijn van het uranium zelf is de maat. Komt het afval daaronder, dan is het niet giftiger meer dan het erts waar het uit kwam.</p>
     <svg id="tox" class="tekening grafiek" role="img" aria-label="Radiotoxiciteit vergeleken met het oorspronkelijke uranium, tegen de tijd, beide logaritmisch"></svg><p class="sleutels"><span><i style="background:#e2570a"></i>totaal</span><span><i style="background:#8a4fe0"></i>plutonium</span><span><i style="background:#c92a1b"></i>americium en curium</span><span><i style="background:#2aa7e8"></i>cesium en strontium</span></p>
     <p id="tox-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Het model volgt zestien nucliden en hun vervalketens, vanaf 15 jaar na gebruik bij 40 megawattdag per kilo. Het komt voor hele splijtstof uit op ruim 130.000 jaar, voor afval na opwerking op enkele duizenden jaren en voor alleen brokstukken op bijna 300 jaar. Gepubliceerde tijden lopen uiteen, omdat de keuze van de maat zwaar telt. Voor hele splijtstof noemen bronnen honderdduizend tot een miljoen jaar, voor afval na opwerking 1.000 tot 10.000 jaar en voor alleen brokstukken enkele honderden jaren. De laatste optie vraagt dat ook americium en curium worden afgescheiden en gespleten. Dat heet <b>transmutatie</b> en bestaat nog niet op industriële schaal.</p>

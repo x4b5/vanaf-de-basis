@@ -13,7 +13,7 @@
   /* negen tijdvakken */
   $('tijdvakken').innerHTML = T.map((t, v) => { const [kop, svg, namen] = window.TIJDPLATEN[t.id]; return `<section class="vak" id="tijd-${t.id}" aria-labelledby="kop-${t.id}">
     <h3 id="kop-${t.id}"><span>${t.van} tot ${t.tot}</span>${t.titel}</h3>
-    <div class="vak-in"><p>${t.intro}</p><figure class="tijdplaat"><figcaption>${kop}</figcaption><svg viewBox="0 0 640 230" role="img" aria-label="${kop}: ${namen.join(', ')}.">${svg}</svg><div class="namen">${namen.map((n, i) => `<span><b>${i + 1}</b>${n}</span>`).join('')}</div></figure></div>
+    <div class="vak-in"><p>${t.intro}</p><figure class="tijdplaat"><figcaption>${kop}</figcaption><div class="namen">${namen.map((n, i) => `<span><b>${i + 1}</b>${n}</span>`).join('')}</div><svg viewBox="0 0 640 230" role="img" aria-label="${kop}: ${namen.join(', ')}.">${svg}</svg></figure></div>
     <div class="jaren" role="group" aria-label="Instrumenten van ${t.van} tot ${t.tot}">${t.stappen.map((s, i) => `<button type="button" data-i="${i}" style="--k:${TECH[s.t][1]}"><b>${s.jaar}</b>${s.naam.replace('harm', '&shy;harm')}</button>`).join('')}</div>
     <div class="tijdvak vast"><div><h4></h4><p class="maker"></p><p class="probleem"><b>Het probleem</b><span></span></p><p class="verhaal"></p><div class="rij"><button type="button" class="hoor">Luister</button><a class="knop" href="#acid" hidden>Naar het hoofdstuk over acid</a><button type="button" class="zet">Zet onder het klavier</button></div><p class="bij"></p></div><figure class="foto"></figure></div>
     ${t.id === 'buizen' ? $('theremin-sjabloon').innerHTML : ''}

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
-    <link rel="stylesheet" href="../stijl/helder.css?v=4" />
+    <link rel="stylesheet" href="../stijl/helder.css?v=18" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
     <link rel="stylesheet" href="diepte.css?v=1" />
@@ -170,7 +170,8 @@
       <section class="lab breed" id="anatomie-nepbericht" data-anatomie="" aria-labelledby="anatomie-kop">
         <p class="lab-soort">Opengewerkt</p>
         <h2 id="anatomie-kop">Anatomie van een nepbericht</h2>
-        <p>Een nepbericht is een machientje met vijf onderdelen. Haal er één weg en het werkt niet meer. Zet onderdelen uit en kijk wat er overblijft.</p>
+        <p>Een nepbericht is een machientje met vijf onderdelen.</p>
+        <p class="kijkwijzer">Haal er één weg en het werkt niet meer. Zet onderdelen uit en kijk wat er overblijft.</p>
         <div class="anatomie">
           <svg
             viewBox="0 0 860 470"
@@ -300,6 +301,7 @@
         </fieldset>
         <p class="antwoord" data-antwoord="" aria-live="polite" aria-atomic="true" hidden=""></p>
       </section>
+      <p class="kijkwijzer">Hier is een nagemaakt bericht. Lees het rustig en tik aan wat je niet vertrouwt.</p>
       <figure class="nepbericht" data-nepbericht="" data-totaal="3">
         <div class="balk">
           <p class="eyebrow">Wat klopt er niet?</p>
@@ -346,6 +348,7 @@
       <details class="meer">
         <summary><span class="pijl" aria-hidden="true">›</span> Wat is phishing precies?</summary>
         <div class="inhoud">
+          <p class="kijkwijzer">Boven klikt iemand op de link, onder typt iemand zelf het adres. Volg beide pijlen tot het einde.</p>
           <figure class="tekening">
             <svg
               viewBox="0 0 640 300"
@@ -411,6 +414,7 @@
         <div class="diep-in">
           <p>Stel dat je negen van de tien nepberichten herkent en bij 2% van de echte berichten ten onrechte schrikt. Is een bericht dat jij verdacht vindt dan bijna zeker nep? Dat hangt af van hoeveel nepberichten je krijgt. De regel van Bayes legt het verband:</p>
           <div class="formule"><math display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>nep</mtext><mo>&#x02223;</mo><mtext>alarm</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em" /><mi>p</mi></mrow><mrow><mi>t</mi><mspace width="0.167em" /><mi>p</mi><mo>&#x0002B;</mo><mi>v</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math><p>p is het deel van je berichten dat nep is, t het deel van de nepberichten dat je herkent en v het deel van de echte berichten waar je ten onrechte bij schrikt.</p></div>
+          <p class="kijkwijzer">Elk hokje is één bericht. Groen is terecht alarm, geel is vals alarm, rood heb je gemist en grijs is een gewoon bericht. Maak nepberichten zeldzamer en vergelijk hoeveel geel er staat tegenover groen.</p>
           <div class="model" data-model="bayes"><p>Duizend berichten</p><div><label for="ba-zeld">Nepberichten <output id="ba-zeld-uit" for="ba-zeld"></output></label><input type="range" id="ba-zeld" min="0" max="8" step="1" value="5" /></div><div><label for="ba-raak">Herkend <output id="ba-raak-uit" for="ba-raak"></output></label><input type="range" id="ba-raak" min="10" max="100" step="5" value="90" /></div><div><label for="ba-vals">Vals alarm bij echte berichten <output id="ba-vals-uit" for="ba-vals"></output></label><input type="range" id="ba-vals" min="0" max="10" step="0.5" value="2" /></div><svg viewBox="0 0 647 258" role="img" aria-label="Raster van duizend berichten. Groen is terecht alarm, rood is gemist, geel is vals alarm, grijs is een gewoon bericht."></svg><p class="antwoord" aria-live="polite"></p></div>
           <p>Groen is terecht alarm, rood is gemist, geel is vals alarm. Bij zeldzame nepberichten overheerst geel. Mensen die steeds voor niets alarm slaan, gaan het signaal negeren. Daarom is “let goed op” een zwak advies, en werkt een vaste handeling beter: open altijd zelf de app. Die regel hoeft het bericht niet te beoordelen en heeft dus geen vals alarm.</p>
           <p>De getallen in het model kies je zelf. Het laat weg dat oplichters hun bericht aanpassen aan wat mensen herkennen.</p>
@@ -494,6 +498,7 @@
         <div class="diep-in">
           <p>Een telefoongesprek kost een oplichter tijd. Cormac Herley, onderzoeker bij Microsoft, schreef op wat hij verdient aan N mensen, van wie een deel d een echt slachtoffer kan worden:</p>
           <div class="formule"><math display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>N</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>d</mi><mspace width="0.167em" /><mi>t</mi><mspace width="0.167em" /><mi>G</mi><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>f</mi><mspace width="0.167em" /><mi>C</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>G is de winst op een slachtoffer, C de kosten van een vergeefs gesprek, t het deel van de slachtoffers dat hij aanspreekt en f het deel van de anderen. Hoe zeldzamer slachtoffers zijn, hoe zwaarder de tweede term.</p></div>
+          <p class="kijkwijzer">Naar rechts spreekt de oplichter meer mensen aan die er niet in trappen, naar boven vindt hij meer slachtoffers. De stip is waar hij het meest verdient. Verander de winst en kijk hoeveel mensen hij dan nog lastigvalt.</p>
           <div class="model" data-model="herley"><p>Zoek het beste punt voor de oplichter</p><div><label for="he-dicht">Mogelijke slachtoffers <output id="he-dicht-uit" for="he-dicht"></output></label><input type="range" id="he-dicht" min="1" max="6" step="0.5" value="3" /></div><div><label for="he-winst">Winst per slachtoffer <output id="he-winst-uit" for="he-winst"></output></label><input type="range" id="he-winst" min="1" max="4" step="0.25" value="2" /></div><svg viewBox="0 0 640 282" role="img" aria-label="Kromme die toont hoeveel slachtoffers een oplichter vindt tegenover hoeveel vergeefse gesprekken hij voert, met het gunstigste punt gemarkeerd."></svg><p class="antwoord" aria-live="polite"></p></div>
           <p>Bij zeldzame slachtoffers moet hij bijna iedereen vroeg laten afhaken. Een ongeloofwaardig verhaal doet dat gratis: wie dan nog antwoordt, is veelbelovend. Het artikel laat zien dat tien keer zo zeldzaam tot duizend keer minder gevonden slachtoffers kan leiden.</p>
           <p>Ook andersom is dit bruikbaar. Alles wat zijn kosten per gesprek verhoogt, zoals mensen die hem aan de praat houden of nummers die snel geblokkeerd worden, maakt groepen slachtoffers onrendabel. AI verlaagt C juist, en daarmee de drempel.</p>
@@ -534,6 +539,7 @@
         <strong>Zo herken je het.</strong> De koper stuurt jou een link “om te betalen”. Of hij vraagt via een Tikkie 1 cent, “als controle”. De link brengt je naar een nagemaakte
         bankpagina. Een echte Tikkie komt altijd van tikkie.me.
       </p>
+      <p class="kijkwijzer">Nog een nagemaakt bericht, nu van een koper. Tik aan wat je niet vertrouwt.</p>
       <figure class="nepbericht" data-nepbericht="" data-totaal="3">
         <div class="balk">
           <p class="eyebrow">Wat klopt er niet?</p>
@@ -620,6 +626,7 @@
             </li>
             <li>Volgens de banken beginnen zeven van de tien oplichtingen op sociale media. Vaak met een nepadvertentie.</li>
           </ul>
+          <p class="kijkwijzer">Elke balk is één jaar. Hoe langer, hoe meer meldingen de Fraudehelpdesk kreeg.</p>
           <figure class="grafiek">
             <ul>
               <li data-kleur="inkt" style="--n: 0">
@@ -663,7 +670,7 @@
       <aside class="kort">
         <p><strong>In het kort:</strong> er zijn veel trucs, maar het patroon is steeds hetzelfde: haast, geheimhouding, of iets wat je normaal nooit doet.</p>
       </aside>
-      <p>Volgens de Fraudehelpdesk is het herkennen van die druk belangrijker dan het kennen van elke truc. Hieronder staan de trucs die je het vaakst tegenkomt.</p>
+      <p class="kijkwijzer">Volgens de Fraudehelpdesk is het herkennen van die druk belangrijker dan het kennen van elke truc. Hieronder staan de trucs die je het vaakst tegenkomt. Drie signalen, van links naar rechts. Zie je er één, ga dan naar de telefoon eronder: ophangen.</p>
       <figure class="tekening">
         <svg
           viewBox="0 0 640 206"
@@ -747,6 +754,7 @@
       <details class="meer">
         <summary><span class="pijl" aria-hidden="true">›</span> Wat is een datalek precies?</summary>
         <div class="inhoud">
+          <p class="kijkwijzer">Links is ingebroken bij de sleutelmaker. Volg de pijlen: één gestolen kopie past op al je deuren.</p>
           <figure class="tekening">
             <svg
               viewBox="0 0 640 240"

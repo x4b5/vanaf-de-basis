@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;700;800&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=5">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="software.css?v=1">
 </head>
 <body>
@@ -61,6 +61,7 @@
       <p>Een processor kan niet lezen. Hij kent ook geen “als” of “bedrag”. Hij kan een paar honderd piepkleine dingen: een getal klaarzetten, optellen, vergelijken, naar een andere plek springen. Elk van die dingen heeft een nummer. Een programma is voor hem een lange rij van zulke nummers: <b>machinetaal</b>.</p>
       <p>Wij schrijven liever <code>if (bedrag &gt;= 50)</code>. Dat is een <b>programmeertaal</b>: tekst voor mensen, met zulke strenge regels dat een ander programma haar kan vertalen. Tussen jouw tekst en de machine zit dus altijd een vertaler. <b>Volg de regel hieronder tot in de processor.</b></p>
     </div>
+    <p class="kijkwijzer">Lees de drie vakken op volgorde: jouw tekst, de vertaling en de processor. Druk eerst op Vertaal en dan op Speel af, en volg welk vakje er verandert.</p>
     <div class="proef" role="group" aria-label="Volg één functie van broncode tot processor">
       <div class="mbalk"><div><label for="m-bedrag">De klant koopt voor <output id="o-m-bedrag" for="m-bedrag"></output></label><input type="range" id="m-bedrag" min="1" max="20" step="1" value="12"></div><div class="keus"><button type="button" class="groot" id="m-stap">Vertaal</button><button type="button" id="m-speel">Speel af</button></div></div>
       <p class="uitkomst hoog" id="m-tekst" aria-live="polite"></p>
@@ -77,6 +78,7 @@
 
     <h3 class="tussenkop" id="compiler-of-interpreter">Vooraf vertalen of tijdens het draaien</h3>
     <p>Hierboven vertaalde een <b>compiler</b> alles vooraf. Het kan ook anders. Een <b>interpreter</b> is een programma dat jouw tekst leest terwijl het draait, en meteen doet wat er staat. Hij is zelf al machinetaal, dus de processor kan hem uitvoeren. <b>Kies een manier en laat bestellingen langskomen.</b></p>
+    <p class="kijkwijzer">Lees op volgorde: jouw tekst, de vertaler en de processor die het uitvoert. Kies een manier van vertalen, reken een paar bestellingen uit en kijk welk blok elke keer opnieuw aan het werk moet.</p>
     <div class="proef" role="group" aria-label="Compiler, interpreter of mengvorm">
       <div class="keus" role="group" aria-label="Kies een manier"><button type="button" data-manier="compiler">Compiler</button><button type="button" data-manier="interpreter">Interpreter</button><button type="button" data-manier="jit">Mengvorm</button></div>
       <p class="beeldspraak" id="manier-beeld"></p>
@@ -120,7 +122,8 @@ L1: RETURN_CONST    495</pre><p>Je herkent de machinetaal van hierboven: ophalen
 
   <section class="vol" id="anatomie">
     <h2>Waar die ene regel woont</h2>
-    <p>Een webwinkel is geen los programma maar een paar machines die met elkaar praten. De regel over verzending staat op één daarvan. <b>Druk op afrekenen</b> en volg de bestelling, of klik op een onderdeel.</p>
+    <p>Een webwinkel is geen los programma maar een paar machines die met elkaar praten. De regel over verzending staat op één daarvan.</p>
+    <p class="kijkwijzer"><b>Druk op afrekenen</b> en volg de bestelling, of klik op een onderdeel.</p>
     <figure class="plaat"><div class="licht"><svg id="winkel" role="group" aria-label="Een opengewerkte webwinkel: telefoon, voordeur, server, database, betaaldienst en logboek"></svg></div></figure>
     <div class="onder winkeluitleg">
       <div><div class="cijferlijst" id="winkel-lijst"></div><p><button type="button" class="groot" id="afrekenen">Afrekenen</button></p></div>
@@ -216,6 +219,7 @@ jobs:
   <section class="vol" id="uitrollen">
     <h2>Uitrollen: laat eerst weinig klanten het merken</h2>
     <p><b>Deployment</b> is de nieuwe versie op de servers zetten. Je kunt haar in één keer aan iedereen geven. Je kunt ook beginnen met een klein deel, en meten of het daar goed gaat. Dat heet een <b>canary</b>, naar de kanarie in de mijn. Hieronder krijgt de winkel 6.000 verzoeken per minuut, en zit er een fout in de nieuwe versie.</p>
+    <p class="kijkwijzer">Elk vakje is een van honderd klanten. Grijs heeft de oude versie, geel de nieuwe, en bij rood gaat het mis. Geef de nieuwe versie eerst aan minder klanten en kijk hoeveel rood er overblijft.</p>
     <div class="proef uitrol" role="group" aria-label="Rol een kapotte versie uit">
       <div>
         <label for="deel">Klanten op de nieuwe versie <output id="o-deel" for="deel"></output></label>
@@ -277,6 +281,7 @@ jobs:
       <p><b>17%</b> van de ontwikkelaars in de enquête van Stack Overflow gebruikte in 2026 geen AI.</p>
       <p><b>+180%</b> meer commits door AI-gereedschap, maar slechts <b>+30%</b> meer uitgebrachte versies. De rest blijft onderweg steken.</p>
     </div>
+    <p class="kijkwijzer">Volg de pijlen. De rode pijl gaat terug: faalt een test, dan begint de agent opnieuw.</p>
     <div class="licht lus"><svg id="lus" role="img" aria-label="De lus van een agent: lezen, plannen, wijzigen, controleren en bij een fout opnieuw"></svg><p id="lus-tekst" aria-live="polite"></p></div>
   </div>
 </section>
@@ -323,7 +328,7 @@ jobs:
 
   <section class="vol" id="ruimte">
     <h2>Hoeveel ruimte geef je?</h2>
-    <p>Niet elke klus verdient evenveel toezicht. Twee vragen beslissen: hoe snel merk je een fout, en hoe erg is hij? <b>Kies een klus.</b></p>
+    <p class="kijkwijzer">Niet elke klus verdient evenveel toezicht. Twee vragen beslissen: hoe snel merk je een fout, en hoe erg is hij? <b>Kies een klus.</b> Naar rechts merk je een fout later, naar boven zijn de gevolgen erger. Hoe roder de plek, hoe meer je zelf meekijkt.</p>
     <div class="proef ruimte" role="group" aria-label="Hoeveel ruimte krijgt de agent per klus">
       <div class="licht"><svg id="veld" role="img" aria-label="Acht klussen op een veld. Naar rechts merk je een fout later, omhoog zijn de gevolgen erger."></svg></div>
       <div><h3 id="klus-naam" aria-live="polite"></h3><p class="stand-klus" id="klus-stand"></p><p id="klus-tekst"></p></div>
@@ -338,6 +343,7 @@ jobs:
   <section class="vol" id="wachtrij">
     <h2>De rij verhuist naar het nakijken</h2>
     <p>Stel dat schrijven niets meer kost. Dan is nakijken het langzaamste stuk, en dat bepaalt het tempo. <b>Voer het aantal wijzigingen op</b> en kijk wat er gebeurt met een team dat vier uur per dag nakijkt.</p>
+    <p class="kijkwijzer">Elk blokje is een wijziging die wacht tot iemand haar nakijkt. Laat er meer per dag bij komen en kijk hoe de rij ineens hard groeit als het team bijna vol zit.</p>
     <div class="proef uitrol" role="group" aria-label="De wachtrij bij het nakijken">
       <div>
         <label for="per-dag">Nieuwe wijzigingen per dag <output id="o-per-dag" for="per-dag"></output></label>

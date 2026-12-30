@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="fotografie.css?v=1">
 </head>
 <body>
@@ -24,7 +24,7 @@
 </header>
 <main>
 <section class="toestel" id="toestel"><h2 class="stil">De camera</h2>
-  <div class="kolom"><div class="camera" id="camera"></div>
+  <div class="kolom"><p class="kijkwijzer stapelt vroeg">Dit is wat je camera ziet. Rechts staan de drie knoppen, onder de foto een meter die op 0 hoort te staan. Draai aan één knop tegelijk en kijk wat er vaag, donker of korrelig wordt.</p><div class="camera" id="camera"></div>
   <p class="bij">Je kunt ook op de foto klikken om scherp te stellen. Het tafereel is getekend, maar de onscherpte, de beweging, de helderheid en de ruis worden berekend voor een camera met een 50 mm lens.</p>
   <p class="geen-gl-tekst">Je browser kan de foto niet zelf berekenen, want WebGL2 staat uit. Je ziet daarom één vast voorbeeld.</p>
   <details class="diep"><summary>Hoe dit beeld wordt berekend, en wat eraan ontbreekt</summary><div class="diep-in">
@@ -44,6 +44,7 @@
     <figure class="foto"><img src="foto/kircher.jpg" width="900" height="514" alt="Oude prent van een vrijstaande donkere kamer met gaatjes, waarin iemand het beeld van buiten op papier bekijkt." loading="lazy"><figcaption>Een draagbare donkere kamer, prent van Athanasius Kircher, 1646. <a href="https://commons.wikimedia.org/wiki/File:1646_Athanasius_Kircher_-_Camera_obscura.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Dit is het beeld achter in de doos. Het staat op zijn kop. Maak het gat kleiner en kijk wat er scherper wordt, en wat het je kost.</p>
     <canvas id="p-gat" class="drie-twee" role="img" aria-label="Het beeld achter in een doos met een gaatje, op zijn kop."></canvas>
     <label for="gat">Breedte van het gat <output id="o-gat" for="gat"></output></label><input type="range" id="gat" min="0" max="100" step="1" value="88">
     <label for="gat-t">Hoelang het open blijft <output id="o-gat-t" for="gat-t"></output></label><input type="range" id="gat-t" min="-9" max="5" step="1" value="-6">
@@ -62,8 +63,10 @@
   <div class="snee-kop"><h2>Een lens mag wel een groot gat hebben</h2>
   <div><p>Een klein gat is scherp maar donker. Een lens lost dat op. Hij vangt een brede bundel licht en buigt alles wat uit één punt komt weer naar één punt toe.</p><p>Daar hangt een prijskaartje aan: dat lukt maar voor één afstand tegelijk. Licht van dichterbij komt achter de sensor samen, licht van verder weg ervoor. Hoe breder de bundel, hoe groter de vlek die overblijft.</p></div></div>
   <div class="keuzes"><div role="group" aria-label="Volg het licht"><span>Volg het licht van</span><button type="button" data-bron="tulpen">de tulpen</button><button type="button" data-bron="fietser">de fietser</button><button type="button" data-bron="gevels">de gevels</button></div></div>
+  <p class="kijkwijzer">Een camera, doorgesneden. Het gele vlak is het licht van één punt buiten. Waar de twee randen elkaar kruisen, is het beeld scherp: valt dat punt precies op de sensor, dan is de foto daar scherp. Klik op een cijfer voor uitleg.</p>
   <figure class="plaat"><svg id="p-snee" viewBox="0 0 1000 470" role="img" aria-label="Doorsnede van een camera: lens, diafragma, sluiter, sensor, processor en zoeker, met de lichtbundel erdoorheen."></svg></figure>
   <div class="cijferlijst" id="snee-lijst"></div><p id="snee-deel" class="deeltekst" aria-live="polite"></p>
+  <p class="kijkwijzer">De gele vlek is één punt licht op de sensor, sterk vergroot naast een haar. Hoe groter de vlek, hoe vager de foto. Verschuif de knoppen en maak hem zo klein mogelijk.</p>
   <div class="snee-onder"><div><label for="snee-n">Diafragma <output id="o-snee-n" for="snee-n"></output></label><input type="range" id="snee-n" min="0" max="7" step="1" value="0"><label for="snee-s">Scherp op <output id="o-snee-s" for="snee-s"></output></label><input type="range" id="snee-s" min="0" max="2" step="1" value="0"></div>
   <div class="vlek"><svg id="p-vlek" viewBox="0 0 300 180" role="img" aria-label="De lichtvlek op de sensor, sterk vergroot, naast een mensenhaar."></svg><p id="snee-tekst" class="uitkomst" aria-live="polite"></p></div></div>
   <div class="snee-foto"><figure class="foto"><img src="foto/lens.jpg" width="1100" height="733" alt="Zes keer dezelfde lens van voren, met een steeds kleiner gat in het midden." loading="lazy"><figcaption>Dezelfde 85 mm lens met een steeds kleiner diafragma. Foto: <a href="https://commons.wikimedia.org/wiki/File:Lenses_with_different_apetures.jpg">KoeppiK</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
@@ -103,6 +106,7 @@
     <p>Zoek de zwevende foto’s op. Op de kaart staan ze als nummer 2 en 3.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elf foto’s vlak na elkaar. Blader erdoorheen en zoek die ene waarop alle vier de benen los zijn.</p>
     <canvas id="p-paard" role="img" aria-label="Eén van elf opeenvolgende foto’s van een galopperend paard."></canvas>
     <p id="paard-tekst" class="uitkomst kort" aria-live="polite"></p>
     <label for="paard">Blader <output id="o-paard" for="paard"></output></label><input type="range" id="paard" min="0" max="10" step="1" value="0">
@@ -112,6 +116,7 @@
   </figure>
   <div class="diepen"><details class="diep"><summary>Hoe een sluiter korter kan dan hij zelf beweegt</summary><div class="diep-in">
 <p>Een mechanische sluiter heeft twee gordijnen. Die hebben zelf ongeveer 1/250 seconde nodig om over de sensor te lopen. Voor kortere tijden vertrekt het tweede gordijn al voordat het eerste klaar is. Dan schuift er een spleet over het beeld.</p>
+<p class="kijkwijzer">Dit is de sensor van voren. De twee gekleurde vlakken zijn de gordijnen, en alleen in de spleet ertussen valt licht. Maak de tijd korter en kijk hoe de spleet smaller wordt.</p>
 <svg id="p-spleet" viewBox="0 0 320 220" role="img" aria-label="Sensor met twee gordijnen en de spleet ertussen."></svg>
 <label for="spl-t">Sluitertijd <output id="o-spl-t" for="spl-t"></output></label><input type="range" id="spl-t" min="5" max="12" step="1" value="10">
 <label for="spl-m">Moment </label><input type="range" id="spl-m" min="0" max="100" step="1" value="45">
@@ -129,6 +134,7 @@
     <p>Met een hogere ISO zeg je tegen de camera: neem genoegen met minder licht en maak de foto daarna helderder. Het toeval wordt dan mee versterkt. De ruis komt dus vooral door te weinig licht, niet door de knop zelf.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Deze foto is opgebouwd uit losse lichtdeeltjes. Laat er meer vallen en kijk wanneer de korrel verdwijnt.</p>
     <canvas id="p-licht" class="pixels" role="img" aria-label="Een uitsnede van het tafereel, opgebouwd uit losse lichtdeeltjes."></canvas>
     <label for="licht">Deeltjes per grijs beeldpunt <output id="o-licht" for="licht"></output></label><input type="range" id="licht" min="0" max="42" step="0.5" value="8">
     <p id="licht-tekst" class="uitkomst hoog" aria-live="polite"></p>
@@ -146,7 +152,8 @@
 
 <section class="ruil" id="ruilen"><div class="kolom">
   <div class="snee-kop"><h2>Elke stap kost ergens een stap</h2>
-  <div><p>Fotografen rekenen in stops. Eén stop is een verdubbeling of een halvering van het licht, bij alle drie de knoppen. Van 1/60 naar 1/125 is een stop minder, van f/4 naar f/2,8 een stop meer.</p><p>Daardoor kun je ruilen. Deze foto krijgt bij elke stand precies evenveel licht. Toch is het steeds een andere foto, en geen daarvan is de juiste.</p></div></div>
+  <div><p>Fotografen rekenen in stops. Eén stop is een verdubbeling of een halvering van het licht, bij alle drie de knoppen. Van 1/60 naar 1/125 is een stop minder, van f/4 naar f/2,8 een stop meer.</p><p>Daardoor kun je ruilen.</p>
+<p class="kijkwijzer">Deze foto krijgt bij elke stand precies evenveel licht. Toch is het steeds een andere foto, en geen daarvan is de juiste. Schuif, en let op twee dingen: hoe vaag de gevels zijn en hoe erg de fietser veegt.</p></div></div>
   <canvas id="p-ruil" class="drie-twee" role="img" aria-label="Hetzelfde tafereel met steeds een ander evenwicht tussen diafragma en sluitertijd."></canvas>
   <svg id="p-balk" role="img" aria-label="Twaalf stops licht, verdeeld over gat en tijd."></svg>
   <label for="ruil">Gat of tijd <output id="o-ruil" for="ruil"></output></label><input type="range" id="ruil" min="0" max="7" step="1" value="0">
@@ -168,6 +175,7 @@
     <p>Om dezelfde reden krijgt een gezicht van dichtbij een grote neus. Voor een portret helpt een stap achteruit meer dan een andere lens.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Boven staat wat de camera ziet, onder hetzelfde plein van bovenaf. Geel is wat er op de foto past. Loop achteruit en houd het kerkje in de gaten.</p>
     <svg id="p-plek" viewBox="0 0 720 480" role="img" aria-label="Een standbeeld op een plein met bomen en een kerkje erachter, gezien door de camera."></svg>
     <label for="plek">Afstand tot het standbeeld <output id="o-plek" for="plek"></output></label><input type="range" id="plek" min="0" max="100" step="1" value="0">
     <div class="lensrij"><button type="button" id="plek-mee" aria-pressed="true">Lens zoomt mee</button><b id="plek-lens"></b></div>
@@ -184,7 +192,7 @@
 
 <section class="kaderstuk" id="kader">
   <div class="snee-kop"><h2>Wat je weglaat, vertelt mee</h2>
-  <p>Sleep het gele kader over de straat. Het is steeds hetzelfde moment, met hetzelfde licht. Wat erbuiten valt, bestaat voor de kijker niet.</p></div>
+  <p class="kijkwijzer stapelt vroeg">Sleep het gele kader over de straat. Het is steeds hetzelfde moment, met hetzelfde licht. Wat erbuiten valt, bestaat voor de kijker niet. Rechts zie je alleen wat er in het kader valt.</p></div>
   <div class="kaders"><figure class="proef"><canvas id="p-kader" tabindex="0" role="img" aria-label="De hele straat met een versleepbaar kader. Gebruik de pijltjestoetsen om het te verplaatsen."></canvas><label for="kader-g">Grootte van het kader <output id="o-kader-g" for="kader-g"></output></label><input type="range" id="kader-g" min="22" max="100" step="1" value="45"></figure>
   <figure class="afdruk"><canvas id="p-uit" role="img" aria-label="De uitgesneden foto."></canvas><figcaption id="kader-tekst" aria-live="polite"></figcaption></figure></div>
 </section>
@@ -197,6 +205,7 @@
     <p>Je telefoon doet hetzelfde in één keer. Daar heeft elk putje een eigen filtertje, in een vast patroon. Twee derde van alle kleur op je foto’s is dus geschat uit de buren. Hoe je oog en je hersenen kleur maken, is weer een ander verhaal.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Zet de rode, groene en blauwe plaat een voor een aan. Elke plaat is een zwart-witfoto door een gekleurd glas. Samen geven ze kleur.</p>
     <canvas id="p-emir" role="img" aria-label="Portret van een zittende man met een tulband en een lange mantel, opgebouwd uit drie platen."></canvas>
     <div class="knoppen"><button type="button" data-plaat="r">Rood</button><button type="button" data-plaat="g">Groen</button><button type="button" data-plaat="b">Blauw</button><button type="button" id="raster" aria-pressed="false">Zoals een sensor het meet</button></div>
     <p id="emir-tekst" class="uitkomst" aria-live="polite"></p>
@@ -218,6 +227,7 @@
     <p>De eerste nachtstand van Google legde 6 tot 13 foto’s op elkaar, in hooguit zes seconden. Links zie je één losse foto, rechts het resultaat.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Links staat één korte foto, rechts het gemiddelde van een hele reeks. Neem er meer en kijk hoe de korrel rechts verdwijnt.</p>
     <canvas id="p-stapel" class="pixels" role="img" aria-label="Links één korte, korrelige foto. Rechts het gemiddelde van meerdere foto’s."></canvas>
     <label for="stapel">Aantal foto’s <output id="o-stapel" for="stapel"></output></label><input type="range" id="stapel" min="1" max="15" step="1" value="1">
     <button type="button" id="uitlijnen" aria-pressed="true">Eerst uitlijnen</button>
@@ -246,6 +256,7 @@
   <p>Er is telkens meer dan één goede instelling. De camera meet of het gelukt is en zegt wat er nog in de weg zit.</p></div>
   <div class="opdrachten" id="opdrachten" role="group" aria-label="Kies een opdracht"></div>
   <p id="op-wat" class="op-wat"></p><p id="op-oordeel" class="oordeel" aria-live="polite"></p>
+  <p class="kijkwijzer">Dezelfde camera als bovenaan, nu met opdrachten. Lees de opdracht en draai aan de knoppen tot de zin erboven zegt dat het goed is.</p>
   <div class="camera" id="camera2"></div>
 </div></section>
 

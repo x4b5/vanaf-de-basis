@@ -12,7 +12,7 @@
     const el = $('vak-' + t.id);
     el.innerHTML = `<h2><span>${t.van}</span>${t.titel}</h2><p>${t.intro}</p>
     <div class="jaren" role="group" aria-label="Momenten, ${t.van}">${t.stappen.map((s, i) => `<button type="button" data-i="${i}"><b class="${s.label ? 'lang' : ''}">${wanneer(s)}</b>${s.naam}</button>`).join('')}</div>
-    <div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p></div><figure class="foto"></figure><div class="hoorvak"><div class="rij"><button type="button" class="hoor">Luister</button><p class="bij"></p></div><div class="w"></div></div></div>
+    <p class="kijkwijzer">${el.dataset.kijkwijzer}</p><div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p></div><figure class="foto"></figure><div class="hoorvak"><div class="rij"><button type="button" class="hoor">Luister</button><p class="bij"></p></div><div class="w"></div></div></div>
     <p class="slot">${t.slot}</p>`;
     const p = el.querySelector('.tijdvak'), q = s => p.querySelector(s), knoppen = [...el.querySelectorAll('.jaren button')]; let nu = 0;
     const uit = new Set(), vak = S.vak(q('.w'), { groove: () => t.stappen[nu].g, naam: () => `${t.stappen[nu].naam}, ${t.stappen[nu].jaar}`, knop: q('.hoor'), uit });

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="soul.css?v=1">
 </head>
 <body>
@@ -19,6 +19,7 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <h1>Soul en funk: van lied naar groove</h1>
     <p class="lede">Soul begon toen iemand een kerklied pakte en er een liefdesliedje van maakte. Tien jaar later haalde James Brown uit dat liedje bijna alles weg: de akkoorden, het refrein, het verhaal. Wat overbleef was een ritme waarin iedereen een stukje speelt. Dat heet funk. Schuif hieronder van het een naar het ander.</p>
+    <p class="kijkwijzer">Elke speler is een draad met een eigen kleur, en de tijd loopt van links naar rechts. Waar de draad dik is, klinkt er iets. Schuif van lied naar groove: eerst doet de stem bijna alles, daarna vullen zes spelers elkaars gaten.</p>
     <div class="vast kopvak">
       <div class="kopstand"><p class="jaar" id="kop-jaar"></p><div><h2 id="kop-naam"></h2><p id="kop-tekst" aria-live="polite"></p></div></div>
       <label class="schuif-kop" for="kop-stand"><span>lied</span><input type="range" id="kop-stand" min="0" max="4" step="1" value="4"><span>groove</span></label>
@@ -34,7 +35,8 @@
 <main class="kolom">
 <section id="overzicht">
   <h2>Ruim honderd momenten, één lap stof</h2>
-  <p>Elke smalle streep hieronder is een moment uit de geschiedenis, met een kort stukje muziek in de stijl van toen. Hoe voller de kleur, hoe drukker die speler het heeft. Links dragen stem en toetsen het bijna alleen. Dan komen drums en bas erbij, en halverwege de jaren zestig krijgt ineens de gitaar het druk. Dat is het moment waarop soul funk wordt.</p>
+  <p>Elke smalle streep hieronder is een moment uit de geschiedenis, met een kort stukje muziek in de stijl van toen.</p>
+  <p class="kijkwijzer">Hoe voller de kleur, hoe drukker die speler het heeft. Links dragen stem en toetsen het bijna alleen. Dan komen drums en bas erbij, en halverwege de jaren zestig krijgt ineens de gitaar het druk. Dat is het moment waarop soul funk wordt. Klik op een streep om dat moment te horen.</p>
   <figure class="proef vast">
     <div class="rij"><button type="button" class="hoor" id="hoor-alles">Hoor de hele geschiedenis</button></div>
     <canvas id="p-lap" tabindex="0" role="application" aria-label="Alle momenten van deze pagina als strepen naast elkaar, met de zes spelers onder elkaar. Pijltjes links en rechts kiezen een moment, enter laat het horen. Dezelfde momenten staan als knoppen in de tijdvakken."></canvas>
@@ -45,13 +47,14 @@
   <div class="rij" role="group" aria-label="Meteen naar een proef"><span class="kopje">Meteen zelf doen:</span><a href="#kerk">roep en antwoord</a><a href="#stad">zes steden</a><a href="#tel-een">zoek tel één</a><a href="#weven">zelf weven</a><a href="#wah">wah-wah</a><a href="#slap">slappen</a><a href="#recht">van wie is een groove?</a></div>
 </section>
 
-<section id="vak-wortels"></section>
-<section id="vak-doorbraak"></section>
+<section id="vak-wortels" data-kijkwijzer="Kies een moment. Elke draad is een speler, waar hij dik is klinkt er iets. Een stippelrondje betekent dat die speler niet meedoet. Hier dragen stem en handen bijna alles."></section>
+<section id="vak-doorbraak" data-kijkwijzer="Kies een moment en lees de draden van links naar rechts. Klik op een speler om hem stil te zetten en te horen wat hij toevoegde."></section>
 
 <section id="kerk" class="vervolg">
   <h2>Zelf doen: iemand roept, iemand antwoordt</h2>
   <p>Een solozanger heeft een probleem: hoe krijg je een zaal vol mensen mee die het lied niet kennen? De kerk had een oplossing. Je zingt een korte zin, en de groep zegt iets terug. Kies een roep, kies een antwoord, en zweep het daarna op.</p>
   <figure class="proef vast">
+    <p class="kijkwijzer">Kies een roep en een antwoord. De roep is de roze draad van de stem, daarna komt het antwoord van de groep. Schuif het opzwepen omhoog en er komen meer spelers bij.</p>
     <div class="twee"><div><p class="kopje">De roep</p><div class="rij" id="roep" role="group" aria-label="De roep"></div></div><div><p class="kopje">Het antwoord</p><div class="rij" id="antwoord" role="group" aria-label="Het antwoord"></div></div></div>
     <div><label for="drive">Opzwepen <output id="o-drive" for="drive"></output></label><input type="range" id="drive" min="0" max="3" step="1" value="1"></div>
     <div class="rij"><button type="button" class="hoor" id="roep-hoor">Luister</button></div>
@@ -64,6 +67,7 @@
   </div>
   <h3>Eén lettergreep, veel tonen</h3>
   <p>De kerk leverde nog iets: de zanger mag een lettergreep uitrekken over een hele rij tonen. Dat heet een melisma. Het werkt als een omweg naar huis. Je komt op dezelfde plek uit, maar onderweg heb je iets meegemaakt.</p>
+  <p class="kijkwijzer">De roze lijn is de toonhoogte van de stem, elke stip een toon. Alles samen is één lettergreep. Schuif naar meer tonen en luister wanneer je de weg kwijtraakt.</p>
   <figure class="proef vast">
     <div><label for="mel">Hoeveel tonen op één ‘aa’ <output id="o-mel" for="mel"></output></label><input type="range" id="mel" min="1" max="14" step="1" value="6"></div>
     <div class="rij"><button type="button" class="hoor" id="mel-hoor">Luister</button></div>
@@ -81,11 +85,12 @@
   </div></details>
 </section>
 
-<section id="vak-steden"></section>
+<section id="vak-steden" data-kijkwijzer="Kies een moment en lees de draden van links naar rechts. Let op hoe verschillend dezelfde zes spelers per stad worden ingezet."></section>
 
 <section id="stad" class="vervolg">
   <h2>Zelf doen: één liedje, zes steden</h2>
-  <p>Er was geen internet en geen vaste geluidsbibliotheek. Elke stad had een paar studio’s, met een vaste band die elke dag samen speelde. Daardoor kreeg een plaats een eigen klank, zoals een streek een eigen brood heeft. Hier zingt telkens dezelfde stem dezelfde melodie over dezelfde vier akkoorden. Alleen de band verandert.</p>
+  <p>Er was geen internet en geen vaste geluidsbibliotheek. Elke stad had een paar studio’s, met een vaste band die elke dag samen speelde. Daardoor kreeg een plaats een eigen klank, zoals een streek een eigen brood heeft.</p>
+  <p class="kijkwijzer">Hier zingt telkens dezelfde stem dezelfde melodie over dezelfde vier akkoorden. Alleen de band verandert. Klik op een stad op de kaart en kijk in het weefsel eronder wat er verandert.</p>
   <figure class="proef vast stadproef">
     <svg id="p-kaart" role="group" aria-label="Kaart van het oosten van de Verenigde Staten met zes steden"></svg>
     <div class="stadtekst"><h3 id="stad-naam"></h3><p id="stad-tekst" aria-live="polite"></p><div class="rij"><button type="button" class="hoor" id="stad-hoor">Luister</button></div></div>
@@ -100,6 +105,7 @@
     <p>Van de band van Stax wordt verteld dat de klap op twee en vier een fractie na de tel kwam. Hoe dat klinkt, kun je hier instellen. De hihat blijft precies op tijd, snaredrum en gitaar schuiven op.</p>
     <div class="vast"><label for="laat">Vertraging <output id="o-laat" for="laat"></output></label><input type="range" id="laat" min="0" max="80" step="1" value="20"></div>
     <div class="rij vast"><button type="button" class="hoor" id="laat-hoor">Luister</button></div>
+    <p class="kijkwijzer">De hihat slaat precies op nul. De roze streep is de klap van de snaredrum. Schuif hem naar rechts en hij komt later, in duizendsten van een seconde.</p>
     <canvas id="p-laat" class="vast" role="img" aria-label="De hihat op nul milliseconden en de klap een stukje later."></canvas>
     <p id="laat-tekst" class="uitkomst" aria-live="polite"></p>
     <p>Is dat het geheim van een goede groove? Onderzoekers zijn er niet zeker van. Olivier Senn en collega’s lieten in 2016 160 mensen naar funk en swing luisteren. De echte timing van de muzikanten en een versie die de computer precies recht had gezet, scoorden even goed. Overdreven timing scoorde slechter, vooral bij ervaren muzikanten. In 2025 mat Ainsworth veertien vroege funkplaten uit 1967 tot 1974 na. Op zeven daarvan kwam de klap iets te laat, maar hooguit zoveel dat je het nét kunt merken.</p>
@@ -111,11 +117,12 @@
   </div></details>
 </section>
 
-<section id="vak-een"></section>
+<section id="vak-een" data-kijkwijzer="Kies een moment. Let op de rode draad: de blazers spelen geen melodie meer, maar korte klappen."></section>
 
 <section id="tel-een" class="vervolg">
   <h2>Zelf doen: waar is de één?</h2>
-  <p>Je telt muziek meestal in vieren. In soul klap je op twee en vier. James Brown vroeg zijn band om iets anders: leg alle gewicht op de eerste tel, en doe daarna wat je wilt. Hij noemde dat ‘the one’. Kun jij hem vinden?</p>
+  <p>Je telt muziek meestal in vieren. In soul klap je op twee en vier. James Brown vroeg zijn band om iets anders: leg alle gewicht op de eerste tel, en doe daarna wat je wilt. Hij noemde dat ‘the one’.</p>
+  <p class="kijkwijzer">Kun jij hem vinden? Druk op Luister en tik op de knop als je denkt dat de maat begint. Pas daarna gaat het weefsel open en zie je of je goed zat.</p>
   <figure class="proef vast">
     <div class="rij" id="zoek-soort" role="group" aria-label="Welke muziek"><button type="button" data-g="soul" aria-pressed="true">Soul: klap op twee en vier</button><button type="button" data-g="funk" aria-pressed="false">Funk: alles op de één</button></div>
     <div class="rij"><button type="button" class="hoor" id="zoek-hoor">Luister</button><button type="button" id="zoek-nu" disabled>Nu is het één!</button></div>
@@ -130,7 +137,8 @@
 
 <section id="weven" class="vervolg">
   <h2>Zelf doen: weef je eigen groove</h2>
-  <p>Een maat is verdeeld in zestien stappen. Elke rij is een speler. Tik vakjes aan of uit, of schuif met de pijltjes een hele speler naar voren of naar achteren. Begin met ‘Alles op de tel’ en verander telkens één ding.</p>
+  <p>Een maat is verdeeld in zestien stappen.</p>
+  <p class="kijkwijzer">Elke rij is een speler. Tik vakjes aan of uit, of schuif met de pijltjes een hele speler naar voren of naar achteren. Begin met ‘Alles op de tel’ en verander telkens één ding. De lichtgele kolommen zijn de vier tellen.</p>
   <figure class="proef vast">
     <div class="rij" id="weef-voor" role="group" aria-label="Voorbeelden"></div>
     <div id="weefraster"></div>
@@ -143,6 +151,7 @@
     <p>Een syncope is een slag op een lichte plek, gevolgd door stilte op een zware plek. Je verwacht iets, en het was er net al. Christopher Longuet-Higgins en Christopher Lee maakten daar in 1984 een rekensom van. Elke stap krijgt een gewicht: 0 voor tel één, −1 voor tel drie, −2 voor twee en vier, −3 voor de achtsten ertussen en −4 voor de rest. Per slag tel je dan:</p>
     <div class="formule"><math display="block"><mrow><mi>S</mi><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mi>max</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mspace width="0.2em"/><msub><mi>w</mi><mtext>stilte</mtext></msub><mo>−</mo><msub><mi>w</mi><mtext>slag</mtext></msub><mo stretchy="false">)</mo></mrow></math><p>w<sub>slag</sub> is het gewicht van de plek waar gespeeld wordt, w<sub>stilte</sub> dat van de zwaarste lege plek tot aan de volgende slag. Een slag op stap 16, met stilte op stap 1, levert het meeste op: 0 − (−4) = 4 punten.</p></div>
     <p>De teller hierboven doet dit voor elke speler apart, zonder de hihat, en telt alles op. Maria Witek en collega’s vroegen in 2014 66 mensen naar vijftig drumpatronen. Een beetje syncope gaf weinig zin om te dansen, veel ook niet. Het midden won. Er kwam een omgekeerde U uit, voor plezier en voor zin om te bewegen.</p>
+    <p class="kijkwijzer">Links zijn ritmes die je kunt voorspellen, rechts ritmes die je niet meer volgt. Hoe hoger de lijn, hoe meer zin mensen krijgen om te bewegen. De stip is jouw groove van hierboven.</p>
     <canvas id="p-u" class="vast" role="img" aria-label="Een heuvelvormige lijn: weinig verrassing geeft weinig zin om te bewegen, een beetje meer, veel weer minder. Een stip toont jouw groove."></canvas>
     <p>De stip is jouw groove. De heuvel is een schets van dat idee, geen meting: hun maat was anders opgebouwd en ging alleen over drums. Lees hun resultaat ook voorzichtig. Het was een vragenlijst via internet, en niemand heeft gemeten of de deelnemers echt bewogen.</p>
   </div></details>
@@ -152,11 +161,12 @@
   </div></details>
 </section>
 
-<section id="vak-albums"></section>
+<section id="vak-albums" data-kijkwijzer="Kies een moment en lees de draden van links naar rechts. Een stippelrondje betekent dat die speler niet meedoet."></section>
 
 <section id="wah" class="vervolg">
   <h2>Zelf doen: een gitaar die oe en ie zegt</h2>
   <p>In 1966 zocht een technicus een goedkope schakelaar voor een versterker. Hij draaide aan een knop en hoorde de klank praten. Zet zo’n knop onder een voetpedaal en je hebt een wah-wah. Het pedaal laat telkens maar een smal stukje van het geluid door. Je mond doet hetzelfde als je van ‘oe’ naar ‘ie’ gaat.</p>
+  <p class="kijkwijzer">Links zie je het pedaal onder je voet, rechts welke tonen het doorlaat. De top van de heuvel hoor je het best. Beweeg je voet en de heuvel schuift: laag klinkt als oe, hoog als ie.</p>
   <figure class="proef vast">
     <canvas id="p-wah" role="img" aria-label="Een voetpedaal dat kantelt, met ernaast een heuvel die laat zien welke tonen het pedaal doorlaat."></canvas>
     <div><label for="voet">Jouw voet</label><input type="range" id="voet" min="0" max="100" step="1" value="50"></div>
@@ -172,11 +182,12 @@
   </div></details>
 </section>
 
-<section id="vak-ruimteschip"></section>
+<section id="vak-ruimteschip" data-kijkwijzer="Kies een moment. Let op de paarse draad: de bas vult de maat niet meer, maar laat gaten."></section>
 
 <section id="slap" class="vervolg">
   <h2>Zelf doen: een bas als drumstel</h2>
   <p>Larry Graham speelde als tiener in het bandje van zijn moeder. Toen de drummer wegviel, sloeg hij met zijn duim op de lage snaren voor de bastrom, en trok hij met zijn vinger aan de hoge voor de klap. Het was een noodoplossing. Later speelde hij zo bij Sly and the Family Stone, en iedere funkbassist deed hem na.</p>
+  <p class="kijkwijzer">Elk vakje is een stap in de maat. D is een duimslag op een lage snaar, P een pluk aan een hoge. Kies een voorbeeld of klik vakjes aan, en zet de drummer uit om te horen hoeveel de bas zelf al doet.</p>
   <figure class="proef vast">
     <div class="rij" id="slap-voor" role="group" aria-label="Voorbeelden"></div>
     <p class="kopje">Tik op een vakje: duim, pluk, tik zonder toon, leeg</p>
@@ -187,8 +198,8 @@
   </figure>
 </section>
 
-<section id="vak-machines"></section>
-<section id="vak-neosoul"></section>
+<section id="vak-machines" data-kijkwijzer="Kies een moment en lees de draden van links naar rechts. Een stippelrondje betekent dat die speler niet meedoet."></section>
+<section id="vak-neosoul" data-kijkwijzer="Kies een moment en lees de draden van links naar rechts. Klik op een speler om hem stil te zetten."></section>
 
 <section id="recht" class="vervolg">
   <h2>Van wie is een groove?</h2>
@@ -202,7 +213,7 @@
   </div></details>
 </section>
 
-<section id="vak-nu"></section>
+<section id="vak-nu" data-kijkwijzer="Kies een moment en lees de draden van links naar rechts. Klik op een speler om hem stil te zetten."></section>
 
 <section id="verder" class="vervolg">
   <h2>Verder luisteren met nieuwe oren</h2>
@@ -243,7 +254,7 @@
 <script src="kop.js?v=1"></script>
 <script src="fotos.js?v=1"></script>
 <script src="tijdperken.js?v=1"></script>
-<script src="tijd.js?v=1"></script>
+<script src="tijd.js?v=2"></script>
 <script src="kerk.js?v=1"></script>
 <script src="kaart.js?v=1"></script>
 <script src="steden.js?v=1"></script>

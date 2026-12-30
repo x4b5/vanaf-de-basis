@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@600&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="geheugen.css?v=1">
 </head>
 <body>
@@ -19,6 +19,7 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <h1>Het geheugen</h1>
     <p class="lede">Onthouden voelt als een opname terugkijken. Zo werkt het niet. Je brein bewaart losse stukken en knoopt ze elke keer opnieuw aan elkaar, met alle fouten van dien. Dat merk je het best aan jezelf, dus we beginnen met iets om te onthouden.</p>
+    <p class="kijkwijzer">Je krijgt tien woordparen te zien, elk een paar seconden. Elke draad in de tekening is één paar. Probeer ze te onthouden: verderop op de pagina worden ze gevraagd.</p>
     <div class="proef vast kopproef">
       <p id="paren-tekst" class="uitkomst" aria-live="polite"></p>
       <div id="paren-doos"></div>
@@ -37,6 +38,7 @@
     <p class="scherm los" id="span-scherm"></p>
     <form id="span-form" class="invoer"><input type="text" id="span-in" inputmode="numeric" autocomplete="off" aria-label="De cijfers die je zag" disabled><button type="submit" class="doe" id="span-knop">Begin met vier cijfers</button></form>
     <p id="span-tekst" class="uitkomst" aria-live="polite">Je ziet ze één voor één. Na twee missers stopt de proef.</p>
+    <p class="kijkwijzer">Er komen cijfers voorbij, één voor één. Typ ze daarna in dezelfde volgorde. Elke goede rij wordt een cijfer langer, en de rode draad laat zien hoe ver je komt.</p>
     <svg id="p-span" role="img" aria-label="Twaalf knopen op een rij. De rode draad loopt tot jouw langste rij."></svg>
   </figure>
   <p>In 1956 schreef George Miller over ‘het magische getal zeven, plus of min twee’. Dat getal bleef hangen, maar het is te rooskleurig. Je zegt de cijfers stiekem in jezelf op en je maakt groepjes. Haal je die hulp weg, dan blijven er drie tot vijf dingen over.</p>
@@ -44,12 +46,14 @@
   <p>Vier dingen klinkt hopeloos weinig. Het wordt draaglijk doordat jij bepaalt wat één ding is. Je krijgt twee keer twaalf letters, telkens vier seconden.</p>
   <figure class="proef vast">
     <p class="scherm los" id="brok-scherm"></p>
+    <p class="kijkwijzer">Weer rijen om te onthouden, maar let nu op of je stukken herkent. Kijk naar de rij, wacht tot hij weg is en typ wat je nog weet.</p>
     <form id="brok-form" class="invoer"><input type="text" id="brok-in" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="De letters die je nog weet" disabled><button type="submit" class="doe" id="brok-knop">Eerste rij</button></form>
     <p id="brok-tekst" class="uitkomst" aria-live="polite">Spaties hoef je niet te typen.</p>
   </figure>
   <p>Wat je al weet, maakt nieuwe dingen kleiner. Een schaker ziet geen twintig stukken maar een bekende opening. Een muzikant leest geen twaalf noten maar een loopje. Daarom leert een beginner zo traag: elk onderdeel telt nog apart. Wie iets uitlegt, kan daar rekening mee houden door niet meer dan drie of vier nieuwe dingen tegelijk te brengen.</p>
   <details class="diep"><summary>Hoe je vier meet: veranderde er een knoop?</summary><div class="diep-in">
-    <p>Cijfers kun je in jezelf opzeggen, kleuren op een scherm die maar een derde seconde te zien zijn niet. Steven Luck en Edward Vogel gebruikten dat in 1997. Je ziet gekleurde rondjes, even niets, en dan weer rondjes. Is er een van kleur veranderd? Hieronder doe je twintig rondes, met vier of acht rondjes.</p></div>
+    <p>Cijfers kun je in jezelf opzeggen, kleuren op een scherm die maar een derde seconde te zien zijn niet. Steven Luck en Edward Vogel gebruikten dat in 1997.</p>
+    <p class="kijkwijzer">Je ziet gekleurde rondjes, even niets, en dan weer rondjes. Is er een van kleur veranderd? Hieronder doe je twintig rondes, met vier of acht rondjes.</p></div>
     <svg id="p-kleur" role="img" aria-label="Gekleurde rondjes die kort te zien zijn."></svg>
     <div class="rij"><button type="button" class="doe" id="kleur-knop">Begin</button><button type="button" id="kleur-ja" disabled>Er veranderde een</button><button type="button" id="kleur-nee" disabled>Alles is gelijk</button></div>
     <p id="kleur-tekst" class="uitkomst" aria-live="polite">Kies na elke ronde. Gokken mag, de formule houdt daar rekening mee.</p>
@@ -60,7 +64,8 @@
 
 <section id="aandacht">
   <h2>Je hebt duizenden fietsen gezien</h2>
-  <p>Je zou denken dat iets er vanzelf in slijt als je het maar vaak genoeg ziet. Test het. Bouw een fiets zoals je hem kent, zonder uit het raam te kijken.</p>
+  <p>Je zou denken dat iets er vanzelf in slijt als je het maar vaak genoeg ziet. Test het.</p>
+  <p class="kijkwijzer">Bouw een fiets zoals je hem kent, zonder uit het raam te kijken. Kies het frame, de plek van de trappers en de ketting. Laat hem daarna nakijken.</p>
   <figure class="proef vast">
     <svg id="p-fiets" role="img" aria-label="Een fiets die verandert met jouw keuzes voor frame, trappers en ketting."></svg>
     <div class="naast"><div><p><b>Welk frame?</b></p><div class="rij" id="fiets-0" role="group" aria-label="Frame"></div><p><b>Waar zitten de trappers?</b></p><div class="rij" id="fiets-1" role="group" aria-label="Trappers"></div></div><div><p><b>Waar loopt de ketting vanaf de trappers?</b></p><div class="rij" id="fiets-2" role="group" aria-label="Ketting"></div><button type="button" class="doe" id="fiets-knop">Kijk hem na</button></div></div>
@@ -73,14 +78,15 @@
 <section id="hoofd">
   <h2>De man die elke dag opnieuw begon</h2>
   <p>In 1953 werd Henry Molaison geopereerd omdat hij zware epilepsie had. Hij was 27. De chirurg haalde aan beide kanten een stuk weg uit het midden van zijn hersenen, met daarin een groot deel van de <b>hippocampus</b>. De aanvallen namen af. Maar nieuwe gebeurtenissen bleven niet meer hangen. Artsen die hij jarenlang zag, moesten zich telkens weer voorstellen.</p>
-  <p>Toch was zijn geheugen niet weg. Hij kon een gesprek voeren, een rijtje cijfers vasthouden en over zijn jeugd vertellen. Zo bleek dat ‘het geheugen’ uit verschillende delen bestaat. Klik ze aan.</p>
+  <p>Toch was zijn geheugen niet weg. Hij kon een gesprek voeren, een rijtje cijfers vasthouden en over zijn jeugd vertellen. Zo bleek dat ‘het geheugen’ uit verschillende delen bestaat.</p>
+  <p class="kijkwijzer">Klik ze aan.</p>
   <figure class="proef vast">
     <div class="naast"><svg id="p-hoofd" role="group" aria-label="Doorsnede van het hoofd met zes genummerde onderdelen."></svg><div><p id="hoofd-tekst" class="uitkomst" aria-live="polite"></p><div class="cijferlijst" id="hoofd-lijst"></div></div></div>
   </figure>
   <div class="met-foto"><div class="tekst"><p>De hippocampus dankt zijn naam aan zijn vorm. Het is het oude woord voor zeepaardje, en wie hem voorzichtig losmaakt, snapt waarom. Hij is ongeveer zo lang als je pink.</p></div><figure class="foto"><img src="foto/zeepaardje.jpg" width="798" height="511" alt="Links een uitgeprepareerde menselijke hippocampus met een gebogen staart, rechts een zeepaardje met dezelfde vorm." loading="lazy"><figcaption>Een menselijke hippocampus met zijn uitloper naast een zeepaardje. Preparaat en foto: <a href="https://commons.wikimedia.org/wiki/File:Hippocampus_and_seahorse_cropped.JPG">László Seress, bijgesneden door Anthonyhcole</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure></div>
   <h3>Proef: leren zonder het te merken</h3>
   <p>Brenda Milner liet Molaison een ster natrekken terwijl hij alleen een spiegel zag. Dat gaat eerst belabberd. Drie dagen later ging het veel beter, en elke keer zei hij dat hij dit nog nooit had gedaan. Zijn hand herinnerde zich wat hij zelf niet wist.</p>
-  <p>Sleep over het gele vlak. De pen in de ster volgt je, maar <b>omhoog en omlaag zijn omgedraaid</b>. Blijf in de witte baan en ga één keer rond. Loslaten mag, je gaat verder waar je was.</p>
+  <p class="kijkwijzer">Sleep over het gele vlak. De pen in de ster volgt je, maar <b>omhoog en omlaag zijn omgedraaid</b>. Blijf in de witte baan en ga één keer rond. Loslaten mag, je gaat verder waar je was.</p>
   <figure class="proef vast">
     <div class="spiegels"><svg id="p-spiegel" role="img" aria-label="Een ster met een witte baan en de pen."></svg><div id="spiegel-vlak" tabindex="0" role="application" aria-label="Sleepvlak. Met de pijltjestoetsen kan het ook.">Sleep hier met je vinger of muis</div></div>
     <p id="spiegel-tekst" class="uitkomst" aria-live="polite">De klok loopt zodra je beweegt. Pijltjestoetsen werken ook.</p>
@@ -102,7 +108,8 @@
     <p id="mid-tekst" class="uitkomst" aria-live="polite"></p>
     <div id="mid-doos"></div>
   </figure>
-  <p>Zelf ophalen kost moeite en herlezen gaat vanzelf. Toch is het de moeite die helpt. Henry Roediger en Jeffrey Karpicke lieten studenten een tekst leren. De ene groep las hem daarna nog eens, de andere schreef op wat ze nog wist. Kies wanneer de toets kwam.</p>
+  <p>Zelf ophalen kost moeite en herlezen gaat vanzelf. Toch is het de moeite die helpt. Henry Roediger en Jeffrey Karpicke lieten studenten een tekst leren. De ene groep las hem daarna nog eens, de andere schreef op wat ze nog wist.</p>
+  <p class="kijkwijzer">Kies wanneer de toets kwam. Grijs las de tekst nog eens, rood schreef op wat er was blijven hangen. Let op wie er na een week voor ligt.</p>
   <figure class="proef vast">
     <div class="rij" id="ophaal-keus" role="group" aria-label="Wanneer was de toets"></div>
     <svg id="p-ophaal" role="img" aria-label="Balken met het deel van de tekst dat beide groepen nog wisten."></svg>
@@ -115,6 +122,7 @@
 <section id="cel">
   <h2>Wat er verandert als je iets leert</h2>
   <p>In je hersenen zitten zo’n 86 miljard zenuwcellen. Ze raken elkaar net niet. Op de plek waar twee cellen elkaar bijna raken, de <b>synaps</b>, steekt een stofje de spleet over. Komt het aan de overkant terecht in een ontvanger, dan krijgt de volgende cel een zetje. Hoeveel ontvangers daar zitten, ligt niet vast. Verander het zelf.</p>
+  <p class="kijkwijzer">Boven zit de cel die een signaal stuurt, onder de cel die het ontvangt. Geef eerst één signaal en kijk naar het staafje onderaan. Laat ze daarna samen vuren en tel de rode ontvangers.</p>
   <figure class="proef vast">
     <svg id="p-cel" role="img" aria-label="Doorsnede van een synaps: zender met blaasjes, spleet, en een doorn met rode ontvangers en een blauw slot."></svg>
     <p class="onder">1 zender, 2 blaasjes met boodschapperstof, 3 spleet, 4 ontvangers, 5 slot met dop, 6 doorn van de volgende cel</p>
@@ -128,6 +136,7 @@
   <figure class="foto"><img class="heel" src="foto/cajal.jpg" width="687" height="1280" alt="Pentekening van vertakte zenuwcellen in een gekrulde band, met letters en pijltjes." loading="lazy"><figcaption>De hippocampus van een knaagdier, getekend door Santiago Ramón y Cajal, uit een boek van 1911. Beeld: <a href="https://commons.wikimedia.org/wiki/File:CajalHippocampus.jpeg">Wikimedia Commons</a>, publiek domein, gecomprimeerd.</figcaption></figure></div>
   <details class="diep"><summary>Wie vuurt eerst? Twintig milliseconden beslissen</summary><div class="diep-in">
     <p>‘Samen’ blijkt heel nauw te luisteren. Guo-qiang Bi en Mu-ming Poo lieten in 1998 twee cellen uit een rattenhippocampus zestig keer na elkaar vuren, met steeds hetzelfde tijdsverschil. Vuurde de zender binnen zo’n 20 milliseconden vóór de ontvanger, dan werd de verbinding sterker. Kwam hij er vlak na, dan werd ze zwakker.</p></div>
+    <p class="kijkwijzer">Rechts van het midden vuurde de zender als eerste, links de ontvanger. Boven de streep wordt de verbinding sterker, eronder zwakker. Verschuif en kijk hoe scherp het in het midden omslaat.</p>
     <svg id="p-volgorde" role="img" aria-label="Grafiek van de verandering van de verbinding tegen het tijdsverschil."></svg>
     <label for="dt">Ontvanger vuurt na de zender <output id="o-dt" for="dt"></output></label><input type="range" id="dt" min="-100" max="100" value="10">
     <p id="volgorde-tekst" class="uitkomst" aria-live="polite"></p>
@@ -145,6 +154,7 @@
     <p>Hermann Ebbinghaus wilde vergeten meten zoals je een temperatuur meet. Hij had één proefpersoon, zichzelf. Rond 1880 leerde hij honderden lijsten met onzinlettergrepen, zoals ZOF en DAX, wachtte een tijd en leerde ze opnieuw. Ging dat de tweede keer sneller, dan was er kennelijk iets blijven hangen.</p>
     <p>Stel dat de tweede keer leren na een dag nog een kwart minder tijd kostte. Dan had hij 25 procent bespaard. Wat denk je dat het was?</p>
   </div><figure class="foto"><img src="foto/ebbinghaus.jpg" width="500" height="661" alt="Portret van een man met een grote baard en een brilletje." loading="lazy"><figcaption>Hermann Ebbinghaus (1850–1909), onderzoeker en enige proefpersoon. Foto: <a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">maker onbekend</a>, publiek domein.</figcaption></figure></div>
+  <p class="kijkwijzer">De grafiek loopt van vandaag tot een maand later. Zet de gele stip op wat jij denkt dat er na één dag nog over was, en laat daarna de echte lijn zien.</p>
   <figure class="proef vast">
     <svg id="p-kromme" role="img" aria-label="Grafiek van de bespaarde leertijd over 31 dagen."></svg>
     <label for="gok">Bespaard na één dag <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="100" value="70">
@@ -153,7 +163,8 @@
   </figure>
   <p>In 2012 deed Joeri Dros aan de Universiteit van Amsterdam het over. Hij stopte er zo’n zeventig uur in en vond bijna dezelfde kromme, met alleen na een maand een lagere waarde. Het gaat wel om onzinwoorden. Iets wat betekenis heeft, waar je al veel van weet of wat je raakt, vervaagt veel trager.</p>
   <h3>Plan het zelf: vier keer leren, wanneer?</h3>
-  <p>Je hebt een toets en tijd voor vier korte leermomenten. Zet ze op de strook. Elke knoop in de grafiek is een leermoment. Let op hoe steil de lijn daarna daalt.</p>
+  <p>Je hebt een toets en tijd voor vier korte leermomenten.</p>
+  <p class="kijkwijzer">Zet ze op de strook. Elke knoop in de grafiek is een leermoment. Let op hoe steil de lijn daarna daalt. Hoe hoger de lijn, hoe groter de kans dat je het nog weet.</p>
   <figure class="proef vast">
     <div class="rij" id="plan-voor"></div>
     <div id="plan-strook" role="group" aria-label="Dertig dagen. Klik om een leermoment te plaatsen of weg te halen."></div>
@@ -189,6 +200,7 @@
   <p>Hieronder komen twee lijsten van twaalf woorden voorbij. Daarna krijg je losse woorden en zeg je of ze in de lijst stonden.</p>
   <figure class="proef vast">
     <p class="scherm" id="vals-scherm"></p>
+    <p class="kijkwijzer">Je krijgt lijstjes met woorden. Lees ze rustig. Daarna zie je losse woorden en zeg je steeds of ze erbij stonden.</p>
     <div class="rij"><button type="button" class="doe" id="vals-knop">Laat de lijsten zien</button><button type="button" id="vals-ja" disabled>Stond erbij</button><button type="button" id="vals-nee" disabled>Stond er niet bij</button></div>
     <p id="vals-tekst" class="uitkomst" aria-live="polite">Het duurt een minuut.</p>
     <svg id="p-vals" role="img" aria-label="Per woord of je zei dat het erbij stond. Rood is terecht herkend, blauw gestreept is door je brein ingevuld, grijs is niet herkend." hidden></svg>
@@ -200,7 +212,8 @@
     <p>Die beelden bestaan niet. Niemand heeft de inslag gefilmd. Mensen hadden de nasleep gezien, erover gepraat en zich voorgesteld hoe het gegaan moest zijn. Daarna waren ze kwijt welke stukken uit welke bron kwamen.</p>
   </div><figure class="foto"><img src="foto/monument.jpg" width="960" height="720" alt="Lange betonnen wand met regels tekst van bewoners, met mozaïektegels op de grond ervoor." loading="lazy"><figcaption>Het monument voor de Bijlmerramp, met zinnen van bewoners. Foto: <a href="https://commons.wikimedia.org/wiki/File:Monument_Bijlmerramp.jpg">Tasja</a>, publiek domein, verkleind.</figcaption></figure></div>
   <h3>Eén woord in de vraag</h3>
-  <p>Ook een vraag kan een herinnering kleuren. Elizabeth Loftus en John Palmer lieten in 1974 filmpjes zien van een botsing. Iedereen kreeg dezelfde vraag over de snelheid, op één werkwoord na. Kies het werkwoord.</p>
+  <p>Ook een vraag kan een herinnering kleuren. Elizabeth Loftus en John Palmer lieten in 1974 filmpjes zien van een botsing. Iedereen kreeg dezelfde vraag over de snelheid, op één werkwoord na.</p>
+  <p class="kijkwijzer">Kies het werkwoord. De schaal laat zien hoe hard de auto’s volgens de kijkers reden. Het filmpje was steeds hetzelfde.</p>
   <figure class="proef vast">
     <div class="rij" id="auto-keus" role="group" aria-label="Kies het werkwoord"></div>
     <svg id="p-auto" role="img" aria-label="Twee auto’s en een schaal met de geschatte snelheid."></svg>
@@ -215,7 +228,8 @@
 
 <section id="huis">
   <h2>Leg het neer in een huis</h2>
-  <p>Losse woorden zijn lastig, plekken niet. Je weet zonder moeite waar thuis de kapstok hangt en wat er rechts van de deur staat. Redenaars in de oudheid maakten daar al gebruik van: ze legden in gedachten elk onderdeel van hun toespraak op een plek in een gebouw en liepen er tijdens het spreken langs. Het heet een <b>geheugenpaleis</b>. Probeer het met acht boodschappen.</p>
+  <p>Losse woorden zijn lastig, plekken niet. Je weet zonder moeite waar thuis de kapstok hangt en wat er rechts van de deur staat. Redenaars in de oudheid maakten daar al gebruik van: ze legden in gedachten elk onderdeel van hun toespraak op een plek in een gebouw en liepen er tijdens het spreken langs. Het heet een <b>geheugenpaleis</b>.</p>
+  <p class="kijkwijzer">Probeer het met acht boodschappen. De cijfers in het huis zijn je acht plekken.</p>
   <figure class="proef vast">
     <svg id="p-huis" role="img" aria-label="Opengewerkt huis met acht genummerde plekken: deurmat, kapstok, bank, fornuis, trap, bad, bed en zolder."></svg>
     <p id="huis-tekst" class="uitkomst" aria-live="polite">Je loopt langs acht plekken en legt overal iets neer. Neem de tijd voor het plaatje. Hoe gekker, hoe beter.</p>
