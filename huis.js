@@ -28,6 +28,7 @@
     { id: 'ai-en-milieu', aan: 'huis', bij: [-34, 440], klein: [4, 446], naar: [80, 481], links: true, kort: 'Milieu', naam: 'De weegschaal onder de keukentafel', vraag: 'Weegt een vraag aan AI meer of minder dan je denkt?', onderwerp: 'AI en het milieu', url: 'ai-en-milieu/' },
     { id: 'notenleer', aan: 'huis', bij: [381, 584], klein: [351, 556], naar: [381, 452], kort: 'Notenleer', naam: 'De muziekstandaard in de woonkamer', vraag: 'Hoe zet je een liedje dat je al kent op papier?', onderwerp: 'notenleer', url: 'notenleer/' },
     { id: 'synthesizers', aan: 'huis', bij: [566, 300], klein: [510, 338], naar: [484, 330], kort: 'Synthesizers', naam: 'Het klavier onder het slaapkamerraam', vraag: 'Hoe wordt een kale elektrische golf een klank?', onderwerp: 'synthesizers', url: 'synthesizers/' },
+    { id: 'morphine', aan: 'huis', bij: [250, 584], klein: [148, 558], naar: [345, 436], kort: 'Morphine', naam: 'De bas aan de muur van de woonkamer', vraag: 'Hoe klinkt een rockband zonder gitaar?', onderwerp: 'de band Morphine', url: 'morphine/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -93,6 +94,8 @@
     s += pad('M288 454q0 -16 14 -16h64q14 0 14 16v26h-92Z', '#f9c9b3', 1.6, STIL) + pad('M278 462q0 -8 8 -8t8 8v8h80v-8q0 -8 8 -8t8 8v24H278Z', '#fcdccd', 1.6, STIL);
     s += ding('vaccins', pad('M376 396v-6q0 -4 4 -4h12q4 0 4 4v6', 'none', 3, T) + vak(362, 396, 46, 34, K, 3, 5, T) + rond(385, 413, 11, WIT, 2, T) + pad('M385 407v12M379 413h12', 'none', 4.5, A));
     s += ding('filosofie', `<ellipse cx="312" cy="404" rx="21" ry="27" fill="${K}" stroke="${T}" stroke-width="3"/><ellipse cx="312" cy="404" rx="14" ry="20" fill="#fff3c4" stroke="${T}" stroke-width="2"/>` + pad('M302 418q0 -9 10 -9t10 9q-10 8 -20 0Z', A, 0) + rond(312, 401, 6, A, 0));
+    // aan de muur: een bas met twee snaren
+    s += ding('morphine', vak(343, 398, 6, 28, T, 0) + vak(341, 388, 10, 11, K, 2.4, 2, T) + pad('M337 424q-2 -6 3 -5q6 4 12 0q5 -1 3 5q-3 6 1 11q3 11 -10 11t-10 -11q4 -5 1 -11Z', K, 2.4, T) + pad('M344.6 392v48M347.6 392v48', 'none', 1, WIT) + vak(340, 408, 12, 5, WIT, 1.8, 2, T));
     // voor de bank: een muziekstandaard met een blad vol noten
     s += ding('notenleer', pad('M381 462v18M381 478l-13 14M381 478l13 14', 'none', 3.5, T) + pad('M359 434l22 4l22 -4v30l-22 4l-22 -4Z', WIT, 3, T) + pad('M381 438v30', 'none', 2.4, T) + pad('M364 442l12 2M364 455l12 2M386 444l12 -2M386 457l12 -2', 'none', 2, K) + pad('M371 455v-10M394 454v-10', 'none', 2.4, T) + rond(368.5, 455, 3, A, 1.4, T) + rond(391.5, 454, 3, A, 1.4, T) + pad('M357 466l24 5l24 -5', 'none', 4.5, K) + pad('M356 469l25 5l25 -5', 'none', 2, T));
     s += poten([420, 468, 24], [474, 468, 24]) + vak(408, 462, 78, 8, HOUT, 1.6, 2, STIL);
