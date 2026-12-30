@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@800&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="bestuur.css?v=1">
 </head>
 <body>
@@ -21,6 +21,7 @@
       <h1>Niemand heeft 76</h1>
       <p class="lede">De Tweede Kamer telt 150 zetels. Wie iets wil besluiten, heeft er 76 nodig, en de grootste fractie heeft er 26. Besturen in Nederland begint daarom altijd met samenwerken. Kleur zelf de fracties in die je bij elkaar wilt brengen.</p>
     </div>
+    <p class="kijkwijzer">Elk rondje is één zetel, links de Tweede en rechts de Eerste Kamer. Klik partijen aan: hun zetels worden rood. Zoek een groep die in beide zalen de helft haalt.</p>
     <div class="zalen">
       <div><h3>Tweede Kamer, 150 zetels</h3><svg id="zaal-tk" role="img" aria-label="De Tweede Kamer als halve cirkel van 150 zetels. Gekozen fracties zijn rood."></svg></div>
       <div><h3>Eerste Kamer, 75 zetels</h3><svg id="zaal-ek" role="img" aria-label="De Eerste Kamer als halve cirkel van 75 zetels. Dezelfde fracties zijn rood."></svg></div>
@@ -45,6 +46,7 @@
       <p>Met 17 fracties zijn er <span id="m-alles"></span> mogelijke combinaties. Daarvan hebben er <span id="m-win"></span> een meerderheid. In slechts <span id="m-krap"></span> daarvan is iedereen onmisbaar. Zulke combinaties heten <i>minimaal winnend</i>. William Riker voorspelde in 1962 dat politici die kiezen, omdat elke extra partner alleen maar kost.</p>
       <p>Lionel Penrose (1946) en John Banzhaf (1965) maakten hier een maat voor macht van. Tel voor elke partij <i>i</i> hoe vaak een combinatie zonder haar de meerderheid verliest. Noem dat aantal <i>b<sub>i</sub></i>. Haar macht is haar aandeel in alle beslissende posities:</p>
       <p class="formule"><math display="block"><msub><mi>β</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>b</mi><mi>i</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>b</mi><mi>j</mi></msub></mrow></mfrac></math></p>
+      <p class="kijkwijzer">Per partij zie je twee balken: wit is het deel van de zetels, rood het deel van de macht. Is rood langer dan wit, dan heeft een partij meer te zeggen dan haar grootte doet denken.</p>
       <figure class="plaat"><svg id="machtplaat" role="img" aria-label="Per fractie het aandeel in de zetels en het aandeel in de macht volgens Banzhaf."></svg></figure>
       <p>De grootste fracties komen iets hoger uit dan hun zetels, de middelgrote iets lager. De maat neemt aan dat elke combinatie even waarschijnlijk is. Dat is precies wat in de politiek niet klopt: een partij in het midden wordt vaker gevraagd dan een partij aan de rand, ook als ze even groot zijn. De index meet dus wat de getallen toelaten, niet wat er gebeurt.</p>
     </div></details>
@@ -54,19 +56,21 @@
     <h2>Zeventigduizend stemmen voor één stoel</h2>
     <p>Op 29 oktober 2025 brachten 10,6 miljoen mensen een geldige stem uit. Deel dat door 150 en je hebt de prijs van een zetel: 70.480 stemmen. Dat getal heet de <b>kiesdeler</b>. Nederland heeft geen districten. Een stem in Delfzijl telt voor de Tweede Kamer even zwaar als een stem in Vaals.</p>
     <p>Wie de kiesdeler haalt, zit erin. Daardoor komen kleine partijen makkelijk binnen. Veel landen leggen de lat hoger; Duitsland vraagt 5%. Wat zou dat hier doen?</p>
+    <p class="kijkwijzer">Elk rondje is een zetel, per partij op een rij. Verschuif de kiesdrempel en kijk welke partijen verdwijnen en wie hun zetels krijgt.</p>
     <figure class="plaat"><svg id="drempelplaat" role="img" aria-labelledby="drempel-tekst"></svg></figure>
     <label for="drempel">Kiesdrempel <output id="o-drempel" for="drempel"></output></label><input type="range" id="drempel" min="0" max="6" value="0">
     <p class="zeg" id="drempel-tekst" aria-live="polite"></p>
     <p>De proef laat één ding weg: mensen stemmen anders als ze weten dat er een drempel is. Voorstanders verwachten minder versnippering. De staatscommissie-Remkes raadde een drempel af. Volgens Remkes helpt die pas bij 10%, en gaan er dan te veel stemmen verloren.</p>
 
     <h3>De Eerste Kamer kies je via een omweg</h3>
-    <p>Voor de Eerste Kamer stem je niet zelf. Je kiest de Provinciale Staten, en hun leden kiezen de senatoren. Een Statenlid uit een volle provincie telt daarbij zwaarder. Zo woog een stem uit Zuid-Holland in 2023 bijna zeven keer zo zwaar als een uit Zeeland.</p>
+    <p class="kijkwijzer">Voor de Eerste Kamer stem je niet zelf. Je kiest de Provinciale Staten, en hun leden kiezen de senatoren. Een Statenlid uit een volle provincie telt daarbij zwaarder. Zo woog een stem uit Zuid-Holland in 2023 bijna zeven keer zo zwaar als een uit Zeeland. Hoe langer de balk, hoe zwaarder één Statenlid meetelt.</p>
     <figure class="plaat"><svg id="waardeplaat" role="img" aria-label="Stemwaarde van één lid per provincie en kiescollege in 2023: Zuid-Holland 692, Zeeland 100, Saba 4."></svg><figcaption>Gewicht van de stem van één lid, per provincie of kiescollege, in 2023. Het is ongeveer het aantal inwoners, gedeeld door honderd keer het aantal leden.</figcaption></figure>
     <p>De volgende keer is dichtbij. Op 17 maart 2027 kiest Nederland nieuwe Provinciale Staten, op 24 mei kiezen die de Eerste Kamer. De Eerste Kamer in de tekening bovenaan ziet er vanaf juni dus anders uit, en daarmee ook de kansen van elke wet.</p>
     <details class="diep"><summary>De laatste elf zetels: hoe restzetels worden verdeeld</summary><div class="diep-in">
       <p>Een partij krijgt eerst een zetel voor elke volle kiesdeler. In 2025 bleven er zo elf over. Die gaan één voor één naar de partij met het <b>grootste gemiddelde</b>. Noem <i>V</i> haar stemmen en <i>s</i> de zetels die ze al heeft. Dan is dat gemiddelde:</p>
       <p class="formule"><math display="block"><mi>g</mi><mo>=</mo><mfrac><mi>V</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></math></p>
       <p>In gewone woorden: hoeveel stemmen zou elke zetel vertegenwoordigen als deze partij er één bij kreeg? Alleen partijen die al een zetel hebben, doen mee.</p>
+      <p class="kijkwijzer">Elke balk is het aantal stemmen per zetel als die partij er één bij zou krijgen. De langste balk, in rood, wint de volgende restzetel. Klik verder en kijk hoe de beurt rondgaat.</p>
       <figure class="plaat"><svg id="restplaat" role="img" aria-labelledby="rest-tekst"></svg></figure>
       <div class="kies"><button type="button" class="hoofd" id="rest">Verdeel de volgende restzetel</button></div>
       <p class="zeg" id="rest-tekst" aria-live="polite"></p>
@@ -85,6 +89,7 @@
       <li><b>30 januari.</b> Het akkoord is klaar. Vier dagen later is Rob Jetten formateur.</li>
       <li><b>23 februari.</b> De Koning beëdigt 18 ministers en 10 staatssecretarissen.</li>
     </ol>
+    <p class="kijkwijzer">Elke staaf is een kabinet, en de hoogte is het aantal dagen dat het vormen duurde. Links begint in 1946, het rode kabinet rechts is het huidige.</p>
     <figure class="plaat"><svg id="formatieplaat" role="img" aria-label="Aantal dagen tussen verkiezing en beëdiging sinds 1946. Het kortst was 31 dagen in 1948, het langst 299 dagen na de verkiezing van 2021. Het kabinet-Jetten deed er 118 dagen over."></svg><figcaption>Dagen tussen de verkiezing en de beëdiging van het kabinet. Rood is het huidige.</figcaption></figure>
     <p>Intussen staat het land niet stil. Het oude kabinet blijft zitten als <b>demissionair</b> kabinet. Het handelt lopende zaken af en laat omstreden plannen meestal liggen.</p>
     <div class="naast"><div><h3>Aan deze tafel wordt men het eens</h3><p>Zit het kabinet er eenmaal, dan vergaderen alle ministers elke week, meestal op vrijdag. Tot 2023 deden ze dat in de Trêveszaal op het Binnenhof, in 1697 gebouwd om buitenlandse gezanten te ontvangen.</p><p>Wat er wordt gezegd, blijft geheim. Naar buiten spreekt het kabinet met één mond. Wie zich daar niet bij kan neerleggen, stapt op.</p></div><figure class="foto"><img src="foto/treveszaal.jpg" width="960" height="1203" loading="lazy" alt="Rijk versierde zaal met beschilderd plafond, kroonluchters en een lange tafel met hoge stoelen eromheen."><figcaption>De Trêveszaal in augustus 1955. Foto: <a href="https://commons.wikimedia.org/wiki/File:Interieur_na_de_restauratie_-_%27s-Gravenhage_-_20086077_-_RCE.jpg">G.Th. Delemarre, Rijksdienst voor het Cultureel Erfgoed</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
@@ -97,7 +102,8 @@
 
   <article id="tegenmacht">
     <h2>Wie houdt wie tegen?</h2>
-    <p>In Nederland is niemand de baas over alles. De wetten maken, uitvoeren en erover rechtspreken gebeurt door verschillende instellingen, en ze kijken elkaar op de vingers. Klik op een gebouw om te zien wie er zit. Kies daarna een conflict: de cijfers laten zien wie achtereenvolgens aan zet is.</p>
+    <p>In Nederland is niemand de baas over alles. De wetten maken, uitvoeren en erover rechtspreken gebeurt door verschillende instellingen, en ze kijken elkaar op de vingers.</p>
+    <p class="kijkwijzer">Klik op een gebouw om te zien wie er zit. Kies daarna een conflict: de cijfers laten zien wie achtereenvolgens aan zet is.</p>
     <figure class="plaat"><svg id="gebouwen" role="img" aria-label="Zes opengewerkte gebouwen: Tweede Kamer, Eerste Kamer, kabinet, Raad van State, rechter en Koning. Bij een gekozen conflict staat op elk gebouw wanneer het aan zet is."></svg></figure>
     <div class="kies" id="zaken"></div>
     <div class="uitleg" id="gebouw-tekst" aria-live="polite"></div>
@@ -111,7 +117,8 @@
     <ol class="route" id="weg"></ol>
     <div class="uitleg" id="weg-tekst" aria-live="polite"></div>
     <h3>Breng zelf een wet door beide Kamers</h3>
-    <p>Jouw wet geeft elk kind zwemles. Over twee dingen lopen de meningen uiteen: hoeveel jaar, en of het Rijk of de gemeente betaalt. Acht verzonnen fracties hebben elk een plek op de kaart: daar ligt de tekst die ze het liefst zien. Ligt jouw voorstel dichtbij genoeg, dan stemmen ze voor. Hoe groter de cirkel, hoe meer zetels in de Tweede Kamer.</p>
+    <p>Jouw wet geeft elk kind zwemles. Over twee dingen lopen de meningen uiteen: hoeveel jaar, en of het Rijk of de gemeente betaalt.</p>
+    <p class="kijkwijzer">Acht verzonnen fracties hebben elk een plek op de kaart: daar ligt de tekst die ze het liefst zien. Ligt jouw voorstel dichtbij genoeg, dan stemmen ze voor. Hoe groter de cirkel, hoe meer zetels in de Tweede Kamer. Rood stemt voor. Versleep of verander jouw voorstel tot je genoeg rode zetels hebt in beide Kamers.</p>
     <div class="zalen gelijk">
       <div><figure class="plaat"><svg id="wetkaart" role="img" aria-label="Kaart met acht fracties en jouw wetsvoorstel. Fracties die voor zijn, zijn rood."></svg></figure></div>
       <div><h3>Tweede Kamer</h3><svg id="wet-tk" role="img" aria-label="Stemmen in de Tweede Kamer"></svg><h3>Eerste Kamer</h3><svg id="wet-ek" role="img" aria-label="Stemmen in de Eerste Kamer"></svg></div>
@@ -127,7 +134,8 @@
       <p>Het spel is een <i>ruimtelijk stemmodel</i>. Een voorstel is een punt <i>x</i> in een vlak. Fractie <i>i</i> heeft een ideaalpunt <i>w<sub>i</sub></i> en een speelruimte <i>r<sub>i</sub></i>, en stemt voor als:</p>
       <p class="formule"><math display="block"><mo>‖</mo><mi>x</mi><mo>−</mo><msub><mi>w</mi><mi>i</mi></msub><mo>‖</mo><mo>≤</mo><msub><mi>r</mi><mi>i</mi></msub></math></p>
       <p>Gaat het maar om één kwestie, dan wint de wens van de middelste kiezer van elk ander voorstel. Duncan Black bewees dat in 1948. Met twee kwesties tegelijk verdwijnt die zekerheid. Bijna altijd bestaat er een tegenvoorstel dat een meerderheid liever heeft, en daartegen weer een. Richard McKelvey liet in 1976 zien dat zo’n reeks vrijwel overal kan uitkomen, ook ver van wat de meesten willen.</p>
-      <p>Hieronder kiezen de acht fracties steeds tussen de huidige tekst en één tegenvoorstel. Iedereen stemt eerlijk voor wat het dichtst bij de eigen wens ligt. De computer zoekt telkens het winnende voorstel dat het verst van het midden ligt.</p>
+      <p>Hieronder kiezen de acht fracties steeds tussen de huidige tekst en één tegenvoorstel. Iedereen stemt eerlijk voor wat het dichtst bij de eigen wens ligt.</p>
+      <p class="kijkwijzer">De computer zoekt telkens het winnende voorstel dat het verst van het midden ligt. Het gele papier is het voorstel. Kijk hoe het steeds verder van het midden wegdwaalt, terwijl er elke keer een meerderheid voor was.</p>
       <figure class="plaat"><svg id="dwaalkaart" role="img" aria-labelledby="dwaal-tekst"></svg></figure>
       <div class="kies"><button type="button" class="hoofd" id="dwaal">Doe een tegenvoorstel</button><button type="button" id="dwaal-weer">Terug naar het midden</button></div>
       <p class="zeg" id="dwaal-tekst" aria-live="polite"></p>
@@ -142,6 +150,7 @@
   <article id="steun">
     <h2>12 november 2026: een coalitiepartij stemt tegen</h2>
     <p>Een kabinet zonder meerderheid moet voor elk plan op zoek. Bij de belastingen voor 2027 liep dat hoog op. D66 en CDA sloten een akkoord met PRO en Volt dat ongeveer een miljard euro verschoof van belasting op werk naar belasting op vermogen. Coalitiepartner VVD vond zich gepasseerd en stemde tegen het plan van haar eigen kabinet. Vind de ontbrekende stemmen.</p>
+    <p class="kijkwijzer">Hier kun je de stemming van die dag nadoen. Klik op een partij om haar voor of tegen te laten stemmen, en kijk of de rode zetels de 76 halen.</p>
     <div class="vel"><div class="zalen gelijk steunzalen"><div><h3>Tweede Kamer, 12 november 2026</h3><svg id="stem-tk" role="img" aria-label="De Tweede Kamer. Fracties die voor stemmen zijn rood."></svg></div><div id="blok-ek" hidden><h3>Eerste Kamer, 15 december 2026</h3><svg id="stem-ek" role="img" aria-label="De Eerste Kamer: 45 stemmen voor, 30 tegen."></svg></div><div class="biljet" id="biljet2"></div></div></div>
     <p class="zeg" id="steun-tekst" aria-live="polite"></p>
     <div class="kies"><button type="button" class="hoofd" id="echt">Laat zien hoe het ging</button></div>
@@ -161,7 +170,8 @@
 
   <article id="kiesrecht">
     <h2>Wie mocht er meedoen?</h2>
-    <p>Een parlement is pas van iedereen als iedereen mag stemmen. Dat duurde na Thorbecke nog zeventig jaar. Hieronder staan honderd volwassenen, vijftig mannen en vijftig vrouwen. Rood heeft kiesrecht.</p>
+    <p>Een parlement is pas van iedereen als iedereen mag stemmen. Dat duurde na Thorbecke nog zeventig jaar.</p>
+    <p class="kijkwijzer">Hieronder staan honderd volwassenen, vijftig mannen en vijftig vrouwen. Rood heeft kiesrecht. Schuif door de jaren en kijk wie er bij komt.</p>
     <figure class="plaat"><svg id="kiesplaat" role="img" aria-labelledby="kies-tekst"></svg></figure>
     <label for="jaar">Jaar <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="0" max="5" value="0">
     <p class="zeg" id="kies-tekst" aria-live="polite"></p>

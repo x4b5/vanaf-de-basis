@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Paytone+One&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="diepzee.css?v=1">
 </head>
 <body>
@@ -22,6 +22,7 @@
       <div><p class="lede">Het grootste leefgebied op aarde is donker, bijna bevroren en staat onder een druk die een onderzeeboot verkreukelt. Toch zit het vol dieren. Zak mee en kijk wie waar woont.</p>
       <div class="leeswijzer"><p>De pagina loopt van boven naar beneden, net als de zee. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
     </div>
+    <p class="kijkwijzer">Dit is het uitzicht vanuit een duikboot. Daal af met de knop of de schuif, of spring naar een diepte. Eronder lees je hoe zwaar het water drukt en hoeveel licht er nog is.</p>
     <div class="duik">
       <div class="plaat"><svg id="duik" role="img" aria-label="Uitzicht onder water"></svg></div>
       <div class="duik-rij"><button type="button" class="hoofd" id="daal">Daal af</button><div><input type="range" id="diepte" min="0" max="10935" step="1" value="0" aria-label="Diepte"></div><button type="button" id="lamp" aria-pressed="true">Lamp aan</button></div>
@@ -37,7 +38,8 @@
 <main class="kolom">
   <section id="lucht" data-diep="10">
     <h2>De eerste tien meter wegen het zwaarst</h2>
-    <p>Water is zwaar. Een kolom van tien meter drukt even hard als de hele dampkring erboven. Op tien meter diepte is de druk dus verdubbeld, en elke volgende tien meter komt er evenveel bij. Trek twee ballonnen mee naar beneden: een met lucht en een met water.</p>
+    <p>Water is zwaar. Een kolom van tien meter drukt even hard als de hele dampkring erboven. Op tien meter diepte is de druk dus verdubbeld, en elke volgende tien meter komt er evenveel bij.</p>
+    <p class="kijkwijzer">Trek twee ballonnen mee naar beneden: een met lucht en een met water. Kijk welke krimpt, en waar dat het snelst gaat.</p>
     <div class="twee vol">
       <figure class="plaat"><svg id="l-svg" role="img" aria-label="Een ballon met lucht en een ballon met water op een gekozen diepte"></svg></figure>
       <div class="stapel"><div><label for="l-diep">Diepte <output id="o-l-diep" for="l-diep"></output></label><input type="range" id="l-diep" min="0" max="60" step="1" value="0"></div>
@@ -54,7 +56,7 @@
 
   <section id="kleur" data-diep="100">
     <h2>Rood verdwijnt als eerste</h2>
-    <p>Water slikt licht in, maar niet elke kleur even snel. Rood is na een paar meter op, blauw houdt het honderden meters vol. Laat het rif zakken en kijk wat er met de garnaal gebeurt.</p>
+    <p class="kijkwijzer">Water slikt licht in, maar niet elke kleur even snel. Rood is na een paar meter op, blauw houdt het honderden meters vol. Laat het rif zakken en kijk wat er met de garnaal gebeurt.</p>
     <figure class="plaat vol" style="margin-top:22px"><svg id="k-svg" role="img" aria-label="Een rif met een rode garnaal, een gele, een blauwe en een oranje vis, gezien bij het licht op de gekozen diepte"></svg></figure>
     <div class="twee vol gelijk"><div class="stapel"><div><label for="k-diep">Diepte <output id="o-k-diep" for="k-diep"></output></label><input type="range" id="k-diep" min="0" max="200" step="1" value="0"></div><div><button type="button" id="k-lamp" aria-pressed="false">Lamp uit</button></div><p class="uitkomst" id="k-tekst" aria-live="polite"></p></div>
       <div class="stapel"><p>Zoveel is er over van elke kleur daglicht:</p><div id="k-balk"></div></div></div>
@@ -69,12 +71,14 @@
   <section id="verstoppen" data-diep="600">
     <h2>Nergens iets om je achter te verstoppen</h2>
     <p>Op zeshonderd meter is er geen steen, geen plant en geen bodem in zicht. Van boven komt nog een heel zwak blauw schijnsel. Rovers kijken omhoog en zoeken naar een schaduw. De bijlvis lost dat op met lampen in zijn buik. Je ziet hem hier recht van onderen. Zet zijn lampen goed.</p>
+    <p class="kijkwijzer">Je kijkt van onderaf naar een vis, zoals een rover doet. Zet zijn buiklampen precies zo fel als het licht van boven, dan verdwijnt hij. Probeer het ook op een andere diepte.</p>
     <div class="twee vol om"><div class="stapel"><div><label for="b-licht">Buiklampen <output id="o-b-licht" for="b-licht"></output></label><input type="range" id="b-licht" min="0" max="100" step="1" value="0"></div><div><label for="b-diep">Diepte <output id="o-b-diep" for="b-diep"></output></label><input type="range" id="b-diep" min="350" max="850" step="10" value="500"></div><p class="uitkomst" id="b-tekst" aria-live="polite"></p></div>
       <figure class="plaat"><svg id="b-svg" role="img" aria-label="Een vis van onderaf gezien, als silhouet tegen het licht van boven"></svg></figure></div>
     <div class="twee vol na om midden"><div class="stapel"><p>Zelf licht maken is in de diepzee geen uitzondering maar de regel. Onderzoekers telden bij Californië zeventien jaar lang wat er voor de camera van hun duikrobots kwam, van de oppervlakte tot 3.900 meter. Van de 350 duizend waarnemingen was 76 procent een dier dat licht kan geven. Ze gebruiken het om te lokken, te waarschuwen, elkaar te vinden of een rover af te leiden.</p></div><figure class="foto"><img src="foto/buik.jpg" width="900" height="604" alt="Blauwe lichtpuntjes in het donker, in de vorm van de buik van een visje." loading="lazy"><figcaption>Een echte bijlvis van onderen, gefotografeerd in het donker. Op de foto lijkt het licht feller dan het was. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Hatchetfish_bioluminescence.jpg">HulloThere</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure></div>
     <h3 class="na">Welke huid houdt je onzichtbaar?</h3>
     <p>Sommige rovers dragen een zoeklicht. Kies welk licht er schijnt.</p>
     <div class="keuzerij" id="h-lamp"></div>
+    <p class="kijkwijzer">Vier vissen met elk een andere huid in jouw zoeklicht. Het percentage is het deel van het licht dat ze terugkaatsen. Wissel de kleur van de lamp en kijk wie er opduikt.</p>
     <figure class="plaat vol"><svg id="h-svg" role="img" aria-label="Vier vissen met een verschillende huid in een zoeklicht"></svg></figure>
     <p class="uitkomst" id="h-tekst" aria-live="polite"></p>
     <details class="diep"><summary>Ultrazwart: hoe een huid bijna alle licht vangt</summary><div class="diep-in">
@@ -86,7 +90,7 @@
 
   <section id="nacht" data-diep="450">
     <h2>Elke nacht verhuizen er miljarden dieren</h2>
-    <p>In de Tweede Wereldoorlog zagen sonarbedieners van de Amerikaanse marine iets vreemds: een tweede zeebodem, op een paar honderd meter, waar geen bodem kon zijn. En hij bewoog. Overdag hing hij diep, 's avonds kwam hij omhoog. Het bleken dieren, vooral lantaarnvissen, die met hun zwemblaas het geluid weerkaatsten. Schuif door een etmaal.</p>
+    <p class="kijkwijzer">In de Tweede Wereldoorlog zagen sonarbedieners van de Amerikaanse marine iets vreemds: een tweede zeebodem, op een paar honderd meter, waar geen bodem kon zijn. En hij bewoog. Overdag hing hij diep, 's avonds kwam hij omhoog. Het bleken dieren, vooral lantaarnvissen, die met hun zwemblaas het geluid weerkaatsten. Schuif door een etmaal. Van links naar rechts loopt de tijd, van boven naar beneden de diepte. Elk wit stipje zijn dieren die het geluid terugkaatsen.</p>
     <figure class="plaat vol" style="margin-top:22px"><svg id="n-svg" role="img" aria-label="Echobeeld van een etmaal: de laag met dieren stijgt bij zonsondergang en zakt bij zonsopkomst"></svg><figcaption>Links staat de diepte in meter. De vorm is geschetst naar echte echobeelden.</figcaption></figure>
     <div class="vol"><label for="n-uur">Tijd <output id="o-n-uur" for="n-uur"></output></label><input type="range" id="n-uur" min="0" max="23.75" step="0.25" value="12"></div>
     <p class="uitkomst" id="n-tekst" aria-live="polite"></p>
@@ -95,7 +99,8 @@
 
   <section id="sneeuw" data-diep="1000">
     <h2>Het sneeuwt er altijd</h2>
-    <p>Onder duizend meter groeit niets meer op zonlicht. Bijna alles leeft van wat er van boven komt: dode algen, uitwerpselen, slijm, vervellingen. Die vlokken heten zeesneeuw. Onderweg wordt er flink van gesnoept. Kijk hoeveel er aankomt van honderd gram.</p>
+    <p>Onder duizend meter groeit niets meer op zonlicht. Bijna alles leeft van wat er van boven komt: dode algen, uitwerpselen, slijm, vervellingen.</p>
+    <p class="kijkwijzer">Die vlokken heten zeesneeuw. Onderweg wordt er flink van gesnoept. Kijk hoeveel er aankomt van honderd gram. De gele streep is de diepte waarop je kijkt.</p>
     <div class="twee vol"><figure class="plaat"><svg id="s-svg" role="img" aria-label="Witte vlokken die naar beneden vallen en steeds minder worden"></svg></figure>
       <div class="stapel"><div><label for="s-diep">Diepte <output id="o-s-diep" for="s-diep"></output></label><input type="range" id="s-diep" min="100" max="10900" step="50" value="1000"></div><p class="uitkomst" id="s-tekst" aria-live="polite"></p><p>Dat verklaart hoe diepzeedieren eruitzien. Ze zijn zuinig: weinig spieren, slap vlees, trage bewegingen. Ze laten geen maaltijd lopen: grote bekken en magen die uitrekken. En ze wachten liever dan dat ze jagen.</p></div></div>
     <p>Voor het klimaat telt die sneeuw ook. Koolstof die diep genoeg zakt, komt pas na honderden jaren weer aan de oppervlakte. Zonder dit transport zat er flink meer CO₂ in de lucht.</p>
@@ -108,14 +113,17 @@
   <section id="bron" data-diep="2500">
     <h2>Een oase zonder zon</h2>
     <div class="twee vol midden"><div class="stapel"><p>In 1977 zakten geologen met de duikboot Alvin bij de Galapagoseilanden naar 2.500 meter. Ze zochten warm water en vonden een tuin: mosselen zo groot als een schoenzool, witte krabben, wormen in kokers langer dan een mens. Er was geen bioloog aan boord, want niemand had er leven verwacht.</p><p>Zulke plekken liggen waar de aardkorst openscheurt. Kies hieronder een cijfer en volg het water van de zee naar de magma en weer terug.</p></div><figure class="foto"><img src="foto/roker.jpg" width="760" height="760" alt="Dikke, donkere wolken stijgen op uit pijpen van gesteente op de zeebodem, beschenen door een lamp." loading="lazy"><figcaption>Een zwarte roker op de bodem van de Atlantische Oceaan. In het lamplicht lijkt de wolk blauw. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg">P. Rona, NOAA/NURP</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure></div>
+    <p class="kijkwijzer">Dit is een doorsnede van de zeebodem. Kies een cijfer en volg het water: koud erin, langs het hete magma, en kokendheet weer naar buiten.</p>
     <figure class="plaat vol" style="margin-top:32px"><svg id="br-svg" role="img" aria-label="Doorsnede van de zeebodem bij een hete bron, met genummerde onderdelen"></svg></figure>
     <div class="cijferlijst vol" id="br-lijst"></div><p class="plaattekst" id="br-tekst" aria-live="polite"></p>
     <h3 class="na">Water van 400 graden dat niet kookt</h3>
     <p>Aan het strand kookt water bij honderd graden. Druk houdt de belletjes tegen. Zoek zelf op waar het nog lukt.</p>
+    <p class="kijkwijzer">De rode lijn is de grens tussen stoom en vloeibaar water. Onderaan staat de temperatuur, links de diepte. De gele stip is jouw keuze: zak dieper en kijk wanneer heet water vloeibaar blijft.</p>
     <div class="twee vol om"><div class="stapel"><div><label for="kk-temp">Temperatuur <output id="o-kk-temp" for="kk-temp"></output></label><input type="range" id="kk-temp" min="60" max="440" step="5" value="200"></div><div><label for="kk-diep">Diepte <output id="o-kk-diep" for="kk-diep"></output></label><input type="range" id="kk-diep" min="0" max="3000" step="10" value="0"></div><p class="uitkomst" id="kk-tekst" aria-live="polite"></p></div>
       <figure class="plaat"><svg id="kk-svg" role="img" aria-label="Grafiek met temperatuur en diepte, verdeeld in stoom en vloeibaar water"></svg></figure></div>
     <h3 class="na">Een worm zonder mond</h3>
     <p>De kokerworm heeft geen mond, geen maag en geen darm. Kies een onderdeel en zie hoe hij toch aan eten komt.</p>
+    <p class="kijkwijzer">Dit is een kokerworm, opengesneden. Hij heeft geen mond en geen darmen. Kies een cijfer en zoek uit hoe hij dan aan eten komt.</p>
     <div class="twee vol"><div class="stapel"><figure class="foto"><img src="foto/kokerwormen.jpg" width="1200" height="675" alt="Tientallen witte kokers met felrode pluimen op zwart gesteente, met gele anemonen ertussen." loading="lazy"><figcaption>Kokerwormen bij de Galapagoseilanden, met anemonen en mosselen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Riftia_tube_worm_colony_Galapagos_2011.jpg">NOAA Okeanos Explorer, 2011</a>, publiek domein, verkleind.</figcaption></figure><p>Dit heet chemosynthese: voedsel maken met energie uit een chemische stof in plaats van uit licht. Helemaal los van de zon staat het hier niet. De zuurstof waarmee de bacteriën het gas verbranden, is ooit door algen en planten gemaakt. Er zijn microben in de zeebodem die ook die niet nodig hebben.</p><p>Hete bronnen zijn niet de enige plek. In 2024 zagen onderzoekers in de troggen bij Kamtsjatka velden kokerwormen en schelpdieren op 5.800 tot 9.533 meter. Zij leven van methaan en zwavelwaterstof die uit het slib sijpelen.</p></div>
       <div><figure class="plaat"><svg id="wo-svg" role="img" aria-label="Doorsnede van een kokerworm, met genummerde onderdelen"></svg></figure><div class="cijferlijst" id="wo-lijst"></div><p class="plaattekst" id="wo-tekst" aria-live="polite" style="margin-top:12px"></p></div></div>
     <details class="diep"><summary>Voorbij het kritieke punt, en of het leven hier begon</summary><div class="diep-in">
@@ -129,6 +137,7 @@
   <section id="walvis" data-diep="4000">
     <h2>Eén walvis voedt een dorp, tientallen jaren lang</h2>
     <p>Op vier kilometer ligt de diepzeevlakte: modder tot aan de horizon, twee graden of kouder, met een paar gram voedsel per jaar op elke vierkante meter. En dan valt er veertig ton walvis naar beneden. Voor de vijftig vierkante meter eronder is dat volgens een vaak aangehaalde schatting minstens zoveel voedsel als er anders in tweeduizend jaar valt.</p>
+    <p class="kijkwijzer">Een dode walvis op de bodem. Kies een fase en kijk wie er dan van leeft, van de eerste maanden tot tientallen jaren later.</p>
     <figure class="plaat vol" style="margin-top:22px"><svg id="wv-svg" role="img" aria-label="Een dode walvis op de zeebodem, in de gekozen fase van vergaan"></svg></figure>
     <div class="vol"><label for="wv-tijd">Tijd sinds de val <output id="o-wv-tijd" for="wv-tijd"></output></label><input type="range" id="wv-tijd" min="0" max="100" step="1" value="6"></div>
     <p class="uitkomst" id="wv-tekst" aria-live="polite"></p>
@@ -143,6 +152,7 @@
   <section id="knollen" data-diep="4300">
     <h2>Stenen die groeien, en wie ze wil hebben</h2>
     <p>Op delen van de vlakte ligt de bodem vol donkere knollen, zo groot als een aardappel. Ze groeien laagje voor laagje uit metalen die in het zeewater en het slib zijn opgelost, vaak rond een haaientand of een splinter steen. Kies een maat.</p>
+    <p class="kijkwijzer">Midden in de tekening is één knol doorgezaagd. Elke ring is een laag die er later bij kwam, net als bij een boom. Kies een maat en lees hoe lang het groeien duurde.</p>
     <div class="twee vol"><figure class="plaat"><svg id="kn-svg" role="img" aria-label="Een doorgezaagde mangaanknol met groeiringen, op een bodem vol knollen"></svg></figure>
       <div class="stapel"><div><label for="kn-maat">Doorsnede van de knol <output id="o-kn-maat" for="kn-maat"></output></label><input type="range" id="kn-maat" min="1" max="15" step="1" value="6"></div><p class="uitkomst" id="kn-tekst" aria-live="polite"></p><p>In de Clarion-Clippertonzone, tussen Hawaï en Mexico, ligt naar schatting 21 miljard ton. Daarin zit ongeveer 28 procent mangaan, en ruim twee procent nikkel, koper en kobalt samen. Die metalen zijn nodig voor batterijen en leidingen.</p></div></div>
     <div class="kanten drie vol na"><figure class="foto"><img src="foto/knol.jpg" width="800" height="520" alt="Een ronde, donkere knol met een oppervlak als een bloemkool." loading="lazy"><figcaption>Een mangaanknol, in 1982 opgehaald uit de Stille Oceaan. Het beeld is twintig centimeter breed. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Manganknolle.jpg">Koelle</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure><div><h3>Waarom wel</h3><p>De knollen liggen los, dus er hoeft geen berg voor open en er woont niemand. Mijnen op land kosten regenwoud en vervuilen rivieren. Voorstanders willen ook minder afhankelijk zijn van enkele landen die nu de metalen leveren.</p></div>
@@ -157,7 +167,8 @@
 
   <section id="vis" data-diep="8200">
     <h2>Waarom er onder 8.200 meter geen vis zwemt</h2>
-    <p>De aarde heeft troggen tot elf kilometer. Vlokreeftjes leven tot op de bodem. Vissen houden er eerder mee op, en dat ligt niet aan het eten. Druk perst water tussen de eiwitten in hun cellen, waardoor die hun vorm verliezen. Vissen weren zich met een stof die eiwitten stevig houdt: TMAO, ook de stof waar zeevis naar ruikt. Houd deze vis in leven en breng hem zo diep mogelijk.</p>
+    <p>De aarde heeft troggen tot elf kilometer. Vlokreeftjes leven tot op de bodem. Vissen houden er eerder mee op, en dat ligt niet aan het eten. Druk perst water tussen de eiwitten in hun cellen, waardoor die hun vorm verliezen. Vissen weren zich met een stof die eiwitten stevig houdt: TMAO, ook de stof waar zeevis naar ruikt.</p>
+    <p class="kijkwijzer">Houd deze vis in leven en breng hem zo diep mogelijk. De balk laat zien hoeveel er in zijn lichaam is opgelost. Hij heeft genoeg als de gekleurde rand het streepje 'nodig' haalt, maar te veel is ook niet goed.</p>
     <div class="twee vol"><figure class="plaat"><svg id="v-svg" role="img" aria-label="Een slakdolf met een balk die toont hoeveel stof er in zijn lichaam is opgelost"></svg></figure>
       <div class="stapel"><div><label for="v-diep">Diepte in meter <output id="o-v-diep" for="v-diep"></output></label><input type="range" id="v-diep" min="0" max="10900" step="50" value="1000"></div><div><label for="v-stof">TMAO in het lichaam <output id="o-v-stof" for="v-stof"></output></label><input type="range" id="v-stof" min="0" max="990" step="5" value="45"></div><p class="uitkomst" id="v-tekst" aria-live="polite" style="min-height:7.6em"></p></div></div>
     <p>Dat was een voorspelling uit 2014: ergens rond 8.200 meter is een vis even zout als de zee, en dan is de rek eruit. In 2022 filmden onderzoekers bij Japan een slakdolf op 8.336 meter. Dieper is er nooit een gezien. Dieren zonder ruggengraat hebben dit probleem niet. Zij zijn van zichzelf al even zout als zeewater.</p>
@@ -171,7 +182,8 @@
 
   <section id="bol" data-diep="10935">
     <h2>Zelf naar de bodem</h2>
-    <p>Een mens kan niet zonder lucht, en lucht wordt samengeperst. Dus moet er een wand omheen die de hele zee tegenhoudt. De beste vorm is een bol, want die verdeelt de druk overal gelijk. Kies het materiaal en de dikte, en laat hem zakken. Eerst onbemand.</p>
+    <p>Een mens kan niet zonder lucht, en lucht wordt samengeperst. Dus moet er een wand omheen die de hele zee tegenhoudt. De beste vorm is een bol, want die verdeelt de druk overal gelijk.</p>
+    <p class="kijkwijzer">Kies het materiaal en de dikte, en laat hem zakken. Eerst onbemand.</p>
     <div class="twee vol"><figure class="plaat"><svg id="d-svg" role="img" aria-label="Een duikbol met twee mensen op weg naar de bodem"></svg></figure>
       <div class="stapel"><div class="keuzerij" id="d-stof"></div><div><label for="d-wand">Dikte van de wand <output id="o-d-wand" for="d-wand"></output></label><input type="range" id="d-wand" min="5" max="160" step="1" value="30"></div><button type="button" class="hoofd" id="d-zak">Laat zakken</button><p class="uitkomst" id="d-tekst" aria-live="polite" style="min-height:7.6em"></p>
         <p>Of neem de wand van een echte duikbol:</p><div class="keuzerij" id="d-voor"><button type="button" data-v="beebe">Bathysfeer, 1934</button><button type="button" data-v="trieste">Trieste, 1960</button><button type="button" data-v="factor">Limiting Factor, 2019</button></div></div></div>
@@ -185,7 +197,8 @@
 
   <section id="kaart-deel" data-diep="0">
     <h2>Weer boven: wat nog niemand heeft gezien</h2>
-    <p>Radiogolven komen niet door water, dus een satelliet kan de bodem niet zien. Hij meet alleen hoe het zeeoppervlak een beetje opbolt boven een onderzeese berg. Voor details moet er een schip overheen met geluid. Dit verzonnen stuk zeebodem is 60 bij 36 kilometer. Er is één hete bron. Vind hem.</p>
+    <p>Radiogolven komen niet door water, dus een satelliet kan de bodem niet zien. Hij meet alleen hoe het zeeoppervlak een beetje opbolt boven een onderzeese berg. Voor details moet er een schip overheen met geluid.</p>
+    <p class="kijkwijzer">Dit verzonnen stuk zeebodem is 60 bij 36 kilometer. Er is één hete bron. Vind hem. Op de kaart is blauw diep en geel of rood hoog. Klik op de kaart om te kiezen waar je gaat kijken.</p>
     <div class="twee vol"><figure class="plaat"><div class="kaartvak"><canvas id="kaart" tabindex="0" role="application" aria-label="Kaart van de zeebodem. Verplaats het vizier met de pijltjes en druk op Enter om te peilen."></canvas><div id="ka-vizier"></div></div><figcaption>Blauw is diep, geel en rood is hoog. Klik op de kaart.</figcaption></figure>
       <div class="stapel"><div class="keuzerij" id="ka-keus"></div><p class="uitkomst" id="ka-tekst" aria-live="polite">Dit is wat satellieten zien. Ergens ligt een hete bron.</p><dl class="meters drie"><div><dt>In kaart</dt><dd id="ka-deel"></dd></div><div><dt>Uren</dt><dd id="ka-uur"></dd></div><div><dt>Duiken</dt><dd id="ka-cam"></dd></div></dl><div><button type="button" id="ka-op">Begin opnieuw</button></div></div></div>
     <p>In 2026 was 28,7 procent van de zeebodem met zulke metingen in kaart gebracht. Met eigen ogen of een camera is het veel minder. Alle duiken sinds 1958 samen, zo'n 44 duizend, hebben minder dan 0,001 procent van de diepe zeebodem laten zien. Dat is ongeveer een tiende van België. Vrijwel alles wat je hier las, komt uit dat ene stukje.</p>

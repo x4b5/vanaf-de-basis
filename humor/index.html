@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chango&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=12">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="humor.css?v=1">
 </head>
 <body>
@@ -23,6 +23,7 @@
     </div>
     <div class="vertel"><p id="tank-a">Twee vissen zitten in een tank.</p><p id="tank-b">Zegt de een tegen de ander: ‘Weet jij hoe je dit ding bestuurt?’</p></div>
     <div class="kies"><button type="button" class="hoofd" id="tank-verder" hidden>En toen?</button></div>
+    <p class="kijkwijzer">Links staat wat je bij het begin van de grap voor je ziet. Druk op de knop: rechts verschijnt wat het laatste woord ervan maakt.</p>
     <figure class="plaat"><svg id="tankplaat" role="img" aria-label="Links wat je eerst voor je ziet, rechts wat je na het laatste woord ziet."></svg></figure>
     <p class="zeg" id="tank-tekst" aria-live="polite"></p>
     <div class="draai" id="tank-draai">
@@ -41,6 +42,7 @@
     <p>Van de twaalf versies die je hierboven kunt maken, is er één de grap. De andere elf hebben bijna dezelfde woorden. Wat die ene heeft, is een zin waar <b>twee verhalen</b> op passen. Je kiest zonder het te merken het eerste verhaal, en het laatste woord gooit je in het tweede.</p>
     <p>Dat is de kern van de bekendste humortheorie. Je hoofd voorspelt steeds wat er komt. Humor ontstaat als die voorspelling botst met wat er gebeurt. Vakmensen noemen dat <b>incongruentie</b>: twee dingen die niet bij elkaar passen. Immanuel Kant schreef in 1790 al dat lachen ontstaat als een gespannen verwachting plotseling in niets verandert.</p>
     <p>Een verwachting moet je wel eerst opbouwen. Kijk hoeveel gewone boodschappen je daarvoor nodig hebt.</p>
+    <p class="kijkwijzer">Dit is een boodschappenlijstje met onderaan de grap. Zet er meer of minder gewone boodschappen boven en kijk wanneer de laatste regel nog werkt.</p>
     <figure class="plaat"><svg id="lijstplaat" role="img" aria-labelledby="lijst-tekst"></svg></figure>
     <label for="aantal">Gewone boodschappen vooraf <output id="o-aantal" for="aantal"></output></label><input type="range" id="aantal" min="0" max="6" value="2">
     <div class="kies"><button type="button" data-laatste="kaas" aria-pressed="false">kaas</button><button type="button" data-laatste="grit" aria-pressed="false">kattengrit</button><button type="button" data-laatste="alibi" aria-pressed="true">een alibi</button><button type="button" data-laatste="hoek" aria-pressed="false">tangens</button></div>
@@ -51,6 +53,7 @@
     <h3>Een grappig woord dat niets betekent</h3>
     <p>Zelfs zonder verhaal kan iets grappig klinken. De Canadese psycholoog Chris Westbury liet mensen kiezen tussen verzonnen woorden. Het woord met de ongewoonste letters won meestal: <i>finglam</i> versloeg <i>clester</i>. Bij de proefpersoon die het best te voorspellen was, klopte dat in 92% van de gevallen. Verzin er zelf twee.</p>
     <div class="velden"><label>Eerste woord<input type="text" id="woord-a" maxlength="16" value="kwibbelpuf" autocomplete="off" spellcheck="false"></label><label>Tweede woord<input type="text" id="woord-b" maxlength="16" value="rentade" autocomplete="off" spellcheck="false"></label></div>
+    <p class="kijkwijzer">Typ twee woorden. Links staan woorden met gewone lettercombinaties, rechts woorden met vreemde. Voorspel eerst welk woord je grappiger vindt.</p>
     <figure class="plaat"><svg id="woordplaat" role="img" aria-labelledby="woord-tekst"></svg></figure>
     <p class="zeg" id="woord-tekst" aria-live="polite"></p>
 
@@ -59,6 +62,7 @@
       <p class="formule"><math display="block"><mi>D</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>m</mi></munder><mi>P</mi><mo>(</mo><mi>m</mi><mo>|</mo><mi>w</mi><mo>)</mo><msub><mi>log</mi><mn>2</mn></msub><mi>P</mi><mo>(</mo><mi>m</mi><mo>|</mo><mi>w</mi><mo>)</mo></math></p>
       <p>Bij twee betekenissen is dat hooguit 1 bit, als ze even waarschijnlijk zijn. De tweede maat is de <b>afstand</b>: worden de betekenissen door verschillende woorden gesteund? Zet woorden aan en uit.</p>
       <div class="kies"><button type="button" data-woord="vissen" aria-pressed="true">vissen</button><button type="button" data-woord="zwemmen" aria-pressed="false">zwemmen</button><button type="button" data-woord="besturen" aria-pressed="true">besturen</button><button type="button" data-woord="schieten" aria-pressed="false">schieten</button></div>
+      <p class="kijkwijzer">De bovenste balk laat zien aan welke tank je denkt: een vissenbak of een legertank. Kies een werkwoord en kijk hoe de balk verschuift. Eronder staat hoe dubbelzinnig de zin is en hoe ver de twee betekenissen uit elkaar liggen.</p>
       <figure class="plaat"><svg id="kaoplaat" role="img" aria-labelledby="kao-tekst"></svg></figure>
       <p class="zeg" id="kao-tekst" aria-live="polite"></p>
       <p>De gewichten per woord hebben wij gekozen. In het onderzoek kwamen ze uit oordelen van mensen, voor 435 zinnen. Beide maten waren hoger bij woordspelingen dan bij gewone zinnen. Maar hóe grappig een woordspeling was, hing alleen samen met de afstand, en dat verband was bescheiden (r = 0,28). Dubbelzinnigheid maakt iets tot een woordspeling. Grappig is een andere vraag.</p>
@@ -75,6 +79,7 @@
     <h2>Het goede woord achteraan</h2>
     <p>Als humor een omslag is, maakt het uit wáár die valt. Hieronder staat drie keer dezelfde grap over dezelfde opa.</p>
     <div class="kies"><button type="button" data-zin="a" aria-pressed="false">Versie 1</button><button type="button" data-zin="b" aria-pressed="false">Versie 2</button><button type="button" data-zin="c" aria-pressed="true">Versie 3</button></div>
+    <p class="kijkwijzer">Dezelfde grap in drie volgordes. Rood is het woord waarop alles omslaat, bruin is wat er daarna nog komt. Kies welke versie het beste werkt, en kijk dan hoeveel bruin er staat.</p>
     <figure class="plaat"><svg id="zinplaat" role="img" aria-labelledby="zin-tekst"></svg></figure>
     <p class="zeg" id="zin-tekst" aria-live="polite"></p>
     <p>Dat het woord dat alles omgooit het liefst helemaal aan het eind staat, is het enige aan timing waar de meesten het over eens zijn. Een beroemde andere wijsheid sneuvelde toen taalkundigen gingen meten. Salvatore Attardo en Lucy Pickering namen twintig vertelde grappen op en zochten de veelbesproken stilte vlak vóór de clou. Ze vonden er geen bewijs voor. Ook gingen de vertellers daar niet duidelijk sneller of langzamer praten.</p>
@@ -83,7 +88,8 @@
 
   <article id="onschuldig">
     <h2>Mis, maar niet erg</h2>
-    <p>Een botsing met wat je verwacht kan ook een ongeluk zijn. Wat maakt het verschil tussen een lach en een schrik? De Amerikanen Peter McGraw en Caleb Warren geven een kort antwoord. Er moet <b>iets mis</b> zijn, het moet <b>onschuldig</b> zijn, en je moet dat <b>tegelijk</b> zien. Laat iemand van de trap vallen.</p>
+    <p>Een botsing met wat je verwacht kan ook een ongeluk zijn. Wat maakt het verschil tussen een lach en een schrik? De Amerikanen Peter McGraw en Caleb Warren geven een kort antwoord. Er moet <b>iets mis</b> zijn, het moet <b>onschuldig</b> zijn, en je moet dat <b>tegelijk</b> zien.</p>
+    <p class="kijkwijzer">Laat iemand van de trap vallen. De twee cirkels zijn ‘er is iets mis’ en ‘niets aan de hand’. Waar ze overlappen, kun je lachen.</p>
     <figure class="plaat"><svg id="valplaat" role="img" aria-labelledby="val-tekst"></svg></figure>
     <p class="zeg" id="val-tekst" aria-live="polite"></p>
     <p class="groep">Wie valt er?</p><div class="kies"><button type="button" data-val="jij" aria-pressed="false">Jij</button><button type="button" data-val="vreemde" aria-pressed="true">Een vreemde</button><button type="button" data-val="baas" aria-pressed="false">Je baas</button><button type="button" data-val="oma" aria-pressed="false">Je oma</button></div>
@@ -94,6 +100,7 @@
     <h3>Te vroeg, te laat</h3>
     <p>In 2012 trof orkaan Sandy de oostkust van Amerika. Iemand twitterde namens de orkaan grappen, zoals dat ze zojuist het dak van een restaurant had geblazen en dat er nu gratis broodstengels waren voor iedereen. Onderzoekers lieten die berichten op tien momenten beoordelen, telkens door zo’n honderd andere mensen. <b>Wanneer waren ze het grappigst?</b></p>
     <div class="kies"><button type="button" data-sandy="0" aria-pressed="false">Vlak vóór de orkaan</button><button type="button" data-sandy="1" aria-pressed="false">8 dagen erna</button><button type="button" data-sandy="2" aria-pressed="false">15 dagen erna</button><button type="button" data-sandy="3" aria-pressed="false">36 dagen erna</button><button type="button" data-sandy="4" aria-pressed="false">99 dagen erna</button></div>
+    <p class="kijkwijzer">Hoe hoger de lijn, hoe grappiger mensen berichten over een orkaan vonden. Gok eerst wanneer dat het hoogst was, dan zie je de meting.</p>
     <figure class="plaat"><svg id="sandyplaat" role="img" aria-label="Grafiek van hoe grappig de berichten werden gevonden, van vlak voor tot 99 dagen na de orkaan."></svg></figure>
     <p class="zeg" id="sandy-tekst" aria-live="polite">Kies een moment.</p>
     <p>Vlak na de ramp is er te veel mis. Na een maand is er genoeg afstand. Na drie maanden kan het niemand meer schelen, en dan is er ook niets meer mis om over te lachen. ‘Tragedie plus tijd is komedie’ klopt dus half: er is ook een <b>te laat</b>. De verschillen zijn klein, minder dan één punt op een schaal van zeven.</p>
@@ -111,6 +118,7 @@
     <p>De oudste theorie is de minst vriendelijke. Plato zag in lachen vooral leedvermaak. Thomas Hobbes noemde het in 1651 een ‘plotselinge glorie’: je voelt je ineens beter dan een ander, of beter dan je eigen vroegere ik.</p>
     <p>Dat is te streng voor een woordgrap, maar er is een heel genre dat precies zo werkt. Kies een land en kijk over wie de domme grap gaat.</p>
     <div class="kies"><button type="button" data-land="nl" aria-pressed="true">Nederland</button><button type="button" data-land="de" aria-pressed="false">Duitsland</button><button type="button" data-land="en" aria-pressed="false">Engeland</button><button type="button" data-land="ie" aria-pressed="false">Ierland</button><button type="button" data-land="es" aria-pressed="false">Spanje</button><button type="button" data-land="fi" aria-pressed="false">Finland</button><button type="button" data-land="ca" aria-pressed="false">Oost-Canada</button></div>
+    <p class="kijkwijzer">Kies een land. De grote cirkel is het land zelf, de kleine de groep waar het grappen over maakt. Let op waar die kleine cirkel steeds ligt.</p>
     <figure class="plaat"><svg id="landplaat" role="img" aria-labelledby="land-tekst"></svg></figure>
     <p class="zeg" id="land-tekst" aria-live="polite"></p>
     <p>De socioloog Christie Davies verzamelde zulke grappen uit de hele wereld. De grap zegt niets over Belgen. Je kunt de naam vervangen en er verandert niets. Wat wel overal terugkomt, is de <b>plek</b> van het slachtoffer. Het is een groep aan de rand, die veel op de vertellers lijkt en net iets anders praat.</p>
@@ -146,7 +154,8 @@
     </div>
 
     <h3>Bouw zelf een lach</h3>
-    <p>Een lach is een vreemde manier van ademen. Je lichaam hakt één uitademing in korte noten. Draai aan het tempo, zet je geluid aan en kijk wat er in het lijf gebeurt.</p>
+    <p>Een lach is een vreemde manier van ademen. Je lichaam hakt één uitademing in korte noten.</p>
+    <p class="kijkwijzer">Draai aan het tempo, zet je geluid aan en kijk wat er in het lijf gebeurt. Links zie je het lichaam opengewerkt, rechts de lach als rijtje noten.</p>
     <figure class="plaat"><svg id="lachplaat" role="img" aria-label="Doorsnede van hoofd en borst met zes genummerde onderdelen, en de lach als rijtje noten."></svg></figure>
     <div class="cijferlijst" id="lach-lijst"></div>
     <p class="smal" id="lach-deel" aria-live="polite"></p>
@@ -185,6 +194,7 @@
     <h2>Hoe oud is deze grap?</h2>
     <p>Smaak verandert, de bouw veel minder. Schat bij elke grap wanneer hij voor het eerst is opgeschreven.</p>
     <div class="kaart"><p class="bij" id="oud-nr"></p><p class="grap" id="oud-grap"></p></div>
+    <p class="kijkwijzer">Raad hoe oud de grap is. Zet jouw gok op de tijdlijn, dan verschijnt het antwoord ernaast.</p>
     <figure class="plaat"><svg id="jaarplaat" role="img" aria-label="Tijdlijn van 2000 voor Christus tot nu, met jouw gok en het antwoord."></svg></figure>
     <label for="jaar">Jouw gok <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="-2000" max="2000" step="50" value="1500">
     <div class="kies"><button type="button" class="hoofd" id="oud-toon">Klopt dat?</button><button type="button" class="hoofd" id="oud-verder" hidden>Volgende grap</button></div>

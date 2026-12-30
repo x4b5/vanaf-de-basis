@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Kode+Mono:wght@600;700&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=12">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="geheimschrift.css?v=1">
 </head>
 <body>
@@ -19,7 +19,8 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
       <h1>Geheimschrift</h1>
-      <p class="lede">Je hebt een brief onderschept. De schrijver heeft elke letter een vast aantal plekken doorgeschoven in het alfabet, zoals Julius Caesar deed. Draai aan de schijf en lees mee.</p>
+      <p class="lede">Je hebt een brief onderschept.</p>
+      <p class="kijkwijzer lede">De schrijver heeft elke letter een vast aantal plekken doorgeschoven in het alfabet, zoals Julius Caesar deed. Draai aan de schijf en lees mee. Buiten staat de letter uit de brief, binnen de letter die bedoeld is.</p>
     </div>
     <div class="draai">
       <figure class="plaat"><svg id="schijfplaat" role="img" aria-labelledby="schijf-tekst"></svg></figure>
@@ -41,6 +42,7 @@
     <h2>Meer sleutels helpt niet</h2>
     <p>Caesar schoof volgens zijn levensbeschrijver Suetonius elke letter drie plekken op. Er zijn maar 25 draaiingen die iets veranderen, dus wie het idee kent, is in een paar minuten klaar. De Siciliaanse maffiabaas Bernardo Provenzano gebruikte een variant met cijfers. Mede daardoor werd hij in april 2006 gepakt.</p>
     <p>Een betere maker laat het schuiven los en geeft elke letter een willekeurige andere. Dan zijn er ruim 400 quadriljoen sleutels, een 4 met 26 nullen. Probeer er elke seconde een miljard en je bent miljarden jaren bezig. Toch ga jij deze brief zo lezen.</p>
+    <p class="kijkwijzer">Hoe hoger de balk, hoe vaker een letter voorkomt. Boven in de geheime brief, onder in gewoon Nederlands. De hoogste balk boven is dus waarschijnlijk de E.</p>
     <figure class="plaat"><svg id="letterplaat" role="img" aria-label="Boven hoe vaak elke letter voorkomt in de geheime brief, onder hoe vaak in gewoon Nederlands, beide van vaak naar zelden. De E komt in het Nederlands veruit het vaakst voor."></svg></figure>
     <p>Een ruil verandert wel de naam van een letter, maar niet hoe vaak hij langskomt. Zoek dus de E. Kies hieronder een oranje letter en wijs aan wat hij betekent. Korte woorden verraden daarna de rest.</p>
     <div class="paren" id="ruilbrief"></div>
@@ -80,13 +82,14 @@
     <p>Zo wordt de eerste E misschien een W en de volgende een T. De staven van daarnet worden vlak. Het heette eeuwenlang het geheimschrift dat niet te ontcijferen is. Hier is er een:</p>
     <div id="tref-geheim"></div>
     <h3>Eerst: hoe lang is het trefwoord?</h3>
-    <p>Leg de brief onder zichzelf en schuif. Bij de meeste standen valt een letter alleen door toeval gelijk. Ligt de kopie precies een trefwoord verder, dan zijn de letters boven elkaar met dezelfde draai gemaakt, en dan schijnt het Nederlands er weer doorheen.</p>
+    <p class="kijkwijzer">Leg de brief onder zichzelf en schuif. Bij de meeste standen valt een letter alleen door toeval gelijk. Ligt de kopie precies een trefwoord verder, dan zijn de letters boven elkaar met dezelfde draai gemaakt, en dan schijnt het Nederlands er weer doorheen. Gele letters vallen gelijk. Komt een balk eronder ver boven de stippellijn uit, dan heb je de lengte van het trefwoord.</p>
     <figure class="plaat"><svg id="kopieplaat" role="img" aria-labelledby="kopie-tekst"></svg></figure>
     <label for="kopie">Kopie opgeschoven <output id="o-kopie" for="kopie"></output></label><input type="range" id="kopie" min="1" max="12" value="1">
     <p class="zeg" id="kopie-tekst" aria-live="polite"></p>
     <h3>Dan: vijf keer Caesar</h3>
     <p>Elke vijfde letter kreeg dezelfde draai. Je hebt dus vijf gewone Caesarbrieven door elkaar, en die kun je al. Kies een plek en schuif tot de staven passen.</p>
     <div class="kies" role="group" aria-label="Plek in het trefwoord"><button type="button" data-plek="0" aria-pressed="true">1e letter</button><button type="button" data-plek="1" aria-pressed="false">2e</button><button type="button" data-plek="2" aria-pressed="false">3e</button><button type="button" data-plek="3" aria-pressed="false">4e</button><button type="button" data-plek="4" aria-pressed="false">5e</button></div>
+    <p class="kijkwijzer">Blauw is gewoon Nederlands, oranje is de brief op deze plek van het trefwoord. Verschuif tot de oranje pieken op de blauwe vallen. Dan heb je één letter van het trefwoord.</p>
     <figure class="plaat"><svg id="kolomplaat" role="img" aria-labelledby="kolom-tekst"></svg></figure>
     <label for="kolomschuif">Letter van het trefwoord <output id="o-kolomschuif" for="kolomschuif"></output></label><input type="range" id="kolomschuif" min="0" max="25" value="0">
     <p class="naam">Trefwoord</p><div id="tref-sleutel"></div>
@@ -125,7 +128,8 @@
   <article id="enigma">
     <h2>Een trefwoord van zeventienduizend letters</h2>
     <p>Het zwakke punt van een trefwoord is dat het zich herhaalt. Een machine kan die herhaling uitstellen. In de Enigma loopt stroom door drie rollen met verwarde draden, en bij elke toets draait er minstens één een stand door. Bij de volgende letter liggen er dus andere draden in de weg. Pas na 16.900 letters begint het patroon opnieuw.</p>
-    <p>Dit is een werkende Enigma met de echte bedrading. Druk een paar keer op dezelfde letter en volg de stroom: blauw gaat heen, oranje komt terug.</p>
+    <p>Dit is een werkende Enigma met de echte bedrading.</p>
+    <p class="kijkwijzer">Druk een paar keer op dezelfde letter en volg de stroom: blauw gaat heen, oranje komt terug. Lees van rechts naar links en weer terug. Na elke druk draait een rol, en loopt de stroom anders.</p>
     <figure class="plaat"><svg id="enigmaplaat" role="img" aria-label="Doorsnede van de Enigma. De stroom gaat van de toets rechts door de stekkers en drie rollen naar de spiegel links, en langs een andere weg terug naar een lamp."></svg></figure>
     <div class="toetsen" id="toetsen"></div>
     <div class="kies rij"><span>Stand van de rollen</span><span class="venster"><button type="button" data-rol="0">M</button><button type="button" data-rol="1">O</button><button type="button" data-rol="2">L</button></span><button type="button" id="en-stekkers" aria-pressed="true">10 stekkers erin</button></div>
@@ -146,6 +150,7 @@
     <details class="diep"><summary>De standen nageteld, en waarom tien snoeren en niet dertien</summary><div class="diep-in">
       <p>Met <i>k</i> snoeren verwissel je <i>k</i> paren letters. Het aantal manieren is:</p>
       <p class="formule"><math display="block"><mfrac><mrow><mn>26</mn><mo>!</mo></mrow><mrow><mo>(</mo><mn>26</mn><mo>−</mo><mn>2</mn><mi>k</mi><mo>)</mo><mo>!</mo><mspace width=".2em"/><mi>k</mi><mo>!</mo><mspace width=".2em"/><msup><mn>2</mn><mi>k</mi></msup></mrow></mfrac></math></p>
+      <p class="kijkwijzer">Naar rechts gebruik je meer stekkers. De hoogte is het aantal manieren waarop je ze kunt steken. Het gele blok is wat de Duitsers deden: tien snoeren. Let op waar de top ligt.</p>
       <figure class="plaat"><svg id="snoerplaat" role="img" aria-labelledby="snoer-tekst"></svg></figure>
       <label for="snoeren">In het bord <output id="o-snoeren" for="snoeren"></output></label><input type="range" id="snoeren" min="0" max="13" value="10">
       <p class="zeg" id="snoer-tekst" aria-live="polite"></p>
@@ -222,7 +227,8 @@
   <article id="afspraak">
     <h2>Een sleutel afspreken waar iedereen bij staat</h2>
     <p>Alles tot nu toe loopt vast op hetzelfde: de ander moet de sleutel al hebben. Je kunt niet eerst bij elke webwinkel langsgaan. In 1976 lieten Whitfield Diffie en Martin Hellman zien dat het ook niet hoeft. Twee mensen die elkaar nooit spraken, kunnen samen een geheim maken terwijl iedereen meeluistert.</p>
-    <p>Met verf gaat dat zo. Kies twee geheime kleuren en loop de stappen langs. Alles in het midden ziet de afluisteraar ook.</p>
+    <p>Met verf gaat dat zo.</p>
+    <p class="kijkwijzer">Kies twee geheime kleuren en loop de stappen langs. Alles in het midden ziet de afluisteraar ook. Links staat Anna, rechts Bram.</p>
     <figure class="plaat"><svg id="verfplaat" role="img" aria-labelledby="verf-tekst"></svg></figure>
     <div class="knoppen"><div><label for="verf-a">Kleur van Anna <output id="o-verf-a" for="verf-a"></output></label><input type="range" id="verf-a" min="0" max="359" value="350"></div><div><label for="verf-b">Kleur van Bram <output id="o-verf-b" for="verf-b"></output></label><input type="range" id="verf-b" min="0" max="359" value="205"></div></div>
     <div class="kies"><button type="button" class="hoofd" id="verf-stap">Meng met geel</button></div>
@@ -262,6 +268,7 @@
     <p>In de Europese Unie wordt al jaren onderhandeld over een wet die berichten zou laten doorzoeken. Het zevende overleg eindigde op 8 december 2026 zonder akkoord. Tot 3 april 2028 geldt een tijdelijke regel: diensten mogen vrijwillig zoeken, maar niet in berichten met eind-tot-eindversleuteling.</p>
     <details class="diep"><summary>AES van binnen: één letter anders, de helft van de bits anders</summary><div class="diep-in">
       <p>AES hakt een bericht in blokken van 128 bits en doet in 10 tot 14 ronden steeds hetzelfde: elk byte vervangen via een vaste tabel, de bytes van plaats verwisselen, ze per kolom mengen, en er een stuk sleutel bij optellen. Shannon noemde de twee doelen <b>verwarring</b> (het verband met de sleutel verbergen) en <b>verspreiding</b> (elke letter invloed geven op alles).</p>
+      <p class="kijkwijzer">Elk hokje is één bit van de versleutelde tekst. Verander met de knop de laatste letter van het bericht: oranje is dan elk bit dat omklapt. Let op hoeveel het er zijn.</p>
       <figure class="plaat"><svg id="lawineplaat" role="img" aria-labelledby="lawine-tekst"></svg></figure>
       <div class="kies"><button type="button" id="lawine">Verander de laatste letter</button></div>
       <p class="zeg" id="lawine-tekst" aria-live="polite"></p>
@@ -294,6 +301,7 @@
   <article id="open">
     <h2>Wat nog dicht is</h2>
     <p>Zet de sleutels naast elkaar en je ziet nog eens dat hun aantal niet beslist. De letterruil heeft er een miljoen keer zoveel als de Enigma en viel ruim duizend jaar eerder.</p>
+    <p class="kijkwijzer">Hoe langer de balk, hoe meer sleutels er zijn. Elke stap naar rechts maakt het aantal vele malen groter. Kijk ernaast sinds wanneer het slot open is: de langste balk is niet altijd de laatste die viel.</p>
     <figure class="plaat"><svg id="sleutelplaat" role="img" aria-label="Aantal sleutels op een schaal van machten van tien: Caesar 25, Enigma 1,6 maal 10 tot de 20e, letterruil 4 maal 10 tot de 26e, AES-256 1,2 maal 10 tot de 77e."></svg></figure>
     <p class="bij" style="margin-top:8px">Elke stap naar rechts is tien keer zoveel sleutels.</p>
     <div class="naast">

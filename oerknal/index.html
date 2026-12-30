@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="oerknal.css?v=1">
 </head>
 <body>
@@ -26,6 +26,7 @@
 </header>
 <main>
 <section class="machine" id="tijdmachine">
+  <div class="kolom"><p class="kijkwijzer">Je kijkt in een stukje heelal. De korrels zijn licht en deeltjes. Schuif de tijd vooruit en kijk welke korrels verdwijnen en welke aan elkaar gaan zitten.</p></div>
   <canvas id="machine" role="img" aria-label="Een stuk heelal op het gekozen moment, met korrels voor licht, elektronen, protonen en neutronen."></canvas>
   <div class="kolom">
     <label for="tijd"><span>Tijd sinds het begin</span> <output id="o-tijd" for="tijd"></output></label>
@@ -47,6 +48,7 @@
     <figure class="foto smal"><img src="foto/leavitt.jpg" width="500" height="664" alt="Portret van een vrouw met opgestoken haar en een witte blouse." loading="lazy"><figcaption>Henrietta Leavitt vond in 1908 en 1912 de sterren waarmee Hubble afstanden kon meten: hoe langzamer ze knipperen, hoe meer licht ze geven. Beeld: maker onbekend, <a href="https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elke stip is een sterrenstelsel. Hoe verder naar rechts, hoe verder weg. Hoe hoger, hoe sneller het van ons af gaat. Leg de lijn zo dat de oranje streepjes naar de stippen samen zo kort mogelijk zijn.</p>
     <svg id="p-hub" role="img" aria-label="Grafiek met 24 sterrenstelsels: hoe verder weg, hoe sneller ze van ons af bewegen."></svg>
     <label for="hub">Helling van je lijn <output id="o-hub" for="hub"></output></label>
     <input type="range" id="hub" min="50" max="800" step="10" value="200">
@@ -72,6 +74,7 @@
     <p>De oerknal was dus geen ontploffing op een plek in een lege ruimte. De ruimte zelf rekt uit, en dat begon overal tegelijk. Ook waar jij nu zit.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elk streepje loopt van waar een stelsel stond (wit) naar waar het nu staat (rood). De gele stip ben jij. Verhuis en kijk of je ergens een midden kunt vinden.</p>
     <canvas id="p-mid" role="img" aria-label="Patroon van sterrenstelsels dat uitrekt rond het stelsel waar jij staat."></canvas>
     <label for="mid">Uitgerekt met <output id="o-mid" for="mid"></output></label>
     <input type="range" id="mid" min="0" max="40" step="1" value="20">
@@ -100,6 +103,7 @@
     <p>De meest gebruikte verklaring heet <b>inflatie</b>: in een oogwenk verdubbelde de ruimte vele malen achter elkaar. Zoek uit hoe vaak dat minstens moet zijn gebeurd.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De rode balk is het gebied dat vroeger contact had. De streepjes zijn herkenningspunten, van een mens tot alles wat wij kunnen zien. Laat de ruimte vaker verdubbelen tot de balk het laatste streepje haalt.</p>
     <svg id="p-inf" role="img" aria-label="Balk die laat zien hoe groot het gebied is dat ooit contact had."></svg>
     <label for="inf">Zo vaak verdubbelt de ruimte <output id="o-inf" for="inf"></output></label>
     <input type="range" id="inf" min="0" max="110" step="1" value="20">
@@ -147,6 +151,7 @@
     <p>De uitkomst is een toets. In oud gas, waar sterren nog weinig aan hebben veranderd, zit 24,6 procent helium. Sterren alleen kunnen zoveel niet maken.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elk bolletje is een kerndeeltje. Links zitten ze per vier in helium, rechts los als waterstof. Verschuif het moment waarop de fusie begint en probeer op 24,6 procent helium uit te komen.</p>
     <svg id="p-hel" role="img" aria-label="Honderdzestig kerndeeltjes: heliumkernen links, losse protonen rechts."></svg>
     <p class="legenda"><span><i style="background:#e0245e"></i>proton</span><span><i style="background:#2b5fd9"></i>neutron</span></p>
     <label for="hel">De fusie begint na <output id="o-hel" for="hel"></output></label>
@@ -157,7 +162,8 @@
   </figure>
   <div class="diepen">
   <details class="diep"><summary>Weeg alle gewone stof in het heelal</summary><div class="diep-in">
-    <p>Niet elk paar haalt helium. Een heel klein beetje blijft over als <b>deuterium</b>, waterstof met één neutron. Hoeveel, hangt sterk af van hoe dicht de stof op elkaar zat. Deuterium is daarmee een weegschaal. Verschuif de hoeveelheid stof tot beide strepen in het groene vak staan. Dat vak is de meting.</p>
+    <p>Niet elk paar haalt helium. Een heel klein beetje blijft over als <b>deuterium</b>, waterstof met één neutron. Hoeveel, hangt sterk af van hoe dicht de stof op elkaar zat. Deuterium is daarmee een weegschaal.</p>
+    <p class="kijkwijzer">Verschuif de hoeveelheid stof tot beide strepen in het groene vak staan. Dat vak is de meting.</p>
     <svg id="p-weeg" role="img" aria-label="Voorspelde hoeveelheid helium en deuterium vergeleken met de metingen."></svg>
     <label for="weeg">Protonen en neutronen per lichtdeeltje <output id="o-weeg" for="weeg"></output></label>
     <input type="range" id="weeg" min="1" max="10" step="0.1" value="3">
@@ -181,6 +187,7 @@
     <p>Koel het heelal zelf af en zoek het moment.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Geel is licht, groen zijn losse elektronen, rood zijn protonen. Laat het heelal afkoelen en kijk wanneer het licht niet meer botst.</p>
     <canvas id="p-mist" role="img" aria-label="Lichtdeeltjes die botsen op losse elektronen, tot die elektronen vastzitten in atomen."></canvas>
     <p class="legenda"><span><i style="background:#ff9a00"></i>licht</span><span><i style="background:#0b8f6a"></i>elektron</span><span><i style="background:#e0245e"></i>proton</span></p>
     <label for="mist">Temperatuur <output id="o-mist" for="mist"></output></label>
@@ -204,6 +211,7 @@
     <figure class="foto "><img src="foto/hoorn.jpg" width="960" height="755" alt="Een enorme metalen hoorn op een houten onderstel, met twee mannen op het platform ernaast." loading="lazy"><figcaption>De hoornantenne in Holmdel, New Jersey, waarmee Penzias en Wilson de straling vonden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Horn_Antenna-in_Holmdel,_New_Jersey_-_restoration1.jpg">NASA, bewerkt door Bammesk</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De zwarte punten zijn gemeten, de oranje lijn is wat je bij jouw temperatuur zou verwachten. Verschuif tot de lijn precies over de punten loopt.</p>
     <svg id="p-glo" role="img" aria-label="Metingen van de achtergrondstraling en de voorspelde kromme voor de gekozen temperatuur."></svg>
     <label for="glo">Boven het absolute nulpunt <output id="o-glo" for="glo"></output></label>
     <input type="range" id="glo" min="2.2" max="3.2" step="0.005" value="3">
@@ -224,6 +232,7 @@
   <div class="kopstuk"><h2>Een babyfoto met het recept erin</h2>
   <p>Kijk je heel nauwkeurig naar die gloed, dan zie je vlekken: plekken die een honderdduizendste warmer of kouder zijn. Het zijn geluidsgolven. In de mist trok zwaartekracht het gas samen en duwde het licht het weer uit elkaar. Toen de mist optrok, bleef het patroon staan.</p></div>
   <figure class="foto kaart"><img src="foto/wmap.jpg" width="1280" height="640" alt="Ovale kaart van de hele hemel met blauwe, groene, gele en rode vlekken." loading="lazy"><figcaption>De hele hemel, uitgevouwen tot een ovaal, zoals de satelliet WMAP die in negen jaar in kaart bracht. Rood is een fractie warmer, blauw een fractie kouder. De straling van onze eigen Melkweg is eraf gehaald. Beeld: <a href="https://commons.wikimedia.org/wiki/File:WMAP_2012.png">NASA / WMAP Science Team</a>, publiek domein, verkleind.</figcaption></figure>
+  <p class="kijkwijzer">Naar links staan de grote vlekken, naar rechts de kleine. Hoe hoger, hoe sterker. Schuif met de stoffen tot de paarse lijn over de zwarte punten loopt.</p>
   <div class="bak">
     <div class="praat">
       <h3>Bak het heelal na</h3>
@@ -269,6 +278,7 @@
     <figure class="foto "><img src="foto/webb.jpg" width="1280" height="1306" alt="Duizenden sterrenstelsels in allerlei kleuren, sommige tot bogen vervormd." loading="lazy"><figcaption>Een stukje hemel zo groot als een zandkorrel op armlengte, gezien door de James Webb-telescoop. Bijna elke vlek is een sterrenstelsel. De bogen zijn verre stelsels, vervormd door de zwaartekracht van een cluster ervoor. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg">NASA, ESA, CSA en STScI</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elk korreltje is stof in een groot stuk heelal. Laat de tijd lopen en kijk hoe er draden en knopen ontstaan. Zet daarna de donkere materie uit en vergelijk.</p>
     <canvas id="p-web" role="img" aria-label="Korrels die van een gelijkmatig veld samenklonteren tot een web van draden en knopen."></canvas>
     <label for="web">Tijd sinds het begin <output id="o-web" for="web"></output></label>
     <input type="range" id="web" min="0" max="1000" step="1" value="0">
@@ -298,6 +308,7 @@
     <figure class="foto "><img src="foto/krab.jpg" width="960" height="960" alt="Een ovale wolk van oranje, groene en blauwe draden rond een blauwwit midden." loading="lazy"><figcaption>De Krabnevel is de as van een ster die in 1054 aan de hemel ontplofte. In de draden zit onder meer zuurstof. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg">NASA, ESA, J. Hester en A. Loll (Arizona State University)</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Dit lijf bestaat uit honderd stippen, elk één procent van je gewicht. De kleur zegt waar die atomen gemaakt zijn. Kies een stof en lees hoe oud hij is.</p>
     <svg id="p-lijf" role="img" aria-label="Een menselijke figuur van honderd stippen, gekleurd naar de herkomst van de atomen."></svg>
     <div id="lijf-lijst" class="kleurkeuze" role="group" aria-label="Kies een stof"></div>
     <label for="lijf">Je gewicht <output id="o-lijf" for="lijf"></output></label>
@@ -323,6 +334,7 @@
     <p>Stel zelf een heelal samen. De stippellijn is het onze. Kan jouw versie oud genoeg worden voor de oudste sterren?</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De lijn is de grootte van het heelal: links vroeger, rechts later. Waar hij links de bodem raakt, was de oerknal. De stippellijn is ons heelal. Probeer hem met de schuiven na te maken.</p>
     <svg id="p-toe" role="img" aria-label="Grafiek van de grootte van het heelal, van 20 miljard jaar geleden tot 40 miljard jaar vooruit."></svg>
     <label for="toe-m">Alle materie samen <output id="o-toe-m" for="toe-m"></output></label>
     <input type="range" id="toe-m" min="0" max="200" step="1" value="100">
@@ -335,6 +347,7 @@
   <div class="diepen">
   <details class="diep"><summary>Twee metingen van het tempo die niet kloppen</summary><div class="diep-in">
     <p>Het tempo van de uitdijing is op twee manieren gemeten. De ene begint bij de oudste straling en rekent vooruit. De andere meet afstanden in de buurt, met knipperende sterren en supernova’s. Ze zouden gelijk moeten zijn.</p>
+    <p class="kijkwijzer">Elke stip is een meting van het tempo, en het streepje eromheen is de onzekerheid. Blauw rekent vanaf de oudste straling, rood meet in de buurt. Let op het gat ertussen: de twee groepen raken elkaar niet.</p>
     <svg id="p-span" role="img" aria-label="Vijf metingen van de hubbleconstante met foutmarge. De twee groepen overlappen niet."></svg>
     <p class="legenda"><span><i style="background:#2b5fd9"></i>uit de oudste straling</span><span><i style="background:#e0245e"></i>uit afstanden in de buurt</span></p>
     <p>In kilometer per seconde per miljoen parsec. In 2026 kwam een brede groep onderzoekers uit op 73,50 ± 0,81 voor de nabije methode. De drie beste metingen van de straling samen geven 67,19 ± 0,38. Het verschil is ongeveer zeven keer de meetfout, dus toeval is het niet. Dit heet de <b>hubblespanning</b>. Of er een verborgen meetfout is of een onbekend stuk natuurkunde, is niet duidelijk.</p>

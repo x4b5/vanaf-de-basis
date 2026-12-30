@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Newsreader:opsz,wght@6..72,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="vaccins.css?v=3">
 </head>
 <body>
@@ -21,6 +21,7 @@
       <h1>Vaccinatie, van molecuul tot bevolking</h1>
       <p class="lede">Een vaccin moet werken in een vetdeeltje, in een cel, in een lichaam en in een heel dorp. Deze pagina zoomt in tot de letters van een mRNA en weer uit. Aan het begin en aan het eind kom je dezelfde drempel tegen.</p>
       <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+      <p class="kijkwijzer">De tekening verandert mee met de tekst die je leest. Eronder staat waar je bent en hoe ver er is ingezoomd.</p>
     </div>
   </div>
 </header>
@@ -37,6 +38,7 @@
       <h2>Een race tegen de klok</h2>
       <p>Een virus vermeerdert zich in je cellen. Eén besmette cel besmet er tientallen, en die weer tientallen. Je afweer kan <b>antistoffen</b> maken, eiwitten die aan het virus gaan zitten zodat het geen cel meer binnenkomt. Bij een onbekend virus kost dat één tot twee weken.</p>
       <p>Een vaccin geeft je die voorsprong. Vergelijk de drie situaties.</p>
+      <p class="kijkwijzer">Rood is hoeveel virus er in je lichaam zit, groen het deel dat je afweer uitschakelt. Kies een situatie en kijk welke van de twee er het eerst bij is.</p>
       <div class="proef">
         <p>Wie wint?</p>
         <div class="keus" id="keer" role="group" aria-label="Uitgangssituatie"><button type="button" data-keer="0,10" aria-pressed="true">Geen afweer</button><button type="button" data-keer="60,4" aria-pressed="false">Eerder gevaccineerd</button><button type="button" data-keer="97,2" aria-pressed="false">Net gevaccineerd</button></div>
@@ -88,7 +90,7 @@
       </div>
       <p>De truc zit in het oranje vet. In je bloed is het vrijwel neutraal en valt het deeltje niet op. In de cel komt het terecht in een blaasje dat steeds zuurder wordt. Daar wordt het vet positief, het trekt aan de wand van het blaasje, en die scheurt open. Het RNA is vrij.</p>
       <p>Dat lukt overigens maar zelden. Het meeste RNA komt het blaasje nooit uit.</p>
-      <details class="diep"><summary>Ontwerp zelf het lipide</summary><div class="diep-in"><p>Het ioniseerbare lipide heeft een stikstofgroep die een proton (H⁺) kan binden en dan positief wordt. Hoeveel moleculen dat doen, hangt af van de zuurgraad:</p><div class="formule"><math display="block"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mspace width="0.167em" /><mtext>pH</mtext><mo>&#x02212;</mo><mtext>p</mtext><msub><mi>K</mi><mi>a</mi></msub></mrow></msup></mrow></mfrac></mrow></math><p>De vergelijking van Henderson en Hasselbalch. Bij pH = pK<sub>a</sub> is precies de helft geladen.</p></div><div class="proef"><div><label for="pka">Eigenschap van het lipide <output id="pka-uit" for="pka"></output></label><input type="range" id="pka" min="4.5" max="9" step="0.1" value="6.4"></div><div><label for="ph">Omgeving <output id="ph-uit" for="ph"></output></label><input type="range" id="ph" min="4" max="9" step="0.1" value="7.4"></div><div class="grafiek"><svg id="zuur" viewBox="0 0 400 140" role="img" aria-label="Geladen deel tegen de pH"></svg></div><p class="gevolg" id="zuur-tekst" aria-live="polite"></p></div><p>In het endosoom daalt de pH van ruim 6 naar ongeveer 5. Het lipide wordt positief en bindt aan negatieve lipiden in de wand van het endosoom. Samen vormen ze een niet-gelaagde structuur, waardoor de wand openbreekt. Voor het deeltje met ALC-0315 zijn pK<sub>a</sub>-waarden van 6,1 tot 6,4 gemeten, voor SM-102 van Moderna 6,7. Dat het ontsnappen zo weinig oplevert, is nog steeds een van de grootste knelpunten van dit vakgebied.</p></div></details>
+      <details class="diep"><summary>Ontwerp zelf het lipide</summary><div class="diep-in"><p>Het ioniseerbare lipide heeft een stikstofgroep die een proton (H⁺) kan binden en dan positief wordt. Hoeveel moleculen dat doen, hangt af van de zuurgraad:</p><div class="formule"><math display="block"><mrow><mi>f</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mn>10</mn><mrow><mspace width="0.167em" /><mtext>pH</mtext><mo>&#x02212;</mo><mtext>p</mtext><msub><mi>K</mi><mi>a</mi></msub></mrow></msup></mrow></mfrac></mrow></math><p>De vergelijking van Henderson en Hasselbalch. Bij pH = pK<sub>a</sub> is precies de helft geladen.</p></div><p class="kijkwijzer">Hoe hoger de lijn, hoe meer van het vet een elektrische lading heeft. De twee gekleurde vlakken zijn het bloed en het blaasje in de cel. Zoek een stand waarin het vet in bloed bijna geen lading heeft en in het blaasje veel.</p><div class="proef"><div><label for="pka">Eigenschap van het lipide <output id="pka-uit" for="pka"></output></label><input type="range" id="pka" min="4.5" max="9" step="0.1" value="6.4"></div><div><label for="ph">Omgeving <output id="ph-uit" for="ph"></output></label><input type="range" id="ph" min="4" max="9" step="0.1" value="7.4"></div><div class="grafiek"><svg id="zuur" viewBox="0 0 400 140" role="img" aria-label="Geladen deel tegen de pH"></svg></div><p class="gevolg" id="zuur-tekst" aria-live="polite"></p></div><p>In het endosoom daalt de pH van ruim 6 naar ongeveer 5. Het lipide wordt positief en bindt aan negatieve lipiden in de wand van het endosoom. Samen vormen ze een niet-gelaagde structuur, waardoor de wand openbreekt. Voor het deeltje met ALC-0315 zijn pK<sub>a</sub>-waarden van 6,1 tot 6,4 gemeten, voor SM-102 van Moderna 6,7. Dat het ontsnappen zo weinig oplevert, is nog steeds een van de grootste knelpunten van dit vakgebied.</p></div></details>
       <details class="diep"><summary>Waarom het zo koud bewaard moet worden</summary><div class="diep-in"><p>RNA heeft op elke suiker een 2′-OH-groep die de eigen keten kan aanvallen, een <b>hydrolyse</b>. Eén breuk maakt de streng al onbruikbaar. Kou vertraagt die reactie.</p></div></details>
     </section>
 
@@ -116,7 +118,8 @@
 
     <section id="stekels" data-plaat="cel" data-kort="Expressie" data-beeld="De cel met paarse mRNA-strengen in het cytosol en rode spike-eiwitten op het membraan.">
       <h2>Hoe lang blijft het?</h2>
-      <p>De cel zet het gemaakte eiwit, <b>spike</b>, op haar buitenkant. Daar kan je afweer het bekijken. Het mRNA wordt ondertussen afgebroken, en daarna verdwijnt ook het eiwit. Schuif door de tijd.</p>
+      <p>De cel zet het gemaakte eiwit, <b>spike</b>, op haar buitenkant. Daar kan je afweer het bekijken. Het mRNA wordt ondertussen afgebroken, en daarna verdwijnt ook het eiwit.</p>
+      <p class="kijkwijzer">Schuif door de tijd. Paars gestippeld is het mRNA, rood is het eiwit. Kijk welke van de twee het eerst weg is.</p>
       <div class="proef">
         <div><label for="tijd">Tijd na injectie <output id="tijd-uit" for="tijd"></output></label><input type="range" id="tijd" min="0" max="21" step="0.25" value="1"></div>
         <div class="grafiek"><svg id="kin" viewBox="0 0 400 140" role="img" aria-label="Hoeveelheid mRNA en eiwit in de tijd"></svg><p><span class="stip paars">mRNA</span><span class="v doorlopend">spike-eiwit</span></p></div>
@@ -131,6 +134,7 @@
       <h2>Evolutie in een lymfeklier</h2>
       <p>In je lymfeklieren zitten miljarden <b>B-cellen</b>, elk met een andere, toevallig samengestelde ontvanger. Een enkele past toevallig een beetje op spike. Die cellen gaan zich delen en maken daarbij expres foutjes in hun ontvanger.</p>
       <p>De meeste foutjes maken het slechter, een paar maken het beter. Cellen die beter passen, krijgen meer hulp en delen vaker. Mutatie en selectie dus: evolutie, in een paar weken.</p>
+      <p class="kijkwijzer">Links staan cellen die slecht op het virus passen, rechts cellen die goed passen. Speel een paar rondes en kijk hoe de groep naar rechts schuift.</p>
       <div class="proef">
         <p>Laat de cellen beter worden</p>
         <div><label for="ag">Hoeveelheid antigeen <output id="ag-uit" for="ag"></output></label><input type="range" id="ag" min="0" max="24" step="1" value="14"></div>
@@ -147,6 +151,7 @@
     <section id="proefopzet" data-plaat="mens" data-kort="De klinische proef" data-beeld="Het bovenlichaam met longen, hart en lymfeklieren.">
       <h2>8 tegen 162, en wat dat bewijst</h2>
       <p>Dat iets zou moeten werken, bewijst nog niet dat het werkt. Daarom kregen ruim 43.000 mensen door loting het vaccin van Pfizer/BioNTech of een nepprik. Niemand wist wie wat kreeg. Daarna werd geteld wie COVID-19 kreeg: <b>8 mensen met vaccin, 162 met nepprik</b>.</p>
+      <p class="kijkwijzer">De stip is hoe goed het vaccin werkte, en het streepje eromheen is de marge. Vergelijk de echte proef met een veel kleinere, en kijk of de marge dan nog boven nul blijft.</p>
       <div class="proef">
         <p>Maakt de grootte van de proef uit?</p>
         <div class="keus"><button type="button" id="ve-echt">De echte proef</button><button type="button" id="ve-klein">Veel kleiner: 2 tegen 6</button></div>
@@ -163,6 +168,7 @@
     <section id="koorts" data-plaat="mens" data-kort="Bijwerkingen" data-beeld="Het bovenlichaam, met een stippellijn rond de plek van de gekozen bijwerking.">
       <h2>Hoe je een bijwerking herkent</h2>
       <p>Wie na een prik klachten krijgt, had die soms ook zonder prik gekregen. Daarom vergelijk je met een groep die een nepprik kreeg. Bij heel zeldzame aandoeningen kan dat niet, en vergelijk je met hoe vaak iets normaal voorkomt.</p>
+      <p class="kijkwijzer">Elke stip is één van 10.000 mensen, en gekleurd is wie de klacht kreeg. Kies een klacht en zet de nepprik ernaast. Alleen het verschil komt door het vaccin.</p>
       <div class="proef">
         <p>Eén stip is één van 10.000 mensen</p>
         <div class="keus" id="klacht" role="group" aria-label="Bijwerking"><button type="button" data-klacht="moe">Vermoeidheid</button><button type="button" data-klacht="koorts">Koorts</button><button type="button" data-klacht="allergie">Zware allergie</button><button type="button" data-klacht="hart">Hartspierontsteking</button></div>

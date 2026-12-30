@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="bosnetwerk.css?v=1">
 </head>
 <body>
@@ -22,6 +22,7 @@
       <div><p class="lede">Schimmels groeien van boomwortel naar boomwortel en ruilen voeding tegen suiker. Verbind hieronder zelf de bomen en kijk wie er harder gaat groeien. Zet de schimmel daarna op een andere stand: dan wint er iemand anders. Over welke stand klopt, ruziën wetenschappers.</p>
       <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
     </div>
+    <p class="kijkwijzer">Je ziet een bos met de grond opengesneden. Tik twee knopen bij de wortels aan om ze met schimmeldraden te verbinden. Gele stippen zijn suiker, blauwe zijn voeding uit de bodem. Kijk welke boom harder groeit.</p>
     <div class="bos">
       <div class="bosknoppen"><div class="keuzerij" id="bos-regels" role="group" aria-label="Wat doet de schimmel?"></div><div class="keuzerij"><button type="button" id="bos-alles">Verbind alles</button><button type="button" id="bos-weg">Begin opnieuw</button></div></div>
       <figure class="plaat"><svg id="bos-svg" role="group" aria-label="Een bos met zeven bomen in doorsnede. Tik twee knopen bij de wortels aan om ze met schimmeldraden te verbinden."></svg></figure>
@@ -35,6 +36,7 @@
   <section class="breed" id="ruil">
     <h2>De ruil in een worteltopje</h2>
     <p>Een boom maakt suiker uit licht, lucht en water, maar kan niet groeien zonder stikstof en fosfor uit de bodem. Een schimmel heeft geen bladgroen en kan geen suiker maken, maar is heel goed in zoeken. Aan de topjes van de fijnste wortels komen die twee bij elkaar. Zo'n samenwerking heet <b>mycorrhiza</b>, Grieks voor schimmelwortel.</p>
+    <p class="kijkwijzer">Je kijkt op een doorgesneden worteltopje. Paars is de schimmel, geel zijn de cellen van de wortel. Kies een cijfer en volg hoe suiker en voeding van eigenaar wisselen.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="wortel-svg" role="img" aria-label="Doorsnede van een worteltopje: vaten in het midden, wortelcellen eromheen, een net van schimmel tussen de buitenste cellen, een mantel van schimmel en draden de bodem in."></svg><figcaption>Een worteltopje, dwars doorgesneden. Gele korrels zijn suiker, blauwe zijn voeding. De mantel is dikker getekend dan in het echt.</figcaption></figure>
       <div class="stapel"><div class="cijferlijst" id="wortel-lijst"></div><p class="uitkomst" id="wortel-tekst" aria-live="polite"></p>
@@ -42,6 +44,7 @@
     </div>
     <p>De boom staat er een flink deel van zijn suiker voor af. Schattingen lopen uiteen, maar 10 tot 20 procent is gebruikelijk. Dat doet hij niet uit vriendelijkheid. Zelf zoeken is duurder, en dat komt door de dikte van een wortel.</p>
     <h3>Waarom een draad beter zoekt dan een wortel</h3>
+    <p class="kijkwijzer">Dit is steeds dezelfde hoeveelheid materiaal, uitgerekt tot een draad. Maak hem dunner en kijk hoeveel langer hij wordt.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="draad-svg" role="img" aria-label="Een draad die langer en dunner wordt als je de schuif verzet"></svg><figcaption>Dikte en aantal lussen zijn niet op schaal.</figcaption></figure>
       <div class="stapel"><p>Neem één kubieke centimeter materiaal, zo groot als een dobbelsteen, en rek die uit.</p>
@@ -53,7 +56,7 @@
   <section class="breed" id="handel">
     <h2>Wie betaalt, krijgt</h2>
     <p>Hoeveel suiker moet een boom afstaan? In laboratoriumproeven bleken beide kanten op hun geld te letten. Schimmels brachten meer fosfor naar wortels die meer suiker gaven, en planten gaven meer suiker aan schimmels die meer leverden. Het lijkt op een markt, zonder dat iemand hoeft na te denken.</p>
-    <p>Jij bent een boom tussen negen buren op hetzelfde netwerk. Zoek de betaling waarbij je het hardst groeit. Probeer het daarna met buren die je nadoen.</p>
+    <p class="kijkwijzer">Jij bent een boom tussen negen buren op hetzelfde netwerk. Zoek de betaling waarbij je het hardst groeit. Probeer het daarna met buren die je nadoen. De groene lijn laat zien hoe hard je groeit bij elke betaling, en de gele stip is jouw keuze. De balk eronder verdeelt de voeding die de schimmel vindt: paars houdt hij zelf, blauw levert hij.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="handel-svg" role="img" aria-label="Lijn van je groei bij elke betaling, met daaronder hoeveel voeding de schimmel houdt en levert"></svg></figure>
       <div class="stapel"><div><p class="keuzekop">De grond</p><div class="keuzerij" id="handel-bodem"></div></div><div><p class="keuzekop">De buren</p><div class="keuzerij" id="handel-buren"></div></div>
@@ -69,7 +72,8 @@
 
   <section class="breed" id="stofzaad">
     <h2>De plant die alles verraadt</h2>
-    <p>Kan suiker van een boom via een schimmel in een andere plant komen? Ja, en het bewijs groeit ook in Nederland. Stofzaad is geelwit, heeft geen bladgroen en maakt dus zelf geen suiker. Zijn wortels raken geen boom. Haal een schakel weg en kijk wie er doodgaat.</p>
+    <p>Kan suiker van een boom via een schimmel in een andere plant komen? Ja, en het bewijs groeit ook in Nederland. Stofzaad is geelwit, heeft geen bladgroen en maakt dus zelf geen suiker. Zijn wortels raken geen boom.</p>
+    <p class="kijkwijzer">Haal een schakel weg en kijk wie er doodgaat. De gele stippen zijn suiker onderweg.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="stof-svg" role="img" aria-label="Een grove den, een ridderzwam onder de grond en de bleke plant Stofzaad, verbonden door schimmeldraden"></svg></figure>
       <div class="stapel"><div class="keuzerij" id="stof-knoppen"></div><p class="uitkomst" id="stof-tekst" aria-live="polite"></p>
@@ -83,6 +87,7 @@
     <p>In 1997 deed Suzanne Simard in Canada een proef die het netwerk beroemd maakte. Ze stopte jonge berken en douglassparren in het bos in plastic zakken en gaf ze lucht met gemerkte koolstof, voor elke soort een ander merk. Negen dagen later zat het merk van de berk in de spar, en andersom. De spar kwam gemiddeld uit op een winst van 6 procent van wat hij zelf uit de lucht haalde.</p>
     <p>Koolstof was dus overgestoken. Maar langs welke weg? Er zijn er minstens vier. Gaas met gaatjes van 35 duizendste millimeter houdt wortels tegen en laat draden door. Gaatjes van een halve duizendste houden ook de draden tegen. Kies twee potten die samen laten zien wat alleen de draden doen.</p>
     <div class="twee kaal" style="margin-top:20px"><label for="gaas-a">Eerste pot <select id="gaas-a"></select></label><label for="gaas-b">Tweede pot <select id="gaas-b"></select></label></div>
+    <p class="kijkwijzer">Dit is een doorsnede van twee potten met elk een berk en een zaailing. Elke gekleurde lijn is een weg waarlangs koolstof kan reizen. Kies een afscheiding per pot en kijk welke wegen dichtgaan.</p>
     <figure class="plaat"><svg id="gaas-svg" role="img" aria-label="Twee potten met elk een berk en een zaailing. Gekleurde lijnen zijn de wegen waarlangs koolstof kan reizen."></svg><figcaption>Blauwgrijs is lucht, bruin wortels, paars schimmeldraden, blauw bodemwater. Een kruisje is een weg die het gaas afsluit.</figcaption></figure>
     <p class="uitkomst" id="gaas-tekst" aria-live="polite"></p>
     <h3>Wat er in het echt uitkwam</h3>
@@ -104,6 +109,7 @@
     <h2>Helpt het een jong boompje?</h2>
     <p>Stel dat er suiker oversteekt. Dan is de volgende vraag of een zaailing er beter van groeit. Drie onderzoekers, Justine Karst, Melanie Jones en Jason Hoeksema, zochten in 2023 de veldproeven bij elkaar. Dertien studies, samen goed voor 28 proeven, lieten ook de wortels van grote bomen toe, zoals in een echt bos. In hoeveel van die 28 hielp het netwerk de zaailing duidelijk vooruit?</p>
     <label for="gok" style="max-width:none">Jouw schatting <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="28" step="1" value="14">
+    <p class="kijkwijzer">Elk vakje is één onderzoek met zaailingen. Schat met de schuif in hoeveel van de 28 een duidelijk voordeel lieten zien. Gele vakjes zijn jouw schatting.</p>
     <figure class="plaat"><svg id="gok-svg" role="img" aria-label="28 vakjes met een zaailing"></svg></figure>
     <div class="keuzerij" style="margin-top:16px"><button type="button" id="gok-open">Laat de uitkomst zien</button></div>
     <p class="uitkomst" id="gok-tekst" aria-live="polite"></p>
@@ -113,7 +119,8 @@
   <section class="breed" id="web">
     <h2>Hoe heel is het web?</h2>
     <p>De bekendste kaart van een echt netwerk komt uit een stukje Canadees bos van 30 bij 30 meter met 67 bomen. Met DNA zochten onderzoekers uit welke wortels dezelfde schimmel droegen. Bijna elke boom was verbonden, en één boom van 94 jaar met 47 andere.</p>
-    <p>DNA laat alleen zien dat het dezelfde schimmel is. Of alle draden ertussen nog heel zijn, weet je niet: dieren vreten eraan en droogte breekt ze. Hieronder zie je een bedacht bosje dat op de gemeten aantallen is afgesteld. Trek draden stuk en vel bomen. Tik een boom aan om te zien met wie die verbonden is.</p>
+    <p>DNA laat alleen zien dat het dezelfde schimmel is. Of alle draden ertussen nog heel zijn, weet je niet: dieren vreten eraan en droogte breekt ze.</p>
+    <p class="kijkwijzer">Hieronder zie je een bedacht bosje dat op de gemeten aantallen is afgesteld. Trek draden stuk en vel bomen. Tik een boom aan om te zien met wie die verbonden is. Elke stip is een boom en elke lijn een verbinding.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="plot-svg" role="img" aria-label="Plattegrond van 67 bomen met schimmeldraden ertussen"></svg><figcaption>Van boven gezien. Paars is het grootste netwerk, grijs staat daar los van.</figcaption></figure>
       <div class="stapel"><div><label for="heel">Aansluitingen die nog werken <output id="o-heel" for="heel"></output></label><input type="range" id="heel" min="5" max="100" step="5" value="100"></div>
@@ -143,6 +150,7 @@
     <h2>Draai aan de ruzie</h2>
     <p>Bovenaan koos je tussen delen en handelen. In werkelijkheid zijn het twee knoppen die allebei ergens in het midden kunnen staan. Elk vakje is een andere combinatie. Groen betekent dat de gekozen boom beter af is met het netwerk, rood slechter. Tik een vakje aan of gebruik de schuiven.</p>
     <div class="keuzerij" id="kaart-wie" style="margin-top:18px"></div>
+    <p class="kijkwijzer">Elk vakje is een andere instelling van de schimmel. Groen betekent dat de gekozen plant beter groeit met het netwerk, rood slechter. De gele stip is jouw instelling. Verschuif hem en zoek de grens.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="kaart-svg" role="img" aria-label="Kaart van groei bij elke combinatie van delen en handelen"></svg><figcaption id="kaart-net"></figcaption></figure>
       <div class="stapel"><div><label for="deel">Suiker die de schimmel doorgeeft <output id="o-deel" for="deel"></output></label><input type="range" id="deel" min="0" max="5" step="0.1" value="0.5"></div>
@@ -161,12 +169,14 @@
     <h2>Wat je ervan ziet</h2>
     <p>Eén keer per jaar komt het netwerk boven de grond. Veel bekende bospaddenstoelen zijn de vruchten van schimmels die op boomwortels leven. Kies een boom.</p>
     <div class="keuzerij" id="boom-knoppen" style="margin-top:16px"></div>
+    <p class="kijkwijzer">Kies een boom. Ernaast verschijnen de paddenstoelen die met die boom samenwerken.</p>
     <figure class="plaat"><svg id="boom-svg" role="img" aria-label="Een boom met de paddenstoelen die erbij horen"></svg><figcaption>Kleuren en vormen zijn vereenvoudigd. Gebruik dit niet om te bepalen wat je kunt eten.</figcaption></figure>
     <p class="uitkomst" id="boom-tekst" aria-live="polite" style="min-height:3.2em"></p>
     <div class="naast kaal"><figure class="foto"><img src="foto/amethistzwam.jpg" width="1280" height="853" alt="Vier foto's: de voet van een beuk en drie keer kleine paarse paddenstoelen tussen beukenblad." loading="lazy"><figcaption>Amethistzwammen onder een beuk, oktober 2014. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Laccaria_amethistea_(Amethistzwam_of_Rodekoolzwam),_also_in_the_second_wave_(after_begin_September_the_first_one)_under_beechtrees_-_panoramio.jpg">Henk Monster</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind.</figcaption></figure>
     <figure class="foto"><img src="foto/diorama.jpg" width="960" height="820" alt="Een kijkdoos met een opengesneden bosbodem: satansboleten met rode steel, daaronder een web van witte draden naar de wortels van een jonge beuk." loading="lazy"><figcaption>Zo ziet het geheel eruit in een kijkdoos: satansboleten, hun draden en een beuk. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Boletus_satanas_habitat_diorama_with_mycorrhiza_and_beech_tree_by_Sebastian_Brandt_(Reco-Brandt).jpg">Sebastian Brandt</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind en bijgesneden.</figcaption></figure></div>
     <h3>Mest uit de lucht</h3>
     <p>Als er veel stikstof op een bos valt, heeft een boom zijn schimmel minder nodig. Dat is terug te zien. Vrijwilligers tellen al sinds 1994 paddenstoelen in Nederlandse bossen op zandgrond.</p>
+    <p class="kijkwijzer">De lijnen laten zien hoe wijd verspreid de paddenstoelen zijn, met 1994 als 100. Paars kan slecht tegen stikstof, grijs heeft er geen last van. Verschuif het jaar en vergelijk ze.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="cbs-svg" role="img" aria-label="Verspreiding van bospaddenstoelen die met bomen samenwerken, van 1994 tot 2024"></svg><figcaption>Verspreiding van soorten die met bomen samenwerken, 1994 is 100. Bron: CBS en NEM.</figcaption></figure>
       <div class="stapel"><div><label for="jaar">Jaar <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="1994" max="2024" step="1" value="2024"></div><p class="uitkomst" id="cbs-tekst" aria-live="polite"></p></div>

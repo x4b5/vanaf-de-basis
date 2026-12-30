@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
-<link rel="stylesheet" href="kortste-dag.css?v=6">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
+<link rel="stylesheet" href="kortste-dag.css?v=7">
 </head>
 <body>
 <header class="toneel">
@@ -20,6 +20,7 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <h1>Een jaar daglicht, dag voor dag</h1>
     <p id="datum" class="datum"></p>
+    <p class="kijkwijzer">De boog is de weg van de zon. In de strook eronder is geel dag en blauw nacht. Sleep hem naar een andere datum.</p>
   </div>
   <input type="range" id="tijd" class="alleen-toets" min="0" max="1435" step="5" aria-label="Tijd van de dag">
 </header>
@@ -50,9 +51,9 @@
       <p>De kortste dag is op 21 december. Het ligt voor de hand dat de zon dan ook het vroegst ondergaat. Dat klopt niet.</p>
       <p>Schuif het gekleurde lint opzij of blader met de pijlen, en vergelijk <b>zon onder</b> met <b>daglicht</b>. De twee bereiken hun laagste waarde op verschillende dagen.</p>
       <p id="p-avond-tekst" class="uitkomst" aria-live="polite"></p></div>
-      <figure><h3>Zonsondergang per dag</h3><svg id="p-avond" class="proef" role="img" aria-label="Zonsondergang in december. Alleen de dagen die je hebt bezocht staan erin."></svg>
+      <figure><h3>Zonsondergang per dag</h3><p class="kijkwijzer">Hoe hoger de zon in deze tekening staat, hoe later hij ondergaat. Bezoek meer dagen en kijk op welke avond hij het laagst staat.</p><svg id="p-avond" class="proef" role="img" aria-label="Zonsondergang in december. Alleen de dagen die je hebt bezocht staan erin."></svg>
       <figcaption>Alleen bezochte dagen staan in de grafiek. Klik in de tekening om naar een dag te gaan.</figcaption></figure>
-      <details class="diep"><summary>Waarom de datum van je breedtegraad afhangt</summary><div class="diep-in"><div><p>De klok bij zonsondergang is een som van drie dingen:</p><div class="formule"><math display="block"><mrow><msub><mi>t</mi><mrow><mtext>onder</mtext></mrow></msub><mo>&#x0003D;</mo><mn>720</mn><mo>&#x0002B;</mo><mn>60</mn><mo>&#x02212;</mo><mn>4</mn><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>E</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>t is de kloktijd in minuten, λ je lengtegraad oost, E hoeveel de zon voorloopt op de klok en D de lengte van de dag. De 60 is het uur verschil tussen onze klok en die van Greenwich. Elke lengtegraad scheelt 4 minuten.</p></div><p>Rond de kortste dag verandert D bijna niet, maar E daalt met een halve minuut per dag. De zon gaat het vroegst onder op de dag dat die twee elkaar opheffen: het moment waarop de halve dag nog precies een halve minuut per etmaal korter wordt.</p><p>In het noorden verandert de daglengte snel, dus dat punt ligt dicht bij 21 december. Dichter bij de evenaar verandert D nauwelijks en wint E. Op 20 graden noorderbreedte valt de vroegste avond al in november.</p></div><div class="model"><h3>Vroegste avond en laatste ochtend</h3><svg id="g-breedte" class="grafiek" role="img" aria-label="Datum van de vroegste zonsondergang en de laatste zonsopkomst, afhankelijk van de breedtegraad."></svg><label for="breedte">Breedtegraad <output id="o-breedte" for="breedte"></output></label><input type="range" id="breedte" min="10" max="65" step="1" value="52"><p id="t-breedte" class="uit"></p></div></div></details>
+      <details class="diep"><summary>Waarom de datum van je breedtegraad afhangt</summary><div class="diep-in"><div><p>De klok bij zonsondergang is een som van drie dingen:</p><div class="formule"><math display="block"><mrow><msub><mi>t</mi><mrow><mtext>onder</mtext></mrow></msub><mo>&#x0003D;</mo><mn>720</mn><mo>&#x0002B;</mo><mn>60</mn><mo>&#x02212;</mo><mn>4</mn><mi>&#x003BB;</mi><mo>&#x02212;</mo><mi>E</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>t is de kloktijd in minuten, λ je lengtegraad oost, E hoeveel de zon voorloopt op de klok en D de lengte van de dag. De 60 is het uur verschil tussen onze klok en die van Greenwich. Elke lengtegraad scheelt 4 minuten.</p></div><p>Rond de kortste dag verandert D bijna niet, maar E daalt met een halve minuut per dag. De zon gaat het vroegst onder op de dag dat die twee elkaar opheffen: het moment waarop de halve dag nog precies een halve minuut per etmaal korter wordt.</p><p>In het noorden verandert de daglengte snel, dus dat punt ligt dicht bij 21 december. Dichter bij de evenaar verandert D nauwelijks en wint E. Op 20 graden noorderbreedte valt de vroegste avond al in november.</p></div><div class="model"><p class="kijkwijzer">Oranje is de dag met de vroegste zonsondergang, blauw die met de laatste zonsopkomst. De stippellijn is de kortste dag. Schuif naar het noorden en kijk hoe de twee naar elkaar toe komen.</p><h3>Vroegste avond en laatste ochtend</h3><svg id="g-breedte" class="grafiek" role="img" aria-label="Datum van de vroegste zonsondergang en de laatste zonsopkomst, afhankelijk van de breedtegraad."></svg><label for="breedte">Breedtegraad <output id="o-breedte" for="breedte"></output></label><input type="range" id="breedte" min="10" max="65" step="1" value="52"><p id="t-breedte" class="uit"></p></div></div></details>
     </article>
 
     <article id="elastiek" data-dag="20" data-van="17" data-tot="25" data-zon="midden">

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;600&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="computerscience.css?v=5">
 </head>
 <body>
@@ -33,7 +33,7 @@
 
 <div class="halte wit"><div class="kolom">
 <h2>De onderdelen</h2>
-<p class="breedte">Schuif de telefoon open en kies een onderdeel. De meeste komen verderop terug.</p>
+<p class="kijkwijzer breedte">Schuif de telefoon open en kies een onderdeel. De meeste komen verderop terug.</p>
 <div class="anatomie" id="d-telefoon"></div>
 <p class="bij">Vereenvoudigde tekening. De indeling verschilt per toestel, en het werkgeheugen ligt vaak boven op de processor.</p>
 </div></div>
@@ -47,6 +47,7 @@
 <p class="uitkomst" id="b-som" aria-live="polite"></p>
 <div class="rij"><button class="knop" id="b-herstel">Zet mijn bericht terug</button></div>
 </div>
+<p class="kijkwijzer">De roze lijn is de spanning op de draad: hoog is een 1, laag is een 0. Op elk zwart puntje meet de ontvanger. Voeg ruis toe en kijk wanneer een puntje aan de verkeerde kant van de stippellijn komt.</p>
 <div class="naast gelijk"><div><p>Elke positie is twee keer zoveel waard als die rechts ervan: 1, 2, 4, 8, tot en met 128. De som is het getal. Dat 97 voor de letter a staat, is een internationale afspraak en geen natuurwet.</p>
 <p>Eén verkeerde bit levert een ander teken op. Verander je hier iets, dan reist die fout mee.</p><h3>Waarom twee niveaus en geen tien?</h3><p>Spanning schommelt altijd een beetje. Bij twee niveaus ligt de grens ver van beide waarden. Bij tien niveaus liggen de grenzen dicht op elkaar, en dan is een kleine storing al genoeg voor een fout.</p></div>
 <div class="proef"><svg id="sig-teken" viewBox="0 0 480 230" role="img" aria-label="Spanning per bit van de gekozen letter, met ruis en de grens tussen 0 en 1"></svg>
@@ -94,6 +95,7 @@
 <details class="diep"><summary>Hoe snel telt een schakeling van 64 bits?</summary><div class="diep-in"><p>Een kolom met een doorgeschoven 1 heet een <b>volledige opteller</b>. Met <math display="inline"><mrow><mo>&#x02295;</mo></mrow></math> voor “precies één”, <math display="inline"><mrow><mo>&#x02227;</mo></mrow></math> voor “en” en <math display="inline"><mrow><mo>&#x02228;</mo></mrow></math> voor “of”:</p>
 <div class="formule"><math display="block"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02295;</mo><msub><mi>b</mi><mi>i</mi></msub><mo>&#x02295;</mo><msub><mi>c</mi><mi>i</mi></msub></mrow></math><math display="block"><mrow><msub><mi>c</mi><mrow><mi>i</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02227;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02228;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>c</mi><mi>i</mi></msub><mo>&#x02227;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x02295;</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="true" fence="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></math><p>sᵢ is het cijfer in kolom i, cᵢ de 1 die van rechts binnenkomt.</p></div>
 <p>In de eenvoudigste opteller wacht elke kolom op de vorige. De vertraging groeit dan evenredig met het aantal bits. Maar “geeft een overloop door” is een bewerking die je in willekeurige groepjes mag samennemen, net als optellen zelf. Daardoor kan de overloop via een boom worden berekend, in een aantal lagen dat groeit met de logaritme.</p>
+<p class="kijkwijzer">Elke balk is hoeveel stappen het optellen kost. Gebruik grotere getallen en kijk welke balk hard meegroeit en welke bijna niet.</p>
 <div class="proef"><div><label class="schuif" for="opt-n">Aantal bits <output id="o-opt-n" for="opt-n"></output></label><input type="range" id="opt-n" min="0" max="7" step="1" value="6"></div>
 <svg id="opt-teken" viewBox="0 0 480 110" role="img" aria-label="Twee balken met de vertraging van beide optellers"></svg>
 <p class="uitkomst" id="opt-tekst" aria-live="polite"></p>
@@ -107,6 +109,7 @@
 <h2>Een processor voert een lijst uit</h2>
 <p class="groot">De processor zet de schakelaars in de juiste volgorde om. Hij kent geen berichten of contacten. Hij haalt een opdracht op, voert die uit en gaat naar de volgende, miljarden keren per seconde.</p>
 <p class="breedte">Die lijst met opdrachten staat in hetzelfde geheugen als de gegevens. Daardoor kan één apparaat elke taak aan: een andere lijst laden is genoeg. Dit heet het principe van het <b>opgeslagen programma</b>.</p>
+<p class="kijkwijzer">Hier is een processor uit elkaar getrokken. Schuif het deksel eraf en kies een cijfer om te lezen wat dat deel doet.</p>
 <div class="anatomie" id="d-chip"></div>
 <p class="bij">Vereenvoudigde tekening van één rekenkern. Een telefoonchip heeft er meestal zes tot acht, naast aparte schakelingen voor beeld en radio.</p>
 <div class="proef">
@@ -128,6 +131,7 @@
 <div class="formule"><math display="block"><mrow><mi>T</mi><mo>&#x0003D;</mo><mi>N</mi><mo>&#x000B7;</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">I</mi></mrow><mo>&#x000B7;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi></mrow></mfrac></mrow></math><p>N is het aantal uitgevoerde opdrachten, CPI het gemiddelde aantal kloktikken per opdracht en f de klokfrequentie.</p></div>
 <p>Moderne kernen werken aan veel opdrachten tegelijk, als een lopende band, en voeren er meerdere per tik uit. De CPI kan daardoor onder de 1 komen. Het grootste obstakel is het geheugen. Een getal uit de cache kost ongeveer 1 nanoseconde, uit het werkgeheugen ongeveer 100. Het gemiddelde bepaalt de snelheid:</p>
 <div class="formule"><math display="block"><mrow><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">m</mi></mrow></mrow></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>&#x0002B;</mo><mi>m</mi><mo>&#x000B7;</mo><msub><mi>t</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub></mrow></math><p>m is het deel van de verzoeken dat niet in de cache staat, de misratio.</p></div>
+<p class="kijkwijzer">De balk is hoe lang de processor gemiddeld wacht. Blauw is het snelle geheugen dichtbij, roze het wachten op het grote geheugen. Vind iets minder vaak iets in de cache en kijk hoe hard roze groeit.</p>
 <div class="proef"><div><label class="schuif" for="cache-h">Gevonden in de cache <output id="o-cache-h" for="cache-h"></output></label><input type="range" id="cache-h" min="80" max="100" step="0.5" value="97"></div>
 <svg id="cache-teken" viewBox="0 0 480 90" role="img" aria-label="Verdeling van de gemiddelde wachttijd over cache en werkgeheugen"></svg>
 <p class="uitkomst" id="cache-tekst" aria-live="polite"></p>
@@ -138,6 +142,7 @@
 <article class="halte lila" id="planner" data-naam="Rekentijd verdelen"><div class="kolom">
 <h2>Veel programma’s, weinig rekenkernen</h2>
 <p class="groot">Terwijl jij typt, speelt er muziek, loopt de klok en wordt er een update opgehaald. Een rekenkern doet één ding tegelijk. Het <b>besturingssysteem</b> geeft elk programma om de beurt een paar milliseconden.</p>
+<p class="kijkwijzer">Van links naar rechts gaat één seconde voorbij. Elke regel is een programma, en een roze blokje is zijn beurt. Voeg programma’s toe of maak de beurten langer, en kijk hoe lang de gaten worden.</p>
 <div class="proef">
 <svg id="s-teken" role="img" aria-label="Tijdlijn van één seconde. Elke regel is een programma, een gevuld blokje is een beurt."></svg>
 <div class="twee"><div><label class="schuif" for="s-n">Aantal programma’s <output id="o-sn"></output></label><input type="range" id="s-n" min="2" max="8" value="4"></div>
@@ -149,6 +154,7 @@
 <aside class="toen om"><figure class="foto"><img src="foto/hamilton.jpg" width="840" height="1045" loading="lazy" alt="Een vrouw staat naast een stapel uitgeprinte code die even hoog is als zijzelf."><figcaption>Margaret Hamilton in 1969, naast de code die zij en haar team bij MIT schreven voor de Apollo-vluchten. Foto: <a href="https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg">Draper Laboratory, restauratie Adam Cuerden</a>, publiek domein, verkleind.</figcaption></figure><div><p class="jaar">1969</p><p>Tijdens de landing van Apollo 11 gaf de boordcomputer alarm 1202: er kwamen meer taken binnen dan hij kon afronden. De software brak de lopende planning af en herstartte alleen de taken met hoge prioriteit. De besturing van de maanlander bleef daardoor werken.</p></div></aside>
 <details class="diep"><summary>Waarom een systeem al vastloopt vóór het vol is</summary><div class="diep-in"><p>Taken komen onregelmatig binnen. Ook als er gemiddeld genoeg rekentijd is, ontstaan er rijen. De wachtrijtheorie geeft voor het eenvoudigste geval (M/M/1: willekeurige aankomsten, willekeurige taakduur, één loket) een exacte uitkomst:</p>
 <div class="formule"><math display="block"><mrow><mi>R</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>S</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003C1;</mi></mrow></mfrac></mrow></math><p>R is de gemiddelde tijd van aankomst tot klaar, S de gemiddelde rekentijd per taak en ρ de bezettingsgraad.</p></div>
+<p class="kijkwijzer">Naar rechts is de computer drukker, naar boven duurt antwoord geven langer. Verschuif het blokje naar 100 procent en kijk waar het ineens steil omhooggaat.</p>
 <div class="proef"><div><label class="schuif" for="rij-r">Bezettingsgraad ρ <output id="o-rij-r" for="rij-r"></output></label><input type="range" id="rij-r" min="10" max="98" step="1" value="70"></div>
 <svg id="rij-teken" viewBox="0 0 480 240" role="img" aria-label="Grafiek: de reactietijd loopt steil op als de bezetting de 100 procent nadert"></svg>
 <p class="uitkomst" id="rij-tekst" aria-live="polite"></p>
@@ -164,6 +170,7 @@
 <article class="halte wit" id="programma" data-naam="Een programma schrijven"><div class="kolom">
 <h2>Van bedoeling naar opdrachten</h2>
 <p class="groot">Iemand moet de opdrachten voor de processor bedenken. Dat gebeurt in een <b>programmeertaal</b>: precies genoeg voor een machine, leesbaar genoeg voor een mens. Dit programma bestuurt een pen die steeds een lijn trekt en dan draait.</p>
+<p class="kijkwijzer">Links tekent een pen wat rechts in het programma staat. Verander de getallen en kijk of de pen weer bij het begin uitkomt.</p>
 <div class="proef schrift">
 <canvas id="tekening" role="img" aria-label="De tekening die het programma maakt"></canvas>
 <div class="stuk">
@@ -190,6 +197,7 @@ herhaal   → "herhaal" getal "keer:" blok
 blok      → opdracht | opdracht blok
 opdracht  → keuze | "teken streep van" getal | "draai" getal "graden"
 keuze     → "als" test ":" blok "anders:" blok</pre>
+<p class="kijkwijzer">Zo ziet de computer het programma van binnen. Lees van boven naar beneden: elk blok bestaat uit de blokken eronder.</p>
 <svg id="boom-teken" viewBox="0 0 560 250" role="img" aria-label="Syntaxisboom van het programma: herhaal, met daaronder het aantal en een blok met teken en draai"></svg>
 <p>Zo’n grammatica heet <b>contextvrij</b>, naar de indeling van Noam Chomsky uit 1956. Contextvrije talen zijn te ontleden met een stapel als geheugen, in hoogstens n³ stappen voor een tekst van n woorden. Programmeertalen worden zo ontworpen dat het in een aantal stappen evenredig met n kan. Het resultaat is de boom hierboven. Daarna controleert de compiler de typen, vereenvoudigt de boom en kiest processoropdrachten.</p>
 <p>Of twee programma’s hetzelfde doen, kan een compiler in het algemeen niet beslissen. Hij beperkt zich tot omzettingen die bewezen veilig zijn.</p></div></details>
@@ -219,6 +227,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <h2>Zoeken werkt alleen op een geordende lijst</h2>
 <div class="naast vijf-drie"><div><p class="groot">Liggen de namen door elkaar, dan zegt de middelste niets over de rest. Er moet dus eerst gesorteerd worden. Twee methoden die allebei altijd kloppen, kunnen enorm verschillen in de hoeveelheid werk.</p></div>
 <figure class="foto"><img src="foto/telefoonboek.jpg" width="800" height="513" loading="lazy" alt="Een opengeslagen telefoonboek met kolommen vol namen en nummers."><figcaption>Een telefoonboek is gesorteerd op naam. Zoeken op nummer kan er alleen door alles na te lopen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Telefonbog_ubt-1.JPG">Tomasz Sienicki</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>.</figcaption></figure></div>
+<p class="kijkwijzer">Twee keer dezelfde rij staven, die van klein naar groot moet. Links en rechts gebruiken een andere manier. Start ze samen en kijk naar het aantal vergelijkingen.</p>
 <div class="proef">
 <div class="twee">
 <div><h3>Buren ruilen</h3><p>Loop de rij langs en verwissel buren die verkeerd staan. Herhaal tot er niets meer verandert.</p><canvas class="staven" id="r-a" role="img" aria-label="Staven die gesorteerd worden door buren te ruilen"></canvas><p id="r-ta"></p></div>
@@ -254,7 +263,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <p>Dat lijkt op een boek dat je op genummerde ansichtkaarten verstuurt. De vergelijking gaat mis bij de tijd: een netwerk past ook voortdurend zijn tempo aan, zodat de kabels niet verstopt raken.</p>
 <p>Twee afspraken verdelen het werk. <b>IP</b> brengt een pakket naar het juiste adres, <b>TCP</b> zorgt voor volgorde en volledigheid.</p></div>
 <figure class="plaat kijk" data-plaat="internet"></figure></div>
-<h3>Een pakket uitgepakt</h3><p class="breedte">Elke laag voegt eigen informatie toe en kijkt niet in de laag daarbinnen. Zo kan wifi worden vervangen zonder dat een app verandert.</p><div class="anatomie" id="d-pakket"></div>
+<h3>Een pakket uitgepakt</h3><p class="breedte">Elke laag voegt eigen informatie toe en kijkt niet in de laag daarbinnen. Zo kan wifi worden vervangen zonder dat een app verandert.</p><p class="kijkwijzer">Dit is een pakketje uit elkaar gehaald, laag voor laag, als enveloppen in elkaar. Schuif het open en kies een cijfer.</p><div class="anatomie" id="d-pakket"></div>
 <aside class="toen"><figure class="foto"><img src="foto/imp.jpg" width="1280" height="857" loading="lazy" alt="Een metalen bedieningspaneel met rijen lampjes en schakelaars."><figcaption>Het paneel van de eerste IMP, de voorloper van je router. Hiermee ging het eerste bericht de deur uit. Foto: <a href="https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg">FastLizard4</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure><div><p class="jaar">1969</p><p>Op 29 oktober probeerde student Charley Kline in Los Angeles in te loggen op een computer bij Stanford. Hij typte “login”. Na de L en de O liep het systeem vast, zodat het eerste bericht over het ARPANET “lo” was. Een uur later lukte het alsnog.</p><figure class="foto"><img src="foto/logboek.jpg" width="504" height="281" loading="lazy" alt="Een handgeschreven logboek met tijden en korte notities."><figcaption>Het logboek van die avond. Bij 22:30 staat: talked to SRI, host to host. Foto: <a href="https://commons.wikimedia.org/wiki/File:First-arpanet-imp-log.jpg">Charles S. Kline</a>, publiek domein.</figcaption></figure></div></aside>
 <details class="diep"><summary>Waarom een beetje verlies een verbinding zo traag maakt</summary><div class="diep-in"><p>Bij verlieskans q wordt een pakket gemiddeld 1/(1 − q) keer verstuurd. Bij 1 procent verlies is dat nauwelijks meer dan één keer. Toch zakt de snelheid sterk. TCP ziet verlies namelijk als teken van drukte en halveert dan zijn tempo, waarna het weer langzaam opbouwt. Uit dat zaagtandpatroon volgt een bekende benadering van Mathis en collega’s uit 1997:</p>
 <div class="formule"><math display="block"><mrow><mtext>snelheid</mtext><mo>&#x02248;</mo><mfrac><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi></mrow></mrow></mfrac><mo>&#x000B7;</mo><msqrt><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn><mi>p</mi></mrow></mfrac></mrow></msqrt></mrow></math><p>MSS is de inhoud van een pakket, RTT de tijd heen en terug en p de verlieskans.</p></div>
@@ -266,6 +275,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <p>Het is een ontwerpprincipe en geen stelling. Firewalls, adresvertaling en caches wijken er voortdurend van af, en over de grens wordt nog steeds gediscussieerd.</p></div></details>
 <details class="diep"><summary>Een geheim afspreken over een lijn die iedereen afluistert</summary><div class="diep-in"><p>Tussen jou en Eva zitten tientallen apparaten. Toch kunnen jullie samen een sleutel maken die geen van die apparaten kent. Whitfield Diffie en Martin Hellman publiceerden de methode in 1976. Het getal p en het grondtal g zijn openbaar. Jij kiest een geheime a, Eva een geheime b:</p>
 <div class="formule"><math display="block"><mrow><mi>A</mi><mo>&#x0003D;</mo><msup><mi>g</mi><mi>a</mi></msup><mo>mod</mo><mi>p</mi></mrow></math><math display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><msup><mi>g</mi><mi>b</mi></msup><mo>mod</mo><mi>p</mi></mrow></math><math display="block"><mrow><mi>s</mi><mo>&#x0003D;</mo><msup><mi>B</mi><mi>a</mi></msup><mo>&#x0003D;</mo><msup><mi>A</mi><mi>b</mi></msup><mo>&#x0003D;</mo><msup><mi>g</mi><mrow><mi>a</mi><mi>b</mi></mrow></msup><mo>mod</mo><mi>p</mi></mrow></math><p>“mod p” is de rest na deling door p. Alleen A en B gaan over de lijn. De sleutel s berekenen jullie allebei zelf.</p></div>
+<p class="kijkwijzer">Links sta jij, rechts Eva. Alleen wat in het blauwe vlak staat, kan iedereen lezen. Verander jullie geheime getallen en controleer dat je onderaan toch steeds op hetzelfde getal uitkomt.</p>
 <div class="proef"><div class="twee"><div><label class="schuif" for="dh-a">Jouw geheim a <output id="o-dh-a" for="dh-a"></output></label><input type="range" id="dh-a" min="2" max="2000" step="1" value="473"></div><div><label class="schuif" for="dh-b">Eva’s geheim b <output id="o-dh-b" for="dh-b"></output></label><input type="range" id="dh-b" min="2" max="2000" step="1" value="1208"></div></div>
 <svg id="dh-teken" viewBox="0 0 480 170" role="img" aria-label="Jij en Eva wisselen A en B uit over een open lijn en berekenen dezelfde sleutel"></svg>
 <p class="uitkomst" id="dh-tekst" aria-live="polite"></p>
@@ -325,6 +335,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <article class="halte lila" id="database" data-naam="Twee schrijvers tegelijk"><div class="kolom">
 <h2>Als twee servers hetzelfde getal bijwerken</h2>
 <p class="groot">Op Eva’s telefoon staat hoeveel ongelezen berichten ze heeft. Dat zijn er nu 3. Op hetzelfde moment komen er twee bij: het jouwe en dat van Bram, via twee verschillende servers. De teller hoort dus op 5 te eindigen.</p>
+<p class="kijkwijzer">Boven werkt de ene server, onder de andere, en in het midden staat de teller. Klik de stappen door elkaar en probeer de teller op 4 te laten eindigen in plaats van op 5. Zet daarna het slot erop.</p>
 <div class="proef">
 <svg id="d-lijn" viewBox="0 0 640 210" role="img" aria-label="Tijdlijn met de stappen van beide servers en de stand van de teller"></svg>
 <div class="twee">
@@ -344,6 +355,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <p>Een tussenvorm is <i>snapshot isolation</i>: elke transactie ziet een vaste momentopname. Dat voorkomt lost updates, maar niet <b>write skew</b>. Twee artsen zien allebei dat er twee mensen dienst hebben en melden zich tegelijk af. Ze schrijven verschillende regels, dus er is geen conflict, en toch is er niemand meer. Berenson en collega’s brachten deze verschillen in 1995 in kaart en lieten zien dat de officiële SQL-definities dubbelzinnig waren.</p></div></details>
 <details class="diep"><summary>Kopieën die het eens moeten blijven</summary><div class="diep-in"><p>Eén database kan uitvallen, dus bewaar je N kopieën. Een schrijfactie telt pas als W kopieën haar bevestigen, een leesactie vraagt er R. Een lezer ziet zeker de laatste geslaagde schrijfactie als de groepen elkaar altijd overlappen:</p>
 <div class="formule"><math display="block"><mrow><mi>R</mi><mo>&#x0002B;</mo><mi>W</mi><mo>&#x0003E;</mo><mi>N</mi></mrow></math><p>Twee groepen die samen groter zijn dan het geheel, hebben minstens één kopie gemeen.</p></div>
+<p class="kijkwijzer">Elk hokje is een kopie van hetzelfde getal. W is door de schrijver bijgewerkt, R wordt door de lezer bekeken. Kies de aantallen zo dat er altijd een hokje is met allebei.</p>
 <div class="proef"><div class="twee"><div><label class="schuif" for="quo-w">Schrijven vraagt W <output id="o-quo-w" for="quo-w"></output></label><input type="range" id="quo-w" min="1" max="5" step="1" value="3"></div><div><label class="schuif" for="quo-r">Lezen vraagt R <output id="o-quo-r" for="quo-r"></output></label><input type="range" id="quo-r" min="1" max="5" step="1" value="3"></div></div>
 <div><label class="schuif" for="quo-p">Kans dat een kopie onbereikbaar is <output id="o-quo-p" for="quo-p"></output></label><input type="range" id="quo-p" min="1" max="30" step="1" value="5"></div>
 <svg id="quo-teken" viewBox="0 0 480 120" role="img" aria-label="Vijf kopieën, met de ongunstigste keuze van schrijf- en leesgroep"></svg>
@@ -364,6 +376,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 </div>
 <details class="diep"><summary>Hoe snel kan een bericht op zijn best zijn?</summary><div class="diep-in"><p>De ondergrens is natuurkunde. Licht in glasvezel gaat ongeveer anderhalf keer zo langzaam als in vacuüm:</p>
 <div class="formule"><math display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>d</mi><mo>&#x000B7;</mo><mi>n</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math><p>d is de lengte van de kabel, n de brekingsindex van de vezel (1,462 voor een gangbaar type bij 1550 nanometer) en c de lichtsnelheid, 299.792 kilometer per seconde.</p></div>
+<p class="kijkwijzer">De balk is hoe lang het licht door de kabel onderweg is. De streep bij 100 milliseconden is de grens waarop je vertraging merkt. Verander de lengte en kijk hoe dicht je erbij komt.</p>
 <div class="proef"><div><label class="schuif" for="af-d">Kabellengte <output id="o-af-d" for="af-d"></output></label><input type="range" id="af-d" min="100" max="20000" step="100" value="6000"></div>
 <svg id="af-teken" viewBox="0 0 480 100" role="img" aria-label="Reistijd van het licht, naast de grens van 100 milliseconden"></svg>
 <p class="uitkomst" id="af-tekst" aria-live="polite"></p>
@@ -373,7 +386,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <article class="halte wit" id="grenzen" data-naam="Wat niet te berekenen is"><div class="kolom">
 <h2>Waar ook een perfecte computer stopt</h2>
 <p class="groot">Tot nu toe was er steeds een slim algoritme. Dat is niet vanzelfsprekend. Voor sommige vragen kent niemand een snel algoritme. Voor andere is bewezen dat er helemaal geen algoritme bestaat.</p>
-<h3>Moeilijk: de kortste rondrit</h3><p class="breedte">Een bezorger moet langs een aantal adressen en terug. Welke volgorde is het kortst?</p>
+<h3>Moeilijk: de kortste rondrit</h3><p class="kijkwijzer breedte">Een bezorger moet langs een aantal adressen en terug. Welke volgorde is het kortst? Elke stip is een adres, en de lijn is de rit. Voeg adressen toe en kijk of jij een kortere rit ziet.</p>
 <div class="proef">
 <label class="schuif" for="g-n">Aantal adressen <output id="o-gn"></output></label><input type="range" id="g-n" min="4" max="30" value="12">
 <svg id="g-teken" viewBox="0 0 320 200" role="img" aria-label="Kaart met adressen en een rondrit erlangs"></svg>
@@ -383,7 +396,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 </div>
 <div class="naast gelijk"><div><p>Van 21 naar 22 adressen gaat het van bijna 39 jaar naar ruim 800 jaar. Er zijn betere methoden dan alles proberen, maar niemand kent er een die ook bij grote aantallen altijd snel de kortste rit vindt. Of zo’n methode bestaat, is een van de grote open vragen van de wiskunde.</p></div>
 <div><p>In de praktijk neemt men genoegen met een rit die aantoonbaar dicht bij de kortste ligt. Met veel rekenwerk lukt de exacte oplossing soms ook: in 2006 vond men de kortste route langs 85.900 punten op een computerchip.</p></div></div>
-<h3>Onmogelijk: voorspellen of een programma stopt</h3><p class="breedte">Neem dit programma: is het getal even, deel het door 2. Is het oneven, doe keer 3 plus 1. Stop bij 1.</p>
+<h3>Onmogelijk: voorspellen of een programma stopt</h3><p class="kijkwijzer breedte">Neem dit programma: is het getal even, deel het door 2. Is het oneven, doe keer 3 plus 1. Stop bij 1. De lijn springt mee met het getal. Probeer 27 en daarna 28, en vergelijk.</p>
 <div class="proef">
 <form class="rij" id="q-form"><label for="q-n">Begin met</label><input type="number" id="q-n" min="1" max="1000000" value="27" inputmode="numeric" required><button class="knop hoofd">Reken</button></form>
 <canvas class="staven" id="q-graf" role="img" aria-label="Verloop van de getallen tot en met 1"></canvas>

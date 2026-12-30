@@ -38,7 +38,7 @@
   const toon = T.map(t => {
     const vak = $('vak-' + t.id); vak.innerHTML = `<h2><span>${t.van}</span>${t.titel}</h2><p>${t.intro}</p>
       <div class="jaren" role="group" aria-label="Momenten in dit tijdvak">${t.stappen.map((s, i) => `<button type="button" data-i="${i}"><b>${wanneer(s)}</b>${s.naam}</button>`).join('')}</div>
-      <div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p></div><figure class="foto"></figure><div class="hoorvak"><canvas aria-hidden="true"></canvas><div class="rij"><button type="button" class="hoor">Luister</button><p class="bij"></p></div></div></div><p class="slot">${t.slot}</p>`;
+      <p class="kijkwijzer">${vak.dataset.kijkwijzer}</p><div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p></div><figure class="foto"></figure><div class="hoorvak"><canvas aria-hidden="true"></canvas><div class="rij"><button type="button" class="hoor">Luister</button><p class="bij"></p></div></div></div><p class="slot">${t.slot}</p>`;
     const p = vak.querySelector('.tijdvak'), q = s => p.querySelector(s), knoppen = [...vak.querySelectorAll('.jaren button')]; let nu = 0, R = null, B = null;
     const teken = () => { if (!R) return; const { c, b, h } = doek(q('canvas')); if (b) riddimbaan(c, 0, 0, b, h, R, speelt() ? S.fase() : -1); };
     const speelt = S.hoor(q('.hoor'), () => `${t.stappen[nu].naam}, ${wanneer(t.stappen[nu])}`, () => { S.lus(K.lus(B)); rol(); }), rol = loop(teken, () => speelt());

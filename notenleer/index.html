@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=8">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="notenleer.css?v=1">
 </head>
 <body>
@@ -19,6 +19,7 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <h1>Notenleer</h1>
     <p class="lede">Je kunt Vader Jacob zingen zonder één noot te kunnen lezen. Alles wat notenleer uitlegt, zit dus al in je oor: welke toon hoger is, welke langer duurt en wanneer er iets niet klopt. Notenschrift is een manier om dat op papier te zetten.</p>
+    <p class="kijkwijzer">Dit is Vader Jacob. Elk blokje is een toon: hoger is hoger, breder is langer. Schuif langzaam naar rechts en de blokjes veranderen in echte noten, op precies dezelfde plek.</p>
     <div class="proef vast kopproef">
       <svg id="p-kop" role="img" aria-label="Vader Jacob, als blokken op hoogte en als noten op een balk."></svg>
       <label for="morf"><span>Zoals het klinkt</span><span>Zoals het geschreven staat</span></label><input type="range" id="morf" min="0" max="100" value="0" aria-label="Van klank naar notenschrift">
@@ -34,7 +35,7 @@
 <section id="hoogte">
   <h2>Een hogere toon trilt sneller</h2>
   <p>Een snaar, een stemband en een luidspreker doen hetzelfde: ze duwen lucht heen en weer. Gebeurt dat 220 keer per seconde, dan hoor je een lage a. Hoe sneller, hoe hoger de toon. Het aantal trillingen per seconde heet de <b>frequentie</b>, in hertz.</p>
-  <p>Laat twee tonen samen klinken en schuif de tweede omhoog. Meestal wringt het. Op een paar plekken wordt het ineens rustig.</p>
+  <p class="kijkwijzer">Laat twee tonen samen klinken en schuif de tweede omhoog. Meestal wringt het. Op een paar plekken wordt het ineens rustig. Elke stip is één trilling van een toon. Een gele streep betekent dat ze op dat moment gelijk vallen.</p>
   <figure class="proef vast">
     <svg id="p-tril" role="img" aria-label="Twee rijen stippen: elke stip is één trilling. Waar de rijen gelijk vallen staat een streep."></svg>
     <label for="tweede">Tweede toon <output id="o-tweede" for="tweede"></output></label><input type="range" id="tweede" min="220" max="440" step="1" value="311">
@@ -51,6 +52,7 @@
     <div class="rij" id="stem-keus" role="group" aria-label="Kies een samenklank"></div><div class="rij"><button type="button" class="hoor" id="hoor-rein">Zuiver</button><button type="button" class="hoor" id="hoor-gelijk">Zoals op de piano</button></div><p id="stem-tekst" class="uitkomst" aria-live="polite"></p>
     <div class="diep-in"><p>Dat a 440 hertz is, is een afspraak. In 1939 werd die in Londen gemaakt, sinds 1955 is het een internationale norm. Daarvoor gebruikten Frankrijk en Oostenrijk 435 hertz.</p></div></details>
   <details class="diep"><summary>Waarom sommige afstanden wringen: ruwheid</summary><div class="diep-in"><p>Een toon bestaat uit een grondtoon en <b>boventonen</b>, op twee, drie, vier keer de frequentie. Liggen twee boventonen dicht bij elkaar, dan kan het binnenoor ze niet scheiden en hoor je een ruwe trilling. Reinier Plomp en Willem Levelt maten dat in 1965 in Soesterberg. De grafiek telt met hun kromme alle paren boventonen bij elkaar op.</p></div>
+    <p class="kijkwijzer">Links liggen de twee tonen vlak bij elkaar, rechts ver uit elkaar. Hoe hoger de lijn, hoe ruwer het klinkt. Let op de dalen: precies daar zitten de afstanden die we mooi zijn gaan vinden.</p>
     <svg id="p-ruw" role="img" aria-label="Grafiek van de ruwheid voor afstanden tussen nul en twaalf halve tonen, met dalen bij kwart, kwint en octaaf."></svg><label for="boven">Aantal boventonen, met de grondtoon erbij <output id="o-boven" for="boven"></output></label><input type="range" id="boven" min="1" max="8" value="6"><p id="ruw-tekst" class="uitkomst" aria-live="polite"></p>
     <div class="diep-in"><p>Ruwheid is te meten, maar of je haar lelijk vindt niet. De Tsimane’ in Bolivia hoorden in proeven het verschil tussen rustige en wringende samenklanken, maar vonden de ene niet prettiger dan de andere. Ook het octaaf als ‘dezelfde toon’ bleek bij hen niet vanzelf te spreken: zij zongen een te hoge toon niet een octaaf lager na, wat Amerikaanse deelnemers vaak wel deden.</p></div></details>
 </section>
@@ -64,6 +66,7 @@
   <h3>Verplaats Vader Jacob</h3>
   <p>Een liedje te hoog om te zingen? Dan begin je lager. Dat kan alleen als alle afstanden gelijk blijven. Kies een andere begintoon en luister. Het gaat mis, want nu vallen de kleine stappen op de verkeerde plek. Zet het recht: een <b>kruis</b> (♯) maakt een toon een halve toon hoger, een <b>mol</b> (♭) een halve toon lager.</p>
   <figure class="proef vast">
+    <p class="kijkwijzer">Je bouwt een toonladder. Onder de tonen staat hoe groot elke stap is. Groen klopt, roze nog niet. Zet een toon met ♯ een halve stap hoger of met ♭ een halve stap lager, tot alles groen is. Daarna zie je het liedje in jouw ladder op de balk.</p>
     <div class="rij" id="start" role="group" aria-label="Kies de begintoon"></div>
     <div class="tonen" id="tonen"></div>
     <svg id="p-klavier" role="img" aria-label="Pianotoetsen met de gekozen tonen gekleurd."></svg>
@@ -72,8 +75,8 @@
     <p id="verplaats-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <p>Het recept is altijd: heel, heel, half, heel, heel, heel, half. Zo’n rij heet een <b>grote-tertstoonladder</b>, of majeur. De begintoon geeft de naam. Begin je op F, dan heb je één mol nodig, bij de B. Die toon heet dan Bes. Begin je op G, dan is het één kruis, bij de F, en die heet dan Fis. Om zo’n teken niet bij elke noot te hoeven zetten, schrijf je het één keer vooraan de balk. Dat is de <b>voortekening</b>.</p>
-  <details class="diep"><summary>De kwintencirkel: elke stap één kruis erbij</summary><div class="diep-in"><p>Ga je een kwint omhoog, dan verandert er precies één toon van de ladder. Daarom liggen toonsoorten die een kwint verschillen het dichtst bij elkaar. Zet je ze in een kring, dan staat ernaast hoeveel tekens je nodig hebt. Klik op een toonsoort.</p></div><div class="tweeluik"><svg id="p-cirkel" role="group" aria-label="Kwintencirkel met twaalf toonsoorten."></svg><div><svg id="p-cirkelbalk" role="img" aria-label="Voortekening en ladder van de gekozen toonsoort."></svg><p id="cirkel-tekst" class="uitkomst" aria-live="polite"></p><button type="button" class="hoor" id="hoor-cirkel">Luister naar de ladder</button></div></div><div class="diep-in"><p>De volgorde ligt vast: fis, cis, gis, dis, ais, eis, bis. Mollen komen in omgekeerde volgorde: bes, es, as, des, ges, ces, fes. Onderaan de kring vallen Fis en Ges samen. Op een piano zijn dat dezelfde toetsen, op papier niet. Dat heet <b>enharmonisch</b>. De spelling vertelt welke rol een toon heeft: in G groot heet de zevende toon fis, omdat hij naar de g wil.</p></div></details>
-  <details class="diep"><summary>Dezelfde toetsen, een ander begin: de modi</summary><div class="diep-in"><p>Speel alleen witte toetsen, maar begin telkens ergens anders. Je gebruikt dezelfde zeven tonen, en toch verandert de sfeer, omdat de halve tonen verschuiven ten opzichte van je grondtoon. Middeleeuwse kerkmuziek kende zulke ladders als modi. In folk, jazz en filmmuziek zijn ze nog volop in gebruik. Hieronder begint elke modus op C, zodat je alleen het verschil in afstanden hoort.</p></div><div class="rij" id="modus" role="group" aria-label="Kies een modus"></div><svg id="p-modus" role="img" aria-label="De gekozen modus op de notenbalk."></svg><p id="modus-tekst" class="uitkomst" aria-live="polite"></p><button type="button" class="hoor" id="hoor-modus">Luister naar Vader Jacob in deze modus</button></details>
+  <details class="diep"><summary>De kwintencirkel: elke stap één kruis erbij</summary><div class="diep-in"><p class="kijkwijzer">Ga je een kwint omhoog, dan verandert er precies één toon van de ladder. Daarom liggen toonsoorten die een kwint verschillen het dichtst bij elkaar. Zet je ze in een kring, dan staat ernaast hoeveel tekens je nodig hebt. Klik op een toonsoort. Naar rechts in de kring komt er telkens een kruis bij, naar links een mol.</p></div><div class="tweeluik"><svg id="p-cirkel" role="group" aria-label="Kwintencirkel met twaalf toonsoorten."></svg><div><svg id="p-cirkelbalk" role="img" aria-label="Voortekening en ladder van de gekozen toonsoort."></svg><p id="cirkel-tekst" class="uitkomst" aria-live="polite"></p><button type="button" class="hoor" id="hoor-cirkel">Luister naar de ladder</button></div></div><div class="diep-in"><p>De volgorde ligt vast: fis, cis, gis, dis, ais, eis, bis. Mollen komen in omgekeerde volgorde: bes, es, as, des, ges, ces, fes. Onderaan de kring vallen Fis en Ges samen. Op een piano zijn dat dezelfde toetsen, op papier niet. Dat heet <b>enharmonisch</b>. De spelling vertelt welke rol een toon heeft: in G groot heet de zevende toon fis, omdat hij naar de g wil.</p></div></details>
+  <details class="diep"><summary>Dezelfde toetsen, een ander begin: de modi</summary><div class="diep-in"><p>Speel alleen witte toetsen, maar begin telkens ergens anders. Je gebruikt dezelfde zeven tonen, en toch verandert de sfeer, omdat de halve tonen verschuiven ten opzichte van je grondtoon. Middeleeuwse kerkmuziek kende zulke ladders als modi. In folk, jazz en filmmuziek zijn ze nog volop in gebruik. Hieronder begint elke modus op C, zodat je alleen het verschil in afstanden hoort.</p></div><div class="rij" id="modus" role="group" aria-label="Kies een modus"></div><p class="kijkwijzer">Je ziet de gekozen ladder als noten, van laag naar hoog. De tonen met een teken ervoor zijn anders dan in gewoon C groot.</p><svg id="p-modus" role="img" aria-label="De gekozen modus op de notenbalk."></svg><p id="modus-tekst" class="uitkomst" aria-live="polite"></p><button type="button" class="hoor" id="hoor-modus">Luister naar Vader Jacob in deze modus</button></details>
 </section>
 
 <section id="balk">
@@ -84,7 +87,8 @@
     <p>Hij gaf de tonen ook lettergrepen, uit een hymne waarvan elke regel één toon hoger begint: ut, re, mi, fa, sol, la. Ut werd later do.</p>
   </div><figure class="foto"><img src="foto/hand.jpg" width="960" height="1126" alt="Oud handschrift met een getekende hand. Op elk vingerkootje staat de naam van een toon." loading="lazy"><figcaption>Zangers onthielden de tonen ook als plekken op hun hand. Deze hand heet naar Guido, maar is waarschijnlijk niet door hem in deze vorm bedacht. Foto: <a href="https://commons.wikimedia.org/wiki/File:Guidonian_hand.jpg">handschrift, maker onbekend</a>, publiek domein, verkleind.</figcaption></figure></div>
   <h3>Sleep de noot</h3>
-  <p>De krul vooraan heet de <b>sleutel</b>. Hij wijst één lijn aan, en van daaruit tel je verder. De solsleutel krult om de lijn van de g. Wissel van sleutel en dezelfde stip wordt een andere toon.</p>
+  <p>De krul vooraan heet de <b>sleutel</b>. Hij wijst één lijn aan, en van daaruit tel je verder. De solsleutel krult om de lijn van de g.</p>
+  <p class="kijkwijzer">Wissel van sleutel en dezelfde stip wordt een andere toon. Sleep de noot omhoog en omlaag. Op het klavier eronder zie je welke toets erbij hoort.</p>
   <figure class="proef vast">
     <div class="rij" id="sleutels" role="group" aria-label="Kies een sleutel"></div>
     <svg id="p-sleep" role="img" aria-label="Een notenbalk met één noot die je kunt verslepen."></svg>
@@ -93,21 +97,22 @@
     <p id="sleep-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <h3>Nu zonder hulp</h3>
-  <p>Welke toets hoort bij deze noot? De eerste keren tel je vanaf de g op de tweede lijn. Na een paar rondes herken je ze.</p>
+  <p class="kijkwijzer">Welke toets hoort bij deze noot? De eerste keren tel je vanaf de g op de tweede lijn. Na een paar rondes herken je ze.</p>
   <figure class="proef vast">
     <div class="rij" id="leesniveau" role="group" aria-label="Hoe moeilijk"></div>
     <svg id="p-lees" role="img" aria-label="Een noot om te benoemen."></svg>
     <svg id="p-leesklavier" role="group" aria-label="Kies de toets."></svg>
     <p id="lees-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <details class="diep"><summary>Waarom er drie sleutels zijn</summary><div class="diep-in"><p>Een balk van vijf lijnen beslaat iets meer dan een octaaf. Een piano heeft er ruim zeven. Eén balk voor alles zou meer dan twintig lijnen tellen, en die tel je niet meer in één oogopslag. Dus verschuift elke sleutel het venster: de solsleutel voor viool, fluit en rechterhand, de fasleutel voor bas, cello en linkerhand, de do-sleutel voor de altviool.</p></div><svg id="p-groot" role="img" aria-label="Twee balken onder elkaar met de centrale C ertussen."></svg><div class="diep-in"><p>Tussen de twee pianobalken past precies één lijn. Daar staat de <b>centrale C</b>, 261,6 hertz. Hetzelfde hulplijntje hangt dus onder de bovenste balk én staat boven de onderste.</p><p>De balk is geen neutrale grafiek. Hij geeft elke stap van de ladder evenveel ruimte, ook de halve. E en F staan net zo ver uit elkaar als F en G, terwijl de afstand half zo groot is. Notenschrift is gemaakt voor muziek met zeven tonen per octaaf. Voor Arabische muziek met kwarttonen zijn extra tekens nodig, en voor Javaanse gamelan, met een heel andere stemming, gebruikt men liever cijfers.</p></div></details>
+  <details class="diep"><summary>Waarom er drie sleutels zijn</summary><div class="diep-in"><p>Een balk van vijf lijnen beslaat iets meer dan een octaaf. Een piano heeft er ruim zeven. Eén balk voor alles zou meer dan twintig lijnen tellen, en die tel je niet meer in één oogopslag. Dus verschuift elke sleutel het venster: de solsleutel voor viool, fluit en rechterhand, de fasleutel voor bas, cello en linkerhand, de do-sleutel voor de altviool.</p></div><p class="kijkwijzer">Lage noten staan op de onderste balk, hoge op de bovenste. Precies ertussen ligt de centrale c, en die kun je op beide balken schrijven.</p><svg id="p-groot" role="img" aria-label="Twee balken onder elkaar met de centrale C ertussen."></svg><div class="diep-in"><p>Tussen de twee pianobalken past precies één lijn. Daar staat de <b>centrale C</b>, 261,6 hertz. Hetzelfde hulplijntje hangt dus onder de bovenste balk én staat boven de onderste.</p><p>De balk is geen neutrale grafiek. Hij geeft elke stap van de ladder evenveel ruimte, ook de halve. E en F staan net zo ver uit elkaar als F en G, terwijl de afstand half zo groot is. Notenschrift is gemaakt voor muziek met zeven tonen per octaaf. Voor Arabische muziek met kwarttonen zijn extra tekens nodig, en voor Javaanse gamelan, met een heel andere stemming, gebruikt men liever cijfers.</p></div></details>
 </section>
 
 <section id="ritme">
   <h2>De vorm van een noot zegt hoe lang hij duurt</h2>
   <p>Hoogte is de helft van het verhaal. In ‘slaapt gij nog’ duurt ‘nog’ twee keer zo lang als ‘slaapt’. In Guido’s tijd stond dat er niet bij. Pas in de dertiende eeuw legde Franco van Keulen vast dat je aan de vorm van een noot kunt zien hoe lang hij duurt. Het stelsel van nu bestaat uit halveren: een hele, twee halven, vier kwarten, acht achtsten.</p>
   <h3>Vul een maat</h3>
-  <p>Een streep door de balk begrenst een <b>maat</b>. Bij 4/4 passen er vier tellen in, elk zo lang als een kwartnoot. Vul de maat precies vol en luister. Een rust telt gewoon mee.</p>
+  <p>Een streep door de balk begrenst een <b>maat</b>. Bij 4/4 passen er vier tellen in, elk zo lang als een kwartnoot.</p>
+  <p class="kijkwijzer">Vul de maat precies vol en luister. Een rust telt gewoon mee. De gekleurde balk eronder is de maat van vier tellen. Een lange noot neemt een lang stuk in.</p>
   <figure class="proef vast">
     <div class="rij" id="waarden" role="group" aria-label="Voeg een noot of rust toe"></div>
     <svg id="p-maat" role="img" aria-label="De maat die je bouwt, met eronder hoe lang elke noot duurt."></svg>
@@ -115,14 +120,15 @@
     <p id="maat-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <h3>Tik Vader Jacob</h3>
-  <p>Je hoort vier tellen. Tik daarna het ritme van de vier regels, elke regel één keer: ‘Vader Jacob, slaapt gij nog, alle klokken luiden, bim bam bom’. Gebruik de knop of de spatiebalk.</p>
+  <p class="kijkwijzer">Je hoort vier tellen. Tik daarna het ritme van de vier regels, elke regel één keer: ‘Vader Jacob, slaapt gij nog, alle klokken luiden, bim bam bom’. Gebruik de knop of de spatiebalk. Na afloop staat onder elke noot een driehoekje. Groen is op tijd, rood te vroeg of te laat.</p>
   <figure class="proef vast">
     <svg id="p-tik" role="img" aria-label="De noten van het ritme met jouw tikken eronder."></svg>
     <div class="rij"><button type="button" class="hoor" id="tik-start">Begin</button><button type="button" id="tik" class="groot">Tik hier</button></div>
     <p id="tik-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <h3>Waar de klemtoon valt</h3>
-  <p>De twee cijfers vooraan de balk zijn de <b>maatsoort</b>. Het bovenste zegt hoeveel tellen er in een maat gaan, het onderste welke noot één tel is. Je hoort een maatsoort aan de klemtoon. Klik op een tel om die te verschuiven.</p>
+  <p>De twee cijfers vooraan de balk zijn de <b>maatsoort</b>. Het bovenste zegt hoeveel tellen er in een maat gaan, het onderste welke noot één tel is. Je hoort een maatsoort aan de klemtoon.</p>
+  <p class="kijkwijzer">Klik op een tel om die te verschuiven. Donkerrood is een tel met klemtoon.</p>
   <figure class="proef vast">
     <div class="rij" id="soort" role="group" aria-label="Kies een maatsoort"></div>
     <div class="tellen" id="tellen" role="group" aria-label="Tellen, klik voor een klemtoon"></div>
@@ -130,12 +136,14 @@
     <button type="button" class="hoor" id="hoor-soort">Luister</button>
     <p id="soort-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <details class="diep"><summary>Ritme en toonhoogte zijn hetzelfde, op een andere snelheid</summary><div class="diep-in"><p>Een toon is een trilling die zich herhaalt. Een ritme ook. Hieronder lopen twee tikkers, met drie tikken tegen twee. Schuif het tempo omhoog. Ergens rond de twintig tikken per seconde hoor je geen tikken meer, maar een toon. En omdat de verhouding 3 : 2 is, hoor je een kwint.</p></div><svg id="p-snel" role="img" aria-label="Twee rijen tikken, drie tegen twee."></svg><label for="snel">Langzaamste tikker <output id="o-snel" for="snel"></output></label><input type="range" id="snel" min="0" max="100" value="8"><button type="button" class="hoor" id="hoor-snel">Luister en schuif</button><p id="snel-tekst" class="uitkomst" aria-live="polite"></p><div class="diep-in"><p>De componist Karlheinz Stockhausen bouwde hier in de jaren vijftig een theorie op, in het artikel ‘... wie die Zeit vergeht ...’. Vorm, ritme en toonhoogte zag hij als één schaal van tijd, van minuten tot duizendsten van seconden.</p></div></details>
+  <details class="diep"><summary>Ritme en toonhoogte zijn hetzelfde, op een andere snelheid</summary><div class="diep-in"><p>Een toon is een trilling die zich herhaalt. Een ritme ook.</p>
+<p class="kijkwijzer">Hieronder lopen twee tikkers, met drie tikken tegen twee. Schuif het tempo omhoog. Ergens rond de twintig tikken per seconde hoor je geen tikken meer, maar een toon. En omdat de verhouding 3 : 2 is, hoor je een kwint. Rood tikt drie keer in de tijd dat blauw twee keer tikt.</p></div><svg id="p-snel" role="img" aria-label="Twee rijen tikken, drie tegen twee."></svg><label for="snel">Langzaamste tikker <output id="o-snel" for="snel"></output></label><input type="range" id="snel" min="0" max="100" value="8"><button type="button" class="hoor" id="hoor-snel">Luister en schuif</button><p id="snel-tekst" class="uitkomst" aria-live="polite"></p><div class="diep-in"><p>De componist Karlheinz Stockhausen bouwde hier in de jaren vijftig een theorie op, in het artikel ‘... wie die Zeit vergeht ...’. Vorm, ritme en toonhoogte zag hij als één schaal van tijd, van minuten tot duizendsten van seconden.</p></div></details>
 </section>
 
 <section id="samen">
   <h2>Waarom je Vader Jacob over zichzelf kunt zingen</h2>
-  <p>Vader Jacob is een <b>canon</b>. De tweede groep begint als de eerste bij ‘slaapt gij nog’ is, en toch past het. Dat is geen geluk. Verschuif het moment van inzetten en kijk waar het botst.</p>
+  <p>Vader Jacob is een <b>canon</b>. De tweede groep begint als de eerste bij ‘slaapt gij nog’ is, en toch past het. Dat is geen geluk.</p>
+  <p class="kijkwijzer">Verschuif het moment van inzetten en kijk waar het botst. Elke rij is een stem die hetzelfde liedje zingt. Waar het roze is, klinken er tonen samen die botsen.</p>
   <figure class="proef vast">
     <svg id="p-canon" role="img" aria-label="Vier stemmen onder elkaar, met rood waar tonen botsen."></svg>
     <label for="wacht">De volgende stem wacht <output id="o-wacht" for="wacht"></output></label><input type="range" id="wacht" min="1" max="12" value="8">
@@ -144,7 +152,7 @@
   </figure>
   <p>Op zeven van de acht tellen zingt een stem een C, een E of een G. De andere tonen komen alleen in het voorbijgaan langs. Het hele lied hangt dus aan drie tonen die goed samengaan. Zo’n groep heet een <b>akkoord</b>.</p>
   <h3>Bouw een akkoord</h3>
-  <p>Een gewoon akkoord maak je door telkens een toon van de ladder over te slaan. Klik op een toets om hem aan of uit te zetten.</p>
+  <p class="kijkwijzer">Een gewoon akkoord maak je door telkens een toon van de ladder over te slaan. Klik op een toets om hem aan of uit te zetten. De noten verschijnen gestapeld op de balk eronder.</p>
   <figure class="proef vast">
     <div class="rij" id="drieklank" role="group" aria-label="Begin met een akkoord"></div>
     <svg id="p-akkoord" role="group" aria-label="Pianotoetsen om een akkoord te kiezen."></svg>
@@ -153,13 +161,14 @@
     <p id="akkoord-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <h3>Zelfde liedje, ander licht</h3>
-  <p>Onder dezelfde melodie passen verschillende akkoorden. De noten veranderen niet, maar wat je erbij voelt wel. Kies per regel.</p>
+  <p>Onder dezelfde melodie passen verschillende akkoorden. De noten veranderen niet, maar wat je erbij voelt wel.</p>
+  <p class="kijkwijzer">Kies per regel. Hoe voller het groene balkje, hoe beter het akkoord bij die regel past.</p>
   <figure class="proef vast">
     <div class="regels" id="regels"></div>
     <div class="rij"><button type="button" class="hoor" id="hoor-regels">Luister</button><span class="rij" id="voorzet" role="group" aria-label="Voorbeelden"></span></div>
     <p id="regels-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <details class="diep"><summary>Spanning en rust: wat akkoorden met elkaar doen</summary><div class="diep-in"><p>Musici nummeren akkoorden met Romeinse cijfers, naar hun plaats in de ladder. Hoofdletters zijn majeur, kleine letters mineur. Zo geldt een patroon in elke toonsoort. In C is I het akkoord C, IV is F en V is G.</p><p>De <b>dominant</b> (V) bevat de zevende toon van de ladder, de leidtoon. Die ligt een halve toon onder de grondtoon. Voeg je een vierde toon toe, dan ontstaat V7, met een <b>tritonus</b> tussen b en f. In de klassieke harmonie lost die op: b stijgt naar c, f daalt naar e. Dat is het slot dat bijna iedereen herkent.</p></div><div class="rij" id="cadens" role="group" aria-label="Kies een reeks akkoorden"></div><svg id="p-cadens" role="img" aria-label="De akkoorden op de notenbalk."></svg><button type="button" class="hoor" id="hoor-cadens">Luister</button><p id="cadens-tekst" class="uitkomst" aria-live="polite"></p><div class="diep-in"><p>Dit is een beschrijving van een stijl, geen natuurwet. Blues eindigt rustig op een septiemakkoord. Veel popnummers draaien rond in vier akkoorden zonder ooit af te sluiten. Verder met akkoorden gaat het in <a href="harmonie/">deel 2</a>.</p></div></details>
+  <details class="diep"><summary>Spanning en rust: wat akkoorden met elkaar doen</summary><div class="diep-in"><p>Musici nummeren akkoorden met Romeinse cijfers, naar hun plaats in de ladder. Hoofdletters zijn majeur, kleine letters mineur. Zo geldt een patroon in elke toonsoort. In C is I het akkoord C, IV is F en V is G.</p><p>De <b>dominant</b> (V) bevat de zevende toon van de ladder, de leidtoon. Die ligt een halve toon onder de grondtoon. Voeg je een vierde toon toe, dan ontstaat V7, met een <b>tritonus</b> tussen b en f. In de klassieke harmonie lost die op: b stijgt naar c, f daalt naar e. Dat is het slot dat bijna iedereen herkent.</p></div><div class="rij" id="cadens" role="group" aria-label="Kies een reeks akkoorden"></div><p class="kijkwijzer">Gestapelde noten klinken tegelijk. Lees van links naar rechts en luister of de laatste stapel voelt als thuiskomen.</p><svg id="p-cadens" role="img" aria-label="De akkoorden op de notenbalk."></svg><button type="button" class="hoor" id="hoor-cadens">Luister</button><p id="cadens-tekst" class="uitkomst" aria-live="polite"></p><div class="diep-in"><p>Dit is een beschrijving van een stijl, geen natuurwet. Blues eindigt rustig op een septiemakkoord. Veel popnummers draaien rond in vier akkoorden zonder ooit af te sluiten. Verder met akkoorden gaat het in <a href="harmonie/">deel 2</a>.</p></div></details>
 </section>
 
 <section id="mineur">
@@ -169,6 +178,7 @@
     <p>Het verschil tussen majeur en mineur zit vooral in één toon: de derde van de ladder, de <b>terts</b>. Die gaat een halve toon omlaag. Waarschijnlijk was dat niet eens Mahlers eigen vondst, want in Oostenrijk werd het lied in die tijd ook in mineur gezongen.</p>
   </div><figure class="foto"><img src="foto/mahler.jpg" width="960" height="1215" alt="Zwart-witportret van een jonge man met een knijpbril en een stropdas." loading="lazy"><figcaption>Gustav Mahler in 1892, drie jaar na de première. Foto: <a href="https://commons.wikimedia.org/wiki/File:Gustav-Mahler-Kohut.jpg">Leonard Berlin / E. Bieber</a>, publiek domein, verkleind.</figcaption></figure></div>
   <h3>Maak er zelf een treurmars van</h3>
+  <p class="kijkwijzer">Verlaag eerst alleen de terts en luister. Kijk op de balk welke noten er een mol krijgen. Doe daarna de rest, en zet het tempo omlaag.</p>
   <figure class="proef vast">
     <svg id="p-mineur" role="img" aria-label="Vader Jacob op de balk, met de verlaagde tonen."></svg>
     <div class="knoppenrij"><label class="vink"><input type="checkbox" id="terts"> Terts verlagen</label><label class="vink"><input type="checkbox" id="sext"> Sext verlagen</label></div>
@@ -182,7 +192,8 @@
 
 <section id="blad">
   <h2>De rest van het blad zegt hoe je speelt</h2>
-  <p>Hoogte en lengte staan nu vast. Toch klinkt een computer die alleen die twee speelt, als een computer. De overige tekens gaan over uitvoering. Zet ze aan en luister wat er verandert.</p>
+  <p>Hoogte en lengte staan nu vast. Toch klinkt een computer die alleen die twee speelt, als een computer. De overige tekens gaan over uitvoering.</p>
+  <p class="kijkwijzer">Zet ze aan en luister wat er verandert. Alles wat rood is, zegt niets over welke toon je speelt, maar hoe je hem speelt.</p>
   <figure class="proef vast">
     <svg id="p-blad" role="img" aria-label="Acht maten van Vader Jacob met uitvoeringstekens."></svg>
     <div class="tekens" id="blad-tekens" role="group" aria-label="Zet tekens aan of uit"></div>
@@ -194,7 +205,7 @@
 
 <section id="lezen">
   <h2>Welk liedje staat hier?</h2>
-  <p>Luister nog niet. Kijk waar de noten omhoog gaan, waar ze blijven hangen en welke lang duren. Neurie het in je hoofd.</p>
+  <p class="kijkwijzer">Luister nog niet. Kijk waar de noten omhoog gaan, waar ze blijven hangen en welke lang duren. Neurie het in je hoofd. Kies daarna de titel.</p>
   <figure class="proef vast">
     <svg id="p-raad" role="img" aria-label="Een regel bladmuziek zonder titel."></svg>
     <div class="rij" id="raad-keus" role="group" aria-label="Welk liedje is dit?"></div>

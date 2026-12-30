@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
-    <link rel="stylesheet" href="../stijl/helder.css?v=4" />
+    <link rel="stylesheet" href="../stijl/helder.css?v=18" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
     <link rel="stylesheet" href="diepte.css?v=1" />
@@ -41,8 +41,9 @@
         <p class="lab-soort">Zelf proberen</p>
         <h2 id="ladder-kop">Welke aanval houdt welke methode tegen?</h2>
         <p>
-          Aan een inlogscherm zie je niet hoe sterk het is. De acht methoden staan hier op volgorde. Schuif omhoog en kijk welke van de vijf aanvallen dan nog werkt.
-        </p>
+          Aan een inlogscherm zie je niet hoe sterk het is.</p>
+        <p class="kijkwijzer">De acht methoden staan hier op volgorde. Schuif omhoog en kijk welke van de vijf aanvallen dan nog werkt.
+         Komt een rode balk boven het poppetje uit, dan werkt die aanval nog.</p>
         <div class="ladder-vlak">
           <svg viewBox="0 -26 860 486" role="img" aria-label="Een ladder met acht treden naast een muur. Vijf aanvallen reiken elk tot een bepaalde hoogte.">
             <g data-aanvallen=""></g>
@@ -80,7 +81,8 @@
         <p class="lab-soort">Doorsnede</p>
         <h2 id="slot-kop">Waarom raden lastig is: een slot in doorsnede</h2>
         <p>
-          Een cilinderslot werkt met hetzelfde principe als een wachtwoord: er zijn veel combinaties, en van buiten is niet te zien welke past. Hier is het slot doorgesneden. Verstel de tanden tot elke gekleurde pin precies tot de rode lijn komt. Dan kan de cilinder draaien.
+          Een cilinderslot werkt met hetzelfde principe als een wachtwoord: er zijn veel combinaties, en van buiten is niet te zien welke past. Hier is het slot doorgesneden.</p>
+        <p class="kijkwijzer">Verstel de tanden tot elke gekleurde pin precies tot de rode lijn komt. Dan kan de cilinder draaien.
         </p>
         <figure class="plaat">
           <svg viewBox="0 0 800 420" role="img" aria-label="Een doorgezaagd slot met vijf gekleurde pinnen. Van links steekt er een sleutel in. Boven elke pin zit een stalen pin met een veer." data-snede=""></svg>
@@ -221,6 +223,7 @@
           <p>Vaklieden meten een geheim in <b>bits</b>. Elke bit verdubbelt het aantal mogelijkheden. Kiest het toeval L tekens uit een verzameling van N, dan geldt:</p>
           <div class="formule"><math display="block"><mrow><mi>H</mi><mo>&#x0003D;</mo><mi>L</mi><mo>&#x000B7;</mo><msub><mi>log</mi><mn>2</mn></msub><mi>N</mi></mrow></math><math display="block"><mrow><mi>t</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mn>2</mn><mrow><mi>H</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></math><p>H is de onvoorspelbaarheid in bits (de entropie), t de gemiddelde tijd tot het raak is en r het aantal pogingen per seconde. Gemiddeld is het halverwege raak, vandaar de min 1.</p></div>
           <p>Acht willekeurige tekens van een toetsenbord geven 52 bits. Vier willekeurige woorden uit een lijst van 7.776 geven er ook 52, zes woorden 78. Hoe snel een aanvaller raadt, hangt af van de manier waarop de site het wachtwoord bewaart.</p>
+          <p class="kijkwijzer">Naar rechts is een wachtwoord moeilijker te raden, naar boven duurt het kraken langer. Elke lijn is een manier waarop een site wachtwoorden bewaart, de rode is jouw keuze. Kies een andere manier en kijk hoeveel de tijd verschilt.</p>
           <div class="model" data-model="kraak"><p>Raadtijd bij een gestolen wachtwoordenlijst</p><div class="keus" role="group" aria-label="Hoe de site het bewaart"><button type="button" data-hash="md5" aria-pressed="true">MD5 (verouderd)</button><button type="button" data-hash="ntlm" aria-pressed="false">NTLM (Windows)</button><button type="button" data-hash="bcrypt5" aria-pressed="false">bcrypt, stand 5</button><button type="button" data-hash="bcrypt10" aria-pressed="false">bcrypt, stand 10</button></div><div><label for="kr-bits">Onvoorspelbaarheid <output id="kr-bits-uit" for="kr-bits"></output></label><input type="range" id="kr-bits" min="10" max="100" step="1" value="52" /></div><div><label for="kr-kaarten">Aantal videokaarten <output id="kr-kaarten-uit" for="kr-kaarten"></output></label><input type="range" id="kr-kaarten" min="0" max="5" step="0.25" value="0" /></div><svg viewBox="0 0 670 276" role="img" aria-label="Grafiek: raadtijd tegen het aantal bits, een lijn per hashfunctie. Hoe langzamer de hashfunctie, hoe hoger de lijn."></svg><p class="antwoord" aria-live="polite"></p></div>
           <p>De snelheden zijn <a href="https://specopssoft.com/blog/gpu-password-cracking-nvidia-amd/">metingen van Specops met Hashcat</a> op één RTX 5090: 219,5 miljard pogingen per seconde bij MD5 en 304.800 bij bcrypt. Die laatste meting is bij stand 5 gedaan, de standaard van Hashcat. Elke stand hoger verdubbelt het werk, dus stand 10 is 32 keer zo traag.</p>
           <h3>Wat mensen zelf bedenken</h3>
@@ -294,6 +297,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">Eén sleutel op alle deuren. Wie hem te pakken krijgt, komt overal binnen.</p>
           <figure class="tekening ladder-tek">
             <svg class="mini" viewBox="0 0 400 100" role="img" aria-label="Eén sleutel met lijnen naar drie verschillende sloten: mail, bank en webshop."><g transform="translate(30 48) scale(0.95)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><text class="cap" x="52" y="84" text-anchor="middle">één woord</text><path d="M82 48L266 18" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 48L266 50" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 48L266 82" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(282 30) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(282 62) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(282 94) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text class="cap" x="302" y="24" text-anchor="start">mail</text><text class="cap" x="302" y="56" text-anchor="start">bank</text><text class="cap" x="302" y="88" text-anchor="start">webshop</text></svg>
           </figure>
@@ -357,6 +361,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">Voor elke deur een eigen sleutel. De gestippelde ben je vergeten.</p>
           <figure class="tekening ladder-tek">
             <svg class="mini" viewBox="0 0 400 100" role="img" aria-label="Drie sleutels die elk naar hun eigen slot gaan; de derde is gestippeld omdat we hem vergeten zijn."><g transform="translate(30 16) scale(0.85)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g transform="translate(30 46) scale(0.85)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><g opacity=".4"><g transform="translate(30 76) scale(0.85)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g></g><path d="M76 17L266 17" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 47L266 47" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 77H266" stroke="#d7372a" stroke-width="2.2" stroke-dasharray="4 5"/><g transform="translate(282 27) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(282 59) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity=".4"><g transform="translate(282 92) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></g><text class="cap red" x="172" y="96" text-anchor="middle">deze ben je vergeten</text></svg>
           </figure>
@@ -415,6 +420,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">Je onthoudt één sleutel, die van de kluis. De kluis opent de rest.</p>
           <figure class="tekening ladder-tek">
             <svg class="mini" viewBox="0 0 400 100" role="img" aria-label="Eén sleutel opent een kluis, en de kluis opent drie sloten."><g transform="translate(18 46) scale(0.85)"><path d="M9 -2.8H46V2.8H42V10H37V2.8H33V8H28V2.8H9Z" fill="#ffc23d" stroke="var(--ti)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="0" cy="0" r="10" fill="#ffc23d" stroke="var(--ti)" stroke-width="2"/><path d="M-6.5 5a8.5 8.5 0 0 0 13 0a7 7 0 0 1 -13 0Z" fill="#e0921a"/><circle cx="0" cy="-1" r="4" fill="#fff" stroke="var(--ti)" stroke-width="1.7"/></g><path d="M64 47H112" fill="none" stroke="var(--ti)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(116 47)"><path d="M1 0L-12 -6.5V6.5Z" fill="var(--ti)" transform="rotate(0)"/></g><g transform="translate(130 20) scale(0.95)"><path d="M0 0l11.2 -7.2h62l-11.2 7.2Z" fill="#cfdce1" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 0l11.2 -7.2v58l-11.2 7.2Z" fill="#9db4bd" stroke="var(--ti)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="0" y="0" width="62" height="58" fill="#e6eef1" stroke="var(--ti)" stroke-width="2"/><rect x="5" y="5" width="52" height="48" fill="#cfdce1" stroke="var(--ti)" stroke-width="1.7"/><circle cx="31" cy="26.7" r="12.4" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.2"/><circle cx="31" cy="26.7" r="4.96" fill="#fff" stroke="var(--ti)" stroke-width="1.6"/><path d="M31 9.9v33.5M14.3 26.7h33.5" fill="none" stroke="var(--ti)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="2" y="12.8" width="5" height="7" fill="#9db4bd" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><rect x="2" y="39.4" width="5" height="7" fill="#9db4bd" stroke="var(--ti)" stroke-width="0.9" stroke-opacity=".5"/><path d="M8 58v5M54 58v5" fill="none" stroke="var(--ti)" stroke-width="4.9" stroke-linejoin="round" stroke-linecap="round"/></g><text class="cap" x="164" y="97" text-anchor="middle">de kluis</text><path d="M204 47L266 18" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 47L266 48" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 47L266 80" fill="none" stroke="#7ea3b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(282 30) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(282 60) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(282 92) scale(0.62)"><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="var(--ti)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -22v-8a9 9 0 0 1 18 0v8" fill="none" stroke="#9db4bd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-14" y="-23" width="28" height="23" rx="3" fill="#ffc23d" stroke="var(--ti)" stroke-width="2.3"/><path d="M6 -22H11a2 2 0 0 1 2 2V-3a2 2 0 0 1 -2 2H6Z" fill="#e0921a"/><circle cx="-2" cy="-14" r="2.6" fill="var(--ti)" stroke="var(--ti)" stroke-width="0.1" stroke-opacity=".5"/><path d="M-2 -13v7" fill="none" stroke="var(--ti)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text class="cap" x="302" y="52" text-anchor="start">alle deuren</text></svg>
           </figure>
@@ -482,6 +488,7 @@
                 Maar de sterkte van het geheel hangt nu aan die ene wachtzin. Vandaar de tekening hieronder: niet slimmigheid maar lengte zonder patroon is wat een kraker dwarszit.
                 Vakmensen noemen die gok-ruimte entropie; hoe meer mogelijkheden, hoe hopelozer het raden wordt.
               </p>
+              <p class="kijkwijzer">Boven een wachtwoord zoals we het vroeger leerden, onder een zin van losse woorden. Vergelijk de lengte.</p>
               <figure class="tekening ladder-tek">
                 <svg viewBox="0 0 620 214" role="img" aria-label="Boven een wachtwoord van elf tekens met cijfers en leestekens; onder een wachtzin van vijf willekeurige woorden.">
                   <text x="14" y="20" font-size="10.5" class="t-label" fill="var(--ti)">WAT WE VROEGER LEERDEN</text>
@@ -564,6 +571,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">Links jouw telefoon, rechts die van de oplichter. Kijk waar de code aankomt.</p>
           <figure class="tekening ladder-tek">
             <svg
               class="mini"
@@ -628,6 +636,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">De app laat een code zien die steeds verandert. Die typ je over op de site.</p>
           <figure class="tekening ladder-tek">
             <svg
               class="mini"
@@ -763,6 +772,7 @@
                 Het gevolg is groter dan het klinkt: de site bewaart nooit meer iets geheims van jou. Er is niets meer dat gelekt kán worden, en niets dat je per ongeluk aan een
                 nepsite kunt doorgeven.
               </p>
+              <p class="kijkwijzer">Twee keer dezelfde nepsite. Boven geef je een code, onder gebruik je een sleutel. Volg de pijlen en kijk waar het ophoudt.</p>
               <figure class="tekening ladder-tek">
                 <svg
                   viewBox="0 0 620 278"
@@ -852,6 +862,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">Twee manieren om de sleutel te gebruiken: links in de computer, rechts tegen je telefoon.</p>
           <figure class="tekening ladder-tek">
             <svg
               class="mini"
@@ -898,6 +909,7 @@
                 De aanraking van het metalen vlakje is geen slot maar een bewijs dat er een mens aanwezig is. Kwaadaardige software op je computer kan dat vlakje niet aanraken. In de standaard heet
                 dat user presence. Sommige sleutels vragen daarnaast een pincode of vingerafdruk; dan bewijs je niet alleen dát er iemand is, maar ook wie.
               </p>
+              <p class="kijkwijzer">Links staat een passkey in een kluis en komt hij op al je apparaten. Rechts bestaat de sleutel maar één keer.</p>
               <figure class="tekening ladder-tek">
                 <svg
                   viewBox="0 0 620 252"
@@ -984,6 +996,7 @@
           >
         </summary>
         <div class="binnen">
+          <p class="kijkwijzer">Drie dingen op drie plekken. Raak je er één kwijt, dan heb je de andere nog.</p>
           <figure class="tekening ladder-tek">
             <svg
               class="mini"
@@ -1062,6 +1075,7 @@
             Een site die met zegels werkt, bewaart je ring niet. Dat kán ook niet: die zit in het metaal. Hij bewaart alleen een afbeelding van hoe je zegel eruitziet, genoeg om
             het te herkennen. En met een afbeelding van een zegel kun je geen zegel drukken. Met de buit kan een inbreker nergens inloggen.
           </p>
+          <p class="kijkwijzer">Twee soorten buit uit dezelfde gehackte server. Vergelijk wat een inbreker links en rechts in handen krijgt.</p>
           <figure class="tekening ladder-tek">
             <svg
               viewBox="0 0 620 192"

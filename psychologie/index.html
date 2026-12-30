@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="psychologie.css?v=1">
 </head>
 <body>
 <header class="kop" id="begin">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
+    <p class="kijkwijzer">Op de kaart staat een kleurwoord in gekleurde inkt. Kies de kleur van de inkt, niet wat er staat. Let op bij welke kaarten je even moet slikken.</p>
     <div class="opening">
       <div>
         <h1>Proefpersoon: jij</h1>
@@ -42,9 +43,11 @@
     <p>Die extra tijd is het hele idee. Wat iemand denkt kun je niet zien. Hoe lang het duurt kun je wel meten. De Utrechtse arts Franciscus Donders bedacht rond 1865 hoe je daarmee losse denkstappen uit elkaar trekt. Zijn proef past op een telefoon.</p>
     <h3>Meet je eigen denkstappen</h3>
     <div class="kies" role="group" aria-label="Kies een taak"><button type="button" class="taak" data-taak="a" aria-pressed="false">Taak 1: merken</button><button type="button" class="taak" data-taak="c" aria-pressed="false">Taak 2: ook herkennen</button><button type="button" class="taak" data-taak="b" aria-pressed="false">Taak 3: ook kiezen</button></div>
+    <p class="kijkwijzer">Druk zodra je een lamp ziet. Per taak komt er iets bij: eerst alleen merken, dan herkennen, dan ook nog kiezen.</p>
     <figure class="plaat"><svg id="lampen" role="img" aria-label="Twee lampen naast elkaar."></svg></figure>
     <div class="kies druk"><button type="button" data-druk="1" disabled>Links</button><button type="button" data-druk="2" disabled>Rechts</button></div>
     <p class="zeg" id="reactie-tekst" aria-live="polite">Kies taak 1. Je krijgt per taak acht metingen. De pijltjestoetsen werken ook.</p>
+    <p class="kijkwijzer">Elke balk is jouw gemiddelde tijd bij één taak. Het stuk dat er bij een zwaardere taak bij komt, is de tijd die herkennen of kiezen kost.</p>
     <figure class="plaat"><svg id="stapels" role="img" aria-labelledby="reactie-tekst"></svg><figcaption>Blauw is merken en drukken, groen het herkennen, paars het kiezen.</figcaption></figure>
     <div class="naast smal"><div><p>Trek taak 1 van taak 2 af, en over blijft het herkennen. Trek taak 2 van taak 3 af, en over blijft het kiezen. Donders kwam voor zulke stappen uit op enkele tientallen milliseconden. Het was de eerste keer dat iemand een getal gaf voor de duur van een gedachte.</p></div><figure class="foto"><img src="foto/donders.jpg" width="500" height="825" loading="lazy" alt="Franciscus Donders zit in een fauteuil, met baard en een lange jas, hoed op schoot."><figcaption>Franciscus Donders (1818–1889). Foto: <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Franciscus_Cornelis_Donders_(1818-1889),_Medical_Scientist_(2550754665).jpg">Alexander Seitz, Smithsonian Institution</a>, geen bekende beperkingen, verkleind.</figcaption></figure></div>
     <details class="diep"><summary>Mag je gedachten wel van elkaar aftrekken?</summary><div class="diep-in">
@@ -64,6 +67,7 @@
     <h2>Vraag het de proefpersoon, en je krijgt een verhaal</h2>
     <div class="naast"><div><p>Waarom meten, als je het ook kunt vragen? Zo begon het vak. Wilhelm Wundt opende in 1879 in Leipzig een laboratorium waar geoefende deelnemers beschreven wat ze bij een prikkel ervoeren. Het probleem: ons verslag van ons eigen hoofd is minder goed dan het voelt. Je denkt bijvoorbeeld dat je een kamer in één blik ziet.</p></div><figure class="foto"><img src="foto/wundt.jpg" width="900" height="653" loading="lazy" alt="Wilhelm Wundt zit aan een tafel met meetapparaten, vijf mannen staan om hem heen."><figcaption>Wilhelm Wundt, zittend, met medewerkers en meetapparatuur in Leipzig. Foto: <a href="https://commons.wikimedia.org/wiki/File:Wundt-research-group.jpg">maker onbekend</a>, publiek domein. Commons noemt circa 1880; aan zijn leeftijd te zien is de foto later.</figcaption></figure></div>
     <h3>Wat verandert er in deze kamer?</h3>
+    <p class="kijkwijzer">Twee tekeningen van dezelfde kamer wisselen elkaar af, met steeds even grijs ertussen. Eén ding is anders. Zoek het, en haal daarna het grijs weg.</p>
     <div class="kamer">
       <figure class="plaat"><svg id="kamerplaat" role="img" aria-label="Een kamer met raam, schilderij, boekenkast, stoel en plant. Twee versies wisselen elkaar af; op één plek verschillen ze."></svg><figcaption>Dit beeld knippert twee keer per seconde zodra je begint.</figcaption></figure>
       <div class="kies"><button type="button" class="hoofd" id="kamer-start">Begin met zoeken</button><button type="button" id="kamer-geef" hidden>Ik zie het niet, wijs het aan</button><button type="button" id="kamer-tussen" aria-pressed="false">Haal het grijze beeld ertussen weg</button></div>
@@ -97,8 +101,10 @@
     <h3>Waarom het lot, en niet de keuze</h3>
     <p>Stel dat een cursus belooft dat je gelukkiger wordt. Hieronder doen nagebootste mensen mee. Jij weet hoeveel de cursus echt doet, want je stelt het zelf in. Kijk of de onderzoeker erachter komt.</p>
     <div class="kies" role="group" aria-label="Wie doet mee?"><button type="button" data-loten="nee" aria-pressed="true">Wie wil, doet mee</button><button type="button" data-loten="ja" aria-pressed="false">Een munt beslist</button></div>
+    <p class="kijkwijzer">Elke stip is één deelnemer, en naar rechts is een hoger cijfer voor het eigen leven. De dikke streep is het gemiddelde. Laat mensen zelf kiezen of loot met een munt, en kijk of het verschil blijft.</p>
     <figure class="plaat"><svg id="cursusplaat" role="img" aria-labelledby="cursus-tekst"></svg></figure>
     <div class="knoppen"><div><label for="c-e">Echt effect van de cursus <output id="o-c-e" for="c-e"></output></label><input type="range" id="c-e" min="0" max="2" step="0.5" value="0"></div><div><label for="c-n">In het onderzoek <output id="o-c-n" for="c-n"></output></label><input type="range" id="c-n" min="20" max="400" step="20" value="100"></div></div>
+    <p class="kijkwijzer">Elke stip is hetzelfde onderzoek, nog eens gedaan. De streep is het echte effect. Neem meer mensen en kijk of de stippen dichter bij de streep komen.</p>
     <figure class="plaat"><svg id="eerderplaat" role="img" aria-labelledby="cursus-tekst"></svg></figure>
     <div class="kies"><button type="button" class="hoofd" id="c-weer">Meet opnieuw</button><button type="button" id="c-veel">Meet 50 keer</button></div>
     <p class="zeg" id="cursus-tekst" aria-live="polite"></p>
@@ -117,6 +123,7 @@
     <h2>Kijk alleen naar wat iemand doet</h2>
     <div class="naast"><div><p>Als verslagen onbetrouwbaar zijn, gooi ze dan weg. Dat vonden de behavioristen, die het vak in de eerste helft van de twintigste eeuw een groot deel van de tijd beheersten. Hun held was geen psycholoog. Ivan Pavlov onderzocht de spijsvertering van honden en merkte dat het speeksel al kwam vóór het eten. De hond had iets geleerd, en je kon het in druppels tellen.</p></div><figure class="foto"><img src="foto/pavlov.jpg" width="900" height="600" loading="lazy" alt="Een opgezette bruinzwarte hond met een glazen buisje aan de wang."><figcaption>Een van de honden van Pavlov, opgezet, in het Pavlovmuseum in Rjazan. In het buisje aan de wang werd het speeksel opgevangen. Foto: <a href="https://commons.wikimedia.org/wiki/File:One_of_Pavlov%27s_dogs.jpg">Rklawton</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>.</figcaption></figure></div>
     <h3>Leer een hond iets, en leer het hem af</h3>
+    <p class="kijkwijzer">De blauwe lijn is hoeveel speeksel de hond maakt als de bel gaat. Geef eerst een paar keer bel en eten samen, en daarna alleen de bel. Kijk hoe snel de lijn stijgt en weer zakt.</p>
     <figure class="plaat"><svg id="hondplaat" role="img" aria-labelledby="hond-tekst"></svg><figcaption>Paarse stip: de bel ging. Bruine stip: er kwam eten. De blauwe lijn is de reactie op de bel. Witte strook: een week rust.</figcaption></figure>
     <div class="kies"><button type="button" class="hoofd" data-hond="samen">Bel, dan eten</button><button type="button" data-hond="samen" data-keer="5">Vijf keer</button><button type="button" class="hoofd" data-hond="bel">Alleen de bel</button><button type="button" data-hond="bel" data-keer="5">Vijf keer</button><button type="button" data-hond="wacht">Wacht een week</button><button type="button" class="stil" id="hond-weg">Nieuwe hond</button></div>
     <p class="zeg" id="hond-tekst" aria-live="polite">Laat eerst een paar keer bel en eten samengaan.</p>
@@ -128,6 +135,7 @@
       <p class="formule"><math display="block"><mi>Δ</mi><mi>V</mi><mo>=</mo><mi>α</mi><mi>β</mi><mo>(</mo><mi>λ</mi><mo>−</mo><mo>∑</mo><mi>V</mi><mo>)</mo></math></p>
       <p>λ is wat er werkelijk gebeurt, ΣV wat alle aanwezige signalen samen al voorspelden, en αβ het leertempo (hierboven 0,25). Het verschil tussen haakjes is de verrassing. Dezelfde term duikt op in computers die leren door te proberen, en in de activiteit van dopaminecellen.</p>
       <p>De formule voorspelt iets vreemds. Leer eerst dat de bel eten voorspelt en zet er daarna een lamp bij. De lamp gaat steeds samen met eten, maar er is geen verrassing meer, dus over de lamp wordt weinig geleerd. Dat heet blokkeren.</p>
+      <p class="kijkwijzer">Naar rechts loopt de tijd, naar boven hoe sterk de hond reageert. Paars is de bel, geel de lamp. Let op de lamp: die blijft bijna op nul, ook al komt hij steeds samen met eten.</p>
       <figure class="plaat"><svg id="blokplaat" role="img" aria-labelledby="blok-tekst"></svg></figure>
       <label for="voorsprong">Bel alleen met eten, vooraf <output id="o-voorsprong" for="voorsprong"></output></label><input type="range" id="voorsprong" min="0" max="20" value="12">
       <p class="zeg" id="blok-tekst" aria-live="polite"></p>
@@ -141,6 +149,7 @@
     <p>Gedrag tellen lost niet alles op. Wie wil weten hoe iemand zich voelt, heeft drie ingangen: wat iemand zegt, wat het lichaam doet en wat er op het gezicht te zien is. Lastig is dat die drie vaak niet hetzelfde aanwijzen. Neem het gezicht, dat voor het gevoel zo duidelijk lijkt.</p>
     <h3>Eén gezicht, vier verhalen</h3>
     <div class="kies" role="group" aria-label="Kies een situatie"><button type="button" data-waar="geen" aria-pressed="false">Zonder situatie</button><button type="button" data-waar="rij" aria-pressed="false">In de rij</button><button type="button" data-waar="zon" aria-pressed="false">In de zon</button><button type="button" data-waar="puzzel" aria-pressed="false">Bij een puzzel</button><button type="button" data-waar="finish" aria-pressed="false">Na de finish</button></div>
+    <p class="kijkwijzer">Het gezicht blijft steeds hetzelfde. Kies een situatie en let op of je er een ander gevoel in leest.</p>
     <figure class="plaat"><svg id="gezichtplaat" role="img" aria-labelledby="gezicht-tekst"></svg></figure>
     <div class="knoppen drie"><div><label for="g-w">Wenkbrauwen <output id="o-g-w" for="g-w"></output></label><input type="range" id="g-w" min="0" max="100" value="8"></div><div><label for="g-m">Mondhoeken <output id="o-g-m" for="g-m"></output></label><input type="range" id="g-m" min="0" max="100" value="38"></div><div><label for="g-o">Ogen <output id="o-g-o" for="g-o"></output></label><input type="range" id="g-o" min="0" max="100" value="28"></div></div>
     <p class="zeg" id="gezicht-tekst" aria-live="polite">Hoe voelt deze persoon zich? Bedenk een woord en kies dan een situatie.</p>
@@ -180,7 +189,8 @@
     <details class="diep"><summary>Waar de vijf vandaan komen, en wat knippen kapotmaakt</summary><div class="diep-in">
       <p>Niemand heeft de vijf bedacht op grond van een theorie. Onderzoekers verzamelden woorden waarmee mensen elkaar beschrijven, lieten grote groepen zichzelf en anderen beoordelen, en keken welke antwoorden samen op en neer gaan. Factoranalyse vat zo’n tabel met samenhangen samen in zo min mogelijk assen. In veel talen kom je dan op ongeveer vijf uit. In sommige kleine samenlevingen niet, en een zesde as, eerlijkheid en bescheidenheid, heeft ook verdedigers. De vijf zijn dus een goede samenvatting van verschillen tussen mensen, geen vijf onderdelen in je hoofd.</p>
       <p>Christopher Soto herhaalde in 2019 van 78 gepubliceerde verbanden tussen karakter en levensloop de metingen, meestal met ongeveer 1.500 mensen. Daarvan hield 87% stand, met een sterkte van rond 77% van het origineel. Vergeleken met de rest van het vak is dat hoog.</p>
-      <p>Knippen gooit informatie weg. Hieronder doen 400 mensen dezelfde schaal twee keer. Rood zijn mensen die de tweede keer aan de andere kant van het midden belanden.</p>
+      <p>Knippen gooit informatie weg.</p>
+      <p class="kijkwijzer">Hieronder doen 400 mensen dezelfde schaal twee keer. Rood zijn mensen die de tweede keer aan de andere kant van het midden belanden. Naar rechts is de eerste uitslag hoger, naar boven de tweede. De meeste rode stippen zitten vlak bij het midden.</p>
       <figure class="plaat"><svg id="knipplaat" role="img" aria-labelledby="knip-tekst"></svg></figure>
       <label for="trouw">Samenhang tussen de twee keren <output id="o-trouw" for="trouw"></output></label><input type="range" id="trouw" min="50" max="99" value="90">
       <p class="zeg" id="knip-tekst" aria-live="polite"></p>
@@ -229,7 +239,8 @@
     <p>Je gevoel is hier trouwens iets waard. Toen 233 mensen zonder opleiding in de psychologie korte beschrijvingen van 27 onderzoeken lazen, voorspelden ze in 59% van de gevallen goed wat er bij herhaling uitkwam.</p>
 
     <h3>Hoe kon dit zo lang goed gaan?</h3>
-    <p>Meestal zonder bedrog. Tijdschriften plaatsten liever een vondst dan ‘we vonden niets’. Stel dat zestig groepen hetzelfde effect onderzoeken. Wie iets duidelijks vindt, publiceert. De rest belandt in een la.</p>
+    <p>Meestal zonder bedrog. Tijdschriften plaatsten liever een vondst dan ‘we vonden niets’.</p>
+    <p class="kijkwijzer">Stel dat zestig groepen hetzelfde effect onderzoeken. Wie iets duidelijks vindt, publiceert. De rest belandt in een la. Vergelijk de streep ‘echt’ met de streep ‘wat je leest’.</p>
     <figure class="plaat"><svg id="laplaat" role="img" aria-labelledby="la-tekst"></svg><figcaption>Elke stip is een onderzoek. Groen haalt het tijdschrift, wit gaat in de la.</figcaption></figure>
     <div class="knoppen"><div><label for="la-d">Echt effect <output id="o-la-d" for="la-d"></output></label><input type="range" id="la-d" min="0" max="80" step="5" value="20"></div><div><label for="la-n">Deelnemers <output id="o-la-n" for="la-n"></output></label><input type="range" id="la-n" min="10" max="300" step="10" value="30"></div></div>
     <div class="kies"><button type="button" class="hoofd" id="la-alleen" aria-pressed="false">Toon alleen wat je leest</button><button type="button" id="la-weer">Zestig nieuwe onderzoeken</button></div>
@@ -264,6 +275,7 @@
     <p>Alles van hierboven komt samen in één vraag die er echt toe doet: helpt praten? Ongeveer een op de tien volwassenen in Nederland had in een jaar tijd een stemmingsstoornis, meestal een depressie. Veel mensen kennen iemand die in therapie is. Losse verhalen zeggen weinig, want een depressie gaat ook vaak vanzelf over, en wie zich na therapie beter voelt weet niet hoe het zonder was gegaan.</p>
     <p>Dus is er geloot. Een groep rond de Amsterdamse hoogleraar Pim Cuijpers legde 228 van zulke onderzoeken bij elkaar.</p>
     <div class="kies" role="group" aria-label="Kies een groep"><button type="button" data-zorg="therapie" aria-pressed="true">Gesprekstherapie</button><button type="button" data-zorg="zorg" aria-pressed="false">Gebruikelijke zorg</button><button type="button" data-zorg="lijst" aria-pressed="false">Wachtlijst</button></div>
+    <p class="kijkwijzer">Elk hoofd is iemand met een depressie, honderd bij elkaar. Kies een behandeling en tel hoeveel er groen worden. Vergelijk dat met de wachtlijst.</p>
     <figure class="plaat"><svg id="honderd" role="img" aria-labelledby="zorg-tekst"></svg><figcaption>Honderd mensen met een depressie. Groen knapt duidelijk op; lichtgroen was dat op de wachtlijst waarschijnlijk ook gedaan.</figcaption></figure>
     <p class="zeg" id="zorg-tekst" aria-live="polite">Met gesprekstherapie knappen er 41 van de 100 duidelijk op.</p>
     <p>Therapie helpt dus, maar niet iedereen. Meer dan de helft knapt van een eerste behandeling niet duidelijk op. Dan is het zinvol om iets anders te proberen of te combineren, bijvoorbeeld met medicijnen.</p>
