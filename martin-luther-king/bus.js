@@ -18,7 +18,7 @@
     u += tekst(12, 30, 'Voorin', { vet: 1, maat: 15 }) + tekst(b - 12, 30, 'Achterin', { vet: 1, maat: 15, anker: 'end' });
     return { h: 44 + q.h + 14, s: u };
   });
-  const zegRegel = () => { const e = extra.v, l = Math.ceil(e / 4) * 4; $('regel-tekst').textContent = !e ? 'De tien plaatsen voorin zijn bezet. Alle andere plaatsen ook. De deur gaat open.' : `${e === 1 ? 'Eén witte passagier stapt' : e + ' witte passagiers stappen'} in. ${l} zwarte passagiers moeten opstaan${l - e ? `, en ${l - e} ${l - e === 1 ? 'plaats blijft' : 'plaatsen blijven'} leeg` : ''}.`; };
+  const zegRegel = () => { const e = extra.v, l = Math.ceil(e / 4) * 4; $('regel-tekst').textContent = !e ? 'Alle plaatsen zijn bezet, ook de tien voorin die altijd voor witte passagiers zijn. Laat nu een witte passagier instappen en kijk wie er moet opstaan.' : `${e === 1 ? 'Eén witte passagier stapt' : e + ' witte passagiers stappen'} in. ${l} zwarte passagiers moeten opstaan${l - e ? `, en ${l - e} ${l - e === 1 ? 'plaats blijft' : 'plaatsen blijven'} leeg, omdat zwart en wit niet samen in één rij mogen zitten` : ''}.`; };
   extra = schuif('regel', v => v + (v === 1 ? ' passagier' : ' passagiers'), () => { regel(); zegRegel(); }); zegRegel(); regel();
 
   let mee; const boycot = zet('boycotplaat', b => {
@@ -27,6 +27,6 @@
     u += tekst(12, 30, `${a + z} van de 36 plaatsen bezet`, { vet: 1, maat: 16 });
     return { h: 44 + q.h + 14, s: u };
   });
-  const zegBoycot = () => { const p = mee.v, r = Math.round(35000 * p / 90 / 1000) * 1000; $('boycot-tekst').textContent = !p ? 'Iedereen rijdt mee. Het bedrijf verdient aan de mensen die het laat opstaan.' : p <= 20 ? `Ongeveer ${nl(r)} ritten per dag minder. Bijna niemand merkt het, behalve de mensen die lopen.` : p < 70 ? `Ongeveer ${nl(r)} ritten per dag minder. Het doet pijn, en het bedrijf kan nog wachten tot het overgaat.` : `Ongeveer ${nl(r)} ritten per dag minder, à 10 dollarcent. ${p >= 85 ? 'Zo zag Montgomery eruit, 381 dagen lang.' : 'Nu komt het bedrijf naar het stadhuis.'}`; };
+  const zegBoycot = () => { const p = mee.v, r = Math.round(35000 * p / 90 / 1000) * 1000; $('boycot-tekst').textContent = !p ? 'Iedereen rijdt mee. Het bedrijf verdient het meest aan de zwarte passagiers, die het laat opstaan voor witte.' : p <= 20 ? `Ongeveer ${nl(r)} ritten per dag minder. Bijna niemand merkt het, behalve de mensen die lopen.` : p < 70 ? `Ongeveer ${nl(r)} ritten per dag minder. Het bedrijf verliest geld, maar kan nog wachten tot de mensen het lopen moe worden.` : `Ongeveer ${nl(r)} ritten per dag minder. Bij 10 dollarcent per rit mist het bedrijf elke dag zo’n ${nl(r / 10)} dollar. ${p >= 85 ? 'Zo leeg waren de bussen in Montgomery, 381 dagen lang.' : 'Dat is een groot verlies.'}`; };
   mee = schuif('mee', v => v + ' van de 100', () => { boycot(); zegBoycot(); }); zegBoycot(); boycot();
 })();
