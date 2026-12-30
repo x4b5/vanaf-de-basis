@@ -1,0 +1,69 @@
+/* Dromen. Tekenstijl: een kijkdoos van karton. Roze is wat het brein opvoert, blauw het slapende lichaam, geel weten dat je droomt, groen wakker, rood de rem en angst.
+   De vier kleuren en de letter horen in ../stijl/helder.css; staan ze daar, dan mag de volgende regel weg. */
+[data-onderwerp=dromen] { --kleur: #bdf1ea; --ti: #35123f; --fel: #ffd23f; --al: #96206f; --titel: "Limelight", "Playfair Display", Georgia, serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 400; letter-spacing: 0; }
+.kop { padding-bottom: 48px; }
+.kopblad { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 56px; align-items: center; margin-top: 24px; }
+.kop h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1.04; } .kop .lede { margin-top: 20px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 32px; } .leeswijzer p { max-width: 44rem; }
+
+main > section { display: block; margin-top: 104px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 44rem; margin-top: 18px; }
+main > section > h2 { font-size: clamp(1.9rem, 3.9vw, 3rem); line-height: 1.12; max-width: 24ch; margin: 0; }
+main > section > h2 + * { margin-top: 22px; }
+main > section > h3 { margin-top: 56px; font-size: 1.55rem; line-height: 1.25; }
+main > section > .proef, main > section > .diep, main > section > .naast, main > section > .uitslag { max-width: none; }
+svg text { fill: var(--ti); font-family: var(--tekst); } main p a, main li a { color: var(--al); text-decoration-color: currentColor; }
+
+button { border: 2px solid var(--inkt); border-radius: 8px; text-align: left; }
+button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+button:disabled { opacity: .5; cursor: default; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* een proef ligt altijd op een licht vlak, ook op een donker scherm */
+.proef { --inkt: var(--ti); --zacht: #69546f; --papier: #fff; --papier-diep: #fdf3f8; --lijn: #dfd3e2; --accent: var(--al); color: var(--ti); background: #f6fcfb; border-radius: 6px; padding: clamp(18px, 2.6vw, 34px); box-shadow: inset 0 0 0 2px #c9ebe6; }
+main > section > .proef { margin-top: 32px; } main > section > .proef + p, main > section > .proef + h3, main > section > .naast + p { margin-top: 32px; }
+.proef > * + * { margin-top: 16px; } .proef > p { max-width: 46rem; }
+.proef button { background: #fff; } .proef button:hover { background: #fff2cc; } .proef button[aria-pressed=true] { background: var(--fel); }
+.proef button.doe { background: var(--ti); color: #fff; border-color: var(--ti); } .proef button.doe:hover { background: #55305f; }
+.uitkomst { font-weight: 600; min-height: 3.1em; }
+output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+input[type=range] { background: linear-gradient(#dfd3e2, #dfd3e2) center / 100% 6px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; border: 3px solid #35123f; background: #ffd23f; box-shadow: none; }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid #35123f; background: #ffd23f; box-shadow: none; }
+textarea { width: 100%; min-height: 6.5em; padding: 12px; border: 2px solid var(--ti); border-radius: 8px; background: #fff; color: var(--ti); font: 400 1rem/1.5 var(--tekst); }
+.naast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 44px; align-items: start; } .naast > div > * + * { margin-top: 14px; } .naast.breedlinks { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+main > section > .naast { margin-top: 32px; }
+
+/* gemeten, theorie of klopt niet: woord en rand zeggen het, niet alleen de kleur */
+.soort { display: inline-block; padding: 1px 9px; border: 2px solid var(--ti); border-radius: 4px; background: #fff; color: var(--ti); font: 600 .875rem/1.5 var(--tekst); white-space: nowrap; }
+.soort.gemeten { background: var(--ti); color: #fff; } .soort.theorie { border-style: dashed; } .soort.fout { background: #ffd4d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .soort { border-color: #bdf1ea; } :root:not([data-theme=light]) .proef .soort { border-color: var(--ti); } }
+.uitleg-soort { display: grid; gap: 8px; } .uitleg-soort .soort { min-width: 7.2em; text-align: center; margin-right: 8px; }
+
+.doos { border-radius: 8px; overflow: hidden; }
+.stuk { animation: binnen .5s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(var(--i) * .13s); } .van-boven { --x: 0; --y: -90px; } .van-onder { --x: 0; --y: 90px; } .van-links { --x: -120px; --y: 0; } .van-rechts { --x: 120px; --y: 0; }
+@keyframes binnen { from { transform: translate(var(--x), var(--y)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stuk { animation: none; } }
+#p-hoofd { max-height: 600px; } [data-deel] { cursor: pointer; } [role=button]:focus-visible { outline: 3px solid var(--al); }
+#hoofd-lijst { display: grid; gap: 2px; } #hoofd-lijst b { flex: none; } #hoofd-lijst i { font-weight: 400; } #hoofd-lijst button { text-align: left; background: none; } #hoofd-lijst button:hover { background: none; }
+#hoofd-lijst [aria-pressed=true] { background: none; }
+#thema-vak { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; }
+#uitleg-uit { min-height: 9em; padding: 18px; background: #fff; border: 2px dashed #b79fbe; border-radius: 8px; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; margin-top: 14px; } #th-uit { min-height: 17em; } #th-uit > * + * { margin-top: 10px; } #th-uit h3 { font-size: 1.5rem; }
+.tabelwikkel { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1rem; } th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--lijn); } th { font-weight: 600; }
+.let-op { padding: 18px 22px; border-radius: 6px; background: #ffe3e4; color: #35123f; } .let-op li::marker { color: #96206f; } .let-op > * + * { margin-top: 10px; } main .let-op a { color: #7d1558; }
+.stelling { padding: 18px 0; border-top: 2px solid var(--lijn); display: grid; gap: 10px; } .stelling .na { max-width: 44rem; }
+.foto img { border-radius: 4px; } .foto.staand { max-width: 380px; }
+main ul.uitslag { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 32px; } .uitslag li { display: grid; gap: 4px; padding: 14px 0; border-top: 2px solid var(--lijn); } .uitslag a { color: inherit; } .uitslag b { font-weight: 600; } .uitslag .leeg { color: var(--zacht); }
+
+details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--lijn); border-radius: 6px; background: var(--papier); } main > section > :not(details) + details.diep { margin-top: 32px !important; }
+.diep > summary { padding: 14px 18px; font-weight: 600; } .diep-in { padding: 0 18px 20px; } .diep-in > * { max-width: 44rem; } .diep-in > * + *, .diep-in p { margin-top: 12px; }
+.formule { overflow-x: auto; padding: 8px 0; } math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.25rem; } .literatuur { padding-left: 1.3em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) main > section > p a, :root:not([data-theme=light]) main > section > ul a, :root:not([data-theme=light]) .diep-in > p a, :root:not([data-theme=light]) .literatuur a, :root:not([data-theme=light]) figcaption a { color: var(--kleur); } }
+@media (max-width: 860px) { .kopblad, .naast, .naast.breedlinks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  main > section { margin-top: 76px; } main > section > .proef { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 24px var(--rand); }
+  #thema-vak, .twee { grid-template-columns: minmax(0, 1fr); } #hoofd-lijst { grid-template-columns: 1fr 1fr; } td, th { min-width: 9em; }
+}

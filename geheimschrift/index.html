@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="geheimschrift">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geheimschrift, van Caesar tot het slot op je berichten</title>
+<meta name="description" content="Kraak zelf een brief van Caesar, een letterruil, een trefwoord en een Enigma. Zie waarom één geheimschrift nooit te kraken is, hoe je een sleutel afspreekt terwijl iedereen meekijkt, en maak er zelf een.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Kode+Mono:wght@600;700&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=12">
+<link rel="stylesheet" href="geheimschrift.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Geheimschrift</h1>
+      <p class="lede">Je hebt een brief onderschept. De schrijver heeft elke letter een vast aantal plekken doorgeschoven in het alfabet, zoals Julius Caesar deed. Draai aan de schijf en lees mee.</p>
+    </div>
+    <div class="draai">
+      <figure class="plaat"><svg id="schijfplaat" role="img" aria-labelledby="schijf-tekst"></svg></figure>
+      <div>
+        <p class="naam">Onderschept</p><div id="brief"></div>
+        <p class="naam">Met jouw sleutel</p><div id="gelezen"></div>
+        <label for="draai" style="margin-top:18px">Gedraaid <output id="o-draai" for="draai"></output></label><input type="range" id="draai" min="0" max="25" value="0">
+        <p class="zeg" id="schijf-tekst" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="leeswijzer"><p>Je bent op deze pagina om en om kraker en maker. Elk nieuw geheimschrift is een antwoord op de vorige inbraak. De hoofdlijn leest zonder voorkennis, de uitklapblokken gaan tot universitair niveau.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <ul class="legenda"><li><span class="blok k"></span>leesbaar</li><li><span class="blok g"></span>geheim</li><li><span class="blok s"></span>sleutel</li><li><span class="blok o"></span>gekraakt</li></ul>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+  <article id="tellen">
+    <h2>Meer sleutels helpt niet</h2>
+    <p>Caesar schoof volgens zijn levensbeschrijver Suetonius elke letter drie plekken op. Er zijn maar 25 draaiingen die iets veranderen, dus wie het idee kent, is in een paar minuten klaar. De Siciliaanse maffiabaas Bernardo Provenzano gebruikte een variant met cijfers. Mede daardoor werd hij in april 2006 gepakt.</p>
+    <p>Een betere maker laat het schuiven los en geeft elke letter een willekeurige andere. Dan zijn er ruim 400 quadriljoen sleutels, een 4 met 26 nullen. Probeer er elke seconde een miljard en je bent miljarden jaren bezig. Toch ga jij deze brief zo lezen.</p>
+    <figure class="plaat"><svg id="letterplaat" role="img" aria-label="Boven hoe vaak elke letter voorkomt in de geheime brief, onder hoe vaak in gewoon Nederlands, beide van vaak naar zelden. De E komt in het Nederlands veruit het vaakst voor."></svg></figure>
+    <p>Een ruil verandert wel de naam van een letter, maar niet hoe vaak hij langskomt. Zoek dus de E. Kies hieronder een oranje letter en wijs aan wat hij betekent. Korte woorden verraden daarna de rest.</p>
+    <div class="paren" id="ruilbrief"></div>
+    <p class="naam">Geheime letter</p><div class="abc" id="ruil-kies"></div>
+    <p class="naam">Betekent</p><div class="abc" id="ruil-abc"></div>
+    <p class="zeg" id="ruil-tekst" aria-live="polite"></p>
+    <div class="kies"><button type="button" class="hoofd" id="ruil-tip">Geef een tip</button><button type="button" id="ruil-vul">Vul in op volgorde van vaak naar zelden</button><button type="button" id="ruil-leeg">Andere sleutel</button></div>
+    <div class="naast">
+      <div>
+        <h3>Bagdad, negende eeuw</h3>
+        <p>De geleerde al-Kindi schreef deze aanval als eerste op, voor zover we weten. Neem een gewone tekst die lang genoeg is, tel de letters, doe hetzelfde met het geheimschrift en leg de twee lijstjes naast elkaar. Zijn boek dook in 1987 weer op in een archief in Istanbul.</p>
+        <p>Een letterruil heeft dus een sleutel die niemand kan raden en is toch lek. De les geldt nog steeds: tel niet de sleutels, maar kijk wat er van de tekst doorschemert.</p>
+      </div>
+      <figure class="foto smal"><img src="foto/alkindi.jpg" width="327" height="328" loading="lazy" alt="Vergeelde bladzijde met Arabisch handschrift."><figcaption>De eerste bladzijde van al-Kindi’s boek over het ontcijferen van geheime berichten. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Al-kindi_cryptographic.png">Wikimedia Commons</a>, publiek domein.</figcaption></figure>
+    </div>
+    <div class="naast">
+      <div>
+        <h3>Een gekraakte brief en een onthoofding</h3>
+        <p>Maria Stuart, de afgezette koningin van Schotland, zat in 1586 gevangen in Engeland. Haar brieven gingen naar buiten in een leren pakje, verstopt in een biervat. Ze gebruikte een letterruil met extra tekens voor hele woorden en tekens die niets betekenden.</p>
+        <p>De koerier was een dubbelspion. Thomas Phelippes, de codebreker van de Engelse geheime dienst, las alles. Op 17 juli stemde Maria in met een plan om koningin Elizabeth te vermoorden. Phelippes tekende een galg op zijn afschrift en schreef er zelf nog een geheim naschrift onder, waarin Maria zogenaamd om de namen van de daders vroeg. Op 8 februari 1587 werd ze onthoofd.</p>
+        <p>Haar vertrouwen in de code maakte het erger. Zonder geheimschrift had ze misschien nooit zo openlijk geschreven.</p>
+      </div>
+      <figure class="foto"><img src="foto/postscript.jpg" width="575" height="740" loading="lazy" alt="Oud papier met regels geheime tekens en eronder een lijst met letters en hun tekens."><figcaption>Het vervalste naschrift met de gebruikte tekens. Samengesteld beeld: <a href="https://commons.wikimedia.org/wiki/File:Babington_postscript.jpg">Wikimedia Commons</a>, publiek domein.</figcaption></figure>
+    </div>
+    <details class="diep"><summary>Hoeveel tekst heb je nodig om zeker te zijn?</summary><div class="diep-in">
+      <p>Claude Shannon beantwoordde die vraag in 1949. Een sleutel uit 26! mogelijkheden bevat ruim 88 bits onzekerheid. Elke onderschepte letter haalt daar wat van af, omdat gewone taal voorspelbaar is. Een letter kan 4,7 bits dragen, maar draagt in een lange tekst ongeveer 1,5. Het verschil, de <b>redundantie</b> <i>D</i>, is dus zo’n 3,2 bits per letter.</p>
+      <p class="formule"><math display="block"><mi>U</mi><mo>=</mo><mfrac><mrow><msub><mi>log</mi><mn>2</mn></msub><mo>(</mo><mn>26</mn><mo>!</mo><mo>)</mo></mrow><mi>D</mi></mfrac><mo>≈</mo><mfrac><mn>88,4</mn><mn>3,2</mn></mfrac><mo>≈</mo><mn>28</mn></math></p>
+      <p>Na ongeveer 28 letters is er in principe nog maar één zinnige oplossing. Deze <b>uniciteitsafstand</b> zegt niet dat je hem ook vindt. Met tellen alleen heb je eerder een paar honderd letters nodig. De getallen gelden voor het Engels; voor het Nederlands liggen ze in de buurt.</p>
+      <p>Onder die grens gebeurt iets vreemds: er zijn dan meerdere sleutels die allemaal een nette zin geven. Dat merk je straks op de werkbank, als de kraker van een kort bericht iets heel anders maakt dan je schreef.</p>
+      <p>Makers probeerden het tellen te bestrijden met <b>homofonen</b>: de E krijgt vijf verschillende tekens, zodat geen enkel teken opvalt. In 2023 ontcijferden George Lasry, Norbert Biermann en Satoshi Tomokiyo zo’n systeem in 57 brieven uit 1578 tot 1584. Ze lagen in Parijs verkeerd gecatalogiseerd als Italiaanse stukken. De schrijver bleek Maria Stuart, goed voor zo’n 50.000 onbekende woorden.</p>
+    </div></details>
+  </article>
+
+  <article id="trefwoord">
+    <h2>Dezelfde letter, steeds een ander teken</h2>
+    <p>Als tellen het probleem is, moet een E niet steeds hetzelfde teken worden. Giovan Battista Bellaso publiceerde in 1553 een oplossing die later op naam van Blaise de Vigenère kwam. Je schrijft een trefwoord onder je tekst, steeds opnieuw. Elke letter van dat woord geeft een eigen draai van Caesars schijf.</p>
+    <p>Zo wordt de eerste E misschien een W en de volgende een T. De staven van daarnet worden vlak. Het heette eeuwenlang het geheimschrift dat niet te ontcijferen is. Hier is er een:</p>
+    <div id="tref-geheim"></div>
+    <h3>Eerst: hoe lang is het trefwoord?</h3>
+    <p>Leg de brief onder zichzelf en schuif. Bij de meeste standen valt een letter alleen door toeval gelijk. Ligt de kopie precies een trefwoord verder, dan zijn de letters boven elkaar met dezelfde draai gemaakt, en dan schijnt het Nederlands er weer doorheen.</p>
+    <figure class="plaat"><svg id="kopieplaat" role="img" aria-labelledby="kopie-tekst"></svg></figure>
+    <label for="kopie">Kopie opgeschoven <output id="o-kopie" for="kopie"></output></label><input type="range" id="kopie" min="1" max="12" value="1">
+    <p class="zeg" id="kopie-tekst" aria-live="polite"></p>
+    <h3>Dan: vijf keer Caesar</h3>
+    <p>Elke vijfde letter kreeg dezelfde draai. Je hebt dus vijf gewone Caesarbrieven door elkaar, en die kun je al. Kies een plek en schuif tot de staven passen.</p>
+    <div class="kies" role="group" aria-label="Plek in het trefwoord"><button type="button" data-plek="0" aria-pressed="true">1e letter</button><button type="button" data-plek="1" aria-pressed="false">2e</button><button type="button" data-plek="2" aria-pressed="false">3e</button><button type="button" data-plek="3" aria-pressed="false">4e</button><button type="button" data-plek="4" aria-pressed="false">5e</button></div>
+    <figure class="plaat"><svg id="kolomplaat" role="img" aria-labelledby="kolom-tekst"></svg></figure>
+    <label for="kolomschuif">Letter van het trefwoord <output id="o-kolomschuif" for="kolomschuif"></output></label><input type="range" id="kolomschuif" min="0" max="25" value="0">
+    <p class="naam">Trefwoord</p><div id="tref-sleutel"></div>
+    <p class="naam">De brief</p><div id="tref-gelezen"></div>
+    <p class="zeg" id="kolom-tekst" aria-live="polite"></p>
+    <div class="naast">
+      <div>
+        <h3>Eerst in het geheim gebroken</h3>
+        <p>Charles Babbage, de man van de rekenmachines, brak een variant in 1854 en hield dat voor zich. De Pruisische officier Friedrich Kasiski publiceerde de aanval in 1863.</p>
+        <p>In de Amerikaanse Burgeroorlog vertrouwde het Zuiden nog op schijfjes als dit. Het Noorden las geregeld mee. Hun trefwoorden hielpen ook niet: er zijn er drie bekend, waaronder ‘Complete Victory’.</p>
+      </div>
+      <figure class="foto"><img src="foto/schijf.jpg" width="640" height="640" loading="lazy" alt="Metalen schijf met twee ringen letters."><figcaption>Een draaischijf van messing. Voor een trefwoord zet je hem bij elke letter in een andere stand. Foto: <a href="https://commons.wikimedia.org/wiki/File:CipherDisk2000.jpg">Hubert Berberich</a>, publiek domein, verkleind.</figcaption></figure>
+    </div>
+    <details class="diep"><summary>De maat achter het schuiven: de index van coïncidentie</summary><div class="diep-in">
+      <p>William Friedman gaf het gelijk vallen van letters in de jaren twintig een getal. Pak twee willekeurige letters uit een tekst. De kans dat ze gelijk zijn is de som van de kwadraten van alle letterkansen:</p>
+      <p class="formule"><math display="block"><mi>κ</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mi>A</mi></mrow><mi>Z</mi></munderover><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup></math></p>
+      <p>Komen alle letters even vaak voor, dan is dat 1/26, ofwel 3,8%. Voor het Nederlands op deze site komt er 7,9% uit. Een gewone letterruil verandert de som niet, want die geeft de kansen alleen andere namen. Daaraan zie je zonder iets te ontcijferen of een onbekend geheimschrift één alfabet gebruikt of meer.</p>
+      <p>Kasiski deed het zonder kansrekening. Hij zocht groepjes letters die twee keer voorkomen. Meestal is daar hetzelfde woord onder hetzelfde stuk trefwoord terechtgekomen, en dan is de afstand een veelvoud van de lengte. De grootste gemene deler van een paar van die afstanden is meestal raak.</p>
+      <p>De aanval heeft genoeg letters per plek nodig. Is het trefwoord half zo lang als het bericht, dan staan er per plek twee letters en valt er niets te tellen. Onthoud dat voor straks.</p>
+      <p>Een andere uitweg is husselen: de letters blijven zichzelf en alleen hun volgorde verandert. Duitsland combineerde ruilen en husselen in 1918 in de ADFGVX-code. De Fransman Georges Painvin brak hem in juni van dat jaar. Moderne versleuteling doet nog altijd precies die twee dingen, alleen vele ronden achter elkaar.</p>
+    </div></details>
+  </article>
+
+  <article id="systeem">
+    <h2>Ga ervan uit dat de vijand alles weet</h2>
+    <div class="naast breed-links" style="margin-top:14px">
+      <div>
+        <p>Bij alle drie de brieven wist jij hoe ze gemaakt waren. Alleen de sleutel ontbrak. Is dat eerlijk? Een maker denkt graag dat de methode ook geheim is, maar machines worden buitgemaakt, medewerkers lopen over en boeken lekken uit.</p>
+        <p>Auguste Kerckhoffs, in 1835 geboren in het Limburgse Nuth, maakte daar in 1883 een regel van. Een systeem mag geen geheimhouding nodig hebben en moet zonder nadeel in handen van de vijand kunnen vallen. Alles moet hangen aan de sleutel, want die kun je vervangen.</p>
+        <p>Dat klinkt roekeloos en is het tegendeel. De versleuteling in je telefoon is tot in detail openbaar. Duizenden mensen hebben geprobeerd haar te breken en vertellen het als het lukt. Biedt iemand je een geheim systeem aan dat daarom veilig zou zijn, dan is er iets mis.</p>
+      </div>
+      <figure class="foto mini"><img src="foto/kerckhoffs.jpg" width="189" height="282" loading="lazy" alt="Portret van een man met baard."><figcaption>Auguste Kerckhoffs. Maker onbekend, <a href="https://commons.wikimedia.org/wiki/File:Auguste_Kerckhoffs.jpg">Wikimedia Commons</a>, publiek domein.</figcaption></figure>
+    </div>
+  </article>
+
+  <article id="enigma">
+    <h2>Een trefwoord van zeventienduizend letters</h2>
+    <p>Het zwakke punt van een trefwoord is dat het zich herhaalt. Een machine kan die herhaling uitstellen. In de Enigma loopt stroom door drie rollen met verwarde draden, en bij elke toets draait er minstens één een stand door. Bij de volgende letter liggen er dus andere draden in de weg. Pas na 16.900 letters begint het patroon opnieuw.</p>
+    <p>Dit is een werkende Enigma met de echte bedrading. Druk een paar keer op dezelfde letter en volg de stroom: blauw gaat heen, oranje komt terug.</p>
+    <figure class="plaat"><svg id="enigmaplaat" role="img" aria-label="Doorsnede van de Enigma. De stroom gaat van de toets rechts door de stekkers en drie rollen naar de spiegel links, en langs een andere weg terug naar een lamp."></svg></figure>
+    <div class="toetsen" id="toetsen"></div>
+    <div class="kies rij"><span>Stand van de rollen</span><span class="venster"><button type="button" data-rol="0">M</button><button type="button" data-rol="1">O</button><button type="button" data-rol="2">L</button></span><button type="button" id="en-stekkers" aria-pressed="true">10 stekkers erin</button></div>
+    <p class="naam">Getypt</p><div id="en-in"></div>
+    <p class="naam">Lampjes</p><div id="en-uit"></div>
+    <p class="zeg" id="en-tekst" aria-live="polite">Druk op een toets.</p>
+    <div class="kies"><button type="button" class="hoofd" id="en-voorbeeld">Typ GEHEIMSCHRIFT</button><button type="button" id="en-terug">Typ het geheim terug</button><button type="button" id="en-wis">Wis</button></div>
+    <figure class="foto" style="max-width:640px;margin-top:44px"><img src="foto/rotors.jpg" width="960" height="779" loading="lazy" alt="Drie metalen rollen naast elkaar met gele letters op de rand."><figcaption>De drie rollen in een echte Enigma. Door een venstertje zie je van elke rol één letter: de stand. Foto: <a href="https://commons.wikimedia.org/wiki/File:Enigma_rotors_with_alphabet_rings.jpg">TedColes</a>, CC0, verkleind.</figcaption></figure>
+    <div class="naast">
+      <div>
+        <h3>De sleutel van de dag</h3>
+        <p>Verzender en ontvanger zetten hun machine in dezelfde beginstand, volgens een lijst die elke dag anders was. Wie het geheimschrift intypte, zag dan de tekst op de lampjes verschijnen. Dat dezelfde machine beide kanten op werkt, komt door de spiegel links.</p>
+        <p>Drie rollen kiezen uit vijf, de beginstand en tien stekkersnoeren geven samen zo’n 159 miljard maal een miljard standen. Het Duitse leger was er gerust op.</p>
+        <p>De machine was geen Duitse uitvinding alleen. Twee Nederlandse marineofficieren, Theo van Hengel en Rudolf Spengler, bouwden in 1915 in Batavia al een versleutelmachine met rollen. Arthur Scherbius vroeg in 1918 in Duitsland patent aan op de zijne.</p>
+      </div>
+      <figure class="foto"><img src="foto/enigma.jpg" width="960" height="1047" loading="lazy" alt="Een geopende zwarte Enigma met toetsen, lampjes, drie rollen en stekkersnoeren aan de voorkant."><figcaption>Een Enigma I in Milaan: bovenaan de rollen, daaronder lampjes en toetsen, vooraan de stekkers. Foto: <a href="https://commons.wikimedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_Milano.jpg">Alessandro Nassiri</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <details class="diep"><summary>De standen nageteld, en waarom tien snoeren en niet dertien</summary><div class="diep-in">
+      <p>Met <i>k</i> snoeren verwissel je <i>k</i> paren letters. Het aantal manieren is:</p>
+      <p class="formule"><math display="block"><mfrac><mrow><mn>26</mn><mo>!</mo></mrow><mrow><mo>(</mo><mn>26</mn><mo>−</mo><mn>2</mn><mi>k</mi><mo>)</mo><mo>!</mo><mspace width=".2em"/><mi>k</mi><mo>!</mo><mspace width=".2em"/><msup><mn>2</mn><mi>k</mi></msup></mrow></mfrac></math></p>
+      <figure class="plaat"><svg id="snoerplaat" role="img" aria-labelledby="snoer-tekst"></svg></figure>
+      <label for="snoeren">In het bord <output id="o-snoeren" for="snoeren"></output></label><input type="range" id="snoeren" min="0" max="13" value="10">
+      <p class="zeg" id="snoer-tekst" aria-live="polite"></p>
+      <p>Drie rollen uit vijf op volgorde: 5 · 4 · 3 = 60. Beginstanden: 26³ = 17.576. Tien snoeren: 150.738.274.937.250. Samen 158.962.555.217.826.360.000. Tel je ook de ringen mee die bepalen wanneer een rol de volgende meeneemt, dan komt daar nog een factor 676 bij.</p>
+      <p>De stekkers leveren bijna al die standen, en juist zij zijn het zwakst. Ze vormen een gewone letterruil die de hele dag vastligt. De periode is 26 · 25 · 26 = 16.900 en niet 17.576, omdat de middelste rol door de manier van doorklikken een stand overslaat.</p>
+      <p>De Pool Marian Rejewski leidde eind 1932 de bedrading van de rollen af met permutatietheorie, uit onderschepte berichten en sleutellijsten die een Duitse ambtenaar had verkocht. De Polen lazen jarenlang mee. In juli 1939, vijf weken voor de oorlog, gaven ze alles aan de Britten en Fransen.</p>
+    </div></details>
+  </article>
+
+  <article id="gok">
+    <h2>Het weerbericht verraadt de sleutel</h2>
+    <p>Tellen werkt hier niet en alles proberen ook niet. De brekers in het Engelse Bletchley Park zochten daarom naar iets wat ze al wisten. Berichten zijn saai: een weerpost stuurt elke ochtend een weerbericht. Als je een zin kunt raden, moet je alleen nog weten waar hij staat.</p>
+    <p>Daar helpt de machine zelf bij. Door de spiegel kan een letter op een Enigma <b>nooit zichzelf</b> worden. Schuif de geraden zin langs het bericht. Elke plek waar twee gelijke letters boven elkaar staan, valt af.</p>
+    <div id="bo-geheim"></div>
+    <div class="paren" id="gokpaar" role="img"></div>
+    <label for="gokplek" style="margin-top:16px">WEERBERICHT VOOR DE NOORDZEE staat <output id="o-gokplek" for="gokplek"></output></label><input type="range" id="gokplek" min="0" max="20" value="0">
+    <p class="zeg" id="gok-tekst" aria-live="polite"></p>
+    <div class="kies"><button type="button" class="hoofd" id="bombe">Laat de bombe draaien</button></div>
+    <div id="bombe-uit" hidden><p class="zeg" id="bombe-tekst" aria-live="polite"></p><div id="bo-gelezen" hidden></div></div>
+    <div class="naast">
+      <div>
+        <h3>Een machine tegen een machine</h3>
+        <p>Je browser deed net wat de <b>bombe</b> deed, de machine van Alan Turing en Gordon Welchman. Hij bewijst niet welke stand goed is. Hij gooit elke stand weg die zichzelf tegenspreekt, en houdt er dan een over. De eerste stond er op 18 maart 1940, aan het eind van de oorlog waren het er ruim tweehonderd.</p>
+        <p>Hoeveel scheelde het? De historicus Harry Hinsley, die er zelf werkte, dacht dat de landing in Normandië anders pas in 1946 had gekund. Dat is een beredeneerde schatting en geen meting. Hij wees ook de andere overdrijving af, dat de codebrekers de oorlog hebben gewonnen.</p>
+        <p>De Enigma viel niet door te weinig standen. Hij viel door één bouwfout, voorspelbare berichten en mensen die haast hadden.</p>
+      </div>
+      <figure class="foto"><img src="foto/bombe.jpg" width="960" height="702" loading="lazy" alt="Een manshoge kast, opengeklapt, vol relais en bundels rode draden."><figcaption>De nagebouwde bombe in Bletchley Park, opengeklapt aan de achterkant. De rode draden verbinden de nagemaakte Enigma’s volgens de geraden zin. Foto: Tom Yates, <a href="https://commons.wikimedia.org/wiki/File:Bombe-rebuild.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <details class="diep"><summary>Hoe de bombe 150 biljoen stekkerstanden overslaat</summary><div class="diep-in">
+      <p>Noem de stekkers <i>P</i> en de rollen met spiegel op tijdstip <i>t</i> samen <i>S<sub>t</sub></i>. Een leesbare letter <i>m</i> wordt dan <i>c</i> volgens:</p>
+      <p class="formule"><math display="block"><mi>c</mi><mo>=</mo><mi>P</mi><mo>(</mo><msub><mi>S</mi><mi>t</mi></msub><mo>(</mo><mi>P</mi><mo>(</mo><mi>m</mi><mo>)</mo><mo>)</mo><mo>)</mo></math></p>
+      <p>Omdat <i>P</i> letters in paren verwisselt, geldt ook <i>P</i>(<i>c</i>) = <i>S<sub>t</sub></i>(<i>P</i>(<i>m</i>)). Neem één stand van de rollen en neem aan dat E aan K hangt. Uit elk paar met een E volgt dan waar een andere letter aan hangt, en daaruit weer de volgende. Eist een letter twee partners, dan was de aanname fout. Zijn alle 26 aannames voor E fout, dan is de hele rolstand fout.</p>
+      <p>Bijna elke stand valt binnen een paar stappen af. Van 150 biljoen stekkerstanden hoef je er dus geen enkele langs te lopen. Welchmans toevoeging, het diagonale bord, gebruikt dat E aan K hetzelfde is als K aan E. Daardoor stopte de machine veel minder vaak voor niets. De knop hierboven rekent met diezelfde regel.</p>
+      <p>Wat hier eenvoudiger is: de ringen staan op A, er is geen marinerol en het bericht is Nederlands. Een echte bombe deed over één rolvolgorde ongeveer twintig minuten, met draaiende schijven die dezelfde tegenspraak elektrisch zochten.</p>
+      <p>Voor berichten van de legerleiding gebruikte Duitsland een andere machine, de Lorenz. Daarvoor bouwde Tommy Flowers de Colossus, een van de eerste elektronische rekenmachines. Hoe het rekenen daarna verderging, lees je bij <a href="../computerscience/">computer science</a>.</p>
+    </div></details>
+  </article>
+
+  <article id="eenmalig">
+    <h2>Eén geheimschrift is nooit te kraken</h2>
+    <p>De meeste lekken tot nu toe kwamen door herhaling. Neem dan een sleutel die nooit herhaalt: geloot, even lang als het bericht, en na één keer verbrand. Die bestaat, en er is bewezen dat hij waterdicht is.</p>
+    <p>Hieronder ligt een onderschept bericht van zestien letters. Typ wat je denkt dat er staat. Er is altijd een sleutel die jou gelijk geeft.</p>
+    <p class="naam">Onderschept</p><div id="een-geheim"></div>
+    <label for="een-invoer" class="naam" style="display:block">Volgens jou staat er</label><input type="text" id="een-invoer" maxlength="24" value="VAL AAN OM NEGEN" autocomplete="off" spellcheck="false">
+    <div class="kies"><button type="button" data-boodschap="KOM NIET BIJ DE BRUG">Kom niet bij de brug</button><button type="button" data-boodschap="IK HOU ALTIJD VAN JE">Ik hou altijd van je</button><button type="button" data-boodschap="MELK EN TWEE EIEREN">Melk en twee eieren</button></div>
+    <p class="naam">Dan was dit de sleutel</p><div id="een-sleutel"></div>
+    <p class="naam">En dit het bericht</p><div id="een-klaar"></div>
+    <p class="zeg" id="een-tekst" aria-live="polite"></p>
+    <p>Alle sleutels zijn even waarschijnlijk, dus alle berichten ook. Meer rekenkracht helpt niet, want er is niets om uit te rekenen. Wie onderschept, leert alleen hoe lang het bericht is.</p>
+    <div class="naast">
+      <div>
+        <h3>Waarom gebruikt niet iedereen dit?</h3>
+        <p>Je moet de sleutel vooraf veilig overdragen, en hij is net zo lang als alles wat je ooit wilt zeggen. Als dat lukt, had je het bericht zelf ook kunnen brengen. Voor spionnen en voor de directe lijn tussen Moskou en Washington was het de moeite waard. In 1963 brachten beide landen de sleutelbanden via hun ambassade.</p>
+        <p>En één keer is echt één keer. In de Tweede Wereldoorlog drukte een Sovjetfabriek onder tijdsdruk zo’n 35.000 bladzijden sleutel dubbel. Amerikaanse brekers lazen daardoor delen van ongeveer 3.000 geheime berichten, met de namen van spionnen erin.</p>
+      </div>
+      <figure class="foto"><img src="foto/otp.jpg" width="640" height="547" loading="lazy" alt="Dicht bedrukt vel met kolommen van groepjes van vijf cijfers."><figcaption>Een blad met eenmalige sleutels voor een agent, in cijfers. Na gebruik scheurde je het af en vernietigde je het. Foto: <a href="https://commons.wikimedia.org/wiki/File:One-Time_Pads_-_Flickr_-_The_Central_Intelligence_Agency.jpg">Central Intelligence Agency</a>, publiek domein, bijgesneden en verkleind.</figcaption></figure>
+    </div>
+    <details class="diep"><summary>Twee keer dezelfde sleutel: kraak het zelf</summary><div class="diep-in">
+      <p>Deze twee berichten hebben dezelfde sleutel. Trek ze letter voor letter van elkaar af en de sleutel valt weg:</p>
+      <p class="formule"><math display="block"><msub><mi>c</mi><mn>2</mn></msub><mo>−</mo><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>−</mo><msub><mi>m</mi><mn>1</mn></msub></math></p>
+      <p>Hier is <i>c</i> het geheimschrift en <i>m</i> het bericht. De sleutel zat in beide en komt niet meer voor.</p>
+      <p>Wat overblijft is het verschil van twee gewone zinnen. Raad een woord in het ene bericht en je krijgt een stukje van het andere cadeau. Schuif tot dat stukje ook Nederlands is.</p>
+      <p class="naam">Onderschept: bericht 1 en bericht 2</p><div id="dub-1"></div><div id="dub-2"></div>
+      <div class="kies" role="group" aria-label="Woord dat je raadt"><button type="button" data-gokwoord="ZENDER" aria-pressed="true">ZENDER</button><button type="button" data-gokwoord="SCHUUR" aria-pressed="false">SCHUUR</button><button type="button" data-gokwoord="ACHTER" aria-pressed="false">ACHTER</button></div>
+      <label for="dub-plek">In bericht 1 staat het <output id="o-dub-plek" for="dub-plek"></output></label><input type="range" id="dub-plek" min="0" max="22" value="0">
+      <p class="naam">Gok in bericht 1, gevolg in bericht 2</p><div id="dub-a"></div><div id="dub-b"></div>
+      <p class="zeg" id="dub-tekst" aria-live="polite"></p>
+      <p>Shannons bewijs, uit een geheim rapport van 1945 en openbaar in 1949, zegt het zo: een systeem is volmaakt veilig als de kans op een bericht <i>m</i> niet verandert door het zien van het geheimschrift <i>c</i>.</p>
+      <p class="formule"><math display="block"><mi>P</mi><mo>(</mo><mi>m</mi><mo stretchy="false">|</mo><mi>c</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>m</mi><mo>)</mo></math></p>
+      <p>Daaruit volgt ook de prijs. Er moeten minstens zoveel sleutels als berichten zijn, dus een kortere sleutel kan nooit volmaakt zijn. Vladimir Kotelnikov bewees in de Sovjet-Unie in 1941 iets vergelijkbaars, in een rapport dat geheim bleef. Het idee zelf is van Frank Miller uit 1882; Gilbert Vernam bouwde er vanaf 1917 een machine voor.</p>
+    </div></details>
+  </article>
+
+  <article id="afspraak">
+    <h2>Een sleutel afspreken waar iedereen bij staat</h2>
+    <p>Alles tot nu toe loopt vast op hetzelfde: de ander moet de sleutel al hebben. Je kunt niet eerst bij elke webwinkel langsgaan. In 1976 lieten Whitfield Diffie en Martin Hellman zien dat het ook niet hoeft. Twee mensen die elkaar nooit spraken, kunnen samen een geheim maken terwijl iedereen meeluistert.</p>
+    <p>Met verf gaat dat zo. Kies twee geheime kleuren en loop de stappen langs. Alles in het midden ziet de afluisteraar ook.</p>
+    <figure class="plaat"><svg id="verfplaat" role="img" aria-labelledby="verf-tekst"></svg></figure>
+    <div class="knoppen"><div><label for="verf-a">Kleur van Anna <output id="o-verf-a" for="verf-a"></output></label><input type="range" id="verf-a" min="0" max="359" value="350"></div><div><label for="verf-b">Kleur van Bram <output id="o-verf-b" for="verf-b"></output></label><input type="range" id="verf-b" min="0" max="359" value="205"></div></div>
+    <div class="kies"><button type="button" class="hoofd" id="verf-stap">Meng met geel</button></div>
+    <p class="zeg" id="verf-tekst" aria-live="polite"></p>
+    <p>Het werkt omdat mengen makkelijk is en ontmengen niet. Met echte verf zou een laboratorium er nog uitkomen. Computers gebruiken daarom getallen, met een bewerking die heen een fractie van een seconde duurt en terug, voor zover iemand weet, langer dan het heelal bestaat. Je telefoon doet dit bij elke beveiligde website.</p>
+    <p>Bij de Britse geheime dienst GCHQ hadden James Ellis, Clifford Cocks en Malcolm Williamson dit al tussen 1970 en 1974 bedacht. Ze mochten er tot 1997 niets over zeggen.</p>
+    <details class="diep"><summary>Dezelfde truc met getallen, en hoe je hem kraakt als ze te klein zijn</summary><div class="diep-in">
+      <p>Openbaar zijn een priemgetal <i>p</i> en een grondtal <i>g</i>. Anna kiest een geheim getal <i>a</i> en stuurt <i>g<sup>a</sup></i> mod <i>p</i>, de rest na deling door <i>p</i>. Bram doet hetzelfde met <i>b</i>. Beiden komen op hetzelfde uit:</p>
+      <p class="formule"><math display="block"><msup><mrow><mo>(</mo><msup><mi>g</mi><mi>b</mi></msup><mo>)</mo></mrow><mi>a</mi></msup><mo>≡</mo><msup><mrow><mo>(</mo><msup><mi>g</mi><mi>a</mi></msup><mo>)</mo></mrow><mi>b</mi></msup><mspace width=".6em"/><mo>(</mo><mi>mod</mi><mspace width=".3em"/><mi>p</mi><mo>)</mo></math></p>
+      <div class="knoppen"><div><label for="dh-a">Geheim van Anna <output id="o-dh-a" for="dh-a"></output></label><input type="range" id="dh-a" min="1" max="21" value="6"></div><div><label for="dh-b">Geheim van Bram <output id="o-dh-b" for="dh-b"></output></label><input type="range" id="dh-b" min="1" max="21" value="15"></div></div>
+      <p class="zeg" id="dh-tekst" aria-live="polite"></p>
+      <p>De weg terug, van <i>g<sup>a</sup></i> naar <i>a</i>, heet de <b>discrete logaritme</b>. Bij kleine getallen probeer je gewoon alles. Laat je browser dat doen:</p>
+      <div class="kies"><button type="button" data-dl="4">4 cijfers</button><button type="button" data-dl="6">6 cijfers</button><button type="button" data-dl="8">8 cijfers</button><button type="button" data-dl="9">Ruim 60 miljoen</button></div>
+      <p class="zeg" id="dl-tekst" aria-live="polite">Kies een lengte voor p.</p>
+      <p>Elk cijfer erbij maakt de heenweg een paar stappen langer en de terugweg tien keer zo lang. Er bestaan slimmere aanvallen dan alles proberen. Het openbare record staat op een priemgetal van 240 cijfers, uit december 2019. Gangbaar zijn nu getallen van minstens 617 cijfers, of een variant op elliptische krommen, waar 78 cijfers genoeg zijn omdat die slimmere aanvallen er niet werken.</p>
+      <p>Twee grenzen. Dat de terugweg moeilijk is, is nooit bewezen. Een grote quantumcomputer zou hem ook snel vinden: hoe dat gaat, staat bij <a href="../quantumcomputer/#shor">het algoritme van Shor</a>. En de truc zegt niet mét wie je afspreekt. Gaat iemand ertussen zitten die tegen Anna zegt dat hij Bram is, en tegen Bram dat hij Anna is, dan maakt hij met elk een sleutel en leest hij alles. Websites bewijzen daarom met een certificaat wie ze zijn, en berichtenapps laten je een code vergelijken.</p>
+    </div></details>
+  </article>
+
+  <article id="berichten">
+    <h2>Het slot op je berichten</h2>
+    <p>Berichtenapps als WhatsApp en Signal zetten deze stukken achter elkaar. De telefoons spreken samen een sleutel af. Daarmee versleutelen ze elk bericht met AES, sinds 2001 de wereldstandaard. Alleen de twee telefoons hebben de sleutel, het bedrijf ertussen niet. Dat heet eind-tot-eindversleuteling. WhatsApp heeft het sinds april 2016.</p>
+    <p>Typ een bericht. Je browser versleutelt het echt, met een sleutel die hij net heeft geloot.</p>
+    <div class="server">
+      <div><label for="app-in" class="naam" style="display:block;margin-top:0">Op jouw telefoon</label><input type="text" id="app-in" maxlength="120" value="Ik ben om negen uur bij de brug" autocomplete="off"><p class="naam">Op de server</p><p class="bytes" id="app-bytes"></p></div>
+      <div><p class="naam" style="margin-top:0">Wat de server wel weet</p><ul><li>wie er stuurt en aan wie, in elk geval op het moment van bezorgen</li><li>wanneer, en hoe vaak jullie elkaar schrijven</li><li>hoe groot het bericht is, hier <b id="app-tel"></b> bytes</li><li>vanaf welk internetadres je verbinding maakt</li></ul><p style="margin-top:12px">Wie om drie uur ’s nachts een hulplijn appt, vertelt daarmee al iets. Hoeveel van deze gegevens een app bewaart, verschilt sterk per app.</p></div>
+    </div>
+    <h3>En als iemand toch een sleutel steelt?</h3>
+    <p>Stel dat een dief één keer de sleutels uit Anna’s telefoon kopieert en verder alle versleutelde berichten opslaat die langskomen. Hoeveel heeft hij daaraan? Dat hangt af van hoe vaak de sleutel wordt ververst.</p>
+    <div class="kies" role="group" aria-label="Soort slot"><button type="button" data-slot="vast" aria-pressed="true">Eén vaste sleutel</button><button type="button" data-slot="ratel" aria-pressed="false">Elk bericht een nieuwe</button><button type="button" data-slot="dubbel" aria-pressed="false">Zoals in Signal en WhatsApp</button></div>
+    <label for="dief" style="margin-top:16px">Diefstal <output id="o-dief" for="dief"></output></label><input type="range" id="dief" min="0" max="9" value="4">
+    <p class="zeg" id="dief-tekst" aria-live="polite"></p>
+    <ol class="chat" id="chat"></ol>
+    <p>De telefoons gooien elke gebruikte sleutel weg en spreken bij elk antwoord een nieuwe af. Een gestolen sleutel opent daardoor hooguit een klein stukje. Berichten die nog leesbaar op je telefoon staan, zijn hiermee niet beschermd, en een kopie in de cloud alleen als je die apart versleutelt. Hoe je dat regelt, staat bij <a href="../digitale-veiligheid/">digitale veiligheid</a>.</p>
+    <h3>Wie er toch in wil</h3>
+    <p>Politie en ministers vragen regelmatig om een ingang voor noodgevallen, bijvoorbeeld om misbruik van kinderen op te sporen. Dat is een ernstig doel. Het probleem is dat een slot niet kan zien wie de sleutel vasthoudt. In 2024 bleek dat hackers, volgens de Verenigde Staten uit China, bij Amerikaanse telecombedrijven waren binnengekomen via het systeem dat voor afluisteren door justitie was gebouwd.</p>
+    <p>In de Europese Unie wordt al jaren onderhandeld over een wet die berichten zou laten doorzoeken. Het zevende overleg eindigde op 8 december 2026 zonder akkoord. Tot 3 april 2028 geldt een tijdelijke regel: diensten mogen vrijwillig zoeken, maar niet in berichten met eind-tot-eindversleuteling.</p>
+    <details class="diep"><summary>AES van binnen: één letter anders, de helft van de bits anders</summary><div class="diep-in">
+      <p>AES hakt een bericht in blokken van 128 bits en doet in 10 tot 14 ronden steeds hetzelfde: elk byte vervangen via een vaste tabel, de bytes van plaats verwisselen, ze per kolom mengen, en er een stuk sleutel bij optellen. Shannon noemde de twee doelen <b>verwarring</b> (het verband met de sleutel verbergen) en <b>verspreiding</b> (elke letter invloed geven op alles).</p>
+      <figure class="plaat"><svg id="lawineplaat" role="img" aria-labelledby="lawine-tekst"></svg></figure>
+      <div class="kies"><button type="button" id="lawine">Verander de laatste letter</button></div>
+      <p class="zeg" id="lawine-tekst" aria-live="polite"></p>
+      <p>Vergelijk dat met de letterruil, waar een andere letter één ander teken geeft. Na meer dan twintig jaar aanvallen is er op de volledige AES geen bruikbare aanval bekend. Alle 2<sup>128</sup> sleutels van de kleinste versie proberen kost, met een miljard miljard pogingen per seconde, nog altijd ruim tien biljoen jaar.</p>
+      <p>Een sterk blok is niet genoeg. Versleutel je elk blok apart, dan geven gelijke blokken gelijk geheimschrift en schemert het patroon er weer doorheen. Daarom gaat er bij elk bericht een nieuw nummer mee dat nooit twee keer gebruikt mag worden. Hergebruik geeft dezelfde ramp als de dubbel gedrukte sleutelboekjes.</p>
+    </div></details>
+    <details class="diep"><summary>De dubbele ratel, en het gevaar dat berichten worden bewaard voor later</summary><div class="diep-in">
+      <p>Trevor Perrin en Moxie Marlinspike ontwierpen in 2013 de <b>dubbele ratel</b>. De eerste ratel maakt van elke sleutel de volgende met een functie die maar één kant op werkt. Teruggaan kan dus niet: <b>voorwaartse geheimhouding</b>. De tweede ratel spreekt bij elke beurtwisseling een vers geheim af, zoals Anna en Bram met de verf. Daardoor raakt een dief het spoor weer kwijt: <b>herstel na inbraak</b>. In de proef hierboven leest hij mee tot Anna na een antwoord van Bram weer iets stuurt. Een dief die ook berichten kan vervangen, houdt het langer vol.</p>
+      <p>Het vergelijken van het veiligheidsnummer in de app sluit iemand uit die ertussen zit. Bijna niemand doet het. Eén keer naast elkaar de code scannen is genoeg, tot een van beiden een nieuwe telefoon heeft.</p>
+      <p>Wat nu wordt opgenomen, kan later worden geopend als er een grote quantumcomputer komt. Berichtenapps voegen daarom een tweede sleutelafspraak toe die daartegen bestand moet zijn, naast de oude. Signal deed dat in 2023 voor het begin van een gesprek en in oktober 2025 ook voor het verversen. Apple volgde begin 2024 met iMessage. WhatsApp kondigde het in december 2026 aan, eerst voor gesprekken tussen twee mensen. Over de haast en de Europese planning gaat <a href="../digitale-veiligheid/morgen.html">AI, nepstemmen en quantumcomputers</a>.</p>
+    </div></details>
+  </article>
+
+  <article id="maak">
+    <h2>Maak er zelf een</h2>
+    <p>Schrijf een bericht, kies een geheimschrift en laat dan de kraker los. Hij weet dat het Nederlands is, maar niet welke soort je koos, en probeert alle aanvallen van deze pagina. Lukt het je om hem buiten te houden?</p>
+    <div class="werkbank">
+      <div class="kies" role="group" aria-label="Richting" style="margin-top:0"><button type="button" data-richting="heen" aria-pressed="true">Versleutelen</button><button type="button" data-richting="terug" aria-pressed="false">Ontcijferen</button></div>
+      <div><label for="mk-tekst" id="mk-label">Je bericht</label><textarea id="mk-tekst" spellcheck="false" maxlength="4000">De sleutel ligt onder de derde bloempot naast de achterdeur. Vergeet niet om de hond uit te laten en doe het licht in de gang uit als je weggaat.</textarea></div>
+      <div class="kies" role="group" aria-label="Soort geheimschrift"><button type="button" data-mk="caesar" aria-pressed="true">Caesar</button><button type="button" data-mk="ruil" aria-pressed="false">Letterruil</button><button type="button" data-mk="tref" aria-pressed="false">Trefwoord</button><button type="button" data-mk="kolom" aria-pressed="false">Kolommen</button><button type="button" data-mk="beide" aria-pressed="false">Trefwoord en kolommen</button><button type="button" data-mk="eenmalig" aria-pressed="false">Eenmalige sleutel</button><button type="button" data-mk="aes" aria-pressed="false">Echt slot (AES)</button></div>
+      <div><label for="mk-sleutel">Trefwoord</label><input type="text" id="mk-sleutel" value="molenaar" autocomplete="off" spellcheck="false"></div>
+      <div class="kies"><button type="button" class="hoofd" id="mk-doe">Versleutel</button><button type="button" class="hoofd" id="mk-kraak">Laat de kraker los</button><button type="button" id="mk-kopie">Kopieer</button></div>
+      <p class="uitkomst" id="mk-uit"></p>
+      <p class="zeg" id="mk-tekst2" aria-live="polite"></p>
+      <ul class="verslag" id="mk-verslag"></ul>
+    </div>
+    <p>Geef het geheimschrift aan iemand anders, en het trefwoord langs een andere weg. Op deze pagina kan diegene het met ‘Ontcijferen’ weer openen. Alles blijft in je browser. Gebruik voor echte geheimen wel een echte app: ook een goed slot helpt niet als je het trefwoord op een briefje zet.</p>
+  </article>
+
+  <article id="open">
+    <h2>Wat nog dicht is</h2>
+    <p>Zet de sleutels naast elkaar en je ziet nog eens dat hun aantal niet beslist. De letterruil heeft er een miljoen keer zoveel als de Enigma en viel ruim duizend jaar eerder.</p>
+    <figure class="plaat"><svg id="sleutelplaat" role="img" aria-label="Aantal sleutels op een schaal van machten van tien: Caesar 25, Enigma 1,6 maal 10 tot de 20e, letterruil 4 maal 10 tot de 26e, AES-256 1,2 maal 10 tot de 77e."></svg></figure>
+    <p class="bij" style="margin-top:8px">Elke stap naar rechts is tien keer zoveel sleutels.</p>
+    <div class="naast">
+      <div>
+        <h3>Het kunstwerk bij de CIA</h3>
+        <p>Sinds 1990 staat bij het hoofdkantoor van de CIA een koperen scherm met vier versleutelde teksten. De eerste drie zijn in de jaren negentig gekraakt: twee keer een trefwoord en één keer husselen. De vierde, 97 letters lang, weerstond iedereen.</p>
+        <p>In september 2025 vonden de journalisten Jarett Kobek en Richard Byrne de oplossing, niet door te rekenen maar tussen papieren van de kunstenaar in een archief. Het archief ging daarna op een veiling voor 962.500 dollar weg. De tekst is voor zover wij konden nagaan nog niet openbaar gemaakt, en hoe de code werkt heeft niemand laten zien. Zo gaat het vaker: het slot houdt, en de sleutel ligt in een la.</p>
+        <p>Van sommige teksten weten we niet eens of het geheimschrift is. Het Voynichhandschrift uit de vijftiende eeuw staat vol onbekende tekens en planten die niet bestaan. Er is geen oplossing die andere onderzoekers overtuigt.</p>
+      </div>
+      <figure class="foto"><img src="foto/kryptos.jpg" width="720" height="911" loading="lazy" alt="Een gebogen, blauwgroen verweerd scherm vol uitgesneden letters, waar licht doorheen valt."><figcaption>Kryptos van Jim Sanborn. Foto: <a href="https://commons.wikimedia.org/wiki/File:Art_made_of_%22code%22_named_Kryptos_sits_on_the_grounds_of_the_C.I.A._Headquarters_in_Virginia_LCCN2011631531.tif">Carol M. Highsmith, Library of Congress</a>, publiek domein, verkleind.</figcaption></figure>
+    </div>
+  </article>
+
+  <article id="lezen">
+    <h2>Verder lezen</h2>
+    <p>Begin met Simon Singh, <i>Code</i>: hetzelfde verhaal in vierhonderd bladzijden, zonder voorkennis.</p>
+    <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in"><ol class="literatuur">
+      <li>A. Kerckhoffs, <i>La cryptographie militaire</i>, 1883. Zes eisen aan een goed systeem, waarvan er vijf ook over gemak gaan.</li>
+      <li>C.E. Shannon, <i>Communication Theory of Secrecy Systems</i>, 1949. Hier wordt geheimschrift een wiskundig vak.</li>
+      <li>W. Diffie en M. Hellman, <i>New Directions in Cryptography</i>, 1976. Begint met de zin dat er een revolutie op komst is, en krijgt gelijk.</li>
+      <li>G. Lasry, N. Biermann en S. Tomokiyo, <i>Deciphering Mary Stuart’s lost letters from 1578-1584</i>, <i>Cryptologia</i>, 2023. Een ontcijfering van begin tot eind te volgen.</li>
+      <li>A.R. Miller, <a href="https://media.defense.gov/2021/Jul/13/2002761536/-1/-1/0/CRYPTOMATHENIGMA_MILLER.PDF">The Cryptographic Mathematics of Enigma</a> (NSA). Elke factor in het aantal standen nageteld.</li>
+      <li>K. de Leeuw, <a href="https://www.cryptomuseum.com/people/leeuw/files/KdL_200301_dutch_inv_rotor_machine.pdf">The Dutch invention of the rotor machine, 1915-1923</a>, <i>Cryptologia</i>, 2003. Het Nederlandse begin van de Enigma.</li>
+      <li>R.L. Benson, <a href="https://media.defense.gov/2021/Jun/29/2002752012/-1/-1/0/VENONA_AN_OVERVIEW.PDF">Venona: an overview</a> (NSA). Wat er gebeurt met een sleutel die twee keer wordt gedrukt.</li>
+      <li>T. Perrin en M. Marlinspike, <i>The Double Ratchet Algorithm</i>, 2016. De openbare beschrijving van het slot in Signal en WhatsApp.</li>
+      <li>D. Boneh en V. Shoup, <i>A Graduate Course in Applied Cryptography</i>. Vrij te lezen leerboek, voor wie de bewijzen wil.</li>
+    </ol></div></details>
+  </article>
+
+  <footer>
+    <p>Geschreven op 30 december 2026. Alles wat je op deze pagina typt blijft in je browser en wordt nergens bewaard.</p>
+    <p>Bronnen: <a href="https://en.wikipedia.org/wiki/Caesar_cipher">Caesar en Provenzano (Wikipedia)</a>, <a href="https://iang.org/crypto_fiction/singh_the_arab_cryptanalysts.html">al-Kindi (Simon Singh)</a>, <a href="https://www.nsa.gov/Portals/70/documents/news-features/declassified-documents/crypto-almanac-50th/to-catch-a-queen.pdf">Maria Stuart (NSA)</a>, <a href="https://phys.org/news/2023-02-codebreakers-secrets-lost-letters-mary.pdf">haar verloren brieven (Phys.org)</a>, <a href="https://www.wikiwand.com/en/Vigen%C3%A8re_cipher">Bellaso, Babbage en Kasiski (Wikipedia)</a>, <a href="https://en.wikipedia.org/wiki/Auguste_Kerckhoffs">Kerckhoffs (Wikipedia)</a>, <a href="https://cryptomuseum.com/crypto/enigma/hist.htm">geschiedenis van de Enigma</a> en <a href="https://cryptomuseum.com/crypto/bombe">van de bombe (Crypto Museum)</a>, <a href="https://www.kcl.ac.uk/library/assets/archives/1992-lecture.pdf">Hinsley over de duur van de oorlog (King’s College)</a>, <a href="https://en.wikipedia.org/wiki/One-time_pad">de eenmalige sleutel (Wikipedia)</a>, <a href="https://nsa.gov/Press-Room/Digital-Media-Center/Biographies/Biography-View-Page/Article/3006218/clifford-cocks-james-ellis-and-malcolm-williamson">Ellis, Cocks en Williamson (NSA)</a>, <a href="https://en.wikipedia.org/wiki/Discrete_logarithm_records">het record discrete logaritmen (Wikipedia)</a>, <a href="https://www.eff.org/deeplinks/2016/04/whatsapp-rolls-out-end-end-encryption-its-1bn-users">WhatsApp in 2016 (EFF)</a>, <a href="https://www.trendingtopics.eu/whatsapp-post-quantum-encryption-telegram-signal/">berichtenapps en quantumcomputers (Trending Topics)</a>, <a href="https://www.eff.org/deeplinks/2024/10/salt-typhoon-hack-shows-theres-no-security-backdoor-thats-only-good-guys">de inbraak via het afluistersysteem (EFF)</a>, <a href="https://cyberinsider.com/eu-chat-control-2-negotiations-end-without-agreement/">het Europese overleg van 8 december (CyberInsider)</a> en <a href="https://en.wikipedia.org/wiki/Kryptos">Kryptos (Wikipedia)</a>.</p>
+    <p>De letters van het Nederlands zijn geteld in de teksten van deze site zelf: 1,66 miljoen letters.</p>
+  </footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="taal.js?v=1"></script>
+<script src="cijfer.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="schijf.js?v=1"></script>
+<script src="letters.js?v=1"></script>
+<script src="trefwoord.js?v=1"></script>
+<script src="enigma.js?v=1"></script>
+<script src="bombe.js?v=1"></script>
+<script src="eenmalig.js?v=1"></script>
+<script src="verf.js?v=1"></script>
+<script src="berichten.js?v=1"></script>
+<script src="maak.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

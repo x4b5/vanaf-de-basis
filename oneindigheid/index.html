@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="oneindigheid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oneindigheid vanaf de basis</title>
+<meta name="description" content="Een vol hotel waar altijd nog een gast bij kan, lijsten die iedereen bevatten en één lijst die nooit af komt. Waarom de ene oneindigheid groter is dan de andere, met proeven en zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="oneindigheid.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <div class="begin">
+    <h1>Het hotel is vol. Er kan nog iemand bij.</h1>
+    <div>
+      <p class="lede">Dit hotel heeft oneindig veel kamers, en in elke kamer slaapt iemand. Toch hoeft de portier nooit een gast weg te sturen. Op deze pagina zoek je uit hoe dat kan, en welke groep zelfs hier niet past.</p>
+      <div class="leeswijzer"><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button><p>De hoofdlijn leest zonder voorkennis en zonder formules. De bewijzen staan ingeklapt.</p></div>
+    </div>
+  </div>
+</div>
+<svg id="gang" role="img" aria-label="Een hotelgang met oneindig veel deuren. Elke deur is iets smaller dan de vorige, zodat ze allemaal in beeld passen. In elke kamer staat een gast."></svg>
+<div class="kolom balie"><button type="button" class="vol" id="gang-knop">Laat er één gast bij</button><p id="gang-tekst" aria-live="polite"></p></div>
+</header>
+
+<main>
+<section class="blok wit" id="hotel"><div class="kolom">
+  <div class="praat">
+    <h2>Verplaats zelf een gast</h2>
+    <p>In een gewoon hotel is vol echt vol. Is er voor elke gast een kamer en voor elke kamer een gast, dan kan er niemand meer bij. Dat geldt bij tien kamers en ook bij een miljard.</p>
+    <p>Hier houden de kamernummers niet op. Na elke kamer komt er nog een. Jij bent de portier, en er staat iemand aan de balie. Je ziet de eerste acht kamers.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-zelf" role="group" aria-label="Acht hotelkamers met gasten. Kies een kamer om degene op de gang daar neer te zetten."></svg>
+    <p id="zelf-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="knoppen"><button type="button" class="vol" id="zelf-omroep">Roep om: ‘Iedereen één kamer verder’</button><button type="button" id="zelf-weer">Begin opnieuw</button></div>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Bedenk een betere omroep</h3>
+    <p>Eén voor één verhuizen schuift het probleem alleen door. Een opdracht voor alle gasten tegelijk lost het wel op, als elke gast daarna een eigen kamer heeft.</p>
+    <p>Nu wordt het drukker. Eerst zeven gasten, dan een bus met oneindig veel reizigers. Vind voor elke groep een opdracht die werkt. Rood zijn de gasten die er al waren, goud is wie erbij komt.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="wie" role="group" aria-label="Wie staat er buiten?"></div>
+    <p class="omroep-zin" id="omroep-zin"></p>
+    <div class="twee">
+      <div><label for="keer">Kamernummer <output id="o-keer" for="keer"></output></label><input type="range" id="keer" min="1" max="4" value="1"></div>
+      <div><label for="plus">Daarna <output id="o-plus" for="plus"></output></label><input type="range" id="plus" min="0" max="10" value="0"></div>
+    </div>
+    <button type="button" class="vol" id="roep">Roep om</button>
+    <svg id="p-omroep" role="img" aria-label="De eerste vierentwintig kamers, met wie erin zit na de verhuizing."></svg>
+    <p id="omroep-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <figure class="foto breed-foto"><img src="foto/gang.jpg" width="1280" height="854" alt="Een lange hotelgang met een rood tapijt en aan weerszijden houten deuren, die naar het einde steeds kleiner lijken." loading="lazy"><figcaption>Deze gang houdt wel op. Het Stanley Hotel in Colorado, waar Stephen King het idee kreeg voor The Shining. Foto: <a href="https://commons.wikimedia.org/wiki/File:Corridor_Stanley_Hotel_Estes_Park_Colorado_2024.jpg">Larry D. Moore</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Het bewijs dat iedereen een eigen kamer heeft</summary><div class="diep-in">
+      <p>Een opdracht deugt als er nooit twee gasten in dezelfde kamer belanden. Neem ‘keer a, plus b’, met a minstens 1.</p>
+      <div class="formule"><math display="block"><mrow><mi>f</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mi>a</mi><mi>n</mi><mo>+</mo><mi>b</mi></mrow></math><p>Stel dat gast n en gast m in dezelfde kamer komen: an + b = am + b. Trek b af en deel door a. Dan is n = m, dus het was één en dezelfde gast. Zo’n opdracht heet injectief.</p></div>
+      <p>Welke kamers komen vrij? Bij a = 1 precies de kamers 1 tot en met b. Dat is altijd een eindig aantal. Bij a = 2 en b = 0 komen alle oneven kamers vrij, en dat zijn er oneindig veel. De k-de reiziger uit de bus krijgt kamer 2k − 1. Elke kamer is dan precies één keer bezet.</p>
+      <p>Bij drie bussen gaat de k-de reiziger uit bus j, met j = 1, 2 of 3, naar de oneven kamer met rangnummer 3(k − 1) + j.</p>
+    </div></details>
+    <details class="diep"><summary>Oneindig min oneindig heeft geen vast antwoord</summary><div class="diep-in">
+      <p>Er kan ook vertrokken worden. Laat iedereen met een even kamernummer uitchecken: er vertrekken oneindig veel gasten en er blijven er oneindig veel. Laat iedereen vanaf kamer 4 uitchecken: er vertrekken er weer oneindig veel, en nu blijven er drie. Laat iedereen gaan: weer oneindig veel vertrekkers, en niemand over.</p>
+      <p>Drie keer dezelfde som, drie uitkomsten. Daarom is ‘oneindig min oneindig’ geen getal. Optellen gaat wel goed. In de rekenkunde van Cantor heet de grootte van dit hotel alef-nul, en daarvoor geldt:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>ℵ</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn><mo>=</mo><msub><mi>ℵ</mi><mn>0</mn></msub><mspace width="1.4em"/><msub><mi>ℵ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>ℵ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>ℵ</mi><mn>0</mn></msub><mspace width="1.4em"/><msub><mi>ℵ</mi><mn>0</mn></msub><mo>×</mo><msub><mi>ℵ</mi><mn>0</mn></msub><mo>=</mo><msub><mi>ℵ</mi><mn>0</mn></msub></mrow></math><p>De eerste is de losse gast, de tweede de bus, de derde de rij bussen uit het volgende deel.</p></div>
+    </div></details>
+    <details class="diep"><summary>Waar het hotel vandaan komt</summary><div class="diep-in">
+      <p>De Duitse wiskundige David Hilbert vertelde over het hotel in een collegereeks in Göttingen, in de winter van 1924 op 1925. Hij gebruikte er ook een dansfeest bij, waar op dezelfde manier altijd een partner te vinden is. Hij publiceerde het verhaal niet.</p>
+      <figure class="foto smal"><img src="foto/hilbert.jpg" width="437" height="592" alt="Portret van een man met een witte hoed, een ronde bril en een puntbaard." loading="lazy"><figcaption>David Hilbert, vóór 1912. Foto: <a href="https://commons.wikimedia.org/wiki/File:Hilbert.jpg">maker onbekend</a>, publiek domein.</figcaption></figure>
+      <p>Bekend werd het in 1947, door het boek One, Two, Three … Infinity van de natuurkundige George Gamow. Die wist ook dat het van Hilbert kwam, maar noemde als bron een bundel die nooit is verschenen. De collegeaantekeningen zelf kwamen pas in 2013 uit. De speurtocht staat bij <a href="https://arxiv.org/abs/1403.0059">Helge Kragh, 2014</a>.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok lobby" id="bussen"><div class="kolom">
+  <div class="praat">
+    <h2>Een parkeerplaats vol bussen</h2>
+    <p>Nu komen er oneindig veel bussen tegelijk, elk met oneindig veel reizigers. Het hotel is voor de gelegenheid leeg. Lukt het om iedereen een kamernummer te geven?</p>
+    <p>Eigenlijk vraag je dan om een lijst. Iedereen moet erop staan, en iedereen moet na een eindig aantal namen aan de beurt zijn. Of dat lukt, hangt af van de volgorde. Kies er een, en tik op een reiziger om te zien wanneer die binnen is.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="orde" role="group" aria-label="In welke volgorde stappen ze uit?"></div>
+    <svg id="p-bussen" role="group" aria-label="Zes bussen onder elkaar met de stoelen naast elkaar. In elke stoel staat het kamernummer dat de reiziger krijgt."></svg>
+    <p id="bussen-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Dezelfde truc nummert alle breuken</h3>
+    <p>Tussen 0 en 1 liggen oneindig veel breuken. Tussen elke twee daarvan liggen er weer oneindig veel. Een volgende breuk bestaat niet, dus op volgorde van grootte krijg je ze nooit op een lijst.</p>
+    <p>Maar een breuk bestaat uit twee hele getallen. Lees het busnummer als teller en het stoelnummer als noemer, en het schuine pad loopt langs alle breuken. Er zijn dus precies zoveel positieve breuken als telgetallen.</p>
+  </div>
+  <figure class="proef">
+    <div class="twee">
+      <div><label for="teller">Teller <output id="o-teller" for="teller"></output></label><input type="range" id="teller" min="1" max="60" value="7"></div>
+      <div><label for="noemer">Noemer <output id="o-noemer" for="noemer"></output></label><input type="range" id="noemer" min="1" max="60" value="5"></div>
+    </div>
+    <svg id="p-breuk" role="img" aria-label="Een stuk van de lijst met alle breuken, rond de gekozen breuk."></svg>
+    <p id="breuk-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Het nummer van elke reiziger als formule</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>k</mi><mo>(</mo><mi>b</mi><mo>,</mo><mi>s</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mo>(</mo><mi>b</mi><mo>+</mo><mi>s</mi><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mi>b</mi><mo>+</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac><mo>+</mo><mi>b</mi></mrow></math><p>b is de bus, s de stoel. Op de schuine baan waar b + s gelijk is aan d liggen d − 1 reizigers. De breuk telt alle banen die al geweest zijn, en b is de plek op de huidige baan.</p></div>
+      <p>Elk getal komt precies één keer voor, dus dit is een volmaakte paring tussen paren getallen en losse getallen. Cantor gebruikte zo’n formule in 1878. Met dezelfde stap maak je van drietallen paren, en van paren enkele getallen. Oneindig veel parkeerplaatsen met oneindig veel bussen passen dus ook.</p>
+    </div></details>
+    <details class="diep"><summary>Een oplossing met priemgetallen, die kamers verspilt</summary><div class="diep-in">
+      <p>Er is ook een manier voor als het hotel nog vol zit. Stuur de gast uit kamer n naar kamer 2ⁿ. Bus 1 krijgt het volgende priemgetal, 3: reiziger s gaat naar kamer 3ˢ. Bus 2 krijgt 5, bus 3 krijgt 7, en zo verder. Er zijn oneindig veel priemgetallen, dus elke bus krijgt er een.</p>
+      <p>Niemand komt bij een ander terecht, omdat een getal maar op één manier uit priemgetallen is opgebouwd. Wel blijven er oneindig veel kamers leeg, zoals 1, 6, 10 en 12.</p>
+      <p>Dat mag. Wie een paring zoekt, hoeft alleen te laten zien dat A in B past en B in A. Dan bestaat er vanzelf een paring die precies uitkomt. Dat is de stelling van Cantor en Bernstein.</p>
+    </div></details>
+    <details class="diep"><summary>Zelfs alle oplossingen van vergelijkingen passen op een lijst</summary><div class="diep-in">
+      <p>Een getal heet algebraïsch als het een oplossing is van een vergelijking met hele getallen en machten van x, zoals de wortel van 2 bij x² = 2. Geef elke vergelijking een gewicht: tel de hoogste macht op bij de grootte van alle getallen die erin staan. Bij elk gewicht horen eindig veel vergelijkingen, en elk daarvan heeft eindig veel oplossingen. Loop de gewichten langs en je hebt ze allemaal.</p>
+      <p>Dit bewijs staat in het artikel van Cantor uit 1874. Het komt van Richard Dedekind, zoals <a href="#verhalen">verderop</a> blijkt.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok wit" id="evenveel"><div class="kolom">
+  <div class="praat">
+    <h2>Wat betekent evenveel?</h2>
+    <p>Er klopt iets niet, zou je zeggen. De even getallen zijn maar de helft van alle getallen. Hoe kunnen het er dan evenveel zijn?</p>
+    <p>Galileo Galilei liep hier in 1638 tegenaan, met kwadraten: 1, 4, 9, 16. De meeste getallen zijn geen kwadraat. Toch hoort bij elk getal precies één kwadraat. Zijn conclusie was dat je bij oneindig niet van meer, minder of evenveel kunt spreken.</p>
+    <p>Vergelijk het zelf op beide manieren. Kijk ook wat er gebeurt als je verder telt.</p>
+    <figure class="foto smal"><img src="foto/galilei.jpg" width="700" height="890" alt="Geschilderd portret van een oudere man met grijze baard en witte kraag, met een kijker in de hand." loading="lazy"><figcaption>Galileo Galilei, geschilderd door <a href="https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei,_1636.jpg">Justus Sustermans</a>, vanaf 1636. Publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="wat" role="group" aria-label="Welke getallen vergelijk je met 1, 2, 3?"></div>
+    <div class="knoppen" id="leg" role="group" aria-label="Hoe vergelijk je?"></div>
+    <svg id="p-paren" role="img" aria-label="Twee rijen getallen: boven de telgetallen, onder de gekozen reeks."></svg>
+    <label for="ver">Hoe ver tel je? <output id="o-ver" for="ver"></output></label>
+    <input type="range" id="ver" min="1" max="7" value="2">
+    <p id="paren-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Kies één betekenis en houd je eraan</h3>
+    <p>Wil je weten of er evenveel stoelen als mensen zijn, dan hoef je niet te tellen. Laat iedereen gaan zitten. Blijft er geen stoel en geen mens over, dan is het evenveel.</p>
+  </div>
+  <div class="praat onder">
+    <p>Cantor nam dat in de jaren 1870 als definitie, ook voor wat niet ophoudt: twee verzamelingen zijn even groot als je ze in paren kunt leggen zonder dat er iets overblijft.</p>
+    <p>Je levert daarmee iets in. Het geheel hoeft niet meer groter te zijn dan een deel ervan. Je krijgt er iets voor terug: een vraag die je precies kunt stellen. Zijn alle oneindigheden even groot?</p>
+  </div>
+
+  <div class="diepen">
+    <details class="diep"><summary>Wat Galileo precies schreef</summary><div class="diep-in">
+      <p>In zijn Discorsi laat hij Salviati zeggen dat er evenveel kwadraten als getallen zijn, ‘omdat ze net zo talrijk zijn als hun wortels’. Zijn slotsom: ‘gelijk, groter en kleiner’ zijn niet van toepassing op oneindige hoeveelheden, alleen op eindige (<a href="https://galileoandeinstein.phys.virginia.edu/tns_draft/tns_001to061.html">Engelse vertaling</a>).</p>
+      <p>Dat is geen fout. Hij zag dat de twee manieren van vergelijken elkaar tegenspreken, en koos ervoor geen van beide te gebruiken. Cantor koos er wel een.</p>
+    </div></details>
+    <details class="diep"><summary>Een definitie van oneindig zonder het woord eindeloos</summary><div class="diep-in">
+      <p>Dedekind draaide de zaak in 1888 om. Volgens hem is dat rare gedrag juist wat oneindig is: een verzameling is oneindig als ze even groot is als een echt deel van zichzelf. Een gewoon hotel kan dat niet. Laat je daar een kamer weg, dan past het niet meer.</p>
+      <p>Om te bewijzen dat dit op hetzelfde neerkomt als ‘niet eindig’, is een klein beetje van het keuzeaxioma nodig. Dat axioma zegt dat je uit oneindig veel groepen tegelijk steeds één ding mag kiezen, ook zonder regel die zegt welk.</p>
+    </div></details>
+    <details class="diep"><summary>De andere manier van vergelijken bestaat ook</summary><div class="diep-in">
+      <p>Dat maar één op de honderd getallen een honderdtal is, blijft gewoon waar. Het heet de dichtheid:</p>
+      <div class="formule"><math display="block"><mrow><mi>d</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mtext>aantal leden van A tot en met </mtext><mi>n</mi></mrow><mi>n</mi></mfrac></mrow></math><p>Voor de even getallen is dat 1/2, voor de kwadraten 0.</p></div>
+      <p>Dichtheid hangt af van de volgorde waarin je de getallen neerlegt, paren maken niet. Zet je tussen elke twee kwadraten één ander getal, dan staan alle getallen er nog steeds, maar is de helft een kwadraat. Voor de vraag ‘hoeveel’ is een maat die door schudden verandert niet bruikbaar. Voor de vraag ‘hoe vaak kom je er een tegen’ wel.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok lila" id="diagonaal"><div class="kolom">
+  <div class="praat">
+    <h2>De lijst die nooit af is</h2>
+    <p>Tot nu toe paste alles op een lijst. Hier is een spel om te zien waar het ophoudt.</p>
+    <p>Jij maakt een lijst van zes rijen met open en dichte rondjes. Na elke rij die jij invult, zet ik één teken in mijn eigen rij. Staat mijn rij aan het eind ergens in jouw lijst, dan win jij. Wissel daarna van rol en zoek uit hoe ik het doe.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="rol" role="group" aria-label="Kies je rol"></div>
+    <div class="rooster" id="duel"></div>
+    <p id="duel-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="knoppen"><button type="button" id="duel-gok">Vul de rest willekeurig</button><button type="button" class="vol" id="duel-leg">Rij klaar</button><button type="button" id="duel-0">○ Open</button><button type="button" id="duel-1">● Dicht</button><button type="button" id="duel-weer">Nieuw spel</button></div>
+  </figure>
+
+  <div class="praat onder">
+    <h3>De schuine lijn wint altijd</h3>
+    <p>De truc is dat ik bij rij 1 alleen op plek 1 let, en daar het andere teken kies. Bij rij 2 let ik op plek 2. Zo verschilt mijn rij van elke rij in de lijst op minstens één plek.</p>
+    <p>Het spel heeft zes rijen, maar die zes doet er niet toe. Is de lijst oneindig lang, en is elke rij oneindig lang, dan werkt het nog steeds. Elke lijst, hoe slim ook gemaakt, mist er minstens één.</p>
+  </div>
+  <div class="praat onder">
+    <h3>Dat geldt voor de getallen op een lijn</h3>
+    <p>Elk punt tussen 0 en 1 is te schrijven als 0 met een rij cijfers achter de komma, en die rij hoeft niet op te houden. Stel dat iemand beweert ze allemaal op een lijst te hebben. Hieronder staan de eerste acht cijfers van de eerste acht getallen. Het paarse getal krijgt op elke schuine plek een ander cijfer.</p>
+    <p>Probeer de lijst te redden. Verander cijfers, of zet het ontbrekende getal er gewoon bij.</p>
+  </div>
+  <figure class="proef breed-proef">
+    <div class="rooster" id="getallen"></div>
+    <p id="getal-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="knoppen"><button type="button" class="vol" id="getal-bij">Zet het ontbrekende getal op de lijst</button><button type="button" id="getal-nieuw">Een heel andere lijst</button></div>
+  </figure>
+  <div class="praat onder">
+    <h3>Dit is de groep die niet in het hotel past</h3>
+    <p>Stop voor elk punt tussen 0 en 1 een reiziger in een bus. Geen enkele omroep krijgt die bus binnen, ook niet als het hotel leeg is. Er zijn te veel reizigers, terwijl er oneindig veel kamers zijn.</p>
+  </div>
+  <div class="praat onder">
+    <p>Zo is de ene oneindigheid groter dan de andere. Wat op een lijst past, heet aftelbaar: de even getallen, de breuken, alle reizigers uit alle bussen. De punten op een lijn zijn overaftelbaar.</p>
+    <p>Dat heeft een vreemd gevolg. Alle recepten om een getal uit te rekenen zijn teksten, en teksten passen op een lijst. Voor bijna elk punt op de lijn bestaat dus geen recept, en kan geen <a href="../computerscience/">computer</a> de cijfers ooit een voor een afdrukken.</p>
+  </div>
+
+  <div class="diepen">
+    <details class="diep"><summary>Het bewijs, met de haak die erin zit</summary><div class="diep-in">
+      <p>Stel dat r₁, r₂, r₃ enzovoort alle getallen tussen 0 en 1 zijn. Noem het n-de cijfer van rₙ dₙ. Maak nu een getal x met cijfers:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mn>4</mn></mtd><mtd><mtext>als </mtext><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><mn>5</mn></mtd></mtr><mtr><mtd><mn>5</mn></mtd><mtd><mtext>als </mtext><msub><mi>d</mi><mi>n</mi></msub><mo>≠</mo><mn>5</mn></mtd></mtr></mtable></mrow></mrow></math><p>Voor elke n verschilt x op plek n van rₙ. Dus staat x niet op de lijst, terwijl die volledig heette te zijn. Zo’n lijst bestaat dus niet.</p></div>
+      <p>De haak: sommige getallen hebben twee schrijfwijzen. 0,4999… en 0,5000… zijn hetzelfde getal. Andere cijfers betekent dus niet altijd een ander getal. Dat probleem doet zich alleen voor bij rijen die op nullen of negens eindigen. Door alleen vieren en vijven te gebruiken, loop je er niet in.</p>
+      <p>Waarom werkt dit niet tegen de lijst met breuken? De diagonaal van die lijst geeft ook een getal dat er niet op staat. Alleen is dat dan geen breuk, dus er mankeert niets aan de lijst.</p>
+    </div></details>
+    <details class="diep"><summary>Het eerste bewijs, zonder diagonaal</summary><div class="diep-in">
+      <p>Cantor vond zijn eerste bewijs op 7 december 1873. Het gebruikt geen cijfers. Neem een lijst en een stuk van de lijn, van a tot b. Zoek de eerste twee getallen van de lijst die erbinnen liggen, en maak daarvan een nieuw, kleiner stuk. Herhaal dat.</p>
+      <p>Houdt het op, dan is er een stuk over met hooguit één getal van de lijst erin, en dus genoeg punten die ontbreken. Gaat het eindeloos door, dan naderen de linkergrenzen een punt A en de rechtergrenzen een punt B. Elk punt van A tot en met B ligt binnen alle stukken. Elk getal van de lijst valt er vroeg of laat buiten. Dus staat A niet op de lijst.</p>
+      <p>Dit bewijs werkt ook bij punten die je niet met cijfers beschrijft. Wat je echt nodig hebt, is dat de lijn geen gaten heeft. De diagonaal kwam in 1891. Cantor deed het toen niet met cijfers, maar met rijen van twee tekens, m en w (<a href="https://math.stonybrook.edu/~tony/archive/336f06/cantor/cantor.html">vertaling</a>). Het spel hierboven lijkt daar dus meer op dan de lijst met getallen.</p>
+    </div></details>
+    <details class="diep"><summary>Dezelfde lijn in de informatica</summary><div class="diep-in">
+      <p>Alan Turing gebruikte de diagonaal in 1936. Alle programma’s die een eindeloze rij cijfers afdrukken, passen op een lijst. Bouw een programma dat van het n-de programma het n-de cijfer neemt en er een ander van maakt. Dat zou zelf ook op de lijst moeten staan, en op zijn eigen plek van zichzelf moeten verschillen.</p>
+      <p>Omdat het bouwen hier echt een programma oplevert, moet de fout ergens anders zitten: je kunt van een programma niet altijd vooraf weten of het wel door blijft drukken. Zo volgt uit een spelletje met rijen dat er vragen zijn die geen computer in het algemeen kan beantwoorden. Een leesbare uitwerking staat bij de <a href="https://mathvoices.ams.org/featurecolumn/?p=625">American Mathematical Society</a>.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok koper" id="lijn"><div class="kolom">
+  <div class="praat">
+    <h2>Een lange lijn heeft niet meer punten dan een korte</h2>
+    <p>Als een lijn meer punten heeft dan er telgetallen zijn, heeft een langere lijn er dan nog meer? Nee. Leg de korte boven de lange en trek stralen vanuit één punt. Elke straal legt een paar.</p>
+    <p>Eén centimeter heeft dus evenveel punten als de afstand naar de zon.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-lijn" role="img" aria-label="Een korte lijn boven een lange lijn, met stralen vanuit één punt die elk punt van de korte lijn met een punt van de lange verbinden."></svg>
+    <label for="punt">Verschuif de straal</label>
+    <input type="range" id="punt" min="0" max="1000" value="270">
+  </figure>
+
+  <div class="praat onder">
+    <h3>Zelfs een vierkant wint niet</h3>
+    <p>Dan een vlak, dat moet toch meer zijn. Een punt in een vierkant heeft twee getallen nodig: hoever opzij en hoever omhoog. Vlecht de cijfers van die twee om en om, en je houdt één getal over. Dat is een plek op een lijn. Uit dat ene getal haal je de twee ook weer terug.</p>
+    <p>Sleep door het vierkant en kijk waar je op de lijn uitkomt. Een klein stapje kan op de lijn een sprong zijn: de paring klopt, maar buren blijven geen buren.</p>
+    <p class="citaat">‘Je le vois, mais je ne le crois pas.’</p>
+    <p>Ik zie het, maar ik geloof het niet. Dat schreef Cantor in 1877 aan Dedekind over dit resultaat. Wat hij bedoelde, staat bij <a href="#verhalen">de verhalen</a>.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-vlak" role="img" aria-label="Een vierkant met een punt erin en daaronder een lijn met het bijbehorende punt."></svg>
+    <div class="weef" id="weef"></div>
+    <div class="twee">
+      <div><label for="vx">Opzij</label><input type="range" id="vx" min="0" max="9999"></div>
+      <div><label for="vy">Omhoog</label><input type="range" id="vy" min="0" max="9999"></div>
+    </div>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>De haken en ogen van het vlechten</summary><div class="diep-in">
+      <p>Ook hier zitten de dubbele schrijfwijzen in de weg. Schrijf je elk getal zonder eindeloze negens, dan levert elk punt van het vierkant één punt op de lijn, en nooit twee keer hetzelfde. Maar niet elk punt van de lijn komt aan de beurt: 0,1909090… zou uit 0,1000… en 0,999… moeten komen, en dat laatste is verboden.</p>
+      <p>Dat geeft niet. Het vierkant past in de lijn, en de lijn past duidelijk in het vierkant. Volgens de stelling van Cantor en Bernstein bestaat er dan een paring die precies uitkomt. Dedekind wees Cantor op dit probleem, en Cantor kwam met een ander bewijs.</p>
+    </div></details>
+    <details class="diep"><summary>Waarom een vlak dan toch iets anders is dan een lijn</summary><div class="diep-in">
+      <p>De paring springt. Dedekind vermoedde meteen dat dat niet anders kan. L.E.J. Brouwer bewees het in 1911: een paring tussen lijn en vlak die naar beide kanten geen sprongen maakt, bestaat niet. Het aantal dimensies zit dus niet in hoeveel punten er zijn, maar in hoe ze aan elkaar zitten.</p>
+      <p>Laat je de eis los dat elk punt maar één keer bezocht wordt, dan kan het wel zonder sprongen. Giuseppe Peano gaf in 1890 een kromme die een heel vierkant vult.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok wit" id="trap"><div class="kolom">
+  <div class="praat">
+    <h2>Er is geen grootste</h2>
+    <p>De punten op een lijn zijn met meer dan de kamers van het hotel. Is dat dan het maximum? Laat de gasten clubs oprichten. Een club is een groepje gasten: iedereen, niemand, alleen gast 3, alle even gasten.</p>
+    <p>Elke gast mag één club een naam geven, de eigen club. Hieronder doen vijf gasten dat. Tik om te bepalen wie erin zit, en probeer alle clubs te vernoemen.</p>
+  </div>
+  <figure class="proef">
+    <div class="rooster" id="clubs"></div>
+    <p id="club-tekst" class="uitkomst" aria-live="polite"></p>
+    <label for="leden">Aantal gasten <output id="o-leden" for="leden"></output></label>
+    <input type="range" id="leden" min="1" max="40" value="5">
+    <p id="leden-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="praat onder">
+    <h3>Eén club blijft altijd over</h3>
+    <p>Neem de club van alle gasten die niet in hun eigen club zitten. Stel dat gast 4 die club had vernoemd. Zit gast 4 er dan in? Zo ja, dan hoort gast 4 er niet in. Zo nee, dan juist wel. Dus heeft niemand deze club vernoemd.</p>
+  </div>
+  <div class="praat onder">
+    <p>Bij vijf gasten is dat geen nieuws, want er zijn veel meer clubs dan gasten. Maar de redenering gebruikt nergens dat het er vijf zijn. Ook met oneindig veel gasten zijn er altijd meer clubs dan gasten.</p>
+    <p>En dan kun je van clubs weer clubs van clubs maken. Dat zijn er nog meer. Boven elke oneindigheid ligt een grotere, en die trap houdt nooit op.</p>
+  </div>
+
+  <div class="diepen">
+    <details class="diep"><summary>De stelling van Cantor in drie regels</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>D</mi><mo>=</mo><mo>{</mo><mi>x</mi><mo>∈</mo><mi>A</mi><mo>:</mo><mi>x</mi><mo>∉</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>}</mo></mrow></math><p>A is een willekeurige verzameling, en f geeft elk lid x een deelverzameling f(x) van A. D is de verzameling van alle x die niet in hun eigen f(x) zitten.</p></div>
+      <p>Stel dat D = f(d) voor een zekere d. Dan zit d in D precies als d niet in f(d) = D zit. Dat kan niet. Dus slaat elke f minstens één deelverzameling over, en is de verzameling van alle deelverzamelingen strikt groter dan A.</p>
+      <p>De clubs van het hotel zijn rijen van ja en nee, dus de rijen uit het spel. Lees zo’n rij als een getal in het tweetallig stelsel, en je hebt een punt tussen 0 en 1. Er zijn daarom precies evenveel clubs als punten op een lijn:</p>
+      <div class="formule"><math display="block"><mrow><mo stretchy="false" form="prefix">|</mo><mi>ℝ</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><msup><mn>2</mn><msub><mi>ℵ</mi><mn>0</mn></msub></msup><mo>&gt;</mo><msub><mi>ℵ</mi><mn>0</mn></msub></mrow></math><p>Rijen met alleen nullen of enen aan het eind geven dubbele schrijfwijzen, maar dat zijn er maar aftelbaar veel. Die maken geen verschil.</p></div>
+    </div></details>
+    <details class="diep"><summary>Waarom de verzameling van alles niet bestaat</summary><div class="diep-in">
+      <p>Stel dat er een verzameling is waar alles in zit. Dan zitten al haar deelverzamelingen er ook in, en kan er geen grotere zijn. Maar er is altijd een grotere. Cantor zag dit zelf in de jaren 1890.</p>
+      <p>Bertrand Russell kortte het in 1901 in tot één vraag: zit de verzameling van alle verzamelingen die zichzelf niet bevatten in zichzelf? Dat is de club die overblijft, met alles als gast. De uitweg was om niet elke omschrijving een verzameling te laten zijn. De regels die daarvoor werden opgesteld, vanaf Ernst Zermelo in 1908, zijn nog steeds de gebruikelijke basis van de wiskunde.</p>
+    </div></details>
+    <details class="diep"><summary>Zit er iets tussen het hotel en de lijn?</summary><div class="diep-in">
+      <p>Cantor dacht van niet. Dat vermoeden, uit 1878, heet de continuümhypothese. Hilbert zette het in 1900 bovenaan zijn lijst met open problemen.</p>
+      <p>Het antwoord kwam in twee helften. Kurt Gödel liet rond 1940 zien dat je het met de gangbare regels niet kunt weerleggen. Paul Cohen liet in 1963 zien dat je het er ook niet mee kunt bewijzen. De regels laten beide toe.</p>
+      <p>Sommigen vinden de vraag daarmee afgedaan, anderen zoeken extra regels die haar beslissen. David Asperó en Ralf Schindler bewezen in 2021 dat twee zulke regels, die los van elkaar bedacht waren, bij elkaar horen. Volgens die regels zit er precies één maat tussen. W. Hugh Woodin, die een van de twee bedacht, denkt inmiddels juist dat er niets tussen zit (<a href="https://www.quantamagazine.org/how-many-numbers-exist-infinity-proof-moves-math-closer-to-an-answer-20210715/">Quanta, 2021</a>).</p>
+    </div></details>
+    <details class="diep"><summary>Tellen voorbij oneindig</summary><div class="diep-in">
+      <p>Er is nog een tweede soort oneindige getallen: niet voor hoeveel, maar voor welke plek. Na 1, 2, 3 en alle andere komt ω, daarna ω + 1. Bij plekken maakt de volgorde uit:</p>
+      <div class="formule"><math display="block"><mrow><mn>1</mn><mo>+</mo><mi>ω</mi><mo>=</mo><mi>ω</mi><mspace width="1.4em"/><mtext>maar</mtext><mspace width="1.4em"/><mi>ω</mi><mo>+</mo><mn>1</mn><mo>&gt;</mo><mi>ω</mi></mrow></math><p>Zet één gast vóór een eindeloze rij, en je houdt een gewone eindeloze rij over. Zet er één achter, en er staat iemand die een laatste is, met oneindig veel voor zich. Dat is een andere soort rij, met evenveel mensen erin.</p></div>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok roze" id="verhalen"><div class="kolom">
+  <div class="praat">
+    <h2>Wat er over Cantor verteld wordt</h2>
+    <p>Georg Cantor werd in 1845 geboren in Sint-Petersburg en werkte vanaf 1869 in Halle. Zijn leven leent zich voor mooie verhalen, en die worden dan ook volop doorverteld. Schat in wat ervan klopt.</p>
+    <figure class="foto smal"><img src="foto/cantor.jpg" width="640" height="865" alt="Portretfoto van een kalende man met een witte baard en een donker pak." loading="lazy"><figcaption>Georg Cantor, rond 1910. Foto: <a href="https://commons.wikimedia.org/wiki/File:Georg_Cantor_(Portr%C3%A4t).jpg">maker onbekend</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <div class="praat"><p>Eén naam ontbreekt vaak in die verhalen: Richard Dedekind uit Braunschweig, met wie Cantor vanaf de jaren 1870 brieven wisselde. Hij komt hieronder een paar keer terug.</p><figure class="foto smal"><img src="foto/dedekind.jpg" width="500" height="667" alt="Portretfoto van een oude man met wit haar, een ronde bril en een korte witte baard." loading="lazy"><figcaption>Richard Dedekind, na 1900. Foto: <a href="https://commons.wikimedia.org/wiki/File:Richard_Dedekind_1900s.jpg">maker onbekend</a>, publiek domein, verkleind.</figcaption></figure></div>
+  <div class="verhalen">
+    <article class="verhaal" data-juist="nee"><h3>‘Hij werd gek van de oneindigheid’</h3><div class="knoppen"><button type="button" data-a="ja">Klopt</button><button type="button" data-a="half">Deels</button><button type="button" data-a="nee">Klopt niet</button></div><div class="uitleg" hidden><p class="oordeel">Klopt niet, voor zover we weten.</p><p>Hij had vanaf 1884 zware depressies en werd vaak opgenomen. Oudere biografieën gaven de schuld aan zijn werk en aan de tegenstand. Historici denken nu dat het andersom ligt: de ziekte had een eigen verloop en maakte zijn zorgen groter (<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/">MacTutor</a>). Vaak wordt een bipolaire stoornis genoemd, maar een diagnose achteraf blijft een gok.</p></div></article>
+    <article class="verhaal" data-juist="nee"><h3>‘Ik zie het, maar ik geloof het niet’: hij kon zijn ontdekking niet geloven</h3><div class="knoppen"><button type="button" data-a="ja">Klopt</button><button type="button" data-a="half">Deels</button><button type="button" data-a="nee">Klopt niet</button></div><div class="uitleg" hidden><p class="oordeel">De zin is echt, de uitleg niet.</p><p>Hij staat in een brief van 29 juni 1877. Dedekind had net een fout gevonden in Cantors eerste bewijs, en over het tweede had hij nog niets gezegd. Cantor was wel overtuigd van het resultaat. Hij twijfelde aan zijn bewijs en wilde een oordeel (<a href="https://www.nku.edu/~longa/classes/mat115/days/resources/Infinity/AMM-March11_Cantor.pdf">Fernando Gouvêa, 2011</a>).</p></div></article>
+    <article class="verhaal" data-juist="nee"><h3>‘Hij deed het in zijn eentje’</h3><div class="knoppen"><button type="button" data-a="ja">Klopt</button><button type="button" data-a="half">Deels</button><button type="button" data-a="nee">Klopt niet</button></div><div class="uitleg" hidden><p class="oordeel">Klopt niet.</p><p>Het artikel uit 1874 heeft twee bewijzen. Het eerste, over de algebraïsche getallen, kwam van Dedekind. Het tweede, dat de lijn niet op een lijst past, was van Cantor zelf, in een versie die Dedekind had vereenvoudigd. In het artikel wordt Dedekind daar niet voor genoemd. Die schreef voor zichzelf op dat zijn woorden er bijna letterlijk in stonden.</p><p>Zijn brief van 30 november 1873 gold als verloren, tot Demian Goos hem in maart 2025 in Halle te zien kreeg. Of je dit plagiaat moet noemen, is onder historici omstreden (<a href="https://www.quantamagazine.org/the-man-who-stole-infinity-20260225/">Quanta, 2026</a>).</p></div></article>
+    <article class="verhaal" data-juist="nee"><h3>‘Poincaré noemde zijn leer een ziekte’</h3><div class="knoppen"><button type="button" data-a="ja">Klopt</button><button type="button" data-a="half">Deels</button><button type="button" data-a="nee">Klopt niet</button></div><div class="uitleg" hidden><p class="oordeel">Klopt niet.</p><p>De bekende zin luidt dat latere generaties de verzamelingenleer zullen zien als een ziekte waarvan ze genezen zijn. Henri Poincaré was kritisch, maar deze zin staat niet in de lezing waaraan hij wordt toegeschreven. Een ander vatte hem zo samen, jaren na zijn dood (uitgezocht door Jeremy Gray in 1991, <a href="https://en.wikiquote.org/wiki/Henri_Poincare">samenvatting</a>).</p></div></article>
+    <article class="verhaal" data-juist="half"><h3>‘Kronecker maakte hem het leven zuur’</h3><div class="knoppen"><button type="button" data-a="ja">Klopt</button><button type="button" data-a="half">Deels</button><button type="button" data-a="nee">Klopt niet</button></div><div class="uitleg" hidden><p class="oordeel">Deels.</p><p>Leopold Kronecker, een machtig man in Berlijn, wees oneindige verzamelingen af, en Cantor had daar last van. Maar de beroemde uitspraak dat Cantor ‘de jeugd bedierf’ kennen we uit een artikel van Arthur Schoenflies uit 1927. Die schreef dat Kroneckers houding die indruk moest wekken. In 1884 zocht Cantor toenadering, en in 1891 nodigde hij Kronecker uit om te spreken bij de nieuwe Duitse wiskundevereniging.</p></div></article>
+    <article class="verhaal" data-juist="ja"><h3>‘Hij stierf in een inrichting, terwijl hij naar huis wilde’</h3><div class="knoppen"><button type="button" data-a="ja">Klopt</button><button type="button" data-a="half">Deels</button><button type="button" data-a="nee">Klopt niet</button></div><div class="uitleg" hidden><p class="oordeel">Klopt.</p><p>In juni 1917 werd hij voor de laatste keer opgenomen, midden in een oorlog waarin eten schaars was. Hij schreef zijn vrouw keer op keer of hij naar huis mocht. Op 6 januari 1918 stierf hij in Halle aan een hartaanval.</p></div></article>
+    <p id="verhaal-tekst" aria-live="polite">Zes verhalen. Kies bij elk wat je denkt.</p>
+  </div>
+</div></section>
+
+<section class="blok lobby" id="echt"><div class="kolom">
+  <div class="praat">
+    <h2>Bestaat het hotel ergens?</h2>
+    <p>Loop een meter in stappen: eerst de helft, dan de helft van wat over is, dan weer de helft. Dat zijn oneindig veel stappen, en samen zijn ze precies een meter lang. Oneindig veel hoeft dus niet oneindig groot te zijn.</p>
+    <p>Alleen kun je dit in de echte wereld niet blijven doen. Kijk hoeveel stappen je haalt.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-half" role="img" aria-label="Een balk van een meter, gevuld met steeds kleinere stappen."></svg>
+    <label for="stap">Aantal stappen <output id="o-stap" for="stap"></output></label>
+    <input type="range" id="stap" min="1" max="120" value="4">
+    <p id="half-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <figure class="foto breed-foto"><img src="foto/spiegel.jpg" width="960" height="731" alt="Een betegelde muur met een spiegel. Daarin herhaalt de ruimte zich in steeds kleinere rechthoeken tot het donker wordt." loading="lazy"><figcaption>Twee spiegels tegenover elkaar lijken een gang zonder einde te maken. Bij elke weerkaatsing gaat er wat licht verloren, dus na een tijd is het donker. Foto: <a href="https://commons.wikimedia.org/wiki/File:Infinity_Mirror_Effect.jpg">Elsamuko</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind.</figcaption></figure>
+  <div class="praat onder">
+    <h3>Klein houdt het na 116 halveringen op</h3>
+    <p>Dan ben je onder de plancklengte. Of de ruimte daar nog deelbaar is, weet niemand. Dat de lijn uit deze pagina oneindig fijn is, is een eigenschap van de wiskunde. Van de ruimte om je heen is het een aanname die tot nu toe goed werkt.</p>
+  </div>
+  <div class="praat onder">
+    <h3>Groot kan wel oneindig zijn</h3>
+    <p>Metingen aan het oudste licht laten een heelal zien dat binnen de meetfout vlak is. De eenvoudigste vlakke ruimte houdt nooit op. Maar een vlak heelal kan ook in zichzelf teruglopen, en wij zien alleen het deel waarvan het licht ons bereikt heeft. Hoe dat zit, staat bij <a href="../oerknal/">de oerknal</a>.</p>
+    <p>In de natuurkunde is een oneindige uitkomst meestal een teken dat een theorie buiten haar gebied komt, zoals in het midden van een <a href="../zwarte-gaten/">zwart gat</a>.</p>
+  </div>
+  <div class="diepen">
+    <details class="diep"><summary>Waarom oneindig veel stappen samen één kunnen zijn</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mn>1</mn><msup><mn>2</mn><mi>k</mi></msup></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><msup><mn>2</mn><mi>n</mi></msup></mfrac></mrow></math><p>Na n stappen ontbreekt er nog 1/2ⁿ. Hoe klein je de toegestane afwijking ook kiest, vanaf een zeker aantal stappen blijf je eronder. Dat is wat ‘de oneindige som is 1’ betekent.</p></div>
+      <p>Op dezelfde manier is 0,999… gelijk aan 1. Het getal is geen proces dat bijna aankomt. Het is de waarde waar de rij 0,9, 0,99, 0,999 naartoe gaat, en die waarde is 1.</p>
+      <p>Kleiner wordende stappen zijn niet genoeg. De som 1 + 1/2 + 1/3 + 1/4 groeit voorbij elke grens, al duurt het lang: pas na 12.367 termen is ze groter dan 10.</p>
+    </div></details>
+    <details class="diep"><summary>Hoe vlak is het heelal?</summary><div class="diep-in">
+      <p>De Planck-satelliet kwam, samen met metingen aan sterrenstelsels, uit op een kromming Ω<sub>K</sub> van 0,001 ± 0,002 (<a href="https://arxiv.org/abs/1807.06209">Planck, 2018</a>). Nul is vlak. Geen enkele meting kan ooit laten zien dat het precies nul is, want er blijft altijd een foutmarge.</p>
+      <p>Een eindig heelal zonder rand zou je kunnen herkennen aan kopieën van hetzelfde patroon op verschillende plekken in het oudste licht. Die zijn gezocht en niet gevonden. De Compact-samenwerking zoekt verder, naar minder opvallende sporen (<a href="https://www.quantamagazine.org/cosmologists-try-a-new-way-to-measure-the-shape-of-the-universe-20250127/">Quanta, 2025</a>).</p>
+    </div></details>
+    <details class="diep"><summary>Is het hotel een bewijs dat oneindig niet bestaat?</summary><div class="diep-in">
+      <p>Sommige filosofen gebruiken het zo. Een hotel dat vol is en toch plaats heeft, vinden zij absurd, dus kan er in werkelijkheid niets oneindigs zijn. William Lane Craig bouwde er vanaf 1979 een argument op dat het verleden een begin moet hebben gehad.</p>
+      <p>Daar staat tegenover dat het hotel niets tegenstrijdigs doet. Het botst alleen met een gewoonte uit de eindige wereld, namelijk dat een deel altijd kleiner is dan het geheel. Vreemd is iets anders dan onmogelijk.</p>
+      <p>Hilbert zelf zat ertussenin. In 1925 zei hij dat het oneindige nergens in de werkelijkheid te vinden is, en in dezelfde lezing dat niemand ons zal verdrijven uit het paradijs dat Cantor voor ons geschapen heeft (<a href="https://math.dartmouth.edu/~matc/Readers/HowManyAngels/Philosophy/Philosophy.html">Engelse vertaling</a>).</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok open" id="open"><div class="kolom">
+  <h2>Wat je nu kunt tellen</h2>
+  <p class="slot">Vol betekent bij oneindig iets anders dan je gewend bent, omdat een deel even groot kan zijn als het geheel. Met een goede lijst krijg je de gasten, de bussen en alle breuken binnen. De punten van één klein streepje krijg je er niet in, en dat ligt niet aan de portier. En boven elke oneindigheid ligt een grotere.</p>
+  <h3>Wat open is</h3>
+  <ul class="weten">
+    <li><b>Of er iets tussen het hotel en de lijn zit.</b> De gewone regels van de wiskunde laten beide antwoorden toe. Of er een betere regel is die kiest, daarover zijn wiskundigen het oneens.</li>
+    <li><b>Of het heelal ophoudt.</b> Alle metingen passen bij een oneindig heelal, en ook bij een eindig heelal dat groter is dan wat wij kunnen zien.</li>
+    <li><b>Of ruimte eindeloos deelbaar is.</b> Daarvoor is een theorie nodig die zwaartekracht en kwantummechanica verenigt.</li>
+    <li><b>Of oneindige verzamelingen bestaan of bedacht zijn.</b> Een kleine groep wiskundigen werkt liever zonder. De meesten gebruiken ze elke dag, zonder het over die vraag eens te zijn.</li>
+  </ul>
+  <div class="diepen">
+    <details class="diep"><summary>Waar het teken ∞ vandaan komt</summary><div class="diep-in">
+      <p>De Engelsman John Wallis gebruikte het als eerste voor oneindig, in 1655. Waarom hij deze vorm koos, legde hij niet uit. Er wordt gegokt op een Romeins teken voor duizend, of op de Griekse letter omega (<a href="https://en.wikipedia.org/wiki/Infinity_symbol">overzicht</a>). Voor de maten van Cantor is het teken niet geschikt, omdat het geen onderscheid maakt tussen de ene oneindigheid en de andere. Die koos daarvoor de Hebreeuwse letter alef.</p>
+    </div></details>
+    <details class="diep"><summary>Literatuur: waar je verder leest</summary><div class="diep-in"><ol class="literatuur">
+      <li>H. Kragh, <a href="https://arxiv.org/abs/1403.0059">The True (?) Story of Hilbert’s Infinite Hotel</a> (2014). Kort en goed te volgen.</li>
+      <li>F.Q. Gouvêa, <a href="https://www.nku.edu/~longa/classes/mat115/days/resources/Infinity/AMM-March11_Cantor.pdf">Was Cantor Surprised?</a> (2011). De brieven over lijn en vlak, zin voor zin gelezen.</li>
+      <li>J.W. Dauben, Georg Cantor: His Mathematics and Philosophy of the Infinite (1979). De standaardbiografie.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Cantor%27s_first_set_theory_article">Cantor’s first set theory article</a>. Uitgebreid overzicht van het artikel uit 1874 en de rol van Dedekind, met alle vindplaatsen.</li>
+      <li>P. Koellner, <a href="https://plato.stanford.edu/entries/continuum-hypothesis/">The Continuum Hypothesis</a>, Stanford Encyclopedia of Philosophy. Stevig, voor wie de verdieping uit heeft.</li>
+    </ol></div></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. Bronnen staan bij de tekst. De levensloop van Cantor komt van <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/">MacTutor</a>, het verhaal van de brieven van <a href="https://www.quantamagazine.org/the-man-who-stole-infinity-20260225/">Quanta</a> en <a href="https://www.spektrum.de/news/georg-cantor-dedekind-die-unendlichkeit-und-das-plagiat/2312591">Spektrum</a>. Wat je op deze pagina invult, blijft in je browser en verdwijnt als je de pagina sluit.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="hotel.js?v=1"></script>
+<script src="lijst.js?v=1"></script>
+<script src="duel.js?v=1"></script>
+<script src="groter.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
