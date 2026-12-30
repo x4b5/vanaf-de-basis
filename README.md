@@ -25,6 +25,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
 - Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur; deel 2, `notenleer/harmonie/`, gaat van septiemakkoorden tot negatieve harmonie, staat in deze repo in `notenleer/`
 - Synthesizers: je bouwt een klank uit oscillator, filter en verloop, hoort de hele geschiedenis in ruim zeventig instrumenten, leert de Engelse termen en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
+- Geschiedenis van elektronische muziek: je hoort 97 stijlen van 1913 tot nu, met een stamboom, en knipt zelf band, mixt dub, hakt een break en bouwt een drop, staat in deze repo in `elektronische-muziek/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -161,6 +162,11 @@ In `synthesizers/` zit geen enkel geluidsbestand. `motor.js` rekent al het gelui
 stemmen, de baslijnmachine en de twee filters, waarvan de formules ook in de verdieping staan. Verandert `motor.js`, verhoog dan `?v=` in `index.html` én in `speler.js`. `speler.js` houdt één klank bij voor de hele pagina (`S.patch`) en bedient het klavier onderaan;
 elke schuif met `data-p` verandert die klank. `toetsen.js` heeft de zes klavieren en het paneel, `golven.js` de oscillator, `filter.js` ook het verloop, de LFO en het nabouwen, `tijd.js` de geschiedenis: een overzicht en negen tijdvakken. De teksten, klanken en loopjes per instrument staan in `tijdperken.js`, de tekeningen in `tijdplaten.js` en de foto's in `fotos.js`. Een instrument erbij is één regel in `tijdperken.js`. `woorden.js` is de lijst met Nederlandse en Engelse termen,
 `acid.js` de TB-303 en `diep.js` de verdieping. Snel verouderen de gratis programma's, de prijs van de TD-3 en het laatste tijdvak van de geschiedenis. De foto's in `synthesizers/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `elektronische-muziek/` staan alle stijlen als gegevens in `stijlen.js`: jaar, plek, familie, ouders, tempo, lagen, tekst en platen om op te zoeken. Een stijl erbij is één `S(...)`-regel, plus zijn id in een `data-h` in `index.html`; de platenbak,
+de stamboom en de lijn bovenaan volgen vanzelf. De eerste ouder is de hoofdlijn. `klank.js` rekent een laag uit zonder browser, dus ook in Node, en beschrijft bovenin hoe je een loopje noteert. `werker.js` doet dat buiten de pagina om en `speler.js` speelt het af, met een kraan per laag.
+`teken.js` tekent de ronde hoezen uit het ritme. `pagina.js` bouwt de platenbakken, de stamboom en de balk onderaan, `proef-band.js` en `proef-beat.js` hebben de elf proefjes. Verandert `klank.js`, verhoog dan `?v=` in `index.html` én in `werker.js`, en dat van `werker.js` in `speler.js`.
+Snel verouderen de hoofdstukken `#wereld` en `#nu`, de cijfers over AI-muziek en de lopende rechtszaken. De loopjes zijn voor de pagina bedacht, geen bestaande nummers. De foto's in `elektronische-muziek/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
 testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.
