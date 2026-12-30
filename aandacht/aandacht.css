@@ -1,0 +1,70 @@
+/* Aandacht. Tekenstijl: potlood en markeerstift. Alles is bleek; groen is waar aandacht op ligt, roze is wat haar wegtrekt.
+   De vier kleuren en de letter horen in ../stijl/helder.css; staan ze daar, dan mag de volgende regel weg. */
+[data-onderwerp=aandacht] { --kleur: #84f86a; --ti: #1f1446; --fel: #ffc4e6; --al: #a3126a; --titel: "Calistoga", "Cooper Black", Georgia, serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.005em; }
+.kop { padding-bottom: 48px; }
+.kopblad { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 56px; align-items: center; margin-top: 24px; }
+.kop h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.02; } .kop .lede { margin-top: 20px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 32px; } .leeswijzer p { max-width: 44rem; }
+
+main > section { display: block; margin-top: 104px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 44rem; margin-top: 18px; }
+main > section > h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; max-width: 22ch; margin: 0; }
+main > section > h2 + * { margin-top: 22px; }
+main > section > h3 { margin-top: 56px; font-size: 1.65rem; line-height: 1.2; }
+main > section > .proef, main > section > .diep, main > section > .naast, main > section > .uitslag { max-width: none; }
+svg text { fill: var(--ti); font-family: var(--tekst); } main p a, main li a { color: var(--al); text-decoration-color: currentColor; }
+
+button { border: 2px solid var(--inkt); border-radius: 8px; }
+button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+button:disabled { opacity: .42; cursor: default; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* een proef ligt altijd op een licht vlak, ook op een donker scherm */
+.proef { --inkt: var(--ti); --zacht: #5a5570; --papier: #fff; --papier-diep: #f1eff8; --lijn: #d3cfe0; --accent: var(--al); color: var(--ti); background: #f8f7fc; border-radius: 6px; padding: clamp(18px, 2.6vw, 34px); box-shadow: inset 0 0 0 2px #dedaea; }
+main > section > .proef { margin-top: 32px; } main > section > .proef + p, main > section > .proef + h3, main > section > .naast + p { margin-top: 32px; }
+.proef > * + * { margin-top: 16px; } .proef > p { max-width: 46rem; }
+.proef button { background: #fff; } .proef button:hover { background: #e6ffe0; } .proef button[aria-pressed=true] { background: var(--fel); }
+.proef button.doe { background: var(--ti); color: #fff; border-color: var(--ti); } .proef button.doe:hover { background: #3d2d78; }
+.uitkomst { font-weight: 600; min-height: 3.1em; }
+output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+input[type=range] { background: linear-gradient(#d3cfe0, #d3cfe0) center / 100% 6px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; border: 3px solid #1f1446; background: #84f86a; box-shadow: none; }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid #1f1446; background: #84f86a; box-shadow: none; }
+.naast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 44px; align-items: start; } .naast > div > * + * { margin-top: 14px; } .naast.breedlinks { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+main > section > .naast { margin-top: 32px; }
+
+/* hoe zeker is het? woord en vorm zeggen het, niet alleen de kleur */
+.soort { display: inline-block; padding: 1px 9px; border: 2px solid var(--ti); border-radius: 4px; background: #fff; color: var(--ti); font: 600 .875rem/1.5 var(--tekst); white-space: nowrap; }
+.soort.gemeten { background: var(--ti); color: #fff; } .soort.omstreden { background: linear-gradient(90deg, #84f86a 50%, #fff 50%); } .soort.open { border-style: dashed; }
+.uitleg-soort { display: grid; gap: 8px; } .uitleg-soort .soort { min-width: 7.2em; text-align: center; margin-right: 8px; }
+
+/* de markeerstift: groen is waar aandacht op ligt */
+mark { background: linear-gradient(100deg, transparent 0 1%, #84f86a 2% 98%, transparent 99%); color: var(--ti); padding: 1px 4px; }
+#tel-doek { display: block; width: 100%; aspect-ratio: 100 / 74; border-radius: 6px; background: #8f8c9e; }
+#p-zoek { background: #fff; border-radius: 6px; touch-action: manipulation; } #p-pijl { background: #fff; border-radius: 6px; }
+.groot { width: 100%; min-height: 60px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#feest-tekst { font-size: 1.25rem; line-height: 1.95; max-width: 46rem; background: #fff; padding: 18px 20px; border-radius: 6px; } #feest-tekst span { color: #6d6885; } #feest-uit { display: grid; gap: 14px; justify-items: start; }
+#wissel-kaart { display: grid; align-content: center; justify-items: center; height: 200px; border: 3px solid var(--ti); border-radius: 6px; background: #fff; font: 600 4.6rem/1.1 var(--tekst); } #wissel-kaart small { font: 600 1.0625rem/1.4 var(--tekst); } #wissel-kaart.even { background: #cfe0ff; } #wissel-kaart.maat { background: #ffe0c2; } #wissel-kaart.mis { outline: 6px solid #c2187a; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .twee button { min-height: 60px; }
+#dwaal-scherm { display: grid; place-items: center; height: 180px; border-radius: 6px; background: #fff; border: 2px solid var(--ti); font: 600 4rem/1 var(--tekst); }
+#spoor { list-style: none; padding: 0; display: grid; gap: 0; max-width: 46rem; } #spoor li { display: grid; gap: 4px; padding: 12px 16px 14px; border-left: 6px solid #d3cfe0; } #spoor li.nu { border-left-color: #84f86a; background: #fff; }
+.zij, .jij { padding: 12px 16px; border-radius: 6px; max-width: 34rem; } .zij { background: #dbe6ff; } .jij { background: #ffe3cb; margin-left: auto !important; } .antw { display: grid; gap: 8px; } .antw button { text-align: left; } #gesprek-vak { display: grid; gap: 12px; min-height: 300px; align-content: start; }
+#p-klok { max-width: 300px; margin-inline: auto; } #p-kijk { background: #fff; border-radius: 6px; }
+blockquote { margin: 0; padding: 4px 0 4px 20px; border-left: 8px solid var(--kleur); font-size: 1.3125rem; line-height: 1.45; }
+.helpt { display: grid; } .helpt > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4px 28px; padding: 16px 0; border-top: 2px solid var(--lijn); }
+main > section > .helpt { max-width: 60rem; }
+.foto img { border-radius: 4px; }
+main ul.uitslag { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 32px; } .uitslag li { display: grid; gap: 4px; padding: 14px 0; border-top: 2px solid var(--lijn); } .uitslag a { color: inherit; } .uitslag b { font-weight: 600; } .uitslag .leeg { color: var(--zacht); }
+
+details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--lijn); border-radius: 6px; background: var(--papier); } main > section > :not(details) + details.diep { margin-top: 32px !important; }
+.diep > summary { padding: 14px 18px; font-weight: 600; } .diep-in { padding: 0 18px 20px; } .diep-in > * { max-width: 44rem; } .diep-in > * + *, .diep-in p { margin-top: 12px; } .diep-in > .proef { max-width: none; margin-top: 20px; }
+.formule { overflow-x: auto; padding: 8px 0; } math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.25rem; } .literatuur { padding-left: 1.3em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) main > section > p a, :root:not([data-theme=light]) main > section > ul a, :root:not([data-theme=light]) .diep-in > p a, :root:not([data-theme=light]) .literatuur a { color: var(--kleur); } }
+@media (max-width: 860px) { .kopblad, .naast, .naast.breedlinks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  main > section { margin-top: 76px; } main > section > .proef { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 24px var(--rand); }
+  .diep-in > .proef { margin-inline: -18px; padding: 20px 18px; }
+  .helpt > div { grid-template-columns: minmax(0, 1fr); }
+}
