@@ -6,10 +6,10 @@
   const net = $('p-net'), maat = () => { const b = net.clientWidth || 320, w = b < 560 ? 62 : Math.min(96, b / 8.4), h = w * 0.86; return { b, w, h, H: h * 4 + 56 }; };
   const P = (q, r, m) => [m.b / 2 + (q + r / 2 - 0.5) * m.w, m.H / 2 - (r - 0.5) * m.h];
   // blijf in beeld: hetzelfde akkoord keert terug na vier kwinten en één terts omlaag, of na drie tertsen
-  const midden = (d, m) => { const [x, y] = P(d.q + (d.mineur ? 2 / 3 : 1 / 3), d.r + (d.mineur ? 2 / 3 : 1 / 3), m); return Math.hypot(x - m.b / 2, (y - m.H / 2) * 4); };
-  const dichtbij = (d, m) => { let best = d; for (let i = -6; i <= 6; i++) for (let j = -4; j <= 4; j++) { const e = { ...d, q: d.q + 4 * i, r: d.r - i + 3 * j }; if (midden(e, m) < midden(best, m) - 1) best = e; } return best; };
+  const midden = (d, m) => { const [x, y] = P(d.q + (d.mineur ? 2 / 3 : 1 / 3), d.r + (d.mineur ? 2 / 3 : 1 / 3), m); return Math.max(Math.abs(x - m.b / 2) / (m.b / 2 - m.w * 0.55), Math.abs(y - m.H / 2) / (m.H / 2 - m.h * 0.7)); };
+  const dichtbij = (d, m) => { let best = d; for (let i = -6; i <= 6; i++) for (let j = -4; j <= 4; j++) { const e = { ...d, q: d.q + 4 * i, r: d.r - i + 3 * j }; if (midden(e, m) < midden(best, m) - 0.01) best = e; } return best; };
   function teken() {
-    const m = maat(); S.svg(net, m.H); const [cx, cy] = P(nu.q + (nu.mineur ? 2 / 3 : 1 / 3), nu.r + (nu.mineur ? 2 / 3 : 1 / 3), m); if (cx < m.w * 0.9 || cx > m.b - m.w * 0.9 || cy < m.h * 0.7 || cy > m.H - m.h * 0.7) { nu = dichtbij(nu, m); pad = []; }
+    const m = maat(); S.svg(net, m.H); if (midden(nu, m) > 1) { nu = dichtbij(nu, m); pad = []; }
     let s = '', knopen = ''; const naamNu = L.drieNaam(nu);
     for (let r = -3; r <= 4; r++) for (let q = -9; q <= 9; q++) { const [x, y] = P(q, r, m); if (x < -m.w || x > m.b + m.w || y < -m.h || y > m.H + m.h) continue;
       for (const mineur of [false, true]) { const d = { q, r, mineur }, h = L.hoeken(d).map(p => P(...p, m)), n = L.drieNaam(d), hier = q === nu.q && r === nu.r && mineur === !!nu.mineur, was = pad.findIndex(p => p.q === q && p.r === r && !!p.mineur === mineur); s += `<path class="drie" data-q="${q}" data-r="${r}" data-m="${mineur ? 1 : ''}" d="M${h.map(p => p.map(f).join(' ')).join('L')}Z" fill="${hier ? '#ffd84a' : was >= 0 ? '#ffeeb0' : n === naamNu ? '#fff3c4' : mineur ? '#e3e8ff' : '#fdeaf0'}" stroke="#2c0b1e" stroke-width="${hier ? 3 : 1}"/>`; const zx = (h[0][0] + h[1][0] + h[2][0]) / 3, zy = (h[0][1] + h[1][1] + h[2][1]) / 3; if (hier || m.w > 80) s += S.zeg(B.naam(n), zx, zy + 5, 14, `class="stil ${hier ? 'vet' : ''}"`); }
