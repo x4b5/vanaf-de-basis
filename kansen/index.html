@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="kansen.css?v=1">
+<link rel="stylesheet" href="kansen.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -173,6 +173,19 @@
       </div>
     </div>
 
+    <div class="scene"><div><h3>‘U bent zelf de geit’</h3><p>September 1990. Columnist Marilyn vos Savant krijgt een vraag van een lezer. Je doet mee aan een tv-spel met drie deuren. Achter één staat een auto, achter de andere twee staat een geit. Jij kiest deur 1. De presentator weet waar de auto staat en opent deur 3: een geit. Mag je nog wisselen naar deur 2, moet je dat dan doen?</p>
+        <p>Ja, schrijft ze, want dan win je twee keer zo vaak. Er komen volgens haar schatting <a href="https://academicweb.nd.edu/~rwilliam/stats1/appendices/Monty-NYTimes.pdf" target="_blank" rel="noopener">tienduizend brieven</a>, en de meeste schrijvers vinden dat ze ongelijk heeft. Bijna duizend zijn er ondertekend door iemand met een doctorstitel.</p>
+        <blockquote><p>Onze wiskundeafdeling heeft hartelijk en zelfvoldaan om u gelachen.</p><footer>Naar “Our math department had a good, self-righteous laugh at your expense.” Mary Jane Still, docent, geciteerd in <a href="https://academicweb.nd.edu/~rwilliam/stats1/appendices/Monty-NYTimes.pdf" target="_blank" rel="noopener">The New York Times</a></footer></blockquote>
+        <p>Zij had gelijk. Ze vroeg scholen om het na te spelen, en meer dan duizend deden dat. Speel het zelf ook.</p></div><figure class="foto"><img src="foto/monty.jpg" width="800" height="860" alt="Zwart-witfoto van een vrouw met veren op haar hoofd en twee mannen aan een speeltafel. De middelste, met een grote zwarte hoed, laat reuzenspeelkaarten zien." loading="lazy"><figcaption>In het midden presentator Monty Hall, met Carol Merrill en Jay Stewart, 1974. Naar zijn spel Let’s Make a Deal is de puzzel vernoemd. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Lets_make_a_deal_1974.JPG" target="_blank" rel="noopener">ABC Television</a>, publiek domein, verkleind.</figcaption></figure></div>
+      <p class="kijkwijzer">Kies een deur. De presentator opent een andere deur, en dan mag je blijven of wisselen. De twee balken houden bij hoe vaak elke keus de auto oplevert.</p>
+      <figure class="plaat" style="max-width:44rem"><svg id="montyplaat" role="img" aria-labelledby="monty-tekst"></svg></figure>
+      <p class="zeg" id="monty-tekst" aria-live="polite" style="min-height:6em"></p>
+      <div class="kies"><button type="button" class="hoofd" data-deur="0">Deur 1</button><button type="button" class="hoofd" data-deur="1">Deur 2</button><button type="button" class="hoofd" data-deur="2">Deur 3</button><button type="button" class="hoofd" id="monty-blijf" hidden>Blijf</button><button type="button" class="hoofd" id="monty-wissel" hidden>Wissel</button><button type="button" class="hoofd" id="monty-weer" hidden>Nog een ronde</button><button type="button" id="monty-duizend">Laat de computer elk 1.000 keer spelen</button></div>
+      <div class="kies" role="group" aria-label="Wat weet de presentator?"><button type="button" data-monty="weet" aria-pressed="true">Hij weet waar de auto staat</button><button type="button" data-monty="gokt" aria-pressed="false">Hij gokt een deur</button></div>
+      <p>Bij deze puzzel telt niet alleen wat je ziet, maar ook hoe je het te zien krijgt. Een presentator die weet waar de auto staat, geeft met zijn geit iets weg. Een presentator die maar wat doet, geeft niets weg. De geit ziet er precies hetzelfde uit.</p>
+      <p>In een experiment met 228 mensen <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem" target="_blank" rel="noopener">wisselde maar 13 procent</a>. En Monty Hall zelf? Die legde in 1991 uit dat hij in zijn echte programma helemaal niet verplicht was een deur te openen.</p>
+      <blockquote><p>Waar staat dat ik je elke keer moet laten wisselen? Ik ben de baas van het programma.</p><footer>Naar “Where does it say I have to let you switch every time? I’m the master of the show.” Monty Hall, <a href="https://academicweb.nd.edu/~rwilliam/stats1/appendices/Monty-NYTimes.pdf" target="_blank" rel="noopener">The New York Times</a></footer></blockquote>
+
     <details class="diep"><summary>De regel van Bayes, in de vorm waarin je hem uit je hoofd kunt gebruiken</summary><div class="diep-in">
       <p>Twee eigenschappen horen bij de test. De <b>sensitiviteit</b> is het deel van de zieken dat een slechte uitslag krijgt. De <b>specificiteit</b> is het deel van de gezonden dat een goede uitslag krijgt. Wat een patiënt wil weten, de <b>voorspellende waarde</b>, is geen eigenschap van de test alleen. Reken met kansverhoudingen (ziek tegen gezond) in plaats van kansen, en de regel van Bayes wordt één vermenigvuldiging:</p>
       <p class="formule"><math display="block"><mfrac><mrow><mi>P</mi><mo>(</mo><mi>Z</mi><mo stretchy="false">|</mo><mo>+</mo><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>G</mi><mo stretchy="false">|</mo><mo>+</mo><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>Z</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>G</mi><mo>)</mo></mrow></mfrac><mo>×</mo><mfrac><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac></math></p>
@@ -215,6 +228,11 @@
       <p>Bij twaalf van de zestien partijen klopte de band. De vier gele zaten erbuiten, de VVD het verst. Dat hoeft geen fout van de bureaus te zijn: een deel van de kiezers besluit op de laatste dag, en een bandbreedte gaat over toeval bij het trekken, niet over mensen die nog van gedachten veranderen.</p>
     </div>
 
+    <div class="scene"><div><h3>De vliegtuigen die niet terugkwamen</h3><p>New York, 1943. Een groep statistici aan Columbia University rekent voor het leger. Een van hen is Abraham Wald. Zijn vraag gaat over bommenwerpers. Je telt de treffers op de toestellen die terugkomen van een missie. Wat leer je daarvan?</p>
+        <p>Je zou het vliegtuig willen versterken waar de meeste gaten zitten. Maar dit zijn de vliegtuigen die het haalden. Een gat op een plek die je bij hen bijna nooit ziet, kan juist de plek zijn waar een treffer fataal is. De steekproef is geselecteerd door de vijand.</p>
+        <p>Wald maakte er een rekensom van. In zijn voorbeeld vertrekken 400 vliegtuigen en komen er 380 terug, waarvan 320 zonder één treffer. Uit die aantallen schat hij hoe gevaarlijk elke volgende treffer is, ook voor de twintig die niemand meer kan bekijken.</p>
+        <blockquote><p>Wald nam aan, op goede gronden, dat treffers in de strijd gelijkmatig over de vliegtuigen waren verdeeld.</p><footer>Naar “Wald assumed, on good evidence, that hits in combat were uniformly distributed over the planes.” Allen Wallis, leider van de groep, via de <a href="https://www.ams.org/samplings/feature-column/fc-2016-06" target="_blank" rel="noopener">American Mathematical Society</a></footer></blockquote>
+        <p>Vaak hoor je erbij dat hij tegen de generaals riep dat ze de motoren moesten bepantseren. Daar is geen bewijs voor. In zijn stukken staat niets over wat het leger moest doen. Ook dat verhaal overleefde omdat het zo mooi is.</p></div><figure class="foto"><img src="foto/wald.jpg" width="560" height="900" alt="Zwart-witfoto van een man met een bril en een net pak, leunend op een balustrade." loading="lazy"><figcaption>Abraham Wald. Hij werd in 1902 geboren in Cluj, nu Roemenië. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Abraham_Wald.jpg" target="_blank" rel="noopener">Konrad Jacobs, Mathematisches Forschungsinstitut Oberwolfach</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 2.0</a>, verkleind.</figcaption></figure></div>
     <details class="diep"><summary>De foutmarge, en waarom de grootte van het land er niet toe doet</summary><div class="diep-in">
       <p>Bij een zuivere steekproef van <i>n</i> mensen en een aandeel <i>p</i> loopt het 95%-betrouwbaarheidsinterval ongeveer</p>
       <p class="formule"><math display="block"><mi>p</mi><mo>±</mo><mn>1,96</mn><msqrt><mfrac><mrow><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mi>n</mi></mfrac></msqrt></math></p>
@@ -345,7 +363,19 @@
     </ol>
   </article>
 
-  <article id="lezen">
+  <article id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../gedragseconomie/"><img src="../foto/gedragseconomie.jpg" alt="" loading="lazy"><b>Gedragseconomie</b><span>Waarom een kans op verlies anders voelt dan een kans op winst.</span></a></li>
+    <li><a href="../gezond-leven/"><img src="../foto/gezond-leven.jpg" alt="" loading="lazy"><b>Gezond leven</b><span>Procent van wat? Dezelfde vraag bij roken, wandelen en wijn.</span></a></li>
+    <li><a href="../psychologie/"><img src="../foto/psychologie.jpg" alt="" loading="lazy"><b>Psychologie</b><span>Welke beroemde proeven bleven overeind toen ze werden herhaald?</span></a></li>
+    <li><a href="../oneindigheid/"><img src="../foto/oneindigheid.jpg" alt="" loading="lazy"><b>Oneindigheid</b><span>Nog een plek waar je gevoel voor aantallen je in de steek laat.</span></a></li>
+    <li><a href="../geheimschrift/"><img src="../foto/geheimschrift.jpg" alt="" loading="lazy"><b>Geheimschrift</b><span>Hoe je een code breekt door letters te tellen.</span></a></li>
+    <li><a href="../klimaat/"><img src="../foto/klimaat.jpg" alt="" loading="lazy"><b>Klimaat</b><span>Wie heeft het gedaan? Bewijs uit metingen, stap voor stap.</span></a></li>
+  </ul>
+</article>
+
+    <article id="lezen">
     <h2>Verder lezen</h2>
     <p>Begin met Gill, Groeneboom en De Jong over Lucia de Berk: elementaire statistiek, met een mensenleven als inzet.</p>
     <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in">
@@ -358,6 +388,8 @@
         <li>R. Gill, P. Groeneboom en P. de Jong, <a href="https://arxiv.org/abs/1009.0802" target="_blank" rel="noopener">Elementary Statistics on Trial</a>, 2010. De volledige rekening, van 342 miljoen naar 49.</li>
         <li>A. Manrai e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4955674" target="_blank" rel="noopener">Medicine’s Uncomfortable Relationship With Math</a>, 2014. Eén bladzijde, 61 artsen en studenten.</li>
         <li>H. Shirani-Mehr e.a., <a href="https://5harad.com/papers/polling-errors.pdf" target="_blank" rel="noopener">Disentangling Bias and Variance in Election Polls</a>, 2018. Hoe ver peilingen er werkelijk naast zitten.</li>
+        <li>J. Tierney, <a href="https://academicweb.nd.edu/~rwilliam/stats1/appendices/Monty-NYTimes.pdf" target="_blank" rel="noopener">Behind Monty Hall’s Doors: Puzzle, Debate and Answer?</a>, The New York Times, 1991. De brieven, en de presentator die zijn eigen puzzel speelt.</li>
+        <li>B. Casselman, <a href="https://www.ams.org/samplings/feature-column/fc-2016-06" target="_blank" rel="noopener">The Legend of Abraham Wald</a>, American Mathematical Society, 2016. Wat er wel en niet vaststaat over de vliegtuigen.</li>
         <li>X.-L. Meng, <i>Statistical Paradises and Paradoxes in Big Data (I)</i>, <i>Annals of Applied Statistics</i>, 2018, en V. Bradley e.a., <a href="https://arxiv.org/abs/2106.05818" target="_blank" rel="noopener">Unrepresentative Big Surveys</a>, <i>Nature</i>, 2021. De theorie en de proef op de som.</li>
         <li>B. Chance, A. Kerr en J. Palmer, <a href="https://par.nsf.gov/servlets/purl/10545495" target="_blank" rel="noopener">Taking the Next Step in Exploring the Literary Digest 1936 Poll</a>. Wat er precies misging, opnieuw uitgerekend.</li>
         <li>S. Julious en M. Mullee, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2541623" target="_blank" rel="noopener">Confounding and Simpson’s paradox</a>, <i>BMJ</i>, 1994. De nierstenen in twee bladzijden.</li>
@@ -381,7 +413,8 @@
 <script src="toeval.js?v=1"></script>
 <script src="samenloop.js?v=1"></script>
 <script src="test.js?v=1"></script>
-<script src="peiling.js?v=1"></script>
+<script src="monty.js?v=1"></script>
+    <script src="peiling.js?v=1"></script>
 <script src="koppen.js?v=1"></script>
 <script src="zoeken.js?v=1"></script>
 <script src="gok.js?v=1"></script>
