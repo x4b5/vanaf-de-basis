@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="kwantummechanica">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwantummechanica vanaf de basis</title>
+<meta name="description" content="Stuur elektronen één voor één door twee openingen en zoek uit wat er onderweg gebeurt. De geschiedenis van Planck tot nu, met proeven die je zelf doet, en steeds het verschil tussen wat gemeten is, wat de theorie zegt en wat uitleg is.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,800..900&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
+<link rel="stylesheet" href="../stijl/telefoon.css?v=1">
+<link rel="stylesheet" href="../stijl/eindtoets.css?v=3">
+<link rel="stylesheet" href="kwantummechanica.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <h1>Eén deeltje, twee openingen</h1>
+  <div class="intro">
+    <p class="lede">Schiet elektronen één voor één op een wand met twee openingen. Elk elektron geeft één stip. Toch vormen de stippen samen strepen, en die kan geen van hen alleen maken. Door welke opening ging het? Aan die vraag hangt de hele kwantummechanica.</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De wiskunde zit in de uitklapblokken. Links naar andere sites openen in een nieuw venster.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</div></header>
+
+<main>
+<section class="podium" id="spleet"><div class="kolom">
+  <h2>Doe eerst de proef</h2>
+  <div class="tweedelig">
+    <figure class="proef">
+      <p class="kijkwijzer"><b>Lees van onder naar boven.</b> Onderin zit de bron, daarboven de wand met twee openingen, en daarboven het scherm, recht van voren gezien. Elke roze stip is één elektron. De roze balkjes tellen de stippen per plek. Tik op het scherm om te voorspellen waar de volgende komt.</p>
+      <canvas id="p-spleet" role="img" aria-label="Een bron, een wand met twee openingen en een scherm waarop elektronen stip voor stip verschijnen."></canvas>
+    </figure>
+    <div class="paneel">
+      <div class="knoppen"><button type="button" class="groot" data-vuur="1">Eén elektron</button><button type="button" data-vuur="10">Tien</button><button type="button" data-vuur="1000">Duizend</button><button type="button" id="spleet-loop" aria-pressed="false">Laat lopen</button></div>
+      <p class="teller"><output id="spleet-n">0</output> elektronen</p>
+      <p id="spleet-tekst" class="uitkomst hoog" aria-live="polite"></p>
+      <p class="kop-klein">Verander de wand</p>
+      <div class="knoppen" id="spleet-stand"><button type="button" data-stand="beide">Beide open</button><button type="button" data-stand="links">Alleen links</button><button type="button" data-stand="rechts">Alleen rechts</button><button type="button" data-stand="meter">Beide open, met een meter erbij</button></div>
+      <div class="knoppen"><button type="button" id="spleet-curve" aria-pressed="false">Toon de voorspelling</button><button type="button" id="spleet-wis">Wis het scherm</button></div>
+    </div>
+  </div>
+  <div class="naast">
+    <div class="praat">
+      <p>Kogeltjes zouden twee vlekken geven, achter elke opening een. Golven geven strepen: waar de golf uit de ene opening omhoog wil en die uit de andere omlaag, blijft het stil. Een elektron doet iets wat geen van beide kan. Het komt aan als een kogeltje, op één plek. Maar waar het mag komen, is geregeld als bij een golf.</p>
+      <p>De strepen ontstaan niet doordat elektronen tegen elkaar botsen. In <a href="https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018/meta" target="_blank" rel="noopener">de proef die je hier nadoet</a>, uit 2013, kwam er ongeveer één per seconde langs. Het volgende elektron vertrok pas als het vorige er allang was.</p>
+      <p>Eén elektron is niet te voorspellen. Een miljoen elektronen wel, en heel precies.</p>
+    </div>
+    <figure class="foto staand"><img src="foto/tonomura3.jpg" width="500" height="866" alt="Drie opnamen onder elkaar, gemerkt a, c en e. Bovenaan een paar losse witte stippen, onderaan duizenden stippen die samen verticale strepen vormen." loading="lazy"><figcaption>Dezelfde proef in het echt, door Akira Tonomura en collega’s bij Hitachi. Drie van de vijf opnamen, van boven naar beneden met steeds meer elektronen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Double-slit_experiment_results_Tonomura_2.jpg" target="_blank" rel="noopener">Belsazar</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0</a>, bijgesneden en verkleind.</figcaption></figure>
+  </div>
+  <div class="tekens-blok">
+    <h3>Drie soorten zinnen</h3>
+    <p>Over kwantummechanica wordt veel beweerd. Het helpt om steeds te vragen wat voor zin je leest. Op deze pagina staan daarom drie tekens.</p>
+    <ul class="tekens">
+      <li class="t-gemeten"><b>Gemeten</b><span>Dit is gezien, met apparaten, door verschillende groepen. De stippen op het scherm.</span></li>
+      <li class="t-theorie"><b>Theorie</b><span>Dit volgt uit de vergelijkingen, die nog nooit een foute voorspelling gaven. De blauwe golf.</span></li>
+      <li class="t-uitleg"><b>Uitleg</b><span>Dit is wat iemand erbij denkt om het te begrijpen. Hier zijn natuurkundigen het niet over eens.</span></li>
+    </ul>
+  </div>
+  <div class="diepen">
+  <details class="diep"><summary>De formule van de strepen, en wie de proef het eerst deed</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0221D;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>sin</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mi>w</mi><mi>x</mi><mo>&#x0002F;</mo><mi>&#x003BB;</mi><mi>L</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>&#x003C0;</mi><mi>w</mi><mi>x</mi><mo>&#x0002F;</mo><mi>&#x003BB;</mi><mi>L</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup><msup><mi>cos</mi><mrow><mn>2</mn></mrow></msup><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>&#x003C0;</mi><mi>d</mi><mi>x</mi></mrow><mrow><mi>&#x003BB;</mi><mi>L</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>De kans op een stip op plaats x. De openingen zijn w breed en liggen d uit elkaar, het scherm staat op afstand L en λ is de golflengte van het elektron.</p></div>
+    <p>Het proefje gebruikt de maten van Roger Bach en collega’s: w = 62 nanometer, d = 272 nanometer en λ = 50 picometer, bij een energie van 600 elektronvolt. Het echte patroon was na ongeveer twee uur en 6.235 elektronen klaar. Daar stopt de knop <i>Laat lopen</i> ook. Het echte patroon heeft iets minder contrast dan dit, omdat de bron nooit volmaakt is.</p>
+    <p>Met licht deed Thomas Young de proef al rond 1800. In 1909 liet Geoffrey Taylor zien dat de strepen ook ontstaan bij licht zo zwak <a href="https://physicsworld.com/a/the-double-slit-experiment/" target="_blank" rel="noopener">als een kaars op ruim anderhalve kilometer</a>. Claus Jönsson gebruikte in 1961 als eerste elektronen. Pier Giorgio Merli, Gian Franco Missiroli en Giulio Pozzi uit Bologna filmden in de jaren zeventig hoe het patroon stip voor stip ontstond, en Tonomura deed dat in 1989 opnieuw met een betere detector. Zij splitsten de bundel met een draadje in plaats van met openingen. Voor de strepen maakt dat niet uit.</p>
+    <p>Het blauwe vlak is dezelfde golf, uitgerekend met de benadering van Fresnel en per hoogte even fel gemaakt. De afstanden zijn niet op schaal: in het echt staat het scherm honderdduizenden keren verder weg dan de openingen uit elkaar liggen.</p>
+  </div></details>
+  </div>
+</div></section>
+
+<div class="kolom stukken">
+<section class="stuk" id="gloed">
+  <div class="praat">
+    <p class="jaar">1900</p>
+    <h2>Het begon met een gloeiende kachel</h2>
+    <p>Verhit een stuk ijzer en het gaat gloeien, eerst rood, dan geel, dan wit. In Berlijn werd rond 1900 precies gemeten hoeveel licht van elke kleur eruit komt. Dat was nuttig voor de lampenindustrie. Alleen kon niemand de vorm van die kromme verklaren.</p>
+    <p>Max Planck had in oktober 1900 een formule die klopte, maar hij wist niet waarom. Twee maanden later lukte de afleiding, met één vreemde aanname: trillende deeltjes geven hun energie niet vloeiend af, maar in <b>vaste porties</b>. Hoe sneller de trilling, hoe groter de portie. Later noemde hij het <a href="https://physicsworld.com/a/max-planck-the-reluctant-revolutionary/" target="_blank" rel="noopener">‘een daad van wanhoop’</a>. Hij zag het als een rekentruc, niet als iets wat echt zo was.</p>
+    <p>Denk aan een automaat die alleen hele munten aanneemt. Voor infrarood kost een portie een stuiver, voor ultraviolet een briefje van honderd. Een ding op kamertemperatuur heeft alleen kleingeld. Daarom straalt je kachel warmte, en geen gevaarlijk ultraviolet.</p>
+    <figure class="foto smal"><img src="foto/planck.jpg" width="500" height="722" alt="Een kale man met een rond brilletje en een snor staat in driedelig pak in een werkkamer vol lijsten en boeken." loading="lazy"><figcaption>Max Planck rond 1918. De porties die hij invoerde, kregen de naam <i>quanta</i>, Latijn voor ‘hoeveelheden’. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R0116-504%2C_Max_Planck.jpg" target="_blank" rel="noopener">Bundesarchiv, maker onbekend</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0 de</a>, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Hoeveel straling van elke golflengte.</b> Naar rechts worden de golven langer, naar boven is er meer van. De blauwe lijn is de formule van Planck, die klopt met de metingen. De donkere stippellijn is wat je krijgt als energie wél vloeiend is. Zet het vuur hoger en kijk welk deel in het zichtbare licht valt.</p>
+    <svg id="p-gloed" role="img" aria-label="Grafiek van de straling per golflengte, volgens Planck en volgens de oude formule."></svg>
+    <div class="metstaal"><i id="gloed-staal" aria-hidden="true"></i><div><label for="gloed-T">Temperatuur <output id="o-gloed-T" for="gloed-T"></output></label><input type="range" id="gloed-T" min="1000" max="10000" step="50" value="2700"></div></div>
+    <p id="gloed-tekst" class="uitkomst hoog" aria-live="polite"></p>
+    <p class="kijkwijzer"><b>De automaat.</b> De gekleurde balk is de prijs van één portie. De oranje balk ernaast is wat een trilling bij deze temperatuur te besteden heeft. Het getal eronder zegt hoeveel porties er gemiddeld in omloop zijn.</p>
+    <svg id="p-munt" role="img" aria-label="Per kleur de prijs van een pakketje energie, vergeleken met de beschikbare warmte-energie."></svg>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>De wet van Planck, en een verhaal dat niet klopt</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>E</mi><mo>&#x0003D;</mo><mi>h</mi><mi>&#x003BD;</mi></mrow></math><p>De energie van één portie. ν is het aantal trillingen per seconde en h de constante van Planck: 6,62607015 · 10⁻³⁴ joule keer seconde. Sinds 2019 is dat getal per definitie exact, en hangt de kilogram ervan af.</p></div>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>B</mi><mrow><mi>&#x003BB;</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>h</mi><msup><mi>c</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><msup><mi>&#x003BB;</mi><mrow><mn>5</mn></mrow></msup></mrow></mfrac><mspace width="0.167em" /><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>e</mi><mrow><mi>h</mi><mi>c</mi><mo>&#x0002F;</mo><mi>&#x003BB;</mi><mi>k</mi><mi>T</mi></mrow></msup><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math><p>De straling per golflengte λ bij temperatuur T. k is de constante van Boltzmann, c de lichtsnelheid. De laatste breuk is het gemiddelde aantal porties, het getal onder de balken.</p></div>
+    <p>In veel boeken staat dat Planck de ‘ultravioletcatastrofe’ wilde oplossen: de oude natuurkunde voorspelde oneindig veel ultraviolet. Zo ging het niet. Lord Rayleigh publiceerde die voorspelling wel in juni 1900, maar Planck liet haar links liggen. Het woord catastrofe komt van de Leidse hoogleraar Paul Ehrenfest, uit 1911. Planck was bezig met een vraag over entropie.</p>
+    <p>Porties merk je niet, omdat ze zo klein zijn. Een lamp die 10 watt aan licht geeft, stuurt bijna 30 miljard keer een miljard porties per seconde weg.</p>
+  </div></details></div>
+</section>
+
+<section class="stuk om" id="licht">
+  <div class="praat">
+    <p class="jaar">1905</p>
+    <h2>Licht komt zelf in pakketjes</h2>
+    <p>Schijn licht op metaal en er kunnen elektronen uit springen. Was licht alleen een golf, dan zou een felle lamp harder duwen dan een zwakke. Zo werkt het niet. Of er iets loskomt, hangt af van de kleur.</p>
+    <p>Albert Einstein, toen 26 en ambtenaar bij het octrooibureau in Bern, nam de porties van Planck letterlijk. Volgens hem bestaat het licht zelf uit pakketjes. Eén pakketje geeft zijn energie aan één elektron. Is dat genoeg om los te komen, dan vertrekt het. Is het te weinig, dan helpt een miljoen pakketjes ook niet.</p>
+    <p>Bijna niemand geloofde het. Robert Millikan in Chicago vond het <a href="https://physics.aps.org/articles/pdf/10.1103/Physics.18.12" target="_blank" rel="noopener">‘een gedurfde, om niet te zeggen roekeloze’</a> gedachte en ging het jarenlang nameten. In 1916 moest hij toegeven dat de formule precies klopte. Einstein kreeg er zijn Nobelprijs voor, niet voor de relativiteitstheorie. De pakketjes heten nu <a href="https://nl.wikipedia.org/wiki/Foton" target="_blank" rel="noopener">fotonen</a>.</p>
+    <figure class="foto smal"><img src="foto/einstein.jpg" width="876" height="1300" alt="Een jonge man met krullend haar en een snor, in een geruit pak achter een hoge lessenaar." loading="lazy"><figcaption>Einstein op het octrooibureau in Bern, in de jaren waarin hij het artikel over licht schreef. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Einstein_patentoffice_full.jpg" target="_blank" rel="noopener">Lucien Chavan</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Een lamp schijnt op een plaat metaal.</b> Roze stippen zijn elektronen die loskomen. De balkjes rechts vergelijken wat één pakketje licht bij zich heeft met wat losmaken kost. Zoek per metaal de kleur waarbij het begint, en probeer daarna of een fellere lamp helpt.</p>
+    <svg id="p-licht" role="img" aria-label="Een lamp schijnt op een metalen plaat. Bij genoeg energie per pakketje springen er elektronen uit."></svg>
+    <div class="knoppen" id="licht-metaal"><button type="button" data-metaal="cesium">Cesium</button><button type="button" data-metaal="natrium">Natrium</button><button type="button" data-metaal="zink">Zink</button></div>
+    <label for="licht-l">Kleur <output id="o-licht-l" for="licht-l"></output></label><input type="range" id="licht-l" min="240" max="700" step="5" value="640">
+    <label for="licht-f">Felheid <output id="o-licht-f" for="licht-f"></output></label><input type="range" id="licht-f" min="0" max="100" value="40">
+    <p id="licht-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>Hoe Millikan er de constante van Planck uit haalde</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mstyle><mi>m</mi><msup><mi>v</mi><mrow><mn>2</mn></mrow></msup><mo>&#x0003D;</mo><mi>h</mi><mi>&#x003BD;</mi><mo>&#x02212;</mo><mi>W</mi></mrow></math><p>Links de bewegingsenergie van de snelste elektronen. W is de energie die losmaken kost. Voor natrium is dat 2,28 elektronvolt, voor cesium 2,1 en voor zink 4,3.</p></div>
+    <p>Millikan zette een tegenspanning op en maat bij welke spanning zelfs de snelste elektronen niet meer aankwamen. Voor elk metaal krijg je een rechte lijn. Ze beginnen op verschillende plekken, maar lopen alle even steil. Die steilheid is h gedeeld door de lading van het elektron. Zijn waarde week minder dan een procent af van die van nu.</p>
+    <p class="kijkwijzer"><b>Naar rechts sneller trillend licht, naar boven de spanning die nodig is om de elektronen tegen te houden.</b> De stip is jouw lamp, de roze lijn jouw metaal.</p>
+    <svg id="p-mill" role="img" aria-label="Rechte lijnen van remspanning tegen frequentie voor drie metalen."></svg>
+    <p id="mill-tekst" class="uitkomst" aria-live="polite"></p>
+  </div></details></div>
+</section>
+
+<section class="stuk" id="lijnen">
+  <div class="praat">
+    <p class="jaar">1913</p>
+    <h2>Een atoom kent alleen treden</h2>
+    <p>Laat waterstofgas gloeien en haal het licht door een prisma. Je krijgt geen regenboog maar vier losse lijnen, altijd dezelfde. Een Zwitserse leraar, Johann Balmer, vond in 1885 een formule voor hun plaats. Waarom die klopte, wist niemand.</p>
+    <p>Er was een groter probleem. In 1911 had Ernest Rutherford ontdekt dat een atoom een piepkleine zware kern heeft. Draaien de elektronen daaromheen, dan zouden ze straling uitzenden, energie verliezen en in een fractie van een miljardste seconde op de kern storten. Dat doen ze niet, want jij bent er nog.</p>
+    <p>De Deen Niels Bohr verbood het in 1913 gewoon. Een elektron kan alleen op bepaalde <b>treden</b> staan, niet ertussenin. Valt het naar een lagere trede, dan komt het verschil eruit als één pakketje licht. Dat gaf precies de lijnen van Balmer. Waaróm er treden zijn, kon hij niet zeggen.</p>
+    <figure class="foto"><img src="foto/waterstof.jpg" width="900" height="300" alt="Een liggende glazen buis in het donker. De brede uiteinden gloeien blauw, het dunne middenstuk felroze." loading="lazy"><figcaption>Gloeiend waterstof in een buis van zo’n twintig centimeter. In het midden mengt je oog de losse kleuren tot roze. Een prisma haalt ze uit elkaar. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Hydrogen_discharge_tube.jpg" target="_blank" rel="noopener">Alchemist-hp</a>, <a href="https://artlibre.org/licence/lal/en/" target="_blank" rel="noopener">Free Art License</a>, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>De ladder van een waterstofatoom.</b> De roze stip is het elektron, elke lijn een trede. Tik op een hogere trede om het op te tillen en op een lagere om het te laten vallen. Onderaan verschijnt welk licht er vrijkwam. Vind de vier zichtbare lijnen.</p>
+    <svg id="p-lijnen" role="img" aria-label="Zes treden van het waterstofatoom, met onderaan het spectrum van gevonden lijnen."></svg>
+    <div class="knoppen treden" id="lijnen-knop" role="group" aria-label="Zet het elektron op trede"></div>
+    <p id="lijnen-tekst" class="uitkomst hoog" aria-live="polite">Het elektron staat op trede 3. Laat het vallen.</p>
+  </figure>
+  <p class="thuis"><b>Zelf zien.</b> Houd een cd schuin onder een lamp en zoek het gekleurde spiegelbeeld op. Bij een gloeilamp loopt de regenboog door. Bij een spaarlamp of tl-buis zie je losse beelden, één per kleur. Dat zijn de treden van de stoffen in de buis.</p>
+  <div class="diepen"><details class="diep"><summary>De formule voor de lijnen, en wat er mis was met Bohr</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>E</mi><mrow><mi>n</mi></mrow></msub><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>13</mn><mrow><mo>&#x0002C;</mo></mrow><mn>6</mn><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><mrow><msup><mi>n</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>&#x0002C;</mo><mspace width="2em" /><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BB;</mi></mrow></mfrac><mo>&#x0003D;</mo><mi>R</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>m</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>&#x02212;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>n</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>De energie van trede n, en de golflengte bij een val van n naar m. R is de constante van Rydberg, 1,0968 · 10⁷ per meter voor waterstof. De getekende treden staan niet op schaal: hogerop liggen ze steeds dichter bij elkaar.</p></div>
+    <p>Bohrs elektron draaide in een cirkel om de kern, als een planeetje. Dat plaatje staat nog op elk logo met een atoom, en het is fout. Het werkte alleen voor waterstof, het gaf het atoom een draaiing die het niet heeft, en het zei niets over hoe fel de lijnen zijn. De treden klopten wel. Pas in 1926 bleek waarom: ze zijn de tonen van een golf die opgesloten zit, zoals een snaar ook maar bepaalde tonen heeft.</p>
+    <p>Hetzelfde principe maakt spectra zo nuttig. Elke stof heeft eigen lijnen. Zo weet je waar een ster van gemaakt is, en <a href="../oerknal/#weg">hoe snel ze van ons weg beweegt</a>.</p>
+  </div></details></div>
+</section>
+
+<section class="stuk om" id="golf">
+  <div class="praat">
+    <p class="jaar">1924</p>
+    <h2>Dan is materie misschien ook een golf</h2>
+    <p>Als licht, dat een golf leek, ook uit deeltjes bestaat, zou een deeltje dan ook een golf kunnen zijn? Louis de Broglie schreef er in 1924 zijn proefschrift over. Hoe zwaarder en sneller iets is, zei hij, hoe korter zijn golf.</p>
+    <p>Het bewijs kwam per ongeluk. In New York schoten Clinton Davisson en Lester Germer elektronen op een stuk nikkel. Er kwam lucht in hun apparaat, het nikkel roestte, ze bakten het schoon, en daarna gaven de elektronen ineens een heel ander patroon. Door het verhitten waren er grote kristallen ontstaan. In de zomer van 1926 ging Davisson met zijn vrouw naar Engeland, <a href="https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment" target="_blank" rel="noopener">hun tweede huwelijksreis</a>. Daar hoorde hij op een congres dat zijn eigen metingen als aanwijzing voor golven werden gezien. Thuis zocht hij gericht verder, en in 1927 was het raak.</p>
+    <p>In Schotland vond George Thomson hetzelfde. Zijn vader Joseph had de Nobelprijs gekregen voor de ontdekking dat het elektron een deeltje is. Hij kreeg hem voor de ontdekking dat het een golf is.</p>
+    <figure class="foto staand"><img src="foto/davisson.jpg" width="334" height="339" alt="Twee jonge mannen met een rond brilletje, in pak, zitten naast elkaar. De linker houdt een glazen buis met metalen onderdelen vast." loading="lazy"><figcaption>Clinton Davisson (links) en Lester Germer in 1927, met een buis zoals ze die voor hun proeven gebruikten. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Davisson_and_Germer.jpg" target="_blank" rel="noopener">maker onbekend</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Hoe lang is de golf van een ding?</b> Links is klein, rechts groot, en een klein stukje op de lijn scheelt al een factor tien. Blauw is de golflengte, oranje de maat van het ding zelf. Kies steeds iets groters en let op wat het blauwe punt doet.</p>
+    <svg id="p-maat" role="img" aria-label="Schaal van meter tot onvoorstelbaar klein, met de golflengte en de maat van het gekozen ding."></svg>
+    <div class="knoppen" id="maat-knop"></div>
+    <p><span id="maat-ja" class="zegel"></span></p>
+    <p id="maat-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>De Broglies formule, en het record van 2026</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003BB;</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>m</mi><mi>v</mi></mrow></mfrac></mrow></math><p>De golflengte is de constante van Planck gedeeld door massa keer snelheid. Dat h zo klein is, is de reden dat je er in het dagelijks leven niets van merkt.</p></div>
+    <p>Davisson en Germer gebruikten elektronen met een energie van 54 elektronvolt. De formule geeft daarvoor 0,167 nanometer, ongeveer de afstand tussen atomen. Daarom werkte een kristal als rooster.</p>
+    <p>In januari 2026 publiceerde de groep van Markus Arndt in Wenen <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12823444/" target="_blank" rel="noopener">strepen van klontjes natrium</a> van ruim zevenduizend atomen, zwaarder dan 170.000 waterstofatomen. De klontjes zijn 8 nanometer groot. De golf van zo’n klontje had 133 nanometer tussen haar twee delen, ruim vijftien keer de eigen maat. Een grens waar kwantummechanica ophoudt, is daarmee nog steeds niet gevonden.</p>
+  </div></details></div>
+</section>
+</div>
+<section class="keerpunt" id="kans"><div class="kolom">
+  <h2>Twee zomers waarin alles veranderde</h2>
+  <p class="inleiding">Tot 1925 was het lapwerk: hier een portie, daar een trede. In minder dan drie jaar kwam er een complete theorie. De meeste mensen die haar maakten, waren nog geen dertig.</p>
+  <ol class="scenes">
+    <li>
+      <p class="jaar">juni 1925</p>
+      <div class="scene"><h3>Een eiland zonder stuifmeel</h3><p>Werner Heisenberg is 23 en heeft zo’n hooikoorts dat hij naar Helgoland vlucht, een rots in de Noordzee. Daar besluit hij niet langer te vragen waar het elektron in een atoom ís. Hij rekent alleen nog met wat je kunt meten: welk licht eruit komt, en hoe fel. In Göttingen maken Max Born en Pascual Jordan er met hem een theorie van.</p><p>Heisenberg vertelde later over één nacht waarin alles op zijn plaats viel. Historici denken dat <a href="https://www.aip.org/history/what-happened-on-helgoland" target="_blank" rel="noopener">veel van het werk ervoor en erna gebeurde</a>. Zijn brieven uit die weken klinken vooral onzeker.</p></div>
+      <figure class="foto smal"><img src="foto/heisenberg.jpg" width="497" height="789" alt="Portret van een jonge man met achterovergekamd haar." loading="lazy"><figcaption>Werner Heisenberg in 1933. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild183-R57262%2C_Werner_Heisenberg.jpg" target="_blank" rel="noopener">Bundesarchiv, maker onbekend</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0 de</a>, verkleind.</figcaption></figure>
+    </li>
+    <li>
+      <p class="jaar">najaar 1925</p>
+      <div class="scene" id="spin"><h3>Leiden vindt de spin</h3><p>Twee jonge natuurkundigen in Leiden, George Uhlenbeck en Samuel Goudsmit, bedenken dat een elektron een soort eigen draaiing heeft, die maar twee kanten op kan staan. Dat heet nu <b>spin</b>. Uhlenbeck krijgt van de grote Hendrik Lorentz te horen dat het niet kan kloppen en wil hun stukje terugtrekken. Hun hoogleraar Ehrenfest heeft het al verstuurd. <a href="https://lorentz.leidenuniv.nl/history/spin/goudsmit.html" target="_blank" rel="noopener">Jullie hebben nog geen reputatie</a>, zegt hij erbij, dus jullie hebben niets te verliezen.</p><p>Een elektron draait niet echt rond als een tol. Maar het is wel een magneetje, en dat was drie jaar eerder al gemeten met zilveratomen, zonder dat iemand begreep wat hij zag.</p></div>
+      <figure class="foto smal"><img src="foto/spin.jpg" width="638" height="480" alt="Drie mannen in pak staan naast elkaar buiten." loading="lazy"><figcaption>Uhlenbeck, Hendrik Kramers en Goudsmit, van links naar rechts, rond 1928 in Ann Arbor. Beeld: <a href="https://commons.wikimedia.org/wiki/File:UhlenbeckKramersGoudsmit.jpg" target="_blank" rel="noopener">maker onbekend</a>, publiek domein, verkleind.</figcaption></figure>
+    </li>
+    <li>
+      <p class="jaar">1926</p>
+      <div class="scene"><h3>Een vergelijking voor de golf</h3><p>Erwin Schrödinger, 38 en dus oud in dit gezelschap, vindt de vergelijking voor de golf van De Broglie. Sluit je zo’n golf op rond een kern, dan passen er alleen bepaalde vormen, net als tonen op een snaar. Daar zijn Bohrs treden. Zijn theorie lijkt in niets op die van Heisenberg. Nog hetzelfde jaar blijkt dat ze op hetzelfde neerkomen.</p></div>
+      <figure class="foto smal"><img src="foto/schrodinger.jpg" width="280" height="396" alt="Portret van een man met een ronde bril en een stropdas." loading="lazy"><figcaption>Erwin Schrödinger in 1933, het jaar van zijn Nobelprijs. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Erwin_Schr%C3%B6dinger_%281933%29.jpg" target="_blank" rel="noopener">Nobelstichting</a>, publiek domein, verkleind.</figcaption></figure>
+    </li>
+    <li>
+      <p class="jaar">25 juni 1926</p>
+      <div class="scene"><h3>Een voetnoot over kans</h3><p>Maar wat gólft er? Schrödinger hoopt op iets tastbaars, een uitgesmeerd elektron. Max Born leest de golf anders: ze zegt hoe groot de <b>kans</b> is om het elektron ergens te vinden. Hoe hoger de golf, hoe groter de kans. Dat het om het kwadraat van de hoogte gaat, zet hij pas op het laatst <a href="https://www.neo-classical-physics.info/uploads/3/0/6/5/3065888/born_-_qm_for_collisions_i.pdf" target="_blank" rel="noopener">in een voetnoot</a>. Achtentwintig jaar later krijgt hij er de Nobelprijs voor.</p><p>Hier breekt de natuurkunde met iets ouds. Ook wie alles weet, kan niet zeggen waar het volgende elektron komt.</p>
+      <blockquote>Een innerlijke stem zegt me dat dit nog niet het ware is. Ik ben er in elk geval van overtuigd dat Hij niet dobbelt.<p>Albert Einstein aan Max Born, <a href="https://physicstoday.aip.org/letters/albert-einstein-to-max-born-1" target="_blank" rel="noopener">4 december 1926</a>. Met ‘Hij’ bedoelde Einstein de orde in de natuur.</p></blockquote></div>
+      <figure class="foto smal"><img src="foto/born.jpg" width="500" height="667" alt="Portret van een man in pak." loading="lazy"><figcaption>Max Born. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Max_Born.jpg" target="_blank" rel="noopener">maker onbekend</a>, publiek domein, verkleind.</figcaption></figure>
+    </li>
+  </ol>
+  <figure class="foto breedfoto"><img src="foto/solvay.jpg" width="1600" height="1158" alt="Negenentwintig mensen in drie rijen op een groepsfoto voor een gebouw. Op de voorste rij, in het midden, zit Einstein." loading="lazy"><figcaption>Brussel, oktober 1927. Bijna iedereen uit dit verhaal staat erop. Voorste rij: Planck is de tweede van links, naast hem Marie Curie, dan Lorentz en Einstein. In de middelste rij rechts zitten De Broglie, Born en Bohr. Achteraan staan Schrödinger in het midden, en Pauli en Heisenberg meer naar rechts. Van de 29 kregen er 17 een Nobelprijs. Einstein bedacht er elke dag een proef die de theorie moest breken, en Bohr vond steeds de fout. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Solvay_conference_1927.jpg" target="_blank" rel="noopener">Benjamin Couprie</a>, publiek domein, verkleind.</figcaption></figure>
+  <div class="diepen"><details class="diep"><summary>De vergelijking van Schrödinger en de regel van Born</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>i</mi><mi>&#x0210F;</mi><mfrac><mrow><mo>&#x02202;</mo><mi>&#x003C8;</mi></mrow><mrow><mo>&#x02202;</mo><mi>t</mi></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><msup><mi>&#x0210F;</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><mi>m</mi></mrow></mfrac><mfrac><mrow><msup><mo>&#x02202;</mo><mrow><mn>2</mn></mrow></msup><mi>&#x003C8;</mi></mrow><mrow><mo>&#x02202;</mo><msup><mi>x</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>&#x0002B;</mo><mi>V</mi><mi>&#x003C8;</mi></mrow></math><p>ψ is de golf. Links staat hoe ze in de tijd verandert. Rechts zorgt de eerste term voor uitlopen en buigen, en V beschrijft de omgeving, zoals een wand of een kern. ħ is h gedeeld door 2π.</p></div>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><msup><mo stretchy="false">&#x0007C;</mo><mrow><mn>2</mn></mrow></msup></mrow></math><p>De regel van Born: de kans om het deeltje bij x te vinden is het kwadraat van de grootte van de golf.</p></div>
+    <p>De vergelijking zelf kent geen toeval. Is ψ nu bekend, dan ligt ψ morgen vast. Het toeval komt pas binnen bij het meten, en daar staat in de vergelijking niets over. Dat gat heet het <b>meetprobleem</b>. Het komt verderop terug bij de kat en bij de uitleggen.</p>
+    <p>ψ is een complex getal: het heeft een grootte en een richting. Die richting heet de fase. Bij het optellen van twee golven telt de fase mee, en daar komen de strepen vandaan. Op de pagina over <a href="../quantumcomputer/#fase">de quantumcomputer</a> kun je er zelf aan draaien.</p>
+  </div></details></div>
+</div></section>
+
+<div class="kolom stukken">
+<section class="stuk" id="onzeker">
+  <div class="praat">
+    <p class="jaar">1927</p>
+    <h2>Krap zitten maakt onrustig</h2>
+    <p>Uit de golf volgt iets wat Heisenberg in 1927 opschreef. Wil je een golf die op één plek zit, dan moet je veel verschillende golflengtes bij elkaar optellen. Maar golflengte ís snelheid, zei De Broglie. Een deeltje op een scherpe plek heeft dus geen scherpe snelheid, en andersom.</p>
+    <p>Dit komt niet door onhandig meten. Het deeltje <i>heeft</i> die twee dingen niet tegelijk precies, zoals een korte tik geen duidelijke toonhoogte heeft.</p>
+    <p>Het verklaart ook waarom atomen niet instorten. Trek het elektron dichter naar de kern en het zit krapper, dus het wordt wilder en duwt terug. Bij een tiende miljoenste millimeter doorsnee is er evenwicht. Zo groot is een atoom.</p>
+    <dl class="stand"><div class="t-gemeten"><dt>Gemeten</dt><dd>Elke proef tot nu toe blijft aan de goede kant van de grens.</dd></div><div class="t-theorie"><dt>Theorie</dt><dd>De grens volgt uit de golf en geldt voor alles, ook voor jou.</dd></div><div class="t-uitleg"><dt>Uitleg</dt><dd>Heeft het deeltje echt geen vaste plaats, of kunnen we die niet kennen? Daar lopen de meningen uiteen.</dd></div></dl>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Boven zie je waar het deeltje kan zijn, onder hoe snel het kan gaan.</b> Een brede bult betekent: dat ligt niet vast. In het midden van de onderste bult staat het stil. Maak de plaats smaller, let op de onderste bult, en laat het deeltje daarna los.</p>
+    <div class="knoppen" id="onz-wie"><button type="button" data-wie="elektron">Een elektron</button><button type="button" data-wie="bacterie">Een bacterie</button></div>
+    <svg id="p-onz" role="img" aria-label="Twee bulten: de spreiding in plaats en de spreiding in snelheid."></svg>
+    <label for="onz-x">Hoe krap houd je het vast? <output id="o-onz-x" for="onz-x"></output></label><input type="range" id="onz-x" min="0" max="1000" value="650">
+    <dl class="meters"><div><dt>Spreiding in plaats</dt><dd id="onz-plek"></dd></div><div><dt>Spreiding in snelheid</dt><dd id="onz-v"></dd></div><div><dt>Tijd</dt><dd id="onz-tijd"></dd></div></dl>
+    <div class="knoppen"><button type="button" class="groot" id="onz-loop">Laat los</button></div>
+    <p id="onz-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>De ongelijkheid, en Heisenbergs eigen misverstand</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x00394;</mi><mi>x</mi><mspace width="0.167em" /><mi>&#x00394;</mi><mi>p</mi><mtext>&#x000A0;</mtext><mo>&#x02265;</mo><mtext>&#x000A0;</mtext><mfrac><mrow><mi>&#x0210F;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>Δx en Δp zijn de spreidingen als je heel veel gelijk voorbereide deeltjes meet, bij de een de plaats en bij de ander de impuls p = mv.</p></div>
+    <p>Heisenberg legde het zelf uit met een microscoop: om een elektron te zien moet je er licht op schieten, en dat geeft een duw. Dat verhaal klopt, maar het is niet waar de formule over gaat. De versie hierboven, van Earle Kennard uit 1927, zegt niets over duwen. Ze gaat over de golf zelf, ook als niemand haar aanraakt.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>&#x003C3;</mi><mrow><mn>0</mn></mrow></msub><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>&#x0210F;</mi><mi>t</mi></mrow><mrow><mn>2</mn><mi>m</mi><msubsup><mi>&#x003C3;</mi><mrow><mn>0</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow></math><p>Zo snel loopt een vrij golfpakket uit. De proef rekent hiermee. Een elektron dat tot op de maat van een atoom vastzat, is na een femtoseconde al twintig keer zo onzeker.</p></div>
+  </div></details></div>
+</section>
+
+<section class="stuk om" id="wolk">
+  <div class="praat">
+    <h2>Geen planeetje, maar een wolk</h2>
+    <p>Hoe ziet een atoom er dan uit? Je kunt vragen waar het elektron is, en je krijgt een antwoord: hier. Doe dat bij duizend gelijke atomen en er ontstaat een wolk van antwoorden. Dat is het eerlijkste plaatje van een atoom dat er is.</p>
+    <p>De wolk is geen spoor van een elektron dat heel snel rondvliegt. Zolang er niets verandert, staat de wolk stil. Daarom straalt een atoom ook niet.</p>
+    <p>Wolfgang Pauli voegde er in 1925 een regel aan toe: elke toestand heeft plaats voor één elektron. Met spin erbij passen er dus twee in elke wolk, en dan is ze vol. Het volgende elektron moet naar een grotere. Zo ontstaat het verschil tussen helium, koolstof en goud, en de hele <a href="https://nl.wikipedia.org/wiki/Periodiek_systeem" target="_blank" rel="noopener">tabel van elementen</a>.</p>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Een plak door het midden van een waterstofatoom.</b> Elke stip is één meting, steeds aan een nieuw atoom. De zwarte punt is de kern, veel te groot getekend. Begin met losse metingen en raad welke vorm het wordt. De maat van het beeld verschilt per wolk, let op de streep linksonder.</p>
+    <canvas id="p-wolk" role="img" aria-label="Stippen die samen de vorm van een elektronenwolk laten zien."></canvas>
+    <div class="knoppen" id="wolk-wat"><button type="button" data-wolk="1s">Trede 1</button><button type="button" data-wolk="2s">Trede 2, rond</button><button type="button" data-wolk="2p">Trede 2, twee kanten</button><button type="button" data-wolk="3d">Trede 3</button></div>
+    <div class="knoppen"><button type="button" class="groot" id="wolk-een">Meet één atoom</button><button type="button" id="wolk-veel">Meet er heel veel</button></div>
+    <p class="teller"><output id="wolk-n">0</output> metingen</p>
+    <p id="wolk-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>De formules van de wolken, en waarom materie stevig is</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003C8;</mi><mrow><mn>1</mn><mi>s</mi></mrow></msub><msup><mo stretchy="false">&#x0007C;</mo><mrow><mn>2</mn></mrow></msup><mo>&#x0221D;</mo><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>r</mi><mo>&#x0002F;</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mo stretchy="false">&#x0007C;</mo><msub><mi>&#x003C8;</mi><mrow><mn>2</mn><mi>p</mi></mrow></msub><msup><mo stretchy="false">&#x0007C;</mo><mrow><mn>2</mn></mrow></msup><mo>&#x0221D;</mo><msup><mi>z</mi><mrow><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>r</mi><mo>&#x0002F;</mo><msub><mi>a</mi><mrow><mn>0</mn></mrow></msub></mrow></msup></mrow></math><p>r is de afstand tot de kern, z de hoogte erboven en a₀ de bohrstraal: 0,0529 nanometer. Elke stip in de proef is geloot uit zo’n formule.</p></div>
+    <p>De namen zijn 1s, 2s, 2p en 3d. De wolk 3d op de pagina is die met magnetisch getal nul. Bij 2s zit er een schil waar de golf van teken wisselt, en daar is de kans nul. Dezelfde soort lege plek als tussen de strepen op het scherm.</p>
+    <p>Je leest vaak dat een atoom ‘voor 99,9 procent leeg’ is en dat je dus eigenlijk door een muur zou moeten kunnen. Dat klopt niet. De wolk vult het hele atoom. Dat je niet door de vloer zakt, komt door Pauli’s regel samen met de onzekerheid: elektronen in elkaar drukken kost energie. Freeman Dyson en Andrew Lenard bewezen in 1967 dat gewone materie zonder die regel ineen zou storten. In een <a href="../zwarte-gaten/#ster">witte dwerg</a> houdt hij een hele ster overeind, tot het gewicht te groot wordt.</p>
+  </div></details></div>
+</section>
+</div>
+
+<section class="band" id="tunnel"><div class="kolom">
+  <div class="kopstuk"><p class="jaar">1928</p><h2>Door een muur waar je niet overheen kunt</h2></div>
+  <div class="naast">
+    <div class="praat">
+      <p>Rol een knikker tegen een heuvel met te weinig vaart en hij komt terug, elke keer. Een golf houdt niet abrupt op bij een wand. Ze sterft er snel in uit. Is de wand dun, dan is er aan de andere kant nog een restje golf over. En waar golf is, is kans.</p>
+      <p>George Gamow, 24 jaar en op bezoek in Göttingen, loste er in 1928 een raadsel mee op. Uranium schiet af en toe een brokje uit zijn kern, terwijl dat brokje te weinig energie heeft om over de rand te komen. Het <b>tunnelt</b> erdoor. Ronald Gurney en Edward Condon bedachten tegelijk hetzelfde.</p>
+    </div>
+    <div class="praat">
+      <p>Zonder tunnelen zou <a href="../kernfusie/#zon">de zon niet branden</a>: ze is eigenlijk te koud om kernen tegen elkaar te krijgen. En in 1984 en 1985 lieten John Clarke, Michel Devoret en John Martinis zien dat ook een elektrische schakeling die je in je hand kunt houden, als geheel kan tunnelen. Zij kregen er <a href="https://www.nobelprize.org/prizes/physics/2025/press-release/" target="_blank" rel="noopener">de Nobelprijs van 2025</a> voor.</p>
+      <p>Het elektron leent onderweg geen energie, al lees je dat vaak. Aan de andere kant heeft het precies evenveel als ervoor.</p>
+    </div>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Van links komt één elektron aan, als blauwe golf.</b> Hoe hoger de golf, hoe groter de kans om het daar te vinden. De donkere streep is de wand. De oranje stippellijn is de energie van het elektron, en die blijft onder de bovenkant van de wand. Schiet, kijk wat er doorkomt en meet dan.</p>
+    <canvas id="p-tunnel" role="img" aria-label="Een golf botst op een dunne wand. Een deel kaatst terug en een klein deel komt aan de andere kant."></canvas>
+    <div class="schuiven"><div><label for="tun-b">Dikte van de wand <output id="o-tun-b" for="tun-b"></output></label><input type="range" id="tun-b" min="4" max="60" value="14"></div><div><label for="tun-e">Energie <output id="o-tun-e" for="tun-e"></output></label><input type="range" id="tun-e" min="14" max="43" value="26"></div></div>
+    <div class="knoppen"><button type="button" class="groot" id="tun-schiet">Schiet een elektron</button><button type="button" id="tun-meet" disabled>Meet waar het is</button></div>
+    <p id="tun-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="tweedelig gelijk">
+    <div class="praat">
+      <h3>Een naald die atomen voelt</h3>
+      <p>Omdat tunnelen zo snel uitdooft, is het een ongelooflijk fijne liniaal. Houd een scherpe naald vlak boven metaal en zet er een spanning op. Er loopt een beetje stroom door de lege ruimte. Ga een tiende nanometer omhoog en er is nog maar een negende van over.</p>
+      <p>Gerd Binnig en Heinrich Rohrer bouwden er in 1981 bij IBM in Zürich een microscoop mee. Toen de eerste losse atomen op hun scherm verschenen, <a href="https://nobelprize.org/uploads/2018/06/binnig-lecture.pdf" target="_blank" rel="noopener">kon Binnig niet ophouden met kijken</a>. Het was, zei hij, alsof hij een nieuwe wereld binnenging.</p>
+      <figure class="foto"><img src="foto/stm.jpg" width="500" height="480" alt="Een geel met bruin beeld met schuine brede banen, opgebouwd uit rijen heel kleine bobbeltjes." loading="lazy"><figcaption>Goud onder zo’n microscoop, aan de TU Eindhoven in 2006. De kleinste korreltjes zijn losse atomen. De brede banen ontstaan doordat de bovenste laag atomen zich anders schikt dan de lagen eronder. De kleur is gekozen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" target="_blank" rel="noopener">Erwin Rossen</a>, publiek domein, verkleind.</figcaption></figure>
+    </div>
+    <figure class="proef">
+      <p class="kijkwijzer"><b>Onder zie je de atomen van opzij, met een naald erboven.</b> Beweeg de naald met de schuif. Hij houdt de tunnelstroom gelijk en gaat dus op en neer. De roze lijn bovenaan tekent die beweging, uitvergroot. Zoek de twee plekken die anders zijn.</p>
+      <svg id="p-stm" role="img" aria-label="Een naald schuift over een rij atomen en tekent hun vorm."></svg>
+      <label for="stm-x">Plaats van de naald</label><input type="range" id="stm-x" min="0" max="1000" value="30">
+      <p id="stm-tekst" class="uitkomst" aria-live="polite"></p>
+    </figure>
+  </div>
+  <div class="diepen"><details class="diep"><summary>De kans op tunnelen, en waarom uranium miljarden jaren wacht</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>T</mi><mo>&#x02248;</mo><mfrac><mrow><mn>16</mn><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msup><mi>V</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mspace width="0.167em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>2</mn><mi>&#x003BA;</mi><mi>a</mi></mrow></msup><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003BA;</mi><mo>&#x0003D;</mo><mfrac><mrow><msqrt><mrow><mn>2</mn><mi>m</mi><mo stretchy="false">&#x00028;</mo><mi>V</mi><mo>&#x02212;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow></msqrt></mrow><mrow><mi>&#x0210F;</mi></mrow></mfrac></mrow></math><p>T is de kans, a de dikte van de wand, V de hoogte en E de energie. De dikte staat in de macht: twee keer zo dik maakt de kans niet half zo groot, maar kwadraat zo klein.</p></div>
+    <p>De proef lost de vergelijking van Schrödinger stap voor stap op, voor een elektron en een wand van 4,5 elektronvolt. Zo hoog is de rand van een gewoon metaal. De golf heeft een kleine spreiding in energie, daarom wijkt de uitkomst iets af van de formule.</p>
+    <p>Bij kernen is het effect extreem. Een brokje uit uranium-238 heeft 4,3 miljoen elektronvolt en wacht gemiddeld miljarden jaren. Een brokje uit polonium-214 heeft er 7,8, nog geen twee keer zoveel, en is binnen een duizendste seconde weg.</p>
+    <p>Hoelang duurt tunnelen? Daar is geen eenvoudig antwoord op, want ‘tijd in de wand’ is niet vanzelf een meetbare grootheid. Verschillende manieren van meten geven verschillende getallen.</p>
+  </div></details></div>
+</div></section>
+
+<div class="kolom stukken">
+<section class="stuk" id="filters">
+  <div class="praat">
+    <h2>Een extra filter laat méér licht door</h2>
+    <p>De gekste regel van de theorie kun je thuis nadoen met zonnebrillen. Licht trilt in een richting. Een polariserend filter laat alleen licht door dat in zijn richting trilt. Zet een staand filter voor een liggend filter en het is donker.</p>
+    <p>Schuif er nu een schuin filter tussen. Er komt weer licht door. Een filter kan toch alleen tegenhouden?</p>
+    <p>Dat is het punt: een meting is geen aflezen. Wat door het staande filter komt, is ook een mengsel van twee schuine richtingen. Zo’n mengsel heet <b>superpositie</b>. Het schuine filter dwingt een keuze af. Daarna ís het foton schuin, en is het vergeten dat het staand was. Van een schuin foton komt de helft door het liggende filter.</p>
+    <p class="thuis"><b>Zelf doen.</b> Kijk met een polariserende zonnebril naar een laptop of ander lcd-scherm en draai je hoofd een kwartslag. Bij één stand wordt het scherm donker. Houd dan een tweede zonnebril schuin tussen je bril en het scherm.</p>
+  </div>
+  <figure class="proef">
+    <p class="kijkwijzer"><b>Licht gaat van links naar rechts door de filters.</b> De dikte van de oranje straal is hoeveel er over is. De spijlen laten zien in welke richting een filter doorlaat. Begin met twee filters en zet er dan een tussen.</p>
+    <svg id="p-fil" role="img" aria-label="Een lichtstraal gaat door twee of drie polarisatiefilters."></svg>
+    <div class="knoppen"><button type="button" class="groot" id="fil-midden" aria-pressed="false">Zet er een filter tussen</button><button type="button" id="fil-tel">Stuur 1.000 fotonen</button></div>
+    <label for="fil-h">Stand van het middelste filter <output id="o-fil-h" for="fil-h"></output></label><input type="range" id="fil-h" min="0" max="90" value="20">
+    <p id="fil-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>Superpositie als pijl: een toestand op twee manieren opgeschreven</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x0007C;</mo><mspace width="negativethinmathspace" /><mo>&#x02191;</mo><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>cos</mi><mi>&#x003B8;</mi><mspace width="0.167em" /><mo stretchy="false">&#x0007C;</mo><mo>&#x02197;</mo><mi>&#x027E9;</mi><mo>&#x02212;</mo><mi>sin</mi><mi>&#x003B8;</mi><mspace width="0.167em" /><mo stretchy="false">&#x0007C;</mo><mo>&#x02196;</mo><mi>&#x027E9;</mi></mrow></math><p>Een staand foton, geschreven als mengsel van twee richtingen die θ gedraaid zijn. De kans om door het schuine filter te komen is het kwadraat van het eerste getal: cos²θ.</p></div>
+    <p>‘In superpositie zijn’ is dus geen vreemde extra eigenschap. Elke toestand is een superpositie als je haar vanuit een andere richting bekijkt. Een staand foton is staand én een gelijk mengsel van twee schuine richtingen.</p>
+    <p>Voor een felle straal geeft de oude golftheorie precies hetzelfde percentage, dat is de wet van Malus uit 1809. Het kwantumdeel zit in het losse foton. Dat gaat er helemaal door of helemaal niet, en welke van de twee is niet te voorspellen.</p>
+  </div></details></div>
+</section>
+</div>
+<section class="keerpunt" id="meten"><div class="kolom">
+  <h2>Wie of wat maakt er een einde aan?</h2>
+  <div class="tweedelig">
+    <div class="praat">
+      <p>Terug naar de openingen. Zet een meter bij de wand en de strepen verdwijnen. Veel boeken zeggen dan: omdat iemand kijkt. Dat is een van de hardnekkigste misverstanden over kwantummechanica.</p>
+      <p>Kies hiernaast zelf wat er bij de openingen gebeurt, en let op of een kijkend mens iets uitmaakt.</p>
+      <div class="knoppen onder" id="meet-wie"><button type="button" data-wie="niets">Er gebeurt niets</button><button type="button" data-wie="lucht">Er hangt lucht</button><button type="button" data-wie="uit">Een meter, en niemand leest hem</button><button type="button" data-wie="mens">Een meter, en jij leest hem</button></div>
+      <p id="meet-tekst" class="uitkomst hoog" aria-live="polite"></p>
+      <p>Wat telt, is of er ergens in de wereld een spoor achterblijft van welke kant het op ging. Zo’n spoor mag in één luchtmolecuul zitten. Dit weglekken heet <a href="https://nl.wikipedia.org/wiki/Decoherentie" target="_blank" rel="noopener">decoherentie</a>. Het gaat bij grote, warme dingen zo snel dat je er nooit iets van merkt.</p>
+    </div>
+    <figure class="proef">
+      <p class="kijkwijzer"><b>Dezelfde proef als bovenaan, steeds met 1.600 elektronen.</b> Onder de wand en de bron, boven het scherm. Vergelijk de strepen bij de vier keuzes.</p>
+      <canvas id="p-meet" role="img" aria-label="Het scherm met of zonder strepen, afhankelijk van wat er bij de openingen gebeurt."></canvas>
+    </figure>
+  </div>
+
+  <div class="kat">
+    <p class="jaar">1935</p>
+    <h3>De kat was bedoeld als bezwaar</h3>
+    <div class="naast"><div class="praat">
+      <p>In de zomer van 1935 schreef Einstein aan Schrödinger over <a href="https://physicsworld.com/a/the-cat-that-never-dies/" target="_blank" rel="noopener">een vat buskruit</a> dat volgens de theorie tegelijk ontploft en niet ontploft zou zijn. Onzin, vond hij. Schrödinger was het met hem eens en maakte er een kat van. Zijn beroemde voorbeeld was dus geen beschrijving van hoe katten zijn. Hij noemde het zelf een belachelijk geval.</p>
+    </div><div class="praat">
+      <p>De vraag erachter is serieus. De vergelijking geldt voor het atoom. De teller bestaat uit atomen, de hamer ook, de kat ook. Waar in deze keten houdt het mengsel op?</p>
+    </div></div>
+    <figure class="plaat proef">
+      <p class="kijkwijzer"><b>De kist van Schrödinger, opengesneden.</b> De keten loopt van links naar rechts: vervalt het atoom, dan slaat de teller aan, valt de hamer, breekt het flesje en sterft de kat. Tik op een cijfer en kies waar jij de grens zou leggen.</p>
+      <svg id="p-kist" role="img" aria-label="Doorsnede van een kist met een atoom, een teller, een hamer, een flesje en een kat."></svg>
+    </figure>
+    <div class="cijferlijst" id="kist-lijst" role="group" aria-label="Kies een onderdeel"></div>
+    <p id="kist-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </div>
+  <dl class="stand"><div class="t-gemeten"><dt>Gemeten</dt><dd>Strepen verdwijnen geleidelijk als er meer botsingen zijn, precies zo snel als berekend. Er hoeft niemand bij te zijn.</dd></div><div class="t-theorie"><dt>Theorie</dt><dd>De twee mogelijkheden kunnen elkaar niet meer beïnvloeden zodra de omgeving het verschil kent. De kat is dus nooit merkbaar allebei.</dd></div><div class="t-uitleg"><dt>Uitleg</dt><dd>Waarom je dan één van de twee ziet, en wat er met de andere gebeurt, zegt de theorie niet.</dd></div></dl>
+  <div class="diepen"><details class="diep"><summary>Decoherentie gemeten, met koolstofmoleculen en een beetje lucht</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>V</mi><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>V</mi><mrow><mn>0</mn></mrow></msub><mspace width="0.167em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mi>p</mi><mo>&#x0002F;</mo><msub><mi>p</mi><mrow><mn>0</mn></mrow></msub></mrow></msup></mrow></math><p>V is het contrast van de strepen en p de druk van het gas. Bij druk p₀ is er nog 37 procent van het contrast over.</p></div>
+    <p>In 2003 lieten Klaus Hornberger en collega’s in Wenen <a href="https://arxiv.org/abs/quant-ph/0303093" target="_blank" rel="noopener">heel langzaam gas</a> in hun vacuümkamer, terwijl er moleculen van zeventig koolstofatomen doorheen vlogen. Voor gewone lucht maten ze p₀ = 1,05 · 10⁻⁶ millibar, en berekend was 1,13. De proef rekent met de gemeten waarde.</p>
+    <p class="kijkwijzer"><b>De blauwe lijn is het aantal moleculen per plek.</b> Hoge toppen en diepe dalen zijn duidelijke strepen. Laat er wat lucht bij.</p>
+    <svg id="p-druk" role="img" aria-label="Strepenpatroon dat vlakker wordt als de druk stijgt."></svg>
+    <label for="druk">Druk van de lucht <output id="o-druk" for="druk"></output></label><input type="range" id="druk" min="3" max="400" value="3">
+    <p id="druk-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>In de wiskunde raakt het deeltje verstrengeld met zijn omgeving. Kijk je daarna alleen naar het deeltje, dan zijn de kruistermen weg die de strepen maakten. Wat overblijft is een gewone kansverdeling: het één of het ander. Dat lost een deel van het meetprobleem op, namelijk waarom je nooit een halve kat ziet. Het lost niet op waarom er één uitkomst is.</p>
+  </div></details></div>
+</div></section>
+
+<div class="kolom stukken">
+<section class="stuk een" id="bell">
+  <div class="kopstuk"><p class="jaar">1935 tot nu</p><h2>Twee deeltjes, één antwoord</h2></div>
+  <div class="naast">
+    <div class="praat">
+      <p>Einstein had nog een pijl op zijn boog. Met Boris Podolsky en Nathan Rosen beschreef hij in 1935 twee deeltjes die samen één golf delen. Meet je het ene, dan weet je direct iets over het andere, hoe ver weg ook. Schrödinger noemde dat <b>verstrengeling</b>.</p>
+      <p>Einstein geloofde niet in wat hij later <a href="https://todayinsci.com/QuotationsCategories/S_Cat/Spooky-Quotations.htm" target="_blank" rel="noopener">‘spookachtige werking op afstand’</a> noemde. Zijn verklaring was gewoner: de antwoorden liggen van tevoren vast, alleen vertelt de theorie dat niet. Zoals bij een paar handschoenen in twee koffers. Bijna dertig jaar lang leek dat een kwestie van smaak.</p>
+      <p>Toen kwam John Bell, een Noord-Ier die bij CERN aan deeltjesversnellers werkte. In 1964 vond hij een manier om het te meten. Je kunt zijn idee spelen als een spel.</p>
+    </div>
+    <figure class="foto staand"><img src="foto/bohr.jpg" width="898" height="1300" alt="Twee mannen zitten onderuitgezakt op een bank in een donkere kamer. De ene rookt en kijkt opzij, de andere leunt met een hand in de lucht achterover." loading="lazy"><figcaption>Bohr en Einstein in december 1925, op de foto gezet door Paul Ehrenfest. Ze bleven het hun leven lang oneens, en bleven vrienden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Niels_Bohr_Albert_Einstein_by_Ehrenfest.jpg" target="_blank" rel="noopener">Paul Ehrenfest</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <div class="tweedelig">
+    <figure class="proef">
+      <p class="kijkwijzer"><b>Het spel.</b> Anna en Bram zitten ver uit elkaar. Elke ronde krijgt ieder een kaart, rood of blauw, en zegt ja of nee. Ze winnen als ze hetzelfde zeggen. Alleen bij twee blauwe kaarten moeten ze juist verschillen. Het vierkant toont de vier mogelijke kaartparen, met Anna’s kaart van boven naar beneden en die van Bram van links naar rechts. De schaal onderaan is hoe vaak ze winnen.</p>
+      <svg id="p-bell" role="img" aria-label="Anna en Bram, de vier kaartparen en een schaal met het percentage gewonnen rondes."></svg>
+    </figure>
+    <div class="paneel">
+      <div class="knoppen" id="bell-wijze"><button type="button" data-wijze="briefje">Met een briefje vooraf</button><button type="button" data-wijze="paar">Met verstrengelde deeltjes</button></div>
+      <div id="bell-briefje" class="briefje"></div>
+      <div class="knoppen"><button type="button" class="groot" id="bell-speel">Speel 245 rondes</button><button type="button" id="bell-veel">Speel er 20.000</button></div>
+      <p id="bell-tekst" class="uitkomst hoog" aria-live="polite"></p>
+      <p class="kop-klein">En als Anna alleen haar eigen lijst ziet?</p>
+      <p id="bell-een" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="naast">
+    <div class="praat">
+      <p>Er zijn zestien manieren om de briefjes in te vullen. Geen enkele haalt meer dan drie van de vier. Dat geldt ook als je elke ronde een ander briefje gebruikt, en ook als de deeltjes zelf een onzichtbaar briefje bij zich dragen. Met verstrengelde deeltjes voorspelt de theorie ruim 85 procent.</p>
+      <p>John Clauser las Bells artikel en wilde het weten. Samen met Stuart Freedman deed hij in Berkeley <a href="https://www.aip.org/history/entanglement-experiment-2" target="_blank" rel="noopener">de eerste echte proef</a>, in 1972. Hij hoopte dat Einstein gelijk kreeg. Dat kreeg Einstein niet. In 1982 liet Alain Aspect bij Parijs de richting van de filters wisselen terwijl de fotonen al onderweg waren. Zo konden ze niets meer afspreken.</p>
+      <p>In 2015 sloot een groep in Delft <a href="https://arxiv.org/abs/1508.05949" target="_blank" rel="noopener">de laatste bekende achterdeurtjes tegelijk</a>. Twee elektronen, in diamantjes op 1,3 kilometer van elkaar aan weerszijden van de campus, speelden in 220 uur 245 rondes. Ze wonnen er 196. In 2017 lukte het ook <a href="https://arxiv.org/abs/1707.01339" target="_blank" rel="noopener">met een Chinese satelliet</a>, over 1.200 kilometer. Clauser, Aspect en Anton Zeilinger kregen de <a href="https://www.nobelprize.org/prizes/physics/2022/popular-information/" target="_blank" rel="noopener">Nobelprijs van 2022</a>.</p>
+      <p><b>Kun je er sneller dan het licht mee bellen?</b> Nee. Bekijk alleen de lijst van Anna: ja en nee, even vaak, puur toeval, wat Bram ook doet. Het verband zie je pas als iemand beide lijsten naast elkaar legt. En die lijsten moeten gewoon met de post.</p>
+    </div>
+    <div class="praat">
+      <figure class="foto staand"><img src="foto/wu.jpg" width="900" height="1148" alt="Een vrouw in een donkere zijden jurk bedient draaiknoppen aan een wand vol meetapparatuur." loading="lazy"><figcaption>Chien-Shiung Wu. Zij en Irving Shaknov maten in 1950 aan fotonenparen die, achteraf gezien, verstrengeld waren. Volgens sommige historici was dat <a href="https://www.aip.org/history/entanglement-experiment-1" target="_blank" rel="noopener">de allereerste keer</a>. In hun artikel komt het woord niet voor. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Chien-shiung_Wu_%281912-1997%29_C.jpg" target="_blank" rel="noopener">Smithsonian Institution</a>, publiek domein, verkleind.</figcaption></figure>
+      <figure class="foto staand"><img src="foto/clauser.jpg" width="500" height="493" alt="Twee mannen met een kartonnen bekertje in gesprek. De linker heft een vinger op, de rechter neemt een slok." loading="lazy"><figcaption>John Clauser (links) in 2010, in gesprek met natuurkundige Mike Nauenberg. Beeld: <a href="https://commons.wikimedia.org/wiki/File:John_Clauser_conversing_with_Mike_Nauenberg.jpg" target="_blank" rel="noopener">Nick Herbert</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl" target="_blank" rel="noopener">CC BY 3.0</a>, verkleind.</figcaption></figure>
+    </div>
+  </div>
+  <dl class="stand"><div class="t-gemeten"><dt>Gemeten</dt><dd>Verstrengelde deeltjes winnen vaker dan 75 procent. Nooit is er zo een bericht verstuurd.</dd></div><div class="t-theorie"><dt>Theorie</dt><dd>Het paar heeft samen één golf. Losse eigenschappen per deeltje staan er niet in.</dd></div><div class="t-uitleg"><dt>Uitleg</dt><dd>Was er niets vooraf bepaald, of werkt er iets sneller dan licht zonder dat je het kunt gebruiken? Minstens één gewone gedachte moet je opgeven.</dd></div></dl>
+  <div class="diepen"><details class="diep"><summary>Waarom een briefje nooit boven drie van de vier komt</summary><div class="diep-in">
+    <p>Noem de antwoorden a₀ en a₁ voor Anna bij rood en blauw, en b₀ en b₁ voor Bram. Alle vier de rondes winnen betekent: a₀ = b₀, a₀ = b₁, a₁ = b₀ en a₁ ≠ b₁. Uit de eerste drie volgt a₁ = b₀ = a₀ = b₁. Dat botst met de vierde. Er gaat er dus altijd minstens één mis. Een mengsel van briefjes is een gemiddelde van zulke lijsten en komt er ook niet boven.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mrow><mtext>kwantum</mtext></mrow></msub><mo>&#x0003D;</mo><msup><mi>cos</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mn>22</mn><mrow><mo>&#x0002C;</mo></mrow><msup><mn>5</mn><mrow><mo>&#x02218;</mo></mrow></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>4</mn></mrow></mfrac><mo>&#x02248;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>854</mn></mrow></math><p>De hoogste winstkans met een verstrengeld paar. Anna meet haar deeltje in richting 0 of 45 graden, Bram in richting 22,5 of −22,5 graden. Meer laat de theorie niet toe. Dat bewees Boris Tsirelson in 1980.</p></div>
+    <p>Natuurkundigen gebruiken meestal de score S = 8P − 4. Briefjes halen hooguit 2, kwantum 2,83. In Delft was S = 2,42 ± 0,20. Met briefjes is zo’n uitslag niet onmogelijk, alleen onwaarschijnlijk: de kans was 3,9 procent. Latere proeven haalden veel meer zekerheid. Op de pagina over <a href="../quantumcomputer/#verstrengeling">de quantumcomputer</a> kun je de hoeken zelf instellen.</p>
+    <p>Wat moet je opgeven? De stelling gebruikt drie aannames. Uitkomsten volgen uit iets wat er al was, invloed gaat niet sneller dan licht, en de keuze van de kaarten hangt niet stiekem samen met de deeltjes. De theorie van Bohm laat de tweede vallen. De meeste andere uitleggen laten de eerste vallen.</p>
+    <p>Bell had een voorganger. John von Neumann had in 1932 bewezen dat verborgen briefjes onmogelijk zijn. De Duitse filosofe en wiskundige Grete Hermann schreef in 1935 dat <a href="https://arxiv.org/abs/0812.3986" target="_blank" rel="noopener">er een gat in dat bewijs zat</a>. Bijna niemand las het. Bell vond het gat dertig jaar later opnieuw. Of ze precies hetzelfde bezwaar hadden, daarover zijn historici het <a href="https://arxiv.org/abs/1801.09305" target="_blank" rel="noopener">niet eens</a>.</p>
+  </div></details></div>
+</section>
+</div>
+
+<section class="band" id="dagelijks"><div class="kolom">
+  <div class="kopstuk"><h2>Je hebt het in je broekzak</h2></div>
+  <p class="inleiding">In 1947 maakten onderzoekers bij Bell Labs de eerste transistor, in 1960 scheen de eerste laser. Beide waren niet te bedenken zonder de treden en golven uit de jaren twintig. Nu zit bijna alles van deze pagina in één apparaat.</p>
+  <figure class="plaat proef">
+    <p class="kijkwijzer"><b>Een telefoon, opengelegd.</b> De onderdelen zijn uitvergroot en uit elkaar geschoven. Tik op een cijfer om te zien welke regel van deze pagina erin werkt.</p>
+    <svg id="p-toestel" role="img" aria-label="Opengewerkte telefoon met scherm, rekenchip, opslag, camera, navigatiechip, luidspreker en behuizing."></svg>
+  </figure>
+  <div class="cijferlijst" id="toestel-lijst" role="group" aria-label="Kies een onderdeel"></div>
+  <p id="toestel-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  <div class="naast">
+    <div class="praat">
+      <h3>En buiten je telefoon</h3>
+      <p><b>De MRI-scan.</b> In je lichaam zitten heel veel waterstofkernen, en elke kern heeft spin. Een sterke magneet zet er een klein beetje lijn in, een radiogolf tikt ze om, en bij het terugvallen zenden ze een signaal uit. Daar maakt de computer <a href="https://nl.wikipedia.org/wiki/Magnetic_Resonance_Imaging" target="_blank" rel="noopener">een beeld</a> van.</p>
+      <p><b>De kleuren om je heen.</b> Een blad is groen omdat de elektronen in bladgroen alleen bepaalde sprongen kunnen maken, en daarvoor rood en blauw licht nodig hebben. Wat je oog daarmee doet, staat op de pagina over <a href="../kleur/">kleur en licht</a>.</p>
+      <p><b>De zon op je dak.</b> In een zonnepaneel tilt één pakketje licht één elektron over het verboden gebied heen.</p>
+    </div>
+    <div class="praat">
+      <h3>Waar het níet in zit</h3>
+      <p>Het woord staat ook op armbanden, matten en apparaten die je ‘kwantumenergie’ zouden herstellen. Daar is niets van gemeten. Skeptici bekeken zo’n apparaat, dat via een koptelefoon organen zou scannen, en schreven: <a href="https://skepp.be/nl/node/2046" target="_blank" rel="noopener">wie zich op kwantumtherapie beroept, geeft een zeker teken van misleiding</a>.</p>
+      <p>De redenering klopt ook niet. Dat waarnemen iets verandert, gaat over losse deeltjes die van alles zijn afgeschermd. Een lichaam is warm, nat en vol botsingen. Met je gedachten een meting sturen lukt zelfs in het laboratorium niet: de uitkomst van één meting is door niemand te kiezen.</p>
+    </div>
+  </div>
+  <div class="diepen"><details class="diep"><summary>Hoe goed klopt de theorie eigenlijk?</summary><div class="diep-in">
+    <p>De gewone kwantummechanica is niet het einde van het verhaal. Paul Dirac bracht haar in 1928 in overeenstemming met de relativiteitstheorie. Uit zijn vergelijking volgde vanzelf de spin, en ook iets onverwachts: <a href="https://nl.wikipedia.org/wiki/Antimaterie" target="_blank" rel="noopener">antimaterie</a>, die vier jaar later werd gevonden. Rond 1948 kwam de theorie voor licht en elektronen samen, van Richard Feynman, Julian Schwinger en Sin-Itiro Tomonaga. Daarin zijn deeltjes trillingen van velden.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>g</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0003D;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>001</mn><mspace width="0.167em" /><mn>159</mn><mspace width="0.167em" /><mn>652</mn><mspace width="0.167em" /><mn>180</mn><mspace width="0.167em" /><mn>59</mn><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mn>13</mn><mo stretchy="false">&#x00029;</mo></mrow></math><p>Hoe sterk een elektron als magneetje is, gemeten in 2023. Het getal tussen haakjes is de onzekerheid in de laatste twee cijfers.</p></div>
+    <p>Die meting, <a href="https://arxiv.org/abs/2209.13084" target="_blank" rel="noopener">door Xing Fan en collega’s</a>, is tot op ongeveer een tiende van een biljoenste nauwkeurig. De theorie klopt ermee tot op ongeveer een biljoenste. Verder vergelijken lukt nog niet, omdat twee metingen van een getal dat de theorie nodig heeft elkaar tegenspreken.</p>
+  </div></details></div>
+</div></section>
+
+<section class="keerpunt" id="uitleg"><div class="kolom">
+  <h2>Door welke opening ging het nu?</h2>
+  <p class="inleiding">Over de stippen is iedereen het eens, en over de rekenregels ook. Over wat er tussen de wand en het scherm gebeurt niet. In 2025 vroeg het blad Nature het aan ruim 1.100 onderzoekers. Van hen koos <a href="https://thequantuminsider.com/2025/08/02/a-century-into-quantum-mechanics-physicists-still-cant-agree-what-it-means-nature-survey-shows/" target="_blank" rel="noopener">36 procent voor Kopenhagen</a>, 17 procent voor een uitleg waarin de golf over kennis gaat (zoals QBisme), 15 procent voor vele werelden en 7 procent voor Bohm. Maar een kwart dacht dat hun eigen keuze ook echt klopt.</p>
+  <div class="tweedelig">
+    <figure class="proef">
+      <p class="kijkwijzer"><b>Weer van onder naar boven: wand, ruimte ertussen, scherm.</b> De stippen op het scherm komen bij elke uitleg uit dezelfde berekening. Alleen het deel ertussen verandert, want dat is wat mensen erbij denken. Kies een uitleg en stuur één elektron.</p>
+      <canvas id="p-uitleg" role="img" aria-label="Dezelfde proef met vijf verschillende verhalen over wat er onderweg gebeurt."></canvas>
+    </figure>
+    <div class="paneel">
+      <div class="knoppen onder" id="uitleg-knop"></div>
+      <div class="knoppen"><button type="button" class="groot" id="uitleg-een">Eén elektron</button><button type="button" id="uitleg-veel">Driehonderd</button><button type="button" id="uitleg-wis">Wis</button></div>
+      <p class="teller"><output id="uitleg-n">0</output> elektronen</p>
+      <p id="uitleg-kern" class="uitkomst" aria-live="polite"></p>
+      <p id="uitleg-tekst"></p>
+    </div>
+  </div>
+  <div class="diepen"><details class="diep"><summary>Zijn het smaken, of kun je het ooit meten?</summary><div class="diep-in">
+    <p>Kopenhagen, vele werelden, Bohm en QBisme geven voor elke proef die men nu kan doen dezelfde voorspelling. Daartussen beslist geen meting, tenminste niet zolang de theorie overal geldt.</p>
+    <p>Bij echte instorting is dat anders. Zulke modellen voorspellen dat grote dingen geen strepen meer geven, en dat deeltjes af en toe een beetje straling uitzenden. Diep onder een berg in Italië is naar die straling gezocht. In 2020 viel zo <a href="https://physicsworld.com/a/physicists-place-fresh-limits-on-gravitys-role-in-wavefunction-collapse/" target="_blank" rel="noopener">de eenvoudigste versie</a> af van een idee waarin zwaartekracht de instorting veroorzaakt, en in 2026 <a href="https://www.eurekalert.org/news-releases/1144319" target="_blank" rel="noopener">een verwant model uit de jaren zestig</a>. Andere varianten leven nog.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>v</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x0210F;</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mspace width="0.167em" /><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">m</mi></mrow><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003C8;</mi></mrow></mfrac><mfrac><mrow><mo>&#x02202;</mo><mi>&#x003C8;</mi></mrow><mrow><mo>&#x02202;</mo><mi>x</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>De snelheid van het deeltje bij De Broglie en Bohm: de golf wijst de weg. De banen in de tekening zijn hiermee uitgerekend.</p></div>
+    <p>Zulke banen kruisen elkaar nooit, dus de bovenste helft van het scherm hoort altijd bij dezelfde opening. In 2011 mat een groep in Toronto met lichtdeeltjes gemiddelde banen die er zo uitzien. Dat bewijst de uitleg niet: ook de gewone theorie <a href="https://arxiv.org/abs/1109.4436" target="_blank" rel="noopener">voorspelt die gemiddelden</a>.</p>
+  </div></details></div>
+</div></section>
+
+<div class="kolom stukken slot">
+<section class="stuk een" id="sorteer">
+  <div class="kopstuk"><h2>Kun jij ze uit elkaar houden?</h2><p>Negen uitspraken die je zo kunt tegenkomen. Leg ze op de goede stapel. Dit is wat je na deze pagina ook met een filmpje of een krantenkop kunt doen.</p></div>
+  <div class="sorteer">
+    <p id="sorteer-stand" class="kop-klein"></p>
+    <p id="sorteer-zin" class="zin" aria-live="polite"></p>
+    <div class="knoppen" id="sorteer-knop"></div>
+    <p id="sorteer-uit" aria-live="polite"></p>
+    <button type="button" class="groot" id="sorteer-verder" hidden>Volgende</button>
+  </div>
+</section>
+
+<section class="open" id="open">
+  <h2>Wat nog niemand weet</h2>
+  <ul class="weten">
+    <li><b>Waarom er één uitkomst is.</b> De vergelijking geeft kansen op allebei. De natuur geeft er een. Honderd jaar na Born is dit nog steeds het meetprobleem.</li>
+    <li><b>Of er een bovengrens aan de maat zit.</b> Tot nu toe zijn er strepen tot ruim zevenduizend atomen. Elke stap omhoog kan de eerste zijn waarbij het misgaat.</li>
+    <li><b>Hoe zwaartekracht erin past.</b> De beste theorie van zwaartekracht kent geen porties en geen kansen. Bij <a href="../zwarte-gaten/#verdampen">zwarte gaten</a> en vlak na <a href="../oerknal/#begin">de oerknal</a> heb je beide tegelijk nodig, en daar loopt het vast.</li>
+    <li><b>Of zwaartekracht deeltjes kan verstrengelen.</b> Lukt dat, dan moet ze zelf ook kwantum zijn. Verschillende groepen proberen zo’n proef te bouwen. Een uitslag is er nog niet.</li>
+  </ul>
+  <div class="vertel"><h3>Vertel het door in vier zinnen</h3><p>Alles wat heel klein is, komt aan als een deeltje, maar waar het mag komen wordt geregeld als bij een golf. Die golf geeft kansen, en één uitkomst is nooit te voorspellen. Zodra iets in de omgeving onthoudt welke kant het op ging, is het golfgedrag weg, en daar hoeft geen mens bij te zijn. Dat is allemaal gemeten, maar wat het betekent, daarover is niemand het eens.</p></div>
+</section>
+
+<section class="eindtoets" id="eindtoets">
+  <h2>Wat weet je nog?</h2>
+</section>
+
+<section class="open" id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../quantumcomputer/"><img src="../foto/quantum.jpg" alt="" loading="lazy"><b>De quantumcomputer</b><span>Rekenen met golven die elkaar wegstrepen. Het vervolg op deze pagina.</span></a></li>
+    <li><a href="../kernfusie/"><img src="../foto/fusie.jpg" alt="" loading="lazy"><b>Kernfusie</b><span>Waarom de zon alleen brandt dankzij tunnelen.</span></a></li>
+    <li><a href="../kleur/"><img src="../foto/kleur.jpg" alt="" loading="lazy"><b>Kleur en licht</b><span>Wat je oog en je brein maken van pakketjes licht.</span></a></li>
+    <li><a href="../zwarte-gaten/"><img src="../foto/zwarte-gaten.jpg" alt="" loading="lazy"><b>Zwarte gaten</b><span>De plek waar kwantummechanica en zwaartekracht botsen.</span></a></li>
+    <li><a href="../oerknal/"><img src="../foto/oerknal.jpg" alt="" loading="lazy"><b>De oerknal</b><span>Hoe je aan kleurlijnen in sterlicht ziet dat het heelal uitdijt.</span></a></li>
+    <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Hoe je echt toeval herkent, en hoeveel metingen je nodig hebt.</span></a></li>
+  </ul>
+</section>
+
+<section class="open" id="verder">
+  <h2>Verder lezen</h2>
+  <p>In het Nederlands: <a href="https://www.quantumuniverse.nl/quantumfysica-8-tunnelen" target="_blank" rel="noopener">Quantum Universe</a>, uitleg door natuurkundigen van de Universiteit van Amsterdam. Richard Feynman, <i>QED</i>, legt licht en elektronen uit met alleen pijltjes. Philip Ball, <i>Beyond Weird</i>, ruimt misverstanden op. Adam Becker, <i>What Is Real?</i>, vertelt de strijd over de uitleg. Wie wil leren rekenen, begint met David Griffiths, <i>Introduction to Quantum Mechanics</i>.</p>
+  <details class="diep"><summary>De oorspronkelijke artikelen</summary><div class="diep-in"><ol class="literatuur">
+    <li>R. Bach e.a., <a href="https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018/meta" target="_blank" rel="noopener">Controlled double-slit electron diffraction</a> (2013). De proef bovenaan, vrij te lezen, met een film.</li>
+    <li>M. Born, <a href="https://www.neo-classical-physics.info/uploads/3/0/6/5/3065888/born_-_qm_for_collisions_i.pdf" target="_blank" rel="noopener">On the quantum mechanics of collisions</a> (1926, Engelse vertaling). Vijf bladzijden, met de beroemde voetnoot.</li>
+    <li>E. Schrödinger, <a href="https://personal.lse.ac.uk/robert49/teaching/partiii/pdf/SchroedingerPresentSituation1935(1980trans).pdf" target="_blank" rel="noopener">The present situation in quantum mechanics</a> (1935, Engelse vertaling). De kat is maar één alinea. De rest gaat over verstrengeling.</li>
+    <li>K. Hornberger e.a., <a href="https://arxiv.org/abs/quant-ph/0303093" target="_blank" rel="noopener">Collisional decoherence observed in matter wave interferometry</a> (2003). Strepen die langzaam verdwijnen.</li>
+    <li>B. Hensen e.a., <a href="https://arxiv.org/abs/1508.05949" target="_blank" rel="noopener">Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres</a> (2015). De Delftse proef.</li>
+    <li>J. Yin e.a., <a href="https://arxiv.org/abs/1707.01339" target="_blank" rel="noopener">Satellite-based entanglement distribution over 1200 kilometers</a> (2017).</li>
+    <li>S. Pedalino e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12823444/" target="_blank" rel="noopener">Probing quantum mechanics with nanoparticle matter-wave interferometry</a> (2026). Het record met natrium.</li>
+  </ol></div></details>
+</section>
+</div>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. Geschiedenis: Planck volgens <a href="https://physicsworld.com/a/max-planck-the-reluctant-revolutionary/" target="_blank" rel="noopener">Helge Kragh</a>, Millikan volgens <a href="https://physics.aps.org/articles/pdf/10.1103/Physics.18.12" target="_blank" rel="noopener">Physics</a>, Heisenberg en Clauser volgens het <a href="https://www.aip.org/history/what-happened-on-helgoland" target="_blank" rel="noopener">American Institute of Physics</a>, de spin volgens <a href="https://lorentz.leidenuniv.nl/history/spin/goudsmit.html" target="_blank" rel="noopener">Goudsmit zelf</a>, het congres van 1927 volgens <a href="https://en.wikipedia.org/wiki/Fifth_Solvay_Conference" target="_blank" rel="noopener">Wikipedia</a> en Bell volgens <a href="https://aps.org/publications/apsnews/202211/history.cfm" target="_blank" rel="noopener">APS News</a>. Energie om elektronen los te maken: <a href="https://hyperphysics.gsu.edu/hbase/Tables/photoelec.html" target="_blank" rel="noopener">HyperPhysics</a>.</p>
+  <p>De proefjes rekenen met de formules uit de verdieping en loten elke meting apart. Citaten zijn uit het Engels of Duits vertaald. Veroudert snel: het record met grote deeltjes, de zoektocht naar instorting en de uitslag van de enquête.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="spleet.js?v=1"></script>
+<script src="gloed.js?v=1"></script>
+<script src="licht.js?v=1"></script>
+<script src="lijnen.js?v=1"></script>
+<script src="maat.js?v=1"></script>
+<script src="onzeker.js?v=1"></script>
+<script src="wolk.js?v=1"></script>
+<script src="tunnel.js?v=1"></script>
+<script src="filters.js?v=1"></script>
+<script src="meten.js?v=1"></script>
+<script src="bell.js?v=1"></script>
+<script src="toestel.js?v=1"></script>
+<script src="uitleg.js?v=1"></script>
+<script src="sorteer.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+<script src="eindtoets.js?v=1"></script>
+<script src="../stijl/eindtoets.js?v=3"></script>
+<script src="../stijl/telefoon.js?v=1"></script>
+</body>
+</html>
