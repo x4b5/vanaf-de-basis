@@ -25,6 +25,7 @@
     { id: 'multiple-sclerose', aan: 'huis', bij: [222, 380], naar: [218, 307], klein: [230, 388], kort: 'MS', naam: 'Het snoer met de kale plek', vraag: 'Wat merk je als de isolatie van een zenuw stukgaat?', onderwerp: 'multiple sclerose', url: 'multiple-sclerose/' },
     { id: 'software-engineering', aan: 'schuur', bij: [66, 556], naar: [104, 474], kort: 'Software', naam: 'Het veiligheidshesje in de schuur', vraag: 'Hoe weet je dat code klopt, wie haar ook schreef?', onderwerp: 'software engineering', url: 'software-engineering/' },
     { id: 'muziekproductie', aan: 'huis', bij: [-34, 290], klein: [6, 290], naar: [66, 303], links: true, kort: 'Muziek', naam: 'De luidspreker op het bureau', vraag: 'Wat gebeurt er tussen de opname en het nummer dat je hoort?', onderwerp: 'muziekproductie', url: 'muziekproductie/' },
+    { id: 'ai-en-milieu', aan: 'huis', bij: [-34, 440], klein: [4, 446], naar: [80, 481], links: true, kort: 'Milieu', naam: 'De weegschaal onder de keukentafel', vraag: 'Weegt een vraag aan AI meer of minder dan je denkt?', onderwerp: 'AI en het milieu', url: 'ai-en-milieu/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -79,6 +80,8 @@
     s += ding('economie', pad('M78 446v9h13v-7h22v7h13v-10q7 -4 9 -10h8v-14h-7q-3 -8 -9 -12l1 -11l-13 6q-8 -3 -17 -3q-27 0 -29 24q0 14 9 21Z', K, 3, T) + pad('M69 428q-9 0 -8 -8', 'none', 3, T) + rond(124, 420, 2.4, T, 0) + pad('M90 409q8 -3 17 -1', 'none', 3.5, T) + rond(99, 392, 11, '#ffb938', 3, T) + pad('M99 387v10', 'none', 2.4, T));
     // op tafel: een tomatenplant in een pot
     s += ding('dna', pad('M154 436V388M154 420q-14 -2 -16 -14q14 0 16 14M154 408q14 -2 15 -14q-14 0 -15 14M154 390q-10 -2 -11 -11q11 0 11 11', '#7ed08f', 2.6, T) + rond(145, 427, 6.5, '#f0483e', 2.4, T) + rond(163, 420, 6.5, '#f0483e', 2.4, T) + pad('M141 435h26l-4 21h-18Z', K, 3, T));
+    // onder de tafel: een weegschaal
+    s += ding('ai-en-milieu', vak(76, 474, 58, 14, K, 3, 4, T) + pad('M92 474a13 13 0 0 1 26 0Z', WIT, 2.6, T) + pad('M105 473l6 -8', 'none', 2.6, '#3a4cff'));
     s += vak(186, 396, 54, 92, WIT, 1.8, 5) + pad('M186 430h54M194 408v13M194 440v18', 'none', 2.4);
     s += ding('ai-toepassen', `<g transform="rotate(-5 218 452)">${vak(203, 436, 31, 34, K, 2.6, 1, T)}${pad('M209 447h19M209 454h19M209 461h11', 'none', 2.4, T)}</g>` + rond(218, 437, 4, '#ff6b5c', 2, T));
 

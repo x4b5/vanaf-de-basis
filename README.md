@@ -22,6 +22,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
 - Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, en speelt met clips zoals in Ableton Live, staat in deze repo in `muziekproductie/`
+- AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -139,6 +140,11 @@ In `muziekproductie/` zit geen enkel geluidsbestand. `klank.js` berekent de vijf
 `band.js` is de speler: ruw, geëdit, gemixt en gemasterd, met de voorbeeldinstellingen in `VOORBEELD`. `opnemen.js`, `editen.js`, `mixen.js`, `masteren.js` en `ableton.js` horen elk bij hun deel van de pagina,
 `balk.js` bij de speler onderaan en `diep.js` bij de verdieping. De drie takes en hun fouten staan in `TAKES` in `klank.js`. Snel verouderen de versies en prijzen van Ableton Live (Live 13 was in december 2026 in bèta),
 de streefwaarden van de streamingdiensten, de gratis programma's en de cijfers over AI-muziek. De foto's in `muziekproductie/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `ai-en-milieu/` is alles een vierkant op schaal: het oppervlak is de uitstoot. Alle cijfers en rekenregels staan in `cijfers.js`, ook na te rekenen in Node, en de meeste staan ook in de tekst van `index.html`. `teken.js` is het
+gereedschap, `vergelijk.js` de schatting en de hokjes in de kop, `datacenter.js` de doorsnede en de taken, `jaar.js` de eigen rekenhulp en de veranderingen, `wereld.js` alle AI samen en het gat in de rekening, `diep.js` de verdieping.
+De cijfers zijn van 29 december 2026. Snel verouderen het verbruik per taak (`TAKEN`), het stroomverbruik van AI (`WERELD`), het aantal gebruikers en berichten van ChatGPT, de rechtszaak bij Memphis en de grafiek van het CBS (elk jaar in november).
+De foto's in `ai-en-milieu/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
 testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.
