@@ -5,7 +5,9 @@ h1, h2 { font-weight: 800; }
 .merk { font: 800 1.25rem/1.2 var(--titel); }
 .kop .opening { margin-top: 30px; } .kop h1 { font-size: clamp(2.6rem, 5.3vw, 4.25rem); }
 
+/* de straat is breder dan de tekst */
 .plaat { margin-bottom: 18px; }
+@media (min-width: 1200px) { .kop .plaat { margin-inline: calc((100% - min(100vw - 48px, 1480px)) / 2); } }
 #huis { height: auto; border-radius: 18px; }
 #huis .ding, #huis .plek { cursor: pointer; }
 /* het gekozen ding licht op */
@@ -36,7 +38,7 @@ h1, h2 { font-weight: 800; }
 
 /* deuren: drie naast elkaar op een raster van zes; blijven er twee over, dan vullen die de laatste rij, en blijft er een over, dan staan de laatste vier twee aan twee */
 .deuren { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
-/* de deuren staan in zes groepen; de cijfers lopen door */
+/* de deuren staan in groepen; de cijfers lopen door */
 main { counter-reset: deur; } main > .groep { display: block; margin-top: 56px; } main > .groep > * { max-width: none; } main > .groep > .groep-naam { margin-bottom: 20px; font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.15; }
 /* subgrid: foto, titel, slagzin, vragen en knop staan in deuren naast elkaar op dezelfde hoogte */
 .deur { counter-increment: deur; grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; padding: 0 22px 24px; border-radius: 18px; overflow: hidden; background: var(--kleur); color: var(--ti); }
@@ -53,7 +55,7 @@ main { counter-reset: deur; } main > .groep { display: block; margin-top: 56px; 
 [data-onderwerp=hoe-ai-leert] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 400; line-height: 1.6; }
 [data-onderwerp=morphine] h2, [data-onderwerp=morphine] .hk-vraag, [data-onderwerp=synthesizers] h2, [data-onderwerp=synthesizers] .hk-vraag, [data-onderwerp=filosofie] h2, [data-onderwerp=filosofie] .hk-vraag, [data-onderwerp=kernfusie] h2, [data-onderwerp=kernfusie] .hk-vraag { font-weight: 400; }
 /* deze letters hebben maar één dikte */
-:is([data-onderwerp=kansen], [data-onderwerp=hiphop], [data-onderwerp=jazz], [data-onderwerp=radiohead], [data-onderwerp=muziek-in-je-brein]) :is(h2, .hk-vraag) { font-weight: 400; }
+:is([data-onderwerp=kansen], [data-onderwerp=hiphop], [data-onderwerp=jazz], [data-onderwerp=radiohead], [data-onderwerp=muziek-in-je-brein], [data-onderwerp=evolutie], [data-onderwerp=oerknal], [data-onderwerp=diepzee], [data-onderwerp=water], [data-onderwerp=kleur], [data-onderwerp=fotografie], [data-onderwerp=reggae], [data-onderwerp=soul-en-funk]) :is(h2, .hk-vraag) { font-weight: 400; }
 [data-onderwerp=computerscience] h2 { font-size: clamp(2.3rem, 3.3vw, 2.9rem); font-weight: 600; }
 [data-onderwerp=muziekproductie] h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); font-weight: 700; letter-spacing: -.045em; }
 [data-onderwerp=software-engineering] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 800; letter-spacing: -.055em; }
@@ -61,6 +63,9 @@ main { counter-reset: deur; } main > .groep { display: block; margin-top: 56px; 
 [data-onderwerp=quantumcomputer] h2 { font-size: clamp(1.6rem, 2.1vw, 1.875rem); }
 /* DM Serif Text heeft maar één dikte */
 .deur[data-onderwerp=multiple-sclerose] h2, .huis-kaart[data-onderwerp=multiple-sclerose] .hk-vraag { font-weight: 400; }
+/* Krona One en Michroma lopen breed */
+:is([data-onderwerp=oerknal], [data-onderwerp=fotografie]) h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); }
+[data-onderwerp=geheugen] h2 { font-weight: 600; }
 .idee { font-size: 1.1875rem; line-height: 1.35; text-wrap: balance; }
 .vragen { list-style: none; padding: 0 !important; display: block !important; border-top: 1.5px solid color-mix(in srgb, var(--ti) 35%, transparent); }
 .vragen li { border-bottom: 1.5px solid color-mix(in srgb, var(--ti) 35%, transparent); }
