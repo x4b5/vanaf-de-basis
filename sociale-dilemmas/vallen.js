@@ -1,0 +1,76 @@
+/* De meent, de belastingrace, de honderd werelden en het raadspel met gevallen. */
+(function () {
+  'use strict';
+  const { K, $, f1, nl, pad, streep, rond, vak, tekst, doek, pion, schuif, opnieuw } = T;
+
+  /* ---------- een koe erbij ---------- */
+  const koe = (x, y, s, kleur) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})">${vak(-20, -24, 34, 18, kleur, 6)}${vak(-17, -8, 5, 13, kleur)}${vak(6, -8, 5, 13, kleur)}${pad('M12 -26l13 -5l5 9l-5 6l-13 0z', kleur)}${pad('M14 -28l-3 -6M21 -30l3 -6', 'none', 2.5, kleur)}${pad('M-20 -20q-7 3 -5 14', 'none', 2.5, kleur)}${rond(22, -23, 1.6, '#fff')}</g>`;
+  const Pk = $('p-koe'), sN = schuif('boeren', v => v === 1 ? 'alleen jij' : `jij en ${v - 1} anderen`, () => tekenK());
+  function tekenK() {
+    const n = sN.v, b = doek(Pk, 236), net = M.koe(n), sch = 2 / n, m = (b - 4) / 2.2; let u = vak(0, 0, b, 74, K.gras, 4) + koe(b / 2, 64, 1.5, K.inkt);
+    [['Extra melk voor jou', 1, K.geel, ''], ['Minder gras voor jou', sch, K.rood, ''], ['Minder gras voor alle anderen samen', 2 - sch, '#f3b1a7', '']].forEach(([t, v, k], i) => { const y = 108 + i * 48; u += tekst(2, y - 6, `${t}: ${nl(v * 100)}`, { aan: 'start', maat: 15 }) + vak(2, y, m * v, 20, k, 3, 2); });
+    Pk.innerHTML = u;
+    $('koe-tekst').textContent = n === 1 ? 'De weide is van jou alleen. De koe levert 100 op en kost 200 aan gras. Je laat het.' : n === 2 ? 'Met z’n tweeën betaal je zelf de helft van de schade. Het is precies om het even.' : `Voor jou komt er per saldo ${nl(net * 100)} bij, terwijl jullie er samen 100 op achteruitgaan. Een rustige rekenaar zet de koe erbij, en de andere boeren rekenen net zo.`;
+  }
+  opnieuw(tekenK);
+
+  /* ---------- het proefschema van Ostrom ---------- */
+  const O = [['niets', 'Niets regelen', 21, 21], ['een', 'Eén keer overleggen', 55, 55], ['elk', 'Steeds opnieuw overleggen', 73, 73], ['straf', 'Boetes, zonder te praten', 37, 9], ['zelf', 'Praten en zelf boetes instellen', 93, 90]];
+  const Po = $('p-ostrom'); let gok = null;
+  $('ostrom').innerHTML = O.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="false">${n}</button>`).join('');
+  $('ostrom').addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (!g) return; gok = g.dataset.k; [...$('ostrom').children].forEach(x => x.setAttribute('aria-pressed', x === g)); tekenO(); $('ostrom-tekst').textContent = `${gok === 'zelf' ? 'Dat klopt.' : `Jij koos ‘${O.find(o => o[0] === gok)[1].toLowerCase()}’.`} Groepen die eerst praatten en daarna zelf voor boetes kozen, haalden 90% van wat er te halen viel. Boetes zonder overleg waren het slechtst: het straffen zelf kostte meer dan het opleverde.`; });
+  function tekenO() {
+    const b = doek(Po, 5 * 54 + 6); let u = '';
+    O.forEach(([k, n, , v], i) => { const y = 22 + i * 54; u += tekst(2, y - 5, n, { aan: 'start', maat: 15, vet: k === gok ? 600 : 400 }) + vak(2, y, b - 4, 24, '#efe5cf', 3); if (gok) u += vak(2, y, (b - 4) * v / 100, 24, K.groen, 3, k === gok ? 3 : 0) + tekst(Math.max(12, (b - 4) * v / 100 + 10) + (v > 80 ? -52 : 0), y + 18, `${v}%`, { aan: 'start', vet: 600, maat: 15, kleur: v > 80 ? '#fff' : '' }); else u += tekst(b / 2, y + 18, '?', { vet: 600 }); });
+    Po.innerHTML = u;
+  }
+  opnieuw(tekenO);
+
+  /* ---------- de belastingrace ---------- */
+  const Pr = $('p-race'), LAND = ['Jij', 'Buur 1', 'Buur 2', 'Buur 3', 'Buur 4', 'Buur 5'], R = M.RACE; let t, jaar, som, hist;
+  const sB = schuif('bodem', v => v ? `${v}%` : 'geen', () => { opnieuwR(); }), sT = schuif('tarief', v => `${v}%`, () => { t[0] = Math.max(sB.v, sT.v); tekenR(); });
+  function opnieuwR() { t = Array(R.n).fill(R.begin); jaar = 0; som = 0; hist = []; sT.zet(R.begin); tekenR(); }
+  function tekenR() {
+    const smal = Pr.clientWidth < 520, H = 330, b = doek(Pr, H), d = M.deel(t), o = M.opbrengst(t), st = b / R.n, y0 = 176, w = Math.min(64, st * 0.72); let u = tekst(0, 16, 'Belasting op winst', { aan: 'start', vet: 600, maat: 15 }) + tekst(0, 222, 'Wat de schatkist nu per jaar krijgt', { aan: 'start', vet: 600, maat: 15 });
+    t.forEach((x, i) => { const cx = st * (i + 0.5), h = x * 3.7, h2 = o[i] * 2; u += vak(cx - w / 2, y0 - h, w, h, i ? '#b9a5c2' : K.geel, 3, i ? 0 : 2.5) + tekst(cx, y0 - h - 7, `${nl(x, 1)}%`, { vet: 600, maat: smal ? 14 : 16 }) + tekst(cx, y0 + 19, smal && i ? i + 1 : LAND[i], { maat: 14, vet: i ? 400 : 600 }) + vak(cx - w / 2, 316 - h2, w, h2, K.groen, 3, i ? 0 : 2.5) + tekst(cx, 310 - h2, nl(o[i], 0), { vet: 600, maat: 14 }); });
+    u += streep(0, y0, b, y0, 2) + streep(0, 316, b, 316, 2) + streep(0, y0 - R.begin * 3.7, b, y0 - R.begin * 3.7, 1.5, K.inkt, 'stroke-dasharray="2 7"'); if (sB.v) u += streep(0, y0 - sB.v * 3.7, b, y0 - sB.v * 3.7, 3, K.blauw);
+    Pr.innerHTML = u; const af = jaar >= R.rondes, best = M.beste(t, 0, sB.v);
+    $('race-verder').disabled = af; $('race-verder').textContent = af ? 'Afgelopen' : `Leg jaar ${jaar + 1} vast`;
+    const samen = R.rondes * 30;
+    $('race-tekst').textContent = af ? `Na acht jaar heb jij ${nl(som)} opgehaald. Was iedereen op 30% gebleven, dan had elk land ${samen} gehad. ${sB.v && t[0] > sB.v + 2 ? `De buren zakten tot de bodem van ${sB.v}%. Jij bleef erboven, en dat kostte je bedrijven.` : sB.v >= 25 ? 'De bodem lag zo hoog dat er weinig te racen viel.' : sB.v ? `De race stopte bij de bodem van ${sB.v}%. Zonder bodem was zij doorgegaan.` : som < 110 ? 'Jij hield je tarief hoog, en de bedrijven vertrokken. Netjes blijven in je eentje werd het duurst van alles.' : 'De bedrijven zitten nog waar ze zaten. Alleen de belasting is weg.'}`
+      : !jaar && t[0] === R.begin ? 'Alle zes de landen heffen 30% en krijgen evenveel. Schuif je tarief iets omlaag en kijk wat er met je schatkist gebeurt.'
+      : !jaar && t[0] < R.begin ? `Met ${nl(t[0])}% trek je bedrijven bij de buren weg: ${nl(o[0])} in plaats van 30. Leg het vast en kijk wat de buren doen.` : `Jaar ${jaar}. Jij krijgt nu ${nl(o[0])}. Op dit moment zou ${nl(best, 1)}% jou het meeste opleveren.`;
+  }
+  $('race-verder').addEventListener('click', () => { if (jaar >= R.rondes) return; som += M.opbrengst(t)[0]; t = M.volgendeRonde(t, sB.v); jaar++; tekenR(); });
+  $('race-weer').addEventListener('click', opnieuwR); opnieuwR(); addEventListener('resize', tekenR);
+
+  /* ---------- honderd werelden ---------- */
+  const Pw = $('p-werelden'), sP = schuif('partijen', v => v, () => tekenW()), sW = schuif('woord', v => `${v}%`, () => tekenW());
+  function tekenW() {
+    const n = sP.v, p = sW.v / 100, goed = Math.round(M.allen(n, p) * 100), b = doek(Pw, 10), kol = b < 460 ? 10 : 20, rijen = 100 / kol, c = Math.min(b / kol, 34), H = rijen * c + 4, x0 = (b - kol * c) / 2; doek(Pw, H); let u = '';
+    /* de goede werelden liggen verspreid, op een vaste volgorde */
+    const orde = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100), aan = new Set(orde.slice(0, goed));
+    for (let i = 0; i < 100; i++) { const x = x0 + (i % kol + 0.5) * c, y = (Math.floor(i / kol) + 0.5) * c + 2; u += aan.has(i) ? rond(x, y, c * 0.36, K.blauw) : pad(`M${f1(x)} ${f1(y - c * 0.38)}L${f1(x + c * 0.38)} ${f1(y + c * 0.32)}H${f1(x - c * 0.38)}Z`, K.rood); }
+    Pw.innerHTML = u;
+    $('werelden-tekst').textContent = `In ${goed} van de 100 werelden houdt iedereen zich eraan. In ${100 - goed} werelden breekt minstens één partij de afspraak.` + (n > 10 && sW.v >= 90 && goed < 50 ? ' Bijna iedereen is te vertrouwen, en toch gaat het meestal mis.' : n === 2 ? ' Met twee partijen is het nog te overzien.' : '');
+  }
+  opnieuw(tekenW);
+
+  /* ---------- welke val is dit ---------- */
+  const NAAM = { pd: 'Prisoner’s dilemma', meent: 'Tragedie van de meent', race: 'Race to the bottom', multi: 'Multipolar trap', vrij: 'Meeliften', hert: 'Hertenjacht', geen: 'Geen val' };
+  const Q = [
+    ['Tientallen boeren pompen water op uit dezelfde laag onder de grond. De laag vult zich maar langzaam aan.', ['meent'], 'Iets gedeelds raakt op, omdat iedereen er los van elkaar uit neemt. Dat is de meent, ook al is er geen gras te zien.'],
+    ['Twee frisdrankmerken geven elk miljoenen uit aan reclame. Stopt er één, dan verliest die klanten. Stoppen ze samen, dan houden ze allebei geld over.', ['pd'], 'Twee partijen, dezelfde verleiding aan beide kanten. Dit is een prisoner’s dilemma in zuivere vorm.'],
+    ['Een buurt spaart voor een speeltuin. Iedereen mag er straks spelen, ook wie niets gaf.', ['vrij'], 'Hier raakt niets op, er komt iets niet tot stand. Dat heet meeliften, of in het Engels free riding. De rekensom is dezelfde als bij de meent, maar dan voor geven in plaats van nemen.'],
+    ['Gemeenten willen allemaal hetzelfde distributiecentrum. De ene biedt goedkope grond, de volgende nog goedkopere, met minder eisen.', ['race'], 'Stap voor stap onder elkaar door duiken om iets aan te trekken: een race to the bottom. De winnaar houdt weinig over aan de winst.'],
+    ['Een peloton van 150 renners. Wie geen doping neemt, rijdt achteraan en krijgt volgend jaar geen contract.', ['multi', 'race'], 'Veel spelers, en wie netjes blijft verdwijnt uit het spel. Dat is een multipolar trap. Je kunt het ook een race to the bottom noemen: in de praktijk lopen die twee in elkaar over.'],
+    ['Twee vrienden willen om zes uur ’s ochtends gaan hardlopen. Alleen gaan is niks. Samen gaan vinden ze allebei het leukst.', ['hert'], 'Niemand komt in de verleiding om de ander te laten staan. Je wilt alleen zeker weten dat de ander komt. Dat is een hertenjacht, en één berichtje lost het op.'],
+    ['Twee bakkers in dezelfde straat verlagen om de beurt hun broodprijs.', ['geen', 'pd', 'race'], 'Voor de bakkers is het een val, voor wie brood koopt niet. Of een val erg is, hangt af van wie je het vraagt. Daarover gaat het slot van deze pagina.'],
+  ];
+  let q = 0, raak = 0, open = true;
+  $('q-knoppen').innerHTML = Object.entries(NAAM).map(([k, n]) => `<button type="button" data-k="${k}">${n}</button>`).join('');
+  function vraag() { open = true; $('q-nr').textContent = `Geval ${q + 1} van ${Q.length}`; $('q-wat').textContent = Q[q][0]; $('q-tekst').textContent = 'Welke naam past het best?'; $('q-verder').hidden = true; [...$('q-knoppen').children].forEach(x => { x.className = ''; x.setAttribute('aria-pressed', 'false'); }); }
+  $('q-knoppen').addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (!g || !open) return; open = false; const ok = Q[q][1].includes(g.dataset.k); raak += ok; g.setAttribute('aria-pressed', 'true'); [...$('q-knoppen').children].forEach(x => { if (Q[q][1].includes(x.dataset.k)) x.className = 'juist'; }); $('q-tekst').textContent = `${ok ? 'Ja.' : `Hier past ‘${NAAM[Q[q][1][0]]}’ beter.`} ${Q[q][2]}`; $('q-verder').hidden = false; $('q-verder').textContent = q < Q.length - 1 ? 'Volgend geval' : 'Bekijk je score'; });
+  $('q-verder').addEventListener('click', () => { if (q < Q.length - 1) { q++; vraag(); } else if ($('q-verder').textContent === 'Opnieuw') { q = raak = 0; vraag(); } else { $('q-nr').textContent = 'Klaar'; $('q-wat').textContent = `Je had er ${raak} van de ${Q.length}.`; $('q-tekst').textContent = 'De namen overlappen, dus een ander antwoord is niet altijd fout. Belangrijker is dat je de vorm herkent.'; $('q-verder').textContent = 'Opnieuw'; } });
+  vraag();
+})();
