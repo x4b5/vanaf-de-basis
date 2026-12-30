@@ -39,7 +39,7 @@
         if (b.dataset.uit) return; const raak = k === v.goed;
         [...keus.children].forEach((x, j) => { const g = kan[j] === v.goed; x.dataset.uit = g ? 'goed' : x === b ? 'fout' : 'niet'; if (x === b) x.setAttribute('aria-disabled', 'true'); else x.disabled = true; if (g || x === b) x.firstChild.textContent = g ? '✓' : '✕'; });
         const p = maak('p'); p.append(maak('strong', '', raak ? 'Goed. ' : 'Dat klopt niet. '), k[1]); uitleg.append(p);
-        if (!raak) { const q = maak('p'); q.append(maak('strong', '', `Het goede antwoord: ${v.goed[0]} `), v.goed[1]); uitleg.append(q); mis.add(v); rij.push(v); }
+        if (!raak) { const q = maak('p'); q.append(maak('strong', '', `Het goede antwoord: ${v.goed[0].replace(/[.]$/, "")}. `), v.goed[1]); uitleg.append(q); mis.add(v); rij.push(v); }
         nr++; const door = maak('button', '', nr < rij.length ? (nr >= N ? 'Nog eens wat je fout had' : 'Volgende vraag') : 'Bekijk je uitslag');
         door.addEventListener('click', () => nr < rij.length ? vraag(true) : uitslag()); verder.append(door, link(v, 'Lees het na: ')); verder.hidden = false;
       });
