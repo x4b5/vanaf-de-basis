@@ -222,3 +222,7 @@ datum om te herhalen: na 2 dagen, en bij minstens 80 procent goed daarna na 7, 2
 ## Nakijken
 
 Bekijk elke pagina op 390 en 1280 pixels breed, licht en donker, en draai aan elke knop.
+
+## Is de tekst te begrijpen?
+
+Laat elke nieuwe of gewijzigde pagina lezen door een criticus, volgens [criticus.md](criticus.md).
