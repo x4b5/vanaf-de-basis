@@ -48,7 +48,7 @@
     if (klok) { stop(); nu = -1; band(); $('band-tekst').textContent = 'Gestopt. Druk op de knop om opnieuw te beginnen.'; return; }
     maak(); open = false; nu = 0; $('band-vraag').innerHTML = ''; $('band-tekst').textContent = 'Luister, of kijk mee als je geluid uit staat. Je hoeft niets te onthouden.'; $('band-speel').textContent = 'Stop';
     let t0 = performance.now(), geluid = false;
-    try { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); ctx.resume(); const uit = ctx.createGain(); uit.gain.value = 0.3; uit.connect(ctx.destination); const t = ctx.currentTime + 0.15; stroom.forEach((l, i) => spreek(ctx, uit, l, t + i * STAP)); geluid = t; } catch (e) { ctx = null; }
+    try { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); ctx.resume(); const uit = ctx.createGain(); uit.gain.value = 0.7; uit.connect(ctx.destination); const t = ctx.currentTime + 0.15; stroom.forEach((l, i) => spreek(ctx, uit, l, t + i * STAP)); geluid = t; } catch (e) { ctx = null; }
     klok = setInterval(() => { const s = ctx && ctx.state === 'running' ? ctx.currentTime - geluid : (performance.now() - t0) / 1000, i = Math.floor(s / STAP); if (i >= stroom.length) einde(); else if (i !== nu && i >= 0) { nu = i; band(); } }, 40);
   });
   $('band-tel').addEventListener('click', () => { if (klok) stop(); nu = -1; $('band-vraag').innerHTML = ''; open = !open; band(); $('band-tekst').textContent = open ? 'Dit valt er te tellen. Binnen een woord volgt de volgende lettergreep altijd. Op een grens is het maar de vraag wat er komt.' : 'Luister eerst eens zonder te tellen.'; });
