@@ -68,9 +68,13 @@
   if (!klaar) document.documentElement.classList.add('geen-gl');
   const later = new Set(); doek.addEventListener('webglcontextlost', e => { e.preventDefault(); klaar = false; }); doek.addEventListener('webglcontextrestored', () => { try { klaar = begin(); later.forEach(f => f()); } catch (e) { console.warn(e); } });
 
+  // een beeld dat nog ver buiten het scherm staat, wordt pas berekend als de lezer in de buurt komt
+  const wacht = new Map(), RAND = 300, dichtbij = c => { const r = c.getBoundingClientRect(); return r.bottom > -RAND && r.top < innerHeight + RAND; };
+  const kijker = 'IntersectionObserver' in window && new IntersectionObserver(l => l.forEach(e => { if (!e.isIntersecting) return; kijker.unobserve(e.target); const o = wacht.get(e.target); if (o) foto(e.target, o); }), { rootMargin: RAND - 20 + 'px' });
+
   /* foto(doek, o): o = { N, t, iso, scherp (m), licht, statief, ruis, schaal }. gat: overal dezelfde vlek, in delen van de beeldbreedte */
   function foto(naar, o) {
-    if (!klaar) return false; const br = Math.round((o.breed || naar.clientWidth * Math.min(1.6, devicePixelRatio || 1)) * (o.schaal || 1)); if (br < 8) return false; const ho = Math.round(br / 1.5), L = LICHT[o.licht], A = T.AFSTAND, st = evStand(o.N, o.t, o.iso);
+    if (!klaar) return false; if (kijker && naar.isConnected && !dichtbij(naar)) { wacht.set(naar, o); kijker.observe(naar); return true; } wacht.delete(naar); const br = Math.round((o.breed || naar.clientWidth * Math.min(1.6, devicePixelRatio || 1)) * (o.schaal || 1)); if (br < 8) return false; const ho = Math.round(br / 1.5), L = LICHT[o.licht], A = T.AFSTAND, st = evStand(o.N, o.t, o.iso);
     if (doek.width !== br || doek.height !== ho) { doek.width = br; doek.height = ho; } gl.viewport(0, 0, br, ho); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[o.licht]);
     const s = o.scherp || 1.5, R = d => o.gat != null ? o.gat / 2 : vlek(o.N, s, d) / SENSOR / 2;
     gl.uniform1fv(U.r, [A.tulpen, A.fietser, A.lampjes, A.gevels, A.lucht].map(R)); gl.uniform1f(U.brand, vlek(o.N, s, 1e9) / SENSOR); gl.uniform1f(U.gelijk, o.gat != null ? 1 : 0); gl.uniform1f(U.plek, s);
