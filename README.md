@@ -48,12 +48,13 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Soul en funk: je hoort de hele geschiedenis in 106 momenten, van de ring shout tot 2026, zet spelers aan en uit, hoort één liedje in zes steden, zoekt tel één en weeft je eigen groove, staat in deze repo in `soul-en-funk/`
 
 De voorpagina heeft zeven groepen: AI, computers en techniek, energie, aarde en heelal, leven en natuur, lichaam en brein, geld en samenleving, en muziek.
-Nieuw onderwerp: een deur in de juiste groep in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
-kleur en letter in `stijl/helder.css`. De eerste regel van een groep in `PLEKKEN` draagt de naam van de groep. De cijfers in het huis en bij de deuren volgen de volgorde.
-
-Muziek staat in de twee kelders onder het huis, en in het pakhuis is plaats voor de rest. Zo'n onderwerp krijgt in `PLEKKEN` geen plek in punten maar een `rij`
-(`kelder1`, `kelder2`, `pand1`, `pand2` of `pand3`), en een tekening in `DINGEN` rond x = 0 met de vloer op y = 0. De plaatsen verdelen zichzelf. In een kelder passen er acht, op een verdieping van het pakhuis vier.
+Nieuw onderwerp: een deur in de juiste groep in `index.html` (met `data-onderwerp`) en een
+kleur en letter in `stijl/helder.css`. Voor een nieuwe groep komt er ook een link in `.naar-groep` bovenaan.
 Hoort een onderwerp bij een bestaand thema, zoals energie, dan krijgt het geen eigen deur maar een plek op de themapagina.
+
+Het zoekveld (`zoek.js`) leest de pagina's zelf, op het moment dat iemand gaat zoeken. Een nieuwe deur doet dus vanzelf mee en er is geen lijst om bij te houden.
+Op een deur kun je twee dingen meegeven: `data-zoek` met woorden die niet op de pagina staan maar waar mensen wel op zoeken, en `data-lees` met bestanden die ook gelezen
+moeten worden, zoals `tijdperken.js` bij de muziekgeschiedenissen, of pagina's in dezelfde map. Een treffer leidt naar het onderdeel (`<section id>`) waar het woord staat.
 
 Elke pagina heeft twee lagen. De hoofdlijn leest zonder voorkennis en zonder formules. De verdieping, tot universitair niveau, staat in `<details class="diep">`;
 `verdieping.js` in de map van het thema bedient de knop die alles opent (`saldering/` en `thuisbatterij/` gebruiken die van `energie/`). De hoofdlijn moet ook
@@ -61,7 +62,7 @@ kloppen als alles dicht blijft. Formules zijn MathML in de HTML, met daaronder e
 (`computerscience/`, `dna/`, `filosofie/`, `kortste-dag/`, `mcp/`, `multiple-sclerose/`, `ontwikkelingen/`), in `model.js` (`klimaat/`, `slaap/`, `geheugen/`, `water/`, `diepzee/`, `evolutie/`), in `diep.js` (`energie/`, `saldering/`, `thuisbatterij/`,
 `kernfusie/`), of in de bestanden die hieronder per thema staan. Verandert een formule, pas dan ook het model aan dat ermee rekent.
 
-Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css` en `voortgang.js`; elke losse
+Geen bouwstap: wat in de repo staat, is de bron. De voordeur is `index.html`, `style.css`, `zoek.js` en `voortgang.js`; elke losse
 pagina heeft haar eigen bestanden in haar eigen map.
 
 `voortgang.js` leest de voortgang die de sites zelf in de browser bewaren. Komt er in een site een hoofdstuk of
@@ -152,8 +153,7 @@ In `multiple-sclerose/` staan alle teksten en bronnen in `index.html`. `lichaam.
 Verzonnen getallen (de reserve, de donderdag, de stippen op de kaart) staan daar bij elkaar en worden op de pagina ook verzonnen genoemd. Laat dat zo.
 De medische feiten zijn van december 2026. Het snelst verouderen de medicijnen, vooral of tolebrutinib in Nederland te krijgen is.
 
-Het opengewerkte huis op de voorpagina staat als tekening in `index.html`. De stippen erop staan in het lijstje `PLEKKEN` in `huis.js`:
-een nieuw onderwerp krijgt daar een regel. Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
+Een deur op de voorpagina begint met een foto (`<figure class="beeld">`); zonder foto blijft die rij leeg.
 
 Ook de foto's in `saldering/foto/`, `mcp/foto/`, `kortste-dag/foto/`, `dna/foto/`, `ontwikkelingen/foto/`, `kernenergie/foto/` en `foto/` komen van Wikimedia Commons, met maker en
 licentie in het onderschrift.

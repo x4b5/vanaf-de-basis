@@ -1,47 +1,32 @@
-/* De voorpagina: de plaat met het huis en de deuren naar de onderwerpen. De voorpagina zelf is rustig; elke deur draagt de kleur en de letter van zijn thema uit stijl/helder.css. */
+/* De voorpagina: het zoekveld en de deuren naar de onderwerpen. De voorpagina zelf is rustig; elke deur draagt de kleur en de letter van zijn thema uit stijl/helder.css. */
 [hidden] { display: none !important; }
 :root { --kleur: #e3f1fa; --ti: #15222e; --al: #1f5c88; --titel: "Inter", "Segoe UI", system-ui, sans-serif; }
 h1, h2 { font-weight: 800; }
 .merk { font: 800 1.25rem/1.2 var(--titel); }
 .kop .opening { margin-top: 30px; } .kop h1 { font-size: clamp(2.6rem, 5.3vw, 4.25rem); }
 
-/* de straat is breder dan de tekst */
-.plaat { margin-bottom: 18px; }
-@media (min-width: 1200px) { .kop .plaat { margin-inline: calc((100% - min(100vw - 48px, 1480px)) / 2); } }
-#huis { height: auto; border-radius: 18px; }
-#huis .ding, #huis .plek { cursor: pointer; }
-/* het gekozen ding licht op */
-#huis .ding { transition: filter .2s; } #huis .ding:hover { filter: brightness(1.06); }
-#huis .ding.aan { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffb300); }
-/* elk cijfer heeft de kleur van zijn thema, net als de deur eronder */
-.plek .knop { fill: var(--kleur); stroke: var(--ti); stroke-width: 2.4; } svg .plek .nr { fill: var(--ti); font-weight: 800; }
-.plek text { font-weight: 600; } .plek .aan .strook { fill: var(--ti); } svg .plek .aan text:not(.nr) { fill: #fff; } .plek .aan .knop { fill: var(--kleur); stroke-width: 4; }
-#huis .plek { outline: none; } #huis .plek:focus-visible .knop { stroke-width: 6; }
-#huis-lijst b { background: var(--kleur); color: var(--ti); border: 2px solid var(--ti); } #huis-lijst button { color: var(--kop-inkt); }
-#huis-lijst { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; } #huis-lijst .rij { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; } #huis-lijst .rij { padding-left: 14.5em; } #huis-lijst .rij p { width: 13.2em; margin-left: -14.5em; margin-right: calc(1.3em - 20px); font-weight: 800; } #huis-lijst b { flex: none; }
-.kop { --kop-inkt: var(--inkt); }
-/* de stroom loopt van het dak naar de mast als de zon schijnt, en andersom als het donker is */
-.baan { fill: none; stroke: #fff; stroke-width: 15; stroke-linejoin: round; stroke-linecap: round; }
-.stroom { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-dasharray: 15 9; animation: loop .9s linear infinite; pointer-events: none; }
-.baan { pointer-events: none; }
-.stroom.zon { stroke: #f5a800; } .stroom.net { stroke: #e8503a; }
-@keyframes loop { to { stroke-dashoffset: -24; } }
-
-.huis-onder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; align-items: start; margin-top: 26px; }
-#huis-tekst { min-height: 3em; }
-.huis-kaart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 28px; align-items: center; padding: 20px 24px; border-radius: 16px; background: var(--kleur); color: var(--ti); min-height: 7.5em; align-content: start; }
-.hk-naam { font-weight: 600; }
-.hk-vraag { grid-column: 1; font: 700 1.625rem/1.2 var(--titel); text-wrap: balance; }
-.huis-kaart .knop { grid-column: 2; grid-row: 1 / span 2; }
+/* zoeken: de treffers komen onder het veld en dragen de kleur van hun thema */
+.zoek { margin-top: 34px; } .zoek label { display: block; margin-bottom: 8px; font-weight: 600; }
+.zoek input { width: 100%; max-width: 40rem; padding: 14px 18px; border: 2px solid var(--zacht); border-radius: 12px; background: var(--papier); color: var(--inkt); font: 400 1.1875rem/1.3 var(--tekst); }
+.zoek input::placeholder { color: var(--zacht); opacity: 1; } .zoek input:focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+#zoek-stand { min-height: 1.5em; margin-top: 10px; }
+#zoek-uit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#zoek-uit a { display: block; height: 100%; padding: 14px 18px 16px; border-radius: 14px; background: var(--kleur); color: var(--ti); text-decoration: none; }
+#zoek-uit a:hover strong { text-decoration: underline; text-underline-offset: 4px; } #zoek-uit a:focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+#zoek-uit strong { display: block; font-synthesis: none; font: 700 1.3rem/1.25 var(--titel); } #zoek-uit span { display: block; margin-top: 4px; font-weight: 600; }
+#zoek-uit p { margin-top: 4px; font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; } #zoek-uit mark { padding: 0 2px; border-radius: 3px; background: #fff; color: #14181f; }
+.naar-groep { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } .zoekt .naar-groep { margin-top: 30px; }
+.naar-groep a { padding: 8px 14px; border: 1.5px solid var(--zacht); border-radius: 99px; color: inherit; font-weight: 600; text-decoration: none; } .naar-groep a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.groep-naam { scroll-margin-top: 20px; }
 .knop { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--ti); color: #fff; font-weight: 600; text-decoration: none; }
 .knop:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* deuren: drie naast elkaar op een raster van zes; blijven er twee over, dan vullen die de laatste rij, en blijft er een over, dan staan de laatste vier twee aan twee */
 .deuren { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
-/* de deuren staan in groepen; de cijfers lopen door */
-main { counter-reset: deur; } main > .groep { display: block; margin-top: 56px; } main > .groep > * { max-width: none; } main > .groep > .groep-naam { margin-bottom: 20px; font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.15; }
+/* de deuren staan in groepen */
+main > .groep { display: block; margin-top: 56px; } main > .groep > * { max-width: none; } main > .groep > .groep-naam { margin-bottom: 20px; font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.15; }
 /* subgrid: foto, titel, slagzin, vragen en knop staan in deuren naast elkaar op dezelfde hoogte */
-.deur { counter-increment: deur; grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; padding: 0 22px 24px; border-radius: 18px; overflow: hidden; background: var(--kleur); color: var(--ti); }
+.deur { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; padding: 0 22px 24px; border-radius: 18px; overflow: hidden; background: var(--kleur); color: var(--ti); }
 .deur .beeld { margin-inline: -22px; } .deur figcaption, .deur .stand { color: var(--ti); } .deur a { text-decoration-color: currentColor; }
 .deur:nth-last-child(4):nth-child(3n + 1), :where(.deur:nth-last-child(4):nth-child(3n + 1)) ~ .deur:nth-child(n) { grid-column: span 3; }
 .deur:last-child:nth-child(3n + 2), .deur:nth-last-child(2):nth-child(3n + 1) { grid-column: span 3; }
@@ -49,20 +34,18 @@ main { counter-reset: deur; } main > .groep { display: block; margin-top: 56px; 
 .deur .beeld { grid-row: 1; } .deur h2 { grid-row: 2; } .idee { grid-row: 3; } .vragen { grid-row: 4; } .voet { grid-row: 5; }
 .beeld img { display: block; width: 100%; height: clamp(200px, 20vw, 270px); object-fit: cover; }
 .beeld figcaption { margin: 8px 22px 0; font-size: .8125rem; line-height: 1.4; }
-/* het cijfer is hetzelfde als in de plaat */
 .deur h2 { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: clamp(1.9rem, 2.7vw, 2.375rem); line-height: 1.05; }
-.deur h2::before { content: counter(deur); flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ti); color: var(--kleur); font: 800 1.25rem/1 var(--tekst); font-variant-numeric: lining-nums; }
 [data-onderwerp=hoe-ai-leert] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 400; line-height: 1.6; }
-[data-onderwerp=morphine] h2, [data-onderwerp=morphine] .hk-vraag, [data-onderwerp=synthesizers] h2, [data-onderwerp=synthesizers] .hk-vraag, [data-onderwerp=filosofie] h2, [data-onderwerp=filosofie] .hk-vraag, [data-onderwerp=kernfusie] h2, [data-onderwerp=kernfusie] .hk-vraag { font-weight: 400; }
+[data-onderwerp=morphine] h2, [data-onderwerp=synthesizers] h2, [data-onderwerp=filosofie] h2, [data-onderwerp=kernfusie] h2 { font-weight: 400; }
 /* deze letters hebben maar één dikte */
-:is([data-onderwerp=kansen], [data-onderwerp=hiphop], [data-onderwerp=jazz], [data-onderwerp=radiohead], [data-onderwerp=muziek-in-je-brein], [data-onderwerp=evolutie], [data-onderwerp=oerknal], [data-onderwerp=diepzee], [data-onderwerp=water], [data-onderwerp=kleur], [data-onderwerp=fotografie], [data-onderwerp=reggae], [data-onderwerp=soul-en-funk]) :is(h2, .hk-vraag) { font-weight: 400; }
+:is([data-onderwerp=kansen], [data-onderwerp=hiphop], [data-onderwerp=jazz], [data-onderwerp=radiohead], [data-onderwerp=muziek-in-je-brein], [data-onderwerp=evolutie], [data-onderwerp=oerknal], [data-onderwerp=diepzee], [data-onderwerp=water], [data-onderwerp=kleur], [data-onderwerp=fotografie], [data-onderwerp=reggae], [data-onderwerp=soul-en-funk]) h2 { font-weight: 400; }
 [data-onderwerp=computerscience] h2 { font-size: clamp(2.3rem, 3.3vw, 2.9rem); font-weight: 600; }
 [data-onderwerp=muziekproductie] h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); font-weight: 700; letter-spacing: -.045em; }
 [data-onderwerp=software-engineering] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 800; letter-spacing: -.055em; }
 [data-onderwerp=software-engineering] .beeld img { object-position: 50% 17%; }
 [data-onderwerp=quantumcomputer] h2 { font-size: clamp(1.6rem, 2.1vw, 1.875rem); }
 /* DM Serif Text heeft maar één dikte */
-.deur[data-onderwerp=multiple-sclerose] h2, .huis-kaart[data-onderwerp=multiple-sclerose] .hk-vraag { font-weight: 400; }
+.deur[data-onderwerp=multiple-sclerose] h2 { font-weight: 400; }
 /* Krona One en Michroma lopen breed */
 :is([data-onderwerp=oerknal], [data-onderwerp=fotografie]) h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); }
 [data-onderwerp=geheugen] h2 { font-weight: 600; }
@@ -81,14 +64,9 @@ main { counter-reset: deur; } main > .groep { display: block; margin-top: 56px; 
   .deur:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
-  .huis-onder { grid-template-columns: minmax(0, 1fr); }
-  .huis-kaart { order: -1; grid-template-columns: minmax(0, 1fr); gap: 8px; min-height: 12.5em; }
-  .huis-kaart .knop { grid-column: 1; grid-row: auto; justify-self: start; }
+  #zoek-uit { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 700px) { .plaat { margin-inline: calc(var(--rand) * -1); } #huis { border-radius: 0; } .plaat figcaption { padding-inline: 16px; } }
 @media (max-width: 640px) {
   .deuren { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; } main > .groep { margin-top: 40px; } .groep-naam { margin-bottom: 14px; }
-  #huis-lijst .rij { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding-left: 0; } #huis-lijst .rij p { grid-column: 1 / -1; width: auto; margin-inline: 0; }
   .deur, .deur:nth-last-child(n):nth-child(n) { grid-column: 1; grid-row: auto; grid-template-rows: none; }
 }
-@media (prefers-reduced-motion: reduce) { .stroom { animation: none; } }
