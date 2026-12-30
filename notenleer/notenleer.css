@@ -1,0 +1,57 @@
+/* Notenleer: één liedje van klank naar papier. Tekenstijl: echte muziekdruk, met een vaste kleur per toonnaam (KLEUR in theorie.js).
+   Kleuren en letter van het thema komen uit ../stijl/helder.css. */
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; font-variation-settings: "opsz" 18; } h1 { font-variation-settings: "opsz" 40; }
+.kop h1 { font-size: clamp(3.2rem, 11vw, 8rem); line-height: .95; margin: 26px 0 20px; }
+.kop .lede { max-width: 42rem; } .kop .bij { color: var(--inkt); margin-top: 12px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
+.vast { --inkt: var(--ti); --zacht: #6d5564; --papier: #fff; --lijn: #dcc6d0; color: var(--ti); }
+
+main > section { display: block; margin-top: 100px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 46rem; margin-top: 18px; } main > section > h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.06; max-width: 20ch; margin: 0; }
+main > section > h2 + * { margin-top: 22px; } main > section > h3 { margin-top: 56px; font-size: 1.6rem; line-height: 1.2; }
+main > section > .proef, main > section > .diep, main > section > .met-foto { max-width: none; }
+svg { overflow: visible; } svg text { fill: var(--ti); } svg .witt { fill: #fff; }
+button { border: 2px solid var(--inkt); border-radius: 22px; } button[aria-pressed=true] { background: var(--ti); color: #fff; border-color: var(--ti); }
+.vast button { background: #fff; } .vast button:hover { background: #fdeaf0; } .vast button[aria-pressed=true] { background: var(--ti); }
+button.hoor { background: var(--fel); color: var(--ti); border-color: var(--ti); padding-inline: 22px; font-weight: 600; } button.hoor:hover { background: #ffe58c; } button.hoor.klinkt { background: var(--ti); color: #fff; } button:disabled { opacity: .45; cursor: default; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* een proef is een vel muziekpapier met een gekleurde rand */
+.proef { padding: clamp(14px, 2.4vw, 28px); border-radius: 6px; background: #fff; border: 3px solid var(--kleur); } .proef > * + * { margin-top: 16px; }
+.kopproef { margin-top: 28px; border-color: var(--ti); } .kop .kopproef label { font-size: 1rem; font-weight: 600; } .kopproef label span:last-child { text-align: right; }
+.uitkomst { font-weight: 600; min-height: 3.1em; max-width: 46rem; } output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+input[type=range] { background: linear-gradient(#ead3dc, #ead3dc) center / 100% 6px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 28px; height: 22px; border: 2.5px solid #2c0b1e; border-radius: 50%; background: var(--kleur); box-shadow: none; transform: rotate(-20deg); }
+input[type=range]::-moz-range-thumb { width: 24px; height: 18px; border: 2.5px solid #2c0b1e; border-radius: 50%; background: var(--kleur); box-shadow: none; transform: rotate(-20deg); }
+label.vink { justify-content: flex-start; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; } input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--al); }
+.noot.nu { filter: drop-shadow(0 0 5px #ffb300) drop-shadow(0 0 2px #ffb300); } rect.noot.nu { stroke-width: 4; }
+#p-sleep { cursor: grab; touch-action: none; } .toets, .punt { cursor: pointer; } #p-klavier .toets, #p-sleepklavier .toets { cursor: default; } .punt:focus-visible { outline: none; } .punt:focus-visible path { stroke: var(--ti); }
+
+/* de zeven tonen met hun kruis, gewoon of mol */
+.tonen { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.toon { display: grid; gap: 5px; align-content: start; padding: 8px 5px; border-radius: 6px; background: color-mix(in srgb, var(--n) 16%, #fff); border-bottom: 7px solid var(--n); text-align: center; } .toon b { font: 700 1.5rem/1.2 var(--titel); } .toon span { font-size: .9375rem; }
+.toon button { min-height: 44px; padding: 0; border-radius: 6px; border-width: 1.5px; font-size: 1.25rem; } .toon.wijs { outline: 4px solid var(--fel); outline-offset: 1px; }
+.tonen .stappen { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-inline: 6.25%; padding: 0; } .stappen span { justify-self: center; padding: 2px 8px; border-radius: 12px; font-size: .9375rem; } .stappen .ok { background: #d3efd6; } .stappen .nok { background: #ffc9c4; font-weight: 600; text-decoration: underline; }
+
+#waarden button { display: flex; align-items: center; gap: 6px; padding: 4px 14px 4px 8px; border-radius: 8px; text-align: left; } #waarden svg { width: 26px; height: 40px; } #waarden small { display: block; font-size: .875rem; }
+button.groot { min-height: 72px; flex: 1 1 220px; font-size: 1.25rem; font-weight: 600; touch-action: manipulation; user-select: none; -webkit-user-select: none; background: var(--kleur); } button.groot:hover, .vast button.groot:hover { background: #f78d97; } .vast button.groot { background: var(--kleur); } button.groot:active { transform: scale(.98); }
+.tellen { display: flex; gap: 8px; } .tellen button { flex: 1 1 0; min-width: 0; padding: 0; min-height: 64px; border-radius: 6px; font: 700 1.6rem/1 var(--titel); } .vast .tellen button[aria-pressed=true] { background: var(--al); border-color: var(--al); } .vast .tellen .nu { box-shadow: 0 0 0 4px var(--fel); }
+.regels { display: grid; gap: 10px; } .regel { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 90px; gap: 6px 14px; align-items: center; padding: 6px 10px; border-radius: 6px; background: #fdf1f4; } .regel.nu { background: #ffeeb0; } .regel button { min-width: 48px; padding-inline: 8px; } .maatje { height: 12px; border-radius: 6px; background: #ead3dc; overflow: hidden; } .maatje i { display: block; height: 100%; background: #2f8f3a; }
+.knoppenrij { display: flex; flex-wrap: wrap; gap: 4px 28px; } .tweeschuif { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; } .tekens { display: flex; flex-wrap: wrap; gap: 8px; }
+.tweeluik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px 36px; align-items: center; } .tweeluik > * > * + * { margin-top: 14px; }
+
+.met-foto { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; } .met-foto > * + * { margin-top: 0; } .tekst > * + * { margin-top: 14px; } .foto img { border-radius: 4px; max-height: 480px; object-fit: cover; object-position: 50% 20%; }
+
+/* verdieping: lichte bladen, ook op een donker scherm, omdat er tekeningen in staan */
+details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--lijn); border-radius: 6px; background: var(--papier); } main > section > details.diep:first-of-type { margin-top: 30px !important; }
+.diep > summary { padding: 14px 18px; font-weight: 600; } .diep[open] { --inkt: var(--ti); --zacht: #6d5564; --papier: #fff; --lijn: #dcc6d0; --papier-diep: #fdeaf0; color: var(--ti); background: #fff; }
+.diep > :not(summary) { margin: 16px 18px 0; } .diep > :last-child { margin-bottom: 20px; } .diep > svg, .diep > input { width: calc(100% - 36px); } .diep-in { max-width: 46rem; } .diep-in > * + * { margin-top: 12px; } .diep-in p { margin-top: 12px; } .diep[open] button:not(.hoor):not([aria-pressed=true]) { background: #fff; } .diep a { color: #a01549; }
+.formule { overflow-x: auto; padding: 12px 0; } math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.3rem; } .literatuur { padding-left: 1.3em; }
+
+@media (max-width: 860px) { .met-foto, .tweeluik { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  main > section { margin-top: 72px; } .proef { margin-inline: calc(var(--rand) * -1); border-inline: 0; border-radius: 0; padding: 18px 16px; } .kopproef { border: 0; }
+  .tonen { gap: 3px; } .toon { padding: 6px 2px; } .toon b { font-size: 1.15rem; } .toon span { font-size: .875rem; } .stappen span { padding: 2px 4px; font-size: .875rem; }
+  .regel { grid-template-columns: minmax(0, 1fr) 90px; } .regel .rij { grid-column: 1 / -1; grid-row: 2; gap: 5px; } .regel .rij button { flex: 1 1 44px; min-width: 0; padding: 0; } .tweeschuif { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { button.groot { transition: transform .06s; } }
