@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="metal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hardrock en metal vanaf de basis</title>
+<meta name="description" content="De geschiedenis van hardrock en metal, van een kapotte versterker in 1951 tot december 2026. Hoor één riff veranderen in 33 stijlen, volg 165 gebeurtenissen en de stamboom, en meng je eigen stijl. Zonder voorkennis te volgen, de techniek klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=11">
+<link rel="stylesheet" href="metal.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Eén riff, steeds harder</h1>
+    <p class="lede">Een riff is een kort loopje op de gitaar dat steeds terugkomt. Neem er een, en speel hem elk jaar iets harder, sneller of lager. Dan krijg je de geschiedenis van hardrock en metal. Hieronder hoor je dezelfde acht tonen in 33 stijlen, van een krakende blues uit 1951 tot vandaag.</p>
+    <div class="jackvak vast">
+      <svg id="jack" role="group" aria-label="De rug van een spijkerjack met 33 patches. Elke patch laat een stijl horen."></svg>
+      <div class="jackonder"><button type="button" class="hoor" id="jack-alles">Speel zestig jaar achter elkaar</button><p id="jack-tekst" aria-live="polite"></p></div>
+      <p class="bij">Zet het volume eerst laag. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat. De riff is voor deze pagina gemaakt en al het geluid wordt in je browser berekend. Het zijn dus nabootsingen van een stijl, geen opnames van de groepen.</p>
+    </div>
+    <div class="leeswijzer"><p>Naast elke gebeurtenis staat een patch. Klik erop en je hoort hoe het ongeveer klonk. De techniek staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <ol class="inhoud">
+      <li><a href="#een"><b>1951</b>De versterker gaat stuk</a></li><li><a href="#twee"><b>1966</b>Een muur van geluid</a></li><li><a href="#drie"><b>1970</b>Birmingham</a></li><li><a href="#vier"><b>1975</b>Leer en snelheid</a></li><li><a href="#vijf"><b>1980</b>De Britse golf</a></li><li><a href="#zes"><b>1981</b>Haarlak en de Senaat</a></li><li><a href="#zeven"><b>1983</b>Thrash</a></li><li><a href="#acht"><b>1984</b>Voorbij de grens</a></li><li><a href="#negen"><b>1988</b>Alles door elkaar</a></li><li><a href="#tien"><b>2000</b>Opnieuw groot</a></li><li><a href="#elf"><b>2014</b>Overal, tot nu</a></li><li><a href="#boomdeel"><b>Stamboom</b>Wie komt van wie</a></li><li><a href="#meng"><b>Zelf</b>Meng een stijl</a></li><li><a href="#raad"><b>Quiz</b>Raad de stijl</a></li>
+    </ol>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="een">
+  <p class="jaren">1951 tot 1965</p>
+  <h2>De versterker gaat stuk</h2>
+  <p>Een elektrische gitaar is zelf bijna niet te horen. Het geluid komt uit de versterker, en die was gebouwd om netjes te blijven. In de clubs van Memphis en Chicago was het druk en lawaaierig, dus zetten bluesgitaristen hem harder dan bedoeld. Dan gaat hij kraken.</p>
+  <p>Fabrikanten zagen dat als een fout. Gitaristen hoorden iets anders: een toon die langer aanhield, voller klonk en bozer. Vijftien jaar lang werd die fout steeds minder per ongeluk gemaakt.</p>
+  <figure class="proef vast" id="vervorming">
+    <h3>Draai hem open</h3>
+    <p>Een versterker kan een golf maar tot een bepaalde hoogte volgen. Alles daarboven wordt afgesneden. Zet de knop verder open en kijk wat er met de toppen gebeurt.</p>
+    <div class="rij" id="hard-soort" role="group" aria-label="Kies wat de gitaar speelt"></div>
+    <canvas id="p-hard" role="img" aria-label="Links de golf met afgeplatte toppen, rechts welke tonen erin zitten."></canvas>
+    <label for="gain">Volume van de voorversterker <output id="o-gain" for="gain"></output></label><input type="range" id="gain" min="0.5" max="24" step="0.5" value="1">
+    <button type="button" class="hoor" id="hard-hoor">Luister</button>
+    <p id="hard-tekst" class="uitkomst" aria-live="polite"></p>
+    <p class="bij">Blauw is wat je speelt, met de eigen boventonen. Geel heeft de versterker er zelf bij gemaakt.</p>
+  </figure>
+  <p>Bijna alles wat volgt, bouwt op twee noten: de grondtoon en de kwint, de vijfde toon van de ladder erboven. Samen heten ze een <b>powerchord</b>. Vervormd klinkt dat als één enorm akkoord, en je kunt het met twee vingers over de hele hals schuiven.</p>
+  <div class="lijst" data-vak="een"></div>
+  <details class="diep"><summary>Waar de extra tonen vandaan komen</summary><div class="diep-in">
+    <p>Een versterker die tegen zijn grens loopt, lijkt op een functie die afvlakt. De hyperbolische tangens is een gangbaar model, en de gitaren op deze pagina gebruiken hem ook.</p>
+    <div class="formule"><math display="block"><mrow><mi>y</mi><mo>=</mo><mi>tanh</mi><mo stretchy="false">(</mo><mi>g</mi><mo>·</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>g</mi><mi>x</mi><mo>−</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>g</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><mn>3</mn></msup><mn>3</mn></mfrac><mo>+</mo><mi>…</mi></mrow></math><p>x is het signaal, g de versterking. De derde macht doet het werk: die maakt van één sinus ook de drievoudige trilling. Een versterker die boven en onder ongelijk afvlakt, voegt daar even veelvouden aan toe.</p></div>
+    <p>Met twee tonen tegelijk ontstaan ook alle sommen en verschillen. Dat heet intermodulatie.</p>
+    <div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><mo stretchy="false">|</mo><mi>m</mi><mo>·</mo><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><mi>n</mi><mo>·</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false">|</mo></mrow></math><p>m en n zijn hele getallen, ook negatieve. Bij een kwint is f₂ gelijk aan 1,5 keer f₁. Elke combinatie is dan een veelvoud van een halve f₁: een nette reeks boventonen op een toon die een octaaf lager ligt dan je speelt. Bij een grote terts (1,25) is het een veelvoud van een kwart f₁. De tonen liggen twee keer zo dicht op elkaar, en je oor hoort ruwheid.</p></div>
+    <p>Jan-Peter Herbst liet 171 studenten akkoorden beoordelen, schoon en vervormd. Hun oordeel, van 1 (onaangenaam) tot 10 (aangenaam):</p>
+    <canvas id="p-herbst" role="img" aria-label="Staafdiagram. Kwint: 7,4 schoon, 6,8 licht vervormd, 6,1 zwaar vervormd. Grote drieklank: 7,5, 6,6 en 5,6. Kleine drieklank: 7,0, 5,1 en 3,9. Dominant met wissel: 6,1, 4,4 en 3,4."></canvas>
+    <p>Schoon scheelt het weinig welk akkoord je neemt. Vervormd zakt de kleine drieklank ruim drie punten, de kwint maar ruim één. Het verschil tussen kwint en groot akkoord was klein. Dat past bij wat gitaristen al deden: vervormd speel je kwinten. Het zijn wel studenten in een luisterproef, met hun eigen smaak.</p>
+  </div></details>
+</section>
+
+<section id="twee">
+  <p class="jaren">1966 tot 1969</p>
+  <h2>Een muur van geluid</h2>
+  <p>De blues steekt de oceaan over. Britse jongens leren de Amerikaanse platen uit hun hoofd en spelen ze terug, met versterkers die tien keer zoveel vermogen hebben. Nummers worden langer, want nu kan een gitaar een noot tien seconden vasthouden.</p>
+  <p>Er is nog geen naam voor. In dezelfde platenkast staan blues, psychedelica en hardrock door elkaar. Achteraf zie je wat er verschuift: de melodie van de zanger is niet meer het nummer. De riff is het nummer.</p>
+  <div class="met-foto"><figure class="foto"><img src="foto/marshall.jpg" width="1200" height="786" alt="Achttien zwarte Marshall-kasten in drie rijen op een festivalpodium." loading="lazy"><figcaption>De opstelling van gitarist Jeff Hanneman van Slayer op een festival in Helsinki, 2008. Foto: <a href="https://commons.wikimedia.org/wiki/File:MarshallStack_Slayer.jpg">Jaakonam</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Achttien kasten</h3><p>Dit is waar het vermogen naartoe ging. Jim Marshall had een drumwinkel in Londen en bouwde zijn eerste versterker omdat klanten als Pete Townshend iets goedkopers en harders wilden dan Fender. Vier luidsprekers in een kast, twee kasten op elkaar, een versterker erbovenop: dat is een <b>stack</b>.</p><p>Een geluidsinstallatie voor de zaal bestond nog nauwelijks, dus moest de gitaar het zelf doen. Later namen de grote zaalluidsprekers dat over. De muur bleef, als decor. In veel van die torens zaten kasten die nergens op waren aangesloten.</p></div></div>
+  <div class="lijst" data-vak="twee"></div>
+</section>
+
+<section id="drie">
+  <p class="jaren">1970 tot 1975</p>
+  <h2>Birmingham, vrijdag de dertiende</h2>
+  <p>Waar begint metal? Je kunt Blue Cheer aanwijzen, Led Zeppelin of Deep Purple. De meeste schrijvers kiezen één plaat: <i>Black Sabbath</i>, van 13 februari 1970. Vier jongens uit Aston, een arbeiderswijk in Birmingham. Het titelnummer is traag en heeft drie noten. De laatste is de <b>tritonus</b>: een sprong van drie hele tonen, die onaf en dreigend klinkt. In de riff van deze pagina zit hij ook.</p>
+  <p>Gitarist Tony Iommi werkte als tiener in een plaatwerkfabriek. Op zijn laatste werkdag raakte hij de toppen van twee vingers kwijt, aan de hand waarmee hij de snaren indrukt. Hij smolt een afwasmiddelfles om tot vingerhoedjes en plakte er leer op. Dunne snaren deden minder pijn. Later stemde hij ze ook lager, zodat ze slapper stonden.</p>
+  <div class="met-foto"><figure class="foto"><img src="foto/iommi.jpg" width="409" height="450" alt="Tony Iommi speelt linkshandig op een donkere gitaar." loading="lazy"><figcaption>Tony Iommi in 2007. Iommi is linkshandig, dus drukt de rechterhand de snaren in. Foto: <a href="https://commons.wikimedia.org/wiki/File:Tony_Iommi_live_with_Heaven_and_Hell_at_the_Forum%2C_Inglewood%2C_California%2C_2007.jpg">Skeletor2112</a>, publiek domein</figcaption></figure><div class="tekst"><h3>Een ongeluk als begin</h3><p>Volgens de artsen was gitaarspelen voorbij. Toen kreeg Iommi een plaat te horen van Django Reinhardt, die na een brand met twee goede vingers jazz speelde. Iommi ging naar huis en begon te knutselen.</p><p>Het gevolg hoor je nog steeds. Met lage, slappe snaren en twee vingers speel je liever een kwint dan een vol akkoord. Zo klinkt metal, ook bij mensen met tien gezonde vingers.</p></div></div>
+  <figure class="proef vast" id="stemmen">
+    <h3>Stem de gitaar lager</h3>
+    <p>Hoe lager je stemt, hoe slapper de snaar en hoe wijder hij uitslaat. Kies een stemming. Hangt de snaar er te los bij, neem dan een dikkere.</p>
+    <div class="rij" id="stem-keuze" role="group" aria-label="Kies de laagste toon"></div>
+    <canvas id="p-stem" role="img" aria-label="Een trillende snaar boven de hals van een gitaar, met de spanning in kilo's eronder."></canvas>
+    <label for="dikte">Dikte van de snaar <output id="o-dikte" for="dikte"></output></label><input type="range" id="dikte" min="40" max="80" step="1" value="46">
+    <button type="button" class="hoor" id="stem-hoor">Sla aan</button>
+    <p id="stem-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Hardrock en metal lopen in deze jaren nog door elkaar. Een bruikbaar verschil: hardrock heeft heupen en komt uit de blues, metal heeft een vuist en laat de blues los. Zelf noemde bijna geen enkele groep zich metal. Dat woord kwam van journalisten, en het was niet aardig bedoeld.</p>
+  <div class="lijst" data-vak="drie"></div>
+  <details class="diep"><summary>Hoeveel slapper is drie halve tonen?</summary><div class="diep-in">
+    <p>De toon van een snaar hangt af van lengte, spanning en gewicht. Omgeschreven naar de spanning:</p>
+    <div class="formule"><math display="block"><mrow><mi>T</mi><mo>=</mo><mi>μ</mi><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><mi>f</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math><p>T is de spanning in newton, μ het gewicht per meter, L de lengte van de snaar en f de toonhoogte. De toonhoogte staat in het kwadraat, dus een klein beetje lager scheelt veel spanning.</p></div>
+    <p>Een gewone lage E van 1,17 millimeter weegt 6,8 gram per meter. Op een hals van 64,8 centimeter staat er 78 newton op, bijna 8 kilo. Drie halve tonen lager is de toon een factor 0,84 en de spanning 0,84² = 0,71. De snaar verliest dus 29 procent. Dat voelt een beschadigde vinger meteen.</p>
+    <p>Wie de spanning gelijk wil houden, moet zwaardere snaren nemen. Het gewicht gaat met het kwadraat van de dikte, dus is een snaar nodig die 1 / 0,84 = 1,19 keer zo dik is. Het rekenmodel hierboven doet precies dat. Het negeert de stijfheid van de snaar, waardoor dikke snaren in het echt iets valser worden.</p>
+  </div></details>
+  <details class="diep"><summary>Was de tritonus echt verboden door de kerk?</summary><div class="diep-in">
+    <p>Dat verhaal staat in bijna elk boek over metal. Er is geen bewijs voor. De bijnaam <i>diabolus in musica</i>, de duivel in de muziek, is pas vanaf het begin van de achttiende eeuw op papier te vinden. Theoretici in de middeleeuwen raadden het interval wel af, om een muzikale reden: het is lastig te zingen en past niet in hun toonstelsel. Verhalen over zangers die ervoor werden gestraft, zijn verzonnen.</p>
+    <p>De tritonus deelt het octaaf precies doormidden. De verhouding tussen de trillingen is de wortel van 2, ongeveer 1,414. Er is geen eenvoudige breuk die daarop past, dus hebben de twee tonen weinig boventonen gemeen. Wat je er verder mee kunt, staat in <a href="../notenleer/harmonie/">deel 2 van Notenleer</a>. Dat het interval duister klinkt, is deels ook gewoonte: in <i>The Simpsons</i> klinkt dezelfde tritonus vrolijk.</p>
+  </div></details>
+  <details class="diep"><summary>Klinkt metal als een fabriek, omdat het uit een fabrieksstad komt?</summary><div class="diep-in">
+    <p>Muzikanten uit Birmingham zeggen het zelf graag: de stampende persen uit hun jeugd zitten in de riffs. Leigh Michael Harrison werkte dat in 2010 uit in het <i>Journal of Social History</i>. Andrew Cope analyseerde in hetzelfde jaar de muziek zelf. Volgens Cope ligt de breuk bij Black Sabbath, dat de bouwstenen van de blues loslaat, terwijl Led Zeppelin ze houdt.</p>
+    <p>Als verklaring heeft het gaten. Blue Cheer kwam uit San Francisco, Deep Purple uit Hertford en Londen. Sheffield en Manchester hadden ook fabrieken en kregen er heel andere muziek van. Er was in Birmingham wel iets anders: goedkope oefenruimte, veel zalen en een markt voor hard werkende groepen. Dat een stad een geluid mogelijk maakt, is makkelijker aan te tonen dan dat ze het veroorzaakt.</p>
+  </div></details>
+</section>
+
+<section id="vier">
+  <p class="jaren">1975 tot 1979</p>
+  <h2>Leer, snelheid en twee gitaren</h2>
+  <p>Halverwege de jaren zeventig zijn de grote groepen moe en rijk. Dan komt punk, met nummers van twee minuten. Metal had kunnen verdwijnen. In plaats daarvan gooit het zijn bagage overboord.</p>
+  <p>Judas Priest haalt de laatste blues eruit en zet twee gitaristen naast elkaar. Motörhead speelt zo snel dat niemand meer weet of het punk is. De belangrijkste vondst is klein: leg de zijkant van je hand op de snaren terwijl je aanslaat. De noot wordt een droge tik, en je kunt er heel veel achter elkaar spelen. Dat heet <b>palm mute</b>, en vanaf nu is het de motor.</p>
+  <div class="met-foto"><figure class="foto"><img src="foto/lemmy.jpg" width="500" height="750" alt="Lemmy Kilmister zingt met het hoofd achterover naar een hoge microfoon, met een bas omhoog." loading="lazy"><figcaption>Lemmy van Motörhead in St Albans, 1982. De microfoon hing altijd zo hoog. Foto: <a href="https://commons.wikimedia.org/wiki/File:Lemmy_-_Motorhead_-_St.Albans_1982.jpg">PS Parrot</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Tussen twee kampen</h3><p>In 1977 vechten punkers en langharigen in Engeland soms letterlijk met elkaar. Motörhead is een van de weinige groepen waar ze allebei naartoe gaan. Lemmy hield vol dat het gewoon rock-’n-roll was.</p><p>Toch loopt bijna alles wat hierna komt langs deze groep: de snelheid van thrash, de dubbele basdrum, de rauwe stem.</p></div></div>
+  <div class="lijst" data-vak="vier"></div>
+</section>
+
+<section id="vijf">
+  <p class="jaren">1980 tot 1983</p>
+  <h2>De Britse golf</h2>
+  <p>In een zaaltje naast een café in Noord-Londen draait Neal Kay sinds 1975 alleen harde muziek. Jongens komen met zelfgemaakte houten gitaren om mee te spelen. Een van die jongens geeft een bandje af van een groep die Iron Maiden heet.</p>
+  <p>In 1980 barst het open. Honderden jonge groepen brengen een plaat uit, vaak zelf betaald. De naam is onhandig, <i>New Wave of British Heavy Metal</i>, en de afkorting NWOBHM is niet uit te spreken. De meeste zijn na drie jaar weer weg. Hun singles liggen dan al bij tieners in Californië, Denemarken, Duitsland en Brazilië.</p>
+  <div class="met-foto"><figure class="foto"><img src="foto/girlschool.jpg" width="960" height="373" alt="Vier portretten naast elkaar van de leden van Girlschool, drie van hen in spijkerjack." loading="lazy"><figcaption>Girlschool in 1981. Ook hier: spijkerjacks. Foto: <a href="https://commons.wikimedia.org/wiki/File:Girlschool_band_1981.jpg">Watt Dabney</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Het jack</h3><p>In deze jaren wordt het spijkerjack met patches een uniform. Je naait erop van wie je houdt. Wie je in de trein tegenkomt, weet meteen of jullie iets te bespreken hebben. In Duitsland heet zo’n jack een <i>Kutte</i>, in het Engels een <i>battle vest</i>.</p><p>De patches op deze pagina zijn daarop gebaseerd. Elke stijl heeft er een.</p></div></div>
+  <div class="lijst" data-vak="vijf"></div>
+</section>
+
+<section id="zes">
+  <p class="jaren">1981 tot 1991</p>
+  <h2>Haarlak, MTV en de Senaat</h2>
+  <p>In 1981 begint MTV, een zender die dag en nacht videoclips draait. Daar hoort muziek bij die er goed uitziet. In Los Angeles staat een hele generatie klaar, met strakke broeken en refreinen als een voetbalstadion. Een paar jaar lang is dit gewoon de popmuziek van Amerika. Tussen juni en november 1988 staat er in achttien van de twintig weken een hardrockplaat op nummer één.</p>
+  <p>Als iets zo groot wordt, letten ouders op. In 1985 richt een aantal vrouwen van politici in Washington een club op, de PMRC. Ze willen waarschuwingen op platen en maken een lijst van vijftien foute nummers. Op 19 september mag de Senaat erover oordelen.</p>
+  <figure class="proef vast" id="pmrc">
+    <h3>Wat was de klacht?</h3>
+    <p>Dit zijn de vijftien nummers van de lijst. Kies bij elk nummer de hoofdklacht van de ouderclub.</p>
+    <div id="klacht"></div>
+  </figure>
+  <p>Dee Snider van Twisted Sister komt in spijkerbroek en mouwloos shirt naar de Senaat. Hij vouwt een papiertje open en legt rustig uit dat het nummer <i>Under the Blade</i>, volgens de PMRC een lied over verkrachting, gaat over een operatie. Wie er iets anders in hoort, zegt hij, brengt dat zelf mee. De sticker komt er toch: <i>Parental Advisory</i>. Voor tieners werkt hij als aanbeveling.</p>
+  <div class="lijst" data-vak="zes"></div>
+  <details class="diep"><summary>Maakt metal agressief? Een rechtszaak en een proef</summary><div class="diep-in">
+    <p>In 1990 stond Judas Priest in Reno, Nevada, voor de rechter. Twee gezinnen gaven een nummer van de groep de schuld van de zelfdoding van hun zoons, vijf jaar eerder. Er zou een verborgen boodschap in zitten die je niet bewust hoort. Na ruim een maand wees de rechter de eis af.</p>
+    <p>Leah Sharman en Genevieve Dingle van de universiteit van Queensland onderzochten in 2015 wat er gebeurt met liefhebbers die al boos zijn. Ze maakten 39 fans boos met een gesprek van een kwartier over ergernissen. Daarna luisterde de helft tien minuten naar eigen extreme muziek. De andere helft zat in stilte.</p>
+    <ul><li>In beide groepen zakten vijandigheid en irritatie ongeveer evenveel.</li><li>De hartslag bleef bij de muziek hoog, en zakte in de stilte.</li><li>De luisteraars voelden zich na afloop actiever en meer geïnspireerd.</li></ul>
+    <p>De muziek maakte ze dus niet bozer. Ze maakte ze ook niet sneller rustig dan stilte. De proef is klein, er was geen groep met andere muziek, en het ging om fans zonder klachten. Over mensen die niet van metal houden, zegt hij niets.</p>
+  </div></details>
+</section>
+
+<section id="zeven">
+  <p class="jaren">1983 tot 1991</p>
+  <h2>Thrash: wie is het snelst?</h2>
+  <p>Terwijl MTV haarlak verkoopt, ruilen tieners over de hele wereld cassettes per post. Op die bandjes staat iets wat geen enkele zender draait: de riffs van de Britse golf op de snelheid van hardcorepunk. Een groep in San Francisco weet zo binnen twee weken wat een groep in Essen of Belo Horizonte doet.</p>
+  <p>Het verschil met alles ervoor zit bij de drummer. Kies hieronder een patroon en luister wat er met het gevoel van snelheid gebeurt. Je kunt elk hokje aan- of uitzetten.</p>
+  <figure class="proef vast" id="drums">
+    <h3>De drummer bepaalt hoe snel het voelt</h3>
+    <div class="rij" id="drum-keuze" role="group" aria-label="Kies een patroon"></div>
+    <div id="drum-raster" role="group" aria-label="Eén maat van zestien stappen"></div>
+    <label for="tempo">Tempo <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="60" max="260" step="2" value="116">
+    <button type="button" class="hoor" id="drum-hoor">Speel</button>
+    <p id="drum-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="lijst" data-vak="zeven"></div>
+</section>
+
+<section id="acht">
+  <p class="jaren">1984 tot 1995</p>
+  <h2>Voorbij de grens</h2>
+  <p>Als je sneller, lager en harder gaat, kom je op een punt waar het geen gewone muziek meer lijkt. Een handvol tieners in Florida, Birmingham, Stockholm en Oslo wil weten wat daarachter ligt. Er ontstaan drie antwoorden bijna tegelijk.</p>
+  <p><b>Deathmetal</b> gaat de diepte in: laag gestemd, technisch, met horror als onderwerp. <b>Grindcore</b> perst alles samen tot nummers van een halve minuut, meestal met een politieke boodschap. <b>Blackmetal</b> gaat juist omhoog: dun, ijskoud en slecht opgenomen, met een melodie die je pas na een tijdje hoort.</p>
+  <p>Ook de zanger houdt op met zingen. Dat klinkt als schreeuwen, maar het is een techniek.</p>
+  <figure class="proef vast" id="stem">
+    <h3>Hoe maak je een grunt?</h3>
+    <div class="keel"><svg id="p-keel" viewBox="0 0 420 410" role="img" aria-label="Doorsnede van het strottenhoofd van voren: onderin de luchtpijp, daarboven de stemplooien en daar weer boven de valse stemplooien."></svg>
+    <div class="uit"><p>Je kijkt van voren in een doorgesneden strottenhoofd. De lucht komt van onderen.</p><ol class="namen"><li><b>1</b>Valse stemplooien</li><li><b>2</b>Echte stemplooien</li><li><b>3</b>Kraakbeen</li><li><b>4</b>Luchtpijp</li></ol><div class="rij" id="grunt-keuze" role="group" aria-label="Kies een manier van zingen"></div><button type="button" class="hoor" id="grunt-hoor">Luister</button><p id="grunt-tekst" class="uitkomst" aria-live="polite"></p><p class="bij">Het geluid is een grove nabootsing uit de computer. Zelf proberen? Neem les. Op het Radboudumc in Nijmegen zagen artsen in 2007 zangers met zwellingen en poliepen door een verkeerde techniek.</p></div></div>
+  </figure>
+  <h3>Noorwegen, 1991 tot 1994</h3>
+  <p>In Oslo komt een kleine groep bij elkaar in een platenzaak, Helvete, van gitarist Øystein Aarseth van Mayhem. Ze willen metal weer gevaarlijk maken. Een paar van hen doen dat letterlijk. Vanaf 1992 branden er in Noorwegen kerken, waaronder de houten staafkerk van Fantoft bij Bergen. Tot 1996 zijn er zeker vijftig aanslagen op kerken. In 1992 vermoordt de drummer van Emperor een man in Lillehammer. In 1993 steekt Varg Vikernes van Burzum Aarseth dood.</p>
+  <p>De daders kregen lange straffen. De platen uit die jaren klinken nog steeds overal door. Fans en onderzoekers zijn het oneens over de vraag hoe je naar het een luistert zonder het ander goed te praten. Het hoort allebei bij de geschiedenis: dezelfde kleine kring maakte invloedrijke platen en pleegde zware misdaden.</p>
+  <div class="lijst" data-vak="acht"></div>
+  <details class="diep"><summary>Wat trilt er bij een grunt?</summary><div class="diep-in">
+    <p>De meeste mensen gebruiken hun valse stemplooien alleen bij slikken en hoesten. Een onderzoeksgroep filmde zes professionele zangers van binnen, meestal met meer dan 8.000 beelden per seconde (<i>Journal of Voice</i>, 2025). De onderzoekers onderscheiden twee soorten vervorming.</p>
+    <ul><li><b>Regelmatig.</b> De stemplooien trillen gewoon, en iets erboven trilt mee op een half of een derde van dat tempo. Je hoort een toon die een octaaf of meer lager lijkt.</li><li><b>Onregelmatig.</b> De stemplooien zelf bewegen chaotisch. Er is geen vaste toonhoogte meer, alleen sterke ruis.</li></ul>
+    <div class="formule"><math display="block"><mrow><msub><mi>f</mi><mtext>grom</mtext></msub><mo>=</mo><mfrac><msub><mi>f</mi><mtext>stem</mtext></msub><mi>n</mi></mfrac><mo>,</mo><mspace width="0.8em"/><mi>n</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mi>…</mi></mrow></math><p>Trillen de valse stemplooien één keer mee op elke twee slagen van de stem, dan herhaalt het geheel zich half zo vaak. Een stem op 98 hertz levert dan een grom op 49 hertz. Dat is lager dan de laagste toon van een operabas.</p></div>
+    <p>Aan de universiteit van Utah keken onderzoekers in 2024 met een camera en een MRI-scanner in de keel van Will Ramos van Lorna Shore. Het kraakbeen waar de stemplooien aan vastzitten, draaide tijdens het schreeuwen naar één kant. Normaal gaat het alleen open en dicht. Met zulke beelden willen ze zangers leren hoe het zonder schade kan.</p>
+  </div></details>
+  <details class="diep"><summary>Hoe snel is een blastbeat?</summary><div class="diep-in">
+    <p>Bij een tempo b, in tellen per minuut, en vier zestienden per tel:</p>
+    <div class="formule"><math display="block"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mo>·</mo><mi>b</mi></mrow><mn>60</mn></mfrac></mrow></math><p>s is het aantal slagen per seconde. Bij 200 tellen zijn dat er 13,3, bij 280 al 18,7. Boven de twintig per seconde gaat je oor ze niet meer als losse tikken horen, maar als een toon. Je kunt dat zelf proberen met de emmer bij <a href="../synthesizers/#oscillator">Synthesizers</a>.</p></div>
+    <p>De blastbeat zelf is ouder dan metal. Jazzdrummers als Sunny Murray speelden hem in de jaren zestig, en hardcoregroepen als D.R.I. begin jaren tachtig. De naam komt van Mick Harris van Napalm Death.</p>
+  </div></details>
+</section>
+
+<section id="negen">
+  <p class="jaren">1988 tot 2000</p>
+  <h2>Alles mag door elkaar</h2>
+  <p>In het najaar van 1991 verandert de Amerikaanse popmuziek in een paar weken. <i>Nevermind</i> van Nirvana maakt haarlak belachelijk, en platenmaatschappijen laten hun glamgroepen vallen. Vaak heet dat het moment waarop metal stierf. In de cijfers zie je iets anders. De zwarte plaat van Metallica komt in hetzelfde najaar uit, Pantera staat in 1994 op nummer één.</p>
+  <p>Wat wel verdwijnt, is het idee dat er één soort metal is. Funk, hiphop, techno, folk, opera en doom gaan er allemaal in. Nederland doet vooraan mee. The Gathering laat horen dat een vrouwenstem boven zware gitaren niets hoeft te bewijzen, en in Eindhoven staat een van de grootste metalfestivals ter wereld.</p>
+  <div class="lijst" data-vak="negen"></div>
+</section>
+
+<section id="tien">
+  <p class="jaren">2000 tot 2013</p>
+  <h2>Opnieuw groot, en opnieuw versplinterd</h2>
+  <p>Rond 2001 verkoopt nu metal tientallen miljoenen platen. Een paar jaar later wil niemand het geluisterd hebben. Metalcore neemt het over, met Zweedse melodieën en een <b>breakdown</b>: het moment waarop de drummer half zo snel gaat en de zaal ontploft.</p>
+  <p>Intussen verandert de plek waar muziek ontstaat. Een genre had altijd een stad nodig, met een café, een platenzaak en een oefenruimte. Djent groeit op internetforums, waar gitaristen met een computer op hun slaapkamer elkaars riffs beluisteren.</p>
+  <div class="met-foto"><figure class="foto"><img src="foto/meshuggah.jpg" width="812" height="1200" alt="Donkere gitaren met acht snaren in een rek achter het podium." loading="lazy"><figcaption>Gitaren van Meshuggah tijdens een tournee in 2016. Foto: <a href="https://commons.wikimedia.org/wiki/File:Meshuggah_2016_Gear_Guitars.jpg">Kinglevel, Edvard Hansson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Acht snaren</h3><p>Een gewone gitaar heeft zes snaren. Meshuggah stapte in de jaren 2000 over op acht. De laagste snaar klinkt bijna zo laag als die van een basgitaar.</p><p>De groep komt uit Umeå, in het noorden van Zweden. Gitarist Fredrik Thordendal beschreef het geluid van een gedempte, vervormde snaar met een klanknabootsing: <i>djent</i>. Op internet werd dat de naam van een heel genre.</p></div></div>
+  <div class="met-foto"><figure class="foto"><img src="foto/wt.jpg" width="1200" height="677" alt="Within Temptation op een breed podium met rode laserstralen, gezien vanuit het publiek." loading="lazy"><figcaption>Within Temptation in juni 2023. Foto: <a href="https://commons.wikimedia.org/wiki/File:Within_Temptation_concert%2C_2023.jpg">Alexander Khanin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Nederland op het grote podium</h3><p>Twee landen maken symfonische metal groot: Finland en Nederland. Within Temptation, After Forever, Epica en Delain komen binnen een paar jaar op, vaak met muzikanten die elkaar kennen.</p><p>De formule is een klassiek geschoolde of heldere zangstem, een orkest uit de computer en gitaren eronder. In Nederland haalt dat gewoon de hitlijst.</p></div></div>
+  <div class="lijst" data-vak="tien"></div>
+  <details class="diep"><summary>Waarom je bij Meshuggah de tel kwijtraakt</summary><div class="diep-in">
+    <p>De drummer tikt met één hand een gewone vierkwartsmaat. Gitaar en basdrum herhalen een patroon met een andere lengte. Ze beginnen samen, lopen uit elkaar en komen na een tijd weer samen uit. Zoiets heet een polymetrum.</p>
+    <div class="formule"><math display="block"><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><mi>kgv</mi><mo stretchy="false">(</mo><mn>16</mn><mo>,</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><mn>16</mn></mfrac></mrow></math><p>p is de lengte van het patroon in zestienden. kgv is het kleinste gemene veelvoud: het eerste getal dat in beide tafels voorkomt. N is het aantal maten tot ze weer gelijk beginnen.</p></div>
+    <label for="cyclus">Lengte van het gitaarpatroon <output id="o-cyclus" for="cyclus"></output></label><input type="range" id="cyclus" min="5" max="23" step="1" value="11">
+    <canvas id="p-poly" role="img" aria-label="Vier maten van zestien stappen. Rood is waar het gitaarpatroon opnieuw begint, zwart de snaredrum."></canvas>
+    <button type="button" class="hoor" id="poly-hoor">Luister</button><p id="poly-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Probeer 8 en 16, en dan 11 of 23. Tik met je voet mee op de bekkens. Zolang je dat volhoudt, hoor je de riff eroverheen schuiven.</p>
+  </div></details>
+</section>
+
+<section id="elf">
+  <p class="jaren">2014 tot december 2026</p>
+  <h2>Overal, tot nu</h2>
+  <p>De eerste generatie neemt afscheid. Lemmy overlijdt in 2015, Ozzy Osbourne in 2025. Megadeth maakt in 2026 een laatste plaat. Tegelijk staat metal er zelden beter voor. Gojira speelt in 2024 bij de opening van de Olympische Spelen. In het voorjaar van 2025 staan twee gemaskerde groepen, Ghost en Sleep Token, vlak na elkaar boven aan de Amerikaanse albumlijst.</p>
+  <p>Het zwaartepunt verschuift ook. Er is thrash in het Maori, folkmetal uit Mongolië en nu metal uit New Delhi. Wie wil weten waar de meeste groepen per inwoner zitten, moet naar het noorden.</p>
+  <div class="proef vast"><h3>Metalgroepen per miljoen inwoners</h3><div class="staven"><b>Finland</b><span><i style="--v:78"></i>905</span><b>Zweden</b><span><i style="--v:46"></i>536</span><b>IJsland</b><span><i style="--v:46"></i>529</span><b>Noorwegen</b><span><i style="--v:35"></i>406</span><b>Griekenland</b><span><i style="--v:21"></i>238</span></div><p class="bij">Alle groepen die ooit in de Encyclopaedia Metallum zijn gezet, ook als ze niet meer bestaan. Berekend door Landgeist, november 2023. Dit zijn de vijf hoogste van Europa. Heel kleine landen kunnen door toeval hoog uitkomen.</p></div>
+  <div class="met-foto"><figure class="foto"><img src="foto/babymetal.jpg" width="1200" height="554" alt="Babymetal op het podium van AFAS Live, gezien vanuit de zaal." loading="lazy"><figcaption>Babymetal in Amsterdam, 13 mei 2025. Foto: <a href="https://commons.wikimedia.org/wiki/File:Babymetal_performing_at_AFAS_Live_in_Amsterdam_13_May_2025.jpg">DragonFury</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Mag dit?</h3><p>Bij elke nieuwe stijl klinkt dezelfde klacht: dit is geen metal meer. Bij glam was het te vrolijk, bij grunge te slordig, bij nu metal te veel hiphop.</p><p>Babymetal laat zien hoe dat afloopt. Eerst wordt erom gelachen, dan staan ze op de grote festivals, en een paar jaar later is er een generatie die ermee is opgegroeid.</p></div></div>
+  <div class="lijst" data-vak="elf"></div>
+  <div class="met-foto"><figure class="foto"><img src="foto/brug.jpg" width="1200" height="900" alt="Een bankje vol bloemen bij een brug in het centrum van Birmingham." loading="lazy"><figcaption>Het bankje bij de Black Sabbath-brug in Birmingham, september 2025. Foto: <a href="https://commons.wikimedia.org/wiki/File:Black_Sabbath_Bridge_Birmingham.jpg">Fatih Renkligil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind</figcaption></figure><div class="tekst"><h3>Terug in Birmingham</h3><p>De stad die in 1970 geen idee had wat er in Aston gebeurde, heeft nu een brug met de naam van de groep. In de zomer van 2025 legden mensen er bloemen neer voor Ozzy Osbourne.</p><p>Vijfenvijftig jaar na de eerste plaat past het verhaal al niet meer op één pagina. Ook dit overzicht van 165 gebeurtenissen is niet compleet.</p></div></div>
+  <details class="diep"><summary>Wie beslist wat metal is?</summary><div class="diep-in">
+    <p>In 2026 wint een hardcoregroep de Grammy voor metal, en de fans hebben ruzie. In 1989 won Jethro Tull, en ze hadden ruzie. Een genre is dus meer dan een lijst van klanken. Onderzoekers bekijken het van drie kanten.</p>
+    <ul><li><b>Als gemeenschap.</b> Socioloog Deena Weinstein beschreef metal in 1991 als een afspraak tussen muzikanten, publiek en tussenpersonen zoals bladen en radio. Alle drie moeten het erkennen.</li><li><b>Als muziek.</b> Robert Walser liet in 1993 zien dat de virtuozen uit de jaren tachtig hun Bach en Paganini kenden. Walser las metal ook als een plek waar jongens oefenen met macht en mannelijkheid.</li><li><b>Als scene.</b> Keith Kahn-Harris deed in 2007 onderzoek naar extreme metal. Leden van die wereld zoeken de grens op, en letten tegelijk goed op dat de groep blijft bestaan.</li></ul>
+    <p>Een blinde vlek bleef lang de vraag wie er mee mag doen. Vervorming en riff komen uit de zwarte blues, en toch werd metal een overwegend wit genre. Vrouwen stonden er vanaf het begin op het podium, van Jinx Dawson in 1969 tot Courtney LaPlante nu, maar in de standaardverhalen kregen ze een apart hoofdstuk. Hier staan ze op hun plek in de tijd.</p>
+  </div></details>
+</section>
+
+<section id="boomdeel" class="breed-boom">
+  <h2>De stamboom</h2>
+  <p>Alles bij elkaar. Klik op een patch en je ziet van wie die stijl afstamt en waar hij toe leidt. Zwart loopt terug in de tijd, rood vooruit.</p>
+  <div class="boomvak vast"><svg id="boom" role="group" aria-label="Stamboom van 33 stijlen, van 1951 tot 2010."></svg><div id="boom-kaart" aria-live="polite"></div></div>
+  <p>Een stamboom doet alsof stijlen kinderen krijgen. In het echt luistert iedereen naar alles. De lijnen zijn dus een keuze: ze laten de invloed zien die de meeste schrijvers noemen. Het jaar is het moment waarop een stijl herkenbaar werd, niet het eerste nummer ooit.</p>
+</section>
+
+<section id="meng">
+  <h2>Meng je eigen stijl</h2>
+  <p>Nu je de knoppen kent, kun je er zelf aan draaien. De pagina zoekt op welke bestaande stijl er het dichtst bij ligt. Lukt het je om er een te vinden die nog niet bestaat?</p>
+  <figure class="proef vast">
+    <div class="twee"><div><label for="b-tempo">Tempo <output id="o-b-tempo" for="b-tempo"></output></label><input type="range" id="b-tempo" min="50" max="230" step="2" value="200"></div><div><label for="b-kraak">Vervorming <output id="o-b-kraak" for="b-kraak"></output></label><input type="range" id="b-kraak" min="0" max="10" step="1" value="9"></div></div>
+    <label for="b-diep">Stemming <output id="o-b-diep" for="b-diep"></output></label><input type="range" id="b-diep" min="0" max="11" step="1" value="0">
+    <p><b>De gitaar</b></p><div class="rij" id="b-speel" role="group" aria-label="Hoe de gitaar speelt"></div>
+    <p><b>De drums</b></p><div class="rij" id="b-drum" role="group" aria-label="Welk ritme de drums spelen"></div>
+    <div class="rij"><button type="button" class="hoor" id="bouw-hoor">Speel jouw stijl</button><button type="button" id="bouw-gok">Verras me</button></div>
+    <div class="mengvak"><div id="bouw-patch"></div><p id="bouw-tekst" aria-live="polite"></p></div>
+  </figure>
+</section>
+
+<section id="raad">
+  <h2>Welke stijl hoor je?</h2>
+  <p>Acht rondes. Het is telkens dezelfde riff, dus let op tempo, drums, stemming en wat er nog meer meespeelt.</p>
+  <figure class="proef vast">
+    <div class="mengvak"><div id="raad-patch"><span aria-hidden="true">?</span></div><div><p id="raad-tekst" class="uitkomst" aria-live="polite">Druk op de knop. Je hoort een stijl en kiest uit vier namen.</p><div class="rij"><button type="button" class="hoor" id="raad-start">Begin</button><button type="button" id="raad-verder" hidden>Volgende</button></div></div></div>
+    <div class="rij" id="raad-keuze" role="group" aria-label="Kies een stijl"></div>
+  </figure>
+  <p>Hoe je zelf een nummer opneemt en mixt, staat bij <a href="../muziekproductie/">Muziekproductie</a>. Waarom de ene toonladder donkerder klinkt dan de andere, lees je bij <a href="../notenleer/">Notenleer</a>.</p>
+  <details class="diep"><summary>Verder lezen in de vakliteratuur</summary><div class="diep-in"><ol class="literatuur">
+    <li>Deena Weinstein, <i>Heavy Metal: A Cultural Sociology</i> (1991). Het eerste serieuze boek erover. Nog steeds het beste begin.</li>
+    <li>Robert Walser, <i>Running with the Devil</i> (1993). Neemt solo’s en riffs even serieus als klassieke muziek.</li>
+    <li>Keith Kahn-Harris, <i>Extreme Metal: Music and Culture on the Edge</i> (2007). Over death- en blackmetal als kleine samenleving.</li>
+    <li>Andrew Cope, <i>Black Sabbath and the Rise of Heavy Metal Music</i> (2010). Verdedigt met bladmuziek dat metal bij Sabbath begint.</li>
+    <li>Leigh Michael Harrison, <a href="https://muse.jhu.edu/article/396650/summary">Factory Music</a>, <i>Journal of Social History</i> (2010). Over Birmingham en de fabriek.</li>
+    <li>Harris Berger en Cornelia Fales, <i>Heaviness in the Perception of Heavy Metal Guitar Timbres</i>, in <i>Wired for Sound</i> (2005). Probeert te meten waarom een gitaar zwaar klinkt.</li>
+    <li>Jan-Peter Herbst, <a href="https://pure.hud.ac.uk/en/publications/distortion-and-rock-guitar-harmony-the-influence-of-distortion-le/">Distortion and Rock Guitar Harmony</a>. De luisterproef uit het eerste deel.</li>
+    <li>Leah Sharman en Genevieve Dingle, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4439552">Extreme Metal Music and Anger Processing</a>, <i>Frontiers in Human Neuroscience</i> (2015). Vrij te lezen.</li>
+    <li>Kevin Karplus en Alex Strong, <i>Digital Synthesis of Plucked-String and Drum Timbres</i>, <i>Computer Music Journal</i> (1983). Zo zijn de gitaarsnaren op deze pagina gemaakt.</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. De jaartallen en feiten komen vooral uit Wikipedia: <a href="https://en.wikipedia.org/wiki/Heavy_metal_music">Heavy metal</a>, <a href="https://en.wikipedia.org/wiki/Black_Sabbath">Black Sabbath</a>, <a href="https://en.wikipedia.org/wiki/Tony_Iommi">Tony Iommi</a>, <a href="https://en.wikipedia.org/wiki/New_wave_of_British_heavy_metal">NWOBHM</a>, <a href="https://en.wikipedia.org/wiki/Parents_Music_Resource_Center">PMRC</a>, <a href="https://en.wikipedia.org/wiki/Early_Norwegian_black_metal_scene">blackmetal in Noorwegen</a>, <a href="https://en.wikipedia.org/wiki/Blast_beat">blastbeat</a>, <a href="https://en.wikipedia.org/wiki/Tritone">tritonus</a>, <a href="https://en.wikipedia.org/wiki/Dynamo_Open_Air">Dynamo Open Air</a>, <a href="https://en.wikipedia.org/wiki/Djent">djent</a>, <a href="https://en.wikipedia.org/wiki/List_of_best-selling_albums">best verkochte albums</a> en <a href="https://en.wikipedia.org/wiki/Tielman_Brothers">Tielman Brothers</a>. Details bij losse platen zijn deels algemene kennis en niet allemaal apart nagezocht.</p>
+  <p>Rechtszaak in Reno: <a href="https://ultimateclassicrock.com/judas-priest-suicide-trial/">Ultimate Classic Rock</a>. Caïro: <a href="https://www.csmonitor.com/1997/0210/021097.intl.intl.4.html">Christian Science Monitor</a>. Stem: <a href="https://pubmed.ncbi.nlm.nih.gov/39788848/">Journal of Voice</a> en <a href="https://healthcare.utah.edu/newsroom/news/2024/05/research-reveals-how-heavy-metal-singers-scream-and-squeal">University of Utah</a>. Groepen per inwoner: <a href="https://landgeist.com/2023/11/18/metal-bands-in-europe/">Landgeist</a>, met cijfers van de <a href="https://www.metal-archives.com/">Encyclopaedia Metallum</a>. 2025 en 2026: <a href="https://www.npr.org/2025/05/21/nx-s1-5405043/sleep-token-billboard-charts">NPR</a> over Ghost en Sleep Token, <a href="https://blabbermouth.net/news/megadeth-lands-first-ever-no-1-in-u-s-with-final-album">Blabbermouth</a> over Megadeth. Luisterproef en woedeproef staan bij de vakliteratuur.</p>
+  <p>De verkoopcijfers zijn op twee manieren bekend: wat een platenmaatschappij claimt en wat is gecertificeerd. Waar het verschil groot is, staan ze allebei. Deze pagina hoort niet bij een van de groepen of merken.</p>
+</footer>
+
+<div id="balk" role="region" aria-label="Speler"><div id="balk-patch" aria-hidden="true"></div><div><p id="balk-naam"></p><p id="balk-sub"></p></div><canvas id="balk-golf" aria-hidden="true"></canvas><div id="balk-delen" role="group" aria-label="Wat wil je horen"><button type="button" data-deel="alles" aria-pressed="true">Alles</button><button type="button" data-deel="gitaar" aria-pressed="false">Gitaar</button><button type="button" data-deel="bas" aria-pressed="false">Bas</button><button type="button" data-deel="drums" aria-pressed="false">Drums</button></div><button type="button" id="balk-stop">Stop</button></div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="motor.js?v=1"></script>
+<script src="stijlen.js?v=1"></script>
+<script src="patches.js?v=1"></script>
+<script src="gereedschap.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="gebeurd.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="jack.js?v=1"></script>
+<script src="hard.js?v=1"></script>
+<script src="stem.js?v=1"></script>
+<script src="drums.js?v=1"></script>
+<script src="grunt.js?v=1"></script>
+<script src="stamboom.js?v=1"></script>
+<script src="bouw.js?v=1"></script>
+<script src="raad.js?v=1"></script>
+<script src="diep.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

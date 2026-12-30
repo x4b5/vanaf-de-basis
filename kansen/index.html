@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="kansen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van hoeveel? Kansen en statistiek vanaf de basis</title>
+<meta name="description" content="Hoe cijfers je voor de gek houden. Gok eerst zelf en gooi, peil en test daarna: lange reeksen, gedeelde verjaardagen, medische tests, peilingen, krantenkoppen en vondsten die toeval zijn.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="kansen.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Van hoeveel?</h1>
+      <p class="lede">Cijfers houden je zelden voor de gek door fout te zijn. Ze laten weg waarvan ze een deel zijn. Begin met deze twee rijen munten: rood is kop, wit is munt. De ene rij komt van honderd eerlijke worpen, de andere is verzonnen. Welke is echt?</p>
+    </div>
+    <figure class="plaat"><svg id="munten" role="img" aria-label="Twee reeksen van honderd munten, A en B. Na je keuze wordt in elke reeks de langste rij gelijke munten geel gemarkeerd."></svg></figure>
+    <div class="kies"><button type="button" class="hoofd" data-reeks="0">Reeks A is echt</button><button type="button" class="hoofd" data-reeks="1">Reeks B is echt</button><button type="button" id="munt-weer" hidden>Twee nieuwe reeksen</button></div>
+    <p class="zeg" id="munt-tekst" aria-live="polite">Kijk naar het hele patroon, niet naar losse munten.</p>
+    <div class="leeswijzer"><p>Zes keer leg je hieronder eerst een gok vast en kijk je dan. Blauw is steeds jouw gok, rood is wat echt gebeurt, geel is toeval dat ergens op lijkt. De hoofdlijn leest zonder voorkennis; de uitklapblokken gaan tot universitair niveau.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button><button type="button" id="sla-over" class="stil" hidden>Toon alle antwoorden</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+  <article id="reeks">
+    <h2>Toeval klontert</h2>
+    <p>Van een eerlijke munt verwachten we een nette afwisseling. Wie een reeks verzint, stopt daarom al na drie of vier keer kop. Hoe vaak gaat het in werkelijkheid langer door?</p>
+    <div class="gok" data-gok="reeks"><p class="vraag">Je gooit 100 keer een munt. Hoe groot is de kans dat er ergens minstens zes keer achter elkaar dezelfde kant ligt?</p></div>
+    <div class="na" data-na="reeks">
+      <h3>Zes op een rij is zeldzaam, tenzij je vaak begint</h3>
+      <p>Zes opeenvolgende worpen zijn in 1 van de 32 gevallen allemaal gelijk. Alleen kan zo’n rijtje in 100 worpen op 95 plekken beginnen. Verander het aantal worpen en kijk welke reeksen je dan mag verwachten.</p>
+      <figure class="plaat"><svg id="reeksplaat" role="img" aria-labelledby="reeks-tekst"></svg></figure>
+      <div class="knoppen"><div><label for="rw">Aantal worpen <output id="o-rw" for="rw"></output></label><input type="range" id="rw" min="0" max="6" value="3"></div><div><label for="rk">Lengte van de reeks <output id="o-rk" for="rk"></output></label><input type="range" id="rk" min="2" max="15" value="6"></div></div>
+      <p class="zeg" id="reeks-tekst" aria-live="polite"></p>
+
+      <div class="naast">
+        <div>
+          <h3>Zesentwintig keer zwart</h3>
+          <p>Op 18 augustus 1913 zou in het casino van Monte Carlo het balletje 26 keer achter elkaar op zwart zijn gevallen. Vanaf een keer of vijftien zetten spelers steeds meer in op rood, want dat móést nu komen. Volgens het vaak herhaalde verhaal verloren ze miljoenen. Een verslag uit die tijd zelf hebben we niet gevonden.</p>
+          <p>De denkfout is wel goed onderzocht. In de loterij van Maryland zakten de inzetten op een getal direct nadat het was getrokken, en het duurde maanden voor ze terug waren. Spelers dachten dat zo’n getal voorlopig aan de beurt was geweest.</p>
+          <p>Vooraf is 26 keer dezelfde kleur een kans van 1 op 68 miljoen. Ligt er al 25 keer zwart, dan is die kans verbruikt. De volgende keer zwart kost weer gewoon 18 van de 37 vakjes.</p>
+        </div>
+        <figure class="foto"><img src="foto/roulette.jpg" width="330" height="218" loading="lazy" alt="Oude zwart-witfoto van een groep mannen met hoeden rond een roulettetafel."><figcaption>Roulette in Skagway, Alaska, in 1898. Foto: <a href="https://commons.wikimedia.org/wiki/File:Men_playing_roulette_at_the_Double_O_casino_in_Skagway,_1898_(AL%2BCA_1273).jpg">University of Washington</a>, publiek domein, verkleind.</figcaption></figure>
+      </div>
+      <h3>Onthoudt een munt iets?</h3>
+      <p>De computer gooit door tot er vijf keer achter elkaar hetzelfde ligt en kijkt alleen naar de worp daarna.</p>
+      <figure class="plaat"><svg id="geheugenplaat" role="img" aria-labelledby="geheugen-tekst"></svg></figure>
+      <div class="kies"><button type="button" class="hoofd" id="geheugen">Doe dit 1.000 keer</button></div>
+      <p class="zeg" id="geheugen-tekst" aria-live="polite">Kies zelf eerst: gaat de reeks vaker door of breekt hij vaker?</p>
+    </div>
+
+    <details class="diep"><summary>Hoe lang wordt de langste reeks, en waarom ziet echt toeval er verkeerd uit?</summary><div class="diep-in">
+      <p>De kans op een reeks laat zich stap voor stap uitrekenen. Houd bij hoe lang de lopende reeks is. Elke worp maakt hem met kans ½ één langer en zet hem met kans ½ terug op één. Wie de gewenste lengte haalt, telt als raak. De staven hierboven zijn zo berekend, zonder loten.</p>
+      <p>Voor de gemiddelde langste reeks <i>L</i> in <i>n</i> worpen bestaat een goede benadering:</p>
+      <p class="formule"><math display="block"><mi>E</mi><mo>[</mo><mi>L</mi><mo>]</mo><mo>≈</mo><msub><mi>log</mi><mn>2</mn></msub><mi>n</mi><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math></p>
+      <p>Verdubbel je het aantal worpen, dan wordt de langste reeks dus gemiddeld maar één worp langer. Bij 100 worpen geeft de formule 6,98, precies wat de volledige berekening ook geeft.</p>
+      <p>Ruma Falk en Clifford Konold lieten in 1997 mensen reeksen beoordelen. Mensen vinden een reeks het toevalligst als die vaker wisselt dan toeval doet. Hun verklaring: we proberen een reeks in ons hoofd samen te vatten, en noemen haar toevallig als dat niet lukt. Een rij van zes keer kop is makkelijk te onthouden en voelt daarom verdacht.</p>
+      <p>Er zit nog een valkuil dieper. Neem een reeks van 100 worpen, kijk alleen naar worpen die op drie keer kop volgen, en reken per reeks uit welk deel daarvan weer kop is. Gemiddeld over veel reeksen kom je op 46%, niet op 50%. Joshua Miller en Adam Sanjurjo lieten in 2018 zien dat een klassiek onderzoek naar ‘de warme hand’ bij basketbal hierop was vastgelopen: wie daar 50% als ijkpunt neemt, ziet een echte warme hand over het hoofd. Het verschil ontstaat doordat reeksen met veel kop meer waarnemingen leveren en toch even zwaar meetellen in het gemiddelde. De knop hierboven telt alle worpen samen en heeft daar geen last van.</p>
+    </div></details>
+    <details class="diep"><summary>De wet van de grote aantallen: verschillen verdwijnen niet, ze verwateren</summary><div class="diep-in">
+      <p>Vaak heet het dat toeval zich op den duur ‘uitmiddelt’, alsof na te veel kop extra munt volgt. Hieronder gooit één munt 10.000 keer. Boven staat het verschil in aantallen, onder hetzelfde verschil als deel van het totaal. De lijn ligt in ongeveer 95% van de gevallen binnen het witte vlak.</p>
+      <figure class="plaat"><svg id="wortelplaat" role="img" aria-labelledby="wortel-tekst"></svg></figure>
+      <div class="kies"><button type="button" id="wortel-weer">Gooi opnieuw 10.000 keer</button></div>
+      <p class="zeg" id="wortel-tekst" aria-live="polite"></p>
+      <p>Het aantal keer kop heeft een standaardafwijking die meegroeit met de wortel van het aantal worpen. Het aandeel kop heeft een standaardafwijking die ermee krimpt:</p>
+      <p class="formule"><math display="block"><msub><mi>σ</mi><mtext>aantal</mtext></msub><mo>=</mo><mfrac><msqrt><mi>n</mi></msqrt><mn>2</mn></mfrac></math></p>
+      <p class="formule"><math display="block"><msub><mi>σ</mi><mtext>aandeel</mtext></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mi>n</mi></msqrt></mrow></mfrac></math></p>
+      <p>Met honderd keer zoveel worpen wordt het overschot dus tien keer zo groot en het percentage tien keer zo nauwkeurig. Die wortel komt terug bij elke peiling en elk medisch onderzoek.</p>
+      <p>Is een munt eigenlijk eerlijk? František Bartoš en collega’s, onder leiding vanuit de Universiteit van Amsterdam, gooiden 350.757 keer. Kop en munt kwamen even vaak. Wel landde de munt in 50,8% van de gevallen op de kant die vóór de worp boven lag, met een betrouwbaarheidsinterval van 50,6 tot 50,9%. Dat klopt met een natuurkundig model uit 2007. Wil je zeker eerlijk loten, houd dan verborgen welke kant boven ligt.</p>
+    </div></details>
+    <details class="diep"><summary>Van één dobbelsteen naar de klokvorm, en de weddenschap van 1654</summary><div class="diep-in">
+      <p>De kansrekening begon met een gokker. In een brief van 29 juli 1654 schrijft Blaise Pascal aan Pierre de Fermat over de Chevalier de Méré. Die had gelijk dat het loont om te wedden op minstens één zes in vier worpen: 671 tegen 625, dus 51,8%. Hij verwachtte hetzelfde van een dubbele zes in 24 worpen met twee stenen, want 24 staat tot 36 zoals 4 tot 6. Dat geeft 49,1%, net verlies. De verhouding klopt en de conclusie niet, omdat kansen op ‘minstens één keer’ niet optellen maar via het tegendeel vermenigvuldigen:</p>
+      <p class="formule"><math display="block"><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>)</mo></mrow><mn>4</mn></msup><mo>≈</mo><mn>0,518</mn></math></p>
+      <p class="formule"><math display="block"><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mn>35</mn><mn>36</mn></mfrac><mo>)</mo></mrow><mn>24</mn></msup><mo>≈</mo><mn>0,491</mn></math></p>
+      <p>Tel de ogen van een paar stenen op, en er gebeurt iets anders. Eén steen heeft een vlakke verdeling. Van meer stenen samen ontstaat vanzelf een klok.</p>
+      <figure class="plaat"><svg id="somplaat" role="img" aria-labelledby="som-tekst"></svg></figure>
+      <label for="stenen">Aantal dobbelstenen <output id="o-stenen" for="stenen"></output></label><input type="range" id="stenen" min="1" max="12" value="2">
+      <p class="zeg" id="som-tekst" aria-live="polite"></p>
+      <div class="naast"><div><p>Dat is de <b>centrale limietstelling</b>: de som van veel onafhankelijke bijdragen nadert een normale verdeling, wat de vorm van elke bijdrage ook is, zolang de spreiding eindig is. Daarom werkt dezelfde klok voor meetfouten, lichaamslengte en peilingen. De voorwaarden zijn streng. Bij beurskoersen en oorlogen hangen de bijdragen samen of overheerst er één, en dan onderschat de klok de uitschieters flink.</p><p>Op de foto doet een bord van Galton hetzelfde met kogeltjes. Bij elke pin gaat een kogeltje naar links of naar rechts. De plek waar het uitkomt is de som van al die keuzes.</p></div><figure class="foto"><img src="foto/galton.jpg" width="640" height="1093" loading="lazy" alt="Een houten bord met rijen pinnen. Onderin liggen kogeltjes in vakken, in het midden het hoogst."><figcaption>Bord van Galton. Foto: <a href="https://commons.wikimedia.org/wiki/File:Galton_box.jpg">Matemateca (IME/USP), Rodrigo Tetsuo Argenton</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bijgesneden.</figcaption></figure></div>
+    </div></details>
+  </article>
+
+  <article id="samenloop">
+    <h2>‘Dat kan geen toeval zijn’</h2>
+    <p>In een lange reeks is er altijd wel ergens iets bijzonders. Hetzelfde geldt voor een groep mensen, alleen groeit het aantal kansen daar veel sneller dan je ziet.</p>
+    <div class="gok" data-gok="jarig"><p class="vraag">In een kamer zijn 23 mensen. Hoe groot is de kans dat er twee op dezelfde dag jarig zijn?</p></div>
+    <div class="na" data-na="jarig">
+      <h3>Tel de paren, niet de mensen</h3>
+      <p>De meeste mensen denken aan hun eigen verjaardag, en die deelt inderdaad bijna niemand. De vraag ging over elk mogelijk tweetal. Een klein kansje, honderden keren herhaald, wordt gewoon.</p>
+      <div class="naast om">
+        <figure class="plaat"><svg id="ring" role="img" aria-labelledby="ring-tekst"></svg></figure>
+        <div>
+          <label for="mensen">In de kamer <output id="o-mensen" for="mensen"></output></label><input type="range" id="mensen" min="2" max="70" value="23">
+          <div class="kies"><button type="button" class="hoofd" id="groep">Andere mensen</button><button type="button" id="groep100">Honderd andere groepen</button></div>
+          <p class="zeg" id="ring-tekst" aria-live="polite"></p>
+          <p>Geel zijn de gedeelde dagen. Zo werkt bijna elk verhaal over een ongelooflijke samenloop. Dat jou vandaag iets bizars overkomt, is onwaarschijnlijk. Dat het vandaag iemand in Nederland overkomt, is vrijwel zeker, en die persoon vertelt het door.</p>
+        </div>
+      </div>
+
+      <h3 id="lucia">Eén op 342 miljoen</h3>
+      <p>In 2003 kreeg de Haagse verpleegkundige Lucia de Berk levenslang voor moorden op patiënten. Tijdens haar diensten waren opvallend veel sterfgevallen en reanimaties geweest. Een deskundige rekende uit hoe groot de kans was dat een verpleegkundige daar toevallig bij was. Dit is zijn som, op deze pagina nagerekend uit de roosters:</p>
+      <table class="som">
+        <tr><td>Juliana Kinderziekenhuis: 8 van de 8 incidenten in haar 142 van de 1.029 diensten</td><td>1 op 9 miljoen</td></tr>
+        <tr><td>Maal 27, omdat het elk van de 27 verpleegkundigen had kunnen zijn</td><td>1 op 335.000</td></tr>
+        <tr><td>Rode Kruis Ziekenhuis, afdeling 41: 1 van de 5 incidenten</td><td>1 op 73</td></tr>
+        <tr><td>Rode Kruis Ziekenhuis, afdeling 42: 5 van de 14 incidenten</td><td>1 op 14</td></tr>
+        <tr><th scope="row">Alles vermenigvuldigd</th><td>1 op 342 miljoen</td></tr>
+      </table>
+      <p>Het getal klinkt als een bewijs. Drie dingen gingen mis, en geen daarvan is een rekenfout.</p>
+      <p><b>De vermenigvuldiging.</b> Wie op meer afdelingen werkt, vermenigvuldigt vaker en krijgt vanzelf een kleiner getal. Neem een verpleegkundige bij wie op elke afdeling iets gebeurt waar 1 op 2 collega’s ook op uitkomt:</p>
+      <figure class="plaat"><svg id="afdelingplaat" role="img" aria-labelledby="afdeling-tekst"></svg></figure>
+      <label for="afdelingen" class="smal">Zij werkte op <output id="o-afdelingen" for="afdelingen"></output></label><input type="range" id="afdelingen" class="smal" min="1" max="30" value="3">
+      <p class="zeg" id="afdeling-tekst" aria-live="polite"></p>
+      <p><b>De omgedraaide vraag.</b> Het getal gaat over de kans op zo’n rooster als zij onschuldig is. De rechter wil iets anders weten: hoe groot is de kans dat zij onschuldig is, gegeven zo’n rooster? Daarvoor moet je ook weten hoe zeldzaam moordende verpleegkundigen zijn, en die zijn zeer zeldzaam. Het volgende hoofdstuk laat zien hoeveel dat uitmaakt.</p>
+      <p><b>De gegevens.</b> Welke voorvallen verdacht waren, werd bepaald toen zij al verdachte was. Voorvallen buiten haar diensten kregen minder aandacht.</p>
+      <p>De statistici Richard Gill, Piet Groeneboom en Peter de Jong namen dezelfde aantallen en lieten toe dat verpleegkundigen onderling verschillen, bijvoorbeeld in hun diensten en patiënten. Zij kwamen uit op ongeveer <b>1 op 49</b>. De Hoge Raad heropende de zaak in 2008. Op 14 april 2010 werd Lucia de Berk vrijgesproken, na ruim zes jaar gevangenis. Voor geen enkele moord was bewijs.</p>
+    </div>
+
+    <details class="diep"><summary>Verjaardagen als formule, en waarom je er sleutels mee kraakt</summary><div class="diep-in">
+      <p>Reken het tegendeel uit: iedereen heeft een eigen dag. De eerste mag overal, de tweede moet 1 dag mijden, de derde 2, enzovoort.</p>
+      <p class="formule"><math display="block"><mi>P</mi><mo>=</mo><mn>1</mn><mo>−</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mrow><mi>d</mi><mo>−</mo><mi>i</mi></mrow><mi>d</mi></mfrac><mo>≈</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mn>2</mn><mi>d</mi></mrow></mfrac></mrow></msup></math></p>
+      <p>Hier is <i>n</i> het aantal mensen en <i>d</i> het aantal dagen. In de exponent staat het aantal paren gedeeld door <i>d</i>. Een kans van 50% haal je bij ongeveer 1,18 keer de wortel van <i>d</i>: bij 365 dagen is dat 22,5. Het model neemt aan dat elke dag even waarschijnlijk is. In werkelijkheid zijn sommige maanden drukker, en dat maakt een gedeelde verjaardag alleen waarschijnlijker.</p>
+      <p>Dezelfde wortel bepaalt hoe lang een digitale vingerafdruk moet zijn. Bij een afdruk van 128 bits zijn er 2<sup>128</sup> mogelijkheden, maar twee bestanden met dezelfde afdruk vind je al na ongeveer 2<sup>64</sup> pogingen. Daarom zijn moderne vingerafdrukken 256 bits lang.</p>
+    </div></details>
+    <details class="diep"><summary>De rekening van Lucia de Berk, van exacte toets tot gemengd model</summary><div class="diep-in">
+      <p>De deskundige gebruikte een <b>hypergeometrische toets</b>. Trek alle incidenten zonder terugleggen uit de lijst met diensten. Voor het kinderziekenhuis is de kans dat ze alle acht in haar diensten vallen:</p>
+      <p class="formule"><math display="block"><mfrac><mrow><mo>(</mo><mfrac linethickness="0"><mn>142</mn><mn>8</mn></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0"><mn>1029</mn><mn>8</mn></mfrac><mo>)</mo></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>9</mn><mspace width=".2em"/><mn>040</mn><mspace width=".2em"/><mn>000</mn></mrow></mfrac></math></p>
+      <p>Elk van de drie uitkomsten is een overschrijdingskans, een p-waarde. Onder toeval ligt zo’n p-waarde ergens tussen 0 en 1. Een product van zulke getallen is dus vanzelf klein en is zelf géén p-waarde. Ronald Fisher gaf in 1925 al de juiste manier om ze te combineren. Tel je simpelweg alle diensten en incidenten bij elkaar op, 14 van de 27 incidenten in 201 van de 1.734 diensten, dan komt dezelfde toets op 1 op 3,8 miljoen, zonder correctie voor het aantal collega’s.</p>
+      <p>Daarmee is de tweede aanname nog niet weg: dat elke dienst van elke verpleegkundige evenveel risico heeft. Gill, Groeneboom en De Jong geven iedereen een eigen intensiteit, getrokken uit een verdeling. Verschuif hoe ver verpleegkundigen uiteenlopen. De standaardafwijking staat als percentage van het gemiddelde.</p>
+      <figure class="plaat"><svg id="spreidingplaat" role="img" aria-labelledby="spreiding-tekst"></svg></figure>
+      <label for="spreiding">Verschil tussen verpleegkundigen <output id="o-spreiding" for="spreiding"></output></label><input type="range" id="spreiding" min="0" max="120" step="10" value="0">
+      <p class="zeg" id="spreiding-tekst" aria-live="polite"></p>
+      <p>Het aantal incidenten volgt dan geen Poissonverdeling maar een negatief-binomiale, met een dikkere staart. Bij een spreiding van 100% is de intensiteit exponentieel verdeeld en wordt de formule eenvoudig, met μ = 201 · 27/1734 ≈ 3,13 verwachte incidenten:</p>
+      <p class="formule"><math display="block"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>k</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mfrac><mi>μ</mi><mrow><mn>1</mn><mo>+</mo><mi>μ</mi></mrow></mfrac><mo>)</mo></mrow><mi>k</mi></msup></math></p>
+      <p>Met <i>k</i> = 14 geeft dat 0,0206, dus 1 op 49. De keuze voor de exponentiële verdeling is een aanname, geen meting. Dat is ook de les: het antwoord loopt van honderdduizenden tot tientallen, afhankelijk van iets wat niemand had onderzocht.</p>
+      <p>Het Verenigd Koninkrijk had een zaak met dezelfde vorm. Sally Clark werd in 1999 veroordeeld nadat twee van haar baby’s waren overleden. Een getuige kwadrateerde de kans op één wiegendood, 1 op 8.543, tot 1 op 73 miljoen. Dat mag alleen als de twee sterfgevallen niets met elkaar te maken hebben, terwijl erfelijke aanleg en omstandigheden binnen een gezin gelijk zijn. De Royal Statistical Society noemde het getal in 2001 statistisch ongegrond. In 2003 werd het vonnis vernietigd.</p>
+    </div></details>
+  </article>
+
+  <article id="test">
+    <h2>Een slechte uitslag</h2>
+    <p>Bij het bevolkingsonderzoek naar borstkanker zijn in 2025 ruim 818.000 vrouwen onderzocht. Wie een verdachte foto heeft, wordt doorverwezen naar het ziekenhuis. Dat gebeurde bij 23 van elke 1.000 vrouwen.</p>
+    <div class="gok" data-gok="test"><p class="vraag">Een vrouw krijgt na dit onderzoek een doorverwijzing. Hoe groot is de kans dat zij borstkanker heeft?</p></div>
+    <div class="na" data-na="test">
+      <h3>Duizend vrouwen op een rij</h3>
+      <p>Bij 7 van de 23 wordt borstkanker gevonden, bij 16 niet. De foto is niet slordig: van de vrouwen zonder borstkanker krijgt nog geen 2% onterecht een doorverwijzing. Alleen zijn dat er bijna duizend, en 2% van een grote groep is meer dan 71% van een kleine.</p>
+      <div class="kies" role="group" aria-label="Kies een situatie"><button type="button" data-test="borst" aria-pressed="true">Bevolkingsonderzoek 2025</button><button type="button" data-test="klacht" aria-pressed="false">Zelfde foto, 1 op de 5 ziek</button><button type="button" data-test="arts" aria-pressed="false">De vraag aan de artsen</button></div>
+      <figure class="plaat"><svg id="testplaat" role="img" aria-labelledby="test-tekst"></svg></figure>
+      <ul class="legenda"><li><span class="munt rood"></span>Ziek en gevonden: <b id="t-echt">7</b></li><li><span class="munt geel"></span>Vals alarm: <b id="t-loos">16</b></li><li><span class="munt open"></span>Ziek en gemist: <b id="t-mis">3</b></li><li><span class="munt"></span>Gezond en gerustgesteld: <b id="t-rust">974</b></li></ul>
+      <div class="knoppen"><div><label for="basis">Echt ziek <output id="o-basis" for="basis"></output></label><input type="range" id="basis" min="1" max="300" value="10"></div><div><label for="vals">Vals alarm bij <output id="o-vals" for="vals"></output></label><input type="range" id="vals" min="0" max="100" value="16"></div></div>
+      <p class="zeg" id="test-tekst" aria-live="polite"></p>
+      <div class="naast">
+        <div>
+          <h3>De uitslag hangt af van wie er in de rij staat</h3>
+          <p>Zet het aantal zieken op 200. Dezelfde foto, met dezelfde fouten, heeft nu bijna altijd gelijk. Dat is waarom een arts eerst vraagt of je klachten hebt, en waarom een thuistest voor iets zeldzaams meestal vals alarm slaat.</p>
+          <p>Artsen vergeten dit ook. In 1978 en opnieuw in 2014 kregen artsen en studenten in Amerikaanse ziekenhuizen deze vraag: een ziekte treft 1 op de 1.000 mensen, de test slaat bij 5% van de gezonden vals alarm, hoe groot is de kans dat iemand met een slechte uitslag ziek is? Het juiste antwoord is 2%. In 2014 had 14 van de 61 het goed. Het meest gegeven antwoord was 95%.</p>
+          <p>Of je meedoet aan een bevolkingsonderzoek is een andere vraag. Daarbij telt vooral hoeveel sterfte het voorkomt, en dat laat deze tekening niet zien.</p>
+        </div>
+        <figure class="foto"><img src="foto/mammografie.jpg" width="960" height="640" loading="lazy" alt="Een arts bekijkt röntgenfoto’s van borsten op een lichtbak."><figcaption>Een arts zoekt naar afwijkingen, in 1992 nog op film. Foto: <a href="https://commons.wikimedia.org/wiki/File:Doctor_viewing_mammogram.jpg">Bill Branson, National Cancer Institute</a>, publiek domein, verkleind.</figcaption></figure>
+      </div>
+    </div>
+
+    <details class="diep"><summary>De regel van Bayes, in de vorm waarin je hem uit je hoofd kunt gebruiken</summary><div class="diep-in">
+      <p>Twee eigenschappen horen bij de test. De <b>sensitiviteit</b> is het deel van de zieken dat een slechte uitslag krijgt. De <b>specificiteit</b> is het deel van de gezonden dat een goede uitslag krijgt. Wat een patiënt wil weten, de <b>voorspellende waarde</b>, is geen eigenschap van de test alleen. Reken met kansverhoudingen (ziek tegen gezond) in plaats van kansen, en de regel van Bayes wordt één vermenigvuldiging:</p>
+      <p class="formule"><math display="block"><mfrac><mrow><mi>P</mi><mo>(</mo><mi>Z</mi><mo stretchy="false">|</mo><mo>+</mo><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>G</mi><mo stretchy="false">|</mo><mo>+</mo><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>Z</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>G</mi><mo>)</mo></mrow></mfrac><mo>×</mo><mfrac><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac></math></p>
+      <p>Hier staat <i>Z</i> voor ziek, <i>G</i> voor gezond en + voor een slechte uitslag, met <i>s</i> de sensitiviteit en <i>q</i> de specificiteit. De laatste breuk heet het aannemelijkheidsquotiënt. Hij zegt hoeveel keer waarschijnlijker een slechte uitslag is bij een zieke dan bij een gezonde. Voor het borstonderzoek is dat ongeveer 0,71/0,016 = 44. Vooraf staat het 10 tegen 990, erna 440 tegen 990, dus ruim 30%.</p>
+      <figure class="plaat"><svg id="bayesplaat" role="img" aria-labelledby="bayes-tekst"></svg></figure>
+      <div class="knoppen"><div><label for="gevoelig">Sensitiviteit <output id="o-gevoelig" for="gevoelig"></output></label><input type="range" id="gevoelig" min="50" max="100" value="71"></div><div><label for="specifiek">Specificiteit <output id="o-specifiek" for="specifiek"></output></label><input type="range" id="specifiek" min="80" max="99.8" step="0.1" value="98.4"></div><div><label for="voor">Kans vooraf <output id="o-voor" for="voor"></output></label><input type="range" id="voor" min="-20" max="17" value="0"></div></div>
+      <p class="zeg" id="bayes-tekst" aria-live="polite"></p>
+      <p>De dichte lijn is de kans na één slechte uitslag, de streepjeslijn die na twee. Een tweede test helpt zo sterk omdat de eerste de kans vooraf al heeft opgehoogd. Dat geldt alleen als de fouten van de twee tests los van elkaar staan. Dezelfde foto nog eens bekijken telt dus niet.</p>
+      <p>De cijfers komen uit de monitor over 2025: 22,9 verwijzingen en 7,3 gevonden kankers per 1.000 onderzochte vrouwen, een voorspellende waarde van 32,0%. Het aantal gemiste gevallen is pas later bekend. Voor 2022 waren het 3,0 per 1.000, bij een sensitiviteit van 74,1%. Een deel daarvan was op de foto nog niet te zien of ontstond pas daarna. Onze 71% volgt uit 7,3 van de 10,3 en mengt dus twee jaren.</p>
+      <p>Ook hier telt het aantal kansen. Ongeveer dertien rondes met elke keer 1,6% vals alarm geven samen bijna 19%, als de rondes los van elkaar zouden staan. Dat is onze eigen benadering; in werkelijkheid verschilt het per vrouw en is de eerste ronde vaker verdacht, omdat er nog geen oude foto is om mee te vergelijken.</p>
+    </div></details>
+  </article>
+
+  <article id="peiling">
+    <h2>Hoeveel mensen, en vooral wie?</h2>
+    <p>Een kok proeft één lepel soep en weet genoeg, mits hij heeft geroerd. Bij een peiling is de lepel een paar honderd of duizend mensen groot. Stel dat precies 20% van Nederland op een partij wil stemmen.</p>
+    <div class="gok" data-gok="peil"><p class="vraag">Een bureau vraagt het aan 1.000 volstrekt willekeurige mensen, die allemaal eerlijk antwoorden. Hoe groot is de kans dat de peiling er meer dan één procentpunt naast zit?</p></div>
+    <div class="na" data-na="peil">
+      <h3>Honderd bureaus, dezelfde dag, dezelfde vraag</h3>
+      <p>Elk fiche is een peiling. In de witte baan zit ze er hooguit een punt naast, geel ligt daarbuiten. Zet eerst het aantal mensen hoger en lager, en laat daarna de aanhangers wat minder graag meedoen.</p>
+      <figure class="plaat"><svg id="peilplaat" role="img" aria-labelledby="peil-tekst"></svg></figure>
+      <div class="knoppen"><div><label for="ondervraagd">Per peiling ondervraagd <output id="o-ondervraagd" for="ondervraagd"></output></label><input type="range" id="ondervraagd" min="0" max="6" value="3"></div><div><label for="deelname">Aanhangers doen mee <output id="o-deelname" for="deelname"></output></label><input type="range" id="deelname" min="50" max="100" step="5" value="100"></div></div>
+      <div class="kies"><button type="button" class="hoofd" id="peil100">Peil nog eens honderd keer</button></div>
+      <p class="zeg" id="peil-tekst" aria-live="polite"></p>
+      <p>Een partij die in één week van 20 naar 21% gaat, is dus vaak helemaal niet gegroeid. Meer mensen vragen helpt daartegen. Tegen een scheve groep helpt het niet: dan komt het foute antwoord alleen met meer zekerheid.</p>
+
+      <div class="naast">
+        <div>
+          <h3>2,4 miljoen antwoorden, en toch fout</h3>
+          <p>In 1936 stuurde het tijdschrift The Literary Digest ongeveer 10 miljoen kaarten rond met de vraag wie de Amerikaanse president moest worden. Bijna 2,4 miljoen kwamen terug. Alf Landon zou winnen, met 54% van de stemmen. Het werd Franklin Roosevelt, met bijna 61%.</p>
+          <p>De adressen kwamen vooral uit lijsten van telefoon- en autobezitters, die rijker waren en vaker Republikeins. En wie van Roosevelt af wilde, stuurde zijn kaart eerder terug. George Gallup had het met een veel kleinere, zorgvuldiger gekozen groep wel goed.</p>
+        </div>
+        <figure class="foto"><img src="foto/landon.jpg" width="870" height="910" loading="lazy" alt="Een lachende man met hoed staat voor een deur, tegenover drie mannen met filmcamera’s."><figcaption>Alf Landon in 1940 bij het Witte Huis, op bezoek bij de man van wie hij volgens de peiling had moeten winnen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Alf_Landon,_Repub._nominee_for_presidency_in_1936,_facing_a_battery_of_cameras_when_he_arrived_at_White_House_for_luncheon_conference_with_Pres._Roosevelt_LCCN2016877639.jpg">Harris &amp; Ewing, Library of Congress</a>, geen bekende rechten, bijgesneden.</figcaption></figure>
+      </div>
+
+      <h3>Nederland, 28 en 29 oktober 2025</h3>
+      <p>De Peilingwijzer voegt de peilingen van twee bureaus samen en geeft per partij een bandbreedte. Dit zijn de laatste banden vóór de Tweede Kamerverkiezing, in zetels. De rode fiches zijn de uitslag.</p>
+      <figure class="plaat"><svg id="zetels" role="img" aria-label="Per partij de band van de Peilingwijzer en de uitslag. Twaalf van de zestien partijen vallen binnen de band. GroenLinks-PvdA kreeg 20 zetels bij een band van 22 tot 26, D66 26 bij 21 tot 25, VVD 22 bij 15 tot 19 en Forum voor Democratie 7 bij 4 tot 6."></svg></figure>
+      <p>Bij twaalf van de zestien partijen klopte de band. De vier gele zaten erbuiten, de VVD het verst. Dat hoeft geen fout van de bureaus te zijn: een deel van de kiezers besluit op de laatste dag, en een bandbreedte gaat over toeval bij het trekken, niet over mensen die nog van gedachten veranderen.</p>
+    </div>
+
+    <details class="diep"><summary>De foutmarge, en waarom de grootte van het land er niet toe doet</summary><div class="diep-in">
+      <p>Bij een zuivere steekproef van <i>n</i> mensen en een aandeel <i>p</i> loopt het 95%-betrouwbaarheidsinterval ongeveer</p>
+      <p class="formule"><math display="block"><mi>p</mi><mo>±</mo><mn>1,96</mn><msqrt><mfrac><mrow><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mi>n</mi></mfrac></msqrt></math></p>
+      <p>Bij 30% en 1.000 mensen is dat 2,8 punt naar beide kanten. Wil je de marge halveren, dan heb je vier keer zoveel mensen nodig. Het aantal inwoners staat niet in de formule: zolang de steekproef een klein deel van de bevolking is, werkt duizend voor Maastricht even goed als voor China.</p>
+      <p>Wat dat interval betekent, wordt vaak verkeerd gezegd. Het is niet zo dat de echte waarde met 95% kans in dít interval ligt. De methode levert in 95% van de peilingen een interval op waar de echte waarde in zit. Voor een uitspraak over dit ene interval heb je ook een kans vooraf nodig, zoals bij de medische test.</p>
+      <p>De formule kent alleen de toevalsfout. Houshmand Shirani-Mehr en collega’s vergeleken 4.221 Amerikaanse peilingen uit de laatste drie weken voor een verkiezing met de uitslag. De gemiddelde fout was ongeveer 3,5 punt, twee keer zo groot als de gepubliceerde marges suggereerden. Bij peilingen voor de Senaat zat de uitslag in 73% van de gevallen binnen het interval dat 95% beloofde.</p>
+    </div></details>
+    <details class="diep"><summary>De paradox van grote data: 250.000 antwoorden die er tien waard zijn</summary><div class="diep-in">
+      <p>De totale fout van een peiling heeft twee delen, een scheefheid <i>b</i> die altijd dezelfde kant op wijst en een toevalsdeel. Samen geven ze de gemiddelde kwadratische fout, de MSE:</p>
+      <p class="formule"><math display="block"><mi>MSE</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></math></p>
+      <p>Alleen het tweede deel krimpt met <i>n</i>. Je kunt daarom uitrekenen hoe groot een zuivere steekproef met dezelfde fout zou zijn, de <b>effectieve omvang</b>. Dit is het model van hierboven, met een echte aanhang van 20%.</p>
+      <figure class="plaat"><svg id="effplaat" role="img" aria-labelledby="eff-tekst"></svg></figure>
+      <div class="knoppen"><div><label for="groot">Ondervraagd <output id="o-groot" for="groot"></output></label><input type="range" id="groot" min="0" max="40" value="20"></div><div><label for="scheef">Aanhangers doen mee <output id="o-scheef" for="scheef"></output></label><input type="range" id="scheef" min="50" max="100" value="90"></div></div>
+      <p class="zeg" id="eff-tekst" aria-live="polite"></p>
+      <p>Staand de effectieve omvang, liggend het aantal ondervraagden. De streepjeslijn is een zuivere steekproef. Xiao-Li Meng werkte dit in 2018 algemeen uit: bij een vaste, kleine samenhang tussen meedoen en antwoord wordt de fout ten opzichte van de beloofde marge juist groter naarmate de bevolking groeit.</p>
+      <p>Tijdens de coronacrisis bleek hoe groot dat effect is. Een enquête via Facebook kreeg ongeveer 250.000 antwoorden per week en schatte het aantal gevaccineerde Amerikanen in mei 2021 toch 17 punten te hoog. Een panel van ongeveer 1.000 mensen dat zorgvuldiger was samengesteld, zat er dicht bij. Volgens Valerie Bradley en collega’s kan zo’n enquête onder een kwart miljoen mensen niet nauwkeuriger zijn dan een zuivere steekproef van 10.</p>
+    </div></details>
+  </article>
+
+  <article id="koppen">
+    <h2>Dezelfde cijfers, een andere kop</h2>
+    <p>De kankeronderzoekers van de Wereldgezondheidsorganisatie schreven in 2015 dat elke dag 50 gram bewerkt vlees, ongeveer één worstje, de kans op darmkanker met 18% verhoogt. Dat getal haalde wereldwijd de voorpagina’s.</p>
+    <div class="gok" data-gok="worst"><p class="vraag">Neem honderd mensen die hun leven lang elke dag zo’n portie eten. Hoeveel van hen krijgen darmkanker die ze anders niet hadden gekregen?</p></div>
+    <div class="na" data-na="worst">
+      <h3>Achttien procent van wat?</h3>
+      <p>In Nederland krijgt 1 op de 12 mannen en 1 op de 15 vrouwen ooit darmkanker, gemiddeld ongeveer 7,5 van de honderd mensen. Achttien procent dáárvan is iets meer dan één. Hieronder staan duizend mensen: rood krijgt de ziekte hoe dan ook, geel komt er door het dagelijkse worstje bij.</p>
+      <figure class="plaat"><svg id="worstplaat" role="img" aria-label="Duizend fiches: 75 rood, 14 geel en 911 wit."></svg></figure>
+      <p>Geen van deze koppen liegt. Kies er een.</p>
+      <div class="kies" role="group" aria-label="Kies een kop"><button type="button" data-kop="relatief" aria-pressed="false">In verhouding</button><button type="button" data-kop="absoluut" aria-pressed="false">Per honderd mensen</button><button type="button" data-kop="niet" aria-pressed="false">Omgekeerd geteld</button><button type="button" data-kop="land" aria-pressed="false">Over een hele groep</button></div>
+      <div class="krant" aria-live="polite"><p class="groot" id="kop-groot"></p><p id="kop-tekst"></p></div>
+      <p>De som is een benadering. In het gemiddelde van 7,5 zitten ook mensen die al veel vleeswaren eten, en de 18% komt uit onderzoek waarin mensen zijn gevolgd, niet ingeloot. Bewerkt vlees staat in dezelfde groep als roken. Dat zegt hoe zeker het verband is, niet hoe groot.</p>
+
+      <h3>Een as die niet bij nul begint</h3>
+      <p>Dezelfde twee getallen, nu als staven. Schuif de onderkant van de grafiek omhoog.</p>
+      <figure class="plaat"><svg id="asplaat" role="img" aria-labelledby="as-tekst"></svg></figure>
+      <label for="as" class="smal">De as begint bij <output id="o-as" for="as"></output></label><input type="range" id="as" class="smal" min="0" max="73" value="0">
+      <p class="zeg" id="as-tekst" aria-live="polite"></p>
+
+      <h3 id="nieren">Twee behandelingen, twee winnaars</h3>
+      <p>Een Brits ziekenhuis vergeleek in 1986 twee manieren om nierstenen te verwijderen, elk bij 350 patiënten. Een open operatie lukte bij 78%. Weghalen via een gaatje in de rug lukte bij 83%. Welke zou jij kiezen?</p>
+      <div class="kies" role="group" aria-label="Kies een behandeling"><button type="button" data-nier="open" aria-pressed="false">De open operatie, 78%</button><button type="button" data-nier="gaatje" aria-pressed="false">Het gaatje, 83%</button></div>
+      <div id="nier-na">
+        <p class="zeg" id="nier-keus" aria-live="polite"></p>
+        <figure class="plaat"><svg id="nierplaat" role="img" aria-labelledby="nier-tekst"></svg></figure>
+        <div class="knoppen"><div><label for="nier-open">Open operatie <output id="o-nier-open" for="nier-open"></output></label><input type="range" id="nier-open" min="0" max="100" value="75"></div><div><label for="nier-gaatje">Via een gaatje <output id="o-nier-gaatje" for="nier-gaatje"></output></label><input type="range" id="nier-gaatje" min="0" max="100" value="23"></div></div>
+        <div class="kies"><button type="button" id="nier-terug">Zet terug naar 1986</button></div>
+        <p class="zeg" id="nier-tekst" aria-live="polite"></p>
+        <p>Artsen gaven de moeilijke, grote stenen vaker een open operatie. Dat trekt het totaal omlaag, hoewel de operatie bij kleine én bij grote stenen beter uitpakt. Dit heet de <b>paradox van Simpson</b>. Hij duikt op bij scholen met veel achterstandsleerlingen en bij ziekenhuizen die de zwaarste patiënten krijgen.</p>
+      </div>
+    </div>
+
+    <details class="diep"><summary>Relatief risico, absoluut verschil en het aantal mensen per extra geval</summary><div class="diep-in">
+      <p>Noem de kans zonder blootstelling <i>p</i><sub>0</sub> en met blootstelling <i>p</i><sub>1</sub>. Drie maten beschrijven hetzelfde verschil:</p>
+      <p class="formule"><math display="block"><mi>RR</mi><mo>=</mo><mfrac><msub><mi>p</mi><mn>1</mn></msub><msub><mi>p</mi><mn>0</mn></msub></mfrac><mo>=</mo><mn>1,18</mn></math></p>
+      <p class="formule"><math display="block"><mi>RD</mi><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><mo>≈</mo><mn>0,0135</mn></math></p>
+      <p class="formule"><math display="block"><mfrac><mn>1</mn><mi>RD</mi></mfrac><mo>≈</mo><mn>74</mn></math></p>
+      <p>De laatste maat zegt dat er ongeveer 74 mensen hun leven lang dagelijks een portie moeten eten voor één extra geval. Bij medicijnen heet dit getal het <i>number needed to treat</i>. Het relatieve risico is vaak redelijk stabiel tussen landen en groepen, en daarom geven onderzoekers dat. Het absolute verschil hangt af van de basiskans en is wat telt bij een keuze. Een goed bericht geeft beide.</p>
+    </div></details>
+    <details class="diep"><summary>Simpson: rekenen kan je niet vertellen welk getal je moet geloven</summary><div class="diep-in">
+      <p>Het totale succes is een gewogen gemiddelde van de deelgroepen, met een eigen weging per behandeling. De tekening laat dat zien: het rode fiche schuift over een lijnstuk tussen de score bij grote en bij kleine stenen. In 1986 was 75% van de open operaties voor een grote steen, tegen 23% bij het gaatje.</p>
+      <p>Geef je beide behandelingen dezelfde mix, namelijk die van alle 700 patiënten samen, dan krijg je het gestandaardiseerde succes. Voor <i>g</i> de grootte van de steen en <i>b</i> de behandeling:</p>
+      <p class="formule"><math display="block"><munder><mo>∑</mo><mi>g</mi></munder><mi>P</mi><mo>(</mo><mtext>gelukt</mtext><mo stretchy="false">|</mo><mi>b</mi><mo>,</mo><mi>g</mi><mo>)</mo><mspace width=".2em"/><mi>P</mi><mo>(</mo><mi>g</mi><mo>)</mo></math></p>
+      <p>De open operatie komt dan op 83,3% en het gaatje op 77,9%. De volgorde keert om.</p>
+      <p>Moet je dus altijd uitsplitsen? Nee, en daar houdt de statistiek op. De grootte van de steen lag vast vóór de behandeling en beïnvloedde zowel de keuze als de uitkomst. Zo’n <b>verstorende variabele</b> hoort in de berekening. Was de derde grootheid een gevolg van de behandeling geweest, bijvoorbeeld de bloeddruk erna, dan verberg je met uitsplitsen juist een deel van het effect. Judea Pearl laat zien dat beide gevallen exact dezelfde tabel kunnen opleveren. Je hebt een idee van oorzaak en gevolg nodig, en dat staat niet in de cijfers.</p>
+      <p>Loting lost het op zonder dat je de verstorende variabele hoeft te kennen. Wie loot wie welke behandeling krijgt, maakt de mix in beide groepen op toeval na gelijk.</p>
+    </div></details>
+  </article>
+
+  <article id="zoeken">
+    <h2>Wie lang zoekt, vindt</h2>
+    <p>Een onderzoeker noemt een resultaat vaak ‘significant’ als toeval zoiets in hooguit 5% van de gevallen oplevert. Dat klinkt streng. We testen twintig dobbelstenen die allemaal eerlijk zijn. Elke steen wordt 30 keer gegooid, en wie negen of meer zessen gooit is verdacht. Een eerlijke steen haalt dat in 5% van de gevallen.</p>
+    <div class="gok" data-gok="zoek"><p class="vraag">Hoe groot is de kans dat minstens één van de twintig eerlijke stenen als verdacht uit de test komt?</p></div>
+    <div class="na" data-na="zoek">
+      <h3>De ontdekking van vandaag</h3>
+      <p>Onder elke steen staat hoeveel zessen hij gooide. Geel is verdacht.</p>
+      <figure class="plaat"><svg id="rooster" role="img" aria-labelledby="zoek-tekst"></svg></figure>
+      <div class="kies"><button type="button" class="hoofd" id="zoek-weer">Gooi alle twintig opnieuw</button><button type="button" id="hertest">Test alleen de verdachte nog eens</button></div>
+      <p class="zeg" id="zoek-tekst" aria-live="polite"></p>
+      <p class="smal" id="hertest-tekst" aria-live="polite"></p>
+      <p>Lees je alleen het bericht over de verdachte steen, dan klopt elk woord. Er ontbreekt dat er negentien andere waren. Zo ontstaan berichten over een wijk met opvallend veel zieken, een belegger die vijf jaar op rij de markt verslaat, of een vitamine die precies bij linkshandigen helpt. De hertest is het tegengif: vooraf één vraag, daarna pas de gegevens.</p>
+      <p>In 2015 probeerden 270 onderzoekers honderd psychologische studies te herhalen. Van de oorspronkelijke studies was 97% significant, van de herhalingen 36%. Het gevonden effect was gemiddeld half zo groot.</p>
+
+      <h3 id="straf">Werkt straf beter dan een compliment?</h3>
+      <p>Daniel Kahneman gaf ooit les aan vlieginstructeurs. Een van hen zei: als ik een leerling prijs, gaat de volgende vlucht slechter, en als ik hem uitscheld, gaat het beter. Hij had dat goed gezien. Twintig stenen gooien elk tien keer en we tellen de ogen. De laagste vijf krijgen straf (geel), de hoogste vijf een compliment (rood).</p>
+      <figure class="plaat"><svg id="strafplaat" role="img" aria-label="Links de scores van twintig stenen in de eerste ronde, rechts die in de tweede. De laagste vijf stijgen meestal en de hoogste vijf dalen meestal."></svg></figure>
+      <div class="kies"><button type="button" class="hoofd" id="straf-knop">Deel straf en complimenten uit</button></div>
+      <p class="zeg" id="straf-tekst" aria-live="polite">Wat verwacht je van de tweede ronde?</p>
+      <p>Wie uitzonderlijk slecht scoort, had ook pech, en die pech komt meestal niet terug. Dit heet <b>terugkeer naar het gemiddelde</b>. Het laat een flitspaal werken op de plek waar toevallig veel ongelukken waren, en een kuur helpen die je begon op je slechtste dag. Alleen een groep die je niets geeft, laat zien wat er vanzelf was gebeurd.</p>
+    </div>
+
+    <details class="diep"><summary>Wat p &lt; 0,05 wel en niet zegt, en wat er gebeurt als je tussentijds kijkt</summary><div class="diep-in">
+      <p>De <b>p-waarde</b> is de kans op gegevens die minstens zo uitzonderlijk zijn als deze, áls er niets aan de hand is. Zij is niet de kans dat er niets aan de hand is. Wie die twee verwisselt, maakt dezelfde fout als bij Lucia de Berk en bij de medische test. Een p-waarde zegt ook niets over hoe groot of belangrijk een effect is: met genoeg proefpersonen wordt elk onbenullig verschil significant.</p>
+      <p>De grens van 5% geldt voor één toets, die vooraf vaststaat. Bij <i>m</i> losse toetsen waar niets te vinden is, wordt de kans op minstens één vals alarm:</p>
+      <p class="formule"><math display="block"><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>m</mi></msup></math></p>
+      <p>Met α = 0,05 en twintig toetsen is dat 64%. Bij onze stenen is het 65%, omdat negen of meer zessen in 5,06% van de gevallen voorkomt. De eenvoudigste reparatie is die van Bonferroni: deel α door het aantal toetsen. In de genetica, met een miljoen toetsen tegelijk, is de grens daarom 5 op de 100 miljoen.</p>
+      <p>Je kunt ook vaker toetsen zonder het zo te noemen. Hieronder kijkt een onderzoeker na elke portie gegevens of het al gelukt is, en stopt dan. Er is niets te vinden.</p>
+      <figure class="plaat"><svg id="gluurplaat" role="img" aria-labelledby="gluur-tekst"></svg></figure>
+      <label for="gluur">Tussentijds gekeken <output id="o-gluur" for="gluur"></output></label><input type="range" id="gluur" min="1" max="20" value="5">
+      <p class="zeg" id="gluur-tekst" aria-live="polite"></p>
+      <p>De staven komen uit 4.000 nagebootste onderzoeken per stand, de streepjeslijn is de beloofde 5%. Joseph Simmons, Leif Nelson en Uri Simonsohn combineerden in 2011 vier van zulke vrijheden: een tweede uitkomstmaat, tien extra proefpersonen per groep, corrigeren voor geslacht en een groep weglaten. De kans op vals alarm liep op tot 60,7%. Met hun eigen echte proefpersonen ‘bewezen’ ze zo dat je anderhalf jaar jonger wordt van ‘When I’m Sixty-Four’ van The Beatles. Hun remedie is dat je alle keuzes vooraf vastlegt en achteraf alles meldt.</p>
+    </div></details>
+    <details class="diep"><summary>Hoeveel van de gepubliceerde vondsten kloppen? Dezelfde som als bij de borstfoto</summary><div class="diep-in">
+      <p>Zie een onderzoek als een test op ideeën. Het aandeel ideeën dat klopt is de basiskans, het <b>onderscheidingsvermogen</b> (de kans dat een echt effect ook gevonden wordt) is de sensitiviteit, en α is het valse alarm.</p>
+      <figure class="plaat"><svg id="vondstplaat" role="img" aria-labelledby="vondst-tekst"></svg></figure>
+      <div class="knoppen"><div><label for="waar">Ideeën die kloppen <output id="o-waar" for="waar"></output></label><input type="range" id="waar" min="1" max="60" value="10"></div><div><label for="kracht">Onderscheidingsvermogen <output id="o-kracht" for="kracht"></output></label><input type="range" id="kracht" min="10" max="95" step="5" value="50"></div></div>
+      <p class="zeg" id="vondst-tekst" aria-live="polite"></p>
+      <p>John Ioannidis trok hieruit in 2005 de beroemd geworden conclusie dat de meeste gepubliceerde bevindingen onjuist zijn. De som staat buiten kijf, de invoer niet. Hoeveel ideeën vooraf kloppen, is onbekend en verschilt per vakgebied. Ook de 36% uit de herhaalstudie is geen aandeel ware bevindingen: een herhaling kan zelf mislukken door toeval of een te kleine groep. Kleine onderzoeken doen dubbel kwaad. Ze missen echte effecten, en de effecten die ze wél vinden zijn overschat, want alleen een toevallig grote uitkomst haalt de grens.</p>
+    </div></details>
+  </article>
+
+  <article id="slot">
+    <h2>Je gevoel naast de cijfers</h2>
+    <p>Hier liggen je zes gokken bij elkaar, op een schaal van 0 tot 100.</p>
+    <figure class="plaat"><svg id="slot-plaat" role="img" aria-labelledby="slot-tekst"></svg></figure>
+    <p class="zeg" id="slot-tekst" aria-live="polite"></p>
+    <h3>Zes keer ‘van hoeveel?’</h3>
+    <ol class="vragenlijst">
+      <li><b>Van hoeveel worpen?</b>Een bijzondere reeks zegt pas iets als je weet hoe lang er is gegooid.</li>
+      <li><b>Van hoeveel paren?</b>Een samenloop had met iedereen en op elke dag kunnen gebeuren. Tel al die kansen mee.</li>
+      <li><b>Van hoeveel gezonden?</b>Bij iets zeldzaams maakt een klein foutpercentage de meeste slechte uitslagen vals.</li>
+      <li><b>Van wie?</b>Een grote groep die zichzelf heeft aangemeld, zegt minder dan een kleine groep die is geloot.</li>
+      <li><b>Procent van wat?</b>Vraag bij elk percentage naar het aantal vooraf, en bij elke grafiek naar het begin van de as.</li>
+      <li><b>Van hoeveel pogingen?</b>Vraag wat er nog meer is onderzocht, en of iemand het heeft herhaald.</li>
+    </ol>
+  </article>
+
+  <article id="lezen">
+    <h2>Verder lezen</h2>
+    <p>Begin met Gill, Groeneboom en De Jong over Lucia de Berk: elementaire statistiek, met een mensenleven als inzet.</p>
+    <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in">
+      <ol class="literatuur">
+        <li>R. Falk en C. Konold, <a href="https://srri.umass.edu/publications/falk-1997msr/">Making sense of randomness</a>, 1997. Waarom we toeval verwarren met iets wat zich niet laat samenvatten.</li>
+        <li>J. Miller en A. Sanjurjo, <a href="https://arxiv.org/abs/1902.01265">Surprised by the Hot Hand Fallacy?</a>, <i>Econometrica</i>, 2018. Een denkfout bij de mensen die de denkfout onderzochten.</li>
+        <li>F. Bartoš e.a., <a href="https://arxiv.org/abs/2310.04153">Fair coins tend to land on the same side they started</a>, 2023. 350.757 worpen, vooraf vastgelegd.</li>
+        <li>B. Pascal en P. de Fermat, <a href="https://www.york.ac.uk/depts/maths/histstat/pascal.htm">briefwisseling</a>, 1654. Het begin van het vak, met de klacht van De Méré.</li>
+        <li>C. Clotfelter en P. Cook, <a href="https://nber.org/papers/w3769">The “Gambler’s Fallacy” in Lottery Play</a>, 1991. De gokkersfout in echte inzetten.</li>
+        <li>R. Gill, P. Groeneboom en P. de Jong, <a href="https://arxiv.org/abs/1009.0802">Elementary Statistics on Trial</a>, 2010. De volledige rekening, van 342 miljoen naar 49.</li>
+        <li>A. Manrai e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4955674">Medicine’s Uncomfortable Relationship With Math</a>, 2014. Eén bladzijde, 61 artsen en studenten.</li>
+        <li>H. Shirani-Mehr e.a., <a href="https://5harad.com/papers/polling-errors.pdf">Disentangling Bias and Variance in Election Polls</a>, 2018. Hoe ver peilingen er werkelijk naast zitten.</li>
+        <li>X.-L. Meng, <i>Statistical Paradises and Paradoxes in Big Data (I)</i>, <i>Annals of Applied Statistics</i>, 2018, en V. Bradley e.a., <a href="https://arxiv.org/abs/2106.05818">Unrepresentative Big Surveys</a>, <i>Nature</i>, 2021. De theorie en de proef op de som.</li>
+        <li>B. Chance, A. Kerr en J. Palmer, <a href="https://par.nsf.gov/servlets/purl/10545495">Taking the Next Step in Exploring the Literary Digest 1936 Poll</a>. Wat er precies misging, opnieuw uitgerekend.</li>
+        <li>S. Julious en M. Mullee, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2541623">Confounding and Simpson’s paradox</a>, <i>BMJ</i>, 1994. De nierstenen in twee bladzijden.</li>
+        <li>J. Pearl, <a href="https://ftp.cs.ucla.edu/pub/stat_ser/r414.pdf">Understanding Simpson’s Paradox</a>, <i>The American Statistician</i>, 2014. Waarom je er een oorzakelijk model bij nodig hebt.</li>
+        <li>J. Simmons, L. Nelson en U. Simonsohn, <i>False-Positive Psychology</i>, <i>Psychological Science</i>, 2011. Het artikel dat een vakgebied wakker schudde, en nog grappig ook.</li>
+        <li>Open Science Collaboration, <a href="https://discovery.dundee.ac.uk/ws/files/7385883/RPP_SCIENCE_2015.pdf">Estimating the reproducibility of psychological science</a>, <i>Science</i>, 2015. Honderd studies overgedaan.</li>
+        <li>J. Ioannidis, <a href="https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124">Why Most Published Research Findings Are False</a>, 2005. Lees het naast de kritiek erop.</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <footer>
+    <p>Geschreven op 30 december 2026. Alle kansen op deze pagina worden in je browser uitgerekend of nagebootst. Je gokken worden niet bewaard of verstuurd.</p>
+    <p>Cijfers: <a href="https://www.rivm.nl/sites/default/files/2026-12/monitor-bevolkingsonderzoek-borstkanker-2025.pdf">monitor bevolkingsonderzoek borstkanker 2025 (RIVM)</a>, <a href="https://bevolkingsonderzoeknederland.nl/media/seily0yl/factsheet-bevolkingsonderzoek-darmkanker.pdf">kans op darmkanker (Bevolkingsonderzoek Nederland)</a>, <a href="https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf">bewerkt vlees (IARC)</a>, <a href="https://nos.nl/l/2588269">de laatste Peilingwijzer (NOS)</a>, <a href="https://peilingwijzer.tomlouwerse.nl/methode.html">hoe die werkt</a>, <a href="https://www.dutchnews.nl/2025/11/electoral-council-confirms-results-d66-wins-by-almost-30000/">de vastgestelde uitslag (DutchNews)</a>, <a href="https://nos.nl/l/2580396">Lucia de Berk (NOS)</a>, <a href="https://en.wikipedia.org/wiki/Lucia_de_Berk_case">het verloop van haar zaak</a> en <a href="https://en.wikipedia.org/wiki/Sally_Clark">dat van Sally Clark (Wikipedia)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9960320">de nierstenen van 1986</a>, <a href="https://en.wikipedia.org/wiki/Gambler%27s_fallacy">Monte Carlo 1913 (Wikipedia)</a> en <a href="https://www.onlinestatbook.com/2/regression/regression_toward_mean.html">de vlieginstructeur</a>.</p>
+    <p>Hoe een vaccin wordt getest en een drempel uit een kans volgt, lees je bij <a href="../vaccins/">vaccins en mRNA</a>. Hoe een netwerk leert van voorbeelden, bij <a href="../hoe-ai-leert/">hoe AI leert</a>.</p>
+  </footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="reken.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="toeval.js?v=1"></script>
+<script src="samenloop.js?v=1"></script>
+<script src="test.js?v=1"></script>
+<script src="peiling.js?v=1"></script>
+<script src="koppen.js?v=1"></script>
+<script src="zoeken.js?v=1"></script>
+<script src="gok.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

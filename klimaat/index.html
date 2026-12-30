@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="klimaat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het klimaat vanaf de basis</title>
+<meta name="description" content="Bouw een planeet, zoek uit wie de aarde opwarmt en draai zelf aan de uitstoot tot 2100. Met een klimaatmodel dat aan de metingen is getoetst.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@800&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="klimaat.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Wat maakt de aarde warmer?</h1>
+      <div><p class="lede">Elke streep is één jaar, van 1850 tot en met 2025. Blauw is kouder dan gemiddeld, rood is warmer. Op deze pagina bouw je de aarde op uit losse onderdelen, tot je model deze strepen kan narekenen. Daarna draai je zelf aan de toekomst.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="strepen"><svg id="strepen" role="img" aria-label="176 gekleurde strepen, een voor elk jaar van 1850 tot en met 2025. Links vooral blauw, rechts steeds donkerder rood."></svg>
+      <div class="strepen-onder"><div><label for="jaar">Kies een jaar <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="1850" max="2025" step="1" value="2025"></div><p id="jaar-tekst" aria-live="polite"></p></div>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="planeet">
+    <h2>Bouw een planeet</h2>
+    <p>Een planeet krijgt energie als zonlicht en raakt haar kwijt als onzichtbare warmtestraling. Hoe warmer zij is, hoe meer zij uitstraalt. Daardoor komt elke planeet vanzelf uit op één temperatuur: die waarbij er evenveel uitgaat als er binnenkomt. Voeg de onderdelen toe.</p>
+    <div class="keuzerij" id="stappen" style="margin-top:18px"></div>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="planeet-svg" role="img" aria-label="De zon, een planeet en de stromen energie. Geel is zonlicht, rood is warmte. De dikte van de pijl is de hoeveelheid."></svg><figcaption>De dikte van een pijl is de hoeveelheid energie. Geel is zonlicht, rood is warmte. De getallen zijn watt per vierkante meter. De kleur van de planeet is haar temperatuur.</figcaption></figure>
+      <div class="stapel">
+        <div aria-live="polite"><p class="getal" id="planeet-getal"></p><p class="uitkomst" id="planeet-tekst" style="margin-top:10px"></p></div>
+        <div><label for="alb">Weerkaatst zonlicht <output id="o-alb" for="alb"></output></label><input type="range" id="alb" min="0" max="70" step="1" value="0"></div>
+        <p class="bij">Verse sneeuw kaatst tot 90 procent van het zonlicht terug, open zee ongeveer 6 procent.</p>
+      </div>
+    </div>
+    <p>Zonder broeikasgassen zou de aarde dus bevroren zijn. Het broeikaseffect zelf is geen probleem, maar een voorwaarde voor leven. De vraag is wat er gebeurt als je er iets aan toevoegt.</p>
+    <details class="diep"><summary>De temperatuur van een planeet uitrekenen</summary><div class="diep-in">
+      <p>Een warm oppervlak straalt volgens de wet van Stefan en Boltzmann met de vierde macht van zijn temperatuur. Gelijkstellen aan het opgenomen zonlicht geeft:</p>
+      <div class="formule"><math display="block"><mrow><mfrac><mrow><mi>S</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mn>4</mn></mfrac><mo>=</mo><mi>ε</mi><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup></mrow></math><p><i>S</i> is de zonkracht op de afstand van de aarde, 1.361 watt per vierkante meter. α is het deel dat weerkaatst, de albedo. σ is een natuurconstante. De 4 staat er omdat een bol vier keer zoveel oppervlak heeft als de schijf waarmee zij zonlicht vangt. <i>T</i> is in kelvin, dus graden Celsius plus 273.</p></div>
+      <p>Met α = 0,29 en ε = 1 volgt 255 kelvin, ofwel −18 °C. Dat is de temperatuur die een satelliet meet aan de warmte die de aarde verlaat. Aan de grond is het gemiddeld 15 °C. In dit eenvoudige model vangt ε = 0,61 dat verschil op: van de warmte van de grond bereikt 61 procent de ruimte.</p>
+      <p>Waterdamp zorgt voor ongeveer de helft van het broeikaseffect, wolken voor een kwart en CO₂ voor een vijfde. Toch bepaalt CO₂ de stand van de knop. Waterdamp regent binnen dagen uit en volgt de temperatuur. CO₂ blijft in de lucht.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="lucht">
+    <h2>Meer CO₂ tilt de uitgang omhoog</h2>
+    <p>Warmtestraling van de grond komt niet in één keer weg. CO₂ en waterdamp vangen haar op en stralen haar opnieuw uit, alle kanten op. Pas hoog in de lucht, waar het gas dun is, ontsnapt ze naar de ruimte. Daar is het koud, ongeveer −18 graden.</p>
+    <p>Meer CO₂ verschuift die uitgang naar boven. De warmte moet er nog steeds uit, dus wordt het op de nieuwe hoogte even warm als eerst op de oude. Alles eronder warmt mee op.</p>
+    <figure class="plaat"><svg id="lucht-svg" role="img" aria-label="Doorsnede van de onderste elf kilometer lucht, gekleurd naar temperatuur. Een zwarte lijn geeft de hoogte aan waar warmte ontsnapt."></svg><figcaption>Witte golven worden onderweg opgevangen. Rode golven ontsnappen. De zwarte lijn is de gemiddelde hoogte van de uitgang, de witte stippellijn die van 1750.</figcaption></figure>
+    <label for="ppm" style="margin-top:16px">CO₂ in de lucht <output id="o-ppm" for="ppm"></output></label><input type="range" id="ppm" min="0" max="3" step="0.01" value="1">
+    <p class="uitkomst" id="lucht-tekst" aria-live="polite"></p>
+    <p>Een ppm is één deeltje op een miljoen. Op 2.340 luchtdeeltjes is er nu dus één CO₂. Dat weinig gas veel kan doen, komt doordat stikstof en zuurstof, samen 99 procent van de droge lucht, warmtestraling gewoon doorlaten.</p>
+    <p>Hier doet alleen het gas zelf iets. Een verdubbeling geeft dan 1,2 graad. Van 280 naar 560 ppm telt even zwaar als van 560 naar 1.120: elke verdubbeling geeft dezelfde stap.</p>
+    <details class="diep"><summary>Raakt CO₂ niet verzadigd?</summary><div class="diep-in">
+      <p>In 1900 leek een proef van Knut Ångström te laten zien dat extra CO₂ niets meer doet: het gas in zijn buis hield bijna alle straling van de juiste golflengte al tegen. Het argument klopt voor een buis en gaat mis voor een atmosfeer. Daar telt de hoogte waarop straling kan ontsnappen, en die blijft stijgen. Ook verbreedt het gebied van golflengten waarin de lucht ondoorzichtig is.</p>
+      <div class="formule"><math display="block"><mrow><mi>ΔF</mi><mo>=</mo><msub><mi>F</mi><mrow><mn>2</mn><mo>×</mo></mrow></msub><mspace width="0.2em"/><msub><mi>log</mi><mn>2</mn></msub><mfrac><mi>C</mi><msub><mi>C</mi><mn>0</mn></msub></mfrac></mrow></math><math display="block"><mrow><msub><mi>T</mi><mtext>grond</mtext></msub><mo>=</mo><msub><mi>T</mi><mtext>uit</mtext></msub><mo>+</mo><mi>Γ</mi><mi>h</mi></mrow></math><p>De eerste regel geeft de <b>stralingsforcering</b>: het aantal watt per vierkante meter dat de aarde meer vasthoudt. <i>F</i><sub>2×</sub> is 3,93 per verdubbeling. De tweede regel verbindt de uitgang op hoogte <i>h</i> met de grond. Γ is de afkoeling met de hoogte, 6,5 graden per kilometer.</p></div>
+      <p>De logaritme ontstaat doordat het midden van de absorptieband van CO₂, rond 15 micrometer, dicht zit en de randen exponentieel zwakker worden. Bij elke verdubbeling schuift de grens even ver op.</p>
+      <p>De plaat rekent met één gemiddelde uitgang. In werkelijkheid verschilt de hoogte per golflengte. In het venster tussen 8 en 12 micrometer komt straling bij helder weer bijna rechtstreeks van de grond.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="versterking">
+    <h2>De aarde reageert mee</h2>
+    <p>Wordt het warmer, dan verandert de aarde zelf. Sommige van die veranderingen maken het nog warmer. Zet ze aan en kijk wat een verdubbeling van CO₂ dan doet.</p>
+    <div class="kaarten kaal">
+      <button type="button" class="kaart" id="t-damp" aria-pressed="false"><svg viewBox="0 0 300 140" aria-hidden="true"></svg><b>Waterdamp</b><span>Warme lucht houdt meer waterdamp vast, en die houdt weer warmte tegen.</span></button>
+      <button type="button" class="kaart" id="t-ijs" aria-pressed="false"><svg viewBox="0 0 300 140" aria-hidden="true"></svg><b>IJs en sneeuw</b><span>Wit ijs maakt plaats voor donkere zee. Die neemt meer zonlicht op.</span></button>
+      <button type="button" class="kaart" id="t-wolk" aria-pressed="false"><svg viewBox="0 0 300 140" aria-hidden="true"></svg><b>Wolken</b><span>Er komen minder lage wolken die zonlicht weerkaatsen, en hoge wolken stijgen verder.</span></button>
+    </div>
+    <figure class="plaat"><svg id="terug-svg" role="img" aria-label="Balk met de opwarming bij een verdubbeling van CO₂"></svg></figure>
+    <p class="uitkomst" id="terug-tekst" aria-live="polite" style="max-width:46rem"></p>
+    <p>Er is ook een rem, en die wint. Een warmere aarde straalt meer uit. Daarom loopt de temperatuur niet vanzelf eindeloos op. Wolken zijn het lastigste onderdeel. Ze bepalen het grootste deel van de onzekerheid.</p>
+    <details class="diep"><summary>De klimaatgevoeligheid en waarom de bovenkant onzeker blijft</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mtext>ECS</mtext><mo>=</mo><mfrac><msub><mi>F</mi><mrow><mn>2</mn><mo>×</mo></mrow></msub><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>−</mo><mo>∑</mo><msub><mi>λ</mi><mi>i</mi></msub></mrow></mfrac></mrow></math><p>ECS is de opwarming bij een verdubbeling van CO₂ nadat de oceaan is bijgekomen. λ<sub>0</sub> is de rem: 3,22 watt per vierkante meter extra uitstraling per graad. De terugkoppelingen λ<sub>i</sub> gaan daarvan af: waterdamp 1,30, wolken 0,42 en ijs 0,35.</p></div>
+      <p>Omdat de terugkoppelingen in de noemer staan, tikt een fout aan de hoge kant harder door dan een aan de lage kant. Met 0,3 meer dan de som hierboven kom je op 4,6 graden, met 0,3 minder op 2,7. Dat is waarom het makkelijker is een lage gevoeligheid uit te sluiten dan een hoge.</p>
+      <p>Het IPCC combineerde in 2021 vier soorten bewijs: natuurkunde per terugkoppeling, de opwarming sinds 1850, de verre klimaatgeschiedenis en verbanden tussen modellen en metingen. De uitkomst: 3 graden, waarschijnlijk 2,5 tot 4, zeer waarschijnlijk 2 tot 5. Svante Arrhenius kwam in 1896 met pen en papier op 5 tot 6 graden.</p>
+      <p>De laatste ijstijd geeft een onafhankelijke toets. Rond 20.000 jaar geleden was het ongeveer 6 graden kouder dan nu, met 180 ppm CO₂. Uit gegevens over die tijd volgt een gevoeligheid van 3,4 graden.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="dader">
+    <h2>Wie heeft het gedaan?</h2>
+    <p>Je hebt nu een model van de aarde. Geef het alles wat sinds 1850 aan de energiebalans duwde, en kijk of het de metingen kan narekenen. Nu staan alleen de natuurlijke oorzaken aan. Welke heb je nodig om op de grijze lijn te komen?</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg class="lijngrafiek" id="dader-svg" role="img" aria-label="Gemeten temperatuur van 1850 tot 2025 met daaroverheen de uitkomst van het model"></svg></figure>
+      <div class="stapel"><div class="oorzaken" id="oorzaken" role="group" aria-label="Zet oorzaken aan of uit"></div><p class="bij">Het getal is wat elke oorzaak in haar eentje in 2025 doet.</p></div>
+    </div>
+    <p class="uitkomst" id="dader-tekst" aria-live="polite"></p>
+    <p>De CO₂ alleen geeft al ongeveer een graad. Andere gassen doen daar een flink deel bij. Stof uit schoorstenen en uitlaten weerkaatst zonlicht en verborg een deel van de opwarming. Schonere lucht is goed voor de longen, maar haalt die koeling weg.</p>
+    <div class="sporen kaal">
+      <article><figure class="foto"><img src="foto/maunaloa.jpg" width="500" height="221" alt="Luchtfoto van witte gebouwen en koepels op een kale vulkaanhelling." loading="lazy"><figcaption>Op de vulkaan Mauna Loa in Hawaï wordt CO₂ gemeten sinds 1958. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Mauna_Loa_Observatory_from_air.jpg">NOAA</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure><h3>De CO₂ draagt een stempel</h3><p>Kolen, olie en gas zijn miljoenen jaren oud. Radioactieve koolstof-14 is er allang uit verdwenen. Sinds we ze verbranden, zakt het aandeel koolstof-14 in de lucht, en ook dat van koolstof-13, waar planten weinig van bevatten.</p></article>
+      <article><figure class="foto"><img src="foto/pinatubo.jpg" width="960" height="1000" alt="Een reusachtige grijze aswolk boven een landschap met gebouwen op de voorgrond." loading="lazy"><figcaption>De Pinatubo op de Filipijnen, 12 juni 1991. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Pinatubo91eruption_clark_air_base.jpg">Richard P. Hoblitt, USGS</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure><h3>Een vulkaan deed de proef</h3><p>In 1991 bracht de Pinatubo zoveel fijne druppels hoog in de lucht dat er minder zonlicht doorkwam. Het jaar erna was ruim 0,2 graad kouder. Daarna zakte het stof uit en kwam de warmte terug. Je ziet het dal in de grafiek.</p></article>
+      <article><figure class="plaat"><svg viewBox="0 0 540 270" role="img" aria-label="De lucht in lagen: tussen 25 en 50 kilometer kouder, onderin warmer"><rect width="540" height="270" fill="#0d2b45"/><rect y="24" width="540" height="118" fill="#5aa9dd"/><rect y="142" width="540" height="74" fill="#cfe8f3"/><rect y="216" width="540" height="54" fill="#e2654d"/><path d="M430 52v54m-15 -15l15 15l15 -15M430 256v-26m-12 11l12 -11l12 11" fill="none" stroke="#0d2b45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g style="font-size:23px"><text x="22" y="78" class="vet">25 tot 50 km hoog</text><text x="22" y="110">1 tot 2 graden kouder</text><text x="22" y="251" class="vet">onderste 10 km: warmer</text></g></svg><figcaption>Verandering van 1986 tot 2022.</figcaption></figure><h3>Bovenin wordt het kouder</h3><p>Zou de zon feller schijnen, dan werd de hele lucht warmer. Dat gebeurt niet: hoog in de lucht koelde het juist af. Extra CO₂ straalt daar meer warmte naar de ruimte. Een klein deel komt door de aantasting van de ozonlaag.</p></article>
+      <article><figure class="foto"><img src="foto/ijs.jpg" width="960" height="635" alt="Een dun plakje ijs vol kleine luchtbelletjes, tegen het licht." loading="lazy"><figcaption>Luchtbelletjes in ijs van Antarctica. Beeld: <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_521_Bubbles_in_Ice.jpg">Atmospheric Research, CSIRO</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind en bijgesneden.</figcaption></figure><h3>Oud ijs bewaart oude lucht</h3><p>In het ijs van Antarctica zitten luchtbelletjes van 800.000 jaar oud. In al die tijd bleef CO₂ tussen ongeveer 180 en 300 ppm. In 2026 is het 427,7.</p></article>
+    </div>
+    <div class="tegen">
+      <h3>Maar is het niet gewoon …</h3>
+      <details><summary>… de zon?</summary><p>Satellieten meten de zon sinds eind jaren zeventig. Haar kracht schommelt in een cyclus van elf jaar met ongeveer een duizendste en laat geen stijging zien. Sinds 1750 voegde de zon ongeveer 0,01 watt per vierkante meter toe, de mens 3,1.</p></details>
+      <details><summary>… een natuurlijke schommeling, zoals altijd al?</summary><p>Het klimaat veranderde vaker, en telkens had dat een oorzaak. IJstijden volgen op langzame veranderingen in de baan van de aarde, over tienduizenden jaren. De CO₂ stijgt nu 100 tot 200 keer zo snel als na de laatste ijstijd.</p></details>
+      <details><summary>… El Niño?</summary><p>Bij een El Niño geeft de Stille Oceaan warmte af aan de lucht. Dat maakt een jaar 0,1 tot 0,2 graad warmer. 2023, 2024 en 2026 kregen zo'n zetje. Maar El Niño verplaatst alleen warmte, en de oceaan wordt ondertussen zelf ook warmer.</p></details>
+      <details><summary>… een te klein beetje CO₂ om iets te doen?</summary><p>Wij stoten ongeveer 43 miljard ton CO₂ per jaar uit. De hoeveelheid in de lucht is sinds 1750 met ruim de helft gestegen. Een klein aandeel zegt weinig over het effect: ozon is nog veel zeldzamer en houdt toch bijna al het schadelijkste ultraviolet tegen.</p></details>
+    </div>
+    <details class="diep"><summary>Het model zelf: twee lagen water en één knop</summary><div class="diep-in">
+      <p>Het model verdeelt de aarde in een dunne laag die snel meedoet (lucht, land, bovenste zee) en een diepe oceaan die traag volgt:</p>
+      <div class="formule"><math display="block"><mrow><mi>C</mi><mfrac><mrow><mi>d</mi><mi>T</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>F</mi><mo>−</mo><mi>λ</mi><mi>T</mi><mo>−</mo><mi>κ</mi><mi>γ</mi><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>d</mi></msub><mo>)</mo></mrow></math><math display="block"><mrow><msub><mi>C</mi><mi>d</mi></msub><mfrac><mrow><mi>d</mi><msub><mi>T</mi><mi>d</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>γ</mi><mo>(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi>d</mi></msub><mo>)</mo></mrow></math><p><i>F</i> is de forcering, λ is 3,93 gedeeld door de gevoeligheid. <i>C</i> = 8,1 en <i>C</i><sub>d</sub> = 110 zijn de warmtecapaciteiten, γ = 0,62 de uitwisseling en κ = 1,34 een correctie voor de plek waar de oceaan warmte opneemt. Alle vier zijn gemiddelden van 44 grote klimaatmodellen (IPCC, 2021).</p></div>
+      <div class="proef"><div class="schuiven"><div><label for="ecs">Gevoeligheid <output id="o-ecs"></output></label><input type="range" id="ecs" min="1.5" max="6" step="0.1" value="3"></div><div><label for="pin">Kracht van een uitbarsting <output id="o-pin"></output></label><input type="range" id="pin" min="0" max="8" step="0.1" value="2.9"></div></div>
+      <svg class="grafiek" id="g-ecs" role="img" aria-label="Meting en model bij de gekozen gevoeligheid"></svg><svg class="grafiek" id="g-pin" role="img" aria-label="Afkoeling na een vulkaanuitbarsting"></svg><p class="gevolg" id="ecs-uit" aria-live="polite"></p></div>
+      <p>Met gevoeligheid 3 komt het model voor 2025 op 1,39 graad. De vakliteratuur schat de opwarming door de mens op 1,37, met een marge van 1,1 tot 1,7. Voor 2016 tot en met 2025 geven beide 1,24. De onbalans valt met 0,97 watt per vierkante meter lager uit dan de geschatte 1,12, maar binnen de marge. Aan de knoppen is niets bijgesteld om dit te laten kloppen.</p>
+      <p>Schuif je naar 2,5 of 4,5, dan past de lijn niet veel slechter. Dat is een echt probleem in het vak: een hoge gevoeligheid met veel koelend stof lijkt op een lage met weinig stof. De metingen sinds 1850 alleen kunnen dat verschil niet beslissen.</p>
+      <p>De forcering komt voor 1850 tot 2019 uit bijlage III van het IPCC en voor 2025 uit Forster en anderen. Tussen de tabeljaren zijn rechte lijnen getrokken. De vijf uitbarstingen (Krakatau 1883, Santa María 1902, Agung 1963, El Chichón 1982, Pinatubo 1991) zijn eigen, afgeronde benaderingen, omdat de tabel die jaren overslaat. El Niño en de elfjarige zonnecyclus ontbreken.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="waar">
+    <h2>Waar blijven de warmte en de CO₂?</h2>
+    <p>De oceaan vangt veel op, en dat verklaart waarom het klimaat zo traag reageert. Elk hokje is één procent.</p>
+    <div class="schuiven kaal" style="margin-top:20px">
+      <figure class="plaat"><figcaption style="padding:0 0 10px"><b>Alle extra warmte</b>, 1971 tot 2018</figcaption><svg id="deel-warmte" role="img" aria-label="91 procent oceaan, 5 procent land, 3 procent smeltend ijs, 1 procent lucht" style="background:none"></svg></figure>
+      <figure class="plaat"><figcaption style="padding:0 0 10px"><b>Alle CO₂ die we uitstoten</b>, 2016 tot 2025</figcaption><svg id="deel-co2" role="img" aria-label="48 procent blijft in de lucht, 27 procent oceaan, 22 procent planten en bodem" style="background:none"></svg></figure>
+    </div>
+    <p>De temperatuur die wij meten, gaat dus over één hokje van de honderd. De zee zet uit door de andere, en smeltend landijs komt erbij. Sinds 1901 steeg de zeespiegel wereldwijd bijna 23 centimeter. De laatste jaren gaat het ruim twee keer zo snel als gemiddeld over die periode.</p>
+    <p>Voor CO₂ werkt de lucht als een bad met de kraan open en een kleine afvoer. Draai je de kraan half dicht, dan blijft het bad vollopen, alleen langzamer. Het waterpeil daalt pas als er minder in komt dan eruit loopt. Dat zie je zo meteen terug.</p>
+    <details class="diep"><summary>De onbalans, en hoe lang CO₂ blijft</summary><div class="diep-in">
+      <p>Tussen 2013 en 2025 nam de aarde gemiddeld 1,12 watt per vierkante meter meer op dan zij uitstraalde, met een marge van 0,78 tot 1,46. Over het hele aardoppervlak is dat ongeveer 570 terawatt. De meting komt vooral van duizenden drijvende sondes die de temperatuur van de oceaan tot 2 kilometer diepte volgen, en van satellieten die de verandering volgen.</p>
+      <p>Van 1976 tot 1995 was de onbalans nog 0,40. Dat zij zo snel toeneemt, is een open vraag. Minder stof speelt mee, en mogelijk ook wolken die sneller veranderen dan modellen verwachtten.</p>
+      <p>CO₂ verdwijnt in stappen. Planten en de bovenste zee nemen in de eerste jaren veel op, de diepe zee doet er eeuwen over, en het gesteente tienduizenden jaren. In een veelgebruikte benadering staat na <i>t</i> jaar nog dit deel van een kleine uitstoot in de lucht:</p>
+      <div class="formule"><math display="block"><mrow><mn>0,22</mn><mo>+</mo><mn>0,22</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mn>394</mn></mrow></msup></mrow></math><math display="block"><mrow><mspace width="1.2em"/><mo>+</mo><mn>0,28</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mn>36,5</mn></mrow></msup><mo>+</mo><mn>0,28</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mn>4,3</mn></mrow></msup></mrow></math><p>Na honderd jaar is dat nog ongeveer 41 procent. Ruim een vijfde blijft vele duizenden jaren (Joos en anderen, 2013).</p></div>
+    </div></details>
+  </section>
+
+  <section class="breed" id="knoppen">
+    <h2>Jij aan de knoppen</h2>
+    <p>Hetzelfde model rekent nu vooruit, tot 2100. Kies een route of zet zelf de schuiven. Let op het verschil tussen de bovenste twee grafieken.</p>
+    <div class="keuzerij" id="paden" style="margin-top:18px"></div>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="toekomst-svg" role="img" aria-label="Drie grafieken onder elkaar van 1970 tot 2100: de uitstoot, de hoeveelheid CO₂ in de lucht en de temperatuur"></svg></figure>
+      <div class="stapel">
+        <div><label for="begin">Verandering begint in <output id="o-begin" for="begin"></output></label><input type="range" id="begin" min="2027" max="2060" step="1" value="2027"></div>
+        <div><label for="tempo">CO₂-uitstoot <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="-10" max="2" step="0.1" value="0"></div>
+        <div><label for="methaan">Methaan in 2050 <output id="o-methaan" for="methaan"></output></label><input type="range" id="methaan" min="0" max="80" step="5" value="0"></div>
+        <div aria-live="polite"><p class="keuzekop" style="margin:8px 0 0">Opwarming in 2100</p><p class="getal" id="t2100"></p><p class="uitkomst" id="toekomst-tekst" style="margin-top:8px;min-height:11em"></p></div>
+      </div>
+    </div>
+    <p>Drie dingen vallen op als je speelt. Minder uitstoten is nog geen daling van de CO₂. Pas bij nul netto uitstoot stopt de opwarming. En daarna wordt het nauwelijks kouder: wat we bereiken, houden we eeuwen.</p>
+    <p>Waar gaan we heen? Met het beleid dat er nu is, komt Climate Action Tracker uit op 2,7 graden in 2100, met een marge van 2,5 tot 2,9. In 2015 was dat nog 3,6. De daling staat sinds ongeveer 2020 bijna stil. Als alle landen ook hun plannen en beloften voor nul uitstoot waarmaken, wordt het ongeveer 1,9.</p>
+    <details class="diep"><summary>Waarom elke ton evenveel telt: het koolstofbudget</summary><div class="diep-in">
+      <p>De eindtemperatuur hangt bijna rechtevenredig af van alle CO₂ die ooit is uitgestoten. Twee effecten heffen elkaar daarbij op: extra CO₂ houdt steeds iets minder extra warmte vast, maar zee en land nemen er ook steeds een kleiner deel van op.</p>
+      <div class="formule"><math display="block"><mrow><mi>ΔT</mi><mo>≈</mo><mn>0,45</mn><mspace width="0.2em"/><mtext>°C</mtext><mo>×</mo><mfrac><mtext>uitstoot</mtext><mrow><mn>1.000</mn><mspace width="0.2em"/><mtext>miljard ton</mtext></mrow></mfrac></mrow></math><p>De waarschijnlijke marge is 0,27 tot 0,63 graad per 1.000 miljard ton CO₂.</p></div>
+      <div class="proef"><div><label for="budget">Grens <output id="o-budget"></output></label><input type="range" id="budget" min="1.5" max="2" step="0.1" value="1.5"></div><p class="gevolg" id="budget-uit" aria-live="polite"></p></div>
+      <p>Bij nul uitstoot van CO₂ vallen twee trage processen tegen elkaar weg. De diepe oceaan warmt nog na, maar neemt ook CO₂ op. In een vergelijking van modellen was de temperatuur vijftig jaar na de laatste uitstoot gemiddeld 0,07 graad lager, met een spreiding van −0,36 tot +0,29.</p>
+    </div></details>
+    <details class="diep"><summary>Wat dit model wel en niet kan</summary><div class="diep-in">
+      <p>De koolstof verdwijnt uit vier vaten, zoals in het model FaIR dat het IPCC gebruikte. De vaten lopen trager leeg naarmate de aarde warmer is en meer heeft opgenomen. Eén getal daarin is zo gekozen dat het verleden klopt: het model geeft 316,6 ppm voor 1960 (gemeten: 316,9), 353,0 voor 1990 (354,5) en 426,6 voor 2025 (425,6).</p>
+      <p>Bij gelijkblijvende uitstoot geeft het 2,6 graden in 2100. Dat ligt dicht bij de 2,7 van Climate Action Tracker, dat met veel grotere modellen rekent. Reken bij elke uitkomst op een marge van ruwweg een halve graad naar beneden en een hele naar boven, vooral door de gevoeligheid.</p>
+      <p>Kies "Morgen alles stil" en het wordt eerst ongeveer 0,4 graad warmer. Met de schoorstenen verdwijnt ook het koelende stof, en dat valt binnen weken uit de lucht. Zo'n plotselinge stop is een gedachte-experiment. Bij een geleidelijke afbouw vangt minder methaan een groot deel van dat effect op.</p>
+      <p>Niet meegenomen zijn CO₂ uit de lucht halen, extra uitstoot uit ontdooiende bodem, en grote bosbranden. Uitstoot daalt hier in een rechte lijn en kan niet onder nul.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="graad">
+    <h2>Wat een graad betekent</h2>
+    <p>Eén graad klinkt als niets, want het weer verandert elke dag meer. Maar dit is het gemiddelde van de hele aarde. De laatste ijstijd was wereldwijd maar ongeveer 6 graden kouder. En boven land warmt het sneller op dan boven zee.</p>
+    <label for="warmte" style="margin-top:20px">Opwarming van de aarde <output id="o-warmte" for="warmte"></output></label><input type="range" id="warmte" min="0.5" max="4" step="0.1" value="1.4">
+    <figure class="plaat"><svg id="hitte-svg" role="img" aria-label="Tien jaren als vakjes, waarvan de jaren met een extreme hittedag gekleurd zijn" style="background:none"></svg><figcaption id="hitte-tekst" aria-live="polite" style="font-size:1.0625rem"></figcaption></figure>
+    <div class="schuiven kaal" style="margin-top:20px"><div class="stapel"><p id="regen-tekst"></p><p id="koraal-tekst"></p></div><figure class="foto"><img src="foto/koraal.jpg" width="960" height="640" alt="Een uitgestrekt rif bij laag water, met witte en bleke takken koraal." loading="lazy"><figcaption>Verbleekt koraal op het Groot Barrièrerif. Bij hitte stoot het de algen af die het voeden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bleached_coral_(24577819729).jpg">Oregon State University</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind en bijgesneden.</figcaption></figure></div>
+    <h3>In Nederland</h3>
+    <p>Nederland is sinds 2000 een graad warmer geworden, 0,4 graad per tien jaar. Dat is sneller dan de aarde als geheel. In juni 2026 werd het in Ell in Limburg 39,4 graden, met voor het eerst code rood voor hitte. De zomer werd de warmste sinds 1901. Een warme periode als die van augustus 2025 is in De Bilt vijf keer zo waarschijnlijk als in 1901.</p>
+    <p>Dagen van 30 graden of meer waren er in De Bilt tussen 1991 en 2020 gemiddeld vijf per jaar. Rond 2100 worden dat er negen bij lage uitstoot en tot 39 bij hoge. Zomers worden droger, winters natter. En de zee stijgt.</p>
+    <div class="keuzerij" id="dijk-knoppen" style="margin-top:20px;max-width:none"></div>
+    <figure class="plaat"><svg id="dijk-svg" role="img" aria-label="Doorsnede van zee, dijk en polder op schaal in hoogte, met de zeespiegel en een stormvloed"></svg><figcaption>De hoogte is op schaal, de breedte niet. De dijk is een voorbeeld: echte zeedijken verschillen per plek, en golven komen nog boven op het stormpeil. De gele balk is de marge.</figcaption></figure>
+    <p class="uitkomst" id="dijk-tekst" aria-live="polite" style="max-width:46rem"></p>
+    <figure class="foto" style="max-width:760px"><img src="foto/kering.jpg" width="960" height="446" alt="Twee grote witte stalen armen sluiten een brede waterweg af." loading="lazy"><figcaption>De Maeslantkering bij Hoek van Holland tijdens een proefsluiting in 2019. Hoe hoger de zee, hoe vaker hij dicht moet. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Proefsluiting_Maeslantkering_(48735937788).jpg">Kees Torn</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind.</figcaption></figure>
+    <p>Nederland kan een stijging van een meter technisch aan, met hogere dijken, meer zand en meer pompen. Moeilijker zijn het tempo, de kosten, zout water dat onder de dijken door trekt, en rivieren die hun water niet meer kwijt kunnen aan een hogere zee.</p>
+    <details class="diep"><summary>Hoe weet je of een hittegolf door klimaatverandering komt?</summary><div class="diep-in">
+      <p>Eén gebeurtenis heeft nooit één oorzaak. Onderzoekers vragen daarom hoe de <b>kans</b> is veranderd. Ze passen een verdeling voor extreme waarden toe op een lange meetreeks en laten die meeschuiven met de wereldtemperatuur. Daarna herhalen ze dat met klimaatmodellen, met en zonder menselijke uitstoot.</p>
+      <div class="formule"><math display="block"><mrow><mtext>PR</mtext><mo>=</mo><mfrac><msub><mi>p</mi><mtext>nu</mtext></msub><msub><mi>p</mi><mtext>toen</mtext></msub></mfrac></mrow></math><p>De kansverhouding PR vergelijkt de kans <i>p</i> op een gebeurtenis die minstens zo extreem is, in het klimaat van nu en dat van toen.</p></div>
+      <p>Extremen reageren sterk omdat ze in de staart van de verdeling zitten. Schuift een normale verdeling één standaardafwijking op, dan wordt iets wat eerst 1 procent kans had ruim negen keer zo waarschijnlijk. Voor hitte is de uitspraak meestal stevig. Voor buien, droogte en vooral stormen is de spreiding veel groter, en modellen onderschatten de toename van hitte in West-Europa.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="kantelen">
+    <h2>Als het niet meer terugveert</h2>
+    <p>Tot nu toe gaf een kleine duw een klein gevolg. Dat hoeft niet. Zet de zon langzaam zachter tot de aarde omslaat. Probeer daarna de weg terug.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="sneeuw-svg" role="img" aria-label="De aarde met ijskappen die groeien of krimpen"></svg></figure>
+      <div class="stapel"><div><label for="zonkracht">Kracht van de zon <output id="o-zonkracht" for="zonkracht"></output></label><input type="range" id="zonkracht" min="80" max="145" step="1" value="100"></div><p class="uitkomst" id="sneeuw-tekst" aria-live="polite" style="min-height:8em"></p><div><button type="button" id="sneeuw-terug">Begin opnieuw</button></div></div>
+    </div>
+    <p>Zo'n omslag heet een kantelpunt. Voorbij de drempel neemt een versterkend proces het over, hier wit ijs dat zonlicht weerkaatst. Daarna helpt het niet om de knop een stukje terug te draaien. Ruim 600 miljoen jaar geleden is de aarde waarschijnlijk echt vrijwel helemaal bevroren geweest.</p>
+    <p>Een sneeuwbal dreigt nu niet. Onderdelen van de aarde kunnen wel kantelen als het warmer wordt. Schuif de temperatuur op en kijk welke drempels in beeld komen.</p>
+    <label for="warmte2" style="margin-top:20px">Opwarming van de aarde <output id="o-warmte2" for="warmte2"></output></label><input type="range" id="warmte2" min="0.5" max="4" step="0.1" value="1.4">
+    <figure class="plaat"><svg id="kantel-svg" role="img" aria-label="Zeven onderdelen van de aarde met de temperatuur waarbij ze kunnen kantelen"></svg><figcaption>De balk is de marge van de drempel, de zwarte streep de middelste schatting. De rode lijn is de gekozen opwarming. De tijd erbij zegt hoe lang het kantelen duurt.</figcaption></figure>
+    <p class="uitkomst" id="kantel-tekst" aria-live="polite" style="max-width:46rem"></p>
+    <p>Kantelen is niet hetzelfde als instorten. Een ijskap die over de drempel gaat, doet er honderden tot duizenden jaren over. Het betekent wel dat de zeespiegel dan voor vele generaties vastligt.</p>
+    <details class="diep"><summary>Twee evenwichten bij dezelfde zon</summary><div class="diep-in">
+      <p>Het model is dat van de eerste stap, met een weerkaatsing die van de temperatuur afhangt: 29 procent als het warm is, 62 procent als alles wit is. Tussen die twee uitersten kruisen inkomende en uitgaande energie elkaar drie keer. Het middelste evenwicht is niet stabiel.</p>
+      <svg class="grafiek" id="g-sneeuw" role="img" aria-label="Temperatuur tegen zonkracht. De heenweg en de terugweg verschillen."></svg>
+      <p>De gele stip is jouw planeet. De heenweg en de terugweg zijn verschillende lijnen, en dat heet <b>hysterese</b>. In dit model slaat de aarde om bij ongeveer 8 procent minder zon en ontdooit zij pas bij bijna 30 procent meer. Michail Budyko en William Sellers vonden in 1969 onafhankelijk van elkaar zo'n omslag. De precieze drempels hangen sterk af van de gekozen albedo, dus lees ze niet als voorspelling. De sneeuwbalaarde ontdooide vermoedelijk door CO₂ uit vulkanen, dat zich ophoopte omdat regen en gesteente het niet meer weghaalden.</p>
+    </div></details>
+    <details class="diep"><summary>Kan de warme oceaanstroming stilvallen?</summary><div class="diep-in">
+      <p>De Atlantische omwenteling (AMOC) voert warm water naar het noorden. Daar koelt het af, wordt zwaar en zinkt. Smeltwater en regen maken het zeewater zoeter en lichter, en kunnen dat zinken remmen.</p>
+      <p>Onderzoekers zijn het hier niet eens. Het IPCC verwachtte in 2021 met gemiddelde zekerheid geen instorting vóór 2100, wel een verzwakking. Een studie uit 2025 met 34 modellen vond een instorting deze eeuw onwaarschijnlijk. Andere studies uit dat jaar leggen de drempel lager, rond 2,5 graad, of vinden een stilstand na 2100 in 25 tot 67 procent van de modelruns, afhankelijk van de uitstoot.</p>
+      <p>De gevolgen zouden groot zijn. In één modelstudie kwamen koude extremen in Londen dicht bij −20 graden, ook in een warmere wereld. Een kleine of onbekende kans op een heel groot gevolg telt zwaar in een risicoafweging, ook als het meest waarschijnlijke scenario meevalt.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="doen">
+    <h2>Wat zet de lijn omlaag?</h2>
+    <p>Het model laat zien wat telt: de som van alle CO₂. Dat maakt de opgave groot en ook overzichtelijk. Elke ton minder scheelt, op elk moment, en er is geen graad waarna het niet meer uitmaakt.</p>
+    <p>In 2026 stoot de wereld ongeveer 43,3 miljard ton CO₂ uit: 38,2 uit fossiele brandstof en cement, en 5,1 door ontbossing en ander landgebruik. De fossiele uitstoot daalt dit jaar naar schatting 0,4 procent. In veertig landen daalt zij terwijl de economie groeit. Voor nul in 2050 moet er vanaf nu ruim 4 procent van de huidige uitstoot per jaar af.</p>
+    <p>Nederland wil in 2030 55 procent minder broeikasgassen uitstoten dan in 1990. Het Planbureau voor de Leefomgeving verwacht met het huidige en voorgenomen beleid 46 tot 53 procent, en geeft het doel minder dan 5 procent kans.</p>
+    <p>Hoe je stroom opwekt en bewaart zonder uitstoot, staat bij <a href="../energie/">Energie</a>, met <a href="../kernenergie/">kernenergie</a> als aparte route. Wat een vlucht, een hamburger of een jaar AI kost, reken je uit bij <a href="../ai-en-milieu/#jouw-jaar">AI en het milieu</a>.</p>
+    <details class="diep"><summary>Vakliteratuur om verder te lezen</summary><div class="diep-in"><ul>
+      <li><a href="https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf">Indicators of Global Climate Change 2025</a> (Forster en anderen, 2026). Werkt elk jaar de kerncijfers van het IPCC bij, met marges. De beste plek voor de stand van nu.</li>
+      <li><a href="https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/">IPCC AR6, hoofdstuk 7</a> (2021). Over de energiebalans, terugkoppelingen en gevoeligheid. Tabel 7.10 telt de terugkoppelingen op.</li>
+      <li><a href="https://folk.uib.no/ngfhd/EarthClim/Publications/Papers/Geoffroy_etal_2012c.pdf">Transient climate response in a two-layer energy-balance model</a> (Geoffroy en anderen, 2013). Het model van deze pagina, met de afleiding.</li>
+      <li><a href="https://acp.copernicus.org/articles/13/2793/2013/">Carbon dioxide and climate impulse response functions</a> (Joos en anderen, 2013). Waar de vier vaten vandaan komen.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10193933">Exceptional stratospheric contribution to human fingerprints</a> (Santer en anderen, 2023). Waarom afkoeling bovenin zulk sterk bewijs is.</li>
+      <li><a href="https://pik-potsdam.de/members/johanro/ArmstrongMcKayetal2022_ClimateTippingPointsReassessment_AcceptedversionwithFigures.pdf">Exceeding 1.5°C global warming could trigger multiple climate tipping points</a> (Armstrong McKay en anderen, 2022). De drempels van de tekening, met de zekerheid per onderdeel.</li>
+      <li><a href="https://history.aip.org/history/climate/co2.htm">The Discovery of Global Warming</a> (Spencer Weart). Hoe Foote, Tyndall, Arrhenius en Ångström erachter kwamen, met de vergissingen erbij.</li>
+    </ul></div></details>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. Het jaar 2026 was toen bijna voorbij: tot en met september was het 1,47 graad warmer dan in de tweede helft van de negentiende eeuw. "Opwarming" is steeds ten opzichte van 1850 tot 1900. De meetreeks geeft voor 2025 1,43 graad, de opwarming door de mens is 1,37.</p>
+    <ul>
+      <li><b>Temperatuur:</b> <a href="https://crudata.uea.ac.uk/cru/data/temperature/HadCRUT5.2Analysis_gl.txt">HadCRUT5</a> (Climatic Research Unit en Met Office), <a href="https://www.scimex.org/newsfeed/2026-set-to-be-one-of-the-four-hottest-years-on-record">stand van 2026</a> (WMO, via Scimex).</li>
+      <li><b>Forcering, onbalans en zeespiegel wereldwijd:</b> <a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_AnnexIII.pdf">IPCC AR6, bijlage III</a> en <a href="https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf">Forster en anderen (2026)</a>. Modelwaarden: <a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07_SM.pdf">supplement bij hoofdstuk 7</a>. Aandelen in het broeikaseffect: <a href="https://www.giss.nasa.gov/research/briefs/2010_schmidt_05/">NASA GISS</a>.</li>
+      <li><b>CO₂:</b> <a href="https://globalcarbonbudget.org/fossil-co2-emissions-decrease-in-2026/">Global Carbon Budget 2026</a> en <a href="https://essd.copernicus.org/preprints/essd-2026-895/essd-2026-895.pdf">het artikel erbij</a> (nog in beoordeling), <a href="https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt">metingen op Mauna Loa</a> (NOAA), <a href="https://climate.gov/news-features/climate-qa/how-do-we-know-build-carbon-dioxide-atmosphere-caused-humans">herkomst van de CO₂</a> (NOAA Climate.gov), <a href="https://news.arizona.edu/story/how-cold-was-ice-age-researchers-now-know">de laatste ijstijd</a> (Universiteit van Arizona).</li>
+      <li><b>Vooruitzicht:</b> <a href="https://climateactiontracker.org/documents/1451/CAT_2026-11-12_GlobalUpdate_COP31.pdf">Climate Action Tracker, november 2026</a>, <a href="https://bg.copernicus.org/articles/17/2987/2020/">opwarming na nul uitstoot</a> (MacDougall en anderen, 2020), <a href="https://ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers">samenvatting van IPCC AR6</a>, <a href="https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6">extreme hitte per graad</a> (IPCC, figuur SPM.6).</li>
+      <li><b>Nederland:</b> <a href="https://zoek.officielebekendmakingen.nl/blg-1111520.pdf">KNMI'23-klimaatscenario's</a>, <a href="https://tw.nl/knmi-2026-komt-op-een-haar-na-in-de-buurt-van-warmterecord/">het jaar 2026</a> (voorlopige KNMI-cijfers, via TW.nl), <a href="https://nieuws.nl/algemeen/nederland-warmt-nog-iets-sneller-op-dan-in-hoge-scenarios-knmi">tempo van de opwarming</a> (KNMI, via Nieuws.nl), <a href="https://www.knmi.nl/over-het-knmi/nieuws/hitte-zoals-vorige-week-komt-nu-5-keer-vaker-voor-dan-vroeger">hitte in augustus 2025</a> (KNMI), <a href="https://www.knmi.nl/kennis-en-datacentrum/achtergrond/watersnoodramp-1953">1953</a> (KNMI), <a href="https://www.warmte365.nl/nieuws/pbl-klimaatdoel-2030-vrijwel-buiten-bereik-warmtetransitie-helpt-maar-loopt-tegen-infrastructuur-aan-66ADB4B5.html">klimaatdoel 2030</a> (PBL, via Warmte365).</li>
+      <li><b>Kantelpunten:</b> <a href="https://pik-potsdam.de/members/johanro/ArmstrongMcKayetal2022_ClimateTippingPointsReassessment_AcceptedversionwithFigures.pdf">Armstrong McKay en anderen (2022)</a>, <a href="https://www.eurekalert.org/news-releases/1100601">Global Tipping Points Report 2025</a> voor koraal, <a href="https://interactive.carbonbrief.org/amoc-explainer/index.html">overzicht van onderzoek naar de AMOC</a> (Carbon Brief, april 2026).</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="grafiek.js?v=1"></script>
+<script src="planeet.js?v=1"></script>
+<script src="verleden.js?v=1"></script>
+<script src="toekomst.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
