@@ -1,0 +1,68 @@
+/* Aphex Twin. Tekenstijl: klankfoto. Alles wat klinkt wordt als inkt op papier getoond: tijd naar rechts, toonhoogte omhoog, donkerder is harder.
+   De kleuren van het thema staan hier, tot ze een regel in ../stijl/helder.css krijgen. */
+[data-onderwerp=aphex-twin] { --kleur: #e3c7ae; --ti: #261038; --fel: #ffb02e; --al: #b3125b; --titel: "Chakra Petch", "Segoe UI", sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.01em; }
+.kop h1 { font-size: clamp(3.4rem, 13vw, 10.5rem); line-height: .92; margin: 24px 0 20px; }
+.kop .lede { max-width: 44rem; } .kop .bij { color: var(--inkt); margin-top: 14px; max-width: 46rem; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
+.vast, .diep[open] { --accent: var(--al); }
+.vast { --inkt: var(--ti); --zacht: #5b4d68; --papier: #fff; --lijn: #dccbbd; color: var(--ti); }
+
+main > section { display: block; margin-top: 104px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 46rem; margin-top: 18px; }
+main > section > h2 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); line-height: 1.06; max-width: 20ch; margin: 0; }
+main > section > h2 + * { margin-top: 20px; } main > section > h3 { margin-top: 56px; font-size: 1.75rem; line-height: 1.2; scroll-margin-top: 20px; }
+main > section > .jaartal { margin: 0; font: 600 1.0625rem/1.4 var(--tekst); color: var(--zacht); } main > section > .jaartal + h2 { margin-top: 2px; }
+main > section > .proef, main > section > .diep, main > section > .met-foto { max-width: none; }
+svg { overflow: visible; }
+button { border: 2px solid var(--inkt); border-radius: 3px; } button[aria-pressed=true] { background: var(--ti); color: #fff; border-color: var(--ti); }
+.vast button { background: #fff; } .vast button:hover { background: #f6ece3; } .vast button[aria-pressed=true] { background: var(--ti); }
+.vast button.hoor { background: var(--fel); border-color: var(--ti); padding-inline: 26px; } .vast button.hoor:hover { background: #ffc566; } .vast button.hoor.klinkt { background: #b3125b; color: #fff; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .rij > .naam { font-weight: 600; min-width: 8.5rem; }
+
+/* herkomst van een bewering */
+.merk { display: inline-block; padding: 0 9px; border-radius: 99px; font-size: .875em; font-weight: 600; line-height: 1.55; white-space: nowrap; background: #ffdf9f; color: #261038; } .merk.niet { background: #b3125b; color: #fff; }
+
+.proef { padding: clamp(14px, 2.4vw, 28px); border-radius: 4px; background: #fff; border: 3px solid var(--kleur); } .proef > * + * { margin-top: 16px; }
+.kopproef { margin-top: 28px; border-color: var(--ti); }
+.uitkomst { font-weight: 600; min-height: 3.1em; max-width: 46rem; } output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+.schuiven { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px 32px; }
+input[type=range] { background: linear-gradient(90deg, #ffe9a0, #ffb02e, #f0544a, #b3125b, #5e146e) center / 100% 10px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 18px; height: 34px; border: 2.5px solid #261038; border-radius: 3px; background: #fff; box-shadow: none; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 30px; border: 2.5px solid #261038; border-radius: 3px; background: #fff; box-shadow: none; }
+
+.klankfoto { position: relative; min-height: 120px; background: #fffdf8; border: 2px solid var(--ti); overflow: hidden; } .klankfoto canvas { display: block; width: 100%; }
+.as i { position: absolute; left: 6px; transform: translateY(50%); padding: 0 6px; background: #ffffffd9; border-radius: 3px; font-style: normal; font-size: .875rem; line-height: 1.4; color: #261038; }
+.leeskop { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #0b8fb0; box-shadow: 0 0 0 1px #fff; }
+.buiten { position: absolute; left: 0; right: 0; background: #fffdf8e0; }
+.sleutel { display: flex; align-items: center; gap: 12px; font-size: .9375rem; } .sleutel i { flex: 0 1 220px; height: 14px; border: 1.5px solid var(--ti); background: linear-gradient(90deg, #fffdf8, #ffeca0, #ffb02e, #f0544a, #b3125b, #5e146e, #261038); }
+
+.vakken { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; } .vakken button { min-height: 58px; padding: 0; min-width: 0; font-size: 1.0625rem; } .vakken button:nth-child(4n+1) { border-width: 2px 2px 2px 5px; } .vakken .nu { box-shadow: 0 0 0 4px #0b8fb0; } .vast .vakken button { background: var(--v); color: var(--w); }
+.tekenvel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 24px; } .tekenvel > * > p { font-weight: 600; margin-bottom: 6px; }
+#vel { display: block; width: 100%; height: 230px; border: 2px solid var(--ti); background: #fffdf8; touch-action: none; cursor: crosshair; image-rendering: pixelated; }
+#p-snaren { touch-action: manipulation; } #p-snaren [data-snaar] { cursor: pointer; }
+.brein { display: grid; gap: 8px; } .brein p { font-weight: 600; }
+
+.kaart { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px 32px; align-items: start; min-height: 18rem; } .kaart > * { margin-top: 0; } .kaart svg { background: #f8efe6; border-radius: 4px; }
+.kaart h3 { font-size: clamp(1.375rem, 2.6vw, 1.875rem); line-height: 1.2; } .kaart h3 + * { margin-top: 16px; } .kaart .waarom { margin-top: 16px; max-width: 40rem; } .kaart .waarom p + p { margin-top: 10px; } .kaart .oordeel { font: 700 1.375rem/1.2 var(--titel); }
+.stippen { display: flex; flex-wrap: wrap; gap: 6px; } .vast .stippen button { min-height: 44px; width: 44px; padding: 0; font-size: 1rem; } .vast .stippen .goed { background: #ffdf9f; } .vast .stippen .mis { background: #f7d3dd; } .vast .stippen [aria-pressed=true] { background: var(--ti); color: #fff; }
+
+.lijn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; } .lijn h3 { font-size: 1.25rem; margin-bottom: 10px; } .lijn .rij { gap: 8px; }
+#plaat-uit { min-height: 14rem; } #plaat-uit h3 { font-size: 1.75rem; } #plaat-uit p { margin-top: 8px; max-width: 46rem; } #p-platen [data-p] { cursor: pointer; }
+.stap { display: flex; gap: 8px; }
+
+.met-foto { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; } .met-foto > * + * { margin-top: 0; } .tekst > * + * { margin-top: 14px; } .foto img { border-radius: 3px; } .met-foto .foto img { max-height: 460px; object-fit: cover; }
+main > section > .breedfoto { max-width: 60rem; }
+footer.kolom { margin-top: 90px; margin-bottom: 48px; }
+
+details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--lijn); border-radius: 4px; background: var(--papier); } main > section > :not(.diep) + details.diep { margin-top: 30px !important; }
+.diep > summary { padding: 14px 18px; font-weight: 600; } .diep[open] { --inkt: var(--ti); --zacht: #5b4d68; --papier: #fff; --lijn: #dccbbd; --papier-diep: #f6ece3; color: var(--ti); background: #fff; }
+.diep > :not(summary) { margin: 0 18px; } .diep > :last-child { margin-bottom: 20px; } .diep-in { max-width: 46rem; } .diep-in > * + * { margin-top: 12px; } .diep-in p { margin-top: 12px; } .diep a { color: #b3125b; }
+.formule { overflow-x: auto; padding: 12px 0; } math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.3rem; } .literatuur { padding-left: 1.3em; }
+
+@media (max-width: 860px) { .met-foto, .tekenvel, .lijn { grid-template-columns: minmax(0, 1fr); } .kaart { grid-template-columns: minmax(0, 1fr); min-height: 0; } .kaart svg { max-width: 220px; } }
+@media (max-width: 700px) {
+  main > section { margin-top: 78px; } .proef { margin-inline: calc(var(--rand) * -1); border-inline: 0; border-radius: 0; padding: 18px 16px; } .kopproef { border: 0; }
+  .vakken { grid-template-columns: repeat(8, minmax(0, 1fr)); } .rij > .naam { flex-basis: 100%; } #plaat-uit { min-height: 20rem; }
+}
