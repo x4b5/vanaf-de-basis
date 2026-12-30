@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="brein.css?v=2">
+<link rel="stylesheet" href="brein.css?v=3">
 </head>
 <body>
 <header class="kop">
@@ -62,7 +62,11 @@
     <div class="rij"><button type="button" class="hoor" id="hoor-hoog">Begin</button><button type="button" id="weg" class="groot" disabled>Nu is hij weg</button></div>
     <p id="hoog-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <details class="diep"><summary>De formule achter de kaart, en waarom die logaritmisch is</summary><div class="diep-in">
+  <div class="scene"><div><h3>Handen tegen de muur</h3><p>Een klaslokaal in Schotland. Een meisje staat met haar handen tegen de muur. Haar slagwerkleraar, Ron Forbes, slaat op de pauken. Zij moet zeggen of de toon hoog of laag is. Haar oren vangen daar nauwelijks nog iets van op.</p>
+        <p>Het meisje is Evelyn Glennie. Ze werd slagwerker van beroep en speelt over de hele wereld. Ze is niet helemaal doof: ze hoort nog wat, maar zacht en vervormd. De rest haalt ze ergens anders vandaan.</p>
+        <blockquote><p>Lage tonen voel ik vooral in mijn benen en voeten. Hoge tonen soms op een bepaalde plek in mijn gezicht, hals en borst.</p><footer>Naar “The low sounds I feel mainly in my legs and feet and high sounds might be particular places on my face, neck and chest.” Evelyn Glennie, <a href="https://www.evelyn.co.uk/hearing-essay/" target="_blank" rel="noopener">Hearing Essay</a></footer></blockquote>
+        <p>Horen is volgens haar een bijzondere vorm van voelen. Dat klopt met wat je hierboven zag: ook in je oor begint het met iets wat wordt aangeraakt en meebuigt. Leg een hand op een luidspreker met een diepe bas, en je merkt het zelf.</p></div><figure class="foto"><img src="foto/glennie.jpg" width="800" height="600" alt="Een vrouw knielt op een podium achter een rij bronzen gongs. Ze blaast op een toeter en houdt metalen kegels vast." loading="lazy"><figcaption>Evelyn Glennie op het Moers Festival, 2004. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Evelyn-glennie.jpg" target="_blank" rel="noopener">Michael Hoefner</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl" target="_blank" rel="noopener">CC BY-SA 2.5</a>, verkleind.</figcaption></figure></div>
+    <details class="diep"><summary>De formule achter de kaart, en waarom die logaritmisch is</summary><div class="diep-in">
     <p>Donald Greenwood vatte de metingen in 1990 samen in één kromme, die ook onder de tekening hierboven zit:</p>
     <div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><mn>165,4</mn><mo>·</mo><mrow><mo>(</mo><msup><mn>10</mn><mrow><mn>2,1</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>0,88</mn><mo>)</mo></mrow></mrow></math></div>
     <p>Hier is <i>f</i> de frequentie in hertz en <i>x</i> de plek op het strookje: 0 aan het eind, bij de top van het slakkenhuis, en 1 bij de ingang. Boven een paar honderd hertz schuift een octaaf, een verdubbeling van de frequentie, dus telkens ongeveer even ver op, bij een lengte van 33 millimeter bijna 5 millimeter. Dat past bij wat je hoort: van 500 naar 1.000 hertz klinkt als een even grote stap als van 1.000 naar 2.000.</p>
@@ -123,7 +127,20 @@
   </figure>
   <p>Bij een kleine afstand hoor je een galop: ta-ta-ta, ta-ta-ta. Maak je de afstand groter of het tempo hoger, dan valt hij uiteen in een snelle lage en een trage hoge rij, en is het ritme weg. Daartussen kun je zelf wisselen, zoals bij een tekening van een kubus die twee kanten op kan staan. Er verandert dan niets aan het geluid.</p>
   <p>Componisten gebruiken dit. In de stukken van Bach voor één cello springt de speler zo snel tussen laag en hoog dat je twee stemmen hoort. En in <a href="../muziekproductie/#mixen">een goede mix</a> krijgt elk instrument een eigen gebied, zodat je ze uit elkaar kunt houden.</p>
-  <details class="diep"><summary>De kaart van Leon van Noorden</summary><div class="diep-in">
+  <h3>Twee oren, twee verhalen</h3>
+  <p>In 1973 zet psycholoog <a href="https://deutsch.ucsd.edu/psychology/pages.php?i=202" target="_blank" rel="noopener">Diana Deutsch</a> een koptelefoon op om iets eenvoudigs te proberen. Ze speelt een hoge en een lage toon tegelijk af, in elk oor een. Vier keer per seconde wisselen ze van plaats. Je zou dus in elk oor verwachten: hoog, laag, hoog, laag. Dat is niet wat ze hoort.</p>
+  <blockquote><p>Mijn rechteroor hoorde: hoge toon, stilte, hoge toon, stilte.</p><footer>Naar “my right ear heard ‘high tone–silence–high tone–silence’.” Diana Deutsch, geciteerd in een <a href="https://deutsch.ucsd.edu/pdf/Shanahan_Musical_Illusions_and_Phantom_Words_2021.pdf" target="_blank" rel="noopener">bespreking van haar boek</a></footer></blockquote>
+  <p class="kijkwijzer">Hiervoor heb je een koptelefoon of oortjes nodig. Luister een seconde of tien en kies daarna wat jij hoorde. Pas dan laat de tekening zien welke toon er werkelijk in elk oor klonk: het hoge blokje is de hoge toon.</p>
+  <figure class="proef vast">
+    <svg id="p-octaaf" role="img" aria-label="Twee rijen, voor elk oor een. Na je antwoord staat er welke toon in welk oor klonk."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-octaaf">Luister</button></div>
+    <div class="rij" role="group" aria-label="Wat hoorde je?"><button type="button" data-octaaf="vast" aria-pressed="false">Hoog in één oor, laag in het andere</button><button type="button" data-octaaf="een" aria-pressed="false">Eén toon die heen en weer springt</button><button type="button" data-octaaf="anders" aria-pressed="false">Iets anders, het wisselt</button><button type="button" data-octaaf="echt" aria-pressed="false">Allebei de oren: hoog, laag, hoog, laag</button></div>
+    <p id="octaaf-tekst" class="uitkomst" aria-live="polite">Links en rechts klinkt nooit dezelfde toon. Wat hoor jij?</p>
+  </figure>
+  <p>Je brein beantwoordt twee vragen los van elkaar: wélke toon is het, en wáár komt hij vandaan? Volgens Deutsch plakt het die twee antwoorden daarna verkeerd aan elkaar. Welke toon je hoort, komt vooral van één oor. Maar waar je hem hoort, is waar op dat moment de hoogste toon klinkt. In haar onderzoek hoorde <a href="https://en.wikipedia.org/wiki/Octave_illusion" target="_blank" rel="noopener">ruim de helft</a> één hoge toon in het ene oor en één lage in het andere. Rechtshandigen horen de hoge toon meestal rechts.</p>
+  <p>Over de verklaring is gestreden. Andere onderzoekers dachten dat de tonen gewoon samensmelten. Vraag iemand anders om naar hetzelfde geluid te luisteren: de kans is groot dat jullie iets verschillends horen.</p>
+
+    <details class="diep"><summary>De kaart van Leon van Noorden</summary><div class="diep-in">
     <p>Deze proef komt uit Nederland. Leon van Noorden bracht de grenzen in kaart in zijn proefschrift uit 1975, aan het Instituut voor Perceptie Onderzoek in Eindhoven. Hij vond er twee. Boven de bovenste, de grens van samenhang, lukt het niet meer om één rij te horen, hoe hard je ook je best doet. Onder de onderste, de splijtingsgrens, lukt het niet meer om er twee te horen. Ertussen beslist je aandacht.</p>
     <p>De onderste grens lag in zijn metingen rond één halve toon en hing nauwelijks van het tempo af. Voor de bovenste gaf hij een benadering:</p>
     <div class="formule"><math display="block"><mrow><mi>I</mi><mo>≈</mo><mn>0,15</mn><mo>·</mo><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>100</mn><mo stretchy="false">)</mo></mrow></math></div>
@@ -293,7 +310,20 @@
     <p>Voorzichtig blijven: het geheugen is bij de ene groep gemeten en de schade bij een andere. Dat muziek dementie afremt, volgt er niet uit.</p></div></details>
 </section>
 
-<section id="uitkomst">
+<section id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../notenleer/"><img src="../foto/notenleer.jpg" alt="" loading="lazy"><b>Notenleer</b><span>Hoe een toonsoort en een akkoord in elkaar zitten, met Vader Jacob.</span></a></li>
+    <li><a href="../synthesizers/"><img src="../foto/synth.jpg" alt="" loading="lazy"><b>Synthesizers</b><span>Meng zelf boventonen tot een klank.</span></a></li>
+    <li><a href="../muziekproductie/"><img src="../foto/muziek.jpg" alt="" loading="lazy"><b>Muziekproductie</b><span>Hoe een producer spanning opbouwt en alles hoorbaar houdt.</span></a></li>
+    <li><a href="../zingen/"><img src="../foto/zingen.jpg" alt="" loading="lazy"><b>Zingen</b><span>Waar de klank vandaan komt die jouw oor binnengaat.</span></a></li>
+    <li><a href="../bewustzijn/"><img src="../foto/bewustzijn.jpg" alt="" loading="lazy"><b>Bewustzijn</b><span>Hoe wordt een signaal in je hoofd iets wat je beleeft?</span></a></li>
+    <li><a href="../geheugen/"><img src="../foto/geheugen.jpg" alt="" loading="lazy"><b>Geheugen</b><span>Waarom ophalen beter werkt dan nog eens luisteren.</span></a></li>
+  </ul>
+</section>
+
+
+    <section id="uitkomst">
   <h2>Eén noot, een halve seconde</h2>
   <p>Alles op deze pagina gebeurt bij elke noot opnieuw.</p>
   <p class="kijkwijzer">Schuif met het geluid mee naar binnen. De tijden zijn ronde getallen voor een korte, duidelijke toon. Links komt het geluid binnen, rechts weet je wat het betekent. Boven de lijn staat wat je brein begrijpt, eronder waar het signaal is.</p>
@@ -307,12 +337,6 @@
   <ul class="uitslag" id="uitslag"></ul>
   <button type="button" id="wis" hidden>Wis mijn uitslagen</button>
   <p class="bij">Dit blijft in je eigen browser. Het zijn proeven om iets te merken, geen medische of psychologische tests.</p>
-  <h3>Verder</h3>
-  <ul>
-    <li>Hoe een toonsoort en een akkoord in elkaar zitten, leer je met Vader Jacob bij <a href="../notenleer/">notenleer</a>.</li>
-    <li>Hoe je boventonen zelf mengt tot een klank, staat bij <a href="../synthesizers/">synthesizers</a>.</li>
-    <li>Hoe een producer spanning opbouwt en elk instrument hoorbaar houdt, staat bij <a href="../muziekproductie/">muziekproductie</a>.</li>
-  </ul>
   <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>De oorspronkelijke bronnen, met waarom je ze zou lezen. Bijna alles is Engels.</p><ol class="literatuur">
     <li>L. van Noorden, <a href="https://pure.tue.nl/ws/files/3389175/152538.pdf" target="_blank" rel="noopener">Temporal coherence in the perception of tone sequences</a> (1975). Het Eindhovense proefschrift over één of twee rijen.</li>
     <li>P. Schneider e.a., <a href="https://link.springer.com/article/10.1038/nn1530" target="_blank" rel="noopener">Structural and functional asymmetry of lateral Heschl’s gyrus reflects pitch perception preference</a> (2005). Grondtoon- en boventoonluisteraars.</li>
@@ -354,7 +378,8 @@
 <script src="oor.js?v=2"></script>
 <script src="grondtoon.js?v=2"></script>
 <script src="stromen.js?v=2"></script>
-<script src="verwacht.js?v=2"></script>
+<script src="octaaf.js?v=1"></script>
+    <script src="verwacht.js?v=2"></script>
 <script src="droevig.js?v=2"></script>
 <script src="beat.js?v=2"></script>
 <script src="oorwurm.js?v=2"></script>
