@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { K, $, getal, vak, streep, tekst, doek, keuze, opnieuw } = T, S = Smil;
-  const L = (u, t) => `<a href="${u}">${t}</a>`;
+  const L = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   const KEUS = { raak: 'Kwam uit', deels: 'Hangt ervan af', mis: 'Kwam niet uit' };
   const KAARTEN = [
     { jaar: '2008', zegt: 'Geen enkele nieuwe energiebron verovert in de komende tien jaar 20 tot 25 procent van zijn markt.', goed: 'raak', uit: `In 2020, twaalf jaar later, leverden zon en wind samen 9 procent van alle stroom in de wereld. Er liepen toen plannen rond om het in tien jaar helemaal om te gooien. Bronnen: ${L('https://acl.kaist.ac.kr/?p=154', 'Smil')}, ${L('https://www.pewresearch.org/short-reads/2026/07/20/how-global-energy-production-is-changing-in-6-charts/', 'Pew en Ember')}.` },
