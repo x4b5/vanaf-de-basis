@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="geheimschrift.css?v=1">
+<link rel="stylesheet" href="geheimschrift.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -148,6 +148,12 @@
       </div>
       <figure class="foto"><img src="foto/enigma.jpg" width="960" height="1047" loading="lazy" alt="Een geopende zwarte Enigma met toetsen, lampjes, drie rollen en stekkersnoeren aan de voorkant."><figcaption>Een Enigma I in Milaan: bovenaan de rollen, daaronder lampjes en toetsen, vooraan de stekkers. Foto: <a href="https://commons.wikimedia.org/wiki/File:Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_Milano.jpg" target="_blank" rel="noopener">Alessandro Nassiri</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
     </div>
+    <div class="scene"><div><h3>Drie Polen waren eerst</h3><p>Warschau, december 1932. Wiskundige Marian Rejewski is 27. Hij krijgt een stapeltje papieren die een Duitse ambtenaar heeft verkocht, met oude sleutels erin. De machine zelf heeft hij niet. Hij wil weten hoe de draden in de rollen lopen, en rekent eraan met groepentheorie. Het klopt net niet.</p>
+        <p>Eén ding weet hij niet: in welke volgorde de toetsen aan de rollen vastzitten. Dan doet hij een gok. Duitsers houden van orde. Misschien gewoon A, B, C?</p>
+        <blockquote><p>Uit mijn potlood kwamen als bij toverslag de getallen met de verbindingen van de rol.</p><footer>Naar “from my pencil, as by magic, began to issue numbers designating the connections in rotor N” Marian Rejewski, <a href="https://en.wikipedia.org/wiki/Marian_Rejewski" target="_blank" rel="noopener">Wikipedia</a></footer></blockquote>
+        <p>Met Jerzy Różycki en Henryk Zygalski leest hij daarna jarenlang mee. In juli 1939, vijf weken voor de oorlog, geven de Polen alles weg aan de Britten en Fransen. Dilly Knox, de Britse breker, is <a href="https://history.blog.gov.uk/2019/07/26/whats-the-context-polish-cryptologists-reveal-they-have-cracked-the-enigma-code-26-july-1939/" target="_blank" rel="noopener">woedend</a>. A, B, C had hij zelf bedacht, en afgekeurd omdat het te simpel was.</p>
+        <p>Na de oorlog ging Rejewski terug naar huis. Hij werkte bij een kabelfabriek en zei er ongeveer twintig jaar niets over.</p></div><figure class="foto"><img src="foto/rejewski.jpg" width="500" height="685" alt="Zwart-witportret van een jonge man in pak, met een brilletje zonder montuur." loading="lazy"><figcaption>Marian Rejewski in Warschau, waarschijnlijk 1932. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Marian_Rejewski_1932_small.jpg" target="_blank" rel="noopener">maker onbekend, via zijn dochter</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl" target="_blank" rel="noopener">CC BY-SA 2.5</a>, verkleind.</figcaption></figure></div>
+
     <details class="diep"><summary>De standen nageteld, en waarom tien snoeren en niet dertien</summary><div class="diep-in">
       <p>Met <i>k</i> snoeren verwissel je <i>k</i> paren letters. Het aantal manieren is:</p>
       <p class="formule"><math display="block"><mfrac><mrow><mn>26</mn><mo>!</mo></mrow><mrow><mo>(</mo><mn>26</mn><mo>−</mo><mn>2</mn><mi>k</mi><mo>)</mo><mo>!</mo><mspace width=".2em"/><mi>k</mi><mo>!</mo><mspace width=".2em"/><msup><mn>2</mn><mi>k</mi></msup></mrow></mfrac></math></p>
@@ -180,6 +186,17 @@
       </div>
       <figure class="foto"><img src="foto/bombe.jpg" width="960" height="702" loading="lazy" alt="Een manshoge kast, opengeklapt, vol relais en bundels rode draden."><figcaption>De nagebouwde bombe in Bletchley Park, opengeklapt aan de achterkant. De rode draden verbinden de nagemaakte Enigma’s volgens de geraden zin. Foto: Tom Yates, <a href="https://commons.wikimedia.org/wiki/File:Bombe-rebuild.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
     </div>
+    <div class="scene alleen"><div><h3>Mavis Lever en het bericht zonder L</h3><p>In mei 1940 komt de negentienjarige Mavis Lever in Bletchley Park. Ze studeerde Duits. Dilly Knox, dezelfde van daarnet, heet haar welkom:</p>
+        <blockquote><p>Hallo, we breken machines. Heb je een potlood? Hier, probeer maar.</p><footer>“Hello, we’re breaking machines. Have you got a pencil? Here, have a go.” Dilly Knox, <a href="https://en.wikipedia.org/wiki/Mavis_Batey" target="_blank" rel="noopener">volgens Mavis Batey-Lever</a></footer></blockquote>
+        <p>Later ligt er een lang Italiaans bericht voor haar. Tel je de letters, dan lijkt er niets aan de hand. Maar zij ziet wat er niet staat.</p></div></div>
+    <p class="kijkwijzer">Elke balk is een letter in het geheime bericht. Bekijk eerst een gewoon bericht en dan dat van Mavis. Zoek de letter zonder balk, en tik hem aan.</p>
+    <div class="kies"><button type="button" data-mav="gewoon" aria-pressed="true">Gewoon bericht</button><button type="button" data-mav="lui" aria-pressed="false">Het vreemde bericht</button></div>
+    <figure class="plaat" style="max-width:44rem"><svg id="mav-svg" viewBox="0 0 400 196" role="img" aria-label="Zesentwintig balken: hoe vaak elke letter in het geheime bericht voorkomt"></svg><figcaption>De browser maakt elk bericht met een nagebouwde Enigma. De tekst en de lengte zijn van ons.</figcaption></figure>
+    <p id="mav-brief" class="mav-brief"></p>
+    <div class="abc" id="mav-abc" hidden></div>
+    <p class="zeg" id="mav-tekst" aria-live="polite" style="min-height:7.6em"></p>
+    <p>Een Italiaan moest een nepbericht sturen om de vijand bezig te houden. Hij was lui, en hield <a href="https://cryptomuseum.com/people/batey/mavis.htm" target="_blank" rel="noopener">één toets ingedrukt, die rechtsonder</a>. Mavis had daarmee een heel bericht waarvan ze elke letter kende. Zo rekenden ze de draden van de machine uit.</p>
+    <p>In maart 1941 lazen ze de zin ‘vandaag is dag min drie’. Drie dagen later voer de Italiaanse vloot in een Britse hinderlaag bij Kaap Matapan. Ze verloor <a href="https://en.wikipedia.org/wiki/Mavis_Batey" target="_blank" rel="noopener">drie kruisers en twee torpedobootjagers</a>. De grootste fout in een geheimschrift zit vaak op een stoel.</p>
     <details class="diep"><summary>Hoe de bombe 150 biljoen stekkerstanden overslaat</summary><div class="diep-in">
       <p>Noem de stekkers <i>P</i> en de rollen met spiegel op tijdstip <i>t</i> samen <i>S<sub>t</sub></i>. Een leesbare letter <i>m</i> wordt dan <i>c</i> volgens:</p>
       <p class="formule"><math display="block"><mi>c</mi><mo>=</mo><mi>P</mi><mo>(</mo><msub><mi>S</mi><mi>t</mi></msub><mo>(</mo><mi>P</mi><mo>(</mo><mi>m</mi><mo>)</mo><mo>)</mo><mo>)</mo></math></p>
@@ -332,6 +349,18 @@
     </ol></div></details>
   </article>
 
+  <section id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../oneindigheid/"><img src="../foto/oneindigheid.jpg" alt="" loading="lazy"><b>Oneindigheid</b><span>Heel veel sleutels is iets anders dan oneindig veel.</span></a></li>
+    <li><a href="../quantumcomputer/"><img src="../foto/quantum.jpg" alt="" loading="lazy"><b>Quantumcomputer</b><span>De machine die het slot van nu kan bedreigen.</span></a></li>
+    <li><a href="../taal/"><img src="../foto/taal.jpg" alt="" loading="lazy"><b>Taal</b><span>Alice Kober telde tekens van een schrift dat niemand kon lezen.</span></a></li>
+    <li><a href="../oorlog/"><img src="../foto/oorlog.jpg" alt="" loading="lazy"><b>Oorlog</b><span>Vechten terwijl je niet weet wat de ander weet.</span></a></li>
+    <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Wanneer is het nog toeval?</span></a></li>
+    <li><a href="../digitale-veiligheid/"><img src="../foto/veilig.jpg" alt="" loading="lazy"><b>Digitale veiligheid</b><span>Wat je vandaag zelf op slot kunt doen.</span></a></li>
+  </ul>
+</section>
+
   <footer>
     <p>Geschreven op 30 december 2026. Alles wat je op deze pagina typt blijft in je browser en wordt nergens bewaard.</p>
     <p>Bronnen: <a href="https://en.wikipedia.org/wiki/Caesar_cipher" target="_blank" rel="noopener">Caesar en Provenzano (Wikipedia)</a>, <a href="https://iang.org/crypto_fiction/singh_the_arab_cryptanalysts.html" target="_blank" rel="noopener">al-Kindi (Simon Singh)</a>, <a href="https://www.nsa.gov/Portals/70/documents/news-features/declassified-documents/crypto-almanac-50th/to-catch-a-queen.pdf" target="_blank" rel="noopener">Maria Stuart (NSA)</a>, <a href="https://phys.org/news/2023-02-codebreakers-secrets-lost-letters-mary.pdf" target="_blank" rel="noopener">haar verloren brieven (Phys.org)</a>, <a href="https://www.wikiwand.com/en/Vigen%C3%A8re_cipher" target="_blank" rel="noopener">Bellaso, Babbage en Kasiski (Wikipedia)</a>, <a href="https://en.wikipedia.org/wiki/Auguste_Kerckhoffs" target="_blank" rel="noopener">Kerckhoffs (Wikipedia)</a>, <a href="https://cryptomuseum.com/crypto/enigma/hist.htm" target="_blank" rel="noopener">geschiedenis van de Enigma</a> en <a href="https://cryptomuseum.com/crypto/bombe" target="_blank" rel="noopener">van de bombe (Crypto Museum)</a>, <a href="https://www.kcl.ac.uk/library/assets/archives/1992-lecture.pdf" target="_blank" rel="noopener">Hinsley over de duur van de oorlog (King’s College)</a>, <a href="https://en.wikipedia.org/wiki/One-time_pad" target="_blank" rel="noopener">de eenmalige sleutel (Wikipedia)</a>, <a href="https://nsa.gov/Press-Room/Digital-Media-Center/Biographies/Biography-View-Page/Article/3006218/clifford-cocks-james-ellis-and-malcolm-williamson" target="_blank" rel="noopener">Ellis, Cocks en Williamson (NSA)</a>, <a href="https://en.wikipedia.org/wiki/Discrete_logarithm_records" target="_blank" rel="noopener">het record discrete logaritmen (Wikipedia)</a>, <a href="https://www.eff.org/deeplinks/2016/04/whatsapp-rolls-out-end-end-encryption-its-1bn-users" target="_blank" rel="noopener">WhatsApp in 2016 (EFF)</a>, <a href="https://www.trendingtopics.eu/whatsapp-post-quantum-encryption-telegram-signal/" target="_blank" rel="noopener">berichtenapps en quantumcomputers (Trending Topics)</a>, <a href="https://www.eff.org/deeplinks/2024/10/salt-typhoon-hack-shows-theres-no-security-backdoor-thats-only-good-guys" target="_blank" rel="noopener">de inbraak via het afluistersysteem (EFF)</a>, <a href="https://cyberinsider.com/eu-chat-control-2-negotiations-end-without-agreement/" target="_blank" rel="noopener">het Europese overleg van 8 december (CyberInsider)</a> en <a href="https://en.wikipedia.org/wiki/Kryptos" target="_blank" rel="noopener">Kryptos (Wikipedia)</a>.</p>
@@ -351,6 +380,7 @@
 <script src="verf.js?v=1"></script>
 <script src="berichten.js?v=1"></script>
 <script src="maak.js?v=1"></script>
+<script src="mavis.js?v=1"></script>
 <script src="verdieping.js?v=1"></script>
 <script src="../stijl/telefoon.js?v=1"></script>
 </body>
