@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'bosnetwerk', vragen: [
+  { vraag: 'Een boom geeft 10 tot 20 procent van zijn suiker aan een schimmel. Wat krijgt hij terug?', naar: 'ruil',
+    goed: ['Stikstof en fosfor uit de bodem', 'De schimmel is goed in zoeken, maar kan zelf geen suiker maken. Zo hebben ze allebei iets nodig.'],
+    fout: [['Suiker van andere bomen, voor later', 'De boom maakt zelf suiker. Hij komt voeding uit de bodem tekort.'], ['Niets, de schimmel is een ziekte', 'Zo dacht men lang over schimmels. Frank zag in 1885 dat bomen met een jasje van schimmel juist gezond waren.']] },
+  { vraag: 'Waarom zoekt een schimmeldraad beter naar voeding dan een wortel?', naar: 'ruil', kop: 'Waarom een draad beter zoekt dan een wortel',
+    goed: ['Hij is veel dunner', 'Van dezelfde hoeveelheid materiaal krijg je dan een veel langere draad, die meer grond bereikt.'],
+    fout: [['Hij is sterker en duwt stenen opzij', 'Hij past juist door gaatjes waar een wortel niet in kan.'], ['Hij groeit altijd recht naar het voedsel toe', 'Hij waaiert uit in alle richtingen. De winst zit in de lengte.']] },
+  { vraag: 'In arme grond geeft een boom meer suiker, en toch krijgt hij niet meer stikstof. Hoe kan dat?', naar: 'handel',
+    goed: ['De schimmel groeit ervan en houdt meer zelf', 'Ook hij heeft stikstof nodig om te groeien. In een Zweeds dennenbos bleef het meeste in de bodem steken.'],
+    fout: [['De schimmel straft bomen die te veel betalen', 'Er is geen straf nodig. In proeven leverden schimmels juist meer aan wie meer gaf.'], ['De stikstof stroomt dan naar de grootste boom', 'Het meeste kwam bij geen enkele boom aan.']] },
+  { vraag: 'Gemerkte koolstof uit een berk zit na een paar dagen in een spar. Is bewezen dat die door de schimmeldraden ging?', naar: 'gaas',
+    goed: ['Nee, er zijn ook andere wegen', 'Lucht, wortels en bodemwater kunnen het ook. Een ceder buiten het netwerk kreeg ook koolstof.'],
+    fout: [['Ja, want er is geen andere verbinding', 'Er zijn er minstens vier. Daarom vergelijk je potten met verschillend gaas.'], ['Nee, want koolstof kan nooit tussen bomen reizen', 'Dat het oversteekt, is gemeten. De vraag is langs welke weg, en hoeveel.']] },
+  { vraag: 'Je wilt weten wat alleen de draden doen. Welke twee potten vergelijk je?', naar: 'gaas',
+    goed: ['Een met gaas dat alleen draden doorlaat, en een met gaas dat ook draden tegenhoudt', 'Al het andere is dan gelijk. Het verschil komt van de draden.'],
+    fout: [['Een zonder gaas, en een met een dichte plastic wand tussen de twee planten', 'Dan sluit je alle wegen onder de grond tegelijk af. Je weet niet welke het verschil maakte.'], ['Twee potten zonder gaas, waarvan er een veel meer zonlicht krijgt dan de andere', 'Dan meet je wat het licht doet. De draden zijn in beide potten hetzelfde.']] },
+  { vraag: 'In 28 veldproeven keken onderzoekers of zaailingen beter groeien met het netwerk. Wat kwam eruit?', naar: 'zaailingen',
+    goed: ['Een duidelijk voordeel in maar een paar proeven', 'Het waren er vijf van de 28. Onder grote bomen verliezen jonge boompjes vaak juist water en voeding.'],
+    fout: [['Een duidelijk voordeel in bijna alle proeven', 'Dat zou je verwachten van het verhaal over zorgende bomen. De metingen laten het niet zien.'], ['Een nadeel in alle proeven', 'Ook dat niet. In een deel hielp het wel.']] },
+  { vraag: 'Een boom blijkt met 47 andere verbonden. Wat weet je daarmee over zorg voor jonge bomen?', naar: 'web',
+    goed: ['Nog niets', 'DNA laat zien dat dezelfde schimmel op beide wortels zit. Of er iets doorheen gaat en wie dat helpt, is een andere vraag.'],
+    fout: [['Dat hij zijn eigen jongen voedt', 'De naam moederboom suggereert dat. In die kaart is verbinding gemeten en geen zorg.'], ['Dat hij de sterkste boom van het bos is', 'Veel verbindingen zegt iets over de schimmel en over de plek. Kracht is niet gemeten.']] },
+  { vraag: 'Waar gaat de ruzie tussen Simard en haar critici vooral over?', naar: 'ruzie',
+    goed: ['Wie wat moet bewijzen', 'Over de metingen zelf zijn ze het vaker eens dan het lijkt. De vraag is hoe ver je conclusies mogen gaan.'],
+    fout: [['Of er wel schimmels op boomwortels groeien', 'Dat betwijfelt niemand. Ook de ruil van suiker en voeding staat vast.'], ['Of de metingen uit 1997 vervalst waren', 'Dat beweert niemand. Een van de critici schreef zelf aan dat onderzoek mee.']] }
+] };
