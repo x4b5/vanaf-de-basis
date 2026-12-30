@@ -63,6 +63,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | AI en het milieu | terracotta met dennengroen | Besley | Vierkanten op schaal: het oppervlak is de uitstoot. Blauw is AI, oranje de auto, rood eten, turkoois vliegen, geel het huis |
 | Notenleer | kersenrood met aubergine | Bodoni Moda | Muziekdruk: echte notentekens op ware verhouding. Elke toonnaam heeft een vaste kleur, op de balk, het klavier en in blokken |
 | Synthesizers | zilvergrijs met acidgeel | Righteous | Bedieningspaneel: zilver en hout. Oranje is de oscillator, blauw het filter, roze het verloop, paars de LFO, groen de versterker |
+| Morphine | oud messing met nachtblauw | Dela Gothic One | Clubposter: vlakke figuren onder een spot. Blauw is de bas, messing de sax, rood de drums, paars de stem, grijs de gitaar die er niet is |
 | Elektronische muziek | vermiljoen met neonblauw | Big Shoulders | Ritmeringen: elke stijl een ronde hoes die uit zijn eigen maat is berekend. Rood is de bastrom, blauw de snare, geel de hihat, groen percussie, paars bas, oranje akkoorden, roze melodie |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:

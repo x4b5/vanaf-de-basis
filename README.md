@@ -23,8 +23,9 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
 - Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, speelt met clips zoals in Ableton Live, en leest hoe Live werkt en hoe je het met Claude bedient, staat in deze repo in `muziekproductie/`
 - AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
-- Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur; deel 2, `notenleer/harmonie/`, gaat van septiemakkoorden tot negatieve harmonie, staat in deze repo in `notenleer/`
+- Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur; deel 2, `notenleer/harmonie/`, gaat van septiemakkoorden tot negatieve harmonie; deel 3, `notenleer/ideeen/`, heeft zes ideeën die elk een gewone regel loslaten, staat in deze repo in `notenleer/`
 - Synthesizers: je bouwt een klank uit oscillator, filter en verloop, hoort de hele geschiedenis in ruim zeventig instrumenten, leert de Engelse termen en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
+- Morphine: je zet een rockband zonder gitaar aan en uit, schuift een slide over twee snaren en hoort waarom al dat laag helder blijft, staat in deze repo in `morphine/`
 - Geschiedenis van elektronische muziek: je hoort 97 stijlen van 1913 tot nu, met een stamboom, en knipt zelf band, mixt dub, hakt een break en bouwt een drop, staat in deze repo in `elektronische-muziek/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
@@ -156,12 +157,18 @@ In `notenleer/` is één liedje de rode draad: Vader Jacob, als trappen van de l
 `notenleer/harmonie/` is deel 2 en gebruikt `theorie.js`, `tekens.js`, `klank.js`, `schrift.js` en `notenleer.css` van deel 1: wijzig je die, verhoog dan `?v=` in beide `index.html`-bestanden. `leer.js` rekent zonder browser: akkoorden met spelling (`'G:7'`),
 stemvoering, spiegelen, het Tonnetz en de profielen van Krumhansl en Kessler. `beeld.js` tekent stemmen als banen, tonen in de tijd en de kring. Daarna `trappen.js` (de zeven akkoorden, stemvoering), `spanning.js` (dominanten, lenen, moduleren, Tristan),
 `driehoek.js` (Tonnetz, Coltrane), `negatief.js` (spiegelen, Vader Jacob in negatief, de luisterproef) en `werkbank.js` (de kop en het zelf harmoniseren).
+`notenleer/ideeen/` is deel 3 en gebruikt ook `leer.js`, `beeld.js` en `harmonie.css` van deel 2: verhoog `?v=` dan in alle drie de `index.html`-bestanden. `regels.js` rekent zonder browser: zuivere stemming in cent, ladders verschuiven, de zes-verminderd-ladders, assen en Euclidische ritmes. Een toets `m` mag daar een breuk zijn, zo klinken tonen tussen de toetsen. De tekeningen en knoppen staan per onderwerp in `kop.js`, `zuiver.js`, `ladders.js` (lydisch, Harris, Messiaen), `assen.js` en `ritme.js`.
+
 De foto's in `notenleer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `synthesizers/` zit geen enkel geluidsbestand. `motor.js` rekent al het geluid uit en draait op twee plekken: als AudioWorklet in de browser, en gewoon op de pagina (of in Node) voor de tekeningen en om na te rekenen. Daarin zitten het klavier met acht
 stemmen, de baslijnmachine en de twee filters, waarvan de formules ook in de verdieping staan. Verandert `motor.js`, verhoog dan `?v=` in `index.html` én in `speler.js`. `speler.js` houdt één klank bij voor de hele pagina (`S.patch`) en bedient het klavier onderaan;
 elke schuif met `data-p` verandert die klank. `toetsen.js` heeft de zes klavieren en het paneel, `golven.js` de oscillator, `filter.js` ook het verloop, de LFO en het nabouwen, `tijd.js` de geschiedenis: een overzicht en negen tijdvakken. De teksten, klanken en loopjes per instrument staan in `tijdperken.js`, de tekeningen in `tijdplaten.js` en de foto's in `fotos.js`. Een instrument erbij is één regel in `tijdperken.js`. `woorden.js` is de lijst met Nederlandse en Engelse termen,
 `acid.js` de TB-303 en `diep.js` de verdieping. Snel verouderen de gratis programma's, de prijs van de TD-3 en het laatste tijdvak van de geschiedenis. De foto's in `synthesizers/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `morphine/` staan geen opnames en geen songteksten: het stuk in de kop is voor de pagina geschreven. `klank.js` rekent vier sporen uit (bas, sax, drums en de gitaar die er niet was) en de ruwheid van samenklanken, zonder browser, dus ook in Node na te meten.
+`speler.js` laat alles horen, `podium.js` heeft de band en de grafiek; verandert het stuk, meet dan de gemiddelden in `GEM` opnieuw. `slide.js` is de hals met de vervorming, `sax.js` het bereik en de twee saxofoons, `laag.js` de lage akkoorden en `platen.js` de albums en Cocoon.
+Snel veroudert het deel over Cocoon (december 2026). De foto's in `morphine/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `elektronische-muziek/` staan alle stijlen als gegevens in `stijlen.js`: jaar, plek, familie, ouders, tempo, lagen, tekst en platen om op te zoeken. Een stijl erbij is één `S(...)`-regel, plus zijn id in een `data-h` in `index.html`; de platenbak,
 de stamboom en de lijn bovenaan volgen vanzelf. De eerste ouder is de hoofdlijn. `klank.js` rekent een laag uit zonder browser, dus ook in Node, en beschrijft bovenin hoe je een loopje noteert. `werker.js` doet dat buiten de pagina om en `speler.js` speelt het af, met een kraan per laag.
