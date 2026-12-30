@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="vaclav-smil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het werk van Vaclav Smil vanaf de basis</title>
+<meta name="description" content="Hoeveel diesel zit er in je avondeten, waarom draait alles op staal, cement, kunststof en ammoniak, en hoe lang duurt een energieovergang? De ideeën van Vaclav Smil om zelf na te rekenen, met de kritiek erbij.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="smil.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <div class="begin">
+    <h1>Hoeveel diesel zit er in je avondeten?</h1>
+    <div>
+      <p class="lede">Zulke vragen rekent Vaclav Smil al vijftig jaar uit. Hij schreef ruim vijftig boeken over waar de wereld op draait: energie, eten en materiaal. Op deze pagina reken je mee, en kijk je na waar hij gelijk kreeg en waar niet.</p>
+      <div class="leeswijzer"><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button><p>De hoofdlijn leest zonder voorkennis. Formules, herkomst en twijfel staan ingeklapt.</p></div>
+    </div>
+  </div>
+  <div class="proef tafel" id="eten">
+    <div>
+      <div id="bord" role="group" aria-label="Wat ligt er op je bord?"></div>
+    </div>
+    <div>
+      <div class="knoppen" id="laag-hoog" role="group" aria-label="Hoe is het eten gemaakt?"></div>
+      <p class="groot-getal" id="diesel-getal" aria-live="polite" style="margin-top:16px"></p>
+      <svg id="glazen" role="img" aria-label="Glazen van een kwart liter, gevuld met de diesel die je maaltijd kost." style="margin-top:12px"></svg>
+      <p id="diesel-tekst" class="uitkomst" style="margin-top:14px"></p>
+      <p id="eten-tekst" class="klein" aria-live="polite"></p>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section class="blok wit" id="maat"><div class="kolom">
+  <div class="praat">
+    <h2>Eén maat voor alles</h2>
+    <p>In een tomaat zit natuurlijk geen druppel diesel. Er is wel energie gebruikt voor de kas, de kunstmest, het plastic en de vrachtwagen. Dat was deels gas, deels stroom en deels diesel. Smil telt alles op en drukt de som uit in diesel, omdat je een glas diesel voor je ziet en een megajoule niet.</p>
+    <p>Dat is zijn vaste werkwijze. Hij neemt iets gewoons, telt alles mee wat ervoor nodig is, en zet het in één maat. Vaak valt dan iets op wat je anders mist. Een portie wilde garnalen kan net zoveel energie kosten als honderd porties sardines.</p>
+    <p>Zijn conclusie over eten: we eten voor een groot deel fossiele brandstof. Zonder olie en gas is er geen kas, geen kunstmest en geen vissersvloot van deze omvang.</p>
+  </div>
+  <figure class="foto naast"><img src="foto/smil.jpg" width="1100" height="733" alt="Vaclav Smil, een man met kort wit haar en een donkerblauwe trui, spreekt met een microfoon in de hand. Achter hem staat een rij boeken op tafel."><figcaption>Vaclav Smil op 6 maart 2024, bij de overdracht van zijn boeken aan een bibliotheek in Tsjechië. Foto: <a href="https://commons.wikimedia.org/wiki/File:Kni%C5%BEn%C3%AD_dar_profesora_V%C3%A1clava_Smila_6._3._2024_01.jpg">Zuzana Homolka Fedorová</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Wie is Vaclav Smil?</summary><div class="diep-in">
+      <p>Hij werd in 1943 geboren in Pilsen en groeide op in een afgelegen plaats bij het Bohemer Woud. Thuis stookten ze hout dat hij zelf kloofde. Hij studeerde in Praag en weigerde lid te worden van de communistische partij, wat hem banen kostte.</p>
+      <p>In 1969, na de Russische inval, vertrok hij met zijn vrouw Eva. Hij promoveerde in Pennsylvania als geograaf en werkte vanaf 1972 aan de universiteit van Manitoba in Canada, waar hij nu emeritus is. Volgens zijn eigen site had hij in januari 2026 51 boeken en ruim 500 artikelen gepubliceerd.</p>
+      <p>Bij een groot publiek werd hij bekend door Bill Gates, die zegt op een nieuw boek van Smil te wachten zoals anderen op een nieuwe Star Wars-film. Ze zijn het lang niet altijd eens. Gates verwacht meer van uitvindingen.</p>
+    </div></details>
+    <details class="diep"><summary>Hoe je van een kilo eten naar milliliters diesel rekent</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><msub><mi>E</mi><mtext>kunstmest</mtext></msub><mo>+</mo><msub><mi>E</mi><mtext>machines</mtext></msub><mo>+</mo><msub><mi>E</mi><mtext>kas</mtext></msub><mo>+</mo><msub><mi>E</mi><mtext>vervoer</mtext></msub><mo>+</mo><mo>…</mo></mrow><mrow><mn>36</mn><mspace width=".3em"/><mtext>MJ per liter</mtext></mrow></mfrac></mrow></math><p>V is het aantal liters diesel per kilo. Een liter diesel bevat ongeveer 36 megajoule. Een veldtomaat van 0,8 megajoule per kilo komt zo op 22 milliliter.</p></div>
+      <p>Het lastige zit in de teller. Reken je de fabriek mee die de tractor maakte? De koelkast thuis? Wie de grens anders trekt, krijgt een ander getal. Daarom geeft Smil bijna altijd een bereik. Voor een Spaanse kastomaat die naar Scandinavië rijdt, noemt hij ongeveer 650 milliliter per kilo.</p>
+      <p>Hij schrijft zelf niet altijd hetzelfde. In een stuk uit 2021 rekent hij voor een verwarmde kas verder naar het noorden met 10 eetlepels voor één tomaat van 125 gram. Dat is per kilo ongeveer het dubbele.</p>
+      <p>De porties op het bord zijn onze keuze. Smil noemt getallen per kilo.</p>
+    </div></details>
+    <details class="diep"><summary>Hoeveel van alle energie gaat er naar eten?</summary><div class="diep-in">
+      <p>Alleen het boerenwerk, met kunstmest en machines, vraagt wereldwijd ongeveer 4 procent van alle energie. Dat lijkt weinig. Tel je verwerken, vervoeren, koelen en koken mee, dan is het in de Verenigde Staten bijna 20 procent. In 2026 noemde Smil voor de hele wereld zelfs ongeveer 30 procent.</p>
+      <p>Ook arbeid laat zich zo tellen. Rond 1800 kostte een kilo Amerikaanse tarwe ongeveer tien minuten werk, nu minder dan twee seconden. De brandstof nam het werk over.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok blad-groen" id="kunstmest"><div class="kolom">
+  <div class="praat">
+    <h2>De uitvinding die niemand noemt</h2>
+    <p>Vraag naar de belangrijkste uitvinding van de twintigste eeuw en je hoort: de computer, het vliegtuig, kernenergie. Smil zegt: het maken van ammoniak.</p>
+    <p>Planten hebben stikstof nodig. De lucht zit er vol mee, maar de meeste planten kunnen er niet bij. Vroeger haalde een boer stikstof uit mest en uit gewassen als klaver en bonen, en daar was te weinig van. Fritz Haber en Carl Bosch vonden rond 1910 een manier om stikstof uit de lucht te halen, met veel druk, warmte en waterstof.</p>
+    <p>Wat gebeurt er als je die kraan dichtdraait? Elk poppetje staat voor honderd miljoen mensen.</p>
+  </div>
+  <figure class="proef">
+    <label for="kraan">Kunstmest, vergeleken met nu <output id="o-kraan" for="kraan"></output></label>
+    <input type="range" id="kraan" min="0" max="100" step="5" value="100">
+    <svg id="p-mensen" role="img" aria-label="82 poppetjes. Gevuld is wie er eten heeft, hol is wie er zonder kunstmest geen eten heeft."></svg>
+    <p id="kraan-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <figure class="foto breed-foto"><img src="foto/almeria.jpg" width="1100" height="729" alt="Foto uit de ruimte: een kustvlakte die bijna helemaal wit is van de plastic kassen, tussen bruine bergen en blauwe zee." loading="lazy"><figcaption>Hier komt je wintertomaat vandaan. Het wit is plastic: meer dan 200 vierkante kilometer kassen bij Almería in Spanje. Foto: <a href="https://commons.wikimedia.org/wiki/File:Plastic_sea,_Almer%C3%ADa_Spain.jpg">NASA</a>, publiek domein, verkleind.</figcaption></figure>
+  <div class="diepen">
+    <details class="diep"><summary>Hoe zeker is die helft?</summary><div class="diep-in">
+      <p>De proef rekent met 48 procent. Dat getal komt van Jan Willem Erisman en anderen, voor het jaar 2008. Our World in Data trekt het door tot 2023. Smil zelf kwam in 2004 op ongeveer 40 procent voor het jaar 2000. Een berekening uit 2023 komt voor 2019 op ongeveer de helft.</p>
+      <p>De proef doet alsof elke kilo kunstmest evenveel eten oplevert. In het echt is de laatste kilo minder waard dan de eerste. Een beetje minder zou dus minder kwaad doen dan je hier ziet, vooral op akkers waar nu te veel wordt gestrooid.</p>
+      <p>Er zijn ook andere knoppen dan de kraan. Volgens Smil gaat ongeveer een derde van al het eten verloren. Minder weggooien, minder vlees en meer bonen drukken de vraag. Hij gelooft niet dat de hele wereld biologisch kan eten met het dieet van nu, omdat daar te weinig mest voor is.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok wit" id="pijlers"><div class="kolom">
+  <div class="praat">
+    <h2>Vier dingen waar alles op staat</h2>
+    <p>We praten over apps en kunstmatige intelligentie. Maar zonder telefoon komt een samenleving de week wel door. Zonder cement, staal, kunststof en ammoniak niet. Smil noemt ze de vier pijlers van de moderne wereld.</p>
+    <p>Hij noemt ze om een reden. Samen kosten ze volgens hem ongeveer 17 procent van alle energie en geven ze een kwart van alle CO₂ uit fossiele brandstof. En juist hier helpt een zonnepaneel op het dak maar een beetje. Een stekker is hier niet genoeg: er gaan cokes, gas en olie in.</p>
+    <p>Kies een pijler. Het vlak is wat er per wereldburger per jaar wordt gemaakt. Vol is het getal van Smil, de stippelrand is het nieuwste.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-pijlers" role="group" aria-label="Vier vierkanten op schaal: cement, staal, kunststof en ammoniak, in kilo per persoon per jaar."></svg>
+    <p class="groot-getal" id="pijler-getal" style="font-size:1.375rem"></p>
+    <p id="pijler-tekst" class="uitkomst" aria-live="polite" style="font-weight:400"></p>
+  </figure>
+  <figure class="foto breed-foto"><img src="foto/oven.jpg" width="1100" height="825" alt="Een dikke, felgele straal gloeiend ijzer spuit uit een donkere hoogoven, met vonken eromheen." loading="lazy"><figcaption>Vloeibaar ijzer en slak spuiten uit een hoogoven. Foto: <a href="https://commons.wikimedia.org/wiki/File:Iron_and_slag_tapping_from_a_blast_furnace_tap_hole_%E2%80%94_%D0%92%D0%B8%D0%BF%D1%83%D1%81%D0%BA_%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D1%96%D0%B2_%D0%BF%D0%BB%D0%B0%D0%B2%D0%BA%D0%B8_%D0%B7_%D0%BB%D1%8C%D0%BE%D1%82%D0%BA%D0%B8_%D0%B4%D0%BE%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D1%97_%D0%BF%D0%B5%D1%87%D1%96_1.jpg">Blast furnace chip worker</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+  <div class="diepen">
+    <details class="diep"><summary>Waar de getallen vandaan komen</summary><div class="diep-in">
+      <table class="tabel"><thead><tr><th>Miljoen ton per jaar</th><th>Smil, 2022</th><th>Nieuwste</th><th>Bron van het nieuwste</th></tr></thead><tbody>
+        <tr><td>Cement</td><td>4.500</td><td>3.800</td><td><a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cement.pdf">USGS</a>, schatting voor 2025</td></tr>
+        <tr><td>Staal</td><td>1.800</td><td>1.849</td><td><a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/">worldsteel</a>, 2025</td></tr>
+        <tr><td>Kunststof</td><td>bijna 400</td><td>431</td><td><a href="https://plasticseurope.org/de/wp-content/uploads/sites/3/2025/10/PE_TheFacts_25_digital-A4.pdf">Plastics Europe</a>, 2024, met gerecycled erbij</td></tr>
+        <tr><td>Ammoniak</td><td>180</td><td>194</td><td><a href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nitrogen.pdf">USGS</a>, 2025: 160 miljoen ton stikstof, maal 17/14</td></tr>
+      </tbody></table>
+      <p>Gedeeld door 8,2 miljard mensen. Zijn getallen staan in <a href="https://time.com/6175734/reliance-on-fossil-fuels/">een stuk in Time</a> uit mei 2022, een bewerking van zijn boek. De percentages voor energie en CO₂ komen uit hetzelfde stuk en zijn schattingen van hem.</p>
+    </div></details>
+    <details class="diep"><summary>Ook een windmolen staat op de pijlers</summary><div class="diep-in">
+      <p>In 2016 rekende Smil een windmolen van 5 megawatt uit: ongeveer 150 ton staal in de fundering, 250 ton in de kop en 500 ton in de toren. De bladen zijn van kunststof, 15 ton per stuk. Zijn punt: je hebt fossiele brandstof nodig om ervan af te komen.</p>
+      <p>Dat stuk wordt vaak aangehaald om te bewijzen dat windmolens zinloos zijn. Dat staat er niet. Hij schrijft in hetzelfde stuk dat een molen op een goede plek de energie voor zijn bouw binnen een jaar terugverdient.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok zand" id="ruimte"><div class="kolom">
+  <div class="praat">
+    <h2>Hoeveel land kost een stopcontact?</h2>
+    <p>Een gascentrale is een gebouw. Een zonnepark is een landschap. Smil maakte daar een maat van: hoeveel watt haal je het hele jaar door gemiddeld van één vierkante meter? Dat heet vermogensdichtheid.</p>
+    <p>Neem alle stroom die Nederland in 2025 maakte. Kies waar die vandaan moet komen, en kijk hoe groot het vierkant wordt.</p>
+    <p>Het donkere vlak is het gunstigste getal van Smil, het lichte vlak zijn ongunstigste. De stippelrand is nieuwer onderzoek.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="bronnen" role="group" aria-label="Waar komt de stroom vandaan?"></div>
+    <div><label for="deel">Deel van de Nederlandse stroom <output id="o-deel" for="deel"></output></label><input type="range" id="deel" min="5" max="100" step="5" value="100"></div>
+    <svg id="p-land" role="img" aria-label="Een vierkant zo groot als al het land van Nederland, met daarin het vierkant dat de gekozen energiebron nodig heeft."></svg>
+    <p class="groot-getal" id="land-getal"></p>
+    <p id="land-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="praat onder">
+    <h3>Wat het vierkant niet laat zien</h3>
+    <p>Onder een windmolen kan een koe grazen. Een windpark bezet zijn vierkant dus niet echt, en op zee al helemaal niet. Panelen kunnen op een dak. Kolen en gas hebben op hun beurt een mijn of een boorput nodig die ooit leeg is, en dan moet er een nieuwe komen.</p>
+  </div>
+  <div class="praat onder">
+    <p>Hout is het duidelijkste geval. Daar kan niets naast groeien. Smils les is dat je een modern land niet op brandhout laat draaien, en daar is weinig discussie over.</p>
+    <p>Andersom telt ook iets mee wat hij wel noemt en de kaart niet: een paneel levert ’s nachts niets. Voor een heel jaar stroom heb je opslag, verre kabels of iets anders ernaast nodig.</p>
+  </div>
+  <div class="diepen">
+    <details class="diep"><summary>De som achter het vierkant</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>A</mi><mo>=</mo><mfrac><mover><mi>P</mi><mo>¯</mo></mover><mi>ρ</mi></mfrac><mo>=</mo><mfrac><mrow><mn>132</mn><mspace width=".3em"/><mtext>TWh</mtext><mspace width=".3em"/><mo>/</mo><mspace width=".3em"/><mn>8760</mn><mspace width=".3em"/><mtext>uur</mtext></mrow><mrow><mi>ρ</mi></mrow></mfrac><mo>≈</mo><mfrac><mrow><mn>15,1</mn><mspace width=".3em"/><mtext>GW</mtext></mrow><mi>ρ</mi></mfrac></mrow></math><p>A is het oppervlak, P met een streep het gemiddelde vermogen en ρ de vermogensdichtheid in watt per vierkante meter. Bij 7 watt per vierkante meter kom je op ruim 2.100 vierkante kilometer.</p></div>
+      <table class="tabel"><thead><tr><th>Watt per m²</th><th>Smil, 2010</th><th>Van Zalk en Behrens, 2018</th></tr></thead><tbody>
+        <tr><td>Aardgas</td><td>200 tot 2.000</td><td>482</td></tr><tr><td>Steenkool</td><td>100 tot 1.000</td><td>135</td></tr><tr><td>Zonnepanelen</td><td>4 tot 9</td><td>6,6</td></tr><tr><td>Wind</td><td>0,5 tot 1,5</td><td>1,8</td></tr><tr><td>Hout of biomassa</td><td>0,5 tot 0,6</td><td>0,08</td></tr>
+      </tbody></table>
+      <p>De Leidse onderzoekers geven de middelste waarde van 177 schattingen, vooral voor de Verenigde Staten. Hun getal voor biomassa is veel lager dan dat van Smil, omdat er ook gewassen voor brandstof in zitten.</p>
+      <p>De stroomproductie van 132 miljard kilowattuur is een <a href="https://www.cbs.nl/nl-nl/nieuws/2026/11/elektriciteitsproductie-en-uitvoer-op-recordniveau">voorlopig cijfer van het CBS</a>. Een deel ging over de grens.</p>
+    </div></details>
+    <details class="diep"><summary>Nederland verbruikt meer dan een windpark van zijn oppervlak levert</summary><div class="diep-in">
+      <p>Alle energie samen, dus ook benzine, gas en de grondstof voor plastic, was in 2025 <a href="https://www.cbs.nl/nl-nl/achtergrond/2026/28/energieverbruik-18-procent-lager-dan-in-2000">bijna 2.600 petajoule</a>. Verdeeld over 33.500 vierkante kilometer land is dat ongeveer 2,5 watt per vierkante meter, dag en nacht.</p>
+      <p>Dat is meer dan wind per vierkante meter opbrengt, en minder dan zon. In een dichtbevolkt land is ruimte dus echt een grens, al helpen de Noordzee en zuiniger apparaten. Een warmtepomp en een elektrische auto hebben voor hetzelfde werk veel minder energie nodig.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok wit" id="overgang"><div class="kolom">
+  <div class="praat">
+    <h2>Hoe snel kan de wereld overstappen?</h2>
+    <p>Dit is het idee waar Smil het bekendst om is, en waar hij de meeste ruzie over krijgt. De wereld stapte al eerder over: van hout op kolen, daarna op olie, daarna op gas. Hij zocht op hoe lang dat duurde.</p>
+    <p>Doe eerst een gok. Kolen gaven rond 1840 vijf procent van alle energie. Na hoeveel jaar was het de helft?</p>
+    <div><label for="gok">Jouw gok <output id="o-gok" for="gok">20 jaar</output></label><input type="range" id="gok" min="5" max="120" step="5" value="20"></div>
+    <div class="knoppen"><button type="button" class="vol" id="toon">Laat zien hoe het ging</button></div>
+    <p id="gok-tekst" class="uitkomst" aria-live="polite" style="min-height:3em"></p>
+  </div>
+  <figure class="proef">
+    <svg id="p-overgang" role="img" aria-label="Grafiek met het aandeel van kolen, olie en gas in alle energie, gerekend vanaf het jaar dat ze vijf procent haalden."></svg>
+    <label for="jaren">Jaren na de vijf procent <output id="o-jaren" for="jaren"></output></label>
+    <input type="range" id="jaren" min="0" max="60" value="30">
+    <div class="knoppen"><button type="button" id="zonwind" aria-pressed="false">Zet zon en wind erbij</button></div>
+    <p id="overgang-tekst" class="uitkomst" aria-live="polite"></p>
+    <p id="zonwind-tekst" class="klein" hidden>Let op: deze lijn is iets anders. Kolen, olie en gas zijn hier een deel van álle energie. Zon en wind zijn een deel van alleen de stroom, en stroom is maar een deel van alle energie. De lijn is dus niet eerlijk te vergelijken, maar laat wel zien hoe snel het in één sector kan gaan.</p>
+  </figure>
+  <div class="praat onder">
+    <h3>Waarom het traag gaat</h3>
+    <p>Een oude centrale gaat pas weg als hij op is of als iemand hem laat sluiten. Schepen, ovens en leidingen gaan tientallen jaren mee. En de nieuwe bron moet niet alleen de oude vervangen, maar ook de groei bijhouden.</p>
+  </div>
+  <div class="praat onder">
+    <p>Dat laatste gaat vaak mis. De wereld verbrandde in 2023 55 procent meer fossiele brandstof dan in 1997, het jaar van het klimaatverdrag van Kyoto, zo rekent Smil voor. Het aandeel daalde een beetje, de hoeveelheid steeg. In 2025 was nog 86 procent van alle energie fossiel.</p>
+  </div>
+  <div class="diepen">
+    <details class="diep"><summary>Wat er op deze grafiek valt af te dingen</summary><div class="diep-in">
+      <p>Smil kijkt naar de hele wereld. In één land kan het veel sneller. Nederland stapte na de vondst bij Slochteren in ongeveer tien jaar voor de helft van zijn energie over op gas. Critici zeggen daarom dat het wereldgemiddelde de snelle landen verstopt. Smil antwoordt dat het klimaat alleen het wereldgemiddelde voelt.</p>
+      <p>Kolen, olie en gas kwamen er ook niet doordat iemand haast had. Ze waren handiger of goedkoper. Een overgang met een einddatum is nieuw, dus zegt een gemiddelde van vroeger niet alles. Dat werkt naar twee kanten: beleid kan duwen, en weerstand kan remmen.</p>
+      <p>De punten komen uit <a href="https://www.scientificamerican.com/article/a-global-transition-to-renewable-energy-will-take-many-decades/">zijn artikel in Scientific American</a> uit 2014. Voor olie noemt hij geen losse jaren, maar zegt hij dat de stappen vrijwel gelijk waren aan die van kolen. Zo is de lijn hier getekend.</p>
+    </div></details>
+    <details class="diep"><summary>Lees je liever meteen over energie en klimaat?</summary><div class="diep-in">
+      <p>Hoe stroom van zon naar stopcontact gaat staat bij <a href="../energie/">Energie</a>, wat een kerncentrale doet bij <a href="../kernenergie/">Kernenergie</a>. Waarom de haast er is, lees je bij <a href="../klimaat/">Het klimaat</a>. Hoeveel stroom datacenters vragen staat bij <a href="../ai-en-milieu/">AI en het milieu</a>.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok mist" id="groei"><div class="kolom">
+  <div class="praat">
+    <h2>Niets groeit eeuwig, maar wanneer stopt het?</h2>
+    <p>Een zonnebloem groeit eerst langzaam, dan hard en dan niet meer. Een stad doet dat ook, en een nieuwe techniek ook. In zijn boek Growth laat Smil die vorm steeds opnieuw zien: een uitgerekte S.</p>
+    <p>Het lastige is dat het begin van een S precies lijkt op groei zonder eind. Probeer het met mobiele telefoons. Kies een jaar en doe alsof je de rest nog niet weet.</p>
+    <p>Oranje gaat door met hetzelfde percentage per jaar. Blauw zijn S-krommen die allemaal ongeveer even goed bij de stippen passen.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="vorm" role="group" aria-label="Welke lijnen wil je zien?"></div>
+    <svg id="p-groei" role="img" aria-label="Grafiek met mobiele abonnementen per honderd mensen vanaf 1990, met voorspellingen vanaf het gekozen jaar."></svg>
+    <label for="knip">Je weet alles tot en met <output id="o-knip" for="knip"></output></label>
+    <input type="range" id="knip" min="0" max="14" value="3">
+    <div class="knoppen"><button type="button" id="echt" aria-pressed="false">Laat zien hoe het echt ging</button></div>
+    <p id="groei-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+    <details class="diep"><summary>De formule van een S-kromme, en waarom ze je foppen</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>y</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mi>K</mi><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>r</mi><mo>(</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mn>0</mn></msub><mo>)</mo></mrow></msup></mrow></mfrac></mrow></math><p>K is het plafond, r hoe snel het gaat en t₀ het moment halverwege. Ver voor t₀ is de noemer bijna gelijk aan de e-macht. Dan staat er gewone procentuele groei, en is K niet te zien.</p></div>
+      <p>De proef probeert honderden waarden voor K en zoekt bij elk de beste r en t₀, op de laatste tien metingen. Alle krommen met een fout van hooguit anderhalf keer de kleinste worden getekend. In 1999 kan het plafond nog alles zijn. In 2005 lijkt het vast te staan rond de 45, en dat is veel te laag. Goed passen is dus geen bewijs.</p>
+      <p>Smil laat iets vergelijkbaars zien met Mozart. Vier krommen passen even goed bij het aantal werken dat hij schreef, en voorspellen voor zijn vijftigste tussen de 800 en 1.300 stukken.</p>
+      <p>De telling komt van de ITU en de Wereldbank, <a href="https://fred.stlouisfed.org/data/ITCELSETSP2WLD.txt">via FRED</a>. De jaren 2000 tot en met 2004 ontbreken daarin.</p>
+    </div></details>
+    <details class="diep"><summary>De vloek van Moore</summary><div class="diep-in">
+      <p>Chips werden tientallen jaren lang ongeveer 46 procent per jaar beter. Daardoor denken we dat alles zo gaat. Smil noemt dat de vloek van Moore. Hij zette andere dingen ernaast: de maisoogst per hectare groeit 2 procent per jaar, auto’s werden 2,5 procent per jaar zuiniger, lampen 2,6 procent. De snelheid van reizen tussen continenten nam tot 1958 5,6 procent per jaar toe. Daarna bijna niet meer.</p>
+      <p>Hier ligt een zwakke plek. Zonnepanelen horen niet bij de chips, maar ook niet bij de mais. De prijs daalde <a href="https://ourworldindata.org/data-insights/solar-panel-prices-have-fallen-by-around-20-every-time-global-capacity-doubled">ongeveer 20 procent bij elke verdubbeling</a> van wat er stond. Dat is een eigenschap van dingen die je in grote aantallen in een fabriek maakt.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok wit" id="nagekeken"><div class="kolom">
+  <div class="praat">
+    <h2>Had hij gelijk?</h2>
+    <p>In 2018 zei Smil tegen het blad Science dat hij het over de grote vragen van energie en milieu nooit mis had gehad, omdat hij niets te verkopen heeft. Dat kun je nakijken.</p>
+  </div>
+  <div class="praat">
+    <p>Hier staan vier uitspraken, in onze woorden. Wat denk jij? Het oordeel is van ons, met de cijfers erbij zodat je het zelf kunt wegen. Vier uitspraken zijn geen eerlijke steekproef van vijftig boeken.</p>
+  </div>
+  <div class="kaarten" id="kaarten"><p id="kaart-tekst" aria-live="polite"></p></div>
+</div></section>
+
+<section class="blok gloed" id="kritiek"><div class="kolom">
+  <div class="praat">
+    <h2>Dezelfde zon, twee percentages</h2>
+    <p>Veel kritiek op Smil gaat over tellen. Hij kijkt graag naar primaire energie: alles wat je in het systeem stopt. Maar bij verbranden gaat het meeste verloren als warmte. Een zonnepaneel heeft dat verlies niet.</p>
+    <p>Hoe groot zijn zon en wind dan? Dat hangt af van je telwijze. Beide zijn eerlijk, als je erbij zegt welke je gebruikt.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="telwijze" role="group" aria-label="Hoe tel je zonnestroom?"></div>
+    <svg id="p-tel" role="img" aria-label="Balk met alle energie van de wereld en daarin het deel van zon en wind."></svg>
+    <p id="tel-tekst" class="uitkomst" aria-live="polite" style="font-weight:400"></p>
+  </figure>
+  <div class="praat onder">
+    <h3>Te somber over techniek</h3>
+    <p>Michael Barnard schreef in 2020 dat Smil de schaal van fabrieken onderschat. Je bouwt niet één reuzencentrale, maar miljarden dezelfde panelen. Iancu Daramus vond de cijfers over Duitsland kloppen en toch misleiden, om de reden hierboven. Hij miste ook een antwoord: de oplossingen in het boek zijn mager en lijken op die uit de jaren zeventig.</p>
+    <p>In een beroemde grafiek van Smil staan oude voorspellingen over duurzame energie die niet uitkwamen. Het blad RenewEconomy zocht ze op. Sommige waren geen voorspelling, maar een doel of een plan.</p>
+  </div>
+  <div class="praat onder">
+    <h3>Te somber over groei</h3>
+    <p>Er is ook kritiek van de andere kant. Pierre Desrochers noemt hem een nieuwe Malthus, naar de man die dacht dat de bevolking het eten altijd inhaalt. Volgens Desrochers vinden mensen steeds iets nieuws als iets opraakt, en laten Smils eigen boeken dat zien.</p>
+    <p>Smil zelf wil geen optimist of pessimist heten, maar iemand die telt. Daar valt ook iets op te zeggen: wat je telt, en waarmee je het vergelijkt, is altijd een keuze.</p>
+  </div>
+</div></section>
+
+<section class="blok zand" id="glas"><div class="kolom">
+  <div class="praat">
+    <h2>Wat moet er dan wel gebeuren?</h2>
+    <p>Wie Smil leest, wacht vaak op het grote plan. Dat komt niet. Hij zegt wel steeds waar volgens hem de snelle winst zit: gebruik minder voor hetzelfde. Gooi minder eten weg. Rijd een lichtere auto. Isoleer je huis.</p>
+    <p>Zijn favoriete voorbeeld is saai. Het is een raam.</p>
+  </div>
+  <figure class="proef">
+    <label for="buiten">Buiten is het <output id="o-buiten" for="buiten"></output></label>
+    <input type="range" id="buiten" min="-15" max="20" value="0">
+    <svg id="p-glas" role="img" aria-label="Balken met het warmteverlies door vier soorten glas."></svg>
+    <p id="glas-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+    <details class="diep"><summary>De som achter het raam</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>P</mi><mo>=</mo><mi>U</mi><mo>·</mo><mi>A</mi><mo>·</mo><mo>(</mo><msub><mi>T</mi><mtext>binnen</mtext></msub><mo>−</mo><msub><mi>T</mi><mtext>buiten</mtext></msub><mo>)</mo></mrow></math><p>P is het verlies in watt, A het oppervlak en U zegt hoe goed het glas warmte doorlaat. We rekenen met 20 vierkante meter glas en 20 graden binnen.</p></div>
+      <p>Smil geeft voor U: enkel glas 5,7 tot 6, oud dubbel glas 3,3, dubbel met coating en argon 1,1 en drievoudig 0,6 tot 0,7. Kozijnen, kieren en de zon die naar binnen schijnt, tellen we niet mee. Bron: <a href="https://spectrum.ieee.org/the-conservation-of-energy-is-a-principle-worth-honoring-lets-start-by-installing-triplepane-windows">zijn column in IEEE Spectrum</a> uit 2015.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok wit" id="boeken"><div class="kolom">
+  <div class="praat">
+    <h2>Waar begin je?</h2>
+    <p>Vijftig boeken is veel, en ze lijken op elkaar. Dezelfde voorbeelden komen terug, soms met nieuwere cijfers. Een paar zijn voor iedereen, de meeste zijn naslagwerken. Tik op een rug.</p>
+  </div>
+  <figure class="proef">
+    <div id="plank" role="group" aria-label="Tien boeken van Smil, van oud naar nieuw"></div>
+    <p class="groot-getal" id="boek-naam" style="font-size:1.625rem"></p>
+    <p id="boek-tekst" class="uitkomst" aria-live="polite" style="font-weight:400"></p>
+    <p class="klein">Samengevat in onze eigen woorden, op basis van uitgevers en besprekingen. Lijst van alle titels: <a href="https://vaclavsmil.com/publications/">vaclavsmil.com</a>.</p>
+  </figure>
+  <figure class="foto breed-foto"><img src="foto/signeert.jpg" width="1100" height="733" alt="Een hand zet met een rode pen een handtekening voor in het boek How the World Really Works, op een houten tafel." loading="lazy"><figcaption>Smil signeert How the World Really Works. Foto: <a href="https://commons.wikimedia.org/wiki/File:Kni%C5%BEn%C3%AD_dar_profesora_V%C3%A1clava_Smila_6._3._2024_02.jpg">Zuzana Homolka Fedorová</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+</div></section>
+
+<section class="blok mist open" id="verder"><div class="kolom">
+  <h2>Wat je meeneemt</h2>
+  <p class="slot">Je hoeft het niet met Smil eens te zijn om iets aan hem te hebben. Hoor je een groot plan, stel dan zijn vragen.</p>
+  <ul class="weten">
+    <li><b>Hoeveel is het?</b> Een miljoen klinkt veel. Deel het door het aantal mensen of leg het naast het totaal.</li>
+    <li><b>Waar is het van gemaakt?</b> Ook iets schoons begint met staal, beton en kunststof.</li>
+    <li><b>Hoeveel ruimte en tijd kost het?</b> Kijk naar het gemiddelde over een jaar, niet naar de beste dag.</li>
+    <li><b>Waarvan is het een deel?</b> Zon en wind waren in 2025 ruim 17 procent van alle stroom, en ruim 3 procent van alle energie. Vraag dit ook als Smil een percentage noemt.</li>
+  </ul>
+  <div class="diepen">
+    <details class="diep"><summary>Bronnen, en hoe stevig ze zijn</summary><div class="diep-in">
+      <p>De boeken zelf hebben we niet van kaft tot kaft gelezen voor deze pagina. We gebruikten zijn eigen artikelen waar dat kon, en anders besprekingen en samenvattingen. Dat staat hieronder per onderdeel.</p>
+      <ul class="literatuur">
+        <li><b>Diesel in eten:</b> een <a href="https://unearned.substack.com/p/ch-2-understanding-food-production">samenvatting van hoofdstuk 2</a> van How the World Really Works, dus niet het boek zelf. De veldtomaat komt uit <a href="https://spectrum.ieee.org/how-much-energy-does-it-take-to-grow-a-tomato">zijn column over tomaten</a> (2021).</li>
+        <li><b>Leven en aantallen:</b> <a href="https://vaclavsmil.com/">zijn eigen site</a>, <a href="https://en.wikipedia.org/wiki/Vaclav_Smil">Wikipedia</a> en het portret in Science (Paul Voosen, 2018), dat we <a href="https://climateerinvest.blogspot.com/2018/09/meet-guy-who-taught-bill-gates-about.html">via een overname</a> lazen.</li>
+        <li><b>Kunstmest:</b> <a href="https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed">Our World in Data</a>, met daarin Smil, Erisman en anderen. Verspilling: een <a href="https://www.worldhunger.org/?p=14547">bespreking van How to Feed the World</a>.</li>
+        <li><b>Staalfabriek Stegra:</b> <a href="https://firsttonne.com/cases/stegra-boden/">First Tonne</a>, eind 2026. Dit verandert snel.</li>
+        <li><b>Vermogensdichtheid:</b> <a href="https://www.masterresource.org/smil-vaclav/smil-density-comparisons-v/">Smils eigen inleiding</a> uit 2010, en <a href="https://ideas.repec.org/a/eee/enepol/v123y2018icp83-91.html">Van Zalk en Behrens</a> (2018), met de getallen <a href="https://en.wikipedia.org/wiki/Surface_power_density">via Wikipedia</a>.</li>
+        <li><b>Windmolen:</b> <a href="https://spectrum.ieee.org/to-get-wind-power-you-need-oil">To Get Wind Power You Need Oil</a> (2016).</li>
+        <li><b>Fossiel sinds Kyoto:</b> <a href="https://www.fraserinstitute.org/commentary/net-zero-targets-neither-feasible-nor-realistic">Smil bij het Fraser Institute</a> (2024), een denktank die voor weinig overheid is. Aandeel in 2025: <a href="https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf">Energy Institute</a>.</li>
+        <li><b>Zon en wind:</b> <a href="https://ember-energy.org/latest-insights/global-electricity-review-2026/">Ember</a> en <a href="https://www.pewresearch.org/short-reads/2026/07/20/how-global-energy-production-is-changing-in-6-charts/">Pew</a> (2026).</li>
+        <li><b>Groei:</b> <a href="https://physicsworld.com/a/an-uncertain-growth/">Physics World over Growth</a> en <a href="https://spectrum.ieee.org/moores-curse">Moore’s Curse</a> (2015).</li>
+        <li><b>Kritiek:</b> <a href="https://cleantechnica.com/2020/11/13/what-does-bill-gates-favorite-energy-guru-vaclav-smil-get-wrong/">Michael Barnard</a>, <a href="https://blogs.lse.ac.uk/usappblog/2022/10/16/book-review-how-the-world-really-works-a-scientists-guide-to-our-past-present-and-future-by-vaclav-smil">Iancu Daramus</a>, <a href="https://reneweconomy.com.au/did-renewable-forecasts-really-fail-checking-skeptic-vaclav-smils-latest-graphic">RenewEconomy</a>, <a href="https://mdpi.com/1996-1073/13/20/5306">Pierre Desrochers</a>, en over snelle landen <a href="https://www.carboncommentary.com/blog/2016/11/17/the-time-needed-for-energy-transitions">Carbon Commentary</a>.</li>
+      </ul>
+    </div></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="kolom">
+  <p style="margin-top:48px">Geschreven in december 2026. Cijfers over stroom, auto’s en materialen veranderen elk jaar. Wat je op deze pagina invult, blijft in je browser en verdwijnt als je de pagina sluit.</p>
+</footer>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="bord.js?v=1"></script>
+<script src="pijlers.js?v=1"></script>
+<script src="overgang.js?v=1"></script>
+<script src="toets.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
