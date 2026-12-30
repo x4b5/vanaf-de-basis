@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="sociale-dilemmas.css?v=1">
+<link rel="stylesheet" href="sociale-dilemmas.css?v=2">
 </head>
 <body>
 <header class="kop"><div class="kolom">
@@ -94,7 +94,11 @@
     <div class="knoppen" id="raad" role="group" aria-label="Met wie speelde je?" hidden></div>
   </figure>
 
-  <div class="praat onder">
+  <div class="scene alleen breed"><div><h3>De allereerste keer ging het mis</h3><p>1950, denktank RAND. Een econoom en een wiskundige spelen het spel honderd keer achter elkaar. Bij elke zet schrijven ze op wat ze denken. De theorie zegt: jullie gaan elkaar honderd keer verraden.</p>
+        <p>Dat doen ze niet. De een werkt 68 keer samen, de ander 78 keer. En als er toch verraden wordt, staat er geen som in het schriftje.</p>
+        <blockquote><p>De rotzak.</p><footer>“The stinker.” Een van de twee spelers, na een verraad, in <a href="https://cs.stanford.edu/people/eroberts/courses/soco/projects/1998-99/game-theory/flood.html" target="_blank" rel="noopener">de aantekeningen van 1950</a></footer></blockquote>
+        <p>Ze spelen dus niet tegen een rekenaar. Ze spelen tegen iemand, en daar worden ze boos op.</p></div></div>
+    <div class="praat onder">
     <h3>Laat de gewoontes tegen elkaar strijden</h3>
     <p>Rond 1980 vroeg <a href="https://plato.stanford.edu/entries/prisoner-dilemma/" target="_blank" rel="noopener">Robert Axelrod</a> onderzoekers om een computerprogramma dat dit spel zo goed mogelijk speelt. Veertien deden er mee, en daarna in een tweede ronde drieënzestig. Beide keren won een van de eenvoudigste: begin aardig, doe daarna wat de ander de vorige keer deed. In het Engels heet dat tit for tat, hier lik op stuk.</p>
     <p>Hieronder begint elke gewoonte met een vijfde van de bevolking. Wie veel punten haalt, krijgt meer navolgers. Draai aan de twee dingen die ertoe doen: hoe vaak je elkaar ziet, en hoe vaak er iets misgaat.</p>
@@ -120,7 +124,22 @@
     <p id="echt-tekst" class="uitkomst" aria-live="polite">Schuif naar jouw gok. Daarna zie je ook wat studenten deden, en wat vrouwen deden die echt in de gevangenis zaten.</p>
   </figure>
 
-  <div class="diepen">
+  <div class="scene alleen breed"><div><h3>De man die zei dat hij ging stelen</h3><p>Nick en Ibrahim zitten in Golden Balls tegenover elkaar. In de pot zit 13.600 pond. Delen ze allebei, dan krijgt ieder de helft. Steelt er één, dan krijgt die alles. Stelen ze allebei, dan krijgt niemand iets. Ze mogen eerst praten, en iedereen belooft dan te delen. Nick niet.</p>
+        <blockquote><p>Ibrahim, eerlijk, ik ga honderd procent stelen.</p><footer>“Ibrahim, honestly 100 percent am gonna steal.” Nick, <a href="https://radiolab.org/podcast/golden-rule/transcript" target="_blank" rel="noopener">Radiolab</a></footer></blockquote>
+        <p>Hij belooft wel iets: na de uitzending geeft hij Ibrahim de helft. Ibrahim wordt woedend en scheldt hem uit. Wat moet hij nu doen?</p></div></div>
+  <figure class="proef breed">
+    <p class="kijkwijzer">Jij bent Ibrahim. De blauwe balk is wat delen je gemiddeld oplevert, de rode wat stelen oplevert. Bekijk eerst een gewoon spel en dan wat er verandert door de zin van Nick.</p>
+    <div class="knoppen"><button type="button" data-nick="gewoon" aria-pressed="true">Een gewoon spel</button><button type="button" data-nick="nick" aria-pressed="false">Na de zin van Nick</button></div>
+    <svg id="p-nick" role="img" aria-labelledby="nick-tekst"></svg>
+    <label for="nick-kans"><span id="nick-vraag"></span> <output id="o-nick-kans" for="nick-kans"></output></label><input type="range" id="nick-kans" min="0" max="100" step="10" value="50">
+    <p id="nick-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="praat breed">
+    <p>Ibrahim deelt. En dan blijkt dat Nick ook deelt. Ze gaan elk met 6.800 pond naar huis.</p>
+    <p>Later vroeg een radiomaker aan Ibrahim of hij zonder die zin ook had gedeeld. ‘Nee, helemaal niet’, zei hij. ‘Ik ging altijd stelen.’ Zijn mooie verhaal over zijn vader en een man die zijn woord houdt, had hij verzonnen. Nick veranderde dus niet de man. Hij veranderde het spel.</p>
+  </div>
+
+    <div class="diepen">
     <details class="diep"><summary>Hoe groot moet de kans op een volgende keer zijn?</summary><div class="diep-in">
       <p>Noem de vier uitkomsten T (jij verraadt alleen, 5), R (samen, 3), P (allebei verraad, 1) en S (jij wordt verraden, 0). Een prisoner’s dilemma vraagt T &gt; R &gt; P &gt; S. Tegen iemand die na één verraad nooit meer samenwerkt, loont trouw blijven zodra de kans <i>δ</i> op een volgende ronde groot genoeg is:</p>
       <div class="formule"><math display="block"><mrow><mi>δ</mi><mo>≥</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mi>R</mi></mrow><mrow><mi>T</mi><mo>−</mo><mi>P</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>3</mn></mrow><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0,5</mn></mrow></math><p>Boven de teller staat wat verraad nu extra oplevert, eronder wat er in totaal op het spel staat.</p></div>
@@ -353,7 +372,19 @@
   </div>
 </div></section>
 
-<section id="lezen"><div class="kolom">
+<section id="verwant"><div class="kolom">
+  <div class="praat breed"><h2>Hier raakt dit aan iets anders</h2></div>
+  <ul class="verwanten breed">
+    <li><a href="../gedragseconomie/"><img src="../foto/gedragseconomie.jpg" alt="" loading="lazy"><b>Gedragseconomie</b><span>Speel zelf mee met de gezamenlijke pot, en kijk wat een boete doet.</span></a></li>
+    <li><a href="../gamification/"><img src="../foto/gamification.jpg" alt="" loading="lazy"><b>Gamification</b><span>Vis een meer leeg met drie anderen, en verander dan één regel.</span></a></li>
+    <li><a href="../oorlog/"><img src="../foto/oorlog.jpg" alt="" loading="lazy"><b>Oorlog</b><span>Waarom vechten landen, als een akkoord voor allebei goedkoper is?</span></a></li>
+    <li><a href="../martin-luther-king/"><img src="../foto/martin-luther-king.jpg" alt="" loading="lazy"><b>Martin Luther King</b><span>Hoe duizenden mensen samen uit de bus bleven, een jaar lang.</span></a></li>
+    <li><a href="../klimaat/"><img src="../foto/klimaat.jpg" alt="" loading="lazy"><b>Klimaat</b><span>Wat doet de CO₂ die we met z’n allen in de lucht brengen?</span></a></li>
+    <li><a href="../bosnetwerk/"><img src="../foto/bosnetwerk.jpg" alt="" loading="lazy"><b>Het netwerk onder het bos</b><span>Delen bomen met elkaar, of willen we dat graag?</span></a></li>
+  </ul>
+</div></section>
+
+    <section id="lezen"><div class="kolom">
   <div class="praat breed">
     <h2>Verder lezen en bronnen</h2>
     <p>Cijfers gecontroleerd in december 2026. De tariefbodem, de kernwapens en het beleid van AI-bedrijven veranderen het snelst. Verwant op deze site: <a href="../martin-luther-king/#bus">de busboycot van Montgomery</a>, <a href="../gedragseconomie/">gedragseconomie</a>, <a href="../evolutie/">evolutie</a>, <a href="../filosofie/">AI en filosofie</a>, <a href="../bosnetwerk/">het netwerk onder het bos</a> en <a href="../bestuur/">het bestuur van Nederland</a>.</p>
@@ -376,7 +407,8 @@
 <script src="lijnen.js?v=1"></script>
 <script src="duel.js?v=1"></script>
 <script src="vallen.js?v=1"></script>
-<script src="verdieping.js?v=1"></script>
+<script src="nick.js?v=1"></script>
+    <script src="verdieping.js?v=1"></script>
 <script src="../stijl/telefoon.js?v=1"></script>
 </body>
 </html>
