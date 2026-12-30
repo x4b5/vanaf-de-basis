@@ -1,0 +1,27 @@
+/* Vijf momenten uit de Ilias waarop iemand die sterk staat zou kunnen stoppen. Bron: Homerus, boek 1 en 9, 7 en 8, 16, 18 en 22, 24. */
+(function () {
+  'use strict';
+  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, lijn, pad, rond, vak, zet, $ } = T;
+  const S = [
+    { op: 'Agamemnon', neer: 'Achilles', v: 'Agamemnon is de hoogste koning. Hij kan Achilles, zijn beste vechter, voor het hele leger vernederen en hem Briseïs afnemen, de vrouw die Achilles zelf als buit had gekregen. Wat doet hij?', door: 1, na: 'Hij neemt haar af. Achilles legt zijn wapens neer, en binnen een paar dagen worden de Grieken naar hun schepen gedreven. Dan staat Agamemnon huilend voor zijn mannen en biedt alles aan om hem terug te krijgen. Briseïs is niets gevraagd.' },
+    { op: 'Grieken', neer: 'Trojanen', v: 'De Grieken zijn aan de winnende hand. De Trojanen bieden een schat aan om de oorlog te beëindigen. Helena zelf zit niet in het aanbod. Wat doen de Grieken?', door: 1, na: 'Ze weigeren. Zelfs een dwaas ziet volgens Diomedes dat Troje valt, dus waarom genoegen nemen met minder? De volgende dag vluchten ze achter hun eigen wal.' },
+    { op: 'Patroklos', neer: 'Trojanen', v: 'Patroklos heeft de Trojanen in het harnas van Achilles bij de schepen weggejaagd. Achilles had gezegd: kom dan terug. De muren van Troje lijken nu binnen bereik. Wat doet hij?', door: 1, na: 'Hij stormt door tot onder de muur. Daar verliest hij zijn harnas, raakt gewond en wordt door Hektor gedood.' },
+    { op: 'Hektor', neer: 'Grieken', v: 'Hektor heeft de Grieken bij hun schepen klem. Een raadgever zegt: ga vannacht terug de stad in, want morgen komt Achilles. Wat doet Hektor?', door: 1, na: 'Hij noemt de raadgever een dwaas en blijft. De volgende dag wordt zijn leger uiteengeslagen, en hij wordt zelf voor de ogen van zijn ouders gedood. Zijn vrouw heeft thuis het bad al warm laten maken.' },
+    { op: 'Achilles', neer: 'Priamus', v: 'Achilles sleept het lichaam van Hektor dag na dag achter zijn wagen. Dan staat er ’s nachts een oude man in zijn tent. Het is Priamus, de vader. Hij kust de handen die zijn zoon hebben gedood. Wat doet Achilles?', door: 0, na: 'Hij denkt aan zijn eigen vader, en beiden huilen. Dan geeft hij het lichaam terug. De oorlog gaat na elf dagen gewoon verder. Toch zijn dit voor Weil de momenten waar het gedicht om draait: even is niemand een ding.' }];
+  let n = 0, klaar = false, raak = 0;
+  const teken = zet('iliasplaat', b => {
+    const h = b < 560 ? 230 : 270, s = S[n], m = b / 2, a = Math.min(b * 0.33, 270), gelijk = klaar && !s.door, t = gelijk ? 0 : (klaar ? -1 : 1) * 46, y = 150, breed = Math.min(130, b * 0.31);
+    let u = gelijk ? pad(`M${m - 12} 0H${m + 12}L${m + a} ${h}H${m - a}Z`, LICHT, 'none', 0) : '';
+    u += pad(`M${m} ${y}L${m + 34} ${h - 16}H${m - 34}Z`, BLEEK, INKT) + lijn(m - a, y - t, m + a, y + t, INKT, 8);
+    const blok = (x, yy, naam, sterk) => vak(x - breed / 2, yy - 54, breed, 50, sterk ? LOOD : WIT, 3, INKT, 2.5) + tekst(x, yy - 23, naam, { anker: 'middle', vet: 1, wit: sterk });
+    u += blok(m - a, y - t, s.op, gelijk ? false : !klaar) + blok(m + a, y + t, s.neer, gelijk ? false : klaar);
+    return { h, s: u + tekst(16, 26, `${n + 1} van 5`, { vet: 1 }) };
+  });
+  function toon() { klaar = false; $('ilias-vraag').textContent = S[n].v; $('ilias-kies').hidden = false; $('ilias-door').hidden = true; teken(); }
+  $('ilias-kies').addEventListener('click', e => {
+    const k = e.target.closest('button'); if (!k) return; const goed = +k.dataset.a === S[n].door; if (goed) raak++; klaar = true;
+    $('ilias-vraag').textContent = (goed ? 'Dat had je goed gezien. ' : 'Je had het anders verwacht. ') + S[n].na; $('ilias-kies').hidden = true; $('ilias-door').hidden = false; $('ilias-door').textContent = n < 4 ? 'Volgend moment' : 'Terug naar het begin'; teken();
+    if (n === 4) $('ilias-vraag').textContent += ` Je voorspelde ${raak} van de 5.`; $('ilias-door').focus({ preventScroll: true });
+  });
+  $('ilias-door').addEventListener('click', () => { n = (n + 1) % 5; if (!n) raak = 0; toon(); }); toon();
+})();

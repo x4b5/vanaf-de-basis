@@ -1,0 +1,41 @@
+/* De octopus: oranje is octopus, blauw is zenuw, turkoois is bloed, geel is wat gekozen is.
+   De vier themakleuren horen eigenlijk in ../stijl/helder.css; staan ze daar, dan kan deze regel weg. */
+[data-onderwerp=octopus] { --kleur: #2bc9b4; --ti: #34102b; --fel: #ffd23f; --al: #a82a1c; --titel: "Sour Gummy", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; } h2 { font-size: clamp(1.8rem, 3.3vw, 2.625rem); line-height: 1.1; } h3 { font-size: 1.4375rem; }
+button { border: 2px solid var(--inkt); border-radius: 22px; } button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); } button:disabled { opacity: .45; cursor: default; } button[aria-pressed=true]:disabled { opacity: 1; }
+.hoofd { background: var(--fel); color: var(--ti); border-color: var(--ti); } .hoofd:hover { background: #ffe07a; }
+.plaat svg, .plaat canvas { border-radius: 18px; } .plaat canvas { display: block; width: 100%; } .plaat svg { background: #fff; } .foto img { border-radius: 18px; } svg .vet { font-weight: 600; }
+.uitkomst { font-size: 1.125rem; line-height: 1.5; min-height: 4.6em; } output { font: 600 1.125rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+.keuzerij { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* de schuif is een arm: dik bij de wortel, dun bij de punt, met zuignappen */
+input[type=range] { background: radial-gradient(circle at 50% 50%, #ffe3d3 0 3px, transparent 3.5px) 0 50% / 18px 12px repeat-x, linear-gradient(to bottom right, transparent 49%, #f0764a 50%) 0 0 / 0 0 no-repeat, linear-gradient(#f0764a, #f0764a) center / 100% 12px no-repeat; border-radius: 6px; }
+input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; border: 3px solid #34102b; background: #ffd23f; box-shadow: 0 0 0 3px var(--papier); } input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 3px solid #34102b; background: #ffd23f; box-shadow: 0 0 0 3px var(--papier); }
+
+/* kop met de camouflageproef */
+.kop { padding-bottom: 40px; } .opening { margin: 28px 0 24px; } .kop h1 { font-size: clamp(2.6rem, 6.6vw, 5rem); line-height: .98; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 16px; font-size: .9375rem; line-height: 1.45; } .leeswijzer p { flex: 1 1 15em; } .leeswijzer button, .camo button { background: var(--papier); } .leeswijzer button[aria-pressed=true], .camo button[aria-pressed=true], .camo .hoofd { background: var(--fel); color: var(--ti); }
+.camo { display: grid; gap: 16px; } .camo .plaat { margin: 0; } #camo { border-radius: 18px; } .camo-rij { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: space-between; }
+.camo-onder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px 48px; align-items: start; } .schuiven { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 28px; } .camo .schuiven input { background-color: transparent; }
+.uitslag { min-height: 9.4em; } .uitslag h2 { font-size: 1.625rem; margin-bottom: 4px; } #c-meter { height: 18px; margin: 6px 0 12px; border-radius: 9px; background: linear-gradient(90deg, var(--inkt) var(--v, 0%), var(--papier) var(--v, 0%)); }
+.camo .bij { color: var(--inkt); max-width: 60rem; }
+
+main > section { display: block; margin-top: 92px; padding: 0; border: 0; scroll-margin-top: 24px; } main > section > * { max-width: 46rem; margin-top: 14px; } main > section > .vol { max-width: none; }
+.twee { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 48px; align-items: start; margin-top: 24px !important; } .twee.om { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .twee.midden { align-items: center; } .stapel { display: grid; gap: 16px; align-content: start; } .stapel > * { margin: 0; } .plaat { margin: 0; }
+main > section > h3 { margin-top: 52px; } main > section > h2 + *, main > section > h3 + * { margin-top: 12px; } main > section > .plaat { margin-top: 16px; } .cijferlijst { margin-top: 12px; } .cijferlijst b { flex: none; } .cijferlijst button { border: 0; border-radius: 0; } .cijferlijst [aria-pressed=true] { background: none; color: inherit; } .plaattekst { min-height: 6.2em; }
+.vraag { font: 700 1.375rem/1.25 var(--titel); }
+#t-balk { display: grid; gap: 8px; } #t-balk div { display: grid; grid-template-columns: 8.6em 1fr; gap: 12px; align-items: center; } #t-balk i { height: 16px; border-radius: 8px; background: linear-gradient(90deg, var(--c) var(--v), var(--papier-diep) var(--v)); }
+.telling { display: flex; align-items: baseline; gap: 12px; font: 800 1.75rem/1 var(--titel); } .telling b { font-size: 5rem; }
+.verhaal { padding: 28px clamp(18px, 4vw, 44px) 32px; border-radius: 18px; background: var(--papier-diep); display: grid; gap: 16px; margin-top: 24px !important; } .verhaal > * { margin: 0; max-width: 46rem; } #q-zin { font: 800 clamp(1.6rem, 3.2vw, 2.5rem)/1.12 var(--titel); min-height: 2.3em; display: flex; align-items: end; text-wrap: balance; } #q-tekst { min-height: 7.6em; font-size: 1.125rem; } .verhaal .keuzerij button { background: var(--papier); } .verhaal .keuzerij button[aria-pressed=true] { background: var(--fel); } .verhaal-voet { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; min-height: 48px; }
+
+/* de verdieping: dicht tot je haar opent */
+details.diep { border: 0; padding: 0; margin-top: 20px !important; max-width: none !important; border-radius: 18px; background: color-mix(in srgb, var(--kleur) 20%, var(--papier)); } details.diep + details.diep { margin-top: 10px !important; }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 600 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 22px 54px; } .diep-in > * + * { margin-top: 14px; } .diep-in > p { max-width: 46rem; } details p { margin-top: 0; }
+.formule { max-width: 46rem; padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); overflow-x: auto; } .formule p { font-size: .9375rem; line-height: 1.5; } math { font-family: "STIX Two Math", "Cambria Math", math; } .formule math { display: block math; font-size: 1.22rem; margin: 2px 0 12px; }
+footer { border-top: 0; } footer h2 { font-size: 1.625rem; } footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; } footer p, footer li { max-width: 60rem; } footer a, .diep a { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) { .twee, .twee.om, .camo-onder { grid-template-columns: minmax(0, 1fr); } main > section { margin-top: 68px; } .schuiven { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .plaat svg, .plaat canvas, #camo { border-radius: 0; } .kop .plaat { margin-inline: calc(var(--rand) * -1); } .diep-in { padding-left: 16px; } .formule { padding: 12px; } .formule math { font-size: 1.05rem; } .cijferlijst { grid-template-columns: 1fr 1fr; gap: 0 6px; } .cijferlijst button { font-size: .9375rem; gap: 7px; } .uitslag { min-height: 11em; } }
