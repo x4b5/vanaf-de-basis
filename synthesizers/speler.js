@@ -13,7 +13,7 @@
     return klaar = klaar || (async () => {
       const ctx = S.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); ctx.resume();
       if (!ctx.audioWorklet) throw new Error('geen AudioWorklet');
-      await ctx.audioWorklet.addModule('motor.js?v=1'); const node = new AudioWorkletNode(ctx, 'synth', { numberOfInputs: 0, outputChannelCount: [2] }), uit = ctx.createGain(); uit.gain.value = 0.75;
+      await ctx.audioWorklet.addModule('motor.js?v=2'); const node = new AudioWorkletNode(ctx, 'synth', { numberOfInputs: 0, outputChannelCount: [2] }), uit = ctx.createGain(); uit.gain.value = 0.75;
       S.kijk = ctx.createAnalyser(); S.kijk.fftSize = 4096; node.connect(uit); uit.connect(S.kijk); uit.connect(ctx.destination); node.port.onmessage = ({ data }) => { S.stap = data; S.opStap.forEach(f => f(data)); }; S.node = node; stuur('zet', S.patch);
     })().catch(e => { klaar = null; $('klank-naam').textContent = 'Deze browser kan het geluid niet maken.'; throw e; });
   };
@@ -62,7 +62,7 @@
   bord.addEventListener('pointerdown', e => { const n = onder(e); if (n === null) return; e.preventDefault(); bord.setPointerCapture(e.pointerId); druk('p' + e.pointerId, n); });
   bord.addEventListener('pointermove', e => { if (vast.has('p' + e.pointerId)) { const n = onder(e); if (n !== null) druk('p' + e.pointerId, n); } });
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(s => bord.addEventListener(s, e => laat('p' + e.pointerId)));
-  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const k = e.key.toLowerCase(), i = LETTER.indexOf(k); if (i >= 0) druk('t' + k, noot(i)); else if (k === 'z' || k === 'x') octaaf(k === 'x' ? 1 : -1); else if (k === 'escape') S.stop(); });
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.type === 'search') return; const k = e.key.toLowerCase(), i = LETTER.indexOf(k); if (i >= 0) druk('t' + k, noot(i)); else if (k === 'z' || k === 'x') octaaf(k === 'x' ? 1 : -1); else if (k === 'escape') S.stop(); });
   addEventListener('keyup', e => laat('t' + e.key.toLowerCase()));
   function octaaf(d) { los(); oct = Math.max(1, Math.min(6, oct + d)); $('octaaf').textContent = 'C' + (oct); }
   $('lager').addEventListener('click', () => octaaf(-1)); $('hoger').addEventListener('click', () => octaaf(1)); octaaf(0);
