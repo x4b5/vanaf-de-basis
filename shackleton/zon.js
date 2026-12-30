@@ -18,7 +18,7 @@
     if (!loopt) { start(); $('zon-tekst').textContent = 'Druk op het moment dat de onderkant van de zon precies op de horizon staat.'; return; }
     const o = off(t); loopt = false; stil = o; teken(); schoten.push(o); $('zon-knop').textContent = 'Nog een meting';
     const gem = schoten.reduce((a, c) => a + c, 0) / schoten.length, gr = v => { const a = JUIST + v / 60, d = Math.floor(a + 1e-9), mi = Math.round((a - d) * 60); return mi === 60 ? `${d + 1}° 0′` : `${d}° ${mi}′`; }, fout = v => `${nl(Math.abs(v))} zeemijl, ${nl(Math.abs(v) * 1.852)} kilometer`;
-    $('zon-tekst').innerHTML = `Jouw breedte: <b>${gr(o)} zuid</b>. Je zit er ${fout(o)} naast.` + (schoten.length > 1 ? ` Het gemiddelde van ${schoten.length} metingen zit er ${fout(gem)} naast.` : zee === 'boot' ? ' Meet nog een paar keer, dan zie je wat middelen doet.' : '');
+    $('zon-tekst').innerHTML = `Jouw breedte: <b>${gr(o)} zuid</b>. Worsley vond 58° 38′ zuid. Je zit er ${fout(o)} naast.` + (schoten.length > 1 ? ` Het gemiddelde van ${schoten.length} metingen zit er ${fout(gem)} naast.` : zee === 'boot' ? ' Meet nog een paar keer, dan zie je wat middelen doet.' : '');
   });
   rij('zon-kies', [['kalm', 'Op het dek van een schip'], ['boot', 'In de open boot']], n => { zee = n; schoten = []; $('zon-tekst').textContent = n === 'boot' ? 'Worsley klemt zich met één arm aan de mast. Anderen houden hem vast. Druk op de knop als de zon de horizon raakt.' : 'Een groot schip ligt rustig. Druk op de knop als de zon de horizon raakt.'; start(); }, 'kalm');
 })();

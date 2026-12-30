@@ -3,7 +3,7 @@
   'use strict';
   const { ORANJE, PAARS, INKT, LAND, IJS, ROOD, pool, kust, route, naam, bol, raam, rond, zet, rij } = T;
   const TXT = {
-    plan: 'Shackleton landt bij de Weddellzee en loopt met vijf man en honden dwars over de Zuidpool. Dat is ongeveer 2.900 kilometer. Zoveel eten kan niemand trekken. Een tweede ploeg vaart daarom naar de andere kant en legt voedsel klaar voor het laatste stuk.',
+    plan: 'Shackleton landt bij de Weddellzee en loopt met vijf man en honden dwars over de Zuidpool. Dat is ongeveer 2.900 kilometer. Voor zo’n afstand kan niemand genoeg eten meetrekken. Een tweede ploeg vaart daarom naar de andere kant en legt voedsel klaar voor het laatste stuk.',
     echt: 'Het oranje schip bereikte de kust nooit. De paarse ploeg wist dat niet, want er was geen verbinding. Zij legden al het voedsel neer, voor iemand die niet kwam.'
   };
   let k = 'plan';
@@ -12,7 +12,7 @@
     let s = kust(GEO.plaat, p, '#dcebee', '#9dbcc2', 1) + kust(GEO.ant, p, IJS, '#7ea3a8', 1.4) + kust(GEO.zuid, p);
     const zg = [-36.6, -54.3], heen = [zg, [-24, -57], [-19, -62], [-18, -68], [-24, -73], [-31, -76]];
     s += route(heen, p, ORANJE, 4) + route([[172, -58], [172, -65], [175, -72], evans], p, PAARS, 4);
-    if (k === 'plan') s += route([[-31, -76], vahsel], p, ORANJE, 4) + route([vahsel, [-30, -84], [-20, -89.6]], p, ORANJE, 5, '3 9') + route([[165, -89.6], [169, -86.5], hope], p, ORANJE, 5, '3 9') + route([hope, [171, -80], evans], p, PAARS, 5, '3 9');
+    if (k === 'plan') s += route([[-31, -76], vahsel], p, ORANJE, 4, '3 9') + route([vahsel, [-30, -84], [-20, -89.6]], p, ORANJE, 5, '3 9') + route([[165, -89.6], [169, -86.5], hope], p, ORANJE, 5, '3 9') + route([hope, [171, -80], evans], p, PAARS, 5, '3 9');
     else s += route([[-31, -76.5], [-36, -76.6], [-49, -74], [-51.5, -69], [-54, -62]], p, ORANJE, 5, '3 9') + route([hope, [171, -80], evans], p, PAARS, 5) + bol(...p(-51.5, -69), ROOD, 9);
     const [px, py] = p(0, -90); s += rond(px, py, 5, INKT, '#fff', 2) + naam(px + 10, py + 5, 'Zuidpool');
     const a = p(...vahsel), c = p(...evans), d = p(...hope); s += bol(...c, PAARS) + bol(...d, PAARS, 6) + (k === 'plan' ? bol(...a) : '');

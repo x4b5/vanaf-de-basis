@@ -9,9 +9,9 @@
   /* straal van de horizon in meter, voor een massa in zonnen */
   const straal = zonnen => 2 * G * zonnen * ZON / C ** 2;
   const GATEN = {
-    klein: { naam: 'Gaia BH1', kort: 'Gaia BH1', zonnen: 9.62, soort: 'een zwart gat van bijna tien zonnen, op 1560 lichtjaar' },
-    midden: { naam: 'Sagittarius A*', kort: 'Sgr A*', zonnen: 4.297e6, soort: 'het zwarte gat in het midden van ons Melkwegstelsel: 4,3 miljoen zonnen' },
-    groot: { naam: 'M87*', kort: 'M87*', zonnen: 6.5e9, soort: 'een van de zwaarste zwarte gaten in de buurt: 6,5 miljard zonnen, op 55 miljoen lichtjaar' }
+    klein: { naam: 'Gaia BH1', kort: 'Gaia BH1', zonnen: 9.62, soort: 'een zwart gat op 1560 lichtjaar. Het weegt bijna tien keer zoveel als onze zon' },
+    midden: { naam: 'Sagittarius A*', kort: 'Sgr A*', zonnen: 4.297e6, soort: 'het zwarte gat in het midden van ons Melkwegstelsel. Het weegt 4,3 miljoen keer zoveel als onze zon' },
+    groot: { naam: 'M87*', kort: 'M87*', zonnen: 6.5e9, soort: 'een zwart gat in een ander sterrenstelsel, op 55 miljoen lichtjaar. Het weegt 6,5 miljard keer zoveel als onze zon' }
   };
   Object.values(GATEN).forEach(g => { g.rs = straal(g.zonnen); });
   let gekozen = 'midden'; const luister = [];

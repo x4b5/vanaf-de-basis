@@ -9,7 +9,7 @@
   function teken() { const el = $('p-klok'), b = doek(el, 250), R = Math.min(88, b / 4 - 18), x1 = b < 520 ? b / 4 : b / 2 - 150, x2 = b - x1; el.innerHTML = plaat(x1, 104, R, ROZE, t1, 'bij het gat') + plaat(x2, 104, R, BLAUW, t2, 'ver weg'); }
   function zet() {
     const d = boven(), g = nu(); f = Math.sqrt(d / (1 + d)); if (rustig) { t2 = 2.6; t1 = 2.6 * f; } $('o-klok-r').textContent = lengte(d * g.rs);
-    const j = 1 / f; $('klok-tekst').textContent = `Hang je hier een uur stil boven de horizon van ${g.naam}, dan gaat er ver weg ${duur(3600 / f, 3)} voorbij. ${j < 1.2 ? 'Het verschil is er, maar je merkt het nauwelijks.' : j < 5 ? 'Je merkt aan je eigen klok niets bijzonders. Pas bij thuiskomst zie je het verschil.' : j < 8800 ? 'Wie je van ver bekijkt, ziet je bijna stilstaan.' : 'Wie je lief is, wordt thuis oud terwijl jij een uur wacht.'}`; teken();
+    const j = 1 / f; $('klok-tekst').textContent = `Hang je hier een uur stil boven de horizon van ${g.naam}, dan gaat er ver weg ${duur(3600 / f, 3)} voorbij. ${j < 1.2 ? 'Het verschil is er, maar je merkt het nauwelijks.' : j < 5 ? 'Je merkt aan je eigen klok niets bijzonders. Pas bij thuiskomst zie je het verschil.' : j < 440000 ? 'Wie van ver naar je kijkt, ziet je zoveel keer trager bewegen.' : 'Iedereen die je thuis kende, wordt oud terwijl jij een uur wacht.'}`; teken();
   }
   $('klok-r').addEventListener('input', zet); bij(zet); window.Gat.opnieuw(teken);
   if (!rustig) loop($('p-klok'), dt => { t1 += dt * f * 1.6; t2 += dt * 1.6; teken(); });

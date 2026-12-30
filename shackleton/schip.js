@@ -23,6 +23,6 @@
     return { h, s: vak(0, 0, b, h, '#e4f0f2') + s };
   });
   function bij() { teken(); const p = druk.v / 100, [n, s] = S[k], e = $('schip-tekst'); if (!e) return;
-    e.textContent = p >= s ? `Bij deze druk breken de balken van de ${n}. ${k === 'endurance' ? 'Boven de machinekamer lag er maar één, over een ruimte van ruim acht meter lang.' : 'Dat gebeurt pas bij ' + nl(s, 1) + ' keer de druk die de Endurance aankon.'}` : p === 0 ? 'Het ijs ligt los om het schip. Schuif de druk omhoog.' : `De ${n} houdt het. ${p / s > 0.75 ? 'De balken buigen wel al door.' : ''}`; }
+    e.textContent = p >= s ? `Bij deze druk breken de balken van de ${n}. ${k === 'endurance' ? 'De zwakste plek was de machinekamer. Omdat de machine daar ruimte nodig had, steunde er maar één dekbalk de wanden, over een lengte van ruim acht meter.' : 'Dat gebeurt pas bij ' + nl(s, 1) + ' keer de druk die de Endurance aankon.'}` : p === 0 ? 'Het ijs ligt los om het schip. Schuif de druk omhoog.' : `De ${n} houdt het. ${p / s > 0.75 ? 'De balken buigen wel al door.' : ''}`; }
   rij('schip-kies', Object.keys(S).map(i => [i, S[i][0]]), n => { k = n; bij(); }, 'endurance'); bij();
 })();

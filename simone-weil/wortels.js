@@ -22,7 +22,7 @@
   });
   function zeg() {
     const n = vast.size, over = [...vast].filter(i => !G[g][1].includes(i)).length;
-    $('wortel-tekst').textContent = !n ? 'Je hebt nu geen enkele wortel. Weil noemde dat de gevaarlijkste ziekte van een samenleving.' : g === 'niets' ? `Je staat vast met ${n} ${n === 1 ? 'wortel' : 'wortels'}. Kies hieronder wat er gebeurt.` : `${G[g][2]} Van jouw ${n} ${n === 1 ? 'wortel' : 'wortels'} ${over === 1 ? 'blijft er 1' : `blijven er ${over || 'geen'}`} over.`;
+    $('wortel-tekst').textContent = !n ? 'Je hebt nu geen enkele wortel. Weil noemde dat de gevaarlijkste ziekte van een samenleving.' : g === 'niets' ? `Je staat vast met ${n} ${n === 1 ? 'wortel' : 'wortels'}. Kies met de knoppen wat er gebeurt.` : `${G[g][2]} Van jouw ${n} ${n === 1 ? 'wortel' : 'wortels'} ${over === 1 ? 'blijft er 1' : `blijven er ${over || 'geen'}`} over.`;
   }
   klik('wortelplaat', 'w', v => { vast.has(+v) ? vast.delete(+v) : vast.add(+v); teken(); zeg(); });
   T.rij('wortel-kies', Object.keys(G).map(k => [k, G[k][0]]), k => { g = k; teken(); zeg(); }, 'niets'); zeg();

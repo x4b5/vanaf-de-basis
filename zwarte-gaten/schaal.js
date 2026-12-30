@@ -29,7 +29,7 @@
   const VERTEL = {
     klein: 'Gaia BH1 weegt bijna tien zonnen en past om Utrecht en omstreken heen. Amsterdam valt er net buiten. De ster die eromheen draait, staat iets verder weg dan de aarde van de zon.',
     midden: 'Sagittarius A* is achttien keer zo breed als de zon en weegt er 4,3 miljoen. Zet je het op de plek van de zon, dan blijft zelfs Mercurius er ruim buiten.',
-    groot: 'In M87* past het zonnestelsel met alle planeten. Voyager 1 vertrok in 1977 en vliegt 17 kilometer per seconde. Was hij in het midden gestart, dan had hij de horizon pas rond 2014 gepasseerd.'
+    groot: 'In M87* past het zonnestelsel met alle planeten. Ruimtesonde Voyager 1 vertrok in 1977 en vliegt 17 kilometer per seconde. Over een afstand zo lang als van het midden tot de horizon deed hij tot ongeveer 2014.'
   };
   function teken() {
     const el = $('p-schaal'), h = innerWidth < 700 ? 340 : 430, b = doek(el, h), k = Object.keys(GATEN).find(n => GATEN[n] === nu());
