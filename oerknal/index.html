@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="oerknal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De oerknal vanaf de basis</title>
+<meta name="description" content="Van het eerste moment tot nu. Reis door 13,8 miljard jaar, kook het eerste helium, laat de mist optrekken en bak het heelal na tot het klopt met de metingen. De hoofdlijn is zonder voorkennis te volgen, de natuurkunde klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="oerknal.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>De oerknal</h1>
+    <div class="intro">
+      <p class="lede">Het heelal was ooit overal heet, dicht en bijna volmaakt gelijkmatig. Sindsdien rekt de ruimte uit en koelt alles af. Uit dat afkoelen ontstonden atomen, sterren en jij. Deze pagina volgt het hele verhaal en laat bij elke stap zien hoe we het weten.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De natuurkunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="machine" id="tijdmachine">
+  <canvas id="machine" role="img" aria-label="Een stuk heelal op het gekozen moment, met korrels voor licht, elektronen, protonen en neutronen."></canvas>
+  <div class="kolom">
+    <label for="tijd"><span>Tijd sinds het begin</span> <output id="o-tijd" for="tijd"></output></label>
+    <input type="range" id="tijd" min="0" max="1000" step="1" value="0">
+    <div id="m-haltes" class="knoppen" role="group" aria-label="Spring naar een moment"></div>
+    <div class="stand">
+      <dl class="meters"><div><dt>Temperatuur</dt><dd id="m-warm"></dd></div><div><dt>Zo groot was toen alles wat wij nu kunnen zien</dt><dd id="m-maat"></dd></div></dl>
+      <p id="m-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="legenda"><span><i style="background:#e0245e"></i>proton</span><span><i style="background:#2b5fd9"></i>neutron</span><span><i style="background:#0b8f6a"></i>elektron</span><span><i style="background:#ff9a00"></i>licht</span><span>kleine rode en blauwe stippen in de soep: quarks</span><span>Op de schuif is elke stap een vast aantal keer zo laat als de vorige.</span></p>
+  </div>
+</section>
+<div class="kolom stukken">
+<section class="los" id="weg">
+  <div class="praat">
+    <h2>Speel de film terug</h2>
+    <p>Niemand was erbij. Toch is te reconstrueren hoe het ging, en dat begint met een eenvoudige meting. Bijna alle sterrenstelsels bewegen van ons af, en de verre gaan sneller dan de nabije.</p>
+    <p>Draai je die beweging om, dan zit alles steeds dichter op elkaar. Uit het tempo volgt hoe lang dat geleden is. Edwin Hubble publiceerde in 1929 deze 24 sterrenstelsels. Leg er zelf een lijn door.</p>
+    <figure class="foto smal"><img src="foto/leavitt.jpg" width="500" height="664" alt="Portret van een vrouw met opgestoken haar en een witte blouse." loading="lazy"><figcaption>Henrietta Leavitt vond in 1908 en 1912 de sterren waarmee Hubble afstanden kon meten: hoe langzamer ze knipperen, hoe meer licht ze geven. Beeld: maker onbekend, <a href="https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <svg id="p-hub" role="img" aria-label="Grafiek met 24 sterrenstelsels: hoe verder weg, hoe sneller ze van ons af bewegen."></svg>
+    <label for="hub">Helling van je lijn <output id="o-hub" for="hub"></output></label>
+    <input type="range" id="hub" min="50" max="800" step="10" value="200">
+    <div class="knoppen"><button type="button" id="hub-hem">Best passende lijn</button><button type="button" id="hub-nu">Helling van nu</button></div>
+    <p class="groot-getal"><span>Alles op elkaar, bij gelijk tempo:</span> <b id="hub-jaar"></b> geleden</p>
+    <p id="hub-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Waarom Hubble er een factor zeven naast zat</summary><div class="diep-in">
+    <p>Zijn snelheden klopten, zijn afstanden niet. Het stelsel M87 zette hij op 6,5 miljoen lichtjaar, tegenwoordig is dat ongeveer 54 miljoen. In 1952 maakte Walter Baade bekend dat er twee soorten knipperende sterren zijn, die elk een andere lichtkracht hebben. Alle afstanden verdubbelden in één keer. Daarna bleken sommige van Hubbles helderste sterren gloeiende gaswolken te zijn.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>v</mi><mo>&#x0003D;</mo><msub><mi>H</mi><mn>0</mn></msub><mspace width="0.167em" /><mi>d</mi></mrow></math><p>De wet van Hubble en Lemaître. v is de snelheid waarmee een stelsel zich verwijdert, d de afstand en H<sub>0</sub> de hubbleconstante, het tempo van nu.</p></div>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>t</mi><mi>H</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>978</mn></mrow><mrow><msub><mi>H</mi><mn>0</mn></msub><mspace width="0.278em" /><mo stretchy="false">[</mo><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi><mo>&#x0002F;</mo><mi mathvariant="normal">s</mi><mo>&#x0002F;</mo><mi mathvariant="normal">M</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">c</mi></mrow><mo stretchy="false">]</mo></mrow></mfrac><mspace width="0.278em" /><mtext>miljard&#x000A0;jaar</mtext></mrow></math><p>De hubbletijd: hoe lang geleden alles op elkaar zat als het tempo nooit veranderde. Een parsec is 3,26 lichtjaar.</p></div>
+    <p>Dat het echte antwoord, 13,8 miljard jaar, zo dicht bij de hubbletijd van 14,5 ligt, is half toeval. De uitdijing remde eerst af en versnelt sinds zes miljard jaar. Die twee effecten heffen elkaar nu bijna op.</p>
+    <p>De Belg Georges Lemaître leidde het verband al in 1927 af uit de vergelijkingen van Einstein, met de snelheden die Vesto Slipher had gemeten. Zijn artikel stond in een Belgisch tijdschrift en werd nauwelijks gelezen. In 1931 was hij ook de eerste die een begin voorstelde: het oeratoom. Sinds 2018 raadt de Internationale Astronomische Unie aan beide namen te noemen.</p>
+  </div></details>
+  </div>
+</section>
+<section class="los om" id="midden">
+  <div class="praat">
+    <h2>Er is geen midden</h2>
+    <p>Als alles van ons af beweegt, staan wij dan in het midden? Zo lijkt het. In het proefje zie je sterrenstelsels toen (wit) en nu (rood). Tussen toen en nu is de ruimte overal evenveel uitgerekt.</p>
+    <p>Klik op een ander stelsel en kijk van daaruit.</p>
+    <p>De oerknal was dus geen ontploffing op een plek in een lege ruimte. De ruimte zelf rekt uit, en dat begon overal tegelijk. Ook waar jij nu zit.</p>
+  </div>
+  <figure class="proef">
+    <canvas id="p-mid" role="img" aria-label="Patroon van sterrenstelsels dat uitrekt rond het stelsel waar jij staat."></canvas>
+    <label for="mid">Uitgerekt met <output id="o-mid" for="mid"></output></label>
+    <input type="range" id="mid" min="0" max="40" step="1" value="20">
+    <div class="knoppen"><button type="button" id="mid-ander">Verhuis naar een ander stelsel</button></div>
+    <p id="mid-tekst" class="uitkomst" aria-live="polite">Alles beweegt van jou af, en wat verder staat schuift verder op. Klik nu op een ander stelsel.</p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Wat er wel en niet uitrekt, en hoe ver wij kunnen kijken</summary><div class="diep-in">
+    <p>Een sterrenstelsel, het zonnestelsel en een meetlat rekken niet mee. Daar wint zwaartekracht of de binding tussen atomen het ruimschoots. Alleen tussen groepen sterrenstelsels groeit de afstand.</p>
+    <p>Licht rekt onderweg wel mee. Het komt aan met een langere golf en ziet er dus roder uit:</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>z</mi><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>&#x003BB;</mi><mrow><mtext>nu</mtext></mrow></msub></mrow><mrow><msub><mi>&#x003BB;</mi><mrow><mtext>toen</mtext></mrow></msub></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>a</mi><mrow><mtext>nu</mtext></mrow></msub></mrow><mrow><msub><mi>a</mi><mrow><mtext>toen</mtext></mrow></msub></mrow></mfrac></mrow></math><p>z is de roodverschuiving, λ de golflengte en a de schaalfactor: hoe groot afstanden zijn vergeleken met nu. Bij z = 1 waren alle afstanden half zo groot.</p></div>
+    <p>Het oudste licht is 13,8 miljard jaar onderweg. Toch ligt de plek waar het vandaan kwam nu 46 miljard lichtjaar bij ons vandaan, omdat de ruimte achter het licht bleef groeien. Dat is de rand van wat wij kunnen zien, niet de rand van het heelal. Hoe groot het geheel is, en of het ergens ophoudt, is niet bekend.</p>
+    <p>Verre stelsels verwijderen zich sneller dan het licht. Dat mag: niets haalt daar ter plekke een lichtstraal in. De afstand groeit omdat er ruimte bij komt.</p>
+  </div></details>
+  </div>
+</section>
+</div>
+<nav class="strip" aria-label="Tijdlijn van deze pagina"><div class="kolom"><a href="#begin">begin</a><a href="#over">1 seconde</a><a href="#helium">3 minuten</a><a href="#licht-vrij">372.000 jaar</a><a href="#eerste-sterren">100 miljoen</a><a href="#atomen">9 miljard</a><a href="#nu">nu</a></div></nav>
+<div class="kolom stukken reis">
+<section class="halte " id="begin" data-t="1e-32">
+  <p class="stempel"><b>Het eerste moment</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>Wat we van het begin weten, en wat niet</h2>
+    <p>Hoe verder terug, hoe dichter en heter. Tot een biljoenste seconde na het begin is de natuurkunde in deeltjesversnellers getest. Daarvóór wordt het rekenen zonder controle, en bij 10⁻⁴³ seconde houdt elke bekende theorie op. <b>Het nulpunt zelf heeft niemand beschreven.</b></p>
+    <p>Er is wel een aanwijzing over de eerste fractie. De hemel heeft in alle richtingen dezelfde temperatuur, op een honderdduizendste na. Dat is vreemd. Tegenover elkaar liggende stukken hemel hadden bij een gewone uitdijing nooit contact gehad, dus konden ze hun warmte niet delen.</p>
+    <p>De meest gebruikte verklaring heet <b>inflatie</b>: in een oogwenk verdubbelde de ruimte vele malen achter elkaar. Zoek uit hoe vaak dat minstens moet zijn gebeurd.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-inf" role="img" aria-label="Balk die laat zien hoe groot het gebied is dat ooit contact had."></svg>
+    <label for="inf">Zo vaak verdubbelt de ruimte <output id="o-inf" for="inf"></output></label>
+    <input type="range" id="inf" min="0" max="110" step="1" value="20">
+    <p id="inf-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Hoe zeker is inflatie?</summary><div class="diep-in">
+    <p>Alan Guth stelde het in 1981 voor, na eerder werk van Alexei Starobinsky. Het idee voorspelt dat de ruimte bijna precies vlak is, en dat er kleine verschillen in dichtheid ontstaan die op grote schaal iets sterker zijn dan op kleine. Beide zijn gemeten.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>n</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>9665</mn><mi>&#x000B1;</mi><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>0038</mn></mrow></math><p>n<sub>s</sub> is 1 als de verschillen op elke schaal even sterk zijn. Meting: Planck 2018.</p></div>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003A9;</mi><mi>K</mi></msub><mo>&#x0003D;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>0007</mn><mi>&#x000B1;</mi><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>0019</mn></mrow></math><p>Ω<sub>K</sub> is de kromming van de ruimte, nul is vlak. Meting: Planck 2018, met afstanden uit sterrenstelsels.</p></div>
+    <p>Volgens inflatie zijn die verschillen uitvergrote trillingen uit de quantumwereld. Dan zou elk sterrenstelsel begonnen zijn als een toevallige rimpel, kleiner dan een atoomkern.</p>
+    <p>Het beslissende bewijs ontbreekt. Veel versies voorspellen ook zwaartekrachtgolven, die een draaipatroon in de oudste straling achterlaten. De telescopen op de Zuidpool vonden dat nog niet: het aandeel r is met 95 procent zekerheid kleiner dan 0,036. In 2014 leek het gevonden, maar het bleek stof in onze eigen Melkweg. Er zijn ook onderzoekers die inflatie te rekbaar vinden, omdat er bijna altijd een versie past.</p>
+    <p>Het proefje gaat uit van inflatie bij een energie van 10¹⁶ gigaelektronvolt. Bij een lagere energie zijn minder verdubbelingen nodig.</p>
+  </div></details>
+  <details class="diep"><summary>De thermometer van het vroege heelal</summary><div class="diep-in">
+    <p>In het begin bepaalt straling hoe snel de ruimte groeit. Dan hangen tijd en temperatuur vast aan elkaar:</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>t</mi><mo>&#x02248;</mo><mfrac><mrow><mn>2</mn><mrow><mo>&#x0002C;</mo></mrow><mn>4</mn></mrow><mrow><msqrt><mrow><msub><mi>g</mi><mo>&#x0002A;</mo></msub></mrow></msqrt></mrow></mfrac><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn><mspace width="0.278em" /><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><mrow><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup><mtext>seconde</mtext></mrow></math><p>g<sub>*</sub> telt hoeveel soorten deeltjes meedoen: ongeveer 107 in de eerste biljoenste seconde, 10,75 rond één seconde. 1 MeV hoort bij 11,6 miljard graden.</p></div>
+    <p>Alle tijden en temperaturen op deze pagina komen uit één berekening met de vergelijking van Friedmann:</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>H</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mfrac><mrow><mn>8</mn><mi>&#x003C0;</mi><mi>G</mi></mrow><mrow><mn>3</mn></mrow></mfrac><msub><mi>&#x003C1;</mi><mrow><mtext>straling</mtext></mrow></msub><mo>&#x0002B;</mo><mfrac><mrow><mn>8</mn><mi>&#x003C0;</mi><mi>G</mi></mrow><mrow><mn>3</mn></mrow></mfrac><msub><mi>&#x003C1;</mi><mrow><mtext>materie</mtext></mrow></msub><mo>&#x0002B;</mo><mfrac><mrow><mi>&#x0039B;</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math><p>H is het tempo van de uitdijing. Straling verdunt met a<sup>4</sup>, materie met a<sup>3</sup>, donkere energie niet. Daarom wisselen ze elkaar af als baas.</p></div>
+    <p>Het model geeft een leeftijd van 13,79 miljard jaar en laat het licht vrijkomen na 372.000 jaar. Beide komen overeen met Planck. Het aantal deeltjessoorten is afgerond, dus vóór de eerste seconde zijn de tijden op enkele procenten na goed.</p>
+  </div></details>
+  </div>
+</section>
+<section class="halte kort" id="over" data-t="0.00002">
+  <p class="stempel"><b>De eerste seconde</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>Bijna alles vernietigt elkaar</h2>
+    <p>In de hitte ontstaan voortdurend paren van materie en antimaterie, die elkaar meteen weer opheffen. Als het afkoelt, komen er geen nieuwe bij en verdwijnt bijna alles. Er blijft licht over, en een restje materie.</p>
+    <p>Tegenover elke miljard antideeltjes stonden een miljard en één deeltjes. Van dat ene deeltje is alles gemaakt wat je om je heen ziet. Waar het verschil vandaan komt, is een van de grote open vragen.</p>
+  </div>
+  <p class="reuzengetal"><b>1</b><span>proton op elke<br>1,6 miljard lichtdeeltjes</span></p>
+  <div class="diepen">
+  <details class="diep"><summary>Wat er in die seconde gebeurt</summary><div class="diep-in">
+    <p>Rond een honderdduizendste seconde is het koud genoeg voor quarks om vast te gaan zitten in protonen en neutronen. Daarna vernietigen protonen en antiprotonen elkaar. Rond één seconde laten neutrino’s los van de rest: vanaf dan botsen ze bijna nergens meer op. Ze vliegen nog steeds rond, ongeveer 340 per kubieke centimeter, maar zijn alleen indirect waargenomen.</p>
+    <p>Voor een overschot aan materie zijn drie dingen nodig, liet Andrei Sacharov in 1967 zien: processen die het aantal kerndeeltjes veranderen, een verschil in gedrag tussen materie en antimaterie, en een moment waarop alles uit evenwicht is. Zo’n verschil in gedrag is gemeten, maar miljarden keren te klein.</p>
+  </div></details>
+  </div>
+</section>
+<section class="halte om" id="helium" data-t="216">
+  <p class="stempel"><b>De eerste minuten</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>In drieënhalve minuut is het helium klaar</h2>
+    <p>Eén seconde na het begin is er ongeveer één neutron op elke zes protonen. Ze willen samensmelten, maar het licht slaat elk paar direct weer stuk. Pas als het genoeg is afgekoeld, houdt een paar stand. Dan gaat het snel: bijna alle neutronen komen terecht in <b>helium</b>.</p>
+    <p>Intussen loopt er een klok, want losse neutronen vallen vanzelf uiteen. Hoeveel helium er ontstaat, hangt dus af van hoe lang het wachten duurt.</p>
+    <p>De uitkomst is een toets. In oud gas, waar sterren nog weinig aan hebben veranderd, zit 24,6 procent helium. Sterren alleen kunnen zoveel niet maken.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-hel" role="img" aria-label="Honderdzestig kerndeeltjes: heliumkernen links, losse protonen rechts."></svg>
+    <p class="legenda"><span><i style="background:#e0245e"></i>proton</span><span><i style="background:#2b5fd9"></i>neutron</span></p>
+    <label for="hel">De fusie begint na <output id="o-hel" for="hel"></output></label>
+    <input type="range" id="hel" min="0" max="1000" step="2" value="380">
+    <div class="knoppen"><button type="button" id="hel-echt">Zoals het echt ging</button></div>
+    <p class="groot-getal"><span>Deel van de massa dat helium wordt:</span> <b id="hel-deel"></b></p>
+    <p id="hel-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Weeg alle gewone stof in het heelal</summary><div class="diep-in">
+    <p>Niet elk paar haalt helium. Een heel klein beetje blijft over als <b>deuterium</b>, waterstof met één neutron. Hoeveel, hangt sterk af van hoe dicht de stof op elkaar zat. Deuterium is daarmee een weegschaal. Verschuif de hoeveelheid stof tot beide strepen in het groene vak staan. Dat vak is de meting.</p>
+    <svg id="p-weeg" role="img" aria-label="Voorspelde hoeveelheid helium en deuterium vergeleken met de metingen."></svg>
+    <label for="weeg">Protonen en neutronen per lichtdeeltje <output id="o-weeg" for="weeg"></output></label>
+    <input type="range" id="weeg" min="1" max="10" step="0.1" value="3">
+    <p id="weeg-tekst" class="uitkomst " aria-live="polite"></p>
+    <p>Uit de oudste straling, 372.000 jaar later uitgezonden, volgt met een totaal andere methode hetzelfde getal: 6,12 per 10 miljard. Dat is een van de sterkste argumenten voor de oerknal.</p>
+    <p>De lijnen volgen benaderingsformules uit het vakgebied. Ver van het midden zijn ze minder nauwkeurig.</p>
+  </div></details>
+  <details class="diep"><summary>De som achter het helium, en het lithium dat niet klopt</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>Y</mi><mi>p</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mspace width="0.167em" /><mi>n</mi><mo>&#x0002F;</mo><mi>p</mi></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mi>n</mi><mo>&#x0002F;</mo><mi>p</mi></mrow></mfrac><mo>&#x02248;</mo><mfrac><mrow><mn>2</mn><mo>&#x000B7;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>7</mn></mrow></mfrac></mstyle></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>7</mn></mrow></mfrac></mstyle></mrow></mfrac><mo>&#x0003D;</mo><mn>25</mn><mspace width="0.278em" /><mtext>procent</mtext></mrow></math><p>Y<sub>p</sub> is het deel van de massa in helium, n/p de verhouding tussen neutronen en protonen als de fusie begint.</p></div>
+    <p>De verhouding ligt eerst vast door de temperatuur, want neutronen zijn iets zwaarder. Rond 10 miljard graden worden de reacties die ze omzetten te traag. Er blijft ongeveer 15,8 procent neutronen over, en die vervallen met een gemiddelde levensduur van 878,4 seconden. De fusie wacht tot ongeveer 0,8 miljard graden. Deuterium valt bij veel hogere temperatuur al uiteen, maar er zijn zoveel lichtdeeltjes per proton dat ook de zeldzame heel energierijke genoeg zijn om alles kapot te slaan.</p>
+    <p>Zou er een vierde lichte soort neutrino bestaan, dan dijde het heelal sneller uit en was er meer helium. Metingen uit 2026 geven 2,93 ± 0,08 soorten, dus precies de drie die we kennen.</p>
+    <p><b>Eén element klopt niet.</b> De theorie voorspelt ruwweg drie keer zoveel lithium als in oude sterren wordt gemeten. Waarschijnlijk hebben die sterren een deel afgebroken, maar zeker is dat niet.</p>
+  </div></details>
+  </div>
+</section>
+<section class="halte " id="licht-vrij" data-t="11739427200000">
+  <p class="stempel"><b>372.000 jaar</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>De mist trekt op</h2>
+    <p>Honderdduizenden jaren lang is het heelal een gloeiende mist. Licht botst voortdurend op losse elektronen, zoals een lamp in dichte nevel. Dan wordt het koel genoeg voor protonen om elektronen vast te houden. De eerste atomen ontstaan, en licht vliegt voortaan rechtdoor.</p>
+    <p>Koel het heelal zelf af en zoek het moment.</p>
+  </div>
+  <figure class="proef">
+    <canvas id="p-mist" role="img" aria-label="Lichtdeeltjes die botsen op losse elektronen, tot die elektronen vastzitten in atomen."></canvas>
+    <p class="legenda"><span><i style="background:#ff9a00"></i>licht</span><span><i style="background:#0b8f6a"></i>elektron</span><span><i style="background:#e0245e"></i>proton</span></p>
+    <label for="mist">Temperatuur <output id="o-mist" for="mist"></output></label>
+    <input type="range" id="mist" class="omgekeerd" min="2600" max="5000" step="10" value="5000">
+    <dl class="meters"><div><dt>Tijd sinds het begin</dt><dd id="mist-tijd"></dd></div><div><dt>Losse elektronen</dt><dd id="mist-vrij"></dd></div></dl>
+    <p id="mist-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Waarom pas bij 3000 graden?</summary><div class="diep-in">
+    <p>Om een elektron uit waterstof te slaan is 13,6 elektronvolt nodig. Dat hoort bij 158.000 graden. Toch vormen zich pas onder de 4000 graden atomen, om dezelfde reden als bij het helium: op elk proton zijn er 1,6 miljard lichtdeeltjes, en een paar daarvan hebben altijd genoeg energie.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mi>x</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>n</mi><mi>p</mi></msub></mrow></mfrac><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>m</mi><mi>e</mi></msub><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow><mrow><mn>2</mn><mi>&#x003C0;</mi><msup><mi>&#x0210F;</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>3</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mo>&#x02212;</mo><mn>13</mn><mrow><mo>&#x0002C;</mo></mrow><mn>6</mn><mspace width="0.167em" /><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mo>&#x0002F;</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup></mrow></math><p>De vergelijking van Saha. x is het deel van de elektronen dat los is, n<sub>p</sub> het aantal protonen per volume. Het proefje rekent hiermee.</p></div>
+    <p>In werkelijkheid gaat het iets trager. Een atoom dat ontstaat, zendt licht uit dat meteen een ander atoom weer kapotmaakt. De omweg daaromheen kost tijd, en ongeveer twee op de tienduizend elektronen blijven altijd los. Jim Peebles rekende dat in 1968 uit.</p>
+  </div></details>
+  </div>
+</section>
+<section class="los om" id="gloed">
+  <div class="praat">
+    <h2>Dat licht is er nog</h2>
+    <p>Het licht van toen vult nog steeds de hele ruimte. Het is alleen 1090 keer uitgerekt, van gloeiend oranje tot microgolven. In 1964 stuitten Arno Penzias en Robert Wilson erop met een hoornantenne. Er zat ruis in die uit alle richtingen even sterk kwam. Ze verjoegen de duiven, boenden de mest weg en hielden de ruis.</p>
+    <p>Een heet, gelijkmatig heelal moet een gloed achterlaten met een heel precieze vorm. De satelliet COBE mat die in 1989 en 1990. De zwarte punten zijn de metingen. Kies de temperatuur waarbij de voorspelling erdoorheen loopt.</p>
+    <figure class="foto "><img src="foto/hoorn.jpg" width="960" height="755" alt="Een enorme metalen hoorn op een houten onderstel, met twee mannen op het platform ernaast." loading="lazy"><figcaption>De hoornantenne in Holmdel, New Jersey, waarmee Penzias en Wilson de straling vonden. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Horn_Antenna-in_Holmdel,_New_Jersey_-_restoration1.jpg">NASA, bewerkt door Bammesk</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <svg id="p-glo" role="img" aria-label="Metingen van de achtergrondstraling en de voorspelde kromme voor de gekozen temperatuur."></svg>
+    <label for="glo">Boven het absolute nulpunt <output id="o-glo" for="glo"></output></label>
+    <input type="range" id="glo" min="2.2" max="3.2" step="0.005" value="3">
+    <p id="glo-tekst" class="uitkomst " aria-live="polite"></p>
+    <p class="bij">Gewone temperatuur: bijna 270 graden onder nul. In elke kubieke centimeter om je heen zitten ruim 400 van deze lichtdeeltjes.</p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Waarom deze kromme zo overtuigend is</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>B</mi><mi>&#x003BD;</mi></msub><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>h</mi><msup><mi>&#x003BD;</mi><mn>3</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mspace width="0.167em" /><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>e</mi><mrow><mi>h</mi><mi>&#x003BD;</mi><mo>&#x0002F;</mo><msub><mi>k</mi><mi>B</mi></msub><mi>T</mi></mrow></msup><mo>&#x02212;</mo><mn>1</mn></mrow></mfrac></mrow></math><p>De wet van Planck: de straling van iets dat overal precies even warm is. ν is de frequentie, h de constante van Planck. Als zo’n gloed uitrekt, houdt hij deze vorm en daalt alleen T.</p></div>
+    <p>Zo’n volmaakte vorm ontstaat alleen als licht en materie ooit heel vaak met elkaar botsten. Vandaag is het heelal daar veel te leeg voor. Het licht moet dus uit een tijd komen waarin alles heter en dichter was. Dat sloot het belangrijkste alternatief uit, een heelal dat altijd hetzelfde bleef.</p>
+    <p>Ralph Alpher en Robert Herman voorspelden de straling al in 1948, met een temperatuur van ongeveer 5 graden. Niemand zocht ernaar. Penzias en Wilson hoorden pas later wat ze hadden gevonden, van een groep in Princeton die net een eigen meting voorbereidde. Ze kregen in 1978 de Nobelprijs.</p>
+    <p>De beste waarde is 2,7255 ± 0,0006 kelvin.</p>
+  </div></details>
+  </div>
+</section>
+</div>
+<section class="vol" id="recept"><div class="kolom">
+  <div class="kopstuk"><h2>Een babyfoto met het recept erin</h2>
+  <p>Kijk je heel nauwkeurig naar die gloed, dan zie je vlekken: plekken die een honderdduizendste warmer of kouder zijn. Het zijn geluidsgolven. In de mist trok zwaartekracht het gas samen en duwde het licht het weer uit elkaar. Toen de mist optrok, bleef het patroon staan.</p></div>
+  <figure class="foto kaart"><img src="foto/wmap.jpg" width="1280" height="640" alt="Ovale kaart van de hele hemel met blauwe, groene, gele en rode vlekken." loading="lazy"><figcaption>De hele hemel, uitgevouwen tot een ovaal, zoals de satelliet WMAP die in negen jaar in kaart bracht. Rood is een fractie warmer, blauw een fractie kouder. De straling van onze eigen Melkweg is eraf gehaald. Beeld: <a href="https://commons.wikimedia.org/wiki/File:WMAP_2012.png">NASA / WMAP Science Team</a>, publiek domein, verkleind.</figcaption></figure>
+  <div class="bak">
+    <div class="praat">
+      <h3>Bak het heelal na</h3>
+      <p>Hoe sterk de vlekken zijn, verschilt per grootte. Zwarte punten zijn de metingen van de satelliet Planck. De paarse lijn is het heelal dat jij samenstelt, met een natuurkundig model berekend.</p>
+      <p>Gewone stof is alles met atomen. Donkere materie heeft wel zwaartekracht, maar doet niets met licht. Wat overblijft is donkere energie.</p>
+      <p>Probeer eerst of het lukt zonder donkere materie.</p>
+      <div id="rec-mix" class="mix" aria-hidden="true"></div>
+      <p class="legenda"><span><i style="background:#e0245e"></i>gewone stof</span><span><i style="background:#7a3fc9"></i>donkere materie</span><span><i style="background:#cfc6dd"></i>donkere energie <b id="rec-rest"></b></span></p>
+    </div>
+    <figure class="proef">
+      <svg id="p-rec" role="img" aria-label="Gemeten sterkte van de vlekken per grootte, met de lijn van het zelfgekozen heelal."></svg>
+      <label for="rec-b">Gewone stof <output id="o-rec-b" for="rec-b"></output></label>
+    <input type="range" id="rec-b" min="1" max="10" step="1" value="8">
+      <label for="rec-c">Donkere materie <output id="o-rec-c" for="rec-c"></output></label>
+    <input type="range" id="rec-c" min="0" max="50" step="2" value="0">
+      <p class="groot-getal"><span>Je zit er gemiddeld naast met:</span> <b id="rec-mis"></b></p>
+      <p id="rec-tekst" class="uitkomst hoog" aria-live="polite"></p>
+    </figure>
+  </div>
+  <div class="diepen">
+  <details class="diep"><summary>Wat elke top vertelt</summary><div class="diep-in">
+    <p>Een golf die precies één keer kon samentrekken voordat het licht vrijkwam, geeft de eerste top. De tweede top is een golf die samentrok en weer uitdijde, de derde trok twee keer samen.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mo>&#x0002A;</mo></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow><mrow><msub><mi>D</mi><mi>A</mi></msub></mrow></mfrac><mo>&#x02248;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><msup><mn>6</mn><mo>&#x02218;</mo></msup></mrow></math><p>De hoek waaronder we de verste afstand zien die geluid kon afleggen. r<sub>s</sub> is nu uitgerekt tot 471 miljoen lichtjaar. In een gekromde ruimte zou die hoek anders zijn. Uit de meting volgt dat de ruimte vlak is, op enkele duizendsten na.</p></div>
+    <p><b>Meer gewone stof</b> maakt het gas zwaarder. Het zakt dieper in, dus de eerste en derde top worden hoger dan de tweede. <b>Meer donkere materie</b> houdt de putten diep terwijl het licht erdoorheen klotst. Zonder donkere materie vallen de putten in, en wordt de derde top veel te laag. Naar rechts worden alle golven zwakker, omdat licht in de laatste duizenden jaren al een beetje weglekte.</p>
+    <p>De 260 mogelijke heelallen in het proefje zijn vooraf berekend met CAMB, de code die onderzoekers ook gebruiken. Het tempo van de uitdijing en de sterkte van de beginrimpels staan vast op de waarden van Planck. In een echte analyse mogen ook die bewegen, en is de vergelijking veel strenger.</p>
+    <p>Het proefje kent alleen hele procenten. De meting is 4,9 procent gewone stof, 26,1 procent donkere materie en 68,9 procent donkere energie.</p>
+  </div></details>
+  <details class="diep"><summary>Is donkere materie wel echt?</summary><div class="diep-in">
+    <p>Vijf soorten metingen wijzen dezelfde kant op: de vlekken, de draaiing van sterrenstelsels, het afbuigen van licht door clusters, de groei van het kosmische web en het deuterium, dat laat zien dat het geen gewone atomen kunnen zijn. Wat het wel is, weet niemand.</p>
+    <p>Het deeltje zelf is nooit gevonden. Op 1 september 2026 meldde het experiment LZ, met tien ton vloeibaar xenon diep onder de grond, één botsing die moeilijk te verklaren is. De kans dat gewone achtergrond dit geeft is ongeveer een half procent. Voor een ontdekking is dat veel te weinig, en de onderzoekers claimen die ook niet.</p>
+    <p>Een alternatief is dat zwaartekracht op grote schaal anders werkt. Dat beschrijft de draaiing van losse sterrenstelsels verrassend goed, maar de vlekken en botsende clusters veel minder.</p>
+  </div></details>
+  </div>
+</div></section>
+<div class="kolom stukken reis">
+<section class="halte om" id="eerste-sterren" data-t="3155760000000000.0">
+  <p class="stempel"><b>100 miljoen jaar</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>Van bijna glad naar sterren</h2>
+    <p>Nu wordt het donker. Het licht is uitgerekt tot warmtestraling, en er is nog geen ster. Wel trekt elke plek die een fractie dichter is zijn omgeving aan. Zo worden kleine verschillen vanzelf groter.</p>
+    <p>Donkere materie krijgt een voorsprong. Zij werd niet door het licht uit elkaar geduwd, dus haar klonten lagen al klaar toen het gas vrijkwam. Zet haar uit en kijk wat er van het heelal terechtkomt.</p>
+    <p>Na ruwweg honderd tot tweehonderd miljoen jaar gaan de eerste sterren aan. Het verste sterrenstelsel dat is bevestigd, MoM-z14, zien we zoals het was toen het heelal 280 miljoen jaar oud was.</p>
+    <figure class="foto "><img src="foto/webb.jpg" width="1280" height="1306" alt="Duizenden sterrenstelsels in allerlei kleuren, sommige tot bogen vervormd." loading="lazy"><figcaption>Een stukje hemel zo groot als een zandkorrel op armlengte, gezien door de James Webb-telescoop. Bijna elke vlek is een sterrenstelsel. De bogen zijn verre stelsels, vervormd door de zwaartekracht van een cluster ervoor. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Webb%27s_First_Deep_Field.jpg">NASA, ESA, CSA en STScI</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <canvas id="p-web" role="img" aria-label="Korrels die van een gelijkmatig veld samenklonteren tot een web van draden en knopen."></canvas>
+    <label for="web">Tijd sinds het begin <output id="o-web" for="web"></output></label>
+    <input type="range" id="web" min="0" max="1000" step="1" value="0">
+    <div class="knoppen"><button type="button" id="web-donker" aria-pressed="true">Donkere materie</button></div>
+    <p id="web-tekst" class="uitkomst hoog" aria-live="polite"></p>
+    <p class="bij">Een plak van 650 bij 325 miljoen lichtjaar. De uitdijing is weggelaten. Het patroon is willekeurig, de groei is berekend.</p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>De groei in een formule, en wat het proefje weglaat</summary><div class="diep-in">
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mrow><mi>&#x003B4;</mi></mrow><mo>&#x000A8;</mo></mover><mo>&#x0002B;</mo><mn>2</mn><mi>H</mi><mover><mrow><mi>&#x003B4;</mi></mrow><mo>&#x002D9;</mo></mover><mo>&#x0003D;</mo><mn>4</mn><mi>&#x003C0;</mi><mi>G</mi><mi>&#x003C1;</mi><mspace width="0.167em" /><mi>&#x003B4;</mi></mrow></math><p>δ is hoeveel dichter een plek is dan gemiddeld. Rechts staat zwaartekracht, die het verschil laat groeien. De term met H is de uitdijing, die remt.</p></div>
+    <p>Zolang materie de baas is, groeit δ even snel als de ruimte zelf: sinds het vrijkomen van het licht ruim 850 keer, gerekend met donkere energie. De vlekken in de gewone stof waren toen een honderdduizendste. Keer 850 is dat nog steeds minder dan een procent. Er moest dus al iets klaarliggen dat het licht niet verstoorde.</p>
+    <p>Zonder donkere materie, met verder dezelfde start, zijn de klonten nu ongeveer elf keer zo zwak. Dat is berekend met CAMB.</p>
+    <p>Het proefje gebruikt de benadering van Yakov Zeldovitsj uit 1970: elke korrel beweegt in een vaste richting, steeds verder. Dat geeft de draden goed weer, maar korrels schieten door de knopen heen in plaats van daar te blijven. Grote simulaties rekenen de zwaartekracht tussen miljarden korrels stap voor stap uit.</p>
+  </div></details>
+  <details class="diep"><summary>De eerste sterren, en de verrassing van Webb</summary><div class="diep-in">
+    <p>De eerste sterren bestonden alleen uit waterstof en helium. Dat gas koelt slecht af, dus ze werden waarschijnlijk tientallen tot honderden keren zo zwaar als de zon. Een groep van zulke sterren is nog niet onomstreden waargenomen. Hun licht sloeg de atomen weer kapot. Na ongeveer een miljard jaar was bijna al het gas tussen de sterrenstelsels opnieuw geladen, en dat is het nog.</p>
+    <p>Webb vindt zeer vroege, heldere stelsels, ongeveer honderd keer zoveel als vóór de lancering was voorspeld. Dat weerlegt de oerknal niet. De klonten waren er op tijd, maar er ontstonden meer of helderdere sterren in dan gedacht. Hoe dat kan, wordt nog uitgezocht. Over de zwarte gaten uit diezelfde tijd gaat <a href="../zwarte-gaten/#open">de pagina over zwarte gaten</a>.</p>
+  </div></details>
+  </div>
+</section>
+<section class="halte " id="atomen" data-t="2.90961072e+17">
+  <p class="stempel"><b>9 miljard jaar</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>Jij bent deels zo oud als het heelal</h2>
+    <p>De oerknal leverde waterstof, helium en een spoortje lithium. Al het andere is later in sterren gemaakt. Ze smeden zwaardere elementen, blazen die weg of ontploffen, en uit die as ontstaan nieuwe sterren. Zo kwam er na negen miljard jaar een zon met een planeet van steen.</p>
+    <p>Elke stip in het lijf is een procent van je gewicht. Tik op een kleur.</p>
+    <figure class="foto "><img src="foto/krab.jpg" width="960" height="960" alt="Een ovale wolk van oranje, groene en blauwe draden rond een blauwwit midden." loading="lazy"><figcaption>De Krabnevel is de as van een ster die in 1054 aan de hemel ontplofte. In de draden zit onder meer zuurstof. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg">NASA, ESA, J. Hester en A. Loll (Arizona State University)</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <svg id="p-lijf" role="img" aria-label="Een menselijke figuur van honderd stippen, gekleurd naar de herkomst van de atomen."></svg>
+    <div id="lijf-lijst" class="kleurkeuze" role="group" aria-label="Kies een stof"></div>
+    <label for="lijf">Je gewicht <output id="o-lijf" for="lijf"></output></label>
+    <input type="range" id="lijf" min="30" max="150" step="1" value="70">
+    <p class="groot-getal"><b id="lijf-kg"></b></p>
+    <p id="lijf-tekst" class="uitkomst hoog" aria-live="polite"></p>
+    <p class="legenda"><span><i style="background:#e0245e"></i>oerknal</span><span><i style="background:#2b5fd9"></i>ontploffende zware sterren</span><span><i style="background:#ff9a00"></i>lichte en zware sterren</span><span><i style="background:#0b8f6a"></i>zware sterren en witte dwergen</span></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Waarom het bij helium ophield</summary><div class="diep-in">
+    <p>Er bestaat geen stabiele kern met vijf of met acht deeltjes. Helium plus een proton valt dus meteen uiteen, en twee heliumkernen samen ook. Tegen de tijd dat er genoeg helium was, was het heelal te ijl en te koud geworden om die kloof over te steken.</p>
+    <p>Een ster heeft wel de tijd. In het binnenste botsen drie heliumkernen bijna tegelijk tot koolstof:</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>3</mn><mspace width="0.278em" /><msup><mrow /><mrow><mn>4</mn></mrow></msup><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">e</mi></mrow><mo>&#x02192;</mo><msup><mrow /><mrow><mn>12</mn></mrow></msup><mi>&#x00043;</mi><mo>&#x0002B;</mo><mn>7</mn><mrow><mo>&#x0002C;</mo></mrow><mn>3</mn><mspace width="0.278em" /><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow></math><p>Dit lukt alleen door een toevallige eigenschap van koolstof: een aangeslagen toestand bij 7,65 MeV. Fred Hoyle voorspelde die in 1953, omdat er anders geen koolstof zou zijn. Dezelfde Hoyle bedacht de spotnaam “big bang” en geloofde er zelf nooit in.</p></div>
+    <p>Tel je atomen in plaats van gewicht, dan komt ongeveer 62 procent van je lichaam uit de oerknal, want waterstof is licht. Hoe sterren fuseren, staat op <a href="../kernfusie/">de pagina over kernfusie</a>.</p>
+  </div></details>
+  </div>
+</section>
+<section class="halte om" id="nu" data-t="4.350530736e+17">
+  <p class="stempel"><b>Nu en verder</b><span class="warm"></span></p>
+  <div class="praat">
+    <h2>De uitdijing versnelt</h2>
+    <p>Zwaartekracht trekt alles naar elkaar toe. Iedereen verwachtte dus dat de uitdijing afremt. In 1998 bleek uit ontploffende sterren op grote afstand het omgekeerde. Ongeveer zes miljard jaar geleden ging de uitdijing versnellen. De oorzaak heeft een naam, <b>donkere energie</b>, maar geen verklaring.</p>
+    <p>Stel zelf een heelal samen. De stippellijn is het onze. Kan jouw versie oud genoeg worden voor de oudste sterren?</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-toe" role="img" aria-label="Grafiek van de grootte van het heelal, van 20 miljard jaar geleden tot 40 miljard jaar vooruit."></svg>
+    <label for="toe-m">Alle materie samen <output id="o-toe-m" for="toe-m"></output></label>
+    <input type="range" id="toe-m" min="0" max="200" step="1" value="100">
+    <label for="toe-l">Donkere energie <output id="o-toe-l" for="toe-l"></output></label>
+    <input type="range" id="toe-l" min="0" max="150" step="1" value="0">
+    <div class="knoppen"><button type="button" id="toe-ons">Ons heelal</button></div>
+    <dl class="meters"><div><dt>Leeftijd nu</dt><dd id="toe-oud"></dd></div><div><dt>Verder verloop</dt><dd id="toe-lot"></dd></div></dl>
+    <p id="toe-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Twee metingen van het tempo die niet kloppen</summary><div class="diep-in">
+    <p>Het tempo van de uitdijing is op twee manieren gemeten. De ene begint bij de oudste straling en rekent vooruit. De andere meet afstanden in de buurt, met knipperende sterren en supernova’s. Ze zouden gelijk moeten zijn.</p>
+    <svg id="p-span" role="img" aria-label="Vijf metingen van de hubbleconstante met foutmarge. De twee groepen overlappen niet."></svg>
+    <p class="legenda"><span><i style="background:#2b5fd9"></i>uit de oudste straling</span><span><i style="background:#e0245e"></i>uit afstanden in de buurt</span></p>
+    <p>In kilometer per seconde per miljoen parsec. In 2026 kwam een brede groep onderzoekers uit op 73,50 ± 0,81 voor de nabije methode. De drie beste metingen van de straling samen geven 67,19 ± 0,38. Het verschil is ongeveer zeven keer de meetfout, dus toeval is het niet. Dit heet de <b>hubblespanning</b>. Of er een verborgen meetfout is of een onbekend stuk natuurkunde, is niet duidelijk.</p>
+  </div></details>
+  <details class="diep"><summary>Wordt donkere energie zwakker?</summary><div class="diep-in">
+    <p>In het eenvoudigste model is donkere energie een eigenschap van lege ruimte en verandert ze nooit. Het project DESI, dat afstanden meet tussen miljoenen sterrenstelsels, vindt sinds 2024 aanwijzingen dat ze afneemt.</p>
+    <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>w</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>w</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>w</mi><mi>a</mi></msub><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math><p>w is de druk van donkere energie gedeeld door haar dichtheid. Bij een constante is w altijd −1. DESI vindt een betere passing als w nu iets boven −1 ligt en vroeger daaronder.</p></div>
+    <p>Hoe sterk de aanwijzing is, hangt af van wat je meetelt. Met de oudste straling erbij was het 2,7 sigma in juli 2026. Met een groep supernova’s erbij was het eerst 4,2 sigma, en na een nieuwe ijking van die supernova’s 3,2. Vanaf 5 sigma spreken natuurkundigen van een ontdekking. DESI rondde in april 2026 zijn kaart af, met ruim 47 miljoen sterrenstelsels en quasars. De uitkomst van de volle vijf jaar wordt in 2027 verwacht.</p>
+    <p>Neemt donkere energie echt af, dan is de toekomst weer open.</p>
+  </div></details>
+  <details class="diep"><summary>Hoe het afloopt als er niets verandert</summary><div class="diep-in">
+    <p>Groepen sterrenstelsels blijven bij elkaar, maar alles daarbuiten raakt uit zicht. Over ruim honderd miljard jaar is vanuit onze Melkweg geen ander stelsel buiten de eigen groep meer te zien, en is de achtergrondstraling te ver uitgerekt om te meten. Wie dan leeft, kan de oerknal niet meer ontdekken.</p>
+    <p>Na ongeveer honderd biljoen jaar doven de laatste sterren. Uiteindelijk verdampen ook <a href="../zwarte-gaten/#verdampen">de zwarte gaten</a>.</p>
+  </div></details>
+  </div>
+</section>
+<section class="open" id="open">
+  <h2>Wat nog niemand weet</h2>
+  <ul class="weten">
+    <li><b>Of er een begin was.</b> De berekening eindigt in een oneindig dichte toestand. Meestal betekent dat niet dat de natuur zo is, maar dat de theorie tekortschiet. Misschien begon de tijd daar. Misschien was er iets vóór. Daarvoor is een theorie nodig die zwaartekracht en quantummechanica verenigt.</li>
+    <li><b>Waarom er iets overbleef.</b> Als materie en antimaterie zich precies hetzelfde gedroegen, was er nu alleen licht.</li>
+    <li><b>Waar 95 procent van gemaakt is.</b> We weten hoeveel donkere materie en donkere energie er is, en hoe ze zich gedragen. Niet wat ze zijn.</li>
+    <li><b>Hoe groot het geheel is.</b> Wij zien een bol van 46 miljard lichtjaar rond onszelf. Daarbuiten gaat het verder, misschien oneindig ver.</li>
+  </ul>
+</section>
+<section class="open" id="verder">
+  <h2>Verder lezen</h2>
+  <p>Steven Weinberg, <i>De eerste drie minuten</i>, is oud maar nog altijd de helderste uitleg van het vroege heelal. Govert Schilling, <i>De olifant in het universum</i>, vertelt over donkere materie. Wie wil leren rekenen, begint met Barbara Ryden, <i>Introduction to Cosmology</i>, en gaat verder met Daniel Baumann, <i>Cosmology</i>.</p>
+  <details class="diep"><summary>De oorspronkelijke artikelen</summary><div class="diep-in">
+    <ol class="literatuur">
+    <li>E. Hubble, <a href="https://ui.adsabs.harvard.edu/abs/1929PNAS...15..168H/abstract">A relation between distance and radial velocity among extra-galactic nebulae</a> (1929). Zes bladzijden, met de tabel uit het eerste proefje.</li>
+    <li>A. Penzias en R. Wilson, <a href="https://doi.org/10.1086/148307">A measurement of excess antenna temperature at 4080 Mc/s</a> (1965). De ontdekking, zonder één woord over de oerknal in de titel.</li>
+    <li>A. Guth, <a href="https://doi.org/10.1103/PhysRevD.23.347">Inflationary universe</a> (1981). Legt de problemen die inflatie oplost goed leesbaar uit.</li>
+    <li>D. Fixsen e.a., <a href="https://arxiv.org/abs/astro-ph/9605054">The cosmic microwave background spectrum from the full COBE FIRAS data set</a> (1996). De punten in het proefje met de gloed.</li>
+    <li>Planck, <a href="https://arxiv.org/abs/1807.06205">Overview and the cosmological legacy</a> en <a href="https://arxiv.org/abs/1807.06209">Cosmological parameters</a> (2018). De metingen waar deze pagina mee rekent.</li>
+    <li>Particle Data Group, <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf">Big-bang nucleosynthesis</a> (2025). Compact overzicht van het helium, het deuterium en het lithium.</li>
+    <li>J. Johnson, <a href="https://doi.org/10.1126/science.aau9540">Populating the periodic table</a> (2019). Welk element uit welk soort ster komt.</li>
+    <li>S. Casertano e.a., <a href="https://arxiv.org/abs/2510.23823">The Local Distance Network</a> (2026). De nabije meting van het tempo, met alle methoden naast elkaar.</li>
+    <li>R.-G. Cai en S.-J. Wang, <a href="https://iopscience.iop.org/article/10.1088/1674-4527/ae842f">The Hubble tension: a decade review</a> (2026). Wat er is geprobeerd om het verschil te verklaren.</li>
+  </ol>
+  </div></details>
+</section>
+</div>
+</main>
+<footer class="kolom">
+  <p>Geschreven in december 2026. Maten van het heelal: <a href="https://arxiv.org/abs/1807.06209">Planck 2018, met afstanden uit sterrenstelsels</a>. Hoogte van de toppen en dalen: <a href="https://arxiv.org/abs/1807.06205">Planck 2018, deel I, tabel 5</a>. Spectrum van de achtergrondstraling: <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_get.html">COBE/FIRAS via NASA LAMBDA</a>. Helium en neutrino’s: <a href="https://arxiv.org/abs/2601.22239">LBT Y<sub>p</sub>-project, 2026</a>. Verste sterrenstelsel: <a href="https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang">NASA, januari 2026</a>. Hubblespanning: <a href="https://iopscience.iop.org/article/10.1088/1674-4527/ae842f">Cai en Wang, juli 2026</a>. Donkere energie: <a href="https://arxiv.org/abs/2607.27410">DESI, juli 2026</a>, <a href="https://arxiv.org/abs/2511.07517">nieuwe ijking van de supernova’s</a> en <a href="https://earthsky.org/space/3d-map-of-the-universe-desi/">de voltooide kaart</a>. Donkere materie: <a href="https://www.brown.edu/news/2026-09-01/lz-dark-matter-results">LZ, september 2026</a>. Grens op zwaartekrachtgolven uit het begin: <a href="https://arxiv.org/abs/2606.13942">BICEP/Keck</a>. Samenstelling van het lichaam: <a href="https://en.wikipedia.org/wiki/Composition_of_the_human_body">Wikipedia</a>.</p>
+  <p>Alle tijden, temperaturen en afstanden komen uit één rekenmodel, dat uitkomt op 13,79 miljard jaar. De tijdmachine bovenaan en het proefje met de mist tonen korrels als schema, niet op schaal.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="heelal.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="tijdmachine.js?v=1"></script>
+<script src="hubble.js?v=1"></script>
+<script src="midden.js?v=1"></script>
+<script src="inflatie.js?v=1"></script>
+<script src="helium.js?v=1"></script>
+<script src="licht.js?v=1"></script>
+<script src="gloed.js?v=1"></script>
+<script src="recept-data.js?v=1"></script>
+<script src="recept.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="atomen.js?v=1"></script>
+<script src="toekomst.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
