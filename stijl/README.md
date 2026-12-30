@@ -122,6 +122,8 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Bruce Lee | trainingspakgeel met zwart | Passion One | Dikke ronde figuren van gewricht naar gewricht, zonder gezicht. Geel met een zwarte streep is Bruce Lee, grijs is de ander, blauw is water of zien, rood is raak |
 | Martin Luther King | busgroen met geel | League Gothic | Protestborden op een lat: geel doet mee, rood is dwang of tegenstand, blauw de wet en Washington, groen bereikt, grijs kijkt toe |
 | Shackleton | ijsgroen met inkt | Stardos Stencil | Poolkaarten en doorsneden in ijs, water en scheepshout. Oranje is Shackletons ploeg, paars de Rosszee-ploeg, bruin hout, geel de zon, rood gevaar |
+| Elektriciteit | koper met inkt | Oxanium | Installatiedraad met lasdozen als jaartallen. Rood is plus en hoge spanning, blauw min en nul, geel elektronen, groen aarde, paars magnetisme, oranje licht en warmte |
+| Kwantummechanica | fosforgroen met inktpaars | Doto | Een oplichtend scherm. Een harde roze stip is gemeten, zacht blauw is de golf uit de theorie, een stippelrand is uitleg. Oranje is energie, donkerpaars wand en apparaat |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
