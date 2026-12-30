@@ -1,5 +1,5 @@
-/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/toets.js, de vorm in stijl/README.md. */
-window.TOETS = { pagina: 'klimaat', vragen: [
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'klimaat', vragen: [
   { vraag: 'Wat zou er gebeuren als het hele broeikaseffect verdween?', naar: 'planeet',
     goed: ['De aarde zou bevriezen.', 'Zonder broeikasgassen is het gemiddeld ongeveer 18 graden onder nul. Het broeikaseffect is een voorwaarde voor leven, het probleem is wat wij eraan toevoegen.'],
     fout: [['De aarde kreeg haar natuurlijke, aangename temperatuur terug.', 'De aangename temperatuur komt juist door het natuurlijke broeikaseffect. Dat was er lang voor de mens.'],

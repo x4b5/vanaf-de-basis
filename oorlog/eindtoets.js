@@ -1,5 +1,5 @@
-/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/toets.js, de vorm in stijl/README.md. */
-window.TOETS = { pagina: 'oorlog', vragen: [
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'oorlog', vragen: [
   { vraag: 'Twee landen zijn allebei beter af met een akkoord dan met vechten. Wanneer loopt het toch mis?', naar: 'raadsel',
     goed: ['Als een van de twee straks sterker wordt.', 'Dat land kan niet geloofwaardig beloven dat het de afspraak later nog nakomt. Dan lijkt nu vechten beter dan later.'],
     fout: [['Als een van de twee nu al veel sterker is.', 'Dan ligt de grens op een andere plek, maar er blijft ruimte voor een akkoord. Ongelijke kracht is op zichzelf niet het probleem.'],

@@ -1,9 +1,9 @@
-/* De toets onder aan een pagina. De vragen staan in toets.js in de map van het onderwerp, als window.TOETS. Zie README.md.
+/* De toets onder aan een pagina. De vragen staan in eindtoets.js in de map van het onderwerp, als window.EINDTOETS. Zie README.md.
    Wat je fout hebt, komt aan het eind van de ronde terug tot het goed is. De uitslag blijft in deze browser bewaard,
    met een datum waarop herhalen zin heeft: na 2 dagen, en gaat het goed dan na 7, 21 en 60. */
 (function () {
   'use strict';
-  const T = window.TOETS, vak = document.getElementById('toets'); if (!T || !vak) return;
+  const T = window.EINDTOETS, vak = document.getElementById('eindtoets'); if (!T || !vak) return;
   const OPSLAG = 'toetsen-vanaf-de-basis-v1', STAPPEN = [2, 7, 21, 60], DAG = 864e5;
   const maak = (soort, klas, tekst) => { const e = document.createElement(soort); if (klas) e.className = klas; if (tekst) e.textContent = tekst; if (soort === 'button') e.type = 'button'; return e; };
   const hussel = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -15,7 +15,7 @@
   const kopVan = id => { const e = document.getElementById(id); return (/^H\d$/.test(e?.tagName) ? e : e?.querySelector('h2, h3'))?.textContent.trim(); };
   const link = (v, voor) => { const a = maak('a', '', voor + (v.kop || kopVan(v.naar) || 'dit deel van de pagina')); a.href = '#' + v.naar; return a; };
 
-  const inh = maak('div', 'toets-in'), intro = maak('p'), kaart = maak('div', 'toets-kaart'); inh.append(intro, kaart); vak.append(inh);
+  const inh = maak('div', 'eindtoets-in'), intro = maak('p'), kaart = maak('div', 'eindtoets-kaart'); inh.append(intro, kaart); vak.append(inh);
   const N = T.vragen.length; let rij, mis, nr;
 
   function vertelVooraf() {
@@ -27,11 +27,11 @@
   function begin(gehusseld, focus) { rij = gehusseld ? hussel(T.vragen) : [...T.vragen]; mis = new Set(); nr = 0; vraag(focus); }
 
   function vraag(focus) {
-    const v = rij[nr], terug = nr >= N, stand = maak('div', 'toets-stand'), stippen = maak('span', 'toets-stippen'); stippen.setAttribute('aria-hidden', 'true');
+    const v = rij[nr], terug = nr >= N, stand = maak('div', 'eindtoets-stand'), stippen = maak('span', 'eindtoets-stippen'); stippen.setAttribute('aria-hidden', 'true');
     if (!terug) for (let i = 0; i < N; i++) stippen.append(maak('i', i <= nr ? 'vol' : ''));
     stand.append(maak('span', '', terug ? 'Nog een keer: deze had je fout' : `Vraag ${nr + 1} van ${N}`)); if (!terug) stand.append(stippen);
-    const kop = maak('p', 'toets-vraag', v.vraag), keus = maak('div', 'toets-keus'), uitleg = maak('div', 'toets-uitleg'), verder = maak('div', 'toets-verder');
-    kop.id = 'toets-vraag'; kop.tabIndex = -1; keus.setAttribute('role', 'group'); keus.setAttribute('aria-labelledby', kop.id); uitleg.setAttribute('aria-live', 'polite'); verder.hidden = true;
+    const kop = maak('p', 'eindtoets-vraag', v.vraag), keus = maak('div', 'eindtoets-keus'), uitleg = maak('div', 'eindtoets-uitleg'), verder = maak('div', 'eindtoets-verder');
+    kop.id = 'eindtoets-vraag'; kop.tabIndex = -1; keus.setAttribute('role', 'group'); keus.setAttribute('aria-labelledby', kop.id); uitleg.setAttribute('aria-live', 'polite'); verder.hidden = true;
     const kan = hussel([v.goed, ...v.fout]);
     kan.forEach((k, i) => {
       const b = maak('button'); b.append(maak('b', '', 'ABCD'[i]), maak('span', '', k[0])); keus.append(b);
@@ -52,10 +52,10 @@
     // te vroeg herhalen schuift de datum niet verder op; ging het minder goed, dan begint de reeks opnieuw
     const opTijd = !oud || nu >= nacht(oud.terug), stap = goed < N * 0.8 ? 0 : !oud ? 0 : opTijd ? Math.min(oud.stap + 1, STAPPEN.length - 1) : oud.stap;
     const terug = opTijd || goed < N * 0.8 ? nu + STAPPEN[stap] * DAG : oud.terug, vast = bewaar({ goed, van: N, laatst: nu, stap, terug });
-    const kop = maak('p', 'toets-vraag', `${goed} van de ${N} in één keer goed`), zin = maak('p', '', mis.size ? 'Wat je fout had, heb je daarna alsnog goed beantwoord. Dit zijn de stukken om nog eens te lezen.' : 'Alles in één keer goed.'), lijst = maak('ul', 'toets-lijst'); kop.tabIndex = -1;
+    const kop = maak('p', 'eindtoets-vraag', `${goed} van de ${N} in één keer goed`), zin = maak('p', '', mis.size ? 'Wat je fout had, heb je daarna alsnog goed beantwoord. Dit zijn de stukken om nog eens te lezen.' : 'Alles in één keer goed.'), lijst = maak('ul', 'eindtoets-lijst'); kop.tabIndex = -1;
     T.vragen.filter(v => mis.has(v)).forEach(v => { const li = maak('li', 'mis'), t = maak('span'), b = maak('b', '', '✕'); b.setAttribute('aria-hidden', 'true'); t.append(v.vraag, maak('br'), link(v, 'Lees het na: ')); li.append(b, t); lijst.append(li); });
     const later = maak('p', '', vast ? `Kom vanaf ${datum(terug)} terug en doe de toets opnieuw. Dan ben je een deel vergeten, en juist dan helpt herhalen het meest. Je uitslag blijft in deze browser bewaard.` : 'Doe de toets over een paar dagen opnieuw. Dan helpt herhalen het meest.');
-    later.style.marginTop = '18px'; const verder = maak('div', 'toets-verder'), weer = maak('button', '', 'Doe de toets opnieuw'); weer.addEventListener('click', () => { vertelVooraf(); begin(true, true); }); verder.append(weer);
+    later.style.marginTop = '18px'; const verder = maak('div', 'eindtoets-verder'), weer = maak('button', '', 'Doe de toets opnieuw'); weer.addEventListener('click', () => { vertelVooraf(); begin(true, true); }); verder.append(weer);
     kaart.replaceChildren(kop, zin, ...(mis.size ? [lijst] : []), later, verder); naar(kop);
   }
   // naar de nieuwe vraag, maar alleen schuiven als die niet goed in beeld staat

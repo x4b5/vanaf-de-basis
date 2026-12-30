@@ -13,7 +13,7 @@ Voorbeelden: `thuisbatterij/` en `git/`. Leg ze naast elkaar en je ziet hoe ver 
 | `helder.css` | Per thema vier kleuren en een titelletter, plus labels, foto's in kleur en de donkere stand |
 | `helder.js` | `window.Helder`: `bordje` (label), `wijd` (breedte van een tekst), `reeks` en `f1` |
 | `telefoon.css`, `telefoon.js` | Knop Inhoud en kijkraam op een telefoon |
-| `toets.css`, `toets.js` | De toets onder aan een pagina |
+| `eindtoets.css`, `eindtoets.js` | De toets onder aan een pagina |
 | `plaat.js`, `huisraad.js` | Van de oude, gearceerde stijl. Alleen nog voor pagina's die niet zijn omgezet. Verdwijnt daarna |
 
 De tekenstijl zelf staat in de map van het thema, niet hier.
@@ -172,21 +172,21 @@ Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=1">` na
 ## De toets aan het eind
 
 Elke pagina eindigt met een korte meerkeuzetoets, vlak voor *Hier raakt dit aan iets anders*, of anders als laatste onderdeel voor de
-bronnen. De voorpagina krijgt er geen. Het onderdeel is overal hetzelfde, de vragen staan in `toets.js` in de map van het onderwerp.
+bronnen. De voorpagina krijgt er geen. Het onderdeel is overal hetzelfde, de vragen staan in `eindtoets.js` in de map van het onderwerp.
 
 ```html
-<link rel="stylesheet" href="../stijl/toets.css?v=1">          <!-- na telefoon.css -->
+<link rel="stylesheet" href="../stijl/eindtoets.css?v=1">          <!-- na telefoon.css -->
 
-<section class="toets" id="toets">
+<section class="eindtoets" id="eindtoets">
   <h2>Wat weet je nog?</h2>
 </section>
 
-<script src="toets.js?v=1"></script>                            <!-- de vragen -->
-<script src="../stijl/toets.js?v=1"></script>                   <!-- daarna het onderdeel, en telefoon.js als laatste -->
+<script src="eindtoets.js?v=1"></script>                            <!-- de vragen -->
+<script src="../stijl/eindtoets.js?v=1"></script>                   <!-- daarna het onderdeel, en telefoon.js als laatste -->
 ```
 
 ```js
-window.TOETS = { pagina: 'klimaat', vragen: [
+window.EINDTOETS = { pagina: 'klimaat', vragen: [
   { vraag: '…', naar: 'planeet',
     goed: ['het antwoord', 'waarom het klopt'],
     fout: [['een misverstand', 'waarom het niet klopt'], ['nog een', 'waarom niet']] }

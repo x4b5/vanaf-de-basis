@@ -1,5 +1,5 @@
-/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/toets.js, de vorm in stijl/README.md. */
-window.TOETS = { pagina: 'zwarte-gaten', vragen: [
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'zwarte-gaten', vragen: [
   { vraag: 'Stel, de zon verandert vannacht in een zwart gat met precies dezelfde massa. Wat doet de aarde?', naar: 'baan',
     goed: ['Ze blijft haar gewone baan draaien.', 'Op afstand telt alleen de massa, en die is gelijk gebleven. Het wordt wel donker en koud.'],
     fout: [['Ze wordt langzaam naar binnen gezogen.', 'Een zwart gat is geen stofzuiger. Van ver trekt het niet harder dan een ster met dezelfde massa.'],
