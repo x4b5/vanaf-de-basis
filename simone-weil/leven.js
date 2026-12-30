@@ -15,9 +15,16 @@
     ['1935', 'Portugal', 'Een processie bij de zee', '26 jaar', 'Uitgeput ziet ze vissersvrouwen zingend langs de boten lopen. Later schrijft ze dat ze daar begreep dat het christendom ‘bij uitstek de godsdienst van slaven’ is, en dat zij erbij hoorde.'],
     ['1936', 'Pina de Ebro', 'Kort aan het front', '27 jaar', 'Ze is pacifist en gaat toch, naar de anarchisten in Aragón. Op 20 augustus stapt ze in een pan kokende olie. Haar ouders halen haar op. Wat ze over de oorlog hoort, laat haar niet meer los.'],
     ['1937', 'Assisi', 'Op de knieën', '28 jaar', 'In een kapelletje bij Assisi dwingt iets haar voor het eerst van haar leven te knielen. Een jaar later, in de abdij van Solesmes, luistert ze dagenlang naar gezang, dwars door haar hoofdpijn heen.'],
-    ['1940', 'Marseille', 'Wachten op een schip', '31 jaar', 'Op de vlucht voor de bezetting vult ze schrift na schrift. Ze helpt vluchtelingen in kampen, werkt mee aan de druivenoogst en praat met pater Perrin over de doop. Een baan als lerares krijgt ze niet meer, vermoedelijk door de Jodenwetten.'],
+    ['1940', 'Marseille', 'Wachten op een schip', '31 jaar', 'Op de vlucht voor de bezetting vult ze schrift na schrift. Ze helpt vluchtelingen in kampen, werkt mee aan de druivenoogst en praat met pater Perrin over de doop. Een baan als lerares krijgt ze niet meer, vermoedelijk door de Jodenwetten. Haar stukken tekent ze met Émile Novis, de letters van haar eigen naam door elkaar, met een v in plaats van de w.'],
     ['1942', 'New York', 'Te ver weg', '33 jaar', 'Ze brengt haar ouders in veiligheid en krijgt meteen spijt van haar vertrek. Op 10 november vaart ze zonder hen terug over de oceaan, naar de Vrije Fransen in Londen.'],
     ['1943', 'Londen', 'Achthonderd bladzijden', '34 jaar', 'Ze wil naar bezet Frankrijk en krijgt een bureau. In ongeveer vier maanden schrijft ze bijna alles over ontworteling, plicht en gerechtigheid. In april wordt tuberculose vastgesteld. Op 24 augustus sterft ze in Ashford.']];
+  const pd = 'publiek domein', C = 'https://commons.wikimedia.org/wiki/File:';
+  /* foto bij een jaar: bestand, breedte, hoogte, alt, onderschrift, pagina op Commons */
+  const F = {
+    1915: ['meisje', 330, 463, 'Portret van een meisje met kort donker haar en een ernstige blik.', 'Simone Weil in 1921, twaalf jaar oud.', 'Simone_Weil_-_1921.jpg'],
+    1936: ['spanje', 250, 358, 'Simone Weil in een donkere overall op straat, naast een boom.', 'In het uniform van de militie, 1936. Kameraden bleven uit de buurt als ze oefende: ze was erg bijziend.', 'SimoneWeil_(Spain).jpg'],
+    1942: ['newyork', 500, 661, 'Portret van Simone Weil met kort donker haar, een ronde bril en een lichte kraag.', 'In New York, 1942.', 'Simone_Weil_(1909-1943)_portrait.png']
+  };
   let n = 0;
   $('jaren').innerHTML = J.map((j, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${j[0]}</button>`).join('');
   const teken = zet('levenplaat', b => {
@@ -34,6 +41,7 @@
   function toon() {
     const j = J[n]; $('jaren').querySelectorAll('button').forEach((k, i) => k.setAttribute('aria-pressed', i === n));
     $('leven-tekst').innerHTML = `<h3>${j[2]}</h3><p class="leeftijd">${j[0]}, ${j[1]}${j[3] ? ', ' + j[3] : ''}</p><p>${j[4]}</p>`; $('leven-door').disabled = n === J.length - 1; teken();
+    const f = F[j[0]], e = $('leven-foto'); e.hidden = !f; if (f) e.innerHTML = `<img src="foto/${f[0]}.jpg" width="${f[1]}" height="${f[2]}" alt="${f[3]}"><figcaption>${f[4]} Fotograaf onbekend, <a href="${C}${f[5]}" target="_blank" rel="noopener">Wikimedia Commons</a>, ${pd}, verkleind.</figcaption>`;
   }
   $('jaren').addEventListener('click', e => { const k = e.target.closest('button'); if (k) { n = +k.dataset.i; toon(); } });
   $('leven-door').addEventListener('click', () => { n = Math.min(J.length - 1, n + 1); toon(); }); toon();

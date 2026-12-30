@@ -55,3 +55,17 @@ details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--
   main > section { margin-top: 88px; } .proef, .moment { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 18px 16px; } .twee { grid-template-columns: minmax(0, 1fr); } .jaren { grid-template-columns: 1fr 1fr; }
   #p-rails { height: 300px; } #p-reis { height: 330px; } #vers-blad p { grid-template-columns: minmax(0, 1fr); gap: 0; } #vers-blad { gap: 12px; } #harp { gap: 3px; } .vast #harp button { font-size: .9375rem; }
 }
+
+/* uitleg boven elke proef */
+.eerst { font-size: 1.0625rem; line-height: 1.5; max-width: 46rem; } .herkomst { font-size: .9375rem; } .opzoek .bij { color: inherit; }
+
+/* één liedje door de tijd: een spoor met haltes */
+main > section > .reeks { max-width: none; } .reeks { padding: clamp(18px, 2.8vw, 34px); border-radius: 4px; background: #f3e4c9; } .reeks ol { list-style: none; padding: 0; margin-top: 26px; }
+.reeks li { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 28px; padding: 0 0 38px; } .reeks li:last-child { padding-bottom: 0; } .reeks li > div > * + * { margin-top: 6px; } .reeks li p { max-width: 42rem; }
+.reeks .j { font: 400 2.6rem/1 var(--titel); color: #1f5fae; } .reeks li::before { content: ''; position: absolute; left: 7.9rem; top: 6px; bottom: -6px; width: 4px; background: #20182b; } .reeks li:last-child::before { bottom: 12px; } .reeks li > div { padding-left: 18px; } .reeks h3 { font-size: 1.75rem; line-height: 1.1; } .reeks .titel { font-weight: 600; }
+.reeks .blokjes { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 10px !important; } .blokjes span { padding: 3px 11px; border-radius: 3px; border: 2px solid #20182b; font-size: .9375rem; } .blokjes .vol { background: #ffc94d; } .blokjes .leeg { border-style: dashed; color: #5d5266; text-decoration: line-through; } .reeks a { color: #9c300d; }
+
+/* andere onderwerpen */
+main > section > .verwanten { max-width: none; } .verwanten { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; } .verwanten a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .verwanten img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; margin-bottom: 6px; } .verwanten b { font: 400 1.7rem/1.1 var(--titel); overflow-wrap: break-word; hyphens: auto; } .verwanten a:hover b { text-decoration: underline; } .verwanten span { font-size: 1rem; line-height: 1.45; }
+@media (max-width: 860px) { .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.4rem; } .verwanten span { font-size: .9375rem; } }
+@media (max-width: 700px) { .reeks { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 18px 16px; } .reeks li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-left: 20px; } .reeks li::before { left: 0; } .reeks li > div { padding-left: 0; } .reeks .j { font-size: 2.1rem; } }

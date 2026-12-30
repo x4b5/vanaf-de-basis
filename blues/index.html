@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
-<link rel="stylesheet" href="blues.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=17">
+<link rel="stylesheet" href="blues.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -20,12 +20,13 @@
     <h1>Blues</h1>
     <p class="lede">Geen geld voor een gitaar? Trek een ijzerdraad uit de bezem, span hem op de muur van het huis en schuif er een fles overheen. Zo leerden Elmore James en Buddy Guy als kind spelen. Sleep de fles en pluk.</p>
     <div class="proef vast kopproef">
-      <canvas id="p-draad" role="slider" tabindex="0" aria-label="Een draad op een plankenwand. Pijltjes verschuiven de fles, spatie plukt." aria-valuemin="0" aria-valuemax="26" aria-valuenow="7"></canvas>
+      <p class="eerst"><b>Je kijkt tegen de zijmuur van een houten huis.</b> Er is één draad op gespannen, de fles schuift erover. Hoe korter het stuk dat trilt, hoe hoger de toon. De bruine en gele strepen zijn tonen die ook op de piano zitten. De blauwe liggen ernaast.</p>
+    <canvas id="p-draad" role="slider" tabindex="0" aria-label="Een draad op een plankenwand. Pijltjes verschuiven de fles, spatie plukt." aria-valuemin="0" aria-valuemax="26" aria-valuenow="7"></canvas>
       <div class="rij"><button type="button" class="hoor" id="draad-voor">Speel het voor</button><span class="bij">Of tik op de wand en sleep. Glijden is de bedoeling.</span></div>
       <p id="draad-tekst" class="uitkomst" aria-live="polite"></p>
     </div>
     <p class="bij">Alle klanken op deze pagina worden in je browser berekend. Het zijn schetsen van een stijl, geen opnames. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat.</p>
-    <div class="leeswijzer"><p>De blauwe strepen liggen naast de pianotoetsen. Daar woont deze muziek. Hieronder lees je hoe ze van een veranda in Mississippi op alle podia van de wereld terechtkwam.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <div class="leeswijzer"><p>De blauwe strepen liggen naast de pianotoetsen. Daar woont deze muziek. Hieronder lees je hoe ze van een veranda in Mississippi op alle podia van de wereld terechtkwam. Links naar andere sites openen in een nieuw venster.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
   </div>
 </header>
 
@@ -34,13 +35,14 @@
   <h2>Een eeuw op reis</h2>
   <p>De blues heeft geen geboortedatum en geen uitvinder. Ze heeft wel een route. Schuif door de jaren en kijk waar het gebeurt. Let op de jaren na 1940: dan trekt de muziek met haar publiek mee langs het spoor naar het noorden.</p>
   <figure class="proef vast">
+    <p class="eerst"><b>De kaart van de blues, jaar voor jaar.</b> Elke stip is een plaats waar dat jaar iets gebeurt. De blauwe lijn is de Mississippi, de dunne bruine lijn het spoor van New Orleans naar Chicago. Let op hoe de stippen na 1940 langs dat spoor omhoog kruipen.</p>
     <div class="jaar"><output id="o-reis" for="reis"></output><b id="reis-volk"></b></div>
     <canvas id="p-reis" role="img" aria-label="Kaart van het zuiden en midden van de Verenigde Staten, met de rivier de Mississippi, de spoorlijn van New Orleans naar Chicago en de plaatsen waar in het gekozen jaar iets gebeurt."></canvas>
     <input type="range" id="reis" min="1865" max="2026" value="1903" aria-label="Jaar">
     <div class="rij"><button type="button" class="hoor" id="reis-speel">Laat de jaren lopen</button><span class="bij">Klik op een plaats voor wat er gebeurde.</span></div>
     <p id="reis-tekst"></p>
   </figure>
-  <p>Spring naar een tijdvak, of lees gewoon door. Bij elk moment hoort een schets van hoe het toen klonk. Zet spelers uit en je hoort wie wat doet.</p>
+  <p>Spring naar een tijdvak, of lees gewoon door. Bij elk moment hoort een schets van hoe het toen klonk, en vaak een link naar de echte opname en naar de bron. Zet spelers uit en je hoort wie wat doet.</p>
   <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
 </section>
 
@@ -54,6 +56,7 @@
   <h3>Eén stem die acht man tilt</h3>
   <p>Een spoorrail van tien meter weegt al gauw een halve ton. Duwt iedereen op zijn eigen moment, dan gebeurt er niets. Duwt iedereen op dezelfde tel, dan schuift hij. Daarom betaalde de spoorwegmaatschappij een man die zong. Hoe goed luistert jouw ploeg?</p>
   <figure class="proef vast">
+    <p class="eerst"><b>Acht mannen, één kromme rail.</b> De balk laat zien hoeveel kracht er op één moment op de rail komt. Schuif naar rechts, dan gaan ze naar de zanger luisteren. Kijk wanneer de duwen samenvallen.</p>
     <canvas id="p-rails" role="img" aria-label="Acht mannen met een breekijzer duwen een kromme rail recht. Een balk toont hoeveel kracht er op één moment komt."></canvas>
     <div><label for="volgt">Zoveel volgen ze de zanger <output id="o-volgt" for="volgt"></output></label><input type="range" id="volgt" min="0" max="100" value="0"></div>
     <div class="rij"><button type="button" class="hoor" id="rails-hoor">Aan het werk</button><button type="button" id="rails-weer">Buig de rail weer krom</button></div>
@@ -68,6 +71,7 @@
   <h3>Leg je eigen couplet</h3>
   <p>Zeg iets. Zeg het nog eens. Geef dan antwoord. Die herhaling lijkt zuinig, maar ze lost iets op: tijdens de tweede keer heeft de zanger vier maten om te bedenken hoe het afloopt. Kies je regels en bepaal hoe treurig de blauwe toon ligt.</p>
   <figure class="proef vast">
+    <p class="eerst"><b>Zo zit een blues van twaalf maten in elkaar:</b> een regel, dezelfde regel nog eens, en dan het antwoord. Kies eerst een rijm, dan een vraag en een antwoord. Het blad eronder vult zich vanzelf.</p>
     <div class="rij" id="vers-rijm" role="group" aria-label="Kies een rijm"></div>
     <div class="twee"><div class="groep"><span>De vraag, twee keer</span><div id="vers-a" role="group" aria-label="Kies de vraag"></div></div><div class="groep"><span>Het antwoord</span><div id="vers-b" role="group" aria-label="Kies het antwoord"></div></div></div>
     <div id="vers-blad"></div>
@@ -89,6 +93,7 @@
   <h3>Eén gitaar, drie baantjes</h3>
   <p>Een band kost geld. Dus speelt je duim de bas, doen je vingers de melodie en stampt je voet de maat. Hoe je dat werk verdeelt, hangt af van waar je opgroeide. Zet de duim uit en merk wat er wegvalt.</p>
   <figure class="proef vast">
+    <p class="eerst"><b>Eén rij is één taak:</b> stem, vingers, duim of voet. Van links naar rechts loopt de tijd. Zet bij elke streek dezelfde rij uit en hoor wat er dan ontbreekt.</p>
     <div class="rij" id="streek" role="group" aria-label="Kies een streek"></div>
     <button type="button" class="hoor" id="streek-hoor">Luister</button>
     <div id="streek-bord"></div>
@@ -113,6 +118,7 @@
   <h3>Waarom de gitaar aan de stroom moest</h3>
   <div class="met-foto"><div><p>Op een veranda hoort iedereen je. In een juke joint wordt dat al lastiger. Zo heette in het zuiden een houten kroeg aan de rand van de velden, waar op zaterdag werd gedronken, gegokt en gedanst. Daar kon je stampen om boven het publiek uit te komen. In de stad was stampen niet meer genoeg.</p><p>In een kroeg in Chicago praat het publiek erdoorheen, en hoe voller het wordt, hoe harder iedereen gaat praten om zichzelf te verstaan. Vul de zaak en kijk wie de gitaar nog hoort.</p></div><figure class="foto" data-foto="juke"></figure></div>
   <figure class="proef vast">
+    <p class="eerst"><b>Je kijkt van boven op een kroeg.</b> Geel is een gast die de gitaar nog hoort, grijs is een gast die alleen gepraat hoort. De twee balken vergelijken het lawaai met de gitaar. Vul de zaak eerst met een gewone gitaar en wissel dan.</p>
     <canvas id="p-kroeg" role="img" aria-label="Bovenaanzicht van een kroeg. Gasten die de gitaar horen zijn geel, de anderen grijs. Twee balken vergelijken lawaai en gitaar in decibel."></canvas>
     <div class="twee"><div><label for="gasten">Gasten <output id="o-gasten" for="gasten"></output></label><input type="range" id="gasten" min="2" max="200" value="20"></div><div class="groep"><span>De muzikant speelt</span><div class="rij" id="kroeg-gitaar" role="group" aria-label="Kies een gitaar"></div></div></div>
     <button type="button" class="hoor" id="kroeg-hoor">Luister op drie meter</button>
@@ -120,6 +126,7 @@
   </figure>
   <p>Toen de versterker er eenmaal stond, zette iemand hem te hard. De buizen konden de golf niet meer volgen en sneden de toppen eraf. Officieel was dat een storing.</p>
   <figure class="proef vast">
+    <p class="eerst"><b>Dit is de toon van de gitaar, uitgerekt in de tijd.</b> Bruin is wat erin gaat, rood wat eruit komt. De stippellijnen zijn het uiterste wat de versterker aankan. Draai harder en kijk hoe de ronde toppen plat worden. Die platte kant hoor je als gruis.</p>
     <canvas id="p-golf" role="img" aria-label="Een geluidsgolf die tegen de grens van de versterker botst. De toppen worden plat."></canvas>
     <div><label for="open">De volumeknop <output id="o-open" for="open"></output></label><input type="range" id="open" min="0" max="100" value="45"></div>
     <button type="button" class="hoor" id="golf-hoor">Speel</button>
@@ -129,11 +136,13 @@
   <h3>Een harmonica achterstevoren gebruiken</h3>
   <p>De mondharmonica van een paar dubbeltjes kwam uit Duitsland en was gemaakt voor volksliedjes. Zwarte muzikanten ontdekten dat hij beter wordt als je hem verkeerd gebruikt: in een andere toonsoort dan erop staat, en vooral zuigend. Houd een vakje ingedrukt. De ronde vakjes zijn gebogen tonen, die de fabriek er niet in heeft gestopt.</p>
   <figure class="proef vast">
+    <p class="eerst"><b>Een mondharmonica, van voren bekeken.</b> Boven de nummers blaas je, eronder zuig je. Groene vakjes passen bij het akkoord van de band, blauwe zijn blauwe tonen. Wissel de manier van spelen en kijk waar de kleuren heen verhuizen.</p>
     <div class="rij" id="harp-pos" role="group" aria-label="Kies hoe je speelt"></div>
     <div id="harp" role="group" aria-label="Mondharmonica met tien gaten. Boven de nummers blazen, eronder zuigen."></div>
     <div class="uitleg-kleur"><span style="--k:#9fdcc6">hoort bij het thuisakkoord</span><span style="--k:#8cc0f8">blauwe toon</span><span style="--k:#fff">boven de nummers blazen, eronder zuigen</span></div>
     <div class="rij"><button type="button" class="hoor" id="harp-band">Zet de band eronder</button><span class="bij">Cijfertoetsen 1 tot en met 0 zuigen, met shift blazen.</span></div>
     <p id="harp-stand" class="uitkomst" aria-live="polite"></p>
+    <p class="eerst"><b>Dezelfde harmonica van opzij, opengesneden.</b> Links zit je mond, in het gat zitten twee metalen tongetjes. Het rode tongetje trilt en maakt de toon, de blauwe pijl is de lucht.</p>
     <svg id="p-riet" viewBox="0 0 560 244" role="img" aria-label="Doorsnede van mond en harmonica, met twee metalen tongetjes in één gat."></svg>
     <p id="harp-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
@@ -146,6 +155,7 @@
   <h3>Eén noot die blijft staan</h3>
   <p>B.B. King speelde zelden akkoorden en kon naar eigen zeggen niet tegelijk zingen en spelen. Zijn gitaar kreeg haar eigen regels, als een tweede zangeres. Wat maakt één noot tot een stem? De weg ernaartoe en wat er daarna mee gebeurt.</p>
   <figure class="proef vast">
+    <p class="eerst"><b>Eén noot, van aanslag tot uitklinken.</b> Omhoog in de tekening is hoger van toon. Eerst zie je hoe de gitarist de snaar opduwt, daarna het trillen. Een rechte lijn klinkt als een piano.</p>
     <canvas id="p-noot" role="img" aria-label="De hoogte van één noot in de tijd: eerst omhoog geduwd, daarna trillend."></canvas>
     <div class="rij" id="noot-keuze" role="group" aria-label="Kies een manier"></div>
     <div class="twee">
@@ -171,9 +181,41 @@
   <details class="diep"><summary>Lenen, stelen en het papier waarop het staat</summary><div class="diep-in"><p>In de blues was een regel van een ander hergebruiken geen diefstal. Coupletten zwierven rond, zoals grappen rondzwerven. Robert Johnson bouwde ‘Sweet Home Chicago’ op een ouder liedje van Kokomo Arnold. Zolang iedereen arm was en iedereen leende, deed het weinig kwaad.</p><p>Auteursrecht kent dat systeem niet. Het wil één naam en één datum. Wie in de jaren twintig opnam, kreeg meestal een vast bedrag en stond de rechten af, vaak zonder dat het erbij gezegd werd. Later werd er miljoenen aan verdiend door wie het papier had. Willie Dixon richtte in de jaren tachtig met geld uit zijn schikkingen de Blues Heaven Foundation op, die muzikanten hielp hun rechten terug te halen. Hij wist hoe het werkte. Hij had er zelf dertig jaar aan de verkeerde kant van gezeten.</p></div></details>
 </section>
 
+<section id="lied">
+  <h2>Eén liedje, tachtig jaar onderweg</h2>
+  <p>Veertien tijdvakken zijn veel. Volg daarom ook eens één liedje. Het duikt op in Memphis en Atlanta, verhuist mee naar Chicago, steekt over naar Londen en eindigt in een ruzie over wiens naam eronder mag. In het klein is dat de hele geschiedenis van de blues.</p>
+  <div class="reeks vast">
+    <p class="eerst"><b>Van boven naar beneden loopt de tijd.</b> Een gevuld blokje betekent dat dit onderdeel in de opname zit, een leeg blokje dat het vervangen is. Luister er drie achter elkaar: 1929, 1950 en 1966.</p>
+    <ol>
+      <li><b class="j">1928</b><div><h3>Cannon’s Jug Stompers</h3><p class="titel">‘Minglewood Blues’</p><p>Drie man met een banjo, een mondharmonica en een kruik nemen in Memphis een liedje op. Voor zover bekend staat de melodie hier voor het eerst op een plaat. De bekende woorden ontbreken nog.</p><p class="blokjes"><span class="vol">de melodie</span><span class="leeg">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Cannon%E2%80%99s%20Jug%20Stompers%20Minglewood%20Blues%201928" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">1929</b><div><h3>Hambone Willie Newbern</h3><p class="titel">‘Roll and Tumble Blues’</p><p>In Atlanta zingt Newbern op 14 maart de regels die blijven plakken: iemand rolt en woelt de hele nacht, en huilt de hele dag. Op het etiket staat hij als schrijver.</p><p class="blokjes"><span class="vol">de melodie</span><span class="vol">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Hambone%20Willie%20Newbern%20Roll%20and%20Tumble%20Blues%201929" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">1936</b><div><h3>Robert Johnson</h3><p class="titel">‘If I Had Possession Over Judgment Day’</p><p>Johnson houdt de muziek en schrijft er een nieuwe tekst op, bozer en groter. De maatschappij laat de opname liggen. Pas in 1961 kan iemand hem kopen.</p><p class="blokjes"><span class="vol">de melodie</span><span class="leeg">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Robert%20Johnson%20If%20I%20Had%20Possession%20Over%20Judgment%20Day" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">1950</b><div><h3>Baby Face Leroy Trio</h3><p class="titel">‘Rollin’ and Tumblin’’</p><p>Drie mannen in Chicago neuriën, kreunen en schreeuwen zich erdoorheen, twee plaatkanten lang. Leroy Foster drumt, Little Walter blaast. De gitarist is Muddy Waters, die eigenlijk bij een ander label hoort.</p><p class="blokjes"><span class="vol">de melodie</span><span class="vol">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Baby%20Face%20Leroy%20Trio%20Rollin%20and%20Tumblin%201950" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">1950</b><div><h3>Muddy Waters</h3><p class="titel">‘Rollin’ and Tumblin’’</p><p>Nog hetzelfde jaar neemt Waters het voor zijn eigen label opnieuw op, met alleen een bassist erbij. Zijn biograaf Robert Gordon vindt de wilde versie beter. Deze wordt wel de beroemde.</p><p class="blokjes"><span class="vol">de melodie</span><span class="vol">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Muddy%20Waters%20Rollin%20and%20Tumblin%201950" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">1961</b><div><h3>Howlin’ Wolf</h3><p class="titel">‘Down in the Bottom’</p><p>Zelfde glijdende gitaar, ander verhaal: een man moet haastig door het raam weg. Als schrijver staat Willie Dixon vermeld.</p><p class="blokjes"><span class="vol">de melodie</span><span class="leeg">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Howlin%20Wolf%20Down%20in%20the%20Bottom%201961" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">1966</b><div><h3>Cream</h3><p class="titel">‘Rollin’ and Tumblin’’</p><p>Drie jonge Britten spelen het zo hard als hun versterkers toelaten. De mondharmonica jaagt, er is geen bas. Een generatie rockfans leert het lied zo kennen.</p><p class="blokjes"><span class="vol">de melodie</span><span class="vol">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Cream%20Rollin%20and%20Tumblin%201966" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+      <li><b class="j">2006</b><div><h3>Bob Dylan</h3><p class="titel">‘Rollin’ and Tumblin’’</p><p>Dylan houdt het eerste couplet, schrijft de rest zelf en zet alleen zijn eigen naam eronder. Daar komt ruzie over. Zijn verdedigers zeggen dat iedereen in deze rij hetzelfde deed. Zijn critici zeggen dat niet iedereen in deze rij er rijk van werd.</p><p class="blokjes"><span class="vol">de melodie</span><span class="vol">de bekende woorden</span> <a href="https://www.youtube.com/results?search_query=Bob%20Dylan%20Rollin%20and%20Tumblin%20Modern%20Times" target="_blank" rel="noopener">Zoek de opname op YouTube</a></p></div></li>
+    </ol>
+  </div>
+  <p>Wie heeft het nu geschreven? Newbern kreeg de eer, maar ook hij nam de melodie ergens vandaan. Vermoedelijk was ze al oud toen de eerste microfoon werd neergezet. Een blues is geen boek met een schrijver. Het lijkt meer op een recept dat elke keuken aanpast.</p>
+  <p class="bij">Bronnen: <a href="https://en.wikipedia.org/wiki/Rollin%27_and_Tumblin%27" target="_blank" rel="noopener">Wikipedia over het lied</a>, <a href="https://jasobrecht.substack.com/p/rollin-and-tumblin" target="_blank" rel="noopener">Jas Obrecht over de vroegste opnames</a> en <a href="https://www.wikiwand.com/en/articles/Modern_Times_(Bob_Dylan_album)" target="_blank" rel="noopener">over de plaat van Dylan</a>.</p>
+</section>
+
 <section><div id="vak-door"></div></section>
 <section><div id="vak-bron"></div></section>
 <section><div id="vak-nu"></div></section>
+
+<section id="verwant">
+  <h2>Hier gaat de draad verder</h2>
+  <ul class="verwanten">
+    <li><a href="../jazz/"><img src="../foto/jazz.jpg" alt="" loading="lazy"><b>Jazz</b><span>Hetzelfde schema van twaalf maten, in twintig stijlen.</span></a></li>
+    <li><a href="../soul-en-funk/"><img src="../foto/soul-en-funk.jpg" alt="" loading="lazy"><b>Soul en funk</b><span>Wat er gebeurt als de blues de kerk weer binnenloopt.</span></a></li>
+    <li><a href="../metal/"><img src="../foto/metal.jpg" alt="" loading="lazy"><b>Hardrock en metal</b><span>Muddy’s versterker, nog vijftig jaar harder gezet.</span></a></li>
+    <li><a href="../hiphop/"><img src="../foto/hiphop.jpg" alt="" loading="lazy"><b>Hiphop</b><span>Weer iemand die ‘ik’ zegt, over een patroon dat blijft draaien.</span></a></li>
+    <li><a href="../muziek-in-je-brein/"><img src="../foto/muziek-in-je-brein.jpg" alt="" loading="lazy"><b>Muziek in je brein</b><span>Waarom een treurig lied kan opluchten.</span></a></li>
+    <li><a href="../zingen/"><img src="../foto/zingen.jpg" alt="" loading="lazy"><b>Zingen</b><span>Hoe Howlin’ Wolf zijn stem liet grommen zonder hem te slopen.</span></a></li>
+  </ul>
+</section>
 
 <section id="bronnen">
   <h2>Verder lezen en luisteren</h2>
@@ -190,10 +232,10 @@
   </ul>
   <details class="diep"><summary>Bronnen en verantwoording</summary><div class="diep-in">
     <p>Geschreven in december 2026. Alle muziek en alle coupletten zijn voor deze pagina gemaakt. Ze volgen de regels van een stijl en doen geen bestaande opname na.</p>
-    <p>Jaartallen en namen zijn nagelopen op Wikipedia, onder meer bij <a href="https://en.wikipedia.org/wiki/Blues">Blues</a>, <a href="https://en.wikipedia.org/wiki/Origins_of_the_blues">Origins of the blues</a>, <a href="https://en.wikipedia.org/wiki/Diddley_bow">Diddley bow</a>, <a href="https://en.wikipedia.org/wiki/Stono_Rebellion">Stono Rebellion</a>, <a href="https://en.wikipedia.org/wiki/Slave_Songs_of_the_United_States">Slave Songs of the United States</a>, <a href="https://en.wikipedia.org/wiki/Gandy_dancer">Gandy dancer</a>, <a href="https://en.wikipedia.org/wiki/Dallas_Blues">Dallas Blues</a>, <a href="https://en.wikipedia.org/wiki/Crazy_Blues">Crazy Blues</a>, <a href="https://en.wikipedia.org/wiki/Race_record">Race record</a>, <a href="https://en.wikipedia.org/wiki/Paramount_Records">Paramount Records</a>, <a href="https://en.wikipedia.org/wiki/Ma_Rainey">Ma Rainey</a>, <a href="https://en.wikipedia.org/wiki/Blind_Lemon_Jefferson">Blind Lemon Jefferson</a>, <a href="https://en.wikipedia.org/wiki/Charley_Patton">Charley Patton</a>, <a href="https://en.wikipedia.org/wiki/Son_House">Son House</a>, <a href="https://en.wikipedia.org/wiki/Skip_James">Skip James</a>, <a href="https://en.wikipedia.org/wiki/Memphis_Minnie">Memphis Minnie</a>, <a href="https://en.wikipedia.org/wiki/Great_Mississippi_Flood_of_1927">de overstroming van 1927</a>, <a href="https://en.wikipedia.org/wiki/Mississippi_State_Penitentiary">Parchman</a>, <a href="https://en.wikipedia.org/wiki/Rhythm_Club_fire">de brand in Natchez</a>, <a href="https://en.wikipedia.org/wiki/King_Biscuit_Time">King Biscuit Time</a>, <a href="https://en.wikipedia.org/wiki/Muddy_Waters">Muddy Waters</a>, <a href="https://en.wikipedia.org/wiki/Howlin%27_Wolf">Howlin’ Wolf</a>, <a href="https://en.wikipedia.org/wiki/John_Lee_Hooker">John Lee Hooker</a>, <a href="https://en.wikipedia.org/wiki/B.B._King">B.B. King</a>, <a href="https://en.wikipedia.org/wiki/Willie_Dixon">Willie Dixon</a>, <a href="https://en.wikipedia.org/wiki/American_Folk_Blues_Festival">American Folk Blues Festival</a>, <a href="https://en.wikipedia.org/wiki/British_blues">British blues</a>, <a href="https://en.wikipedia.org/wiki/Cuby_%2B_Blizzards">Cuby + Blizzards</a>, <a href="https://en.wikipedia.org/wiki/Hill_country_blues">Hill country blues</a>, <a href="https://en.wikipedia.org/wiki/Alligator_Records">Alligator Records</a>, <a href="https://en.wikipedia.org/wiki/Mississippi_Blues_Trail">Mississippi Blues Trail</a> en <a href="https://en.wikipedia.org/wiki/Buddy_Guy">Buddy Guy</a>.</p>
-    <p>Robert Johnson: <a href="https://en.wikipedia.org/wiki/Robert_Johnson">Wikipedia</a> en de <a href="https://www.nps.gov/locations/lowermsdeltaregion/robert-johnson.htm">National Park Service</a>. Lenen en betalen: <a href="https://www.loudersound.com/features/how-the-blues-was-stolen">Louder, How the blues was stolen</a>. Lawaai in een volle zaal: J.H. Rindel, <i>Verbal communication and noise in eating establishments</i>, Applied Acoustics 71 (2010), en <a href="https://odeon.dk/pdf/BNAM%202012%20-%20Noise%20in%20eating%20establishments.pdf">zijn artikel voor BNAM 2012</a>. Mondharmonica: <a href="https://en.wikipedia.org/wiki/Richter-tuned_harmonica">Richter-tuned harmonica</a>. Inwoners van Chicago: <a href="https://en.wikipedia.org/wiki/Great_Migration_(African_American)">Great Migration</a>; de aantallen voor 1920, 1930 en 1950 zijn uit percentages afgeleid, en de kaart trekt daartussen een rechte lijn.</p>
-    <p>Het laatste jaar: <a href="https://bluesmatters.com/news/blues-music-awards-2026-winners-crowned-in-memphis/">Blues Matters over de Blues Music Awards 2026</a>, <a href="https://bluesroadhouse.com/2026/02/01/roadhouse-blues-news-here-are-the-2026-grammy-awards-for-blues-roots-and-americana-albums">Blues Roadhouse over de Grammy’s van 2026</a>, <a href="https://www.alligator.com/">Alligator Records</a> en <a href="https://en.wikipedia.org/wiki/Sinners_(2025_film)">Sinners</a>. Cuby: <a href="https://cubymuseumgrolloo.nl/">het C+B Museum in Grolloo</a>.</p>
-    <p>Algemene kennis, niet per stuk opgezocht: een deel van de anekdotes en luistervoorbeelden, de natuurkunde van snaar en tongetje, de theorieën over de blauwe toon, de streekstijlen en de literatuurlijst. De kaart is gemaakt met gegevens van <a href="https://www.naturalearthdata.com/">Natural Earth</a>, publiek domein.</p></div></details>
+    <p>Jaartallen en namen zijn nagelopen op Wikipedia, onder meer bij <a href="https://en.wikipedia.org/wiki/Blues" target="_blank" rel="noopener">Blues</a>, <a href="https://en.wikipedia.org/wiki/Origins_of_the_blues" target="_blank" rel="noopener">Origins of the blues</a>, <a href="https://en.wikipedia.org/wiki/Diddley_bow" target="_blank" rel="noopener">Diddley bow</a>, <a href="https://en.wikipedia.org/wiki/Stono_Rebellion" target="_blank" rel="noopener">Stono Rebellion</a>, <a href="https://en.wikipedia.org/wiki/Slave_Songs_of_the_United_States" target="_blank" rel="noopener">Slave Songs of the United States</a>, <a href="https://en.wikipedia.org/wiki/Gandy_dancer" target="_blank" rel="noopener">Gandy dancer</a>, <a href="https://en.wikipedia.org/wiki/Dallas_Blues" target="_blank" rel="noopener">Dallas Blues</a>, <a href="https://en.wikipedia.org/wiki/Crazy_Blues" target="_blank" rel="noopener">Crazy Blues</a>, <a href="https://en.wikipedia.org/wiki/Race_record" target="_blank" rel="noopener">Race record</a>, <a href="https://en.wikipedia.org/wiki/Paramount_Records" target="_blank" rel="noopener">Paramount Records</a>, <a href="https://en.wikipedia.org/wiki/Ma_Rainey" target="_blank" rel="noopener">Ma Rainey</a>, <a href="https://en.wikipedia.org/wiki/Blind_Lemon_Jefferson" target="_blank" rel="noopener">Blind Lemon Jefferson</a>, <a href="https://en.wikipedia.org/wiki/Charley_Patton" target="_blank" rel="noopener">Charley Patton</a>, <a href="https://en.wikipedia.org/wiki/Son_House" target="_blank" rel="noopener">Son House</a>, <a href="https://en.wikipedia.org/wiki/Skip_James" target="_blank" rel="noopener">Skip James</a>, <a href="https://en.wikipedia.org/wiki/Memphis_Minnie" target="_blank" rel="noopener">Memphis Minnie</a>, <a href="https://en.wikipedia.org/wiki/Great_Mississippi_Flood_of_1927" target="_blank" rel="noopener">de overstroming van 1927</a>, <a href="https://en.wikipedia.org/wiki/Mississippi_State_Penitentiary" target="_blank" rel="noopener">Parchman</a>, <a href="https://en.wikipedia.org/wiki/Rhythm_Club_fire" target="_blank" rel="noopener">de brand in Natchez</a>, <a href="https://en.wikipedia.org/wiki/King_Biscuit_Time" target="_blank" rel="noopener">King Biscuit Time</a>, <a href="https://en.wikipedia.org/wiki/Muddy_Waters" target="_blank" rel="noopener">Muddy Waters</a>, <a href="https://en.wikipedia.org/wiki/Howlin%27_Wolf" target="_blank" rel="noopener">Howlin’ Wolf</a>, <a href="https://en.wikipedia.org/wiki/John_Lee_Hooker" target="_blank" rel="noopener">John Lee Hooker</a>, <a href="https://en.wikipedia.org/wiki/B.B._King" target="_blank" rel="noopener">B.B. King</a>, <a href="https://en.wikipedia.org/wiki/Willie_Dixon" target="_blank" rel="noopener">Willie Dixon</a>, <a href="https://en.wikipedia.org/wiki/American_Folk_Blues_Festival" target="_blank" rel="noopener">American Folk Blues Festival</a>, <a href="https://en.wikipedia.org/wiki/British_blues" target="_blank" rel="noopener">British blues</a>, <a href="https://en.wikipedia.org/wiki/Cuby_%2B_Blizzards" target="_blank" rel="noopener">Cuby + Blizzards</a>, <a href="https://en.wikipedia.org/wiki/Hill_country_blues" target="_blank" rel="noopener">Hill country blues</a>, <a href="https://en.wikipedia.org/wiki/Alligator_Records" target="_blank" rel="noopener">Alligator Records</a>, <a href="https://en.wikipedia.org/wiki/Mississippi_Blues_Trail" target="_blank" rel="noopener">Mississippi Blues Trail</a> en <a href="https://en.wikipedia.org/wiki/Buddy_Guy" target="_blank" rel="noopener">Buddy Guy</a>.</p>
+    <p>Robert Johnson: <a href="https://en.wikipedia.org/wiki/Robert_Johnson" target="_blank" rel="noopener">Wikipedia</a> en de <a href="https://www.nps.gov/locations/lowermsdeltaregion/robert-johnson.htm" target="_blank" rel="noopener">National Park Service</a>. Lenen en betalen: <a href="https://www.loudersound.com/features/how-the-blues-was-stolen" target="_blank" rel="noopener">Louder, How the blues was stolen</a>. Lawaai in een volle zaal: J.H. Rindel, <i>Verbal communication and noise in eating establishments</i>, Applied Acoustics 71 (2010), en <a href="https://odeon.dk/pdf/BNAM%202012%20-%20Noise%20in%20eating%20establishments.pdf" target="_blank" rel="noopener">zijn artikel voor BNAM 2012</a>. Mondharmonica: <a href="https://en.wikipedia.org/wiki/Richter-tuned_harmonica" target="_blank" rel="noopener">Richter-tuned harmonica</a>. Inwoners van Chicago: <a href="https://en.wikipedia.org/wiki/Great_Migration_(African_American)" target="_blank" rel="noopener">Great Migration</a>; de aantallen voor 1920, 1930 en 1950 zijn uit percentages afgeleid, en de kaart trekt daartussen een rechte lijn.</p>
+    <p>Het laatste jaar: <a href="https://bluesmatters.com/news/blues-music-awards-2026-winners-crowned-in-memphis/" target="_blank" rel="noopener">Blues Matters over de Blues Music Awards 2026</a>, <a href="https://bluesroadhouse.com/2026/02/01/roadhouse-blues-news-here-are-the-2026-grammy-awards-for-blues-roots-and-americana-albums" target="_blank" rel="noopener">Blues Roadhouse over de Grammy’s van 2026</a>, <a href="https://www.alligator.com/" target="_blank" rel="noopener">Alligator Records</a> en <a href="https://en.wikipedia.org/wiki/Sinners_(2025_film)" target="_blank" rel="noopener">Sinners</a>. Cuby: <a href="https://cubymuseumgrolloo.nl/" target="_blank" rel="noopener">het C+B Museum in Grolloo</a>.</p>
+    <p>Algemene kennis, niet per stuk opgezocht: een deel van de anekdotes en luistervoorbeelden, de natuurkunde van snaar en tongetje, de theorieën over de blauwe toon, de streekstijlen en de literatuurlijst. De kaart is gemaakt met gegevens van <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, publiek domein.</p></div></details>
 </section>
 <footer><p><a href="../">← Alle onderwerpen</a></p><p>Verwant: <a href="../jazz/">jazz</a>, <a href="../metal/">hardrock en metal</a>, <a href="../soul-en-funk/">soul en funk</a>, <a href="../hiphop/">hiphop</a> en <a href="../notenleer/">notenleer</a>.</p></footer>
 </main>
@@ -204,16 +246,17 @@
 <script src="teken.js?v=1"></script>
 <script src="speler.js?v=1"></script>
 <script src="kaart.js?v=1"></script>
-<script src="tijdperken.js?v=1"></script>
-<script src="fotos.js?v=1"></script>
-<script src="tijd.js?v=1"></script>
+<script src="tijdperken.js?v=2"></script>
+<script src="fotos.js?v=2"></script>
+<script src="bronnen.js?v=1"></script>
+<script src="tijd.js?v=2"></script>
 <script src="kop.js?v=1"></script>
 <script src="rails.js?v=1"></script>
 <script src="vers.js?v=1"></script>
 <script src="streken.js?v=1"></script>
 <script src="raad.js?v=1"></script>
 <script src="kroeg.js?v=1"></script>
-<script src="harp.js?v=1"></script>
+<script src="harp.js?v=2"></script>
 <script src="noot.js?v=1"></script>
 <script src="reis.js?v=1"></script>
 <script src="verdieping.js?v=1"></script>
