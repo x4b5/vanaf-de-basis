@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'kleur', vragen: [
+  { vraag: 'Een rode auto staat onder een oranjegele natriumlamp. Waarom lijkt hij bijna zwart?', naar: 'licht',
+    goed: ['Er is geen rood licht om terug te kaatsen', 'De lak kan alleen teruggeven wat er in het licht zit. Zonder rood in de lamp is er geen rode auto.'],
+    fout: [['De lamp is te zwak om kleur te zien', 'Ook een heel felle natriumlamp helpt niet. Het gaat om welke kleuren erin zitten.'], ['Je ogen zijn nog niet aan het donker gewend', 'Wachten helpt niet. Een foto laat precies hetzelfde zien.']] },
+  { vraag: 'Newton stuurde één kleur door een tweede prisma, en die kleur bleef gelijk. Wat bewees dat?', naar: 'licht', kop: 'Een gaatje in het luik',
+    goed: ['Het prisma maakt de kleuren niet', 'Ze zaten al in het witte licht. Het glas haalt ze alleen uit elkaar.'],
+    fout: [['Het prisma maakt wit licht vuil', 'Dat dacht men juist. Dan had het tweede prisma de kleur ook moeten veranderen.'], ['Er is maar één echte kleur in zonlicht', 'Uit het eerste prisma kwamen alle kleuren. Elke kleur apart bleef daarna zichzelf.']] },
+  { vraag: 'Je scherm heeft alleen rode, groene en blauwe lampjes. Hoe kan een citroen er dan geel op zijn?', naar: 'oog', kop: 'Geel dat geen geel is',
+    goed: ['Je kegels geven dan dezelfde drie signalen', 'Rood en groen samen prikkelen je kegels net als echt geel. Meer dan die drie getallen krijgt je brein niet.'],
+    fout: [['De lampjes mengen onderweg tot echt geel licht', 'Er komt geen geel licht uit het scherm. Het mengen gebeurt in je oog en je brein.'], ['Je hebt een aparte soort kegels die op geel licht reageert', 'Je hebt drie soorten, en geen daarvan is voor geel. Geel ontstaat uit de vergelijking.']] },
+  { vraag: 'De een heeft zestien keer zoveel lange kegels als de ander. Wat zie je daarvan terug in hoe ze zuiver geel aanwijzen?', naar: 'ogen',
+    goed: ['Bijna niets', 'Het brein stelt zijn nulpunt bij op de wereld om je heen. Zuiver geel ligt bij bijna iedereen rond dezelfde golflengte.'],
+    fout: [['Een groot verschil: de een ziet alles veel roder', 'Dat zou je verwachten. Toch maakt juist dit grote verschil het minst uit.'], ['Een van de twee is kleurenblind', 'Beiden hebben alle drie de soorten kegels en gewoon kleurenzicht. Alleen de verhouding verschilt.']] },
+  { vraag: 'Waarom zijn er veel meer kleurenblinde mannen dan vrouwen?', naar: 'kleurenblind', kop: 'Waarom vooral mannen',
+    goed: ['Mannen hebben maar één X-chromosoom', 'Daar liggen de genen voor het lange en het middellange pigment. Een vrouw heeft met haar tweede X een reserve.'],
+    fout: [['Mannen erven het altijd van hun vader', 'Een zoon krijgt van zijn vader een Y. De fout op de X komt van zijn moeder.'], ['Mannen hebben minder kegels in hun ogen', 'Het gaat om welke pigmenten er zijn, niet om het aantal kegels.']] },
+  { vraag: 'Miljoenen mensen zagen dezelfde foto van een jurk, de een blauw met zwart en de ander wit met goud. Waar zat het verschil?', naar: 'brein',
+    goed: ['In het licht dat hun brein aannam', 'Wie schaduw of blauwig licht vermoedt, trekt blauw af en houdt wit over. De foto gaf te weinig om zeker te zijn.'],
+    fout: [['In de instellingen van hun beeldscherm', 'Mensen naast elkaar bij hetzelfde scherm zagen het ook verschillend.'], ['In een oogafwijking bij een van de groepen', 'Geen van beiden had slechte ogen. Bij de meeste foto’s zien ze gewoon hetzelfde.']] },
+  { vraag: 'Het Russisch heeft twee woorden voor blauw. Wat weten we zeker?', naar: 'woorden', kop: 'Andere talen, andere grenzen',
+    goed: ['Russen trekken met hun woorden een extra grens', 'Dat verschilt per taal. Of het ook je waarneming verandert, is niet aangetoond.'],
+    fout: [['Russen zien meer soorten blauw dan wij', 'Een beroemde proef leek daarop te wijzen. Bij het overdoen in 2020 vonden andere onderzoekers niets.'], ['Russen onderscheiden twee blauwen altijd sneller', 'Dat was de uitkomst van 2007. Een nieuwe proef vond die winst niet terug.']] },
+  { vraag: 'Een hersenscan kan bij jou raden welke kleur je ziet, met wat hij bij anderen leerde. Is nu bewezen dat jouw rood hetzelfde voelt als mijn rood?', naar: 'rood',
+    goed: ['Nee, alleen dat onze breinen het gelijk verwerken', 'Hoe het voelt, meet een scan niet. Dat schrijven de onderzoekers er zelf bij.'],
+    fout: [['Ja, want dezelfde plekken in het brein doen mee', 'Dezelfde bouw is een sterke aanwijzing voor gelijke verwerking. De stap naar beleving is geen meting.'], ['Nee, want ieder brein gebruikt voor kleur andere plekken', 'De scan liet juist zien dat de plekken overeenkomen. Dat is wel iets nieuws.']] }
+] };

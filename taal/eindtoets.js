@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'taal', vragen: [
+  { vraag: 'In spraak zitten geen spaties. Hoe kan een baby toch woorden uit de stroom halen?', naar: 'leren-praten',
+    goed: ['Hij merkt welke klanken vaak op elkaar volgen', 'Binnen een woord ligt de volgende lettergreep vast. Op een grens kan er van alles komen.'],
+    fout: [['Hij hoort tussen alle woorden een korte pauze', 'Die pauzes zijn er niet. Dat merk je pas bij een taal die je niet kent.'], ['Hij leert eerst wat elk woord betekent', 'Baby’s van acht maanden deden het met onzinwoorden, die niets betekenen.']] },
+  { vraag: 'Een kind zei altijd "liep" en zegt ineens "loopte". Wat is er aan de hand?', naar: 'leren-praten', kop: 'Een regel die niemand je leerde',
+    goed: ['Het heeft een regel ontdekt', 'Dat woord heeft geen volwassene voorgezegd. Het kind maakt het zelf, met de regel voor verleden tijd.'],
+    fout: [['Het gaat achteruit met taal', 'Het lijkt een stap terug, en het is een doorbraak. Het kind past nu een regel toe.'], ['Het doet een ander kind na', 'Kinderen doen dit ook met verzonnen woorden die niemand ooit heeft gezegd.']] },
+  { vraag: 'Waarom zijn de dove kinderen van Managua zo belangrijk voor de taalkunde?', naar: 'leren-praten', kop: 'Het schoolplein waar een taal begon',
+    goed: ['Zij maakten samen een nieuwe taal', 'Niemand deed hun die voor. Jongere kinderen gebaarden vloeiender dan oudere.'],
+    fout: [['Zij leerden als eersten goed liplezen', 'Dat mislukte juist. De taal ontstond op het plein en in de bus.'], ['Zij bewezen dat taal helemaal aangeboren is', 'Dat blijft de ruzie. Beide kampen lezen deze waarneming op hun eigen manier.']] },
+  { vraag: 'Langs de Rijn verstaan buren elkaar steeds, maar de uiteinden niet. Waar houdt het Nederlands dan op?', naar: 'grens',
+    goed: ['Waar mensen de grens hebben getrokken', 'In de streektaal zelf zit geen plek voor de knip. Landen, scholen, bijbels en radio maakten er twee talen van.'],
+    fout: [['Waar buren elkaar niet meer kunnen verstaan', 'Zo’n plek is er langs de rivier niet. Elk dorp verstaat het volgende.'], ['Waar het eerste Duitse woord in de streektaal opduikt', 'Elk woord verandert op een andere plek. Je krijgt dan voor elk woord een andere grens.']] },
+  { vraag: 'Taal A heeft duizend sprekers en alle kinderen leren haar. Taal B heeft tienduizend sprekers, bijna allemaal ouder dan vijftig. Welke loopt meer gevaar?', naar: 'verdwijnen', kop: 'Een taal sterft bij de kinderen',
+    goed: ['Taal B', 'Het verlies begint onderaan, bij de kinderen. Zonder jonge sprekers is een taal binnen een mensenleven weg.'],
+    fout: [['Taal A', 'Klein zijn is niet het beslissende. Een taal van duizend mensen kan eeuwen meegaan als elk kind haar leert.'], ['Allebei evenveel', 'De leeftijd van de sprekers maakt het verschil, en die is hier heel anders.']] },
+  { vraag: 'Iemand zegt een onbekend schrift te hebben gelezen. Wat overtuigt het meest?', naar: 'ontcijferen', kop: 'Hoe weet je dat het geen inbeelding is?',
+    goed: ['Er klopt iets wat hij er niet zelf in stopte', 'Zoals de vaas met Xerxes in twee schriften, of het tablet met drievoeten naast een getekende drievoet.'],
+    fout: [['Er komt een mooi en samenhangend verhaal uit', 'Met genoeg fantasie kun je overal een verhaal in lezen. Dat bewijst nog niets.'], ['Er is een krachtige computer voor gebruikt', 'Die kan goed tellen, maar uit heel weinig tekst haalt ook een computer geen taal.']] },
+  { vraag: 'Je vindt een schrift met ongeveer 80 verschillende tekens. Wat is het waarschijnlijk?', naar: 'ontcijferen', kop: 'Eerst tellen',
+    goed: ['Een schrift met een teken per lettergreep', 'Een taal heeft meer lettergrepen dan losse klanken, en veel minder dan woorden. Lineair B heeft er zo’n 87.'],
+    fout: [['Een alfabet met een teken per klank', 'Daarvoor zijn er te veel. Een alfabet heeft er meestal enkele tientallen.'], ['Een schrift met een teken per woord', 'Daarvoor zijn er veel te weinig. Dan heb je er honderden tot duizenden nodig.']] },
+  { vraag: 'Lineair A kun je grotendeels hardop lezen, en toch begrijpt niemand het. Hoe kan dat?', naar: 'ontcijferen', kop: 'Wat nog dicht zit',
+    goed: ['De klanken zijn bekend, de taal niet', 'Net als wanneer jij een Finse zin voorleest. Klanken zijn nog geen betekenis.'],
+    fout: [['De tabletten zijn te beschadigd om te lezen', 'Er zijn genoeg leesbare tekens. Het ontbreekt aan een bekende taal of een tweetalige tekst.'], ['De betekenis is met opzet geheimgehouden', 'Het was een gewoon schrift voor wie de taal sprak. Alleen is er niemand meer die dat doet.']] }
+] };
