@@ -13,8 +13,9 @@
   const lijn = p => 'M' + p.map(q => P(q).map(f).join(' ')).join('L');
   const KANAAL = { 1: [[[120.2, 30.3], [120.6, 31.3], [119.4, 32.4], [119, 33.5], [117, 33.6], [114.3, 34.8], [112.5, 34.7]], [[113.6, 34.9], [114.5, 35.6], [116, 37.5], [116.4, 39.9]]], 2: [[[120.2, 30.3], [120.6, 31.3], [119.4, 32.4], [119, 33.5], [117.3, 34.5], [116.3, 36], [116.6, 38], [116.4, 39.9]]] };
   const MUUR = [[98.2, 39.8], [100.5, 39], [102.6, 37.8], [104, 37.3], [106.3, 38.7], [107.5, 37.6], [109.7, 38.3], [111.5, 39.5], [113.5, 40.3], [116, 40.4], [117.5, 40.6], [119.8, 40]];
-  const beeld = j => { let b = 0; G.forEach((g, i) => { if (Math.abs(g.j - j) < Math.abs(G[b].j - j)) b = i; }); return b; };
-  const jaar = (j, kort) => j < 0 ? `${String(-j).replace(/\B(?=(\d{3})+$)/g, '.')} v.Chr.` : j >= 2026 && !kort ? 'Nu' : String(Math.floor(j));
+  /* de kaart die er het dichtst bij ligt, maar nooit de Taiping vóór 1851 */
+  const beeld = j => { if (j > 1800 && j < 1851) j = 1800; let b = 0; G.forEach((g, i) => { if (Math.abs(g.j - j) < Math.abs(G[b].j - j)) b = i; }); return b; };
+  const jaar = (j, kort) => j < 0 ? `${(j > -1e4 ? -j : (-j).toLocaleString('nl-NL'))} v.Chr.` : j >= 2026 && !kort ? 'Nu' : String(Math.floor(j));
   let nr = 0;
   /* el: een svg. o: { i: nummer in GEBIEDEN, zicht: [x, y, breedte], hoogte: verhouding, stip: [lengte, breedte], naam: tekst bij de stip } */
   function teken(el, o) {
