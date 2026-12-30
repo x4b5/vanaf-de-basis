@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="evolutie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolutie vanaf de basis</title>
+<meta name="description" content="Stel een omgeving in en zie een soort in honderden generaties veranderen. Van motten op een boomstam tot de stamboom van al het leven.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="evolutie.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Hoe verandert een soort?</h1>
+      <div><p class="lede">Hier leven 240 dieren van een bedachte soort. Geen twee zijn precies gelijk. Kies een omgeving en laat de generaties lopen. Jij bepaalt alleen de omgeving. Aan de dieren zelf kun je niets veranderen.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="wereld">
+      <svg id="wereld" role="img" aria-label="Een landschap met een deel van de groep dieren. Lucht, grond en planten volgen de omgeving die je instelt; de tekst eronder vertelt wat er gebeurt."></svg>
+      <div class="bediening">
+        <div><label for="w-warmte">Temperatuur <output id="o-warmte" for="w-warmte"></output></label><input type="range" id="w-warmte" min="0" max="100" value="50"></div>
+        <div><label for="w-grond">Kleur van de grond <output id="o-grond" for="w-grond"></output></label><input type="range" id="w-grond" min="0" max="100" value="50"></div>
+        <div><label for="w-jagers">Roofvogels <output id="o-jagers" for="w-jagers"></output></label><input type="range" id="w-jagers" min="0" max="100" value="50"></div>
+      </div>
+      <div class="rijtje">
+        <div><p class="keuzekop">Of kies een plek</p><div class="keuzerij" id="w-plek"></div></div>
+        <div><p class="keuzekop">De omgeving verandert</p><div class="keuzerij" id="w-tempo"></div></div>
+      </div>
+      <div class="rijtje"><div class="keuzerij"><button type="button" class="vol" id="w-loop" aria-pressed="false">Laat lopen</button><button type="button" id="w-een">Eén generatie</button><button type="button" id="w-ver">100 generaties verder</button><button type="button" id="w-terug">Begin opnieuw</button></div></div>
+    </div>
+    <div class="stand">
+      <div><h2 id="w-gen">Generatie 0</h2><p class="uitkomst" id="w-tekst" aria-live="polite"></p><figure class="plaat"><svg id="portret" role="img" aria-label="Het gemiddelde dier in het begin en nu, naast elkaar"></svg><figcaption>Het gemiddelde dier, toen en nu.</figcaption></figure></div>
+      <figure class="plaat"><svg id="verloop" role="img" aria-label="Lijngrafiek van oorgrootte, vachtdikte, pootlengte en vachtkleur per generatie"></svg><figcaption>Het gemiddelde van de groep. De stippellijn is wat het best bij de omgeving past. Bij de kleur betekent 'veel': donker.</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="voorwaarden">
+    <h2>Geen enkel dier veranderde</h2>
+    <p>Volg je één dier, dan gebeurt er niets bijzonders. Het wordt geboren met bepaalde oren en gaat dood met dezelfde oren. Toch heeft de groep na honderd generaties andere oren. Daar zijn drie dingen voor nodig. Zet er een uit en kijk wat er in een hete omgeving overblijft.</p>
+    <div class="naast kaal">
+      <div><figure class="plaat"><svg id="drie-svg" role="img" aria-label="Gemiddelde oorgrootte over honderd generaties"></svg></figure><figure class="plaat" style="margin-top:12px"><svg id="drie-staal" role="img" aria-label="Een paar dieren uit de laatste generatie"></svg><figcaption>Een paar dieren uit generatie 100.</figcaption></figure></div>
+      <div class="stapel">
+        <div class="schakel" role="group" aria-label="De drie voorwaarden">
+          <button type="button" id="v-verschil" aria-pressed="true"><b>Verschillen</b><small>De dieren zijn niet allemaal gelijk.</small></button>
+          <button type="button" id="v-erfelijk" aria-pressed="true"><b>Erfelijkheid</b><small>Jongen lijken op hun ouders.</small></button>
+          <button type="button" id="v-selectie" aria-pressed="true"><b>Ongelijke kansen</b><small>Wie beter past, krijgt vaker jongen.</small></button>
+        </div>
+        <p class="uitkomst" id="drie-tekst" aria-live="polite"></p>
+        <div><button type="button" id="drie-weer">Doe het nog eens</button></div>
+      </div>
+    </div>
+    <p>Dit heet <b>natuurlijke selectie</b>. Charles Darwin en Alfred Russel Wallace kwamen er los van elkaar op. Hun stukken werden op 1 juli 1858 samen voorgelezen in Londen. Een jaar later verscheen Darwins boek <i>Over het ontstaan van soorten</i>. Hoe erfelijkheid werkte, wist toen geen van beiden.</p>
+    <div class="naast kaal">
+      <div class="stapel"><p>De verschillen komen uit het DNA. Bij het kopiëren daarvan ontstaan af en toe foutjes: <b>mutaties</b>. Een kind heeft er gemiddeld ongeveer zeventig die geen van beide ouders had. Ze ontstaan op toeval en houden geen rekening met wat nodig is. De meeste doen niets, sommige zijn schadelijk en een enkele helpt. Hoe zo'n verandering van één letter uitpakt, zie je bij <a href="../dna/">DNA aanpassen</a>.</p><p>Welke variant helpt, hangt af van de plek. In de woestijn zijn grote oren een radiator, op de poolvlakte een lek.</p></div>
+      <figure class="foto"><img src="foto/woestijnhaas.jpg" width="960" height="640" alt="Een magere haas met reusachtige oren, waar de zon rood doorheen schijnt." loading="lazy"><figcaption>De antilopehaas uit de woestijn van Arizona raakt warmte kwijt via zijn oren. Foto: <a href="https://commons.wikimedia.org/wiki/File:Antelope_jackrabbit_2.JPG">Luxil</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <h3>Gemeten op een eiland</h3>
+    <div class="naast kaal">
+      <div class="stapel">
+        <p>Op het eilandje Daphne Major, een van de Galapagoseilanden, meten Peter en Rosemary Grant sinds de jaren zeventig de snavels van vinken. In 1977 bleef de regen uit. Kleine zaden raakten op, en grote, harde zaden kraak je alleen met een dikke snavel.</p>
+        <p>Van 751 vinken waren er na de droogte nog 90 over. Hun snavel was gemiddeld een halve millimeter dikker dan die van de groep ervoor. Hun jongen erfden het grootste deel van dat verschil. Zet de schuiven op 0,53 en 0,78 en vergelijk de voorspelling met de meting.</p>
+        <figure class="plaat"><svg id="vink-svg" role="img" aria-label="Getallenlijn met de gemiddelde snaveldikte voor de droogte, van de overlevers en van hun jongen"></svg><figcaption>Dikte van de snavel in millimeters.</figcaption></figure>
+        <div><label for="v-s">Verschil tussen overlevers en de hele groep <output id="o-v-s" for="v-s"></output></label><input type="range" id="v-s" min="0" max="60" value="30"></div>
+        <div><label for="v-h">Deel dat erfelijk is <output id="o-v-h" for="v-h"></output></label><input type="range" id="v-h" min="0" max="100" value="40"></div>
+        <p id="vink-tekst" aria-live="polite"></p>
+      </div>
+      <figure class="foto"><img src="foto/vink.jpg" width="960" height="655" alt="Een kleine zwarte vogel met een korte, dikke snavel op een tak." loading="lazy"><figcaption>De middelste grondvink, de soort van de metingen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Geospiza_fortis.jpg">putneymark</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <p>In 2004 en 2005 was het weer droog. Toen woonde er ook een grotere vinkensoort op het eiland, die de grote zaden opat. Nu waren juist kleine snavels in het voordeel, en de gemiddelde snavel kromp. Wat goed is, hangt dus af van het moment.</p>
+    <details class="diep"><summary>De kwekersvergelijking en het model achter de dieren</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>R</mi><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mi>S</mi></mrow></math><p><i>S</i> is het verschil tussen de overlevers en de hele groep. <i>h</i>² is het deel van de verschillen dat van ouder op kind overgaat. <i>R</i> is hoeveel de volgende generatie opschuift. Voor de vinken: 0,78 × 0,53 = 0,41 mm, dus 9,72 mm. Gemeten is 9,70.</p></div>
+      <p>De formule voorspelt één stap goed en honderd stappen slecht. Selectie verbruikt de verschillen waar ze van leeft, en eigenschappen hangen aan elkaar vast. Een dikkere snavel gaat bij deze vinken samen met een groter lijf.</p>
+      <p>De dieren bovenaan hebben per eigenschap twaalf plekken in het DNA, met op elke plek een variant van vader en een van moeder. Elke variant telt voor 0 of 1. Daar komt wat ruis bij, voor de invloed van de omgeving. De kans om te overleven daalt met het kwadraat van de afstand tot het ideaal:</p>
+      <div class="formule"><math display="block"><mrow><mi>w</mi><mo>=</mo><mn>0,96</mn><mo>·</mo><mi>exp</mi><mo>(</mo><mo>−</mo><mo>∑</mo><msub><mi>s</mi><mi>i</mi></msub><msup><mrow><mo>(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>)</mo></mrow></math><p><i>z</i> is de eigenschap van het dier, θ het ideaal in deze omgeving en <i>s</i> hoe zwaar een afwijking telt.</p></div>
+      <p>Per overlevend dier komen er hooguit 2,6 jongen bij, tot de groep vol is met 240. Daalt de overleving lang onder 38 procent, dan sterft de soort uit. Redt de groep het net door zich aan te passen, dan heet dat <b>evolutionaire redding</b>. De mutatiekans is hier 1 op 1.000 per plek. In het echt is de kans per DNA-letter ongeveer honderdduizend keer kleiner, maar eigenschappen hangen vaak af van duizenden letters.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="berkenspanner">
+    <h2>Jij bent de vogel</h2>
+    <p>De berkenspanner is een mot die overdag stilzit op takken en stammen. Er zijn lichte en zwarte. Speel een vogel met haast: klik steeds op de mot die je het eerst ziet. Na tien happen krijgen de overgebleven motten jongen. Zet daarna roet op de stam en ga verder.</p>
+    <figure class="plaat"><svg id="stam" role="group" aria-label="Veertig lichte en zwarte motten op een boomstam. Klik op een mot om hem op te eten, of gebruik de knop eronder om vogels te laten kiezen."></svg></figure>
+    <div class="naast kaal">
+      <div class="stapel"><div><p class="keuzekop">De stam</p><div class="keuzerij" id="mot-bast"></div></div><p class="uitkomst" id="mot-tekst" aria-live="polite"></p><div class="keuzerij"><button type="button" id="mot-vogel">Laat vogels één generatie eten</button><button type="button" id="mot-weer">Begin opnieuw</button></div></div>
+      <figure class="plaat"><svg id="mot-lijn" role="img" aria-label="Aandeel zwarte motten per generatie"></svg></figure>
+    </div>
+    <p>Dit is echt gebeurd. In 1848 ving iemand in Manchester de eerste levende zwarte berkenspanner. Fabrieken hadden de bomen zwart gemaakt en het lichte korstmos gedood. In 1895 was daar 98 procent van de motten zwart. Na wetten voor schonere lucht draaide het om.</p>
+    <div class="naast gelijk duo kaal">
+      <figure class="foto"><img src="foto/licht.jpg" width="960" height="570" alt="Een witte mot met zwarte spikkels, vleugels gespreid." loading="lazy"><figcaption>De lichte vorm. Foto: <a href="https://commons.wikimedia.org/wiki/File:Biston.betularia.7200.jpg">Olaf Leillinger</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl">CC BY-SA 2.5</a>, verkleind.</figcaption></figure>
+      <figure class="foto"><img src="foto/zwart.jpg" width="960" height="465" alt="Een bijna geheel zwarte mot van dezelfde soort." loading="lazy"><figcaption>De zwarte vorm van dezelfde soort. Foto: <a href="https://commons.wikimedia.org/wiki/File:Biston.betularia.f.carbonaria.7209.jpg">Olaf Leillinger</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl">CC BY-SA 2.5</a>, verkleind.</figcaption></figure>
+    </div>
+    <h3>Hoe groot moet het nadeel zijn?</h3>
+    <p>De stippen zijn echte vangsten in en bij Liverpool. In 1959 was ruim negentig procent zwart. Zoek het nadeel waarmee de lijn door de stippen gaat.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="mot-echt" role="img" aria-label="Aandeel zwarte motten van 1959 tot 2005: vangsten als stippen, het model als lijn"></svg></figure>
+      <div class="stapel"><div><label for="mot-s">Zwart sterft per jaar vaker <output id="o-mot-s" for="mot-s"></output></label><input type="range" id="mot-s" min="0" max="30" value="5"></div><p class="uitkomst" id="mot-past" aria-live="polite"></p><p>Het nadeel hoeft dus niet groot te zijn. Een klein verschil dat elk jaar terugkomt, telt op.</p></div>
+    </div>
+    <details class="diep"><summary>De kritiek op het onderzoek, en het gen dat erachter zit</summary><div class="diep-in">
+      <p>Bernard Kettlewell liet in de jaren vijftig gemerkte motten los. In een vervuild bos bij Birmingham ving hij meer zwarte terug, in een schoon bos in Dorset juist meer lichte: 13,7 tegen 4,7 procent. Later kwam er terechte kritiek op de opzet. Hij zette motten op stammen, waar ze niet altijd zitten, en in grote aantallen bij elkaar.</p>
+      <p>Michael Majerus deed het daarom over. Tussen 2002 en 2007 liet hij 4.864 motten los in een landelijke tuin bij Cambridge, op natuurlijke rustplekken en in lage dichtheid. Van de zwarte verdween 29 procent, van de lichte 21 procent. Negen vogelsoorten werden op heterdaad betrapt. Per dag was het nadeel voor zwart 9 procent, met een marge van 3 tot 16. Per generatie schatten onderzoekers 10 tot 20 procent.</p>
+      <p>De zwarte kleur komt van een <b>springend gen</b>: een stuk DNA van bijna 22.000 letters dat zichzelf in het gen <i>cortex</i> plakte. Uit de letters eromheen is berekend wanneer: het waarschijnlijkst rond 1819, met een ruime marge. Zwart is <b>dominant</b>. Eén kopie is genoeg.</p>
+      <div class="formule"><math display="block"><mrow><msup><mi>q</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mi>q</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>q</mi><mn>2</mn></msup><mo>)</mo></mrow></mfrac></mrow></math><p><i>q</i> is het aandeel van de lichte variant onder alle genen, <i>s</i> het nadeel van zwart. Een mot is licht met kans <i>q</i>². De lijn begint in 1959 bij 93 procent zwart.</p></div>
+      <p>Doordat zwart dominant is, gaat de daling eerst langzaam: de lichte variant zit dan bijna altijd verstopt in zwarte motten. Het model houdt het nadeel elk jaar gelijk. In werkelijkheid werd de lucht geleidelijk schoner en vlogen er motten van elders in. Dat zwart zo snel verdween, komt ook daardoor.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="toeval">
+    <h2>Soms kiest alleen het toeval</h2>
+    <p>Niet elke verandering is een aanpassing. Stel dat een variant niets uitmaakt. Dan bepaalt geluk wie hem doorgeeft. Hieronder staan twaalf groepen, die elk beginnen met de helft wel en de helft niet. Maak de groepen kleiner en groter.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="t-svg" role="img" aria-label="Twaalf lijnen met het aandeel van een variant over honderd generaties"></svg></figure>
+      <div class="stapel"><div><label for="t-n">Grootte van elke groep <output id="o-t-n" for="t-n"></output></label><input type="range" id="t-n" min="0" max="100" value="28"></div><p class="uitkomst" id="t-tekst" aria-live="polite"></p><div><button type="button" id="t-weer">Gooi opnieuw</button></div></div>
+    </div>
+    <p>Dit heet <b>genetische drift</b>. Kleine groepen raken er hun verschillen door kwijt, en daarmee de voorraad waar selectie uit kan kiezen.</p>
+    <div class="naast kaal">
+      <figure class="foto"><img src="foto/zeeolifant.jpg" width="960" height="640" alt="Een strand dat tot aan de rotsen vol ligt met honderden zeeolifanten." loading="lazy"><figcaption>Noordelijke zeeolifanten in Californië, 2013. Foto: <a href="https://commons.wikimedia.org/wiki/File:Piedras_Blancas_Elephant_Seal_rookery,_Jan._2013.jpg">"Mike" Michael L. Baird</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+      <div class="stapel"><p>De noordelijke zeeolifant werd voor zijn vet bijna uitgeroeid. Rond 1900 waren er misschien nog maar twintig. Nu zijn het er ongeveer 225.000. In aantal is de soort terug, maar in haar DNA niet. Twee kopieën van een stuk DNA verschillen bij deze dieren acht keer zo weinig als bij de zuidelijke zeeolifant.</p><p>Ze lijken gezond. Een nieuwe ziekte of een ander klimaat treft wel een soort waarin bijna iedereen hetzelfde is.</p></div>
+    </div>
+    <details class="diep"><summary>Hoe snel drift gaat, en de neutrale theorie</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><msub><mi>H</mi><mi>t</mi></msub><mo>=</mo><msub><mi>H</mi><mn>0</mn></msub><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>N</mi></mrow></mfrac><mo>)</mo></mrow><mi>t</mi></msup></mrow></math><p><i>H</i> is de genetische variatie, <i>N</i> het aantal dieren dat echt meedoet aan de voortplanting en <i>t</i> het aantal generaties. Bij 10 dieren is na honderd generaties minder dan 1 procent over, bij 1.000 dieren nog 95 procent.</p></div>
+      <p>Voor de zeeolifant komt het genoom uit op een <b>effectieve</b> groep van ongeveer zes dieren tijdens het dieptepunt. Dat is veel minder dan het aantal dat rondzwom, omdat een paar mannetjes bijna alle jongen verwekken.</p>
+      <p>Een nieuwe neutrale mutatie heeft een kans van 1 op 2<i>N</i> om ooit bij iedereen terecht te komen. Per generatie ontstaan er 2<i>N</i>μ. Die twee vallen tegen elkaar weg: neutrale verschillen hopen zich op met het tempo van de mutaties, hoe groot de groep ook is. Motoo Kimura bouwde daar in 1968 de neutrale theorie op. Het is ook de grondslag van de moleculaire klok, waarmee stambomen worden gedateerd.</p>
+      <p>Selectie wint het pas van toeval als het voordeel duidelijk groter is dan ongeveer 1 op 2<i>N</i>. Welk deel van het menselijk DNA vooral door drift is gevormd, daar zijn onderzoekers het nog niet over eens.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="oog">
+    <h2>Hoe kom je aan een oog?</h2>
+    <p>Een oog lijkt alles of niets. Wat heb je aan een half oog? Schuif van een lichtgevoelige vlek naar een oog met een lens. Elke stap verandert één onderdeel met één procent. Het tweede plaatje laat steeds zien wat het dier ziet.</p>
+    <div class="naast gelijk kaal">
+      <figure class="plaat"><svg id="oog-svg" role="img" aria-label="Doorsnede van het oog: een laag zintuigcellen die van een platte vlek naar een holte met lens groeit"></svg><figcaption>Doorsnede. Het licht komt van links.</figcaption></figure>
+      <figure class="plaat"><svg id="beeld-svg" role="img" aria-label="Een vis onder water, zo onscherp als dit oog hem ziet"></svg><figcaption>Wat dit oog ervan maakt.</figcaption></figure>
+    </div>
+    <div class="keuzerij kaal" id="oog-fase" style="margin-top:16px"></div>
+    <label for="oog-stap">Stap <output id="o-oog" for="oog-stap"></output></label><input type="range" id="oog-stap" min="0" max="1829" value="0">
+    <p class="uitkomst" id="oog-tekst" aria-live="polite"></p>
+    <p>Elke stap geeft een iets scherper beeld dan de vorige, dus elke stap kan een voordeel zijn. Al deze tussenvormen bestaan nog. Platwormen kijken met een kuiltje, de nautilus met een gaatje.</p>
+    <div class="naast kaal">
+      <figure class="foto"><img src="foto/nautilus.jpg" width="960" height="640" alt="De kop van een nautilus van dichtbij, met een wit oog waarin een klein zwart gaatje zit." loading="lazy"><figcaption>Het oog van een nautilus heeft geen lens. Het zwarte gaatje is open en het zeewater loopt erdoor naar binnen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Nautilus_pompilius_(head).jpg">© Hans Hillewaert</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <div class="stapel"><p>Twee Zweedse biologen, Dan-Eric Nilsson en Susanne Pelger, rekenden dit in 1994 door. Zij kwamen op 1.829 stappen. Met voorzichtige aannames zijn daar ongeveer 364.000 generaties voor nodig. Voor een klein zeedier dat elk jaar jongen krijgt, is dat een fractie van de 540 miljoen jaar sinds de eerste dieren met goede ogen.</p><p>Selectie bouwt dus voort op wat er al is. Daardoor krijg je ook onhandige ontwerpen. Bij gewervelde dieren lopen de zenuwen vóór het netvlies langs. Waar ze samen naar buiten gaan, zit een blinde vlek. De inktvis, wiens oog los van het onze ontstond, heeft die niet.</p></div>
+    </div>
+    <details class="diep"><summary>De berekening, en wat die niet laat zien</summary><div class="diep-in">
+      <p>De zeven fasen van het artikel tellen 176, 362, 270, 225, 192, 308 en 296 stappen van 1 procent. Samen is dat een verandering met een factor 1,01<sup>1829</sup>, ongeveer tachtig miljoen.</p>
+      <div class="formule"><math display="block"><mrow><mi>R</mi><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mi>i</mi><mi>V</mi><mo>=</mo><mn>0,5</mn><mo>·</mo><mn>0,01</mn><mo>·</mo><mn>0,01</mn><mo>=</mo><mn>0,00005</mn></mrow></math><math display="block"><mrow><msup><mn>1,00005</mn><mi>n</mi></msup><mo>=</mo><msup><mn>1,01</mn><mn>1829</mn></msup><mo>⇒</mo><mi>n</mi><mo>=</mo><mn>363.992</mn></mrow></math><p>Dit is dezelfde kwekersvergelijking als bij de vinken. <i>i</i> is de sterkte van de selectie en <i>V</i> hoeveel dieren onderling verschillen, allebei laag gekozen. Per generatie verandert er dan 0,005 procent.</p></div>
+      <p id="oog-hoek"></p>
+      <p>Het artikel begint bij cellen die al licht voelen, en laat zenuwen en hersenen erbuiten. Het bewijst ook niet dat het zo is gegaan. Het laat zien dat tijd geen bezwaar is. De tekening op deze pagina is versimpeld: de lengte van het netvlies blijft gelijk, en de onscherpte volgt uit de breedte van het stuk wereld waar één cel naar kijkt.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="soorten">
+    <h2>Eén soort wordt twee</h2>
+    <p>Tot nu toe veranderde één groep. Nieuwe soorten ontstaan meestal als een groep in tweeën raakt, bijvoorbeeld door een berg of een zee. Hieronder liggen twee dalen. Kies hoeveel dieren er oversteken.</p>
+    <p class="keuzekop">Dieren die oversteken</p><div class="keuzerij kaal" id="dal-over" style="margin-top:0"></div>
+    <figure class="plaat"><svg id="dal-svg" role="img" aria-label="Twee dalen met een berg ertussen. Links lichte grond, rechts donkere. De kleur van de dieren volgt het model."></svg></figure>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="dal-lijn" role="img" aria-label="Kans dat een jong van ouders uit beide dalen gezond is, over vierduizend generaties"></svg></figure>
+      <div class="stapel"><p class="uitkomst" id="dal-tekst" aria-live="polite"></p><div class="keuzerij"><button type="button" class="vol" id="dal-loop">Laat lopen</button><button type="button" id="dal-weer">Begin opnieuw</button></div></div>
+    </div>
+    <p>Eén oversteker per generatie is al genoeg om er één soort van te houden. Zonder verkeer stapelt elk dal zijn eigen mutaties op. In het eigen dal werken die goed samen, maar ze zijn nooit getest met de mutaties van de overkant. Uiteindelijk past het niet meer.</p>
+    <p>Op de Galapagoseilanden landde één tot twee miljoen jaar geleden één soort vink. Daar zijn achttien soorten uit ontstaan, met elk een eigen snavel.</p>
+    <p>Het kan ook snel gaan. In 1981 belandde een vreemd mannetje op Daphne Major, van een eiland ruim honderd kilometer verderop. Hij kreeg jongen met een plaatselijke vink. Die nakomelingen zongen anders en waren groter dan de rest. Al na twee generaties paarden ze alleen nog met elkaar.</p>
+    <details class="diep"><summary>Wat is eigenlijk een soort?</summary><div class="diep-in">
+      <p>De bekendste omschrijving is van Ernst Mayr: groepen die met elkaar vruchtbare jongen krijgen, en niet met andere groepen. Die werkt niet voor bacteriën, fossielen en veel planten. Ook wolven en coyotes kruisen. Er zijn tientallen andere omschrijvingen. Dat is te verwachten als soorten geleidelijk ontstaan: dan zijn er altijd groepen halverwege.</p>
+      <p>Het model volgt het idee van Theodosius Dobzhansky en Hermann Muller. Een nieuwe variant A in het ene dal en B in het andere zijn elk onschuldig, maar samen kunnen ze botsen. Met <i>k</i> eigen mutaties aan beide kanten zijn er <i>k</i>² mogelijke botsingen. De problemen groeien dus steeds sneller. Hier geeft elk paar 0,4 procent kans op een jong dat het niet redt. Dat getal en het aantal mutaties zijn gekozen om het in vierduizend generaties te laten gebeuren.</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>F</mi><mtext>ST</mtext></msub><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>4</mn><mi>N</mi><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math><p><i>F</i><sub>ST</sub> is hoe sterk twee groepen verschillen, van 0 tot 1. <i>Nm</i> is het aantal dieren dat per generatie oversteekt. Bij één oversteker is dat 0,2. Opvallend genoeg maakt de grootte van de groep niet uit.</p></div>
+      <p>De kleur is een uitzondering, omdat daar selectie op zit. Die blijft ook bij wat verkeer verschillen. Zo kunnen twee groepen er anders uitzien en toch één soort zijn.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="bacterien">
+    <h2>Evolutie in tien dagen</h2>
+    <p>Bacteriën delen soms elke twintig minuten. Daardoor kun je bij hen toekijken. In 2016 bouwden onderzoekers een schaal van ruim een meter met banen antibioticum, elke baan tien keer zo sterk als de vorige. Zet de bacteriën uit.</p>
+    <div class="keuzerij kaal" id="schaal-soort" style="margin-top:16px"></div>
+    <figure class="plaat"><canvas id="schaal" role="img" aria-label="Een schaal met banen van oplopende sterkte. Gekleurde vlekken bacteriën breiden zich van links naar rechts uit."></canvas></figure>
+    <div class="kleurlijst kaal" id="schaal-uitleg" style="margin-top:12px"></div>
+    <p class="uitkomst" id="schaal-tekst" aria-live="polite"></p>
+    <div class="keuzerij kaal"><button type="button" class="vol" id="schaal-loop">Zet ze uit</button></div>
+    <p>In de echte schaal stonden de bacteriën na ongeveer tien dagen in de sterkste baan, met drieduizend keer de dosis die hen eerst doodde. Moesten ze die sprong in één keer maken, dan lukte het niet.</p>
+    <p>Hetzelfde gebeurt in ziekenhuizen en stallen. Elke kuur doodt de gevoelige bacteriën en laat ruimte voor de rest. In 2021 stierven wereldwijd naar schatting 1,14 miljoen mensen aan infecties doordat het middel niet meer werkte. Daarom geven artsen antibiotica alleen als het nodig is, en vaak korter dan vroeger. Volg de duur die je arts noemt.</p>
+    <p>Ook je eigen lichaam gebruikt mutatie en selectie. Afweercellen die beter op een indringer passen, mogen zich vaker delen. Dat zie je bij <a href="../vaccins/#klier">Vaccins en mRNA</a>.</p>
+    <p>De langste proef begon in 1988 in Amerika. Richard Lenski zette twaalf flessen met dezelfde darmbacterie klaar. Elke dag gaat een honderdste deel van elke fles naar een verse. Na ruim 80.000 generaties groeien ze in alle flessen sneller dan hun voorouders, en die liggen als bewijs in de vriezer.</p>
+    <p>Na ongeveer 31.000 generaties kon één van de twaalf ineens citroenzuur eten, dat al die tijd in het water zat. De andere elf vonden dat niet. Toeval en selectie werken dus samen.</p>
+    <details class="diep"><summary>Waarom een tussenstap zo veel uitmaakt</summary><div class="diep-in">
+      <p>Stel dat één stap weerstand bij 1 op de 250 delingen ontstaat, zoals in dit model. Vier stappen in één keer heeft dan een kans van 1 op vier miljard. Met tussenbanen hoeft er telkens maar één stap bij, en krijgt elke geslaagde mutant een lege baan om in uit te groeien. Zo komt er vanzelf weer een grote groep waarin de volgende mutatie kan vallen. In het echt is de kans per deling veel kleiner en het aantal bacteriën veel groter.</p>
+      <p>De proef liet ook iets onverwachts zien. De meest resistente bacteriën zaten niet altijd vooraan. Sommige raakten ingesloten achter een minder resistente groep die er eerder was. Wie het eerst is, wint daar van wie het best is. Dat zie je hier soms ook gebeuren.</p>
+      <p>Resistentie kost vaak groeisnelheid. Zonder antibioticum verliest de resistente bacterie dan van de gewone. Latere mutaties kunnen die kosten wegwerken, dus stoppen met een middel haalt resistentie niet zomaar weg. Bacteriën geven resistentiegenen bovendien aan elkaar door, ook tussen soorten.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="stamboom">
+    <h2>Familie van alles</h2>
+    <p>Draai de splitsingen terug in de tijd en de takken komen samen. Elke twee levende wezens hebben een laatste gemeenschappelijke voorouder. Kies er twee.</p>
+    <figure class="plaat"><svg id="boom" role="group" aria-label="Stamboom van tien soorten. Kies twee soorten om hun gemeenschappelijke voorouder te zien."></svg><figcaption>Miljoenen jaren geleden. De schaal is samengedrukt: hoe verder terug, hoe dichter de jaren op elkaar staan. De mens staat alleen bovenaan omdat jij dit leest.</figcaption></figure>
+    <p class="uitkomst" id="boom-tekst" aria-live="polite"></p>
+    <h3>Hoe weten we dat?</h3>
+    <p>Verschillende soorten bewijs, los van elkaar verzameld, geven dezelfde stamboom.</p>
+    <div class="sporen kaal">
+      <article><figure class="foto"><img src="foto/tiktaalik.jpg" width="960" height="451" alt="Een plat, driehoekig fossiel hoofd met schubben op het lijf erachter." loading="lazy" style="object-position:0 50%"><figcaption>Tiktaalik in het Field Museum, Chicago. Foto: <a href="https://commons.wikimedia.org/wiki/File:Tiktaalik_Chicago.JPG">Eduard Solà</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind en bijgesneden.</figcaption></figure><h4>Een voorspeld fossiel</h4><p>Vissen met stevige vinnen en de eerste viervoeters waren bekend. Onderzoekers zochten daarom in gesteente dat er qua ouderdom tussenin zat. In 2004 vonden ze in Noord-Canada Tiktaalik, ongeveer 375 miljoen jaar oud: een vis met schubben en kieuwen, maar ook met een nek en een soort pols.</p></article>
+      <article><figure class="plaat"><svg viewBox="0 0 360 240" role="img" aria-label="Links twee losse chromosomen van een chimpansee, rechts chromosoom 2 van de mens, dat uit dezelfde twee delen bestaat"><rect width="360" height="240" fill="#fff"/><g stroke="#2b1a12" stroke-width="2"><rect x="60" y="30" width="30" height="84" rx="15" fill="#f0a040"/><rect x="106" y="112" width="30" height="78" rx="15" fill="#5aa6d8"/><path d="M235 45a15 15 0 0 1 30 0V110H235Z" fill="#f0a040"/><path d="M235 110H265V175a15 15 0 0 1 -30 0Z" fill="#5aa6d8"/></g><rect x="229" y="103" width="42" height="14" fill="#d93d7c"/><path d="M150 110h52m-10 -8l10 8l-10 8" fill="none" stroke="#2b1a12" stroke-width="3"/><text x="98" y="222" text-anchor="middle" style="font-size:16px">chimpansee</text><text x="250" y="222" text-anchor="middle" style="font-size:16px">mens</text><text x="280" y="106" style="font-size:15px">naad</text></svg></figure><h4>Een naad in ons DNA</h4><p>Mensapen hebben 24 paar chromosomen, wij 23. Dan moeten er bij ons twee zijn samengegroeid. Dat klopt: midden in ons chromosoom 2 zitten eindstukjes, die normaal alleen aan de uiteinden staan. Ze staan er kop aan kop.</p></article>
+      <article><figure class="plaat"><svg viewBox="0 0 360 240" role="img" aria-label="Een rij van vier DNA-stukken. Bij muis is het vitamine C-gen heel, bij mens, chimpansee en makaak kapot op dezelfde manier."><rect width="360" height="240" fill="#fff"/><g style="font-size:16px"><text x="14" y="45">muis</text><text x="14" y="95">makaak</text><text x="14" y="145">chimpansee</text><text x="14" y="195">mens</text></g><g stroke="#2b1a12" stroke-width="2"><rect x="118" y="25" width="226" height="28" rx="8" fill="#1d8a4c"/><g fill="#d9cfc7"><rect x="118" y="75" width="226" height="28" rx="8"/><rect x="118" y="125" width="226" height="28" rx="8"/><rect x="118" y="175" width="226" height="28" rx="8"/></g></g><path d="M190 70l20 38m0 -38l-20 38M190 120l20 38m0 -38l-20 38M190 170l20 38m0 -38l-20 38" stroke="#a33c0c" stroke-width="6" stroke-linecap="round"/></svg></figure><h4>Hetzelfde kapotte gen</h4><p>De meeste zoogdieren maken zelf vitamine C. Wij hebben het gen ook, maar het is stuk. Bij apen en mensapen is het eveneens stuk, door een verlies van ongeveer 61 miljoen jaar geleden. Cavia's verloren het later, op hun eigen manier. Zo'n gedeelde fout is te verklaren als je hem erft.</p></article>
+    </div>
+    <details class="diep"><summary>Hoe je een splitsing dateert, en hoe zeker dat is</summary><div class="diep-in">
+      <p>Neutrale verschillen in DNA hopen zich min of meer gelijkmatig op. Tel je ze tussen twee soorten, dan krijg je een verhouding. Fossielen met een bekende ouderdom zetten die om in jaren:</p>
+      <div class="formule"><math display="block"><mrow><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mn>2</mn><mi>μ</mi></mrow></mfrac></mrow></math><p><i>d</i> is het verschil per DNA-letter en μ het tempo per letter per jaar. De 2 staat er omdat beide lijnen veranderen.</p></div>
+      <p>Het tempo verschilt per diergroep. Muizen lopen sneller dan mensen. Daarom blijven er marges. Mens en chimpansee: 5,5 tot 6,3 miljoen jaar in de studie met complete genomen uit 2025, terwijl andere schattingen tot 10 miljoen lopen. Mens en muis: 70 tot 100 miljoen. Insecten: 550 tot 636 miljoen. Dieren en schimmels: rond een miljard. De laatste voorouder van alles met een celkern: 1,84 tot 1,93 miljard. LUCA: 4,09 tot 4,33 miljard in een studie uit 2024, en die uitkomst is omstreden.</p>
+      <p>Bij bacteriën is een boom een te eenvoudig beeld, omdat ze genen uitwisselen. Daar lijkt het leven meer op een web. Ook dichter bij huis lopen takken door elkaar. Een klein deel van je DNA is waarschijnlijk van neanderthalers.</p>
+      <p>Op de Poolse groeve Zachełmie liggen mogelijke pootafdrukken die twaalf miljoen jaar ouder zijn dan Tiktaalik. Kloppen die, dan was Tiktaalik een late vertegenwoordiger van een oudere overgangsgroep en geen rechtstreekse voorouder. Van fossielen weet je dat zelden zeker.</p>
+      <p>Evolutie verklaart hoe leven verandert, niet hoe het begon. Hoe uit scheikunde de eerste cel ontstond, is nog een open vraag.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="misverstanden">
+    <h2>Klopt dit?</h2>
+    <p>Zes uitspraken die je vaak hoort. Je hebt nu genoeg gezien om ze te beoordelen.</p>
+    <div class="klopt kaal" id="klopt"></div>
+    <details class="diep"><summary>Verder lezen: de oorspronkelijke artikelen</summary><div class="diep-in"><ul>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3391436">Selective bird predation on the peppered moth</a> (Cook en anderen, 2012). De proef van Majerus, na zijn dood uitgewerkt. Kort en goed te volgen.</li>
+      <li><a href="https://eeb.tamu.edu/wp-content/uploads/sites/141/2015/01/Science-2006-Grant-224-6.pdf">Evolution of character displacement in Darwin's finches</a> (Grant en Grant, 2006). Twee droogtes, twee tegengestelde uitkomsten.</li>
+      <li><a href="https://scispace.com/pdf/a-pessimistic-estimate-of-the-time-required-for-an-eye-to-51qyw6zydx.pdf">A pessimistic estimate of the time required for an eye to evolve</a> (Nilsson en Pelger, 1994). Zes bladzijden, met de tekening van alle fasen.</li>
+      <li><a href="https://baymlab.hms.harvard.edu/pdfs/1147.full.pdf">Spatiotemporal microbial evolution on antibiotic landscapes</a> (Baym en anderen, 2016). De schaal met banen.</li>
+      <li><a href="https://reich.hms.harvard.edu/sites/reich.hms.harvard.edu/files/inline-files/2026_Akbari_Nature_selection_0.pdf">Ancient DNA reveals pervasive directional selection across West Eurasia</a> (Akbari en anderen, 2026). Selectie bij mensen in de laatste tienduizend jaar, met de voorbehouden erbij.</li>
+    </ul></div></details>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. Het dier bovenaan is verzonnen. De modellen zijn echte berekeningen, met toeval erin: elke keer loopt het iets anders. Feiten zonder bron hieronder zijn algemene leerboekkennis.</p>
+    <ul>
+      <li><b>Darwin en Wallace:</b> <a href="https://darwinproject.ac.uk/letters/darwins-life-letters/darwin-letters-1858-1859-origin">Darwin Correspondence Project</a>. <b>Nieuwe mutaties per kind:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6759356">Sasani en anderen (2019)</a>.</li>
+      <li><b>Vinken:</b> <a href="https://www.uvm.edu/~dstratto/bcor102/readings/05_GalapagosFinches.pdf">meetgegevens 1976 tot 1978</a> (Universiteit van Vermont, naar Grant), <a href="https://eeb.tamu.edu/wp-content/uploads/sites/141/2015/01/Science-2006-Grant-224-6.pdf">de droogte van 2004</a> (Grant en Grant, 2006), <a href="https://www.uu.se/en/press/press-releases/2017/2017-11-23-the-origin-of-a-new-species-of-darwins-finches">de nieuwe lijn op Daphne Major</a> (Universiteit van Uppsala, 2017).</li>
+      <li><b>Berkenspanner:</b> <a href="https://en.wikipedia.org/wiki/Peppered_moth_evolution">1848 en 1895</a> (Wikipedia), <a href="https://images.peabody.yale.edu/lepsoc/jls/1990s/1993/1993-47(1)17-Clarke.pdf">vangsten 1990 en 1991</a> (Clarke en anderen, 1993), <a href="https://www.slideshare.net/slideshow/evolucion-polillas/235581589">1994 en 1995</a> (Grant en anderen, 1996), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2571026">Liverpool in 2002</a> (Saccheri en anderen, 2008), <a href="https://wiki.santafe.edu/images/5/58/Melanism.pdf">1959</a> (Grant, 1999), <a href="https://en.wikipedia.org/wiki/Kettlewell%27s_experiment">Kettlewell</a> (Wikipedia), <a href="https://dash.harvard.edu/server/api/core/bitstreams/7312037c-b346-6bd4-e053-0100007fdf3b/content">Majerus</a> (Cook en anderen, 2012; percentages zelf uitgerekend uit tabel 2), <a href="https://livrepository.liverpool.ac.uk/3002967/1/saccheri_carbonaria_whole_paper_with_figs.pdf">het springende gen</a> (Van 't Hof en anderen, 2016).</li>
+      <li><b>Zeeolifant:</b> <a href="https://nora.nerc.ac.uk/538217/1/s41559-024-02533-2.pdf">Hoffman en anderen (2024)</a> en <a href="https://aktuell.uni-bielefeld.de/?p=78179">Universiteit van Bielefeld</a>. <b>Oog:</b> <a href="https://scispace.com/pdf/a-pessimistic-estimate-of-the-time-required-for-an-eye-to-51qyw6zydx.pdf">Nilsson en Pelger (1994)</a>.</li>
+      <li><b>Bacteriën:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/5534434">Baym en anderen (2016)</a>, <a href="https://healthdata.org/node/12105">sterfte door resistentie</a> (IHME, 2024), <a href="https://msutoday.msu.edu/news/2025/11/evolution-under-a-microscope-going-strong-at-msu">de proef van Lenski</a> (Michigan State University, november 2025).</li>
+      <li><b>Ouderdom van splitsingen:</b> <a href="https://eichler.gs.washington.edu/wp-content/uploads/2025/04/UW-Nature-2025Apr.pdf">mens en mensapen</a> (Universiteit van Washington, 2025), <a href="https://discovery.ucl.ac.uk/10140996/1/2021Alvarez-Carretero-Mammaltime.pdf">zoogdieren</a> (Álvarez-Carretero en anderen, 2021), <a href="https://palaeo-electronica.org/content/pdfs/424.pdf">dieren</a> (Benton en anderen, 2015), <a href="https://en.wikipedia.org/wiki/Timeline_of_human_evolution">overige</a> (Wikipedia), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10656485">cellen met een kern</a> (Mahendrarajah en anderen, 2023), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11383801/">LUCA</a> (Moody en anderen, 2024).</li>
+      <li><b>Bewijs:</b> <a href="https://en.wikipedia.org/wiki/Tiktaalik">Tiktaalik</a> (Wikipedia), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC52649">chromosoom 2</a> (IJdo en anderen, 1991), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3145266">vitamine C</a> (Drouin en anderen, 2011). <b>Selectie bij mensen:</b> <a href="https://www.eurekalert.org/news-releases/1123959">Akbari en anderen (2026)</a>.</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="wereld.js?v=1"></script>
+<script src="voorwaarden.js?v=1"></script>
+<script src="berkenspanner.js?v=1"></script>
+<script src="toeval.js?v=1"></script>
+<script src="oog.js?v=1"></script>
+<script src="soorten.js?v=1"></script>
+<script src="bacterie.js?v=1"></script>
+<script src="stamboom.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

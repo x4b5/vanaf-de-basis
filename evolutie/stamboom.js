@@ -1,0 +1,35 @@
+/* De stamboom van tien soorten. Kies er twee en zie waar hun lijnen samenkomen. En de beweringen onderaan. */
+(function () {
+  'use strict';
+  const { $, nl, pad, rond, ei, vak, woord, maat, bij, f1, T, omrand } = window.Teken;
+  // jaren in miljoenen; elke soort takt van boven naar onder af van de lijn naar de mens
+  const S = [['mens', 'Mens', 0, 'M0 -13a5 5 0 1 0 .1 0M-8 14Q-9 0 0 0Q9 0 8 14Z'], ['chimp', 'Chimpansee', 6, 'M-9 -5a4 4 0 1 0 .1 0M9 -5a4 4 0 1 0 .1 0M0 -12a9 10 0 1 0 .1 0Z'], ['muis', 'Muis', 75, 'M-12 6Q-10 -8 4 -6Q14 -4 14 6ZM3 -12a5 5 0 1 0 .1 0Z'], ['kip', 'Kip', 320, 'M-13 -4Q-8 4 2 -2L4 -12Q10 -15 11 -8L15 -6L11 -4Q12 8 0 9Q-10 9 -13 -4ZM0 8h2v6h-2Z'], ['kikker', 'Kikker', 350, 'M-13 8Q-12 -4 0 -6Q14 -6 13 2Q10 8 2 8L-4 12ZM6 -10a4 4 0 1 0 .1 0Z'], ['zalm', 'Zalm', 430, 'M-14 -6L-7 0Q2 -9 14 0Q2 9 -7 0L-14 6Z'], ['vlieg', 'Fruitvlieg', 600, 'M0 -8Q5 0 0 11Q-5 0 0 -8ZM2 -4Q16 -10 13 3Q8 4 2 -4ZM-2 -4Q-16 -10 -13 3Q-8 4 -2 -4Z'], ['zwam', 'Champignon', 1000, 'M-13 0Q-11 -12 0 -12Q11 -12 13 0ZM-4 0h8l1 12h-10Z'], ['eik', 'Eik', 1800, 'M0 -14Q9 -14 9 -7Q15 -4 11 2Q8 6 2 4V13H-2V4Q-8 6 -11 2Q-15 -4 -9 -7Q-9 -14 0 -14Z'], ['bacterie', 'Darmbacterie', 4200, 'M-7 -5H7A5 5 0 0 1 7 5H-7A5 5 0 0 1 -7 -5Z']];
+  const WIE = { chimp: 'Een aap die in Afrika leefde. Het was geen mens en ook geen chimpansee.', muis: 'Een klein zoogdier uit de tijd van de laatste grote dinosauriërs.', kip: 'Een hagedisachtig dier dat eieren op het land kon leggen. Ook krokodillen en dinosauriërs stammen ervan af.', kikker: 'Een viervoeter die nog aan het water vastzat, niet lang nadat vissen het land op waren gegaan.', zalm: 'Een vis met botten. Het skelet dat jij hebt, begint hier.', vlieg: 'Een klein zeediertje met een voor- en achterkant. De genen die het lijf in stukken verdelen, delen we nog steeds.', zwam: 'Een eencellige. Een champignon is nader verwant aan jou dan aan een eik.', eik: 'Een cel met een kern en energiefabriekjes. Alles wat groter is dan een bacterie, komt van dit soort cellen.', bacterie: 'LUCA, de laatste gemeenschappelijke voorouder van al het leven. Vermoedelijk al een complete cel met ongeveer 2.600 genen.' };
+  const tijd = m => m >= 1000 ? `${nl(m / 1000, 1)} miljard jaar` : `${nl(m)} miljoen jaar`; let keus = ['mens', 'eik'], laatst = 0;
+  function teken() {
+    const svg = $('boom'), smal = svg.clientWidth < 700, rij = smal ? 47 : 44, h = S.length * rij + 44, b = maat(svg, h); if (!b) return;
+    const R = b - (smal ? 138 : 190), L = 26, X = m => R - Math.sqrt(m / 4200) * (R - L), Y = i => 24 + i * rij, a = S.findIndex(s => s[0] === keus[0]), z = S.findIndex(s => s[0] === keus[1]), laag = Math.min(a, z), hoog = Math.max(a, z), M = S[hoog][2];
+    // de hoofdlijn loopt over rij 0; elke soort hangt met een haak aan de lijn van de mens
+    const lijf = (i, k, w) => i ? pad(`M${f1(X(S[i][2]))} ${Y(0)}V${Y(i)}H${R}`, 'none', w, k) : pad(`M${f1(L - 14)} ${Y(0)}H${R}`, 'none', w, k);
+    let s = [0, 100, 500, 1000, 2000, 4000].filter(m => !smal || ![500, 100].includes(m)).map(m => `<path d="M${f1(X(m))} 10V${h - 30}" class="rooster"/>` + woord(X(m), h - 10, m ? m >= 1000 ? `${m / 1000} miljard` : m : 'nu', 14, 'text-anchor="middle"')).join('');
+    s += S.map((_, i) => lijf(i, '#b8aaa2', 4)).reverse().join('');
+    const pad2 = `M${R} ${Y(hoog)}H${f1(X(M))}V${Y(0)}` + (laag ? `H${f1(X(S[laag][2]))}V${Y(laag)}H${R}` : `H${R}`); s += pad(pad2, 'none', 7, '#a33c0c') + rond(X(M), Y(0), 10, '#ffcf4a', `stroke="${T}" stroke-width="3"`);
+    s += S.map(([id, naam, , vorm], i) => { const aan = keus.includes(id), x = R + 22; return `<g class="soort" data-id="${id}" role="button" tabindex="0" aria-pressed="${aan}" aria-label="${naam}">` + vak(R + 2, Y(i) - 20, b - R - 4, 40, aan ? '#ffcf4a' : '#fff', 20, `stroke="${T}" stroke-width="${aan ? 2.5 : 1.2}"`) + `<g transform="translate(${x} ${Y(i)})">${pad(vorm, '#2b1a12')}</g>` + woord(x + 22, Y(i) + 5, naam, smal ? 14 : 16, `class="${aan ? 'vet' : ''}"`) + '</g>'; }).join('');
+    svg.innerHTML = s;
+    const [, na] = S[laag], [ib, nb, m] = S[hoog]; $('boom-tekst').innerHTML = `<b>${na} en ${nb.toLowerCase()}: ongeveer ${tijd(m)} geleden.</b> ${WIE[ib]}`;
+  }
+  const kies = id => { if (keus.includes(id)) return; keus[laatst] = id; laatst = 1 - laatst; teken(); };
+  $('boom').addEventListener('click', e => { const g = e.target.closest('.soort'); if (g) kies(g.dataset.id); });
+  $('boom').addEventListener('keydown', e => { const g = e.target.closest('.soort'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const id = g.dataset.id; kies(id); $('boom').querySelector(`[data-id=${id}]`).focus(); } });
+  bij(teken);
+
+  const B = [
+    ['De sterkste overleeft.', 0, '"Fittest" betekent hier: het best passend. Wie de meeste nakomelingen krijgt die zelf weer jongen krijgen, telt het zwaarst. Dat kan ook de kleinste, zuinigste of best verstopte zijn. De uitdrukking "survival of the fittest" komt van de filosoof Herbert Spencer. Darwin nam haar later over.'],
+    ['Een dier past zich tijdens zijn leven aan en geeft dat door.', 0, 'Train je je armen, dan krijgt je kind geen sterkere armen. Er verandert een groep, doordat dieren met andere eigenschappen vaker jongen krijgen. Er bestaan kleine uitzonderingen, waarbij de manier waarop genen aan of uit staan een paar generaties wordt doorgegeven.'],
+    ['Mensen stammen af van chimpansees.', 0, 'We delen een voorouder van ongeveer zes miljoen jaar geleden. Sindsdien veranderden beide lijnen. De chimpansee is geen oude versie van ons.'],
+    ['Evolutie werkt toe naar steeds beter en ingewikkelder.', 0, 'Er is geen eindpunt. Grottenvissen verloren hun ogen, en slangen hun poten. Beter bestaat alleen in één omgeving op één moment. Bacteriën zijn na vier miljard jaar nog steeds een groot succes.'],
+    ['De mens evolueert nog steeds.', 1, 'Onderzoekers vergeleken het DNA van bijna 16.000 mensen uit de laatste tienduizend jaar in Europa en West-Azië. Ze vonden 479 varianten die duidelijk vaker of zeldzamer werden door selectie. Elk kind heeft bovendien ongeveer zeventig nieuwe mutaties.'],
+    ['"Maar een theorie" betekent dat het een gok is.', 0, 'In de wetenschap is een theorie een verklaring die veel waarnemingen samenbrengt en veel toetsen heeft doorstaan. Dat ziekten van bacteriën en virussen komen, is ook een theorie. Over het tempo en over de rol van toeval wordt wel volop gediscussieerd.']];
+  $('klopt').innerHTML = B.map(([t], i) => `<article data-i="${i}"><h3>${t}</h3><div class="keuzerij"><button type="button" data-a="1">Klopt</button><button type="button" data-a="0">Klopt niet</button></div><p aria-live="polite"></p></article>`).join('');
+  $('klopt').addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; const a = k.closest('article'), [, goed, uitleg] = B[a.dataset.i], raak = Number(k.dataset.a) === goed; a.querySelectorAll('button').forEach(q => q.setAttribute('aria-pressed', q === k)); a.querySelector('p').innerHTML = `<b>${raak ? 'Goed gezien.' : goed ? 'Toch wel.' : 'Toch niet.'}</b> ${uitleg}`; });
+})();
