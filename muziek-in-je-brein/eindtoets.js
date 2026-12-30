@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'muziek-in-je-brein', vragen: [
+  { vraag: 'Hoe houdt je oor hoge en lage tonen uit elkaar?', naar: 'oor',
+    goed: ['Elke toon laat een andere plek in het slakkenhuis bewegen', 'Hoge tonen bewegen het begin van het strookje, lage tonen het eind. Net als toetsen op een piano.'],
+    fout: [['Hoge tonen laten het hele slakkenhuis harder trillen dan lage', 'Hard en hoog zijn verschillende dingen. De hoogte zit in de plek.'], ['Je trommelvlies laat hoge tonen door en houdt lage tonen tegen', 'Het trommelvlies geeft ze allebei door. Het sorteren gebeurt dieper, in het slakkenhuis.']] },
+  { vraag: 'Een ouderwetse telefoon gaf de laagste tonen van een mannenstem niet door. Waarom klonk die stem toch laag?', naar: 'grondtoon',
+    goed: ['Je brein vult de laagste toon zelf in', 'De hogere tonen die wel doorkwamen, liggen op vaste afstanden. Daaruit leidt je brein de grondtoon af.'],
+    fout: [['Mannen gingen vanzelf lager praten aan de telefoon', 'Dat was niet nodig. Je hoort een grondtoon die er niet is.'], ['Het luidsprekertje maakte de lage tonen erbij', 'Dat kon zo’n luidsprekertje juist slecht. Het gebeurt in je hoofd.']] },
+  { vraag: 'Bach schreef stukken voor één cello waarin je toch twee stemmen hoort. Hoe kan dat?', naar: 'stromen',
+    goed: ['De cellist springt snel tussen laag en hoog', 'Tonen die dicht bij elkaar liggen, voegt je brein samen. Bij grote, snelle sprongen worden het twee rijen.'],
+    fout: [['De cellist strijkt steeds twee snaren tegelijk aan', 'Dat kan een cellist ook, maar hier is het niet nodig. Ook losse tonen na elkaar splitsen in twee stemmen.'], ['Je hoort de echo van de kerk als tweede stem', 'Het gebeurt ook zonder echo, met kale tonen uit een computer.']] },
+  { vraag: 'Iemand zonder muziekles hoort in een liedje een akkoord dat niet past. Wat laat een meting van het brein zien?', naar: 'verwacht',
+    goed: ['Een reactie binnen een fractie van een seconde', 'Jarenlang luisteren is genoeg om de regels te leren, ook als je ze niet kunt uitleggen.'],
+    fout: [['Geen reactie, want daar moet je noten voor kunnen lezen', 'De proefpersonen hadden geen muzieklessen gehad, en hun brein reageerde toch.'], ['Alleen een reactie als je heel aandachtig luistert', 'Ook mensen die met iets anders bezig waren, lieten de uitslag zien.']] },
+  { vraag: 'Waarom klinkt een akkoord in mineur voor de meeste mensen hier droevig?', naar: 'droevig',
+    goed: ['Vooral omdat ze dat geleerd hebben', 'Mensen in Pakistan en Papoea-Nieuw-Guinea die weinig westerse muziek kennen, horen dat verschil nauwelijks.'],
+    fout: [['Omdat het verdriet in de klank zelf zit', 'Dan zou iedereen op aarde het horen. Dat bleek niet zo te zijn.'], ['Omdat mineur altijd langzamer wordt gespeeld', 'Dat hoeft niet. Traag tempo maakt muziek ook droevig, maar dat staat los van het akkoord.']] },
+  { vraag: 'Je luistert naar tikken die precies even hard zijn, en toch klinken sommige zwaarder. Waar komt dat vandaan?', naar: 'beat',
+    goed: ['Je brein legt er zelf een maat in', 'Het zoekt een vaste afwisseling van zwaar en licht. Dan kun je de volgende tik voorspellen en op tijd klappen.'],
+    fout: [['Je oren worden bij elke tweede tik even moe', 'Zo snel worden oren niet moe. Je kunt de zware tikken bovendien zelf verplaatsen.'], ['Je hoort je eigen hartslag erdoorheen', 'Het heeft niets met je hart te maken. Je brein zoekt een patroon.']] },
+  { vraag: 'Een onbekend rijtje willekeurige tonen klinkt na een paar keer horen muzikaler. Wat veranderde er?', naar: 'oorwurm', kop: 'Proef: maak muziek van willekeur',
+    goed: ['Alleen dat je het vaker hebt gehoord', 'De tonen zijn precies hetzelfde. Herhaling is genoeg, al is het verschil gemiddeld klein.'],
+    fout: [['De computer kiest elke keer betere tonen', 'Hij speelt steeds exact hetzelfde rijtje af.'], ['Je oren wennen aan het volume', 'Het gaat niet om hard of zacht. Je herkent wat er komt.']] },
+  { vraag: 'Een lied stelt het refrein nog even uit. Waarom kan juist dat zo lekker zijn?', naar: 'kippenvel',
+    goed: ['Het wachten zelf werkt ook in het beloningssysteem', 'In de seconden vóór het kippenvel is een gebied actief dat hoort bij verwachten. Op het moment zelf neemt een ander gebied het over.'],
+    fout: [['Je brein komt in die tijd tot rust en krijgt nieuwe energie', 'Het is dan juist druk bezig met verwachten.'], ['Tijdens de stilte maak je alvast het troosthormoon prolactine aan', 'Dat idee ging over droevige muziek, en bij een meting klopte het niet.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'gamification', vragen: [
+  { vraag: 'Een app geeft medailles voor saaie rekensommen. In een ander spel bestuur je een stad en leer je hoe verkeer werkt. Welke is de serious game?', naar: 'verschil',
+    goed: ['Het spel met de stad', 'Haal je daar het spel weg, dan blijft er niets over. Bij de app hou je gewoon de sommen over.'],
+    fout: [['De app met de medailles', 'Dat is gamification: een laag over iets wat zelf geen spel is.'], ['Allebei, want je leert er iets van', 'Leren kan met allebei. Het verschil is of het een heel spel is of een laag eroverheen.']] },
+  { vraag: 'In een spel vis je met drie anderen in één meer. Jij houdt je in, de rest vangt de vis en jij eindigt laatste. Wat leer je zo beter dan uit een tekst?', naar: 'meer',
+    goed: ['Hoe een systeem je vastzet', 'Je voelt dat aardig zijn alleen niet genoeg is. Daar is een serious game goed in.'],
+    fout: [['Hoeveel vis er precies in zee zit', 'Losse feiten kun je net zo goed lezen. De getallen in dit spel zijn bovendien gekozen.'], ['Dat vissers hebzuchtige mensen zijn', 'De andere vissers in het spel volgen een simpele vuistregel, zonder kwade wil.']] },
+  { vraag: 'Een visspel leert je dat een meer leeg kan raken. Verandert de maker één regel, zodat vis nooit opraakt, dan leer je het omgekeerde. Wat vraag je dus bij elk leerspel?', naar: 'meer', kop: 'Draai nu aan de regels',
+    goed: ['Wie schreef de regels, en wat kan er niet?', 'Een spel is een mening met knoppen eraan. Wat de maker wegliet, kun je niet ontdekken.'],
+    fout: [['Is het spel mooi genoeg om te blijven boeien?', 'Een mooi spel kan je iets leren wat niet klopt.'], ['Staan er genoeg feiten in het spel zelf?', 'Ook met kloppende feiten sturen de regels je conclusie.']] },
+  { vraag: 'Een school gebruikt leerspellen "omdat ze zo motiveren". Wat zegt het bekendste overzicht?', naar: 'werkt',
+    goed: ['Leerlingen leren iets meer, maar extra motivatie is niet aangetoond', 'Juist het bekendste argument is het zwakst onderbouwd. Het werkt het best met ander onderwijs eromheen.'],
+    fout: [['Leerlingen raken meer gemotiveerd, maar leren er niet meer van', 'Het is andersom. Leren en onthouden gingen wel iets vooruit.'], ['Leerspellen werken het best als ze de gewone les helemaal vervangen', 'Een spel zonder nagesprek is een halve les.']] },
+  { vraag: 'Kleuters die graag tekenen, krijgen vooraf een oorkonde beloofd. Wat gebeurt er een week later?', naar: 'werkt', kop: 'Kan een beloning ook iets kapotmaken?',
+    goed: ['Ze tekenen uit zichzelf minder', 'Tekenen is iets geworden wat je voor een ster doet. Bij kinderen die de oorkonde als verrassing kregen, gebeurde dat niet.'],
+    fout: [['Ze tekenen uit zichzelf meer', 'Dat zou je verwachten van een beloning. Maar het plezier was er al, en de belofte haalde er iets af.'], ['Er verandert niets', 'Bij de verrassing en zonder beloning niet. Bij de beloofde beloning wel.']] },
+  { vraag: 'Een taalapp geeft punten per afgemaakte les. Wat gaat iemand doen die achter punten aan gaat?', naar: 'belonen',
+    goed: ['Makkelijke lesjes overdoen', 'Dat geeft de meeste punten per minuut en levert bijna geen nieuwe woorden op. Wat je beloont, krijg je.'],
+    fout: [['Meer moeilijke woorden leren', 'Dat kost meer tijd per les, dus minder punten.'], ['De app na een week verwijderen', 'Dat kan natuurlijk, maar de punten sturen juist naar veel en snel afmaken.']] },
+  { vraag: 'In een spel koop je kisten zonder te weten wat erin zit. In 1 op de 100 zit de hoofdprijs. Je opent er honderd. Heb je hem dan?', naar: 'misleiding',
+    goed: ['Waarschijnlijk wel, maar ruim een derde heeft nog niets', 'Elke kist begint opnieuw. Een op de twintig spelers heeft er zelfs 299 of meer nodig.'],
+    fout: [['Ja, want honderd keer een kans van 1 op 100 is precies zeker', 'Kansen mag je zo niet optellen. Anders zou je na tweehonderd kisten 200 procent zeker zijn.'], ['Bijna zeker niet, want de maker zorgt dat je blijft betalen', 'Ook met een eerlijke kans gaat het vaak mis. Het lokmiddel is dat 1 op 100 klinkt als een belofte.']] },
+  { vraag: 'Een hardloopapp en een wasserij hebben dezelfde ranglijst. Waarom noemden de medewerkers die van de wasserij een zweep?', naar: 'misleiding', kop: '3. Een ranglijst waar je niet om vroeg',
+    goed: ['Ze konden er niet uit stappen', 'Ook keken alle collega’s mee. In een proef op een werkvloer hielp een spel alleen de stemming van wie ermee instemde.'],
+    fout: [['Wassen is nu eenmaal zwaarder dan hardlopen', 'Het ging niet om de zwaarte van het werk, maar om verplicht meedoen.'], ['Er waren geen prijzen te winnen', 'Een prijs had het toezicht niet weggenomen.']] }
+] };

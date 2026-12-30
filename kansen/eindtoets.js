@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'kansen', vragen: [
+  { vraag: 'Bij roulette viel het balletje net vijf keer achter elkaar op zwart. Wat is nu de kans op rood?', naar: 'reeks',
+    goed: ['Even groot als altijd', 'Het wiel onthoudt niets. Vijf keer zwart is gebeurd en telt niet meer mee.'],
+    fout: [['Groter, want rood is aan de beurt', 'Zo voelt het, en zo verliezen gokkers geld. Maar het wiel weet niet wat er eerder viel.'], ['Kleiner, want zwart is bezig aan een reeks', 'Een reeks heeft geen kracht van zichzelf. Hij valt pas achteraf op.']] },
+  { vraag: 'Iemand schrijft uit het hoofd een rij van 100 muntworpen op. Waaraan zie je vaak dat die verzonnen is?', naar: 'reeks', kop: 'Toeval klontert',
+    goed: ['Er zitten te weinig lange reeksen in', 'In 100 echte worpen komt een rijtje van zes gelijke meestal wel ergens voor. Wie verzint, wisselt eerder af.'],
+    fout: [['Kop en munt komen niet precies even vaak voor', 'Dat is bij echte worpen juist heel gewoon.'], ['Er zitten te veel lange reeksen in', 'Het is andersom. Lange reeksen voelen verdacht, dus verzinners vermijden ze.']] },
+  { vraag: 'In een groep van 23 mensen is de kans ruim de helft dat er twee op dezelfde dag jarig zijn. Hoe kan dat al met zo weinig mensen?', naar: 'samenloop', kop: 'Tel de paren, niet de mensen',
+    goed: ['Er zijn heel veel tweetallen', 'Met 23 mensen kun je 253 tweetallen maken. Elk tweetal heeft een klein kansje, en samen wordt dat veel.'],
+    fout: [['Er zijn maar een paar populaire geboortemaanden', 'Sommige maanden zijn wat drukker, maar ook als elke dag even vaak voorkomt, klopt de uitkomst.'], ['De kans dat iemand jouw verjaardag deelt is groot', 'Die kans is klein, zo’n 6 procent. De vraag gaat over elk mogelijk tweetal.']] },
+  { vraag: 'Verpleegkundige Lucia de Berk had dienst bij opvallend veel sterfgevallen. De kans op zo’n rooster door toeval zou 1 op 342 miljoen zijn. Wat bewees dat over haar schuld?', naar: 'samenloop', kop: 'Eén op 342 miljoen',
+    goed: ['Bijna niets: het is niet de kans dat ze onschuldig was', 'Daarvoor moet je ook weten hoe zeldzaam moordende verpleegkundigen zijn. Ook de som en de gegevens deugden niet. Ze werd in 2010 vrijgesproken.'],
+    fout: [['Dat de kans dat ze onschuldig was 1 op 342 miljoen was', 'Dat is precies de verwisseling die hier misging. Een zeldzaam rooster komt bij iemand terecht, ook zonder misdaad.'], ['Niets, want met kansen kun je in een rechtszaak nooit iets', 'Kansen kunnen wel helpen, als je de goede vraag stelt en de gegevens eerlijk verzamelt.']] },
+  { vraag: 'Een test voor een zeldzame ziekte geeft bij 5 procent van de gezonde mensen ten onrechte alarm. Je uitslag is slecht. Ben je dan waarschijnlijk ziek?', naar: 'test',
+    goed: ['Vaak niet, want er zijn veel meer gezonde mensen', 'Een klein deel van een heel grote groep is meer dan bijna alles van een kleine groep. Treft de ziekte 1 op de 1.000 mensen, dan is de kans ongeveer 2 procent.'],
+    fout: [['Ja, voor 95 procent, want de test zit maar in 5 procent fout', 'Dat was ook bij artsen het meest gegeven antwoord. Je vergeet dan hoe zeldzaam de ziekte is.'], ['Dat kun je pas zeggen als je weet hoe duur en hoe nieuw de test is', 'Je hebt iets anders nodig: hoe vaak de ziekte voorkomt bij mensen zoals jij.']] },
+  { vraag: 'Een tijdschrift vroeg in 1936 miljoenen Amerikanen op wie ze gingen stemmen, en wees toch de verkeerde winnaar aan. Waarom hielpen 2,4 miljoen antwoorden niet?', naar: 'peiling', kop: '2,4 miljoen antwoorden, en toch fout',
+    goed: ['De groep was scheef', 'De adressen kwamen vooral van mensen met een auto of telefoon, en die waren rijker. Meer mensen vragen maakt zo’n fout niet kleiner.'],
+    fout: [['Er hadden nog meer mensen mee moeten doen', 'Dan was het verkeerde antwoord alleen zekerder geworden. Een kleinere, beter gekozen groep zat wel goed.'], ['Veel mensen logen over hun stem', 'Daar is geen aanwijzing voor. Het ging mis bij wie er werd gevraagd en wie er terugschreef.']] },
+  { vraag: 'Een krant schrijft: elke dag een worstje geeft 18 procent meer kans op darmkanker. Wat wil je nog weten?', naar: 'koppen',
+    goed: ['Achttien procent van hoeveel?', 'Ongeveer 7,5 op de 100 mensen krijgen ooit darmkanker. Achttien procent daarvan is iets meer dan één persoon extra.'],
+    fout: [['Of 18 van de 100 worsteters ziek worden', 'Zo lezen veel mensen het. De 18 procent gaat over de stijging en niet over het aantal zieken.'], ['Of het getal niet gewoon verzonnen is', 'Het getal klopt en komt van de Wereldgezondheidsorganisatie. Er ontbreekt alleen waarvan het een deel is.']] },
+  { vraag: 'Een leerling vliegt uitzonderlijk slecht en krijgt een uitbrander. De volgende vlucht gaat beter. Werkte de uitbrander?', naar: 'zoeken', kop: 'Werkt straf beter dan een compliment?',
+    goed: ['Dat weet je niet, want na pech gaat het meestal vanzelf beter', 'Dit heet terugkeer naar het gemiddelde. Alleen een groep die niets te horen krijgt, laat zien wat er vanzelf was gebeurd.'],
+    fout: [['Ja, want het verschil is duidelijk te zien aan de volgende vlucht', 'Het verschil is echt, maar de uitbrander hoeft niet de oorzaak te zijn.'], ['Nee, want straf maakt mensen zenuwachtig en dan vliegen ze slechter', 'Ook dat volgt hier niet uit. Zonder vergelijking kun je geen van beide zeggen.']] }
+] };
