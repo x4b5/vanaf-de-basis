@@ -60,7 +60,7 @@
     const s = stuk(anker ? new URL('./#' + anker, bestand).href : thema.url, '');
     js = js.replace(/\/\*[^]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
     for (const m of js.matchAll(/'((?:\\.|[^'\\\n])*)'|"((?:\\.|[^"\\\n])*)"|`((?:\\.|[^`\\])*)`/g)) {
-      const t = (m[1] || m[2] || m[3] || '').replace(/<[^>]*>/g, ' ').replace(/\\(.)/g, '$1');
+      const t = (m[1] || m[2] || m[3] || '').replace(/\$\{[^}]*\}|<[^>]*>/g, ' ').replace(/\\(.)/g, '$1');
       if (/\p{L}{3}/u.test(t) && (/\s\p{L}{2}/u.test(t) || /^\p{Lu}/u.test(t))) zet(s, t);
     }
     thema.stukken.push(s);

@@ -1,0 +1,22 @@
+/* De tien eisen van de mars op Washington, 28 augustus 1963, en wat ervan kwam. Het oordeel is het onze. Peildatum december 2026.
+   2 dollar in 1963 is 21,78 dollar in 2026: CPI 30,6 en 333,2 (raming), Federal Reserve Bank of Minneapolis. */
+(function () {
+  'use strict';
+  const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`, W = { ja: 'Gehaald', deels: 'Half', nee: 'Niet' };
+  const E = [
+    ['Sterke burgerrechtenwetten', 'ja', `Drie stuks: tegen rassenscheiding (1964), voor het stemrecht (1965) en voor open huisvesting (april 1968, een week na de moord). Het Hooggerechtshof haalde later stukken uit de kieswet, in 2013 en opnieuw op 29 april 2026. ${a('https://constitutioncenter.org/blog/the-supreme-courts-callais-decision-sets-new-framework-for-racial-gerrymandering', 'Over de uitspraak van 2026')}`],
+    ['Geen belastinggeld naar wie discrimineert', 'ja', 'Dat staat sinds 1964 in de wet. Het werkte: scholen en ziekenhuizen in het Zuiden gingen pas echt open toen hun subsidie op het spel stond.'],
+    ['Alle scholen gemengd, nog in 1963', 'nee', `In het Zuiden ging het aandeel zwarte leerlingen op een school met een witte meerderheid van 0 procent in 1954 naar 43 in de jaren tachtig. Rechters hieven daarna veel verplichtingen op. Nu is het 16 procent. ${a('https://civilrightsproject.ucla.edu/news/press-releases/press-releases-2024/ucla-civil-rights-project-assesses-school-segregation-70-years-after-brown/BROWN-AT-70-final.pdf', 'Cijfers van UCLA')}`],
+    ['Minder zetels voor staten die kiezers weren', 'nee', 'De grondwet maakt het sinds 1868 mogelijk om zulke staten zetels af te nemen. Het is nooit gebeurd.'],
+    ['Een verbod op discriminatie bij huizen met overheidssteun', 'deels', 'De wet van 1968 ging verder dan de eis. Wel bleef handhaven lang de zwakke plek, en woonwijken zijn nog altijd sterk gescheiden.'],
+    ['De minister mag naar de rechter bij elk geschonden grondrecht', 'deels', 'Voor scholen, openbare gebouwen en stemrecht kreeg hij die macht in 1964 en 1965. Voor alle andere grondrechten niet, en politiegeweld was in 1963 juist de aanleiding voor deze eis.'],
+    ['Werk voor iedereen die werkloos is', 'nee', `Zo’n programma kwam er niet. De werkloosheid onder zwarte Amerikanen was in november 2026 6,4 procent, onder witte 3,5. ${a('https://www.bls.gov/news.release/empsit.htm', 'Bureau of Labor Statistics')}`],
+    ['Een minimumloon van 2 dollar', 'nee', `Het was toen 1,25. De 2 dollar kwam in mei 1974, en was door de prijsstijgingen nog maar ongeveer 1,25 van toen waard. De eis van 1963 staat gelijk aan bijna 22 dollar nu. Het landelijke minimum is sinds 2009 7,25; veel staten zitten hoger. ${a('https://www.dol.gov/agencies/whd/minimum-wage/history/chart', 'Alle bedragen')}`],
+    ['Arbeidswetten ook voor wie erbuiten viel', 'deels', 'Landarbeiders en huishoudsters, vaak zwart, vielen in 1938 buiten de wet. Een groot deel kwam er in 1966 en 1974 bij. Recht op extra loon bij overwerk hebben landarbeiders landelijk nog altijd niet.'],
+    ['Een verbod op discriminatie bij het aannemen', 'ja', 'Sinds 1964 in de wet, met een toezichthouder erbij. Vrouwen werden er op het laatste moment aan toegevoegd. Bewijzen dat je om je kleur bent afgewezen, blijft moeilijk.']];
+  let n = -1; const gezien = new Set(), el = document.getElementById('eis-borden'), uit = document.getElementById('eis-tekst');
+  el.innerHTML = E.map((e, i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="Eis ${i + 1}: ${e[0]}">${i + 1}</button>`).join('');
+  function toon(i) { n = i; gezien.add(i); const e = E[i], t = w => E.filter(x => x[1] === w).length; el.querySelectorAll('button').forEach((k, j) => { k.setAttribute('aria-pressed', j === i); if (gezien.has(j)) k.className = E[j][1]; }); uit.innerHTML = `<h3>${i + 1}. ${e[0]}</h3><p><span class="stempel ${e[1]}">${W[e[1]]}</span></p><p>${e[2]}</p>${gezien.size === E.length ? `<p><b>De stand:</b> ${t('ja')} gehaald, ${t('deels')} half, ${t('nee')} niet. Kijk welke er rood zijn: vooral de eisen die geld kosten.</p>` : ''}<div class="kies"><button type="button" class="hoofd" data-v>${i === E.length - 1 ? 'Naar eis 1' : 'Volgende eis'}</button></div>`; }
+  el.addEventListener('click', e => { const k = e.target.closest('button'); if (k) toon(+k.dataset.i); }); uit.addEventListener('click', e => { if (e.target.closest('[data-v]')) { toon((n + 1) % E.length); uit.querySelector('[data-v]').focus({ preventScroll: true }); } });
+  toon(0);
+})();
