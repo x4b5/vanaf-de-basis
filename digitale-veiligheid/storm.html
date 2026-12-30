@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
-    <link rel="stylesheet" href="../stijl/helder.css?v=4" />
+    <link rel="stylesheet" href="../stijl/helder.css?v=18" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
     <link rel="stylesheet" href="diepte.css?v=1" />
@@ -82,8 +82,9 @@
         <p class="lab-soort">Zelf proberen</p>
         <h2 id="ddos-kop">Wat gebeurt er bij een DDoS-aanval?</h2>
         <p>
-          Bij een DDoS-aanval breekt niemand in. De aanvaller stuurt zoveel verkeer dat de website het gewone bezoek niet meer kan verwerken. De afkorting staat voor <i lang="en">distributed denial of service</i>: het verkeer komt van veel computers tegelijk.
-        </p>
+          Bij een DDoS-aanval breekt niemand in.</p>
+        <p class="kijkwijzer">De aanvaller stuurt zoveel verkeer dat de website het gewone bezoek niet meer kan verwerken. De afkorting staat voor <i lang="en">distributed denial of service</i>: het verkeer komt van veel computers tegelijk.
+         De stippen staan in de rij voor de deur van de website: sommige zijn echte bezoekers, andere nep. Kijk wat er met de echte gebeurt als het druk wordt.</p>
         <canvas width="1440" height="420" data-doek="" role="img" aria-label="Een deur met een rij stippen ervoor: echte bezoekers en nepbezoekers."></canvas>
         <label for="nep">Nepverzoeken per seconde <output id="nep-uit" for="nep"></output></label>
         <input type="range" id="nep" min="0" max="40" step="1" value="0" />
@@ -103,6 +104,7 @@
         <div class="diep-in">
           <p>Een aanvaller hoeft niet alles zelf te versturen. Sommige servers op internet geven op een korte vraag een lang antwoord. Zet hij in die vraag het adres van zijn doelwit als afzender, dan gaan de antwoorden daarheen. Dat heet <b>versterking</b>.</p>
           <div class="formule"><math display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x000B7;</mo><mi>u</mi><mo>&#x000B7;</mo><mi>f</mi></mrow></math><p>B is het verkeer dat aankomt, n het aantal gekaapte apparaten, u wat elk apparaat kan versturen en f hoeveel groter het antwoord is dan de vraag.</p></div>
+          <p class="kijkwijzer">Drie balken onder elkaar: wat de aanvaller verstuurt, wat er bij het doelwit aankomt en hoeveel de verbinding aankan. Elke stap naar rechts is tien keer zoveel. Kies een versterker en kijk of de middelste balk de onderste inhaalt.</p>
           <div class="model" data-model="versterking"><p>Hoeveel verkeer komt er aan?</p><div class="keus" role="group" aria-label="Soort server dat misbruikt wordt"><button type="button" data-factor="1" aria-pressed="true">Geen, rechtstreeks</button><button type="button" data-factor="54" aria-pressed="false">DNS, tot 54 keer</button><button type="button" data-factor="556.9" aria-pressed="false">NTP, 557 keer</button><button type="button" data-factor="10000" aria-pressed="false">Memcached, 10.000 keer of meer</button></div><div><label for="ve-n">Gekaapte apparaten <output id="ve-n-uit" for="ve-n"></output></label><input type="range" id="ve-n" min="0" max="5" step="0.25" value="2" /></div><div><label for="ve-up">Upload per apparaat <output id="ve-up-uit" for="ve-up"></output></label><input type="range" id="ve-up" min="1" max="50" step="1" value="10" /></div><svg viewBox="0 0 640 172" role="img" aria-label="Drie balken op een logaritmische schaal: verkeer van de aanvaller, verkeer bij het doelwit en de verbinding van het doelwit."></svg><p class="antwoord" aria-live="polite"></p></div>
           <p>De balken staan op een logaritmische schaal. Het deel van het gewone bezoek dat nog doorkomt, is de capaciteit gedeeld door al het verkeer, als het netwerk geen onderscheid maakt. Zodra de lijn zelf vol is, helpt een filter bij de website dus niet meer. Het filter moet ervóór staan, bij de provider of een gespecialiseerd netwerk.</p>
           <p>De oorzaak is een vals afzenderadres. Netwerken die alleen hun eigen adressen naar buiten laten, maken deze aanval onmogelijk. Zij dragen dan de kosten, terwijl anderen het voordeel hebben. Daarom is het probleem na decennia nog niet weg.</p>
@@ -113,6 +115,7 @@
       <aside class="kort">
         <p><strong>In het kort:</strong> landen vallen nu ook Nederland aan, en huren daar criminelen en hackers voor in.</p>
       </aside>
+      <p class="kijkwijzer">Drie huizen in dezelfde storm. Kijk bij welke de bliksem naar binnen slaat, en waarom.</p>
       <figure class="tekening">
         <svg
           viewBox="0 0 720 314"
@@ -262,6 +265,7 @@
           <a href="https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/">Bron: Wired, The Untold Story of NotPetya, augustus 2018</a>
         </p>
       </aside>
+      <p class="kijkwijzer">Elke computer hangt aan de lijn, en die lijn is het netwerk. Een rood kruis betekent gewist. Zoek de ene computer die losstaat.</p>
       <figure class="tekening">
         <svg
           viewBox="0 0 640 250"

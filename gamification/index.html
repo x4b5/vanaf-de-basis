@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="gamification.css?v=1">
 </head>
 <body>
@@ -19,7 +19,8 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
       <h1>Wie speelt met wie?</h1>
-      <p class="lede">Hier is werk dat nergens goed voor is: stempels zetten op een kaart. Doe het zolang je zin hebt en stop dan. Daarna doe je het nog een keer, met een spel eroverheen.</p>
+      <p class="lede">Hier is werk dat nergens goed voor is: stempels zetten op een kaart.</p>
+      <p class="kijkwijzer lede">Doe het zolang je zin hebt en stop dan. Daarna doe je het nog een keer, met een spel eroverheen. Elk vakje is één stempel.</p>
     </div>
     <figure class="plaat"><svg id="stempelplaat" role="img" aria-labelledby="stempel-tekst"></svg></figure>
     <div class="kies"><button type="button" class="hoofd" id="stempel">Zet een stempel</button><button type="button" id="stempel-af" disabled>Genoeg</button><button type="button" id="stempel-weer" hidden>Speel opnieuw</button></div>
@@ -34,7 +35,8 @@
   <article id="verschil">
     <h2>Een laag eroverheen, of een spel van binnenuit</h2>
     <p>Wat je net deed heet <b>gamification</b>: onderdelen uit spellen, zoals punten en ranglijsten, geplakt op iets wat zelf geen spel is. Een <b>serious game</b> is het omgekeerde: een heel spel, van begin tot eind, dat voor iets anders is gemaakt dan vermaak.</p>
-    <p>Er is een simpele proef om ze uit elkaar te houden. Haal het spel weg en kijk wat er overblijft.</p>
+    <p>Er is een simpele proef om ze uit elkaar te houden.</p>
+    <p class="kijkwijzer">Haal het spel weg en kijk wat er overblijft.</p>
     <figure class="plaat"><svg id="laagplaat" role="img" aria-labelledby="laag-naam laag-tekst"></svg></figure>
     <div class="kaart">
       <p class="bij" id="laag-nr"></p>
@@ -54,7 +56,8 @@
 
   <article id="meer">
     <h2>Speel er zelf een: het vismeer</h2>
-    <p>Je bent visser, met drie anderen op één meer. Elk jaar kies je hoeveel je vangt, daarna groeit de vis weer aan. Je wint door in vijftien jaar zo veel mogelijk te vangen. Probeer het een paar keer voor je verder leest.</p>
+    <p>Je bent visser, met drie anderen op één meer.</p>
+    <p class="kijkwijzer">Elk jaar kies je hoeveel je vangt, daarna groeit de vis weer aan. Je wint door in vijftien jaar zo veel mogelijk te vangen. Probeer het een paar keer voor je verder leest. Boven zie je de vier boten en de vissen, onder hoeveel vis er elk jaar nog is. Zakt die lijn naar nul, dan is het meer leeg.</p>
     <figure class="plaat"><svg id="meerplaat" role="img" aria-labelledby="meer-tekst"></svg></figure>
     <label for="wens">Jouw vangst dit jaar <output id="o-wens" for="wens"></output></label><input type="range" id="wens" min="0" max="12" value="4">
     <div class="kies"><button type="button" class="hoofd" id="uitvaren">Vaar uit</button><button type="button" id="doorspelen">Speel zo door tot jaar 15</button><button type="button" id="meer-weer">Begin opnieuw</button></div>
@@ -104,7 +107,8 @@
 
   <article id="werkt">
     <h2>Werkt het?</h2>
-    <p>Ja, gemiddeld een beetje, en vooral voor leren. Onderzoekers drukken zo’n verschil uit in een <b>effectmaat</b>. Dat getal zegt weinig, dus hieronder is het vertaald naar honderd mensen. Kies een onderzoek of schuif zelf.</p>
+    <p>Ja, gemiddeld een beetje, en vooral voor leren. Onderzoekers drukken zo’n verschil uit in een <b>effectmaat</b>. Dat getal zegt weinig, dus hieronder is het vertaald naar honderd mensen.</p>
+    <p class="kijkwijzer">Kies een onderzoek of schuif zelf. Donker had het ook zonder spel gehaald, blauw komt er door het spel bij.</p>
     <figure class="plaat"><svg id="effectplaat" role="img" aria-labelledby="effect-tekst"></svg></figure>
     <label for="effect">Effectmaat <output id="o-effect" for="effect"></output></label><input type="range" id="effect" min="0" max="120" value="49">
     <div class="kies"><button type="button" data-effect="49" aria-pressed="true">Gamification, leren: 0,49</button><button type="button" data-effect="36" aria-pressed="false">Gamification, motivatie: 0,36</button><button type="button" data-effect="25" aria-pressed="false">Gamification, gedrag: 0,25</button><button type="button" data-effect="29" aria-pressed="false">Serious games, leren: 0,29</button></div>
@@ -116,6 +120,7 @@
     <h3>En als het spel stopt?</h3>
     <p>In het Amerikaanse onderzoek STEP UP liepen 602 volwassenen met overgewicht een half jaar lang met een stappenteller. Drie groepen speelden er een spel bij. Daarna stopte het spel en liep het tellen nog twaalf weken door. De balk is het aantal extra stappen per dag, de dunne lijn de onzekerheid.</p>
     <div class="kies"><button type="button" data-stap="0" aria-pressed="true">Tijdens het spel</button><button type="button" data-stap="1" aria-pressed="false">Na het spel</button></div>
+    <p class="kijkwijzer">Elke balk is hoeveel stappen mensen per dag extra zetten. De zwarte streep eromheen is de marge. Vergelijk tijdens het spel met na afloop, en kijk welke vorm blijft werken.</p>
     <figure class="plaat"><svg id="stapplaat" role="img" aria-labelledby="stap-tekst"></svg></figure>
     <p class="zeg" id="stap-tekst" aria-live="polite"></p>
     <p>Een deel van elk effect is nieuwigheid. Bij 756 studenten programmeren zakte de werking van een gegamificeerde cursus na ongeveer vier weken. Tussen week zes en tien kwam er weer iets bij, toen ze eraan gewend waren. Wie na twee weken juicht, heeft dus vooral de nieuwigheid gemeten.</p>
@@ -124,6 +129,7 @@
     <p>In 1973 kozen drie onderzoekers kleuters uit die graag tekenden. Eén groep kreeg vooraf een oorkonde met een gouden ster beloofd. Een tweede groep kreeg die na afloop als verrassing. Een derde kreeg niets. Een tot twee weken later keken ze hoeveel de kinderen uit zichzelf tekenden.</p>
     <p><b>Welke groep tekende het minst?</b></p>
     <div class="kies"><button type="button" data-kind="0">Beloning beloofd</button><button type="button" data-kind="1">Beloning als verrassing</button><button type="button" data-kind="2">Geen beloning</button></div>
+    <p class="kijkwijzer">Drie groepen kinderen die graag tekenen. Raad eerst welke groep na een beloning het minst tekende. Daarna verschijnen de balken: hoe langer, hoe meer ze uit zichzelf bleven tekenen.</p>
     <figure class="plaat"><svg id="kindplaat" role="img" aria-labelledby="kind-tekst"></svg></figure>
     <p class="zeg" id="kind-tekst" aria-live="polite">De balken laten zien welk deel van hun vrije speeltijd de kinderen tekenden.</p>
     <p>De gangbare verklaring: het kind gaat tekenen zien als iets wat je voor een ster doet. Het gevaar speelt dus vooral waar mensen iets <b>al graag deden</b>. Was er weinig plezier om kwijt te raken, dan kan een beloning een nuttig zetje zijn.</p>
@@ -157,6 +163,7 @@
     <h2>Wat je beloont, krijg je</h2>
     <p>Stel, je maakt een taalapp. Kim oefent een maand lang tien minuten per dag. Jij kiest waar de punten voor zijn. Kim kiest wat er in die tien minuten gebeurt.</p>
     <div class="kies"><button type="button" data-regel="geen" aria-pressed="true">Geen punten</button><button type="button" data-regel="les" aria-pressed="false">Per afgemaakte les</button><button type="button" data-regel="minuut" aria-pressed="false">Per minuut in de app</button><button type="button" data-regel="nieuw" aria-pressed="false">Per nieuw woord</button><button type="button" data-regel="week" aria-pressed="false">Per woord dat je na een week nog weet</button></div>
+    <p class="kijkwijzer">Kim leert woorden met een app. Kies waarvoor de app punten geeft. De bovenste balk is waar haar tijd heen gaat, de onderste hoeveel woorden ze na een maand nog weet.</p>
     <figure class="plaat"><svg id="kimplaat" role="img" aria-labelledby="kim-tekst"></svg></figure>
     <label for="trek">Hoe hard Kim achter punten aan gaat <output id="o-trek" for="trek"></output></label><input type="range" id="trek" min="0" max="100" step="5" value="70">
     <p class="zeg" id="kim-tekst" aria-live="polite"></p>
@@ -183,6 +190,7 @@
     <h3>1. Dezelfde punten, verteld als verlies</h3>
     <p>Tik op de dagen die je haalde.</p>
     <div class="week" role="group" aria-label="Gehaalde dagen"><button type="button">ma</button><button type="button">di</button><button type="button">wo</button><button type="button">do</button><button type="button">vr</button><button type="button">za</button><button type="button">zo</button></div>
+    <p class="kijkwijzer stapelt">Twee keer dezelfde week met dezelfde uitkomst. Links verdien je punten, rechts raak je ze kwijt. Vink dagen aan en merk welke van de twee vervelender voelt.</p>
     <figure class="plaat"><svg id="weekplaat" role="img" aria-labelledby="week-tekst"></svg></figure>
     <p class="zeg" id="week-tekst" aria-live="polite"></p>
     <p>STEP UP gebruikte bewust de tweede vorm: elke maandag 70 punten, en 10 eraf voor elke gemiste dag. De gedachte is dat verlies zwaarder weegt dan winst. Daar deden mensen mee aan een onderzoek naar gezonder leven. Een app kan dezelfde hefboom gebruiken om je op zondagavond nog even te laten inloggen.</p>
@@ -190,11 +198,13 @@
 
     <h3>2. De schatkist en de edelstenen</h3>
     <p>In veel spellen koop je een kist zonder te weten wat erin zit, een <b>loot box</b>. Deze is van ons en kost je niets. Reken wel even mee.</p>
+    <p class="kijkwijzer">Open een kist en kijk wat erin zit. Let op de teller ernaast: die houdt bij wat het je tot nu toe kostte.</p>
     <figure class="plaat"><svg id="kistplaat" role="img" aria-labelledby="kist-tekst"></svg></figure>
     <div class="kies"><button type="button" class="hoofd" id="kist-een">Open een kist</button><button type="button" id="kist-door">Open tot de gouden prijs</button><button type="button" id="kist-euro" aria-pressed="false">Toon in euro’s</button><button type="button" id="kist-leeg">Begin opnieuw</button></div>
     <p class="zeg" id="kist-tekst" aria-live="polite"></p>
     <p>De edelstenen zijn de eerste truc: 1.000 stuks voor €&nbsp;10 maakt van 250 stenen een bedrag dat je moet uitrekenen. De tweede zit in de kans. ‘1 op 100’ klinkt alsof je na honderd kisten klaar bent. Laat duizend spelers doorgaan tot ze hem hebben.</p>
     <div class="kies"><button type="button" class="hoofd" id="velen">Laat 1.000 spelers openen</button></div>
+    <p class="kijkwijzer">Laat duizend spelers kisten openen tot ze de gouden prijs hebben. Elke staaf telt hoeveel spelers zoveel kisten nodig hadden. Let op de lange staart naar rechts: dat zijn de pechvogels.</p>
     <figure class="plaat"><svg id="velenplaat" role="img" aria-labelledby="velen-tekst"></svg></figure>
     <p class="zeg" id="velen-tekst" aria-live="polite">Hoeveel van de duizend zijn klaar binnen honderd kisten? De stippellijnen geven de berekende verwachting.</p>
     <p>Mensen die meer aan loot boxes uitgeven, scoren gemiddeld ook hoger op vragenlijsten over gokproblemen. Wat de oorzaak is, weten we niet: de kisten kunnen gokproblemen aanwakkeren, of mensen met een gokprobleem aantrekken, of allebei.</p>
@@ -225,7 +235,7 @@
 
   <article id="slot">
     <h2>Jouw punten, uitgelegd</h2>
-    <p>Deze pagina gaf je 25 punten voor elk onderdeel dat in beeld kwam en 5 punten voor elke druk op een knop, tot vijf keer per knop. Hier zie je waar jouw score vandaan komt.</p>
+    <p class="kijkwijzer">Deze pagina gaf je 25 punten voor elk onderdeel dat in beeld kwam en 5 punten voor elke druk op een knop, tot vijf keer per knop. Hier zie je waar jouw score vandaan komt.</p>
     <figure class="plaat"><svg id="puntplaat" role="img" aria-labelledby="punt-tekst"></svg></figure>
     <p class="zeg" id="punt-tekst" aria-live="polite"></p>
     <h3>Zes vragen voor je meespeelt</h3>

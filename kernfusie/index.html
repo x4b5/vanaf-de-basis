@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="kernfusie.css?v=2">
 </head>
 <body>
@@ -27,6 +27,7 @@
   <p class="lede">De zon haalt haar energie uit het samensmelten van lichte atoomkernen. Dat heet kernfusie. Sinds de jaren vijftig proberen onderzoekers er op aarde een energiebron van te maken.</p>
   <p class="onderlede">Deze pagina volgt de temperatuur: van een gewone kamer naar 150 miljoen graden, en terug naar het stopcontact. Onderweg blijkt dat heet maken niet het moeilijkste is. Heet hóúden is dat wel.</p>
   <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De natuurkunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  <p class="kijkwijzer">Elk bolletje is een deeltje. Maak het warmer en kijk hoe hard ze gaan bewegen, en wat er dan met ze gebeurt.</p>
   <figure class="proef">
     <canvas id="p-heet" role="img" aria-label="Deeltjes in een vat. Hoe heter, hoe harder ze bewegen."></canvas>
     <label for="heet">Temperatuur <output id="o-heet" for="heet"></output></label>
@@ -43,6 +44,7 @@
     <p>Beide kernen zijn positief geladen en stoten elkaar af. Hoe dichterbij, hoe harder. Pas op een afstand van een paar miljoenste van een miljardste meter wint een andere kracht het, de sterke kernkracht. Die trekt ze samen.</p>
     <p>De kernen moeten dus met grote snelheid botsen. Temperatuur is niets anders dan een maat voor die snelheid. Daarom begint fusie met hitte.</p>
   </div>
+  <p class="kijkwijzer">Links en rechts staan twee kernen. Roze is geladen en duwt de ander weg. Maak ze heter, laat ze botsen en kijk hoe dichtbij ze komen.</p>
   <figure class="proef">
     <svg id="p-bots" role="img" aria-label="Een deuteriumkern en een tritiumkern die op elkaar af vliegen."></svg>
     <label for="bots">Temperatuur van de kernen <output id="o-bots" for="bots"></output></label>
@@ -60,7 +62,7 @@
     <div class="formule"><math display="block"><mrow><msub><mi>E</mi><mi>C</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><mi>&#x003C0;</mi><msub><mi>&#x003B5;</mi><mn>0</mn></msub><mspace width="0.167em" /><mi>r</mi></mrow></mfrac><mo>&#x02248;</mo><mn>0,4</mn><mtext>&#x000A0;</mtext><mtext>MeV</mtext></mrow></math><p>De energie die nodig is om twee kernen met lading e tot op afstand r te brengen, hier ongeveer 3 femtometer. ε₀ is een natuurconstante.</p></div>
     <p>Dat komt overeen met miljarden graden. Toch is een tiende miljard graden al genoeg, om twee redenen. In een heet gas zijn altijd deeltjes die veel sneller zijn dan gemiddeld. En volgens de quantummechanica kan een deeltje met een kleine kans door een energieberg heen, ook als het er niet overheen kan. Dat heet <b>tunnelen</b>.</p>
     <div class="formule"><math display="block"><mrow><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>S</mi><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>E</mi></mrow></mfrac><mspace width="0.167em" /><msup><mi>e</mi><mrow><mo>&#x02212;</mo><msub><mi>B</mi><mi>G</mi></msub><mo>&#x0002F;</mo><msqrt><mrow><mi>E</mi></mrow></msqrt></mrow></msup></mrow></math><p>σ is de werkzame doorsnede: hoe groot het doelwit effectief is. De e-macht is de tunnelkans, met B<sub>G</sub> = 34,4 √keV voor deuterium en tritium. S(E) bevat de kernfysica zelf en is gemeten met versnellers.</p></div>
-    <p>Vermenigvuldig het aantal botsingen per energie met de kans op fusie, en je krijgt een piek. Die ligt ver boven de gemiddelde energie: een kleine groep snelle deeltjes doet bijna al het werk.</p>
+    <p class="kijkwijzer">Vermenigvuldig het aantal botsingen per energie met de kans op fusie, en je krijgt een piek. Die ligt ver boven de gemiddelde energie: een kleine groep snelle deeltjes doet bijna al het werk. Blauw is hoeveel deeltjes er zijn, oranje de kans dat ze samensmelten. Roze is die twee samen: daar gebeurt de fusie.</p>
     <svg id="p-gamow" role="img" aria-label="Drie krommen: hoeveel deeltjes er zijn per energie, de kans op fusie, en het product van die twee."></svg>
     <label for="gam">Temperatuur <output id="o-gam" for="gam"></output></label>
     <input type="range" id="gam" min="2" max="40" step="0.5" value="13">
@@ -73,7 +75,7 @@
 <section class="halte" id="vat" data-graden="3400" data-naam="Elk vat smelt">
   <h2>Geen enkel materiaal houdt dit tegen</h2>
   <div class="tekst">
-    <p>Een heet gas moet ergens in zitten. Kies een materiaal en verhoog de temperatuur.</p>
+    <p class="kijkwijzer">Een heet gas moet ergens in zitten. Kies een materiaal en verhoog de temperatuur. Boven het vat staat bij welke temperatuur het smelt.</p>
   </div>
   <figure class="proef">
     <div class="knoppen" id="pannen" role="group" aria-label="Kies een materiaal"></div>
@@ -103,6 +105,7 @@
     <p>Boven ongeveer tienduizend graden vallen atomen uit elkaar. De elektronen laten los van de kern. Zo'n gas van losse, geladen deeltjes heet <b>plasma</b>. Bliksem is plasma, en het licht in een neonbuis ook.</p>
     <p>Een geladen deeltje kan niet dwars door een magneetveld heen. Het draait er in kleine cirkels omheen, als een kraal om een draad. Langs de draad kan het wel vrij bewegen. De vraag is dus welke vorm die draden moeten hebben.</p>
   </div>
+  <p class="kijkwijzer">De stippen zijn geladen deeltjes in een vat, en de teller eronder zegt hoeveel er nog binnen zijn. Kies een vorm voor de magneten en zoek welke het gas vasthoudt.</p>
   <figure class="proef">
     <div class="knoppen" id="vormen" role="group" aria-label="Kies een vorm"></div>
     <canvas id="p-magneet" role="img" aria-label="Zestig geladen deeltjes in een vat met magneetlijnen."></canvas>
@@ -133,6 +136,7 @@
   <div class="tekst">
     <p>In het hart van de zon is het 15 miljoen graden. Daar vindt fusie plaats, maar heel traag. De zon geeft zo veel energie omdat ze zo groot is, niet omdat elk stukje zo fel brandt. Dat zie je als je er een blok uit neemt.</p>
   </div>
+  <p class="kijkwijzer">Naast een mens staat een blok. Rechtsboven lees je hoeveel warmte dat blok geeft. Vergelijk een blok zon met een even groot blok mensen.</p>
   <figure class="proef">
     <div class="knoppen" id="blokken" role="group" aria-label="Waar is het blok van?"></div>
     <svg id="p-blok" role="img" aria-label="Een blok naast een mens, met het vermogen erbij."></svg>
@@ -153,7 +157,7 @@
 <section class="halte breed" id="reactor" data-graden="150000000" data-naam="De reactor">
   <h2>150 miljoen graden: de reactor</h2>
   <div class="tekst">
-    <p>Dit is een tokamak, opengesneden. Tik op een cijfer om te zien wat een onderdeel doet.</p>
+    <p class="kijkwijzer">Dit is een tokamak, opengesneden. Tik op een cijfer om te zien wat een onderdeel doet. Het roze is het hete gas. Alles eromheen is er om dat gas vast te houden.</p>
   </div>
   <figure class="proef">
     <svg id="p-reactor" role="img" aria-label="Opengesneden tokamak met plasma, magneten, wand en uitlaat."></svg>
@@ -183,6 +187,7 @@
     <p>Los je dit op voor een gewenste Q, dan staat links een product van drie grootheden, en rechts alleen de temperatuur:</p>
     <div class="formule"><math display="block"><mrow><mi>n</mi><mspace width="0.167em" /><mi>T</mi><mspace width="0.167em" /><msub><mi>&#x003C4;</mi><mi>E</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mi>&#x027E8;</mi><mi>&#x003C3;</mi><mi>v</mi><mi>&#x027E9;</mi><msub><mi>E</mi><mi>f</mi></msub><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>Q</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x02212;</mo><msub><mi>C</mi><mi>B</mi></msub><msqrt><mrow><mi>T</mi></mrow></msqrt></mrow></mfrac></mrow></math><p>E<sub>f</sub> is 17,6 MeV. Is Q oneindig, dan is er geen verwarming meer nodig. Dat heet <b>ontsteking</b>.</p></div>
     <p>Dit <b>drievoudig product</b> is de maat waarmee machines worden vergeleken. Voor ontsteking is minstens 2,9 · 10²¹ keV·s/m³ nodig, bij 14 keV. Onder 4,3 keV lukt het nooit, hoe goed het plasma ook is opgesloten: dan verliest het alleen al door straling meer dan de fusie oplevert.</p>
+    <p class="kijkwijzer">Naar rechts is het gas heter, naar boven zit het beter opgesloten. Elke stip is een machine. Pas boven de blauwe lijn komt er meer uit dan erin gaat, boven de roze houdt het zichzelf aan.</p>
     <svg id="p-lawson" role="img" aria-label="Diagram van temperatuur tegen drievoudig product, met gemeten waarden van vijf machines, verwachte waarden van ITER en SPARC, en krommen voor Q is 1, Q is 10 en ontsteking."></svg>
     <p class="legenda"><span><i style="background:#2ecf86"></i>gemeten</span><span><i style="background:#fff"></i>verwacht</span><span><i style="background:#ffe45c"></i>jouw instelling</span></p>
     <p>Verander temperatuur en dichtheid en kijk waar jouw reactor terechtkomt. Beide schuiven werken ook op het proefje hierboven.</p>
@@ -214,7 +219,8 @@
   <h2>De andere route: fusie in een flits</h2>
   <div class="tekst">
     <p>Er is een tweede aanpak. Je houdt het plasma niet vast, maar maakt het zo dicht dat het opbrandt voordat het uit elkaar kan vliegen. Bij de National Ignition Facility in Californië schieten 192 laserstralen op een metalen houder met daarin een bolletje van twee millimeter. Dat klapt naar binnen.</p>
-    <p>Dat werkt alleen als de druk van alle kanten gelijk is. Hier zijn het acht stralen. Zet er een paar uit en kijk wat er gebeurt.</p>
+    <p>Dat werkt alleen als de druk van alle kanten gelijk is.</p>
+    <p class="kijkwijzer">Hier zijn het acht stralen. Zet er een paar uit en kijk wat er gebeurt.</p>
   </div>
   <figure class="proef">
     <svg id="p-laser" role="group" aria-label="Een bolletje brandstof met acht laserstralen eromheen."></svg>
@@ -224,6 +230,7 @@
   <div class="tekst"><p>In december 2022 kwam er zo voor het eerst meer energie uit een fusieproef dan de lasers erin stopten. Het record staat op 8,6 megajoule, uit een schot van 2,08. Bij zulke cijfers is het van belang wat er is meegeteld.</p></div>
   <figure class="proef">
     <h3>Alleen het laserlicht, of ook het stopcontact?</h3>
+    <p class="kijkwijzer">Boven staat wat erin gaat, onder wat eruit komt. Tel eerst alleen het laserlicht, daarna alle stroom, en kijk welke balk de langste is.</p>
     <div class="knoppen" id="meten" role="group" aria-label="Wat telt mee?"></div>
     <div class="balken groot-b"><span>Erin</span><i><u id="m-in"></u></i><b id="m-in-t"></b><span>Eruit</span><i><u id="m-uit"></u></i><b id="m-uit-t"></b></div>
     <p id="meet-tekst" class="uitkomst" aria-live="polite"></p>
@@ -245,6 +252,7 @@
     <p>Het helium blijft in het plasma en houdt het heet. Het <b>neutron</b> heeft geen lading, dus de magneten hebben er geen vat op. Het vliegt met de meeste energie de wand in. Die wordt warm, de warmte maakt stoom, en de stoom drijft een turbine aan, net als in een gewone centrale.</p>
     <p>De wand heeft nog een taak. Deuterium is te winnen uit zeewater, maar tritium komt in de natuur bijna niet voor. Het is radioactief en na twaalf jaar is de helft verdwenen. De reactor moet het dus zelf maken. Welk materiaal in de wand kan dat?</p>
   </div>
+  <p class="kijkwijzer">Links is het hete gas, daarnaast de wand van de reactor. Neutronen vliegen naar rechts die wand in. Kies een materiaal en kijk of er nieuwe brandstof ontstaat.</p>
   <figure class="proef">
     <div class="knoppen" id="vullingen" role="group" aria-label="Kies het materiaal in de wand"></div>
     <svg id="p-wand" role="img" aria-label="Neutronen vliegen vanuit het plasma de wand in."></svg>
@@ -253,6 +261,7 @@
   <figure class="proef">
     <h3>Hoelang is er genoeg tritium?</h3>
     <p>In de hele wereld ligt ongeveer 20 kilo tritium klaar. Een grote fusiecentrale verbruikt naar schatting 125 kilo per jaar. Stel dat één centrale de hele voorraad krijgt.</p>
+    <p class="kijkwijzer">De lijn is de voorraad tritium, jaar na jaar. Raakt hij de nul, dan staat de centrale stil. Verschuif hoeveel de reactor zelf maakt en zoek waar de lijn niet meer daalt.</p>
     <svg id="p-voorraad" role="img" aria-label="De voorraad tritium in vijf jaar."></svg>
     <label for="broed">Nieuw tritium per 100 verbruikte <output id="o-broed" for="broed"></output></label>
     <input type="range" id="broed" min="0" max="115" value="0">
@@ -274,7 +283,8 @@
 
 <section class="halte" id="uit" data-graden="20" data-naam="Als het misgaat">
   <h2>Wat er gebeurt als er iets stukgaat</h2>
-  <div class="tekst"><p>Een fusiereactor is moeilijk aan te houden en makkelijk uit te krijgen. Kies een storing en volg de temperatuur.</p></div>
+  <div class="tekst"><p>Een fusiereactor is moeilijk aan te houden en makkelijk uit te krijgen.</p>
+<p class="kijkwijzer">Kies een storing en volg de temperatuur. Naar rechts gaan de seconden, naar boven staat hoe heet het gas is.</p></div>
   <figure class="proef">
     <div class="knoppen" id="pech" role="group" aria-label="Kies een storing"></div>
     <svg id="p-pech" role="img" aria-label="Verloop van de temperatuur na een storing."></svg>
@@ -296,7 +306,8 @@
 
 <section class="halte" id="stopcontact" data-graden="20" data-naam="Het stopcontact">
   <h2>Een leven lang stroom uit een paar gram</h2>
-  <div class="tekst"><p>Waarom is deze techniek al die moeite waard? Dat zie je aan de hoeveelheid brandstof. Vergelijk fusie met aardgas voor het stroomverbruik van één huishouden.</p></div>
+  <div class="tekst"><p>Waarom is deze techniek al die moeite waard? Dat zie je aan de hoeveelheid brandstof.</p>
+<p class="kijkwijzer">Vergelijk fusie met aardgas voor het stroomverbruik van één huishouden. Links op de lepel de brandstof voor fusie, rechts het blok aardgas voor evenveel stroom.</p></div>
   <figure class="proef">
     <svg id="p-lepel" role="img" aria-label="Een theelepel met fusiebrandstof naast een blok aardgas."></svg>
     <label for="kwh">Stroom per jaar <output id="o-kwh" for="kwh"></output></label>
@@ -319,7 +330,8 @@
 
 <section class="halte" id="wanneer" data-graden="20" data-naam="Wanneer?">
   <h2>Wanneer komt er fusiestroom?</h2>
-  <div class="tekst"><p>Fusie zou altijd nog dertig jaar weg zijn, zeggen critici. Kies een jaartal en kijk wat er voor die tijd nog moet lukken.</p></div>
+  <div class="tekst"><p>Fusie zou altijd nog dertig jaar weg zijn, zeggen critici.</p>
+<p class="kijkwijzer">Kies een jaartal en kijk wat er voor die tijd nog moet lukken. Groen is al gelukt, geel staat gepland, een gestippeld rondje is alleen een ambitie.</p></div>
   <figure class="proef">
     <svg id="p-jaren" role="img" aria-label="Tijdlijn met wat gelukt is, wat gepland is en wat een ambitie is."></svg>
     <label for="gok">Fusiestroom uit het stopcontact in <output id="o-gok" for="gok"></output></label>

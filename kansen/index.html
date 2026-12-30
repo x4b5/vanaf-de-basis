@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="kansen.css?v=1">
 </head>
 <body>
@@ -19,7 +19,8 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
       <h1>Van hoeveel?</h1>
-      <p class="lede">Cijfers houden je zelden voor de gek door fout te zijn. Ze laten weg waarvan ze een deel zijn. Begin met deze twee rijen munten: rood is kop, wit is munt. De ene rij komt van honderd eerlijke worpen, de andere is verzonnen. Welke is echt?</p>
+      <p class="lede">Cijfers houden je zelden voor de gek door fout te zijn. Ze laten weg waarvan ze een deel zijn.</p>
+      <p class="kijkwijzer lede">Begin met deze twee rijen munten: rood is kop, wit is munt. De ene rij komt van honderd eerlijke worpen, de andere is verzonnen. Welke is echt? Lees elke reeks van links naar rechts en let op hoe lang dezelfde kleur aanhoudt.</p>
     </div>
     <figure class="plaat"><svg id="munten" role="img" aria-label="Twee reeksen van honderd munten, A en B. Na je keuze wordt in elke reeks de langste rij gelijke munten geel gemarkeerd."></svg></figure>
     <div class="kies"><button type="button" class="hoofd" data-reeks="0">Reeks A is echt</button><button type="button" class="hoofd" data-reeks="1">Reeks B is echt</button><button type="button" id="munt-weer" hidden>Twee nieuwe reeksen</button></div>
@@ -66,7 +67,8 @@
       <p>Er zit nog een valkuil dieper. Neem een reeks van 100 worpen, kijk alleen naar worpen die op drie keer kop volgen, en reken per reeks uit welk deel daarvan weer kop is. Gemiddeld over veel reeksen kom je op 46%, niet op 50%. Joshua Miller en Adam Sanjurjo lieten in 2018 zien dat een klassiek onderzoek naar ‘de warme hand’ bij basketbal hierop was vastgelopen: wie daar 50% als ijkpunt neemt, ziet een echte warme hand over het hoofd. Het verschil ontstaat doordat reeksen met veel kop meer waarnemingen leveren en toch even zwaar meetellen in het gemiddelde. De knop hierboven telt alle worpen samen en heeft daar geen last van.</p>
     </div></details>
     <details class="diep"><summary>De wet van de grote aantallen: verschillen verdwijnen niet, ze verwateren</summary><div class="diep-in">
-      <p>Vaak heet het dat toeval zich op den duur ‘uitmiddelt’, alsof na te veel kop extra munt volgt. Hieronder gooit één munt 10.000 keer. Boven staat het verschil in aantallen, onder hetzelfde verschil als deel van het totaal. De lijn ligt in ongeveer 95% van de gevallen binnen het witte vlak.</p>
+      <p>Vaak heet het dat toeval zich op den duur ‘uitmiddelt’, alsof na te veel kop extra munt volgt.</p>
+      <p class="kijkwijzer">Hieronder gooit één munt 10.000 keer. Boven staat het verschil in aantallen, onder hetzelfde verschil als deel van het totaal. De lijn ligt in ongeveer 95% van de gevallen binnen het witte vlak. Boven loopt de rode lijn steeds verder weg van nul, onder kruipt hij er juist naartoe. Het is dezelfde munt.</p>
       <figure class="plaat"><svg id="wortelplaat" role="img" aria-labelledby="wortel-tekst"></svg></figure>
       <div class="kies"><button type="button" id="wortel-weer">Gooi opnieuw 10.000 keer</button></div>
       <p class="zeg" id="wortel-tekst" aria-live="polite"></p>
@@ -81,6 +83,7 @@
       <p class="formule"><math display="block"><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>)</mo></mrow><mn>4</mn></msup><mo>≈</mo><mn>0,518</mn></math></p>
       <p class="formule"><math display="block"><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mn>35</mn><mn>36</mn></mfrac><mo>)</mo></mrow><mn>24</mn></msup><mo>≈</mo><mn>0,491</mn></math></p>
       <p>Tel de ogen van een paar stenen op, en er gebeurt iets anders. Eén steen heeft een vlakke verdeling. Van meer stenen samen ontstaat vanzelf een klok.</p>
+      <p class="kijkwijzer">Elke staaf is een som van ogen, en de hoogte is hoe vaak je die gooit. De rode lijn is de klok waar het op gaat lijken. Voeg stenen toe en kijk hoe de staven ernaartoe groeien.</p>
       <figure class="plaat"><svg id="somplaat" role="img" aria-labelledby="som-tekst"></svg></figure>
       <label for="stenen">Aantal dobbelstenen <output id="o-stenen" for="stenen"></output></label><input type="range" id="stenen" min="1" max="12" value="2">
       <p class="zeg" id="som-tekst" aria-live="polite"></p>
@@ -134,7 +137,8 @@
       <p>De deskundige gebruikte een <b>hypergeometrische toets</b>. Trek alle incidenten zonder terugleggen uit de lijst met diensten. Voor het kinderziekenhuis is de kans dat ze alle acht in haar diensten vallen:</p>
       <p class="formule"><math display="block"><mfrac><mrow><mo>(</mo><mfrac linethickness="0"><mn>142</mn><mn>8</mn></mfrac><mo>)</mo></mrow><mrow><mo>(</mo><mfrac linethickness="0"><mn>1029</mn><mn>8</mn></mfrac><mo>)</mo></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>9</mn><mspace width=".2em"/><mn>040</mn><mspace width=".2em"/><mn>000</mn></mrow></mfrac></math></p>
       <p>Elk van de drie uitkomsten is een overschrijdingskans, een p-waarde. Onder toeval ligt zo’n p-waarde ergens tussen 0 en 1. Een product van zulke getallen is dus vanzelf klein en is zelf géén p-waarde. Ronald Fisher gaf in 1925 al de juiste manier om ze te combineren. Tel je simpelweg alle diensten en incidenten bij elkaar op, 14 van de 27 incidenten in 201 van de 1.734 diensten, dan komt dezelfde toets op 1 op 3,8 miljoen, zonder correctie voor het aantal collega’s.</p>
-      <p>Daarmee is de tweede aanname nog niet weg: dat elke dienst van elke verpleegkundige evenveel risico heeft. Gill, Groeneboom en De Jong geven iedereen een eigen intensiteit, getrokken uit een verdeling. Verschuif hoe ver verpleegkundigen uiteenlopen. De standaardafwijking staat als percentage van het gemiddelde.</p>
+      <p>Daarmee is de tweede aanname nog niet weg: dat elke dienst van elke verpleegkundige evenveel risico heeft. Gill, Groeneboom en De Jong geven iedereen een eigen intensiteit, getrokken uit een verdeling.</p>
+      <p class="kijkwijzer">Verschuif hoe ver verpleegkundigen uiteenlopen. De standaardafwijking staat als percentage van het gemiddelde. Het rode muntje is de kans op zoveel incidenten door toeval alleen. Naar rechts is die kans groter.</p>
       <figure class="plaat"><svg id="spreidingplaat" role="img" aria-labelledby="spreiding-tekst"></svg></figure>
       <label for="spreiding">Verschil tussen verpleegkundigen <output id="o-spreiding" for="spreiding"></output></label><input type="range" id="spreiding" min="0" max="120" step="10" value="0">
       <p class="zeg" id="spreiding-tekst" aria-live="polite"></p>
@@ -172,6 +176,7 @@
       <p>Twee eigenschappen horen bij de test. De <b>sensitiviteit</b> is het deel van de zieken dat een slechte uitslag krijgt. De <b>specificiteit</b> is het deel van de gezonden dat een goede uitslag krijgt. Wat een patiënt wil weten, de <b>voorspellende waarde</b>, is geen eigenschap van de test alleen. Reken met kansverhoudingen (ziek tegen gezond) in plaats van kansen, en de regel van Bayes wordt één vermenigvuldiging:</p>
       <p class="formule"><math display="block"><mfrac><mrow><mi>P</mi><mo>(</mo><mi>Z</mi><mo stretchy="false">|</mo><mo>+</mo><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>G</mi><mo stretchy="false">|</mo><mo>+</mo><mo>)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>Z</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>G</mi><mo>)</mo></mrow></mfrac><mo>×</mo><mfrac><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mfrac></math></p>
       <p>Hier staat <i>Z</i> voor ziek, <i>G</i> voor gezond en + voor een slechte uitslag, met <i>s</i> de sensitiviteit en <i>q</i> de specificiteit. De laatste breuk heet het aannemelijkheidsquotiënt. Hij zegt hoeveel keer waarschijnlijker een slechte uitslag is bij een zieke dan bij een gezonde. Voor het borstonderzoek is dat ongeveer 0,71/0,016 = 44. Vooraf staat het 10 tegen 990, erna 440 tegen 990, dus ruim 30%.</p>
+      <p class="kijkwijzer">Naar rechts was de ziekte vooraf al waarschijnlijker, naar boven is de kans na een slechte uitslag groter. De stip is jouw keuze. Is een ziekte zeldzaam, dan blijft de kans ook na een slechte uitslag klein.</p>
       <figure class="plaat"><svg id="bayesplaat" role="img" aria-labelledby="bayes-tekst"></svg></figure>
       <div class="knoppen"><div><label for="gevoelig">Sensitiviteit <output id="o-gevoelig" for="gevoelig"></output></label><input type="range" id="gevoelig" min="50" max="100" value="71"></div><div><label for="specifiek">Specificiteit <output id="o-specifiek" for="specifiek"></output></label><input type="range" id="specifiek" min="80" max="99.8" step="0.1" value="98.4"></div><div><label for="voor">Kans vooraf <output id="o-voor" for="voor"></output></label><input type="range" id="voor" min="-20" max="17" value="0"></div></div>
       <p class="zeg" id="bayes-tekst" aria-live="polite"></p>
@@ -220,6 +225,7 @@
       <p>De totale fout van een peiling heeft twee delen, een scheefheid <i>b</i> die altijd dezelfde kant op wijst en een toevalsdeel. Samen geven ze de gemiddelde kwadratische fout, de MSE:</p>
       <p class="formule"><math display="block"><mi>MSE</mi><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></math></p>
       <p>Alleen het tweede deel krimpt met <i>n</i>. Je kunt daarom uitrekenen hoe groot een zuivere steekproef met dezelfde fout zou zijn, de <b>effectieve omvang</b>. Dit is het model van hierboven, met een echte aanhang van 20%.</p>
+      <p class="kijkwijzer">Naar rechts vraag je meer mensen, naar boven staat hoeveel je steekproef echt waard is. Op de stippellijn telt iedereen mee. De dikke lijn vlakt af: meer mensen vragen helpt dan niet meer.</p>
       <figure class="plaat"><svg id="effplaat" role="img" aria-labelledby="eff-tekst"></svg></figure>
       <div class="knoppen"><div><label for="groot">Ondervraagd <output id="o-groot" for="groot"></output></label><input type="range" id="groot" min="0" max="40" value="20"></div><div><label for="scheef">Aanhangers doen mee <output id="o-scheef" for="scheef"></output></label><input type="range" id="scheef" min="50" max="100" value="90"></div></div>
       <p class="zeg" id="eff-tekst" aria-live="polite"></p>
@@ -305,6 +311,7 @@
       <p class="formule"><math display="block"><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow><mi>m</mi></msup></math></p>
       <p>Met α = 0,05 en twintig toetsen is dat 64%. Bij onze stenen is het 65%, omdat negen of meer zessen in 5,06% van de gevallen voorkomt. De eenvoudigste reparatie is die van Bonferroni: deel α door het aantal toetsen. In de genetica, met een miljoen toetsen tegelijk, is de grens daarom 5 op de 100 miljoen.</p>
       <p>Je kunt ook vaker toetsen zonder het zo te noemen. Hieronder kijkt een onderzoeker na elke portie gegevens of het al gelukt is, en stopt dan. Er is niets te vinden.</p>
+      <p class="kijkwijzer">Elke staaf is hoe vaak de onderzoeker tussendoor kijkt. De hoogte is de kans op een vals alarm. De stippellijn is de afgesproken 5 procent. Kijk hoe ver je daarboven komt door alleen vaker te kijken.</p>
       <figure class="plaat"><svg id="gluurplaat" role="img" aria-labelledby="gluur-tekst"></svg></figure>
       <label for="gluur">Tussentijds gekeken <output id="o-gluur" for="gluur"></output></label><input type="range" id="gluur" min="1" max="20" value="5">
       <p class="zeg" id="gluur-tekst" aria-live="polite"></p>
@@ -312,6 +319,7 @@
     </div></details>
     <details class="diep"><summary>Hoeveel van de gepubliceerde vondsten kloppen? Dezelfde som als bij de borstfoto</summary><div class="diep-in">
       <p>Zie een onderzoek als een test op ideeën. Het aandeel ideeën dat klopt is de basiskans, het <b>onderscheidingsvermogen</b> (de kans dat een echt effect ook gevonden wordt) is de sensitiviteit, en α is het valse alarm.</p>
+      <p class="kijkwijzer">Elk rondje is een onderzoek dat iets ‘vond’. Rood klopt, geel is toeval. Maak goede ideeën zeldzamer en kijk hoeveel geel er dan bij komt.</p>
       <figure class="plaat"><svg id="vondstplaat" role="img" aria-labelledby="vondst-tekst"></svg></figure>
       <div class="knoppen"><div><label for="waar">Ideeën die kloppen <output id="o-waar" for="waar"></output></label><input type="range" id="waar" min="1" max="60" value="10"></div><div><label for="kracht">Onderscheidingsvermogen <output id="o-kracht" for="kracht"></output></label><input type="range" id="kracht" min="10" max="95" step="5" value="50"></div></div>
       <p class="zeg" id="vondst-tekst" aria-live="polite"></p>
@@ -322,6 +330,7 @@
   <article id="slot">
     <h2>Je gevoel naast de cijfers</h2>
     <p>Hier liggen je zes gokken bij elkaar, op een schaal van 0 tot 100.</p>
+    <p class="kijkwijzer">Elke regel is een vraag van deze pagina. Rood is de uitkomst, blauw jouw gok. Kijk hoe ver ze uit elkaar liggen, en of je steeds dezelfde kant op zat.</p>
     <figure class="plaat"><svg id="slot-plaat" role="img" aria-labelledby="slot-tekst"></svg></figure>
     <p class="zeg" id="slot-tekst" aria-live="polite"></p>
     <h3>Zes keer ‘van hoeveel?’</h3>

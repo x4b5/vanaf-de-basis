@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=STIX+Two+Math&family=Playwrite+NL:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="leren.css?v=2">
 </head>
 <body>
@@ -20,6 +20,7 @@
     <h1>Een netwerk leert handschrift lezen</h1>
     <p class="lede">Op deze pagina draait een echt neuraal netwerk dat nog niets kan. Je leert het cijfers lezen, en ziet daarna waar zijn kennis ophoudt: bij handschrift dat het niet kent, bij lessen die elkaar tegenwerken en bij tekeningen die geen cijfer zijn.</p>
     <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De wiskunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <p class="kijkwijzer">Schrijf een cijfer op het gele blok. In het midden staan de twintig cellen van het netwerk, rechts het antwoord dat ze samen geven. In het begin gokt het nog maar wat.</p>
   </div>
 </div></header>
 
@@ -66,6 +67,7 @@
       <h2>Waarom niemand de regels opschrijft</h2>
       <p>Een programma met regels lijkt een kortere weg: leg vast wat een 4 is, en controleer dat. Zoek hieronder een regel die voor al deze vieren geldt en voor geen enkele 9.</p>
       <div class="cijfers" id="muur-kies" role="group" aria-label="Welk cijfer wil je zien?"></div>
+      <p class="kijkwijzer">Zeventig keer hetzelfde cijfer, elke keer door iemand anders geschreven. Kies een ander cijfer en probeer in één zin te zeggen wat ze allemaal gemeen hebben.</p>
       <canvas id="muur" class="muur" role="img" aria-label="Zeventig keer hetzelfde cijfer uit de oefenvoorbeelden."></canvas>
       <p>Sommige zijn open en andere dicht. Ze staan scheef, zijn dik of missen een stuk. Mensen lezen ze zonder moeite, maar kunnen niet uitschrijven hoe. Daarom draait machinaal leren de aanpak om: je geeft voorbeelden met het juiste antwoord erbij, en een rekenmethode zoekt de gewichten die daarbij passen.</p>
       <details class="diep"><summary>Wat er van een tekening overblijft</summary><div class="diep-in">
@@ -81,7 +83,7 @@
       <div class="keuzes" id="cel-paar" role="group" aria-label="Welke twee cijfers?">
         <button type="button" data-paar="0,1" aria-pressed="true">0 of 1</button><button type="button" data-paar="3,8" aria-pressed="false">3 of 8</button><button type="button" data-paar="4,9" aria-pressed="false">4 of 9</button>
       </div>
-      <p id="cel-opdracht" class="opdracht"></p>
+      <p id="cel-opdracht" class="kijkwijzer opdracht"> Oranje hokjes tellen mee voor ja, blauwe tegen. Onder de knoppen zie je hoe een gemiddelde 0 en 1 eruitzien.</p>
       <div class="cel-lab">
         <canvas id="raster" width="336" height="336" role="img" aria-label="Het sjabloon van de cel. Kleur hokjes oranje of blauw."></canvas>
         <div class="cel-hulp">
@@ -89,6 +91,7 @@
           <div class="gemiddeld"><figure><canvas id="gem-a" width="14" height="14"></canvas><figcaption id="gem-a-t"></figcaption></figure><figure><canvas id="gem-b" width="14" height="14"></canvas><figcaption id="gem-b-t"></figcaption></figure></div>
         </div>
       </div>
+      <p class="kijkwijzer">Hier liggen tweehonderd echte cijfers op volgorde van hun score. Hoe verder naar rechts, hoe harder jouw cel ja zegt. Een goed sjabloon houdt de nullen en enen uit elkaar.</p>
       <svg id="verdeling" class="verdeling" viewBox="0 0 440 120" role="img" aria-label="Alle examencijfers op volgorde van hun score bij deze cel."></svg>
       <p class="uitkomst" id="u-cel" aria-live="polite"></p>
       <div class="knoppen"><button type="button" class="hoofd" id="cel-leer">Laat de cel zelf leren</button><button type="button" id="cel-leeg">Begin leeg</button></div>
@@ -98,6 +101,7 @@
         <div class="formule"><math display="block"><mrow><mi>&#x1D430;</mi><mo>&#x000B7;</mo><mi>&#x1D431;</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math><p>w is de rij gewichten, x de rij inktwaarden, b de verschuiving van de grens. Bij 196 hokjes is dit een vlak met 195 dimensies. Bij twee ingangen is het een lijn, en die kun je tekenen.</p></div>
         <p>Hieronder heeft de cel twee ingangen, die elk 0 of 1 zijn. Zoek een lijn met alle oranje punten aan de ja-kant.</p>
         <div class="keuzes" id="x-kies" role="group" aria-label="Welke regel moet de cel leren?"><button type="button" data-r="en" aria-pressed="false">Allebei</button><button type="button" data-r="of" aria-pressed="false">Minstens één</button><button type="button" data-r="xor" aria-pressed="true">Precies één (XOR)</button></div>
+        <p class="kijkwijzer">Elk rondje is een geval. De gekleurde rondjes moeten ja krijgen, en in het gekleurde vlak zegt de cel ja. Verschuif de lijn. Bij XOR lukt het nooit om alle vier goed te krijgen.</p>
         <svg id="xor" class="grafiek" viewBox="0 0 440 230" role="img" aria-label="Vier punten in een vlak met een verschuifbare rechte grens."></svg>
         <label for="x-hoek">Richting van de grens <output id="o-x-hoek" for="x-hoek"></output></label><input type="range" id="x-hoek" min="0" max="355" step="5" value="90">
         <label for="x-plek">Plaats van de grens <output id="o-x-plek" for="x-plek"></output></label><input type="range" id="x-plek" min="-10" max="10" value="0">
@@ -114,6 +118,7 @@
       <p>Geef het netwerk eerst één voorbeeld. Het vergelijkt zijn antwoord met het juiste, en stelt elk gewicht een fractie bij in de richting die de fout kleiner maakt. Laat het daarna doorgaan tot 16.000 voorbeelden.</p>
       <div class="knoppen"><button type="button" id="leer-1">Eén voorbeeld</button><button type="button" class="hoofd" id="leer-door">Laat het oefenen</button><button type="button" id="leer-leeg">Begin opnieuw</button></div>
       <p class="uitkomst" id="u-leer" aria-live="polite">Nog geen enkel voorbeeld gezien.</p>
+      <p class="kijkwijzer">Naar rechts heeft het netwerk meer voorbeelden gezien, naar boven heeft het meer cijfers goed. De stippellijn is wat je met gokken haalt. Laat het oefenen en kijk waar de lijn afvlakt.</p>
       <svg id="lijn" class="lijn" viewBox="0 0 440 210" role="img" aria-label="Het examenresultaat tegenover het aantal voorbeelden."></svg>
       <p>De eerste duizend voorbeelden leveren het meest op. Daarna vlakt de lijn af rond de 92 procent. De cellen begonnen als ruis en zijn nu gevoelig voor bogen en strepen. Klik er een aan om hem over het cijfer te leggen.</p>
       <p>Op het examen staan alleen cijfers die niet bij de oefenvoorbeelden zaten. Dat onderscheid is de kern van het vak: een systeem dat zijn voorbeelden uit het hoofd kent, heeft daarmee nog niets geleerd over nieuwe gevallen. Slagen op nieuwe gevallen heet <b>generaliseren</b>.</p>
@@ -132,6 +137,7 @@
         <p>De afgeleide wijst de richting, niet de afstand. Na elk voorbeeld gebeurt dit met elk gewicht:</p>
         <div class="formule"><math display="block"><mrow><mi>w</mi><mo>&#x02190;</mo><mi>w</mi><mo>&#x02212;</mo><mi>&#x003B7;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mo>&#x02202;</mo><mi>L</mi></mrow><mrow><mo>&#x02202;</mo><mi>w</mi></mrow></mfrac><mo>&#x0002B;</mo><mi>&#x003BB;</mi><mi>w</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>η is de stapgrootte (<i>learning rate</i>). λ, hier 0,001, trekt gewichten licht naar nul, zodat ze niet onnodig groot worden. Omdat elke stap op één willekeurig voorbeeld berust, heet de methode stochastische gradiëntafdaling.</p></div>
         <label for="tempo">Stapgrootte η <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="0" max="6" value="3">
+        <p class="kijkwijzer">Naar rechts meer voorbeelden, naar boven meer cijfers goed. Maak de stapgrootte heel klein en daarna heel groot, en vergelijk de lijnen.</p>
         <svg id="tempo-lijn" class="grafiek" viewBox="0 0 440 210" role="img" aria-label="Examenresultaat over 2.000 voorbeelden, voor elke geprobeerde stapgrootte."></svg>
         <p class="uitkomst" id="u-tempo" aria-live="polite"></p>
         <p>Elke stand traint een nieuw netwerk van dezelfde beginwaarden, met 2.000 voorbeelden in dezelfde volgorde. Te klein leert traag. Te groot schiet steeds over het doel heen, en bij η = 1 vallen de cellen stil en komt het netwerk niet boven gokken uit. De machine hiernaast begint met 0,03 en gaat na 8.000 en 12.000 voorbeelden omlaag naar 0,015 en 0,006.</p>
@@ -141,6 +147,7 @@
         <p>Dit proefje traint een vers netwerk met een klein of groot deel van de voorbeelden. Zet daarna de vink aan: dan krijgt elk voorbeeld een willekeurig antwoord en valt er niets te leren, alleen te onthouden.</p>
         <label for="veel">Aantal voorbeelden <output id="o-veel" for="veel"></output></label><input type="range" id="veel" min="0" max="6" value="1">
         <label class="vink"><input type="checkbox" id="onzin"> Willekeurige antwoorden</label>
+        <p class="kijkwijzer">Boven staat hoe goed het netwerk is op cijfers die het al kent, onder op nieuwe cijfers. De stippellijn is gokken. Vink willekeurige antwoorden aan: het netwerk leert ze uit het hoofd, maar kan er daarna niets mee.</p>
         <svg id="onthoud" class="grafiek" viewBox="0 0 440 130" role="img" aria-label="Score op de oefenvoorbeelden en op het examen."></svg>
         <p class="uitkomst" id="u-onthoud" aria-live="polite"></p>
         <p>Met honderd voorbeelden haalt het netwerk honderd procent op de oefenstof, ook als de antwoorden onzin zijn. De score op de oefenstof zegt dus niets over begrip. Met 4.000 onzinantwoorden lukt het onthouden niet meer: 4.150 parameters zijn daar te weinig voor.</p>
@@ -151,7 +158,7 @@
         <div class="formule"><math display="block"><mrow><mfrac><mrow><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mi>&#x000B1;</mi><mi>z</mi><msqrt><mrow><mfrac><mrow><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mover accent="true"><mi>p</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac></mrow></msqrt></mrow><mrow><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></mfrac></mrow></math><p>p̂ is het deel goed, n het aantal cijfers en z = 1,96.</p></div>
         <p class="uitkomst" id="u-wilson" aria-live="polite"></p>
         <p>Daarnaast telt het toeval van de beginwaarden. Acht netwerken met elk een ander begin haalden bij ons na 16.000 voorbeelden 91,4 tot 92,5 procent op het examen, en 93,3 tot 94,5 procent op de oefenvoorbeelden. Een verschil van één procentpunt tussen twee ontwerpen zegt op dit examen dus weinig.</p>
-        <p>Hieronder staat waar het netwerk zich vergist: de <b>verwarringsmatrix</b>.</p>
+        <p class="kijkwijzer">Hieronder staat waar het netwerk zich vergist: de <b>verwarringsmatrix</b>. Links staat het echte cijfer, boven het antwoord. Blauw is goed, oranje is fout. Hoe donkerder, hoe vaker.</p>
         <svg id="matrix" class="grafiek" viewBox="0 0 440 350" role="img" aria-label="Verwarringsmatrix: per echt cijfer hoe vaak het netwerk elk antwoord gaf."></svg>
         <p class="uitkomst" id="u-matrix"></p>
         <p>We hebben stapgrootte en duur gekozen door op ditzelfde examen te kijken. Dat maakt de uitslag licht geflatteerd. Zorgvuldig onderzoek houdt een derde stapel apart, de validatieset, en opent het examen pas aan het eind.</p>
@@ -163,7 +170,7 @@
       <div class="eerst"></div>
       <p>Schrijf een 1 met een lange aanloop omhoog en dan een haal recht naar beneden, zoals in het kopje hierboven.</p>
       <p class="uitkomst" id="u-een" aria-live="polite">Schrijf een 1 op het blok.</p>
-      <p>Het netwerk leest vaak een 9. Dat ligt aan de voorbeelden. Dit zijn de enen waarvan het geleerd heeft:</p>
+      <p class="kijkwijzer">Het netwerk leest vaak een 9. Dat ligt aan de voorbeelden. Dit zijn de enen waarvan het geleerd heeft: Zoek er een met een vlaggetje bovenaan, zoals jij hem waarschijnlijk schrijft.</p>
       <canvas id="enen" class="muur" role="img" aria-label="Zeventig enen uit de oefenvoorbeelden. Bijna allemaal zijn het losse strepen, zonder aanloop."></canvas>
       <p>Bijna allemaal losse strepen. De cijfers komen uit de Verenigde Staten: de helft is geschreven door medewerkers van het Census Bureau, de andere helft door middelbare scholieren. Een streep met een lus of haal bovenaan is in deze verzameling meestal een 9.</p>
       <figure class="foto"><img src="foto/census.jpg" width="1100" height="789" alt="Een enorme zaal met lange rijen bureaus waaraan tientallen mensen zitten te typen." loading="lazy"><figcaption>Medewerkers van het Census Bureau typen formulieren over, eind jaren zeventig. Later schreven collega’s van hen de cijfers waar dit netwerk van leert. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Census_National_Processing_Center_employees_in_Jeffersonville,_Indiana.jpg">U.S. Census Bureau</a>, publiek domein, verkleind.</figcaption></figure>
@@ -199,6 +206,7 @@
         <div class="formule"><math display="block"><mrow><mi>&#x00394;</mi><msub><mi>L</mi><mrow><mtext>oud</mtext></mrow></msub><mo>&#x02248;</mo><mo>&#x02212;</mo><mi>&#x003B7;</mi><mspace width="0.167em" /><mo>&#x02207;</mo><msub><mi>L</mi><mrow><mtext>oud</mtext></mrow></msub><mo>&#x000B7;</mo><mo>&#x02207;</mo><msub><mi>L</mi><mrow><mtext>nieuw</mtext></mrow></msub></mrow></math><p>∇L is de rij van alle 4.150 afgeleiden. Wijzen beide rijen ongeveer dezelfde kant op, dan helpt de ene les de andere. Wijzen ze tegen elkaar in, dan stijgt de oude fout. De benadering geldt voor kleine stappen.</p></div>
         <p>Bij alleen hoge cijfers is geen 0 tot en met 4 meer nodig als antwoord. De snelste winst is dan de scores van die vijf overal te verlagen. Hoeveel oude voorbeelden zijn genoeg om dat tegen te houden?</p>
         <label for="deel">Aandeel oude cijfers <output id="o-deel" for="deel"></output></label><input type="range" id="deel" min="0" max="6" value="0">
+        <p class="kijkwijzer">De ene lijn is hoe goed het netwerk oude cijfers nog kent, de andere hoe goed het de nieuwe leert. Meng er meer oude voorbeelden door en kijk wat er blijft hangen.</p>
         <svg id="deel-lijn" class="grafiek" viewBox="0 0 440 210" role="img" aria-label="Examenresultaat voor oude en nieuwe cijfers, per aandeel oude voorbeelden."></svg>
         <p class="uitkomst" id="u-deel" aria-live="polite"></p>
         <p>Voorbeelden bewaren en herhalen heet <i>rehearsal</i> of <i>replay</i>. Dat kan niet altijd, bijvoorbeeld door privacyregels of opslag. Een alternatief is belangrijke gewichten vasthouden, zoals <b>elastic weight consolidation</b> doet:</p>
@@ -219,6 +227,7 @@
         <div class="formule"><math display="block"><mrow><mtext>ECE</mtext><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>10</mn></mrow></munderover><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mi>n</mi></mrow></mfrac><mspace width="0.167em" /><mo minsize="1.2em" maxsize="1.2em">|</mo><mtext>goed</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mtext>zeker</mtext><mo stretchy="false">&#x00028;</mo><msub><mi>B</mi><mi>m</mi></msub><mo stretchy="false">&#x00029;</mo><mo minsize="1.2em" maxsize="1.2em">|</mo></mrow></math><p>B<sub>m</sub> is groep m van tien groepen, |B<sub>m</sub>| het aantal antwoorden erin, n het totaal. “Goed” is het deel dat klopt, “zeker” het gemiddelde percentage.</p></div>
         <p>Met de <b>temperatuur</b> T maak je het netwerk achteraf minder of juist meer uitgesproken. De scores aₖ worden door T gedeeld voordat de softmax er kansen van maakt. De volgorde van de antwoorden verandert daar niet door.</p>
         <label for="temp">Temperatuur T <output id="o-temp" for="temp"></output></label><input type="range" id="temp" min="2" max="40" value="10">
+        <p class="kijkwijzer">Naar rechts staat hoe zeker het netwerk zegt te zijn, naar boven hoe vaak het klopte. Op de schuine lijn kloppen die twee precies. Eronder is het netwerk te zeker van zichzelf.</p>
         <svg id="ijk" class="grafiek" viewBox="0 0 440 250" role="img" aria-label="IJkdiagram: per groep het percentage dat het netwerk noemt tegenover het deel dat klopt."></svg>
         <p class="uitkomst" id="u-ijk" aria-live="polite"></p>
         <p>Dit kleine netwerk is bij T = 1 al vrij goed geijkt, met een ijkfout van ongeveer 0,02. Voor grote moderne netwerken gold dat lang niet: Chuan Guo en collega’s vonden in 2017 dat die stelselmatig te zeker waren, en dat één goed gekozen temperatuur dat vaak grotendeels herstelt.</p>
@@ -245,6 +254,7 @@
       <p>Stel dat de 4.150 gewichten van dit netwerk samen één millimeter lang zijn. Schuif naar rechts om grotere netwerken op dezelfde schaal te zien.</p>
       <label for="schaal">Lengte van het meetlint <output id="o-schaal" for="schaal"></output></label>
       <input type="range" id="schaal" min="0" max="100" value="0">
+      <p class="kijkwijzer">Elk gewicht in een netwerk is hier een dun streepje. Hoe langer de balk, hoe meer gewichten. Verleng het meetlint en kijk wanneer dit netwerk niet meer te zien is.</p>
       <svg id="meetlint" class="meetlint" viewBox="0 0 440 250" role="img" aria-label="Een meetlint met netwerken als balken op schaal."></svg>
       <p class="uitkomst" id="u-schaal" aria-live="polite"></p>
       <figure class="foto"><img src="foto/post.jpg" width="1100" height="735" alt="Een vrouw zit achter een toetsenbord aan een lange sorteermachine vol vakjes. Naast haar staat een stapel enveloppen." loading="lazy"><figcaption>1965: een mens leest elke postcode en typt hem in, de machine sorteert. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Woman_Working_in_a_Mail_Processing_Center_(2536001835).jpg">Smithsonian Institution</a>, geen bekende auteursrechten, verkleind.</figcaption></figure>

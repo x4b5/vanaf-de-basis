@@ -34,7 +34,7 @@
   /* ---------- twaalf tijdvakken ---------- */
   $('tijdvakken').innerHTML = TV.map(t => `<section class="vak" id="tijd-${t.id}" aria-labelledby="kop-${t.id}">
     <h3 id="kop-${t.id}"><span>${t.van} tot ${t.tot === 2026 ? 'nu' : t.tot}</span>${t.titel}</h3>
-    <div class="vak-in"><p>${t.intro}</p><figure class="kaart"><svg role="img" aria-label="Kaart met de steden uit dit tijdvak."></svg></figure></div>
+    <div class="vak-in"><p>${t.intro}</p><p class="kijkwijzer">Op de kaart zie je in welke steden dit gebeurde.</p><figure class="kaart"><svg role="img" aria-label="Kaart met de steden uit dit tijdvak."></svg></figure></div>
     <div class="jaren" role="group" aria-label="Gebeurtenissen van ${t.van} tot ${t.tot}">${t.stappen.map((s, i) => `<button type="button" data-i="${i}"><b>${s.jaar}</b>${s.naam}</button>`).join('')}</div>
     <div class="moment vast"><div><h4></h4><p class="kern"></p><p class="verhaal"></p><p class="opzoek"><b>Zoek op en luister:</b> <span></span></p><div class="rij"><button type="button" class="hoor" data-weer=""></button></div></div><figure class="foto"></figure></div>
     <p class="slot">${t.slot}</p></section>`).join('');

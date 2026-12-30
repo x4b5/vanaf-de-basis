@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="evolutie.css?v=1">
 </head>
 <body>
@@ -22,6 +22,7 @@
       <div><p class="lede">Hier leven 240 dieren van een bedachte soort. Geen twee zijn precies gelijk. Kies een omgeving en laat de generaties lopen. Jij bepaalt alleen de omgeving. Aan de dieren zelf kun je niets veranderen.</p>
       <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
     </div>
+    <p class="kijkwijzer">Je ziet een deel van de groep dieren in hun landschap. Kies een plek of verschuif de temperatuur, de grond en de roofvogels, en druk op 'Laat lopen'. Let op de oren, de vacht, de poten en de kleur.</p>
     <div class="wereld">
       <svg id="wereld" role="img" aria-label="Een landschap met een deel van de groep dieren. Lucht, grond en planten volgen de omgeving die je instelt; de tekst eronder vertelt wat er gebeurt."></svg>
       <div class="bediening">
@@ -35,6 +36,7 @@
       </div>
       <div class="rijtje"><div class="keuzerij"><button type="button" class="vol" id="w-loop" aria-pressed="false">Laat lopen</button><button type="button" id="w-een">Eén generatie</button><button type="button" id="w-ver">100 generaties verder</button><button type="button" id="w-terug">Begin opnieuw</button></div></div>
     </div>
+    <p class="kijkwijzer stapelt vroeg">Links staat het gemiddelde dier aan het begin naast dat van nu. Rechts staat dezelfde verandering als lijnen: elke lijn is één eigenschap. De stippellijn is wat het best bij de omgeving past.</p>
     <div class="stand">
       <div><h2 id="w-gen">Generatie 0</h2><p class="uitkomst" id="w-tekst" aria-live="polite"></p><figure class="plaat"><svg id="portret" role="img" aria-label="Het gemiddelde dier in het begin en nu, naast elkaar"></svg><figcaption>Het gemiddelde dier, toen en nu.</figcaption></figure></div>
       <figure class="plaat"><svg id="verloop" role="img" aria-label="Lijngrafiek van oorgrootte, vachtdikte, pootlengte en vachtkleur per generatie"></svg><figcaption>Het gemiddelde van de groep. De stippellijn is wat het best bij de omgeving past. Bij de kleur betekent 'veel': donker.</figcaption></figure>
@@ -45,7 +47,7 @@
 <main class="kolom">
   <section class="breed" id="voorwaarden">
     <h2>Geen enkel dier veranderde</h2>
-    <p>Volg je één dier, dan gebeurt er niets bijzonders. Het wordt geboren met bepaalde oren en gaat dood met dezelfde oren. Toch heeft de groep na honderd generaties andere oren. Daar zijn drie dingen voor nodig. Zet er een uit en kijk wat er in een hete omgeving overblijft.</p>
+    <p class="kijkwijzer">Volg je één dier, dan gebeurt er niets bijzonders. Het wordt geboren met bepaalde oren en gaat dood met dezelfde oren. Toch heeft de groep na honderd generaties andere oren. Daar zijn drie dingen voor nodig. Zet er een uit en kijk wat er in een hete omgeving overblijft. De lijn is de gemiddelde oorgrootte per generatie, van klein onderaan naar groot bovenaan. De dieren eronder komen uit de laatste generatie.</p>
     <div class="naast kaal">
       <div><figure class="plaat"><svg id="drie-svg" role="img" aria-label="Gemiddelde oorgrootte over honderd generaties"></svg></figure><figure class="plaat" style="margin-top:12px"><svg id="drie-staal" role="img" aria-label="Een paar dieren uit de laatste generatie"></svg><figcaption>Een paar dieren uit generatie 100.</figcaption></figure></div>
       <div class="stapel">
@@ -68,7 +70,7 @@
       <div class="stapel">
         <p>Op het eilandje Daphne Major, een van de Galapagoseilanden, meten Peter en Rosemary Grant sinds de jaren zeventig de snavels van vinken. In 1977 bleef de regen uit. Kleine zaden raakten op, en grote, harde zaden kraak je alleen met een dikke snavel.</p>
         <p>Van 751 vinken waren er na de droogte nog 90 over. Hun snavel was gemiddeld een halve millimeter dikker dan die van de groep ervoor. Hun jongen erfden het grootste deel van dat verschil. Zet de schuiven op 0,53 en 0,78 en vergelijk de voorspelling met de meting.</p>
-        <figure class="plaat"><svg id="vink-svg" role="img" aria-label="Getallenlijn met de gemiddelde snaveldikte voor de droogte, van de overlevers en van hun jongen"></svg><figcaption>Dikte van de snavel in millimeters.</figcaption></figure>
+        <p class="kijkwijzer">Hieronder staat een liniaal met snaveldiktes in millimeters. Elke stip is het gemiddelde van een groep vinken: vóór de droogte, de overlevers en hun jongen. De gele stip is wat jouw schuiven voorspellen.</p><figure class="plaat"><svg id="vink-svg" role="img" aria-label="Getallenlijn met de gemiddelde snaveldikte voor de droogte, van de overlevers en van hun jongen"></svg><figcaption>Dikte van de snavel in millimeters.</figcaption></figure>
         <div><label for="v-s">Verschil tussen overlevers en de hele groep <output id="o-v-s" for="v-s"></output></label><input type="range" id="v-s" min="0" max="60" value="30"></div>
         <div><label for="v-h">Deel dat erfelijk is <output id="o-v-h" for="v-h"></output></label><input type="range" id="v-h" min="0" max="100" value="40"></div>
         <p id="vink-tekst" aria-live="polite"></p>
@@ -87,8 +89,10 @@
 
   <section class="breed" id="berkenspanner">
     <h2>Jij bent de vogel</h2>
-    <p>De berkenspanner is een mot die overdag stilzit op takken en stammen. Er zijn lichte en zwarte. Speel een vogel met haast: klik steeds op de mot die je het eerst ziet. Na tien happen krijgen de overgebleven motten jongen. Zet daarna roet op de stam en ga verder.</p>
+    <p>De berkenspanner is een mot die overdag stilzit op takken en stammen. Er zijn lichte en zwarte.</p>
+    <p class="kijkwijzer">Speel een vogel met haast: klik steeds op de mot die je het eerst ziet. Na tien happen krijgen de overgebleven motten jongen. Zet daarna roet op de stam en ga verder.</p>
     <figure class="plaat"><svg id="stam" role="group" aria-label="Veertig lichte en zwarte motten op een boomstam. Klik op een mot om hem op te eten, of gebruik de knop eronder om vogels te laten kiezen."></svg></figure>
+    <p class="kijkwijzer">De grafiek telt mee met jouw spel. Elke stip is één generatie, en de hoogte is het deel van de motten dat zwart is.</p>
     <div class="naast kaal">
       <div class="stapel"><div><p class="keuzekop">De stam</p><div class="keuzerij" id="mot-bast"></div></div><p class="uitkomst" id="mot-tekst" aria-live="polite"></p><div class="keuzerij"><button type="button" id="mot-vogel">Laat vogels één generatie eten</button><button type="button" id="mot-weer">Begin opnieuw</button></div></div>
       <figure class="plaat"><svg id="mot-lijn" role="img" aria-label="Aandeel zwarte motten per generatie"></svg></figure>
@@ -99,7 +103,7 @@
       <figure class="foto"><img src="foto/zwart.jpg" width="960" height="465" alt="Een bijna geheel zwarte mot van dezelfde soort." loading="lazy"><figcaption>De zwarte vorm van dezelfde soort. Foto: <a href="https://commons.wikimedia.org/wiki/File:Biston.betularia.f.carbonaria.7209.jpg">Olaf Leillinger</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl">CC BY-SA 2.5</a>, verkleind.</figcaption></figure>
     </div>
     <h3>Hoe groot moet het nadeel zijn?</h3>
-    <p>De stippen zijn echte vangsten in en bij Liverpool. In 1959 was ruim negentig procent zwart. Zoek het nadeel waarmee de lijn door de stippen gaat.</p>
+    <p class="kijkwijzer">De stippen zijn echte vangsten in en bij Liverpool. In 1959 was ruim negentig procent zwart. Zoek het nadeel waarmee de lijn door de stippen gaat. Hoe hoger een stip, hoe meer zwarte motten er dat jaar waren.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="mot-echt" role="img" aria-label="Aandeel zwarte motten van 1959 tot 2005: vangsten als stippen, het model als lijn"></svg></figure>
       <div class="stapel"><div><label for="mot-s">Zwart sterft per jaar vaker <output id="o-mot-s" for="mot-s"></output></label><input type="range" id="mot-s" min="0" max="30" value="5"></div><p class="uitkomst" id="mot-past" aria-live="polite"></p><p>Het nadeel hoeft dus niet groot te zijn. Een klein verschil dat elk jaar terugkomt, telt op.</p></div>
@@ -115,7 +119,8 @@
 
   <section class="breed" id="toeval">
     <h2>Soms kiest alleen het toeval</h2>
-    <p>Niet elke verandering is een aanpassing. Stel dat een variant niets uitmaakt. Dan bepaalt geluk wie hem doorgeeft. Hieronder staan twaalf groepen, die elk beginnen met de helft wel en de helft niet. Maak de groepen kleiner en groter.</p>
+    <p>Niet elke verandering is een aanpassing. Stel dat een variant niets uitmaakt. Dan bepaalt geluk wie hem doorgeeft.</p>
+    <p class="kijkwijzer">Hieronder staan twaalf groepen, die elk beginnen met de helft wel en de helft niet. Maak de groepen kleiner en groter. Elke lijn is één groep. Raakt een lijn de bodem, dan is de variant daar verdwenen. Raakt hij de bovenkant, dan heeft iedereen hem.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="t-svg" role="img" aria-label="Twaalf lijnen met het aandeel van een variant over honderd generaties"></svg></figure>
       <div class="stapel"><div><label for="t-n">Grootte van elke groep <output id="o-t-n" for="t-n"></output></label><input type="range" id="t-n" min="0" max="100" value="28"></div><p class="uitkomst" id="t-tekst" aria-live="polite"></p><div><button type="button" id="t-weer">Gooi opnieuw</button></div></div>
@@ -135,7 +140,7 @@
 
   <section class="breed" id="oog">
     <h2>Hoe kom je aan een oog?</h2>
-    <p>Een oog lijkt alles of niets. Wat heb je aan een half oog? Schuif van een lichtgevoelige vlek naar een oog met een lens. Elke stap verandert één onderdeel met één procent. Het tweede plaatje laat steeds zien wat het dier ziet.</p>
+    <p class="kijkwijzer stapelt vroeg">Een oog lijkt alles of niets. Wat heb je aan een half oog? Schuif van een lichtgevoelige vlek naar een oog met een lens. Elke stap verandert één onderdeel met één procent. Het tweede plaatje laat steeds zien wat het dier ziet. Links zie je het oog doorgesneden, rechts wat het dier ermee ziet.</p>
     <div class="naast gelijk kaal">
       <figure class="plaat"><svg id="oog-svg" role="img" aria-label="Doorsnede van het oog: een laag zintuigcellen die van een platte vlek naar een holte met lens groeit"></svg><figcaption>Doorsnede. Het licht komt van links.</figcaption></figure>
       <figure class="plaat"><svg id="beeld-svg" role="img" aria-label="Een vis onder water, zo onscherp als dit oog hem ziet"></svg><figcaption>Wat dit oog ervan maakt.</figcaption></figure>
@@ -160,7 +165,9 @@
     <h2>Eén soort wordt twee</h2>
     <p>Tot nu toe veranderde één groep. Nieuwe soorten ontstaan meestal als een groep in tweeën raakt, bijvoorbeeld door een berg of een zee. Hieronder liggen twee dalen. Kies hoeveel dieren er oversteken.</p>
     <p class="keuzekop">Dieren die oversteken</p><div class="keuzerij kaal" id="dal-over" style="margin-top:0"></div>
+    <p class="kijkwijzer">Twee dalen met een berg ertussen: links lichte grond, rechts donkere. Kies hoeveel dieren er per generatie oversteken, laat de tijd lopen en kijk of de kleuren uit elkaar groeien.</p>
     <figure class="plaat"><svg id="dal-svg" role="img" aria-label="Twee dalen met een berg ertussen. Links lichte grond, rechts donkere. De kleur van de dieren volgt het model."></svg></figure>
+    <p class="kijkwijzer">De lijn laat zien of de twee groepen nog bij elkaar horen. Bovenaan zijn alle jongen van gemengde ouders gezond. Zakt de lijn naar nul, dan zijn het twee soorten geworden.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="dal-lijn" role="img" aria-label="Kans dat een jong van ouders uit beide dalen gezond is, over vierduizend generaties"></svg></figure>
       <div class="stapel"><p class="uitkomst" id="dal-tekst" aria-live="polite"></p><div class="keuzerij"><button type="button" class="vol" id="dal-loop">Laat lopen</button><button type="button" id="dal-weer">Begin opnieuw</button></div></div>
@@ -180,6 +187,7 @@
     <h2>Evolutie in tien dagen</h2>
     <p>Bacteriën delen soms elke twintig minuten. Daardoor kun je bij hen toekijken. In 2016 bouwden onderzoekers een schaal van ruim een meter met banen antibioticum, elke baan tien keer zo sterk als de vorige. Zet de bacteriën uit.</p>
     <div class="keuzerij kaal" id="schaal-soort" style="margin-top:16px"></div>
+    <p class="kijkwijzer">Dit is een grote bak voedsel voor bacteriën, van boven gezien. Links zit geen antibioticum, en elke baan verder naar rechts is het sterker. Gekleurde vlekken zijn bacteriën. Laat ze los en kijk waar ze even vastlopen.</p>
     <figure class="plaat"><canvas id="schaal" role="img" aria-label="Een schaal met banen van oplopende sterkte. Gekleurde vlekken bacteriën breiden zich van links naar rechts uit."></canvas></figure>
     <div class="kleurlijst kaal" id="schaal-uitleg" style="margin-top:12px"></div>
     <p class="uitkomst" id="schaal-tekst" aria-live="polite"></p>
@@ -198,15 +206,15 @@
 
   <section class="breed" id="stamboom">
     <h2>Familie van alles</h2>
-    <p>Draai de splitsingen terug in de tijd en de takken komen samen. Elke twee levende wezens hebben een laatste gemeenschappelijke voorouder. Kies er twee.</p>
+    <p class="kijkwijzer">Draai de splitsingen terug in de tijd en de takken komen samen. Elke twee levende wezens hebben een laatste gemeenschappelijke voorouder. Kies er twee. Lees van rechts naar links terug in de tijd. De rode lijnen lopen van jouw twee soorten naar de gele stip, en daar leefde hun gedeelde voorouder.</p>
     <figure class="plaat"><svg id="boom" role="group" aria-label="Stamboom van tien soorten. Kies twee soorten om hun gemeenschappelijke voorouder te zien."></svg><figcaption>Miljoenen jaren geleden. De schaal is samengedrukt: hoe verder terug, hoe dichter de jaren op elkaar staan. De mens staat alleen bovenaan omdat jij dit leest.</figcaption></figure>
     <p class="uitkomst" id="boom-tekst" aria-live="polite"></p>
     <h3>Hoe weten we dat?</h3>
     <p>Verschillende soorten bewijs, los van elkaar verzameld, geven dezelfde stamboom.</p>
     <div class="sporen kaal">
       <article><figure class="foto"><img src="foto/tiktaalik.jpg" width="960" height="451" alt="Een plat, driehoekig fossiel hoofd met schubben op het lijf erachter." loading="lazy" style="object-position:0 50%"><figcaption>Tiktaalik in het Field Museum, Chicago. Foto: <a href="https://commons.wikimedia.org/wiki/File:Tiktaalik_Chicago.JPG">Eduard Solà</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind en bijgesneden.</figcaption></figure><h4>Een voorspeld fossiel</h4><p>Vissen met stevige vinnen en de eerste viervoeters waren bekend. Onderzoekers zochten daarom in gesteente dat er qua ouderdom tussenin zat. In 2004 vonden ze in Noord-Canada Tiktaalik, ongeveer 375 miljoen jaar oud: een vis met schubben en kieuwen, maar ook met een nek en een soort pols.</p></article>
-      <article><figure class="plaat"><svg viewBox="0 0 360 240" role="img" aria-label="Links twee losse chromosomen van een chimpansee, rechts chromosoom 2 van de mens, dat uit dezelfde twee delen bestaat"><rect width="360" height="240" fill="#fff"/><g stroke="#2b1a12" stroke-width="2"><rect x="60" y="30" width="30" height="84" rx="15" fill="#f0a040"/><rect x="106" y="112" width="30" height="78" rx="15" fill="#5aa6d8"/><path d="M235 45a15 15 0 0 1 30 0V110H235Z" fill="#f0a040"/><path d="M235 110H265V175a15 15 0 0 1 -30 0Z" fill="#5aa6d8"/></g><rect x="229" y="103" width="42" height="14" fill="#d93d7c"/><path d="M150 110h52m-10 -8l10 8l-10 8" fill="none" stroke="#2b1a12" stroke-width="3"/><text x="98" y="222" text-anchor="middle" style="font-size:16px">chimpansee</text><text x="250" y="222" text-anchor="middle" style="font-size:16px">mens</text><text x="280" y="106" style="font-size:15px">naad</text></svg></figure><h4>Een naad in ons DNA</h4><p>Mensapen hebben 24 paar chromosomen, wij 23. Dan moeten er bij ons twee zijn samengegroeid. Dat klopt: midden in ons chromosoom 2 zitten eindstukjes, die normaal alleen aan de uiteinden staan. Ze staan er kop aan kop.</p></article>
-      <article><figure class="plaat"><svg viewBox="0 0 360 240" role="img" aria-label="Een rij van vier DNA-stukken. Bij muis is het vitamine C-gen heel, bij mens, chimpansee en makaak kapot op dezelfde manier."><rect width="360" height="240" fill="#fff"/><g style="font-size:16px"><text x="14" y="45">muis</text><text x="14" y="95">makaak</text><text x="14" y="145">chimpansee</text><text x="14" y="195">mens</text></g><g stroke="#2b1a12" stroke-width="2"><rect x="118" y="25" width="226" height="28" rx="8" fill="#1d8a4c"/><g fill="#d9cfc7"><rect x="118" y="75" width="226" height="28" rx="8"/><rect x="118" y="125" width="226" height="28" rx="8"/><rect x="118" y="175" width="226" height="28" rx="8"/></g></g><path d="M190 70l20 38m0 -38l-20 38M190 120l20 38m0 -38l-20 38M190 170l20 38m0 -38l-20 38" stroke="#a33c0c" stroke-width="6" stroke-linecap="round"/></svg></figure><h4>Hetzelfde kapotte gen</h4><p>De meeste zoogdieren maken zelf vitamine C. Wij hebben het gen ook, maar het is stuk. Bij apen en mensapen is het eveneens stuk, door een verlies van ongeveer 61 miljoen jaar geleden. Cavia's verloren het later, op hun eigen manier. Zo'n gedeelde fout is te verklaren als je hem erft.</p></article>
+      <article><p class="kijkwijzer">De staven zijn chromosomen, de pakketjes waarin DNA zit. Links twee losse van een chimpansee, rechts één van de mens. De roze streep is de naad waar ze aan elkaar zijn gegroeid.</p><figure class="plaat"><svg viewBox="0 0 360 240" role="img" aria-label="Links twee losse chromosomen van een chimpansee, rechts chromosoom 2 van de mens, dat uit dezelfde twee delen bestaat"><rect width="360" height="240" fill="#fff"/><g stroke="#2b1a12" stroke-width="2"><rect x="60" y="30" width="30" height="84" rx="15" fill="#f0a040"/><rect x="106" y="112" width="30" height="78" rx="15" fill="#5aa6d8"/><path d="M235 45a15 15 0 0 1 30 0V110H235Z" fill="#f0a040"/><path d="M235 110H265V175a15 15 0 0 1 -30 0Z" fill="#5aa6d8"/></g><rect x="229" y="103" width="42" height="14" fill="#d93d7c"/><path d="M150 110h52m-10 -8l10 8l-10 8" fill="none" stroke="#2b1a12" stroke-width="3"/><text x="98" y="222" text-anchor="middle" style="font-size:16px">chimpansee</text><text x="250" y="222" text-anchor="middle" style="font-size:16px">mens</text><text x="280" y="106" style="font-size:15px">naad</text></svg></figure><h4>Een naad in ons DNA</h4><p>Mensapen hebben 24 paar chromosomen, wij 23. Dan moeten er bij ons twee zijn samengegroeid. Dat klopt: midden in ons chromosoom 2 zitten eindstukjes, die normaal alleen aan de uiteinden staan. Ze staan er kop aan kop.</p></article>
+      <article><p class="kijkwijzer">Elke balk is hetzelfde stukje DNA bij een ander dier: het gen om zelf vitamine C te maken. Groen werkt nog. Een kruis is een breuk, en die zit bij alle drie op dezelfde plek.</p><figure class="plaat"><svg viewBox="0 0 360 240" role="img" aria-label="Een rij van vier DNA-stukken. Bij muis is het vitamine C-gen heel, bij mens, chimpansee en makaak kapot op dezelfde manier."><rect width="360" height="240" fill="#fff"/><g style="font-size:16px"><text x="14" y="45">muis</text><text x="14" y="95">makaak</text><text x="14" y="145">chimpansee</text><text x="14" y="195">mens</text></g><g stroke="#2b1a12" stroke-width="2"><rect x="118" y="25" width="226" height="28" rx="8" fill="#1d8a4c"/><g fill="#d9cfc7"><rect x="118" y="75" width="226" height="28" rx="8"/><rect x="118" y="125" width="226" height="28" rx="8"/><rect x="118" y="175" width="226" height="28" rx="8"/></g></g><path d="M190 70l20 38m0 -38l-20 38M190 120l20 38m0 -38l-20 38M190 170l20 38m0 -38l-20 38" stroke="#a33c0c" stroke-width="6" stroke-linecap="round"/></svg></figure><h4>Hetzelfde kapotte gen</h4><p>De meeste zoogdieren maken zelf vitamine C. Wij hebben het gen ook, maar het is stuk. Bij apen en mensapen is het eveneens stuk, door een verlies van ongeveer 61 miljoen jaar geleden. Cavia's verloren het later, op hun eigen manier. Zo'n gedeelde fout is te verklaren als je hem erft.</p></article>
     </div>
     <details class="diep"><summary>Hoe je een splitsing dateert, en hoe zeker dat is</summary><div class="diep-in">
       <p>Neutrale verschillen in DNA hopen zich min of meer gelijkmatig op. Tel je ze tussen twee soorten, dan krijg je een verhouding. Fossielen met een bekende ouderdom zetten die om in jaren:</p>

@@ -104,6 +104,14 @@ button { font-size: 1rem; font-weight: 600; }
 .kop { --zacht: var(--inkt); background: var(--band); padding-bottom: 32px; }
 .foto img { filter: none; }
 
+/* de kijkwijzer: korte uitleg boven een tekening of proef. Wat zie je, hoe lees je het, wat kun je doen */
+.kijkwijzer { max-width: 44rem; margin: 18px 0 12px; padding-left: 14px; border-left: 4px solid var(--accent, var(--al)); font-size: 1rem; line-height: 1.5; color: inherit; }
+/* staan de vakken op een smal scherm onder elkaar, terwijl de tekst links en rechts zegt: class="kijkwijzer stapelt",
+   of stapelt vroeg als dat op een tablet al gebeurt */
+@media (max-width: 700px) { .kijkwijzer.stapelt::after { content: ' Op dit smalle scherm staat links boven en rechts eronder.'; } }
+@media (max-width: 860px) { .kijkwijzer.stapelt.vroeg::after { content: ' Op dit smalle scherm staat links boven en rechts eronder.'; } }
+.opening > .kijkwijzer { grid-column: -2 / -1; } .proef > .kijkwijzer { grid-column: 1 / -1; }
+
 /* tekeningen liggen altijd op een licht vlak, ook op een donker scherm; tekst erin is dus altijd donker */
 .plaat { border: 0; outline: 0; margin: 0; } .plaat figcaption { padding: 8px 0 0; border: 0; }
 .plaat svg text { fill: var(--ti); }

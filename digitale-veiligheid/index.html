@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&family=Zilla+Slab:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
-    <link rel="stylesheet" href="../stijl/helder.css?v=4" />
+    <link rel="stylesheet" href="../stijl/helder.css?v=18" />
     <link rel="stylesheet" href="veilig.css?v=4" />
     <link rel="stylesheet" href="onderdelen.css?v=4" />
     <link rel="stylesheet" href="diepte.css?v=1" />
@@ -62,6 +62,7 @@
           <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
         </div>
       </div>
+      <p class="kijkwijzer">Je ziet je eigen huis en, op een breed scherm, ook de kamer van de beller. Daartussen lees je wat er gebeurt en kies je wat je doet. Wat de beller in handen krijgt, wordt rood.</p>
       <div class="spel" id="spel">
         <figure class="huis plaat"><svg id="thuis" viewBox="0 0 460 430" role="img" aria-label="Jouw huis, opengewerkt. Je ziet je geld, je laptop, je pas en op zolder je e-mail. Wat Mark in handen krijgt, wordt rood."></svg><figcaption>Bij jou thuis</figcaption></figure>
         <div class="scherm-verhaal" id="scherm">
@@ -115,6 +116,7 @@
         <div class="diep-in">
           <p>Het CBS vroeg in 2025 of mensen in de afgelopen twaalf maanden slachtoffer waren van online criminaliteit. Er zijn 614.840 mensen benaderd, en 205.117 vulden de vragen in. Bij een zuiver toevallige steekproef hoort daar deze marge bij:</p>
           <div class="formule"><math display="block"><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>96</mn><msqrt><mrow><mfrac><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math><p>p is het gevonden deel, n het aantal deelnemers. In 95 van de 100 van zulke onderzoeken ligt de echte waarde binnen m van p. Bij p = 50% en n = 205.117 geeft dit 0,22 procentpunt, precies wat het CBS zelf opgeeft.</p></div>
+          <p class="kijkwijzer">De rode streep is wat er gemeten is: 10,3 procent. Het blauwe blok is de marge, daar kan het echte getal overal in liggen. Vraag meer mensen en kijk hoe het blok smaller wordt.</p>
           <div class="model" data-model="steekproef"><p>Een percentage is stevig, een schadebedrag niet</p><div><label for="st-n">Deelnemers <output id="st-n-uit" for="st-n"></output></label><input type="range" id="st-n" min="2.3" max="5.3" step="0.1" value="3" /></div><div><label for="st-claim">Schade die één deelnemer opgeeft (× € 1.000) <output id="st-claim-uit" for="st-claim"></output></label><input type="range" id="st-claim" min="1" max="100" step="1" value="50" /></div><svg viewBox="0 0 640 92" role="img" aria-label="Schaal van nul tot twintig procent met de gemeten 10,3 procent en de marge eromheen."></svg><p class="antwoord" aria-live="polite"></p></div>
           <p>De rode streep is de gemeten 10,3%, de blauwe balk de marge. Bij een klein onderzoek wordt één hoge opgave opgeblazen tot een landelijk miljoenenbedrag. Dinei Florêncio en Cormac Herley rekenden dat na voor Amerikaanse onderzoeken en vonden schattingen die op een paar antwoorden steunden. Wantrouw daarom totaalbedragen meer dan percentages.</p>
           <p>Er blijven fouten over die geen formule ziet. Twee op de drie benaderde mensen deden niet mee, en wie niet weet dat hij is gehackt, vult niets in.</p>
@@ -127,7 +129,7 @@
       <section class="toneel" id="fort" data-fort aria-labelledby="fort-kop">
         <div class="toneel-kop">
           <h2 id="fort-kop">Verdediging in lagen</h2>
-          <p>Geen maatregel houdt alles tegen. Daarom combineer je er een paar die elk iets anders afdekken. Vakmensen noemen dat <i lang="en">defence in depth</i>. Stel dat je tijd hebt voor <b>vijf</b> van de tien. Kies ze in de tekening of in de lijst en test ze tegen acht veelvoorkomende aanvallen.</p>
+          <p class="kijkwijzer">Geen maatregel houdt alles tegen. Daarom combineer je er een paar die elk iets anders afdekken. Vakmensen noemen dat <i lang="en">defence in depth</i>. Stel dat je tijd hebt voor <b>vijf</b> van de tien. Kies ze in de tekening of in de lijst en test ze tegen acht veelvoorkomende aanvallen. In de tekening is elk cijfer een onderdeel dat je aan of uit kunt zetten. Wat gestippeld is, staat uit.</p>
         </div>
         <figure class="plaat doorsnede">
           <svg viewBox="-30 0 810 592" role="group" aria-label="Een opengewerkt fort, van opzij gezien. Tien onderdelen kun je aan- en uitzetten.">
@@ -214,7 +216,7 @@
       <section class="echt-fort" data-echtfort aria-labelledby="echt-titel">
         <div class="echt-tekst">
           <h2 id="echt-titel">Hetzelfde principe in steen</h2>
-          <p>Dit is Slot Loevestein in Gelderland. Ook dit fort leunt niet op één muur. Elke laag houdt iets anders tegen, en wie langs de ene komt, staat voor de volgende.</p>
+          <p class="kijkwijzer">Dit is Slot Loevestein in Gelderland. Ook dit fort leunt niet op één muur. Elke laag houdt iets anders tegen, en wie langs de ene komt, staat voor de volgende. Klik op een naam om te zien wat dat deel tegenhoudt.</p>
         </div>
         <figure>
           <svg viewBox="0 0 1280 797" role="group" aria-label="Luchtfoto van Slot Loevestein, met water, wallen, een brug en een kasteel">

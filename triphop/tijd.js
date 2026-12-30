@@ -14,7 +14,7 @@
   const toon = T.map(t => {
     const el = $('vak-' + t.id), [kop, svg, namen] = window.TIJDPLATEN[t.id];
     el.innerHTML = `<h2 id="kop-${t.id}"><span>${t.van}</span>${t.titel}</h2>
-    <div class="vak-in"><p>${t.intro}</p><figure class="tijdplaat"><figcaption>${kop}</figcaption><svg viewBox="0 0 640 230" role="img" aria-label="${kop}: ${namen.join(', ')}.">${svg}</svg><div class="namen">${namen.map((n, i) => `<span><b>${i + 1}</b>${n}</span>`).join('')}</div></figure></div>
+    <div class="vak-in"><p>${t.intro}</p><figure class="tijdplaat"><figcaption>${kop}</figcaption><div class="namen">${namen.map((n, i) => `<span><b>${i + 1}</b>${n}</span>`).join('')}</div><svg viewBox="0 0 640 230" role="img" aria-label="${kop}: ${namen.join(', ')}.">${svg}</svg></figure></div>
     <div class="jaren" role="group" aria-label="Gebeurtenissen, ${t.van}">${t.stappen.map((s, i) => `<button type="button" data-i="${i}" style="--k:${TECH[s.w][1]}"><b class="${s.label ? 'lang' : ''}">${wanneer(s)}</b>${s.naam}</button>`).join('')}</div>
     <div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p><div class="hoorvak"><canvas aria-hidden="true"></canvas><div><button type="button" class="hoor">Luister</button><p class="bij"></p></div></div></div><figure class="foto"></figure></div>
     <p class="slot">${t.slot}</p>`;

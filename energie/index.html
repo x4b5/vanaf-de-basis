@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Red+Hat+Display:wght@800&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=4">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="papier.css?v=1">
 <link rel="stylesheet" href="verdieping.css?v=1">
 <link rel="stylesheet" href="energie.css?v=5">
@@ -23,6 +23,7 @@
     <p class="lede">Om één uur 's middags leveren zonnepanelen vaak meer dan een huis gebruikt. 's Avonds is het andersom. Wat is één kilowattuur, genoeg voor ongeveer een uur stofzuigen, op elke route nog waard?</p>
     <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en details staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
     <div class="wegen" id="wegen" role="group" aria-label="Kies een route voor de kilowattuur"></div>
+    <p class="kijkwijzer">Twee keer hetzelfde huis: links overdag, rechts ’s avonds. De lijn laat zien welke weg jouw stroom neemt. Kies hieronder een weg, of klik op een cijfer.</p>
     <figure class="plaat"><svg id="brug" role="img" aria-label="Twee keer hetzelfde opengewerkte huis, links overdag en rechts 's avonds. Daartussen staan een hoogspanningsmast en een batterij. Een lijn laat zien welke weg de stroom neemt. Onder de tekening staat hetzelfde in woorden."></svg><figcaption id="ding-tekst" aria-live="polite"></figcaption></figure>
   </div>
 </header>
@@ -73,6 +74,7 @@
     <p>Een kilowattuur in de middag en een kilowattuur in de avond bevatten evenveel energie. Toch zijn ze niet evenveel waard. Elektriciteit moet op het moment zelf worden gebruikt of worden omgezet in iets anders. Het stroomnet verplaatst energie van plek naar plek, en niet van uur naar uur.</p>
 <details class="diep"><summary>Wat een kilowattuur waard is, in één grafiek</summary><div class="diep-in">
 <div class="formule"><math display="block"><mrow><msub><mi>v</mi><mtext>zelf gebruiken</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>koop</mtext></msub></mrow></math><math display="block"><mrow><msub><mi>v</mi><mtext>batterij</mtext></msub><mo>=</mo><mi>η</mi><msub><mi>p</mi><mtext>koop</mtext></msub></mrow></math><math display="block"><mrow><msub><mi>v</mi><mtext>verkopen</mtext></msub><mo>=</mo><msub><mi>p</mi><mtext>verkoop</mtext></msub></mrow></math><p>De waarde <i>v</i> van een kilowattuur overschot per route. η is het rendement van de batterij, ongeveer 0,85.</p></div>
+<p class="kijkwijzer">De hoogte is wat een kilowattuur je oplevert, naar rechts krijg je meer voor verkochte stroom. Zolang de rode lijn onder de andere twee ligt, kun je de stroom beter zelf houden.</p>
 <svg class="grafiek" id="g-waarde" role="img" aria-label="Waarde van een kilowattuur per route tegen de verkoopprijs. Zelf gebruiken en de batterij zijn horizontale lijnen, verkopen is een stijgende lijn die ze kruist."></svg>
 <p id="g-waarde-tekst" aria-live="polite"></p>
 <p>Zelf gebruiken is nooit slechter dan bewaren, want er gaat niets verloren. Bewaren is beter dan verkopen zolang de verkoopprijs lager is dan 85 procent van de koopprijs. Op dat kruispunt maakt de keuze niet uit. De prijzen zijn aan te passen onder "Reken met andere prijzen".</p>
@@ -83,6 +85,7 @@
 <div class="formule"><math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><mrow><msub><mi>T</mi><mi>N</mi></msub></mrow></mfrac><mo>·</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi></mrow><mrow><mi>P</mi></mrow></mfrac></mrow></math><p>De frequentie <i>f</i> verandert evenredig met het tekort Δ<i>P</i>. <i>P</i> is het totale vermogen in het net. <i>T</i><sub>N</sub> is de aanlooptijd: hoe lang het zou duren om alle draaiende massa met vol vermogen op snelheid te brengen.</p></div>
 <div class="schuiven"><div><label for="tekort">Plotseling tekort <output id="o-tekort" for="tekort"></output></label><input type="range" id="tekort" min="0" max="10" step="0.5" value="3"></div>
 <div><label for="massa">Aanlooptijd <output id="o-massa" for="massa"></output></label><input type="range" id="massa" min="2" max="15" step="1" value="12"></div></div>
+<p class="kijkwijzer">De lijn is hoe snel het stroomnet draait. Dat hoort 50 keer per seconde te zijn. Komt hij onder de rode stippellijn, dan worden wijken afgeschakeld. Maak het tekort groter en kijk hoeveel seconden er overblijven.</p>
 <svg class="grafiek" id="g-freq" role="img" aria-label="Frequentie in de eerste seconden na een tekort, als er niets wordt bijgeregeld. De lijn daalt recht vanaf 50 hertz."></svg>
 <p id="g-freq-tekst" aria-live="polite"></p>
 <p>Het Europese net wordt ontworpen op het wegvallen van 3 gigawatt, ongeveer twee grote centrales. Reserves reageren binnen seconden. Bij 49 hertz worden automatisch wijken afgeschakeld om erger te voorkomen.</p>
