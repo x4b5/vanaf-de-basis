@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="gamification">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie speelt met wie? Gamification en serious games vanaf de basis</title>
+<meta name="description" content="Punten, dagreeksen en ranglijsten in dingen die geen spel zijn, en spellen die je iets willen leren. Speel ze zelf, kijk wat het onderzoek zegt en zie waar het misleidend wordt.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="gamification.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Wie speelt met wie?</h1>
+      <p class="lede">Hier is werk dat nergens goed voor is: stempels zetten op een kaart. Doe het zolang je zin hebt en stop dan. Daarna doe je het nog een keer, met een spel eroverheen.</p>
+    </div>
+    <figure class="plaat"><svg id="stempelplaat" role="img" aria-labelledby="stempel-tekst"></svg></figure>
+    <div class="kies"><button type="button" class="hoofd" id="stempel">Zet een stempel</button><button type="button" id="stempel-af" disabled>Genoeg</button><button type="button" id="stempel-weer" hidden>Speel opnieuw</button></div>
+    <p class="zeg" id="stempel-tekst" aria-live="polite">Stempel zolang je zin hebt en druk dan op ‘Genoeg’.</p>
+    <p class="smal" id="stempel-na" hidden>Een eerlijk experiment was dit niet. De spelronde was altijd je tweede, en misschien was je toen al nieuwsgierig of juist moe. Wie het echt wil weten, laat het lot de volgorde bepalen. Verderop staan onderzoeken die dat deden.</p>
+    <div class="leeswijzer"><p>Goud is op deze pagina steeds de beloning, blauw is wat je echt doet of leert, rood is wat het kost. De hoofdlijn leest zonder voorkennis; de uitklapblokken gaan tot universitair niveau. Vanaf het volgende onderdeel krijg jij linksonder punten voor het lezen. Waarvoor precies, zie je aan het eind.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+  <article id="verschil">
+    <h2>Een laag eroverheen, of een spel van binnenuit</h2>
+    <p>Wat je net deed heet <b>gamification</b>: onderdelen uit spellen, zoals punten en ranglijsten, geplakt op iets wat zelf geen spel is. Een <b>serious game</b> is het omgekeerde: een heel spel, van begin tot eind, dat voor iets anders is gemaakt dan vermaak.</p>
+    <p>Er is een simpele proef om ze uit elkaar te houden. Haal het spel weg en kijk wat er overblijft.</p>
+    <figure class="plaat"><svg id="laagplaat" role="img" aria-labelledby="laag-naam laag-tekst"></svg></figure>
+    <div class="kaart">
+      <p class="bij" id="laag-nr"></p>
+      <h3 id="laag-naam"></h3><p id="laag-wat"></p>
+      <div class="kies"><button type="button" data-laag="laag">Gamification</button><button type="button" data-laag="spel">Serious game</button><button type="button" data-laag="geen">Geen van beide</button></div>
+      <p class="zeg" id="laag-tekst" aria-live="polite"></p>
+      <button type="button" class="hoofd" id="laag-verder" hidden>Volgende</button>
+    </div>
+    <p>Het verschil heeft gevolgen. Een laag kan slecht werk niet goed maken: een saaie oefening met een medaille blijft een saaie oefening. Bij een serious game ligt het risico ergens anders. Daar leer je van de regels van het spel, dus ook als die regels niet kloppen.</p>
+
+    <details class="diep"><summary>De definities, en waarom de grens blijft schuiven</summary><div class="diep-in">
+      <p>De meest gebruikte omschrijving komt van Sebastian Deterding en collega’s uit 2011: gamification is het gebruik van <i>ontwerpelementen uit spellen in een omgeving die geen spel is</i>. Zij zetten twee vragen haaks op elkaar. Gaat het om een heel spel of om onderdelen? En gaat het om spel met regels en een doel, of om vrij spelen zoals met een bal? Gamification is dan: onderdelen, met regels en een doel. Een serious game is: een geheel, met regels en een doel.</p>
+      <p>‘Serious game’ is ouder. Clark Abt schreef in 1970 dat zulke spellen een uitgesproken en doordacht leerdoel hebben en niet vooral voor vermaak bedoeld zijn. Hij voegde eraan toe dat ze daarom nog niet saai hoeven te zijn.</p>
+      <p>Beide omschrijvingen gaan over de bedoeling van de maker, en die zie je niet aan het ding af. Een gewone strategiegame wordt een serious game zodra een docent er een les omheen bouwt. En sommige spellen zijn zelf weer gegamificeerd: het spel is klaar, maar een dagelijkse bonus haalt je toch terug. Spelontwerpers verwijten gamification vaak dat ze het minst interessante deel van spellen leent, de puntentelling, en het beste laat liggen: betekenisvolle keuzes.</p>
+    </div></details>
+  </article>
+
+  <article id="meer">
+    <h2>Speel er zelf een: het vismeer</h2>
+    <p>Je bent visser, met drie anderen op één meer. Elk jaar kies je hoeveel je vangt, daarna groeit de vis weer aan. Je wint door in vijftien jaar zo veel mogelijk te vangen. Probeer het een paar keer voor je verder leest.</p>
+    <figure class="plaat"><svg id="meerplaat" role="img" aria-labelledby="meer-tekst"></svg></figure>
+    <label for="wens">Jouw vangst dit jaar <output id="o-wens" for="wens"></output></label><input type="range" id="wens" min="0" max="12" value="4">
+    <div class="kies"><button type="button" class="hoofd" id="uitvaren">Vaar uit</button><button type="button" id="doorspelen">Speel zo door tot jaar 15</button><button type="button" id="meer-weer">Begin opnieuw</button></div>
+    <p class="zeg" id="meer-tekst" aria-live="polite"></p>
+    <p>Merk op wat er gebeurt als je je inhoudt. De anderen vangen wat jij laat zwemmen, en jij eindigt lager dan wanneer je had gegraaid. Een alinea over overbevissing kan je dat vertellen. Hier zat je er zelf in, en je kon er niet uit komen door aardiger te zijn. Dat is waar een serious game goed in is: een <b>systeem</b> laten voelen in plaats van een feit overdragen.</p>
+    <p>Dit is een kleine versie van Fishbanks, een simulatie van Dennis Meadows waarin teams een vissersvloot beheren. MIT gebruikt haar nog steeds in het onderwijs.</p>
+
+    <h3>Draai nu aan de regels</h3>
+    <p>Hetzelfde meer, dezelfde knoppen, één regel anders.</p>
+    <div class="kies"><button type="button" data-meer="vrij" aria-pressed="true">Ieder voor zich</button><button type="button" data-meer="afspraak" aria-pressed="false">Een vaste afspraak</button><button type="button" data-meer="eindeloos" aria-pressed="false">De vis raakt nooit op</button></div>
+    <p>Met de laatste regel leert hetzelfde spel je precies het tegenovergestelde. Een spel is dus een mening met knoppen eraan. Je kunt er alles in proberen, behalve wat de maker heeft weggelaten. Vraag daarom bij elk leerspel wie de regels schreef, en wat er gebeurt met een zet die níet kan.</p>
+
+    <div class="naast">
+      <div>
+        <h3>Twee sets regels voor één bord</h3>
+        <p>Lizzie Magie wist dat al. In 1904 kreeg ze patent op The Landlord’s Game, een bordspel over grond en huur. Er hoorden twee sets regels bij. In de ene verdient iedereen mee zodra er rijkdom ontstaat. In de andere win je door alles op te kopen en de rest failliet te laten gaan. Wie ze na elkaar speelde, moest het verschil zelf merken.</p>
+        <p>Parker Brothers kocht in 1935 haar tweede patent voor 500 dollar. De regels over alles opkopen kennen we nu als Monopoly. De waarschuwing raakte onderweg kwijt.</p>
+      </div>
+      <figure class="foto"><img src="foto/magie.png" width="640" height="996" loading="lazy" alt="Patenttekening van een vierkant bordspel met vakjes langs de rand, spoorwegen, een park en een gevangenis."><figcaption>Het bord van Lizzie Magie, patent van 5 januari 1904. Tekening: <a href="https://commons.wikimedia.org/wiki/File:BoardGamePatentMagie.png">U.S. National Archives</a>, publiek domein, verkleind.</figcaption></figure>
+    </div>
+    <div class="naast om">
+      <figure class="foto"><img src="foto/kriegsspiel.jpg" width="800" height="600" loading="lazy" alt="Een tafel met een getekende landkaart, waarop rode en blauwe blokjes in rijen staan."><figcaption>Nagemaakt Kriegsspiel volgens de regels van 1824. Foto: <a href="https://commons.wikimedia.org/wiki/File:Kriegsspiel_1824.jpg">Matthew Kirschenbaum</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <div>
+        <h3>‘Dit is scholing voor oorlog’</h3>
+        <p>In 1824 liet luitenant Georg von Reisswitz aan de Pruisische koning en zijn generaals een spel op een landkaart zien. Officieren schreven bevelen, een scheidsrechter verschoof de blokjes, dobbelstenen beslisten over de verliezen. Je zag alleen de vijand die je troepen zagen.</p>
+        <p>De chef van de generale staf noemde het geen gewoon spel maar scholing voor oorlog. De koning bestelde een set voor elk regiment. Het is een van de eerste serious games waarvan we de regels nog hebben, en je kunt het nog steeds spelen.</p>
+      </div>
+    </div>
+    <div class="naast">
+      <div>
+        <h3>Fouten maken waar het mag</h3>
+        <p>De andere grote kracht is oefenen zonder gevolgen. Een piloot in opleiding hoort blind te leren vliegen, en in de lucht kan dat één keer misgaan. In het houten toestel op de foto mocht het zo vaak als nodig was.</p>
+        <p>Hetzelfde geldt voor reanimeren, een brand bestrijden of slecht nieuws brengen. De winst zit in herhalen, met directe terugkoppeling, tot de handeling klopt.</p>
+      </div>
+      <figure class="foto"><img src="foto/link.jpg" width="800" height="618" loading="lazy" alt="Zwart-witfoto van militairen bij een klein nagebouwd vliegtuig met een cockpit, naast een tafel met instrumenten."><figcaption>Oefenen in een Link Trainer, San Antonio, februari 1943. Foto: <a href="https://commons.wikimedia.org/wiki/File:Military_Personnel_Using_Link_Trainer,_Pepperell_Manufacturing_Company_(11327128056).jpg">Robert Yarnall Richie, SMU Libraries</a>, geen bekende auteursrechtelijke beperkingen, verkleind.</figcaption></figure>
+    </div>
+
+    <details class="diep"><summary>Het rekenmodel onder het meer, en waarom de grens op de helft ligt</summary><div class="diep-in">
+      <p>De vis groeit volgens het <b>logistische model</b>. Met <i>S</i> ton vis in een meer waar <i>K</i> ton in past, komt er in een jaar bij:</p>
+      <p class="formule"><math display="block"><mi>G</mi><mo>(</mo><mi>S</mi><mo>)</mo><mo>=</mo><mi>r</mi><mi>S</mi><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mi>S</mi><mi>K</mi></mfrac><mo>)</mo></math></p>
+      <p>Bij weinig vis zijn er weinig ouders, bij veel vis te weinig voedsel. De groei is het grootst precies halverwege, bij <i>S</i> = <i>K</i>/2, en bedraagt daar <i>rK</i>/4. In dit spel is <i>K</i> = 100 en <i>r</i> = 0,6, dus hooguit 15 ton per jaar. Dat heet de maximale duurzame opbrengst. De vaste afspraak vist het meer in het eerste jaar terug naar 50 en neemt daarna elk jaar alleen de aanwas: 65 ton per boot in vijftien jaar.</p>
+      <p>De andere vissers volgen een vuistregel die wij hebben verzonnen. Elk jaar gaan ze halverwege hun eigen vangst en de grootste vangst van iedereen zitten, plus één ton. Er zit geen kwade wil in. Toch is het meer uiterlijk na negen jaar leeg, zelfs als je zelf niets vangt.</p>
+      <p>Speltheoretici noemen dit een sociaal dilemma: voor ieder apart is meer vangen steeds beter, voor iedereen samen slechter. Dat het altijd zo afloopt is niet waar. Elinor Ostrom kreeg in 2009 de Nobelprijs voor de economie, onder meer voor haar werk over gemeenschappen die hun visgrond of weide eeuwenlang wél zelf goed beheren, met eigen regels, toezicht en straffen die oplopen. In dit spel kun je niet met elkaar praten. Dat hebben wíj weggelaten, en het stuurt je conclusie.</p>
+      <p>Ian Bogost noemt dit <b>procedurele retoriek</b>: overtuigen door regels in plaats van door woorden. Een tekst kun je tegenspreken, een spelregel volg je om verder te mogen.</p>
+    </div></details>
+  </article>
+
+  <article id="werkt">
+    <h2>Werkt het?</h2>
+    <p>Ja, gemiddeld een beetje, en vooral voor leren. Onderzoekers drukken zo’n verschil uit in een <b>effectmaat</b>. Dat getal zegt weinig, dus hieronder is het vertaald naar honderd mensen. Kies een onderzoek of schuif zelf.</p>
+    <figure class="plaat"><svg id="effectplaat" role="img" aria-labelledby="effect-tekst"></svg></figure>
+    <label for="effect">Effectmaat <output id="o-effect" for="effect"></output></label><input type="range" id="effect" min="0" max="120" value="49">
+    <div class="kies"><button type="button" data-effect="49" aria-pressed="true">Gamification, leren: 0,49</button><button type="button" data-effect="36" aria-pressed="false">Gamification, motivatie: 0,36</button><button type="button" data-effect="25" aria-pressed="false">Gamification, gedrag: 0,25</button><button type="button" data-effect="29" aria-pressed="false">Serious games, leren: 0,29</button></div>
+    <p class="zeg" id="effect-tekst" aria-live="polite"></p>
+    <p>De bijzonderheden zijn leerzamer dan het gemiddelde. Neem je alleen de streng opgezette onderzoeken naar gamification, dan blijft het effect op leren overeind, en dat op motivatie en gedrag niet aantoonbaar. Bij serious games vond de bekendste overzichtsstudie wel meer leren en onthouden, en géén aantoonbaar grotere motivatie. Dat ze ‘zo motiverend’ zijn, is dus juist het zwakst onderbouwde argument.</p>
+    <p>Die studie laat ook zien wanneer een leerspel het beste werkt: als er <b>ander onderwijs omheen</b> zit, als je het <b>vaker</b> speelt en als je het <b>samen</b> doet. Een spel zonder nagesprek is een halve les.</p>
+    <p>Een mooi voorbeeld is Re-Mission, waarin je als robotje kankercellen beschiet. Van 375 jonge kankerpatiënten kreeg de helft dit spel en de andere helft een gewoon avonturenspel. De eerste groep nam daarna 62% van de voorgeschreven antibiotica in, de tweede 53%. Op stress en kwaliteit van leven was er geen verschil.</p>
+
+    <h3>En als het spel stopt?</h3>
+    <p>In het Amerikaanse onderzoek STEP UP liepen 602 volwassenen met overgewicht een half jaar lang met een stappenteller. Drie groepen speelden er een spel bij. Daarna stopte het spel en liep het tellen nog twaalf weken door. De balk is het aantal extra stappen per dag, de dunne lijn de onzekerheid.</p>
+    <div class="kies"><button type="button" data-stap="0" aria-pressed="true">Tijdens het spel</button><button type="button" data-stap="1" aria-pressed="false">Na het spel</button></div>
+    <figure class="plaat"><svg id="stapplaat" role="img" aria-labelledby="stap-tekst"></svg></figure>
+    <p class="zeg" id="stap-tekst" aria-live="polite"></p>
+    <p>Een deel van elk effect is nieuwigheid. Bij 756 studenten programmeren zakte de werking van een gegamificeerde cursus na ongeveer vier weken. Tussen week zes en tien kwam er weer iets bij, toen ze eraan gewend waren. Wie na twee weken juicht, heeft dus vooral de nieuwigheid gemeten.</p>
+
+    <h3>Kan een beloning ook iets kapotmaken?</h3>
+    <p>In 1973 kozen drie onderzoekers kleuters uit die graag tekenden. Eén groep kreeg vooraf een oorkonde met een gouden ster beloofd. Een tweede groep kreeg die na afloop als verrassing. Een derde kreeg niets. Een tot twee weken later keken ze hoeveel de kinderen uit zichzelf tekenden.</p>
+    <p><b>Welke groep tekende het minst?</b></p>
+    <div class="kies"><button type="button" data-kind="0">Beloning beloofd</button><button type="button" data-kind="1">Beloning als verrassing</button><button type="button" data-kind="2">Geen beloning</button></div>
+    <figure class="plaat"><svg id="kindplaat" role="img" aria-labelledby="kind-tekst"></svg></figure>
+    <p class="zeg" id="kind-tekst" aria-live="polite">De balken laten zien welk deel van hun vrije speeltijd de kinderen tekenden.</p>
+    <p>De gangbare verklaring: het kind gaat tekenen zien als iets wat je voor een ster doet. Het gevaar speelt dus vooral waar mensen iets <b>al graag deden</b>. Was er weinig plezier om kwijt te raken, dan kan een beloning een nuttig zetje zijn.</p>
+
+    <details class="diep"><summary>Hoe je zo’n effectmaat leest, en waarom je hem niet zomaar moet geloven</summary><div class="diep-in">
+      <p>De effectmaat is het verschil tussen twee gemiddelden, gedeeld door de spreiding binnen de groepen:</p>
+      <p class="formule"><math display="block"><mi>d</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mtext>spel</mtext></msub><mo>−</mo><msub><mi>M</mi><mtext>gewoon</mtext></msub></mrow><mi>s</mi></mfrac></math></p>
+      <p>Hedges’ <i>g</i> is dezelfde maat met een kleine correctie voor kleine groepen. Volgen beide groepen een normale verdeling met gelijke spreiding, dan ligt een deel Φ(<i>d</i>) van de spelers boven het gemiddelde van de andere groep. De kans dat een willekeurige speler een willekeurige niet-speler verslaat, is Φ(<i>d</i>/√2). Zo zijn de poppetjes hierboven berekend.</p>
+      <p>De cijfers in de knoppen, met hun 95%-interval en het aantal onderzoeken:</p>
+      <table class="tabel"><thead><tr><th>Uitkomst</th><th>Effect</th><th>Interval</th><th>Onderzoeken</th></tr></thead><tbody>
+        <tr><td>Gamification, leren</td><td>0,49</td><td>0,30 tot 0,69</td><td>19</td></tr>
+        <tr><td>Gamification, motivatie</td><td>0,36</td><td>0,18 tot 0,54</td><td>16</td></tr>
+        <tr><td>Gamification, gedrag</td><td>0,25</td><td>0,04 tot 0,46</td><td>9</td></tr>
+        <tr><td>Alleen streng opgezet, leren</td><td>0,42</td><td>0,14 tot 0,68</td><td>9</td></tr>
+      </tbody></table>
+      <p>In de strenge selectie zakten motivatie (0,22) en gedrag (0,27) onder de grens van statistische aantoonbaarheid. Dat bewijst niet dat er niets is: er bleven te weinig onderzoeken over om het te zien.</p>
+      <p>Voor serious games lopen de schattingen uiteen. Wouters en collega’s vonden in 2013 een effect van 0,29 op leren en 0,36 op onthouden, Clark en collega’s in 2016 0,33. Barz en collega’s vonden voor digitale leerspellen op school, met onderzoeken uit 2015 tot 2020, 0,54 in totaal. Dat hoeft niet te betekenen dat spellen beter zijn geworden. De vraag is steeds: beter dan wát? Een goed spel naast een matige les bewijst weinig. Ook de tijd die mensen eraan besteden verschilt vaak, en dan meet je misschien gewoon extra oefening.</p>
+    </div></details>
+    <details class="diep"><summary>Drie behoeften onder motivatie, en een ruzie van decennia over beloningen</summary><div class="diep-in">
+      <p>De <b>zelfdeterminatietheorie</b> van Edward Deci en Richard Ryan noemt drie behoeften waar motivatie op draait: zelf kunnen kiezen (autonomie), ergens beter in worden (competentie) en bij anderen horen (verbondenheid). Een goed spel bedient ze alle drie. Een puntenlaag kan ze ook tegenwerken. Hetzelfde getal zegt ‘je bent vooruitgegaan’ of ‘je wordt in de gaten gehouden’.</p>
+      <p>Deci, Koestner en Ryan telden in 1999 de uitkomsten van 128 experimenten op. Het gaat om wat mensen daarna uit zichzelf deden:</p>
+      <table class="tabel"><thead><tr><th>Soort beloning</th><th>Effect</th></tr></thead><tbody>
+        <tr><td>Voor het meedoen</td><td>−0,40</td></tr><tr><td>Voor het afmaken</td><td>−0,36</td></tr><tr><td>Voor een goede prestatie</td><td>−0,28</td></tr><tr><td>Een compliment in woorden</td><td>+0,33</td></tr>
+      </tbody></table>
+      <p>Een digitale medaille voor inloggen lijkt op de bovenste rij, terugkoppeling over wat je al kunt op de onderste. Niet iedereen leest het zo. Judy Cameron en David Pierce concludeerden in 1994 uit grotendeels dezelfde literatuur dat beloningen over het geheel weinig kwaad doen. Het meningsverschil gaat vooral over welke taken je meetelt: bij saaie taken valt weinig plezier te verliezen.</p>
+      <p>In een onderzoek van Michael Hanus en Jesse Fox uit 2015 volgden twee groepen studenten hetzelfde vak, één met verplichte medailles en een ranglijst. Die groep was aan het eind minder gemotiveerd en haalde lagere cijfers voor het examen. Het was één vak met twee bestaande groepen, zonder loting, dus lees het als waarschuwing en niet als wet.</p>
+    </div></details>
+  </article>
+
+  <article id="belonen">
+    <h2>Wat je beloont, krijg je</h2>
+    <p>Stel, je maakt een taalapp. Kim oefent een maand lang tien minuten per dag. Jij kiest waar de punten voor zijn. Kim kiest wat er in die tien minuten gebeurt.</p>
+    <div class="kies"><button type="button" data-regel="geen" aria-pressed="true">Geen punten</button><button type="button" data-regel="les" aria-pressed="false">Per afgemaakte les</button><button type="button" data-regel="minuut" aria-pressed="false">Per minuut in de app</button><button type="button" data-regel="nieuw" aria-pressed="false">Per nieuw woord</button><button type="button" data-regel="week" aria-pressed="false">Per woord dat je na een week nog weet</button></div>
+    <figure class="plaat"><svg id="kimplaat" role="img" aria-labelledby="kim-tekst"></svg></figure>
+    <label for="trek">Hoe hard Kim achter punten aan gaat <output id="o-trek" for="trek"></output></label><input type="range" id="trek" min="0" max="100" step="5" value="70">
+    <p class="zeg" id="kim-tekst" aria-live="polite"></p>
+    <p>Kim speelt niet vals. Kim doet precies wat jij beloont. Punten meten bijna nooit wat je wilt, maar iets wat makkelijk te tellen is en er meestal mee samengaat. Zodra je het beloont, gaan die twee uit elkaar lopen. Van de vier regels helpt er maar één echt, en dat is de lastigste om te bouwen.</p>
+    <p>De maker heeft soms ook een ander doel dan jij. Een bedrijf dat aan beleggers <b>dagelijkse gebruikers</b> rapporteert, wil vooral dat je elke dag terugkomt. Duolingo telde er in het derde kwartaal van 2026 gemiddeld 64,9 miljoen en schrijft in dezelfde brief dat het honderden experimenten deed met onder meer meldingen en dagreeksen, om gebruikers vast te houden. Terugkomen helpt bij leren. Het is alleen niet hetzelfde.</p>
+
+    <h3>Een dagreeks die verdween</h3>
+    <p>Programmeurs op GitHub konden op hun profiel zien hoeveel dagen op rij ze iets hadden bijgedragen. In mei 2016 haalde het bedrijf die teller zonder aankondiging weg. Onderzoekers vergeleken honderdduizenden profielen van ervoor en erna. Van de reeksen van minstens twee weken haalde eerst 4,4% de honderd dagen, daarna nog 2,0%. Er werd ook iets minder in het weekend gewerkt. Een getalletje op een profiel had dus invloed op de vrije zondag van mensen, terwijl niemand dat had bedoeld.</p>
+
+    <details class="diep"><summary>Het rekenmodel van Kim, en de economie van meetbare taken</summary><div class="diep-in">
+      <p>De getallen in dit model zijn verzonnen, de redenering niet. Per minuut levert elke bezigheid dit op:</p>
+      <table class="tabel"><thead><tr><th>Bezigheid</th><th>Lessen</th><th>Nieuwe woorden</th><th>Blijft hangen</th></tr></thead><tbody>
+        <tr><td>Makkelijke lesjes overdoen</td><td>0,5</td><td>0</td><td>0,02</td></tr><tr><td>Steeds nieuwe woorden</td><td>0,2</td><td>1</td><td>0,25</td></tr><tr><td>Oude woorden uit het hoofd ophalen</td><td>0,2</td><td>0</td><td>0,40</td></tr><tr><td>App open laten staan</td><td>0</td><td>0</td><td>0</td></tr>
+      </tbody></table>
+      <p>Het deel van de tijd dat Kim achter punten aan gaat, zit in de bezigheid met de meeste punten per minuut. Bij gelijke stand wint de minste moeite. De rest van de tijd volgt Kim een eigen plan, goed voor 0,30 woord per minuut. Dat ophalen beter werkt dan opnieuw lezen is wél goed onderzocht, zie <a href="../geheugen/">geheugen</a>.</p>
+      <p>Economen kennen dit als het <b>multitaskprobleem</b>. Bengt Holmström en Paul Milgrom lieten in 1991 zien dat een sterke beloning voor de meetbare taak aandacht wegtrekt bij de onmeetbare. Hoe slechter je de tweede taak kunt meten, hoe zwakker de beloning voor de eerste hoort te zijn, soms helemaal nul. In de volksmond heet het de wet van Goodhart: zodra een maat een doel wordt, is het geen goede maat meer.</p>
+    </div></details>
+  </article>
+
+  <article id="misleiding">
+    <h2>Waar het misleidend wordt</h2>
+    <p>Dezelfde technieken die je helpen volhouden, kunnen je iets laten doen waar je zelf niet voor kiest. Drie voorbeelden om van dichtbij te bekijken.</p>
+
+    <h3>1. Dezelfde punten, verteld als verlies</h3>
+    <p>Tik op de dagen die je haalde.</p>
+    <div class="week" role="group" aria-label="Gehaalde dagen"><button type="button">ma</button><button type="button">di</button><button type="button">wo</button><button type="button">do</button><button type="button">vr</button><button type="button">za</button><button type="button">zo</button></div>
+    <figure class="plaat"><svg id="weekplaat" role="img" aria-labelledby="week-tekst"></svg></figure>
+    <p class="zeg" id="week-tekst" aria-live="polite"></p>
+    <p>STEP UP gebruikte bewust de tweede vorm: elke maandag 70 punten, en 10 eraf voor elke gemiste dag. De gedachte is dat verlies zwaarder weegt dan winst. Daar deden mensen mee aan een onderzoek naar gezonder leven. Een app kan dezelfde hefboom gebruiken om je op zondagavond nog even te laten inloggen.</p>
+    <p>Een dagreeks is er de scherpste vorm van, want hij kan alleen maar groeien of breken. Uit zeven studies blijkt dat mensen na een gebroken reeks minder doorgaan dan met een lopende, óók als ze precies evenveel hebben gedaan. De reeks is dan zelf het doel geworden. Kun je hem herstellen, dan is het effect kleiner. Sommige apps vragen daar geld voor.</p>
+
+    <h3>2. De schatkist en de edelstenen</h3>
+    <p>In veel spellen koop je een kist zonder te weten wat erin zit, een <b>loot box</b>. Deze is van ons en kost je niets. Reken wel even mee.</p>
+    <figure class="plaat"><svg id="kistplaat" role="img" aria-labelledby="kist-tekst"></svg></figure>
+    <div class="kies"><button type="button" class="hoofd" id="kist-een">Open een kist</button><button type="button" id="kist-door">Open tot de gouden prijs</button><button type="button" id="kist-euro" aria-pressed="false">Toon in euro’s</button><button type="button" id="kist-leeg">Begin opnieuw</button></div>
+    <p class="zeg" id="kist-tekst" aria-live="polite"></p>
+    <p>De edelstenen zijn de eerste truc: 1.000 stuks voor €&nbsp;10 maakt van 250 stenen een bedrag dat je moet uitrekenen. De tweede zit in de kans. ‘1 op 100’ klinkt alsof je na honderd kisten klaar bent. Laat duizend spelers doorgaan tot ze hem hebben.</p>
+    <div class="kies"><button type="button" class="hoofd" id="velen">Laat 1.000 spelers openen</button></div>
+    <figure class="plaat"><svg id="velenplaat" role="img" aria-labelledby="velen-tekst"></svg></figure>
+    <p class="zeg" id="velen-tekst" aria-live="polite">Hoeveel van de duizend zijn klaar binnen honderd kisten? De stippellijnen geven de berekende verwachting.</p>
+    <p>Mensen die meer aan loot boxes uitgeven, scoren gemiddeld ook hoger op vragenlijsten over gokproblemen. Wat de oorzaak is, weten we niet: de kisten kunnen gokproblemen aanwakkeren, of mensen met een gokprobleem aantrekken, of allebei.</p>
+
+    <h3>3. Een ranglijst waar je niet om vroeg</h3>
+    <p>In de wasserij van het Disneyland Hotel in Californië hingen schermen waarop iedereen kon zien wie hoe snel werkte. In 2011 vertelden medewerkers dat zij het de <b>elektronische zweep</b> noemden. Technisch was het een ranglijst zoals die in een hardloopapp. Het verschil: je kon er niet uit stappen, en al je collega’s keken mee.</p>
+    <p>Dat verschil is ook gemeten. In een experiment op een werkvloer werd de stemming beter van een spel als medewerkers ermee instemden, en slechter als ze het opgelegd vonden. De onderzoekers noemden hun artikel <i>Mandatory Fun</i>, verplicht plezier.</p>
+
+    <h3>Wat er in Europa mag</h3>
+    <ul class="regels">
+      <li><b>2018, België</b><span>De toezichthouder ziet betaalde loot boxes als kansspel, dus verboden zonder vergunning. Een onderzoeker telde later: 82 van de 100 best verdienende iPhonespellen in België hadden nog steeds een vorm van betaald toeval.</span></li>
+      <li><b>2022, Nederland</b><span>De Raad van State oordeelt dat de kaartpakketten in FIFA geen kansspel zijn. Ze horen bij een groter behendigheidsspel en zijn geen spel op zichzelf.</span></li>
+      <li><b>2024 en 2026, Fortnite</b><span>De ACM geeft maker Epic een boete van €&nbsp;1.125.000, onder meer voor aftelklokken die niet klopten en voor reclame die kinderen direct tot kopen aanzet. De rechtbank Rotterdam houdt de boete op 14 januari 2026 overeind. Epic gaat niet in hoger beroep.</span></li>
+      <li><b>Maart 2025, EU</b><span>De consumententoezichthouders vragen om prijzen in echt geld naast de prijs in spelgeld. Dit is een richtlijn zonder dwang.</span></li>
+      <li><b>Juni 2026, PEGI</b><span>De leeftijdskeuring kijkt voortaan ook naar het verdienmodel. Betaald toeval geeft in principe 16+. Raak je iets kwijt als je niet terugkomt, dan is het minstens 12+.</span></li>
+      <li><b>November 2026, EU</b><span>De Europese Commissie stelt de Digital Fairness Act voor. Loot boxes zouden verboden worden in spellen voor minderjarigen, en dagreeksen en soortgelijke lokmiddelen moet je kunnen uitzetten. Dit is een voorstel. Het parlement en de lidstaten moeten er nog over onderhandelen.</span></li>
+    </ul>
+
+    <details class="diep"><summary>De wiskunde van de schatkist, en wat het gokonderzoek wel en niet laat zien</summary><div class="diep-in">
+      <p>Met kans <i>p</i> per kist is de kans om na <i>n</i> kisten nog niets te hebben:</p>
+      <p class="formule"><math display="block"><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mi>n</mi></msup></math></p>
+      <p>Voor <i>p</i> = 0,01 en <i>n</i> = 100 is dat 0,366. Meer dan een derde van de spelers heeft na honderd kisten dus nog niets. Het aantal kisten volgt een <b>geometrische verdeling</b>: gemiddeld 1/<i>p</i> = 100, de helft is klaar na 69, en één op de twintig heeft er 299 of meer nodig. Het gemiddelde beschrijft hier bijna niemand goed, want een kleine groep trekt het omhoog.</p>
+      <p>Veel spellen bouwen een vangnet in, waarbij de prijs na een vast aantal pogingen zeker valt. Dat haalt de ergste pech weg. Het maakt ook dat je na 80 kisten denkt: nu stoppen is zonde.</p>
+      <p>Twee overzichtsstudies uit 2021 vonden tussen uitgaven aan loot boxes en gokproblemen een samenhang van 0,26 en 0,27, over 15 en 13 onderzoeken. Dat geldt als klein tot matig. De onderliggende onderzoeken keken steeds op één moment, dus over oorzaak en gevolg zeggen ze niets. De wisselende beloning is wel een bekend middel om gedrag vast te houden, al sinds de proeven met dieren van B.F. Skinner. Voorzichtigheid is redelijk, en ‘bewezen verslavend’ is te stellig.</p>
+      <p>Hetzelfde toeval, met munten en medische tests, vind je bij <a href="../kansen/">kansen en statistiek</a>.</p>
+    </div></details>
+  </article>
+
+  <article id="slot">
+    <h2>Jouw punten, uitgelegd</h2>
+    <p>Deze pagina gaf je 25 punten voor elk onderdeel dat in beeld kwam en 5 punten voor elke druk op een knop, tot vijf keer per knop. Hier zie je waar jouw score vandaan komt.</p>
+    <figure class="plaat"><svg id="puntplaat" role="img" aria-labelledby="punt-tekst"></svg></figure>
+    <p class="zeg" id="punt-tekst" aria-live="polite"></p>
+    <h3>Zes vragen voor je meespeelt</h3>
+    <ol class="vragenlijst">
+      <li><b>Wat blijft er over zonder spel?</b>Is dat de moeite waard, dan kan een laag helpen. Zo niet, dan verkoopt de laag je iets.</li>
+      <li><b>Waar krijg ik punten voor?</b>En is dat wat ik wil bereiken, of wat makkelijk te tellen is?</li>
+      <li><b>Wie wint er als ik terugkom?</b>Jij, de maker, of allebei? Allebei kan prima.</li>
+      <li><b>Kan ik een dag overslaan?</b>Een goed ontwerp vergeeft. Een slecht ontwerp straft of vraagt geld.</li>
+      <li><b>Mag ik nee zeggen?</b>Zonder vrije keuze is het toezicht met sterretjes.</li>
+      <li><b>Wat kan er in dit spel niet?</b>Daar zit de mening van de maker, en vaak het beste onderwerp voor het nagesprek.</li>
+    </ol>
+  </article>
+
+  <article id="lezen">
+    <h2>Verder lezen</h2>
+    <p>Begin met het onderzoek naar GitHub: goed te volgen, en het laat zien hoe een klein getal gedrag stuurt.</p>
+    <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in">
+      <ol class="literatuur">
+        <li>L. Moldon, M. Strohmaier en J. Wachs, <a href="https://arxiv.org/abs/2006.02371">How Gamification Affects Software Developers</a>, 2021. Wat er gebeurt als een dagreeks verdwijnt.</li>
+        <li>S. Deterding e.a., <a href="https://www.gbl.uzh.ch/quartz/references/Deterding-et-al.-(2011)">From Game Design Elements to Gamefulness</a>, 2011. De definitie waar iedereen naar verwijst.</li>
+        <li>C. Abt, <i>Serious Games</i>, 1970. Het boek dat het begrip zijn naam gaf.</li>
+        <li>M. Sailer en L. Homner, <a href="https://link.springer.com/article/10.1007/s10648-019-09498-w">The Gamification of Learning: a Meta-analysis</a>, 2020. Bron van de effecten voor gamification.</li>
+        <li>P. Wouters e.a., <a href="https://research.tue.nl/p/en/research-outputs/a-meta-analysis-of-the-cognitive-and-motivational-effects-of-seri">A Meta-Analysis of the Cognitive and Motivational Effects of Serious Games</a>, 2013. Nederlands overzicht: wel meer leren, geen aantoonbaar grotere motivatie.</li>
+        <li>D. Clark e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544">Digital Games, Design, and Learning</a>, 2016. Welke ontwerpkeuzes ertoe doen.</li>
+        <li>N. Barz e.a., <a href="https://universaar.uni-saarland.de/handle/20.500.11880/37827?locale=en">The Effect of Digital Game-Based Learning Interventions</a>, 2023. Leerspellen op school, met recenter onderzoek.</li>
+        <li>M. Patel e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6735420">STEP UP</a>, 2019. Een loting met drie soorten spel, en een meting achteraf.</li>
+        <li>P. Kato e.a., <a href="https://teams.semel.ucla.edu/sites/default/files/publications/Aug%202008%20-%20A%20Video%20Game%20Improves%20Behavioral%20Outcomes.pdf">A Video Game Improves Behavioral Outcomes in Adolescents and Young Adults With Cancer</a>, 2008. Re-Mission.</li>
+        <li>L. Rodrigues e.a., <a href="https://link.springer.com/article/10.1186/s41239-021-00314-6">Gamification suffers from the novelty effect but benefits from the familiarization effect</a>, 2022. Veertien weken lang gevolgd.</li>
+        <li>M. Lepper, D. Greene en R. Nisbett, <a href="https://scispace.com/pdf/undermining-children-s-intrinsic-interest-with-extrinsic-3qn44yqiou.pdf">Undermining Children’s Intrinsic Interest with Extrinsic Reward</a>, 1973. De kleuters en de gouden ster.</li>
+        <li>E. Deci, R. Koestner en R. Ryan, <a href="https://leeds-faculty.colorado.edu/dahe7472/deci%201999.pdf">A Meta-Analytic Review of Experiments Examining the Effects of Extrinsic Rewards</a>, 1999. 128 experimenten opgeteld.</li>
+        <li>J. Silverman en A. Barasch, <a href="https://udspace.udel.edu/items/42ce576b-8e1f-429a-8541-e29e48dbcfbb">On or Off Track: How (Broken) Streaks Affect Consumer Decisions</a>, 2023. Waarom een gebroken reeks zo hard aankomt.</li>
+        <li>E. Mollick en N. Rothbard, <a href="https://papers.ssrn.com/abstract=2277103">Mandatory Fun</a>, 2014. Over instemming op het werk.</li>
+        <li>I. Bogost, <i>Persuasive Games</i>, 2007. Hoe regels overtuigen.</li>
+        <li>B. Holmström en P. Milgrom, <i>Multitask Principal-Agent Analyses</i>, 1991. Waarom een sterke beloning soms een slecht idee is.</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <footer>
+    <p>Geschreven op 30 december 2026. Je punten en antwoorden worden niet bewaard of verstuurd: ververs de pagina en ze zijn weg. De schatkist, Kim, Sanne en de vissers zijn verzonnen.</p>
+    <p>Overige bronnen: <a href="https://mitsloan.mit.edu/teaching-resources-library/fishbanks-a-renewable-resource-management-simulation">Fishbanks (MIT Sloan)</a>, <a href="https://en.wikipedia.org/wiki/The_Landlord%27s_Game">The Landlord’s Game</a>, <a href="https://en.wikipedia.org/wiki/Kriegsspiel">Kriegsspiel</a> en <a href="https://en.wikipedia.org/wiki/Serious_game">America’s Army en Clark Abt (Wikipedia)</a>, <a href="https://www.washington.edu/news/2011/09/19/gamers-succeed-where-scientists-fail">Foldit (University of Washington)</a>, <a href="https://www.sec.gov/Archives/edgar/data/1562088/000162828026069474/q3fy26duolingo9-30x26share.htm">kwartaalbrief van Duolingo, derde kwartaal 2026</a>, <a href="https://archive.findlaw.com/?p=37504">de wasserij van Disneyland (FindLaw)</a>, <a href="https://www.smhp.psych.ucla.edu/pdfdocs/gamil.pdf">Hanus en Fox, samengevat (UCLA)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9295209">loot boxes en gokproblemen</a>, <a href="https://pure.itu.dk/en/publications/breaking-ban-belgiums-ineffective-gambling-law-regulation-of-vide/">het Belgische verbod nageteld</a>, <a href="https://www.raadvanstate.nl/actueel/nieuws/@130206/dwangsom-onterecht-opgelegd-loot-boxes/">Raad van State, 9 maart 2022</a>, <a href="https://www.acm.nl/nl/publicaties/uitspraak-rechtbank-beroep-epic-ongegrond">ACM over de uitspraak in de zaak Epic</a>, <a href="https://www.reedsmith.com/articles/qas-on-the-eu-consumer-protection-authorities-joint-guidance-paper/">de EU-richtlijn over spelgeld</a>, <a href="https://www.rpclegal.com/snapshots/consumer/summer-2026/pegi-updates-age-ratings-and-interactive-risk-criteria-for-video-games/">de nieuwe PEGI-regels</a> en <a href="https://www.paulweiss.com/insights/client-memos/european-commission-proposes-the-digital-fairness-act">het voorstel voor de Digital Fairness Act</a>.</p>
+  </footer>
+</main>
+<div class="teller" id="teller" hidden><span><b id="punten">0</b> punten</span><button type="button" id="teller-uit">zet uit</button></div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="reken.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="stempel.js?v=1"></script>
+<script src="lagen.js?v=1"></script>
+<script src="meer.js?v=1"></script>
+<script src="bewijs.js?v=1"></script>
+<script src="belonen.js?v=1"></script>
+<script src="kist.js?v=1"></script>
+<script src="teller.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
