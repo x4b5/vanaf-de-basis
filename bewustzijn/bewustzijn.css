@@ -79,3 +79,5 @@ main > section > .verwanten { max-width: none; } .verwanten { list-style: none; 
 .scene blockquote p { font-size: 1.35rem; }
 
 main .scene p a { color: inherit; }
+/* links op een donker scherm leesbaar; een proef ligt altijd op een licht vlak */
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(main p a, main li a, main td a):not(.proef a) { color: var(--kleur); } } :root[data-theme=dark] :is(main p a, main li a, main td a):not(.proef a) { color: var(--kleur); }
