@@ -27,6 +27,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Synthesizers: je bouwt een klank uit oscillator, filter en verloop, hoort de hele geschiedenis in ruim zeventig instrumenten, leert de Engelse termen en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
 - Morphine: je zet een rockband zonder gitaar aan en uit, schuift een slide over twee snaren en hoort waarom al dat laag helder blijft, staat in deze repo in `morphine/`
 - Hardrock en metal: één eigen riff in 33 stijlen, 165 gebeurtenissen van 1951 tot december 2026, de stamboom, en zelf een stijl mengen, staat in deze repo in `metal/`
+- Geschiedenis van elektronische muziek: je hoort 97 stijlen van 1913 tot nu, met een stamboom, en knipt zelf band, mixt dub, hakt een break en bouwt een drop, staat in deze repo in `elektronische-muziek/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -173,6 +174,10 @@ Snel veroudert het deel over Cocoon (december 2026). De foto's in `morphine/foto
 In `metal/` zit geen enkel geluidsbestand. `motor.js` rekent de gitaren, drums en toetsen uit, in een Web Worker en ook gewoon in Node om na te rekenen; hoe je een riff opschrijft staat bovenin. `stijlen.js` heeft de 33 stijlen: jaar, voorouders, geluid, patch en tekst. Een stijl erbij is een blok daar, plus een plek in `PLEK` in `stamboom.js`.
 `patches.js` tekent de patches, `gebeurd.js` heeft de 165 gebeurtenissen per tijdvak en `speler.js` speelt af. Elk proefje heeft een eigen bestand: `hard.js` (vervorming), `stem.js` (snaren), `drums.js`, `grunt.js`, `bouw.js`, `raad.js` (quiz en de lijst van de PMRC) en `diep.js` (verdieping). Verandert `motor.js`, verhoog dan `?v=` in `index.html` én in `speler.js`.
 Snel verouderen het laatste tijdvak in `gebeurd.js`, de verkoopcijfers en het aantal groepen per inwoner. De foto's in `metal/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+In `elektronische-muziek/` staan alle stijlen als gegevens in `stijlen.js`: jaar, plek, familie, ouders, tempo, lagen, tekst en platen om op te zoeken. Een stijl erbij is één `S(...)`-regel, plus zijn id in een `data-h` in `index.html`; de platenbak,
+de stamboom en de lijn bovenaan volgen vanzelf. De eerste ouder is de hoofdlijn. `klank.js` rekent een laag uit zonder browser, dus ook in Node, en beschrijft bovenin hoe je een loopje noteert. `werker.js` doet dat buiten de pagina om en `speler.js` speelt het af, met een kraan per laag.
+`teken.js` tekent de ronde hoezen uit het ritme. `pagina.js` bouwt de platenbakken, de stamboom en de balk onderaan, `proef-band.js` en `proef-beat.js` hebben de elf proefjes. Verandert `klank.js`, verhoog dan `?v=` in `index.html` én in `werker.js`, en dat van `werker.js` in `speler.js`.
+Snel verouderen de hoofdstukken `#wereld` en `#nu`, de cijfers over AI-muziek en de lopende rechtszaken. De loopjes zijn voor de pagina bedacht, geen bestaande nummers. De foto's in `elektronische-muziek/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
 testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.

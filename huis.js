@@ -30,6 +30,7 @@
     { id: 'synthesizers', aan: 'huis', bij: [566, 300], klein: [510, 338], naar: [484, 330], kort: 'Synthesizers', naam: 'Het klavier onder het slaapkamerraam', vraag: 'Hoe wordt een kale elektrische golf een klank?', onderwerp: 'synthesizers', url: 'synthesizers/' },
     { id: 'morphine', aan: 'huis', bij: [250, 584], klein: [148, 558], naar: [345, 436], kort: 'Morphine', naam: 'De bas aan de muur van de woonkamer', vraag: 'Hoe klinkt een rockband zonder gitaar?', onderwerp: 'de band Morphine', url: 'morphine/' },
     { id: 'metal', aan: 'huis', bij: [66, 20], klein: [136, 30], naar: [192, 150], kort: 'Metal', naam: 'Het spijkerjack aan de balk op zolder', vraag: 'Hoe werd een kapotte versterker een heel genre?', onderwerp: 'hardrock en metal', url: 'metal/' },
+    { id: 'elektronische-muziek', aan: 'huis', bij: [304, 112], klein: [306, 106], naar: [287, 268], kort: 'Dance', naam: 'De plaat boven het bed', vraag: 'Waar komt een beat vandaan?', onderwerp: 'de geschiedenis van elektronische muziek', url: 'elektronische-muziek/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -78,6 +79,8 @@
     s += ding('multiple-sclerose', pad('M218 264v8', 'none', 4, T) + rond(218, 290, 17, 'none', 11, T) + rond(218, 290, 17, 'none', 6, K) + pad('M207 303A17 17 0 0 0 229 303', 'none', 11, T) + pad('M208 303.6A17 17 0 0 0 228 303.6', 'none', 5, '#cfe6ff') + rond(218, 307, 4.5, '#e3264a', 2, T) + pad('M235 292q8 8 6 18', 'none', 8, T) + pad('M235 292q8 8 6 18', 'none', 4, K) + vak(234, 308, 14, 10, K, 2.4, 3, T) + pad('M238 318v5M244 318v5', 'none', 3, T));
     // slaapkamer: de lamp en het raam
     s += vak(280, 296, 8, 52, HOUT, 1.6, 2, STIL) + vak(286, 324, 124, 20, WIT, 1.6, 4, STIL) + vak(330, 316, 84, 26, '#cdbcec', 1.6, 7, STIL) + vak(291, 312, 34, 15, WIT, 1.6, 7, STIL);
+    // boven het bed: een plaat vol ritmeringen
+    s += ding('elektronische-muziek', rond(287, 268, 18, '#15122b', 2.6, T) + `<circle cx="287" cy="268" r="13" fill="none" stroke="${K}" stroke-width="4.4" stroke-dasharray="14 6.42"/><circle cx="287" cy="268" r="7" fill="none" stroke="#4df0ff" stroke-width="3.4" stroke-dasharray="6 5"/>` + rond(287, 268, 2.4, WIT, 0));
     s += ding('computerscience', pad('M330 230v16', 'none', 3, T) + pad('M306 272q3 -27 24 -27t24 27Z', K, 3, T) + rond(330, 278, 9, '#ffe27a', 3, T));
     s += ding('kortste-dag', vak(418, 250, 68, 60, K, 3, 3, T) + '<clipPath id="h-ruit"><rect x="420" y="252" width="64" height="56"/></clipPath><g clip-path="url(#h-ruit)"><circle cx="452" cy="296" r="17" fill="#ff9d42"/><path d="M418 296q18 -12 36 -3t34 -4v24h-70Z" fill="var(--al)"/></g>' + pad('M452 250v60M418 280h68', 'none', 3, T) + pad('M412 311h80', 'none', 5, T));
     // onder het raam: een synthesizer op een standaard

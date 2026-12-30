@@ -65,6 +65,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Synthesizers | zilvergrijs met acidgeel | Righteous | Bedieningspaneel: zilver en hout. Oranje is de oscillator, blauw het filter, roze het verloop, paars de LFO, groen de versterker |
 | Morphine | oud messing met nachtblauw | Dela Gothic One | Clubposter: vlakke figuren onder een spot. Blauw is de bas, messing de sax, rood de drums, paars de stem, grijs de gitaar die er niet is |
 | Hardrock en metal | spijkerblauw met geel en rood | Grenze Gotisch | Spijkerjack: geborduurde patches op denim, met een lichte rand en stiksel. Elke stijl heeft één vaste patch |
+| Elektronische muziek | vermiljoen met neonblauw | Big Shoulders | Ritmeringen: elke stijl een ronde hoes die uit zijn eigen maat is berekend. Rood is de bastrom, blauw de snare, geel de hihat, groen percussie, paars bas, oranje akkoorden, roze melodie |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
