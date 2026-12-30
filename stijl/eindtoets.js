@@ -53,7 +53,7 @@
     const opTijd = !oud || nu >= nacht(oud.terug), stap = goed < N * 0.8 ? 0 : !oud ? 0 : opTijd ? Math.min(oud.stap + 1, STAPPEN.length - 1) : oud.stap;
     const terug = opTijd || goed < N * 0.8 ? nu + STAPPEN[stap] * DAG : oud.terug, vast = bewaar({ goed, van: N, laatst: nu, stap, terug });
     const kop = maak('p', 'eindtoets-vraag', `${goed} van de ${N} in één keer goed`), zin = maak('p', '', mis.size ? 'Wat je fout had, heb je daarna alsnog goed beantwoord. Dit zijn de stukken om nog eens te lezen.' : 'Alles in één keer goed.'), lijst = maak('ul', 'eindtoets-lijst'); kop.tabIndex = -1;
-    T.vragen.filter(v => mis.has(v)).forEach(v => { const li = maak('li', 'mis'), t = maak('span'), b = maak('b', '', '✕'); b.setAttribute('aria-hidden', 'true'); t.append(v.vraag, maak('br'), link(v, 'Lees het na: ')); li.append(b, t); lijst.append(li); });
+    T.vragen.filter(v => mis.has(v)).forEach(v => { const li = maak('li', 'eindtoets-mis'), t = maak('span'), b = maak('b', '', '✕'); b.setAttribute('aria-hidden', 'true'); t.append(v.vraag, maak('br'), link(v, 'Lees het na: ')); li.append(b, t); lijst.append(li); });
     const later = maak('p', '', vast ? `Kom vanaf ${datum(terug)} terug en doe de toets opnieuw. Dan ben je een deel vergeten, en juist dan helpt herhalen het meest. Je uitslag blijft in deze browser bewaard.` : 'Doe de toets over een paar dagen opnieuw. Dan helpt herhalen het meest.');
     later.style.marginTop = '18px'; const verder = maak('div', 'eindtoets-verder'), weer = maak('button', '', 'Doe de toets opnieuw'); weer.addEventListener('click', () => { vertelVooraf(); begin(true, true); }); verder.append(weer);
     kaart.replaceChildren(kop, zin, ...(mis.size ? [lijst] : []), later, verder); naar(kop);
