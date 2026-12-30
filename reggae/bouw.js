@@ -1,0 +1,19 @@
+/* Zelf een riddim bouwen: kies de benen (one drop, rockers, steppers) en teken een baslijn van zestien stappen. De tweede maat speelt hetzelfde, een toon lager. */
+(function () {
+  'use strict';
+  const S = window.Speler, K = window.Klank, { $, LAAG, getal } = window.Teken, TRAP = [[12, 'hoge grondtoon'], [10, 'zeven'], [7, 'kwint'], [5, 'vier'], [3, 'terts'], [0, 'grondtoon']], NAAM = ['A', 'G', 'E', 'D', 'C', 'A'];
+  const VOOR = { praat: { 2: 5, 3: 4, 6: 2, 10: 3, 12: 4 }, zwaar: { 0: 5, 3: 5, 8: 2, 11: 3 }, vol: { 0: 5, 2: 5, 4: 4, 6: 3, 8: 2, 10: 3, 12: 4, 14: 5 }, leeg: {} };
+  let bas = { ...VOOR.praat }, benen = 'onedrop', met = { skank: true, orgel: true }, tempo = 74;
+  const riddim = () => { const r = K.riddim({ s: benen, t: tempo, a: 'Am G' }), n = Object.keys(bas).map(Number).sort((x, y) => x - y), ns = []; for (const m of [0, 1]) n.forEach((s, i) => { const d = Math.min(3, ((n[i + 1] ?? 16 + n[0]) - s)) * .88; ns.push([s + 16 * m, [33 + TRAP[bas[s]][0] - 2 * m], d]); }); r.l = r.l.filter(x => x[0] !== 'piano' && met[x[0]]); if (ns.length) r.l.push(['bas', ns, 1.2]); return r; };
+  const ververs = S.straks(() => { if (aan()) S.lus(K.lus(riddim())); }), aan = S.hoor('bouw-hoor', 'Jouw riddim', () => { S.lus(K.lus(riddim())); loopje(); });
+  const g = $('bouw-raster'); g.innerHTML = TRAP.map(([, n], r) => `<div class="baan"><span>${NAAM[r]}<small>${n}</small></span><div class="stappen">${Array.from({ length: 16 }, (_, s) => `<button type="button" data-r="${r}" data-s="${s}" class="${s < 4 ? 'een' : ''}${s % 4 === 2 ? ' en' : ''}" aria-label="${n}, stap ${s + 1}" aria-pressed="false"></button>`).join('')}</div></div>`).join('');
+  const knop = [...g.querySelectorAll('button')], loopje = () => { let was = -1; const om = () => { if (!aan()) { knop.forEach(b => b.classList.remove('nu')); return; } const s = Math.floor(S.fase() * 32) % 16; if (s !== was) { was = s; knop.forEach(b => b.classList.toggle('nu', +b.dataset.s === s)); } requestAnimationFrame(om); }; om(); };
+  const BENEN = { onedrop: 'One drop: bastrom op 2 en 4, niets op 1.', rockers: 'Rockers: bastrom op elke tel. Het duwt.', steppers: 'Steppers: bastrom op elke tel en elke ‘en’. Het marcheert.' };
+  function bij() {
+    knop.forEach(b => b.setAttribute('aria-pressed', bas[b.dataset.s] === +b.dataset.r)); document.querySelectorAll('[data-benen]').forEach(b => b.setAttribute('aria-pressed', b.dataset.benen === benen)); document.querySelectorAll('[data-met]').forEach(b => b.setAttribute('aria-pressed', !!met[b.dataset.met])); $('o-bouw-tempo').textContent = `${tempo} per minuut`;
+    const n = Object.keys(bas).length, op = bas[0] !== undefined; $('bouw-tekst').textContent = `${BENEN[benen]} ${!n ? 'De bas zwijgt. Tik een vakje aan.' : n > 8 ? `Je bas speelt ${n} noten. Haal er eens drie weg en luister of je ze mist.` : `Je bas speelt ${n} ${n === 1 ? 'noot' : 'noten'} en laat ${16 - n} stappen vrij.`} ${n ? (op ? 'Hij begint op 1, dus die tel is niet meer leeg.' : benen === 'onedrop' ? 'Op 1 speelt nu alleen de hihat. Leeg genoeg om in te vallen.' : 'De bas laat 1 aan de bastrom over.') : ''}`; ververs();
+  }
+  g.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const s = b.dataset.s, r = +b.dataset.r; if (bas[s] === r) delete bas[s]; else bas[s] = r; if (!aan() && bas[s] !== undefined) S.tik(K.los('bas', 33 + TRAP[r][0], .5), .8); bij(); });
+  document.querySelectorAll('[data-benen]').forEach(b => b.addEventListener('click', () => { benen = b.dataset.benen; bij(); })); document.querySelectorAll('[data-met]').forEach(b => b.addEventListener('click', () => { met[b.dataset.met] = !met[b.dataset.met]; bij(); })); document.querySelectorAll('[data-bas]').forEach(b => b.addEventListener('click', () => { bas = { ...VOOR[b.dataset.bas] }; bij(); }));
+  $('bouw-tempo').addEventListener('input', e => { tempo = +e.target.value; bij(); }); bij();
+})();
