@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="diepzee">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De diepzee vanaf de basis</title>
+<meta name="description" content="Daal af tot 10.935 meter en probeer zelf wat druk, kou en donker met het leven doen: van een ballon die krimpt tot een vis op zijn grens en een duikbol die je zelf bouwt.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Paytone+One&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="diepzee.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Elf kilometer naar beneden</h1>
+      <div><p class="lede">Het grootste leefgebied op aarde is donker, bijna bevroren en staat onder een druk die een onderzeeboot verkreukelt. Toch zit het vol dieren. Zak mee en kijk wie waar woont.</p>
+      <div class="leeswijzer"><p>De pagina loopt van boven naar beneden, net als de zee. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="duik">
+      <div class="plaat"><svg id="duik" role="img" aria-label="Uitzicht onder water"></svg></div>
+      <div class="duik-rij"><button type="button" class="hoofd" id="daal">Daal af</button><div><input type="range" id="diepte" min="0" max="10935" step="1" value="0" aria-label="Diepte"></div><button type="button" id="lamp" aria-pressed="true">Lamp aan</button></div>
+      <div class="stops" id="stops" role="group" aria-label="Spring naar een diepte in meter"></div>
+      <div class="duik-onder"><div aria-live="polite"><h2 id="duik-kop"></h2><p id="duik-tekst"></p></div>
+        <dl class="meters"><div><dt>Diepte</dt><dd id="m-diepte"></dd></div><div><dt>Druk</dt><dd id="m-druk"></dd></div><div><dt>Temperatuur</dt><dd id="m-temp"></dd></div><div><dt>Daglicht</dt><dd id="m-licht"></dd></div></dl></div>
+      <p class="bij">De schuif is op schaal. Al het daglicht past in de eerste tien procent. De temperatuur is die van de Stille Oceaan boven de Marianentrog. De dieren zijn niet op schaal.</p>
+    </div>
+  </div>
+</header>
+<div class="meter" id="meter" aria-hidden="true"><div class="kolom"><b id="s-diepte"></b><span id="s-druk"></span><span id="s-temp"></span></div><i id="s-lijn"></i></div>
+
+<main class="kolom">
+  <section id="lucht" data-diep="10">
+    <h2>De eerste tien meter wegen het zwaarst</h2>
+    <p>Water is zwaar. Een kolom van tien meter drukt even hard als de hele dampkring erboven. Op tien meter diepte is de druk dus verdubbeld, en elke volgende tien meter komt er evenveel bij. Trek twee ballonnen mee naar beneden: een met lucht en een met water.</p>
+    <div class="twee vol">
+      <figure class="plaat"><svg id="l-svg" role="img" aria-label="Een ballon met lucht en een ballon met water op een gekozen diepte"></svg></figure>
+      <div class="stapel"><div><label for="l-diep">Diepte <output id="o-l-diep" for="l-diep"></output></label><input type="range" id="l-diep" min="0" max="60" step="1" value="0"></div>
+        <button type="button" id="l-vul">Vul de ballon hier bij tot 6 liter</button><p class="uitkomst" id="l-tekst" aria-live="polite"></p><p class="bij">Probeer ook: vul bij op dertig meter en ga dan omhoog.</p></div>
+    </div>
+    <p>Van nul naar tien meter raakt de lucht de helft van haar ruimte kwijt. Tussen duizend en duizendtien meter verandert er bijna niets. Druk is dus vooral een probleem voor wat lucht bevat: longen, oren, een zwemblaas, een duikboot. Een diepzeedier heeft geen holtes met lucht. Het bestaat uit water, en water laat zich nauwelijks samenpersen. Daarom wordt het niet geplet.</p>
+    <details class="diep"><summary>De druk uitrekenen, en wat water dan wel doet</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>p</mi><mo>=</mo><msub><mi>p</mi><mn>0</mn></msub><mo>+</mo><mi>ρ</mi><mi>g</mi><mi>h</mi></mrow></math><math display="block"><mrow><msub><mi>p</mi><mn>1</mn></msub><msub><mi>V</mi><mn>1</mn></msub><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow></math><p>De eerste regel: de druk is de luchtdruk <i>p</i><sub>0</sub> plus het gewicht van de waterkolom, met ρ de dichtheid (1.028 kilo per kubieke meter), <i>g</i> de zwaartekracht en <i>h</i> de diepte. De tweede is de wet van Boyle: bij gelijke temperatuur is druk maal volume constant.</p></div>
+      <p>Helemaal recht loopt de lijn niet. Water wordt onder druk iets dichter, op elf kilometer ongeveer vijf procent. Deze pagina rekent met 0,10085 bar per meter, plus een kleine kwadratische term daarvoor. Op 10.928 meter geeft dat 1.126,8 bar. De sensor van de duikboot Limiting Factor mat daar in 2019 1.126,79 bar.</p>
+      <p>Een bar is vrijwel gelijk aan een kilo per vierkante centimeter: 1,02 om precies te zijn. De hoofdtekst verwaarloost dat verschil van twee procent.</p>
+      <p>Onder druk lost er meer gas op in bloed en weefsel (de wet van Henry). Stijgt een duiker te snel, dan komt de stikstof als belletjes vrij, zoals in een fles die je opendraait. Dat is decompressieziekte. Beroepsduikers ademen dieper dan ongeveer vijftig meter een mengsel met helium, omdat stikstof daar verdoofd maakt.</p>
+    </div></details>
+  </section>
+
+  <section id="kleur" data-diep="100">
+    <h2>Rood verdwijnt als eerste</h2>
+    <p>Water slikt licht in, maar niet elke kleur even snel. Rood is na een paar meter op, blauw houdt het honderden meters vol. Laat het rif zakken en kijk wat er met de garnaal gebeurt.</p>
+    <figure class="plaat vol" style="margin-top:22px"><svg id="k-svg" role="img" aria-label="Een rif met een rode garnaal, een gele, een blauwe en een oranje vis, gezien bij het licht op de gekozen diepte"></svg></figure>
+    <div class="twee vol gelijk"><div class="stapel"><div><label for="k-diep">Diepte <output id="o-k-diep" for="k-diep"></output></label><input type="range" id="k-diep" min="0" max="200" step="1" value="0"></div><div><button type="button" id="k-lamp" aria-pressed="false">Lamp uit</button></div><p class="uitkomst" id="k-tekst" aria-live="polite"></p></div>
+      <div class="stapel"><p>Zoveel is er over van elke kleur daglicht:</p><div id="k-balk"></div></div></div>
+    <p>Rode verf is alleen rood als er rood licht op valt. In de diepzee is dat er niet. Daarom zijn daar zoveel garnalen, kwallen en vissen knalrood: het is hun manier om zwart te zijn. Ongeveer op 150 meter wordt het ook te donker voor planten en algen. Alles daaronder leeft van iets anders dan zonlicht.</p>
+    <details class="diep"><summary>De wet achter het doven van licht</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>I</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><msub><mi>I</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mi>z</mi></mrow></msup></mrow></math><p>Elke meter water haalt hetzelfde deel weg van wat er nog over is. <i>I</i> is de lichtsterkte op diepte <i>z</i>, <i>k</i> de verzwakking per meter. Die hangt af van de kleur.</p></div>
+      <p>In het helderste oceaanwater is <i>k</i> ongeveer 0,018 per meter voor blauw (475 nanometer), 0,043 voor groen, 0,24 voor oranje en 0,36 voor rood (650 nanometer). Met die waarden is het rif gekleurd. Het beeld is wel bijgesteld, zoals je oog dat ook doet: anders was alles onder vijftig meter gewoon donker.</p>
+      <p>Voor de afdaling bovenaan geldt een vuistregel voor gewoon helder zeewater: elke 75 meter blijft er een tiende over. Tussen fel zonlicht en het zwakste licht dat een mens nog ziet, zitten ongeveer twaalf factoren tien. Dat brengt de grens op 900 meter. Vissenogen zijn tien tot honderd keer gevoeliger en komen tot ongeveer 1.000 meter. In troebel kustwater, zoals de Noordzee, liggen al die grenzen veel hoger.</p>
+    </div></details>
+  </section>
+
+  <section id="verstoppen" data-diep="600">
+    <h2>Nergens iets om je achter te verstoppen</h2>
+    <p>Op zeshonderd meter is er geen steen, geen plant en geen bodem in zicht. Van boven komt nog een heel zwak blauw schijnsel. Rovers kijken omhoog en zoeken naar een schaduw. De bijlvis lost dat op met lampen in zijn buik. Je ziet hem hier recht van onderen. Zet zijn lampen goed.</p>
+    <div class="twee vol om"><div class="stapel"><div><label for="b-licht">Buiklampen <output id="o-b-licht" for="b-licht"></output></label><input type="range" id="b-licht" min="0" max="100" step="1" value="0"></div><div><label for="b-diep">Diepte <output id="o-b-diep" for="b-diep"></output></label><input type="range" id="b-diep" min="350" max="850" step="10" value="500"></div><p class="uitkomst" id="b-tekst" aria-live="polite"></p></div>
+      <figure class="plaat"><svg id="b-svg" role="img" aria-label="Een vis van onderaf gezien, als silhouet tegen het licht van boven"></svg></figure></div>
+    <p>Zelf licht maken is in de diepzee geen uitzondering maar de regel. Onderzoekers telden bij Californië zeventien jaar lang wat er voor de camera van hun duikrobots kwam, van de oppervlakte tot 3.900 meter. Van de 350 duizend waarnemingen was 76 procent een dier dat licht kan geven. Ze gebruiken het om te lokken, te waarschuwen, elkaar te vinden of een rover af te leiden.</p>
+    <h3 class="na">Welke huid houdt je onzichtbaar?</h3>
+    <p>Sommige rovers dragen een zoeklicht. Kies welk licht er schijnt.</p>
+    <div class="keuzerij" id="h-lamp"></div>
+    <figure class="plaat vol"><svg id="h-svg" role="img" aria-label="Vier vissen met een verschillende huid in een zoeklicht"></svg></figure>
+    <p class="uitkomst" id="h-tekst" aria-live="polite"></p>
+    <details class="diep"><summary>Ultrazwart: hoe een huid bijna alle licht vangt</summary><div class="diep-in">
+      <p>Gewoon zwart papier kaatst enkele procenten van het licht terug. In 2020 beschreven onderzoekers zestien soorten diepzeevissen die minder dan een half procent terugkaatsen. Vlak onder hun huid ligt een aaneengesloten laag korrels pigment. Wat een korrel niet opneemt, verstrooit hij zijwaarts naar zijn buren.</p>
+      <p>Volgens hun berekening moet een rover ruim zes keer zo dichtbij komen om zo'n vis te zien als bij een vis die twee procent terugkaatst. De percentages voor zilver en rood in het proefje zijn ruwe waarden, gekozen om het verschil te laten zien.</p>
+      <p>De chemie van het licht is steeds dezelfde: een stof, een luciferine, reageert met zuurstof en zendt een blauw deeltje licht uit van ongeveer 480 nanometer. Bij de hengelvis en sommige inktvissen doen bacteriën dat werk. Evolutie heeft het tientallen keren opnieuw uitgevonden.</p>
+    </div></details>
+  </section>
+
+  <section id="nacht" data-diep="450">
+    <h2>Elke nacht verhuizen er miljarden dieren</h2>
+    <p>In de Tweede Wereldoorlog zagen sonarbedieners van de Amerikaanse marine iets vreemds: een tweede zeebodem, op een paar honderd meter, waar geen bodem kon zijn. En hij bewoog. Overdag hing hij diep, 's avonds kwam hij omhoog. Het bleken dieren, vooral lantaarnvissen, die met hun zwemblaas het geluid weerkaatsten. Schuif door een etmaal.</p>
+    <figure class="plaat vol" style="margin-top:22px"><svg id="n-svg" role="img" aria-label="Echobeeld van een etmaal: de laag met dieren stijgt bij zonsondergang en zakt bij zonsopkomst"></svg><figcaption>Links staat de diepte in meter. De vorm is geschetst naar echte echobeelden.</figcaption></figure>
+    <div class="vol"><label for="n-uur">Tijd <output id="o-n-uur" for="n-uur"></output></label><input type="range" id="n-uur" min="0" max="23.75" step="0.25" value="12"></div>
+    <p class="uitkomst" id="n-tekst" aria-live="polite"></p>
+    <p>Boven is eten, want daar groeien de algen. Boven is ook licht, en licht betekent gezien worden. De oplossing is een dagelijkse reis: 's nachts eten, overdag schuilen. Schattingen komen op zo'n tien miljard ton dieren per nacht. Het is de grootste trek op aarde, en hij gebeurt elke dag.</p>
+  </section>
+
+  <section id="sneeuw" data-diep="1000">
+    <h2>Het sneeuwt er altijd</h2>
+    <p>Onder duizend meter groeit niets meer op zonlicht. Bijna alles leeft van wat er van boven komt: dode algen, uitwerpselen, slijm, vervellingen. Die vlokken heten zeesneeuw. Onderweg wordt er flink van gesnoept. Kijk hoeveel er aankomt van honderd gram.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="s-svg" role="img" aria-label="Witte vlokken die naar beneden vallen en steeds minder worden"></svg></figure>
+      <div class="stapel"><div><label for="s-diep">Diepte <output id="o-s-diep" for="s-diep"></output></label><input type="range" id="s-diep" min="100" max="10900" step="50" value="1000"></div><p class="uitkomst" id="s-tekst" aria-live="polite"></p><p>Dat verklaart hoe diepzeedieren eruitzien. Ze zijn zuinig: weinig spieren, slap vlees, trage bewegingen. Ze laten geen maaltijd lopen: grote bekken en magen die uitrekken. En ze wachten liever dan dat ze jagen.</p></div></div>
+    <p>Voor het klimaat telt die sneeuw ook. Koolstof die diep genoeg zakt, komt pas na honderden jaren weer aan de oppervlakte. Zonder dit transport zat er flink meer CO₂ in de lucht.</p>
+    <details class="diep"><summary>De kromme van Martin</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>F</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><msub><mi>F</mi><mn>100</mn></msub><msup><mrow><mo>(</mo><mfrac><mi>z</mi><mn>100</mn></mfrac><mo>)</mo></mrow><mrow><mo>−</mo><mn>0,858</mn></mrow></msup></mrow></math><p><i>F</i> is de hoeveelheid koolstof die per dag langs diepte <i>z</i> zakt, <i>F</i><sub>100</sub> die op honderd meter. John Martin en collega's haalden de macht in 1987 uit sedimentvallen: trechters die maandenlang in zee hangen en opvangen wat valt.</p></div>
+      <p>De macht is een gemiddelde. In warm water eten bacteriën sneller en komt er minder aan, in zuurstofarm water meer. Grote, zware vlokken zakken sneller en komen vollediger beneden. Het model laat ook de dieren uit het vorige hoofdstuk weg, die 's nachts eten en overdag op diepte poepen.</p>
+    </div></details>
+  </section>
+
+  <section id="bron" data-diep="2500">
+    <h2>Een oase zonder zon</h2>
+    <div class="twee vol midden"><div class="stapel"><p>In 1977 zakten geologen met de duikboot Alvin bij de Galapagoseilanden naar 2.500 meter. Ze zochten warm water en vonden een tuin: mosselen zo groot als een schoenzool, witte krabben, wormen in kokers langer dan een mens. Er was geen bioloog aan boord, want niemand had er leven verwacht.</p><p>Zulke plekken liggen waar de aardkorst openscheurt. Kies hieronder een cijfer en volg het water van de zee naar de magma en weer terug.</p></div><figure class="foto"><img src="foto/roker.jpg" width="760" height="760" alt="Dikke, donkere wolken stijgen op uit pijpen van gesteente op de zeebodem, beschenen door een lamp." loading="lazy"><figcaption>Een zwarte roker op de bodem van de Atlantische Oceaan. In het lamplicht lijkt de wolk blauw. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Blacksmoker_in_Atlantic_Ocean.jpg">P. Rona, NOAA/NURP</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure></div>
+    <figure class="plaat vol" style="margin-top:32px"><svg id="br-svg" role="img" aria-label="Doorsnede van de zeebodem bij een hete bron, met genummerde onderdelen"></svg></figure>
+    <div class="cijferlijst vol" id="br-lijst"></div><p class="plaattekst" id="br-tekst" aria-live="polite"></p>
+    <h3 class="na">Water van 400 graden dat niet kookt</h3>
+    <p>Aan het strand kookt water bij honderd graden. Druk houdt de belletjes tegen. Zoek zelf op waar het nog lukt.</p>
+    <div class="twee vol om"><div class="stapel"><div><label for="kk-temp">Temperatuur <output id="o-kk-temp" for="kk-temp"></output></label><input type="range" id="kk-temp" min="60" max="440" step="5" value="200"></div><div><label for="kk-diep">Diepte <output id="o-kk-diep" for="kk-diep"></output></label><input type="range" id="kk-diep" min="0" max="3000" step="10" value="0"></div><p class="uitkomst" id="kk-tekst" aria-live="polite"></p></div>
+      <figure class="plaat"><svg id="kk-svg" role="img" aria-label="Grafiek met temperatuur en diepte, verdeeld in stoom en vloeibaar water"></svg></figure></div>
+    <h3 class="na">Een worm zonder mond</h3>
+    <p>De kokerworm heeft geen mond, geen maag en geen darm. Kies een onderdeel en zie hoe hij toch aan eten komt.</p>
+    <div class="twee vol"><div class="stapel"><figure class="foto"><img src="foto/kokerwormen.jpg" width="1200" height="675" alt="Tientallen witte kokers met felrode pluimen op zwart gesteente, met gele anemonen ertussen." loading="lazy"><figcaption>Kokerwormen bij de Galapagoseilanden, met anemonen en mosselen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Riftia_tube_worm_colony_Galapagos_2011.jpg">NOAA Okeanos Explorer, 2011</a>, publiek domein, verkleind.</figcaption></figure><p>Dit heet chemosynthese: voedsel maken met energie uit een chemische stof in plaats van uit licht. Helemaal los van de zon staat het hier niet. De zuurstof waarmee de bacteriën het gas verbranden, is ooit door algen en planten gemaakt. Er zijn microben in de zeebodem die ook die niet nodig hebben.</p><p>Hete bronnen zijn niet de enige plek. In 2024 zagen onderzoekers in de troggen bij Kamtsjatka velden kokerwormen en schelpdieren op 5.800 tot 9.533 meter. Zij leven van methaan en zwavelwaterstof die uit het slib sijpelen.</p></div>
+      <div><figure class="plaat"><svg id="wo-svg" role="img" aria-label="Doorsnede van een kokerworm, met genummerde onderdelen"></svg></figure><div class="cijferlijst" id="wo-lijst"></div><p class="plaattekst" id="wo-tekst" aria-live="polite" style="margin-top:12px"></p></div></div>
+    <details class="diep"><summary>Voorbij het kritieke punt, en of het leven hier begon</summary><div class="diep-in">
+      <p>De lijn in de grafiek is de dampspanning van zuiver water (Wagner, de internationale standaard). Zij eindigt bij 374 graden en 221 bar, op ongeveer 2.180 meter. Daarboven verdwijnt het verschil tussen vloeistof en gas: het water is superkritisch. Door het zout ligt dat punt voor zeewater hoger, bij 407 graden en 298 bar, rond 2.960 meter.</p>
+      <p>Het diepste bekende veld, Beebe in de Kaaimantrog, ligt op ongeveer 5.000 meter en spuit water van 401 graden. Aan de Atlantische rug is 464 graden gemeten.</p>
+      <div class="formule"><math display="block"><mrow><mi>C</mi><msub><mi>O</mi><mn>2</mn></msub><mo>+</mo><mn>4</mn><mspace width="0.2em"/><msub><mi>H</mi><mn>2</mn></msub><mi>S</mi><mo>+</mo><msub><mi>O</mi><mn>2</mn></msub><mo>→</mo><mi>C</mi><msub><mi>H</mi><mn>2</mn></msub><mi>O</mi><mo>+</mo><mn>4</mn><mspace width="0.2em"/><mi>S</mi><mo>+</mo><mn>3</mn><mspace width="0.2em"/><msub><mi>H</mi><mn>2</mn></msub><mi>O</mi></mrow></math><p>Een vereenvoudigde som van wat de bacteriën doen. CH<sub>2</sub>O staat voor suiker, S voor zwavel. De energie komt uit het verbranden van H<sub>2</sub>S, zwavelwaterstof.</p></div>
+      <p>Een deel van de onderzoekers denkt dat het leven bij bronnen is ontstaan, vooral bij koelere, kalkachtige bronnen zoals Lost City. Daar levert de overgang tussen basisch bronwater en zuurder zeewater vanzelf een spanningsverschil, net als over een celwand. Anderen zoeken het juist op het land, in poelen die steeds opdrogen. Het is niet beslist.</p>
+    </div></details>
+  </section>
+
+  <section id="walvis" data-diep="4000">
+    <h2>Eén walvis voedt een dorp, tientallen jaren lang</h2>
+    <p>Op vier kilometer ligt de diepzeevlakte: modder tot aan de horizon, twee graden of kouder, met een paar gram voedsel per jaar op elke vierkante meter. En dan valt er veertig ton walvis naar beneden. Voor de vijftig vierkante meter eronder is dat volgens een vaak aangehaalde schatting minstens zoveel voedsel als er anders in tweeduizend jaar valt.</p>
+    <figure class="plaat vol" style="margin-top:22px"><svg id="wv-svg" role="img" aria-label="Een dode walvis op de zeebodem, in de gekozen fase van vergaan"></svg></figure>
+    <div class="vol"><label for="wv-tijd">Tijd sinds de val <output id="o-wv-tijd" for="wv-tijd"></output></label><input type="range" id="wv-tijd" min="0" max="100" step="1" value="6"></div>
+    <p class="uitkomst" id="wv-tekst" aria-live="polite"></p>
+    <p>Naar schatting liggen er op elk moment honderdduizenden walvissen op de bodem. Dezelfde soorten bacteriën en verwante mosselen leven op walvisbotten, bij koude gassen en bij hete bronnen. Mogelijk waren gevallen walvissen tussenstations, waarlangs dieren zich van bron naar bron verspreidden.</p>
+    <details class="diep"><summary>Hoe men dit weet, en wat er minder zeker is</summary><div class="diep-in">
+      <p>Het eerste walvisskelet met zo'n gemeenschap werd in 1987 bij toeval gevonden bij Californië. Daarna sleepten onderzoekers aangespoelde walvissen naar zee, verzwaarden ze en kwamen jaren later terug. Craig Smith en Amy Baco beschreven in 2003 de fasen die je hierboven ziet: aaseters (maanden tot anderhalf jaar), restjeseters (tot ongeveer vierenhalf jaar) en de zwavelfase (vijftig jaar of meer).</p>
+      <p>De fasen lopen door elkaar. Kleine en jonge walvissen verdwijnen veel sneller, omdat hun botten minder kalk en vet bevatten. De duur van de zwavelfase is niet afgewacht maar geschat uit het vet dat nog in oude botten zit. De tijdschaal van de schuif is samengedrukt: de eerste helft beslaat vier jaar.</p>
+      <p>De botworm Osedax werd in 2002 ontdekt op een walvis in de baai van Monterey, op bijna 2.900 meter. De wormen die je ziet zijn vrouwtjes. De mannetjes zijn microscopisch klein en wonen met tientallen tegelijk in de koker van een vrouwtje.</p>
+    </div></details>
+  </section>
+
+  <section id="knollen" data-diep="4300">
+    <h2>Stenen die groeien, en wie ze wil hebben</h2>
+    <p>Op delen van de vlakte ligt de bodem vol donkere knollen, zo groot als een aardappel. Ze groeien laagje voor laagje uit metalen die in het zeewater en het slib zijn opgelost, vaak rond een haaientand of een splinter steen. Kies een maat.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="kn-svg" role="img" aria-label="Een doorgezaagde mangaanknol met groeiringen, op een bodem vol knollen"></svg></figure>
+      <div class="stapel"><div><label for="kn-maat">Doorsnede van de knol <output id="o-kn-maat" for="kn-maat"></output></label><input type="range" id="kn-maat" min="1" max="15" step="1" value="6"></div><p class="uitkomst" id="kn-tekst" aria-live="polite"></p><p>In de Clarion-Clippertonzone, tussen Hawaï en Mexico, ligt naar schatting 21 miljard ton. Daarin zit ongeveer 28 procent mangaan, en ruim twee procent nikkel, koper en kobalt samen. Die metalen zijn nodig voor batterijen en leidingen.</p></div></div>
+    <div class="kanten drie vol na"><figure class="foto"><img src="foto/knol.jpg" width="800" height="520" alt="Een ronde, donkere knol met een oppervlak als een bloemkool." loading="lazy"><figcaption>Een mangaanknol, in 1982 opgehaald uit de Stille Oceaan. Het beeld is twintig centimeter breed. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Manganknolle.jpg">Koelle</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure><div><h3>Waarom wel</h3><p>De knollen liggen los, dus er hoeft geen berg voor open en er woont niemand. Mijnen op land kosten regenwoud en vervuilen rivieren. Voorstanders willen ook minder afhankelijk zijn van enkele landen die nu de metalen leveren.</p></div>
+      <div><h3>Waarom niet</h3><p>De knollen zijn zelf een huis: sponzen en anemonen hebben een harde plek nodig. In 1979 reed er bij wijze van proef een machine over de bodem. In 2023 lagen de sporen er nog alsof het gisteren was. Kleine, beweeglijke dieren waren deels terug, grote vastzittende dieren bijna niet.</p></div></div>
+    <p class="na">De zeebodem buiten de landsgrenzen is volgens het zeerecht van de hele mensheid. Een VN-orgaan, de Internationale Zeebodemautoriteit, werkt al jaren aan regels voor mijnbouw. Ook in juli 2026 kwam daar geen akkoord. Inmiddels vragen 46 landen om uitstel of een verbod. De Verenigde Staten hebben het verdrag nooit geratificeerd en volgen een eigen weg. In december 2026 keurden zij de aanvraag van het bedrijf The Metals Company goed voor verdere behandeling. Het gaat om 65 duizend vierkante kilometer. Nu volgt een onderzoek naar de gevolgen voor het milieu. Er is nog geen vergunning om te delven.</p>
+    <details class="diep"><summary>Groeisnelheid, spoorbreedte en de ruzie over donkere zuurstof</summary><div class="diep-in">
+      <p>Het proefje rekent met 10 millimeter per miljoen jaar, gemeten vanaf het midden. Knollen die alleen uit zeewater groeien, blijven daaronder. Knollen die ook metalen uit het slib halen, groeien 10 tot 100 millimeter per miljoen jaar. De leeftijd volgt uit het verval van radioactieve atomen zoals beryllium-10 in de laagjes.</p>
+      <p>Raadsel: in die tijd valt er meters slib. Toch liggen de knollen erbovenop. Waarschijnlijk houden dieren die eronder en eromheen wroeten ze omhoog, samen met stroming.</p>
+      <p>In 2024 meldden Andrew Sweetman en collega's dat knollen zuurstof lijken te maken, zonder licht. Vakgenoten wijzen op meetfouten, zoals luchtbellen in de apparatuur, en op de energie die daarvoor ontbreekt. Eind 2025 verscheen een uitgebreide weerlegging. Bevestigd is het niet.</p>
+    </div></details>
+  </section>
+
+  <section id="vis" data-diep="8200">
+    <h2>Waarom er onder 8.200 meter geen vis zwemt</h2>
+    <p>De aarde heeft troggen tot elf kilometer. Vlokreeftjes leven tot op de bodem. Vissen houden er eerder mee op, en dat ligt niet aan het eten. Druk perst water tussen de eiwitten in hun cellen, waardoor die hun vorm verliezen. Vissen weren zich met een stof die eiwitten stevig houdt: TMAO, ook de stof waar zeevis naar ruikt. Houd deze vis in leven en breng hem zo diep mogelijk.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="v-svg" role="img" aria-label="Een slakdolf met een balk die toont hoeveel stof er in zijn lichaam is opgelost"></svg></figure>
+      <div class="stapel"><div><label for="v-diep">Diepte in meter <output id="o-v-diep" for="v-diep"></output></label><input type="range" id="v-diep" min="0" max="10900" step="50" value="1000"></div><div><label for="v-stof">TMAO in het lichaam <output id="o-v-stof" for="v-stof"></output></label><input type="range" id="v-stof" min="0" max="990" step="5" value="45"></div><p class="uitkomst" id="v-tekst" aria-live="polite" style="min-height:7.6em"></p></div></div>
+    <p>Dat was een voorspelling uit 2014: ergens rond 8.200 meter is een vis even zout als de zee, en dan is de rek eruit. In 2022 filmden onderzoekers bij Japan een slakdolf op 8.336 meter. Dieper is er nooit een gezien. Dieren zonder ruggengraat hebben dit probleem niet. Zij zijn van zichzelf al even zout als zeewater.</p>
+    <details class="diep"><summary>De meting achter de grens, en wat vet ermee te maken heeft</summary><div class="diep-in">
+      <p>Paul Yancey en collega's vingen in 2013 vijf slakdolven op 7.000 meter in de Kermadectrog. Hun lichaamsvocht bevatte 991 milliosmol opgeloste stof per kilo (plus of min 22). Een gewone zeevis zit rond 350, zeewater op 1.100. Trek een rechte lijn door die twee vissen:</p>
+      <div class="formule"><math display="block"><mrow><mi>O</mi><mo>(</mo><mi>d</mi><mo>)</mo><mo>=</mo><mn>350</mn><mo>+</mo><mn>0,0916</mn><mspace width="0.2em"/><mi>d</mi></mrow></math><math display="block"><mrow><mi>O</mi><mo>=</mo><mn>1100</mn><mspace width="1em"/><mo>⇒</mo><mi>d</mi><mo>≈</mo><mn>8200</mn><mspace width="0.2em"/><mtext>m</mtext></mrow></math><p><i>O</i> is de opgeloste stof, <i>d</i> de diepte in meter. Het artikel komt met meer soorten op dezelfde diepte uit.</p></div>
+      <p>Het proefje gebruikt deze lijn. De schuif telt TMAO en verwante stoffen samen. Hoeveel te weinig of te veel een vis verdraagt, is aangenomen en niet gemeten. Dat TMAO de grens bepaalt is de best onderbouwde verklaring, geen bewezen wet. De filmopname op 8.336 meter past binnen de onzekerheid.</p>
+      <p>Ook het vet in celwanden heeft het moeilijk: druk maakt het stijf, zoals kou boter hard maakt. Onderzoek aan ribkwallen liet in 2024 zien dat diepe soorten kegelvormige vetten gebruiken, plasmalogenen, tot driekwart van het totaal. Alleen onder druk krijgen die de goede vorm. Haal je zo'n dier naar boven, dan valt het letterlijk uit elkaar. Bacteriën die de stof kregen ingebouwd, overleefden hoge druk beter.</p>
+    </div></details>
+  </section>
+
+  <section id="bol" data-diep="10935">
+    <h2>Zelf naar de bodem</h2>
+    <p>Een mens kan niet zonder lucht, en lucht wordt samengeperst. Dus moet er een wand omheen die de hele zee tegenhoudt. De beste vorm is een bol, want die verdeelt de druk overal gelijk. Kies het materiaal en de dikte, en laat hem zakken. Eerst onbemand.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="d-svg" role="img" aria-label="Een duikbol met twee mensen op weg naar de bodem"></svg></figure>
+      <div class="stapel"><div class="keuzerij" id="d-stof"></div><div><label for="d-wand">Dikte van de wand <output id="o-d-wand" for="d-wand"></output></label><input type="range" id="d-wand" min="5" max="160" step="1" value="30"></div><button type="button" class="hoofd" id="d-zak">Laat zakken</button><p class="uitkomst" id="d-tekst" aria-live="polite" style="min-height:7.6em"></p>
+        <p>Of neem de wand van een echte duikbol:</p><div class="keuzerij" id="d-voor"><button type="button" data-v="beebe">Bathysfeer, 1934</button><button type="button" data-v="trieste">Trieste, 1960</button><button type="button" data-v="factor">Limiting Factor, 2019</button></div></div></div>
+    <div class="twee vol na om midden"><div class="stapel"><h3>Twintig minuten op de bodem</h3><p>Op 23 januari 1960 zakten Jacques Piccard en Don Walsh in de Trieste in 4 uur en 47 minuten naar de bodem van de Challenger Deep. Ze bleven twintig minuten. Daarna duurde het 52 jaar voordat er weer iemand kwam: de filmmaker James Cameron, alleen, in 2012. Pas vanaf 2019 kon een boot er vaker heen. Medio 2022 stond de teller op 22 geslaagde afdalingen.</p></div><figure class="foto"><img src="foto/trieste.jpg" width="900" height="725" alt="Een lang, gestreept vaartuig hangt aan een kraan boven het water. Onderaan zit een kleine stalen bol." loading="lazy"><figcaption>De Trieste rond 1958. De bemanning zat in de kleine bol. Het gestreepte deel is een tank benzine, die lichter is dan water. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Bathyscaphe_Trieste.jpg">U.S. Navy</a>, publiek domein, verkleind.</figcaption></figure></div>
+    <details class="diep"><summary>Wanneer een bol het begeeft</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><msub><mi>p</mi><mtext>pletten</mtext></msub><mo>=</mo><mn>2</mn><mi>σ</mi><mspace width="0.2em"/><mi>ln</mi><mspace width="0.2em"/><mfrac><msub><mi>r</mi><mtext>buiten</mtext></msub><msub><mi>r</mi><mtext>binnen</mtext></msub></mfrac></mrow></math><math display="block"><mrow><msub><mi>p</mi><mtext>knikken</mtext></msub><mo>≈</mo><mn>0,3</mn><mo>×</mo><mn>1,21</mn><mspace width="0.2em"/><mi>E</mi><msup><mrow><mo>(</mo><mfrac><mi>t</mi><mi>r</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></math><p>Bij een dikke wand telt de sterkte σ van het materiaal. Bij een dunne wand telt de stijfheid <i>E</i>, en de verhouding tussen dikte <i>t</i> en straal <i>r</i>: de wand knikt voordat het materiaal op is. De factor 0,3 is een gebruikelijke straf voor kleine deuken en maatfouten.</p></div>
+      <div class="tabelvak"><table><thead><tr><th>Bol</th><th>Wand</th><th>Volgens het model</th><th>In werkelijkheid</th></tr></thead><tbody><tr><td>Bathysfeer</td><td>25 mm gietstaal</td><td>1.700 m</td><td>gedoken tot 923 m</td></tr><tr><td>Trieste</td><td>127 mm gesmeed staal</td><td>16.800 m</td><td>gedoken tot 10.911 m</td></tr><tr><td>Limiting Factor</td><td>90 mm titanium</td><td>18.000 m</td><td>beproefd tot het equivalent van 14.000 m</td></tr></tbody></table></div>
+      <p>De tabel rekent met de echte binnenmaten, het proefje steeds met 1,5 meter. De sterktes zijn afgeronde waarden: 250, 700 en 830 megapascal. Het model kent geen ramen, luiken of lasnaden, en juist die zijn het zwakke punt. Ontwerpers houden daarom een ruime marge aan. Metaalmoeheid telt ook niet mee. Dat is wat een boot die vaak op en neer gaat, na jaren kan breken.</p>
+    </div></details>
+  </section>
+
+  <section id="kaart-deel" data-diep="0">
+    <h2>Weer boven: wat nog niemand heeft gezien</h2>
+    <p>Radiogolven komen niet door water, dus een satelliet kan de bodem niet zien. Hij meet alleen hoe het zeeoppervlak een beetje opbolt boven een onderzeese berg. Voor details moet er een schip overheen met geluid. Dit verzonnen stuk zeebodem is 60 bij 36 kilometer. Er is één hete bron. Vind hem.</p>
+    <div class="twee vol"><figure class="plaat"><div class="kaartvak"><canvas id="kaart" tabindex="0" role="application" aria-label="Kaart van de zeebodem. Verplaats het vizier met de pijltjes en druk op Enter om te peilen."></canvas><div id="ka-vizier"></div></div><figcaption>Blauw is diep, geel en rood is hoog. Klik op de kaart.</figcaption></figure>
+      <div class="stapel"><div class="keuzerij" id="ka-keus"></div><p class="uitkomst" id="ka-tekst" aria-live="polite">Dit is wat satellieten zien. Ergens ligt een hete bron.</p><dl class="meters drie"><div><dt>In kaart</dt><dd id="ka-deel"></dd></div><div><dt>Uren</dt><dd id="ka-uur"></dd></div><div><dt>Duiken</dt><dd id="ka-cam"></dd></div></dl><div><button type="button" id="ka-op">Begin opnieuw</button></div></div></div>
+    <p>In 2026 was 28,7 procent van de zeebodem met zulke metingen in kaart gebracht. Met eigen ogen of een camera is het veel minder. Alle duiken sinds 1958 samen, zo'n 44 duizend, hebben minder dan 0,001 procent van de diepe zeebodem laten zien. Dat is ongeveer een tiende van België. Vrijwel alles wat je hier las, komt uit dat ene stukje.</p>
+    <h3 class="na">Wat nog openstaat</h3>
+    <ul class="open vol">
+      <li><b>Hoeveel vis er leeft in de schemerzone.</b> Schattingen lopen uiteen van ongeveer één tot twintig miljard ton. Veel vissen ontwijken netten en verstoren de sonar.</li>
+      <li><b>Hoe diep een vis echt kan.</b> Eén waarneming op een andere plek kan de grens weer verschuiven.</li>
+      <li><b>Hoe leven zonder zon begon.</b> De bronnen zijn een kandidaat, geen antwoord.</li>
+      <li><b>Of de vlakte zich herstelt van mijnbouw.</b> De langste proef duurt nu ruim veertig jaar. De knollen hebben er miljoenen nodig.</li>
+    </ul>
+    <details class="diep"><summary>Verder lezen in de vakliteratuur</summary><div class="diep-in"><ul>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3970477">Marine fish may be biochemically constrained from inhabiting the deepest ocean depths</a> (Yancey en anderen, 2014). De voorspelling van de visgrens, kort en goed te volgen.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5379559/">Quantification of bioluminescence from the surface to the deep sea</a> (Martini en Haddock, 2017). Waar de 76 procent vandaan komt, en hoe je zoiets telt.</li>
+      <li><a href="https://repository.library.noaa.gov/view/noaa/60147">Ultra-black camouflage in deep-sea fishes</a> (Davis en anderen, 2020). Met de elektronenmicroscoop in de huid.</li>
+      <li><a href="https://ideas.repec.org/a/nat/nature/v645y2025i8081d10.1038_s41586-025-09317-z.html">Flourishing chemosynthetic life at the greatest depths of hadal trenches</a> (Peng en anderen, 2025). De kokerwormen op 9.533 meter.</li>
+      <li><a href="https://nora.nerc.ac.uk/id/eprint/539171/">Long-term impact and biological recovery in a deep-sea mining track</a> (Jones en anderen, 2025). Wat er na 44 jaar terug was.</li>
+      <li><a href="https://par.nsf.gov/biblio/10519494-homeocurvature-adaptation-phospholipids-pressure-deep-sea-invertebrates">Homeocurvature adaptation of phospholipids to pressure</a> (Winnikoff en anderen, 2024). Waarom een ribkwal boven water uiteenvalt.</li>
+    </ul></div></details>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. De bouw van dieren, de geschiedenis en de leerboekkennis komen deels uit algemene kennis en zijn niet per stuk opgezocht.</p>
+    <ul>
+      <li><b>Diepte, druk en records:</b> <a href="https://en.wikipedia.org/wiki/Challenger_Deep">Challenger Deep</a> (10.935 meter, plus of min 6, naar Greenaway en anderen, 2021), <a href="https://en.wikipedia.org/wiki/Herbert_Nitsch">Herbert Nitsch</a>, <a href="https://www.csiro.au/en/news/all/articles/2023/april/deepest-diving-animals">diepst duikende dieren</a> (CSIRO), <a href="https://uwa.edu.au/news/article/2023/april/scientists-break-new-record-after-finding-worlds-deepest-fish">de diepste vis</a> (University of Western Australia).</li>
+      <li><b>Temperatuur:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6081482/">metingen in de Challenger Deep</a>. De bovenste laag en de waarde op de bodem zijn afgeronde gangbare waarden.</li>
+      <li><b>Licht:</b> <a href="https://www.oceanexplorer.noaa.gov/explorations/04deepscope/background/deeplight/deeplight.html">licht in de diepzee</a> (NOAA). De verzwakking per kleur is die van het helderste watertype van Jerlov.</li>
+      <li><b>Trek en zeesneeuw:</b> <a href="https://twilightzone.whoi.edu/greatest-migration-on-earth-happens-under-darkness-every-day">de grootste trek op aarde</a> (Woods Hole), <a href="https://en.wikipedia.org/wiki/Deep_scattering_layer">de tweede zeebodem</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7101343">de kromme van Martin</a>.</li>
+      <li><b>Hete bronnen:</b> <a href="https://www.whoi.edu/oceanus/feature/the-discovery-of-hydrothermal-vents">de ontdekking in 1977</a> (Woods Hole), <a href="https://en.wikipedia.org/wiki/Hydrothermal_vent">temperaturen en kritiek punt</a>, <a href="https://en.wikipedia.org/wiki/Riftia">de kokerworm</a>.</li>
+      <li><b>Walvissen:</b> <a href="https://en.wikipedia.org/wiki/Whale_fall">fasen en hoeveelheden</a>, <a href="https://www.mbari.org/whale-carcass-yields-bone-devouring-worms/">de botworm</a> (MBARI).</li>
+      <li><b>Knollen en mijnbouw:</b> <a href="https://www.geomar.de/fileadmin/content/entdecken/rohstoffe_ozean/manganknollen/factsheet_manganknollen_en.pdf">mangaanknollen</a> (GEOMAR), <a href="https://www.nhm.ac.uk/press-office/press-releases/new-study-reveals-long-term-impacts-of-deep-sea-mining-and-first3.html">de sporen van 1979</a> (Natural History Museum), <a href="https://enb.iisd.org/international-seabed-authority-isa-council-31-2-summary">de vergadering van juli 2026</a> (IISD), <a href="https://oceaneconomy.news/2026/12/22/a-regulatory-path-to-deep-seabed-mining/">het Amerikaanse besluit</a> (Ocean Economy, 22 december 2026), <a href="https://en.cryptonomist.ch/2026/12/26/deep-sea-mining-permits/">de oppervlakte en de volgende stap</a> (Cryptonomist, 26 december 2026), <a href="https://en.wikipedia.org/wiki/Dark_oxygen_production">donkere zuurstof</a>.</li>
+      <li><b>Duikbollen:</b> <a href="https://en.wikipedia.org/wiki/Bathysphere">bathysfeer</a>, <a href="https://en.wikipedia.org/wiki/Bathyscaphe_Trieste">Trieste</a>, <a href="https://en.wikipedia.org/wiki/Full_ocean_depth">Limiting Factor</a>.</li>
+      <li><b>Kaart en verkenning:</b> <a href="https://blog.geogarage.com/2026/06/global-seabed-mapping-reaches-new.html">Seabed 2030, stand van 2026</a>, <a href="https://www.eurekalert.org/news-releases/1082535">0,001 procent gezien</a> (Ocean Discovery League, 2025).</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="dieren.js?v=1"></script>
+<script src="duik.js?v=1"></script>
+<script src="boven.js?v=1"></script>
+<script src="bodem.js?v=1"></script>
+<script src="trog.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
