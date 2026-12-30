@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="gedragseconomie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gedragseconomie, vanaf de basis</title>
+<meta name="description" content="Hoe kiezen mensen echt als het om geld, tijd en eerlijkheid gaat? Kies eerst zelf en zie dan wat je keuze laat zien. Over verlies, ankers, uitstellen, eerlijk delen en duwtjes, en over wat bij herhaling overeind bleef. Zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="gedragseconomie.css?v=1">
+</head>
+<body>
+<header class="kop" id="begin">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="kopblad">
+      <div>
+        <h1>Doe je mee?</h1>
+        <p class="lede">We gooien één keer een munt op. Bij kop win je €&nbsp;100. Bij munt verlies je het bedrag dat ernaast staat. Kies zes keer, alsof het je eigen geld is. Lees daarna pas verder.</p>
+      </div>
+      <div class="proef">
+        <svg id="p-munt" role="img" aria-label="Een munt: kop is winst, munt is verlies. Na zes keuzes: hoeveel je hooguit wilde riskeren."></svg>
+        <p id="munt-tekst" class="uitkomst" aria-live="polite"></p>
+        <div class="rij" id="munt-knoppen"><button type="button" class="doe" id="munt-ja">Ik doe mee</button><button type="button" class="doe" id="munt-nee">Ik doe niet mee</button></div>
+        <div class="rij"><button type="button" id="munt-opnieuw" hidden>Kies opnieuw</button></div>
+      </div>
+    </div>
+    <div class="leeswijzer"><label class="vink"><input type="checkbox" id="vink" checked> Laat zien wat andere mensen kozen</label></div>
+    <div class="leeswijzer" style="margin-top:12px"><p>De hoofdlijn leest zonder voorkennis. Formules, meetgegevens en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="rekenaar">
+  <h2>De rekenaar en de mens</h2>
+  <p>Stel dat je dit spel honderd keer mag spelen, met €&nbsp;60 verlies tegen €&nbsp;100 winst. Dan win je ongeveer vijftig keer €&nbsp;100 en verlies je vijftig keer €&nbsp;60. Je houdt zo’n €&nbsp;2.000 over. Wie nuchter rekent, doet dus mee zolang het verlies onder de €&nbsp;100 blijft. Ook als het maar één keer is, want elke kans met een gunstig gemiddelde telt mee.</p>
+  <p>Op deze pagina heet die nuchtere kiezer <b>de rekenaar</b>. Economen noemen hem <i>homo economicus</i>, de economische mens. Hij weet wat hij wil, rekent foutloos, heeft alle geduld en denkt alleen aan zichzelf. Hij bestaat niet. Maar je kunt goed met hem rekenen, en daarom zat hij lange tijd in bijna elk economisch model.</p>
+  <div class="naast breedlinks">
+    <div>
+      <p><b>Gedragseconomie</b> begint bij de vraag waar echte mensen van de rekenaar afwijken, en of dat steeds op dezelfde manier gebeurt. Dat laatste is belangrijk. Losse vergissingen heffen elkaar op. Een afwijking die iedereen dezelfde kant op duwt, verandert de prijs van een huis, de hoogte van je pensioen en het aantal orgaandonoren.</p>
+      <p>Vooral psychologen begonnen ermee. Daniel Kahneman en Amos Tversky deden in de jaren zeventig proeven met korte keuzes zoals die hierboven. De econoom Richard Thaler verzamelde intussen gedrag dat volgens zijn vak niet kon bestaan. Kahneman kreeg in 2002 de Nobelprijs voor economie, Thaler in 2017.</p>
+      <p>Je doet op deze pagina een aantal van die proeven zelf. Daarna komt de vraag wat ervan overbleef toen anderen ze overdeden. Een deel hield goed stand. Een deel werd veel kleiner. En in een paar beroemde artikelen klopten de cijfers niet.</p>
+    </div>
+    <figure class="foto"><img src="foto/thaler.jpg" width="960" height="902" alt="Een man met grijs haar en een bril praat voor een microfoon."><figcaption>Richard Thaler in Londen, juli 2015. Foto: <a href="https://commons.wikimedia.org/wiki/File:Richard_Thaler_Chatham.jpg">Chatham House</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, bijgesneden en verkleind.</figcaption></figure>
+  </div>
+  <details class="diep"><summary>Was de rekenaar ooit bedoeld als beschrijving van mensen?</summary><div class="diep-in">
+    <p>Niet door iedereen. Milton Friedman verdedigde in 1953 dat een model alleen goed hoeft te voorspellen. Een biljarter kent de formules van de botsing niet, maar speelt alsof hij ze kent. Zo zou een markt zich kunnen gedragen <i>alsof</i> iedereen rekent, omdat wie slecht kiest vanzelf verdwijnt.</p>
+    <p>Herbert Simon zag het anders. Hij beschreef in 1955 <b>begrensde rationaliteit</b>: mensen hebben te weinig tijd, kennis en rekenkracht om het beste te vinden. Ze zoeken tot iets goed genoeg is. Simon kreeg in 1978 de Nobelprijs voor economie, 24 jaar voor Kahneman.</p>
+    <p>Ook de kritiek op het vak zelf is oud. Gerd Gigerenzer vindt dat gedragseconomen te snel ‘fout’ roepen. Een vuistregel die in een proef misgaat, werkt in het dagelijks leven vaak juist goed, met weinig moeite. Wie bij een keuze afwijkt van de formule, kan ook iets weten dat de formule niet weet. Houd die mogelijkheid bij elke proef hieronder in gedachten.</p>
+  </div></details>
+</section>
+
+<section id="verlies">
+  <h2>Verliezen telt zwaarder dan winnen</h2>
+  <p>De meeste mensen haken bij het muntje ver voor de €&nbsp;100 af. Een verlies weegt in hun keuze zwaarder dan een even grote winst. Dat heet <b>verliesaversie</b>. Hieronder zie je hoe dat eruitziet als je gevoel een lijn was. Links van het midden loopt de lijn steiler naar beneden dan hij rechts omhooggaat.</p>
+  <figure class="proef">
+    <div class="naast breedrechts">
+      <div>
+        <label for="zwaarte">Verlies telt zo veel zwaarder <output id="zwaarte-uit" for="zwaarte"></output></label>
+        <input type="range" id="zwaarte" min="10" max="40" value="20">
+        <p id="kromme-tekst" class="uitkomst" aria-live="polite"></p>
+        <p class="bij">Heb je het muntje gespeeld, dan staat de schuif op jouw eigen uitkomst.</p>
+      </div>
+      <svg id="p-kromme" role="img" aria-labelledby="kromme-tekst"></svg>
+    </div>
+    <figcaption>De waardefunctie van Tversky en Kahneman. Het midden is het punt waarmee je vergelijkt.</figcaption>
+  </figure>
+  <p>Let ook op de buiging. Van €&nbsp;0 naar €&nbsp;10 is een groot verschil, van €&nbsp;500 naar €&nbsp;510 bijna niets. En let op het midden. Dat is geen vast bedrag, maar het punt waarmee jij vergelijkt: wat je had, wat je verwachtte of wat je buurman kreeg. Een opslag van €&nbsp;50 voelt als verlies als je op €&nbsp;200 had gerekend.</p>
+  <p>Hoeveel zwaarder verlies telt, is nog niet uitgemaakt. Een overzicht van 607 schattingen kwam in 2024 uit op ongeveer twee keer zo zwaar. Een ander overzicht uit hetzelfde jaar keek strenger, vond de meeste gegevens van slechte kwaliteit en kwam uit op 1,3 keer. Bij kleine bedragen is het effect soms helemaal weg. Wat verliesaversie doet als de beurs daalt, lees je op de <a href="https://x4b5.github.io/economie-vanaf-de-basis/">economiesite</a>.</p>
+
+  <h3>Twee keuzes die elkaar in de weg zitten</h3>
+  <p>Hier zijn twee keuzes die je allebei krijgt. Bekijk ze samen en kies.</p>
+  <figure class="proef">
+    <p class="vraag">Eerste keuze</p><div class="kaartjes" id="samen-1"></div>
+    <p class="vraag">Tweede keuze</p><div class="kaartjes" id="samen-2"></div>
+    <p id="samen-tekst" class="uitkomst" aria-live="polite"></p>
+    <div id="samen-uit" hidden><svg id="p-samen" role="img" aria-label="De kansen en uitkomsten van jouw combinatie, met een andere combinatie eronder."></svg><p class="anderen">In 1981 koos 84% bij de eerste vraag voor A en 87% bij de tweede voor D. De combinatie van A en D kozen 73 van de 100 mensen. Slechts 3 van de 100 kozen B en C.</p></div>
+  </figure>
+  <p>Hier gebeuren twee dingen. Bij winst willen mensen zekerheid, en bij verlies nemen ze juist risico om er helemaal onderuit te komen. Dat verklaart waarom iemand een verlieslatend plan nog één kans geeft. Ook bekijken ze elke keuze apart, zelfs als er staat dat ze bij elkaar horen.</p>
+  <p>Dat laatste kun je verhelpen. Toen onderzoekers de keuzes later als vier complete combinaties lieten zien, daalde het aantal mensen dat A en D koos van 66 naar 6%. Niemand hoefde slimmer te worden. De vraag moest anders op papier.</p>
+  <details class="diep"><summary>De prospecttheorie, en waarom kleine kansen groot lijken</summary><div class="diep-in">
+    <p>Kahneman en Tversky vatten hun proeven in 1979 samen in de <b>prospecttheorie</b>. In de versie van 1992 is de waarde van winst of verlies <i>x</i>:</p>
+    <div class="formule"><math display="block"><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>0,88</mn></msup><mspace width="1em"/><mtext>bij winst</mtext></mrow></math></div>
+    <div class="formule"><math display="block"><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>λ</mi><mo>·</mo><msup><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mn>0,88</mn></msup><mspace width="1em"/><mtext>bij verlies</mtext></mrow></math></div>
+    <p>De exponent onder 1 maakt de lijn krom, en <i>λ</i> (lambda) zegt hoeveel zwaarder verlies telt. De schuif hierboven zet <i>λ</i>. Je eigen uitkomst uit het muntje is berekend als €&nbsp;100 gedeeld door het bedrag waar je stopte. Dat is een grove meting: zes keuzes, zonder echt geld.</p>
+    <p>Het tweede deel van de theorie gaat over kansen. Mensen wegen een kans niet zoals hij is. Bijna onmogelijk voelt als een beetje mogelijk, en bijna zeker voelt als onzeker:</p>
+    <div class="formule"><math display="block"><mrow><mi>w</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>p</mi><mi>γ</mi></msup><msup><mrow><mo stretchy="false">(</mo><msup><mi>p</mi><mi>γ</mi></msup><mo>+</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><mi>γ</mi></msup><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>γ</mi></mrow></msup></mfrac></mrow></math></div>
+    <div class="proef">
+      <label for="gamma">Hoe krom: γ <output id="gamma-uit" for="gamma"></output></label><input type="range" id="gamma" min="40" max="100" value="61">
+      <svg id="p-gewicht" role="img" aria-label="Grafiek: het gewicht van een kans tegen de echte kans. Kleine kansen wegen te zwaar, grote te licht."></svg>
+      <p id="gewicht-tekst" class="uitkomst" aria-live="polite"></p>
+      <p class="bij">Paars is het gewicht in de keuze, de gestreepte blauwe lijn is de rekenaar. Tversky en Kahneman schatten γ op 0,61 bij winst.</p>
+    </div>
+    <p>Zo kan dezelfde persoon een lot in de loterij kopen én een verzekering afsluiten. In beide gevallen weegt een kleine kans te zwaar. Hoe je zelf met kansen kunt rekenen, staat bij <a href="../kansen/">kansen en statistiek</a>.</p>
+    <p>In 2020 herhaalden onderzoekers de vragen uit 1979 bij 4.098 mensen in 19 landen. Van de 13 vergelijkingen die de theorie dragen, hielden er 12 stand. De meeste effecten waren wel kleiner dan in 1979. De ene die sneuvelde, ging over het omslaan van voorzichtig naar gokken bij verlies: dat deel is dus minder zeker dan de rest.</p>
+    <p>Matthew Rabin liet in 2000 zien waarom de gewone theorie hier tekortschiet. Wie zijn afkeer van kleine gokken wil verklaren met ‘een extra euro is minder waard als je rijker bent’, moet aannemen dat hij ook elke grote gok weigert, hoe hoog de winst ook is. Dat doet niemand. Er moet dus een knik in de lijn zitten op het punt waar je nu staat.</p>
+  </div></details>
+</section>
+
+<section id="bezit">
+  <h2>Wat van jou is, is meer waard</h2>
+  <figure class="proef">
+    <p id="beker-vraag" class="vraag"></p>
+    <svg id="p-beker" viewBox="0 0 700 170" role="img" aria-label="Een beker en een reep chocola. Het gele vlak laat zien wat van jou is."></svg>
+    <div class="rij" id="beker-knoppen"><button type="button" class="doe" id="beker-hou">Ik houd wat ik heb</button><button type="button" class="doe" id="beker-ruil">Ik ruil</button></div>
+    <div id="beker-uit" hidden>
+      <p id="beker-tekst" class="uitkomst" aria-live="polite"></p>
+      <div class="anderen"><p>Zo veel mensen gingen in 1989 met de beker naar huis:</p><svg id="p-bekerstaaf" style="margin-top:12px" role="img" aria-label="Kreeg de beker: 89 procent. Mocht vrij kiezen: 56 procent. Kreeg de reep: 10 procent."></svg></div>
+    </div>
+  </figure>
+  <p>Jack Knetsch loofde een beker en een reep uit voor een klusje. Mochten mensen vrij kiezen, dan was de beker iets populairder. Kregen ze er eerst een in handen, dan wilde bijna niemand ruilen. Als iedereen gewoon wist wat hij lekkerder of mooier vond, had het niet mogen uitmaken wat het lot gaf.</p>
+  <p>Thaler noemde dit het <b>bezitseffect</b>. Je beker afstaan voelt als verlies, en verlies weegt zwaar. In een andere proef vroegen eigenaren van een beker minstens $&nbsp;7,12. Kopers wilden voor dezelfde beker hooguit $&nbsp;2,87 betalen. Er werden dan ook bijna geen bekers verkocht.</p>
+  <p>Je ziet het bij verkopers die hun huis te hoog inschatten, en bij proefabonnementen. Na een gratis maand voelt opzeggen als iets inleveren.</p>
+  <details class="diep"><summary>Is dat wel verliesaversie?</summary><div class="diep-in">
+    <p>Daar wordt over gestreden. Charles Plott en Kathryn Zeiler herhaalden de ruilproef in 2007 en veranderden kleinigheden. Ze maakten duidelijk dat het lot had beslist, haalden de gekregen spullen weg van tafel en lieten mensen anoniem kiezen. Het verschil verdween. Misschien zagen deelnemers het geschenk als een tip van de onderzoeker, of vonden ze ruilen onbeleefd.</p>
+    <p>John List deed ruilproeven op een beurs voor verzamelplaatjes. Gewone bezoekers hielden vast wat ze hadden gekregen, ervaren handelaren ruilden gewoon. Wie vaak handelt, ziet spullen kennelijk eerder als ruilmiddel dan als bezit.</p>
+    <p>Het verschil tussen vraagprijs en biedprijs is dus vaak gemeten, maar verdwijnt onder sommige omstandigheden. De oorzaak staat niet vast.</p>
+  </div></details>
+  <h3>Het geld is al weg</h3>
+  <p>Je hebt €&nbsp;40 betaald voor een concert. Op de avond zelf ben je moe en regent het. Ga je? Veel mensen gaan ‘omdat er al betaald is’. Maar die €&nbsp;40 ben je in beide gevallen kwijt. De vraag is alleen nog welke avond je liever hebt. Economen noemen dat <b>verzonken kosten</b>.</p>
+  <p>In een proef uit 2001 hadden mensen in gedachten twee kaartjes voor dezelfde avond: een duur voor een toneelstuk, en een goedkoper voor een concert dat ze leuker vonden. Toch koos 62% het toneelstuk. In een herhaling met 821 mensen deed 48% dat. Kleiner dus, maar het effect was er nog.</p>
+</section>
+
+<section id="anker">
+  <h2>Duur is wat ernaast ligt</h2>
+  <figure class="proef">
+    <p class="vraag" id="camera-vraag" aria-live="polite"></p>
+    <div class="kaartjes" id="camera-keus"></div>
+    <div id="camera-uit" hidden><p id="camera-tekst" class="uitkomst" aria-live="polite"></p><div class="anderen"><p>Zo kozen twee groepen in 1992:</p><svg id="p-camera" style="margin-top:12px" role="img" aria-label="Met twee camera’s koos 50 procent de goedkope en 50 procent de duurdere. Met een derde erbij koos 22 procent de goedkoopste, 57 procent de middelste en 21 procent het topmodel."></svg></div><div class="rij" style="margin-top:16px"><button type="button" id="camera-opnieuw">Kies opnieuw</button></div></div>
+  </figure>
+  <p>Itamar Simonson en Amos Tversky lieten de ene groep kiezen uit twee camera’s en de andere uit drie. Met het topmodel erbij werd de middelste opeens de favoriet. Voor de rekenaar kan dat niet. Of een camera €&nbsp;240 waard is, hangt niet af van wat er nog meer op de plank ligt.</p>
+  <p>Mensen weten vaak niet precies wat iets waard is. Dus kijken ze wat ernaast staat, en dan voelt het midden veilig. Een peperdure fles op de wijnkaart hoeft dan niet eens verkocht te worden. Hij laat de fles eronder redelijk lijken.</p>
+  <p>Een verwante truc is een derde keuze die duidelijk slechter is dan een van de andere twee. Die werkte in proeven vooral met getallen op papier, en veel minder als mensen de producten echt konden zien.</p>
+  <h3>Het eerste getal trekt</h3>
+  <p>Ook een los getal kan de maat worden. Dat heet een <b>anker</b>: het eerste bedrag dat je hoort, trekt je eigen schatting naar zich toe. Je kunt het op jezelf proberen bij <a href="../psychologie/#loten">psychologie</a>, waar het bij de vondsten hoort die bij herhaling overeind bleven.</p>
+  <p>Bij de vraag wat mensen ergens voor willen <i>betalen</i> valt het effect tegen. Een overzicht van 53 onderzoeken vond een matig effect, kleiner dan in de eerste proeven. Getallen die zichtbaar door toeval ontstaan, trekken minder hard dan getallen die ergens op lijken te slaan.</p>
+  <h3>Waarom er ‘van €&nbsp;80’ op het kaartje staat</h3>
+  <div class="naast">
+    <figure class="foto"><img src="foto/markt.jpg" width="960" height="640" loading="lazy" alt="Een zwart prijsbordje tussen paarse bloemen. Linksboven staat een stukprijs, eronder: 3 voor 12."><figcaption>Bloemenkraam op de weekmarkt in Winterswijk, 2024. Door de stukprijs linksboven lijkt drie voor twaalf voordelig. Foto: <a href="https://commons.wikimedia.org/wiki/File:Winterswijk_(NL),_Wochenmarkt_--_2024_--_4322.jpg">Dietmar Rabich</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, bijgesneden en verkleind.</figcaption></figure>
+    <div><p>Een doorgestreepte prijs is een anker. Je beoordeelt €&nbsp;50 niet meer op zichzelf, maar als €&nbsp;30 voordeel. Daarom mag een Nederlandse winkel sinds 1 januari 2023 een korting alleen berekenen vanaf de laagste prijs van de afgelopen dertig dagen. De toezichthouder ACM gaf in 2024 vijf webwinkels samen €&nbsp;621.000 boete voor nepkortingen.</p>
+  <p>Het helpt om je eigen getal te hebben voor je dat van een ander hoort. Bedenk voor je een winkel, makelaar of loongesprek ingaat wat iets jou waard is, en schrijf het op.</p></div>
+  </div>
+</section>
+
+<section id="later">
+  <h2>Nu weegt meer dan straks</h2>
+  <figure class="proef">
+    <p class="stapjes" id="later-stap"></p><p class="vraag" id="later-vraag"></p>
+    <div class="kaartjes" id="later-keus"></div>
+    <div id="later-uit" hidden><svg id="p-later" role="img" aria-label="Twee balken: het bedrag dat je wilde voor een maand wachten vanaf vandaag, en vanaf over een jaar."></svg><p id="later-tekst" class="uitkomst" style="margin-top:16px" aria-live="polite"></p><button type="button" id="later-opnieuw">Kies opnieuw</button></div>
+  </figure>
+  <p>Dat je liever nu geld hebt dan later, is niet raar. Ook de rekenaar wil rente. Maar hij wil voor elke maand wachten evenveel, of die maand nu begint of pas over een jaar. Vraag je meer voor de maand die vandaag begint, dan ben je het later niet meer eens met wat je nu van plan bent.</p>
+  <p>Dat ken je van de wekker. Schuif het moment naar je toe en kijk wat er met je plan gebeurt.</p>
+  <figure class="proef">
+    <svg id="p-kruis" role="img" aria-labelledby="kruis-tekst"></svg>
+    <p id="kruis-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="naast"><div><label for="moment">Je beslist <output id="moment-uit" for="moment"></output></label><input type="range" id="moment" min="0" max="24" value="22" style="direction:rtl"></div><div><label for="ongeduld">Ongeduld <output id="ongeduld-uit" for="ongeduld"></output></label><input type="range" id="ongeduld" min="1" max="40" value="25"></div></div>
+    <figcaption>Een rekenmodel met verzonnen waarden. Hoe hoger de lijn, hoe zwaarder die beloning op dat moment telt.</figcaption>
+  </figure>
+  <p>’s Avonds liggen beide beloningen ver weg, en dan wint de grootste. Vlak voor de wekker schiet de kleine omhoog omdat die er bijna is. Je bent dus niet dom of lui. Je bent op twee momenten iemand met een andere volgorde.</p>
+  <h3>Met geld valt het mee, met klussen niet</h3>
+  <p>Een overzicht van 28 artikelen liet iets onverwachts zien. Na correctie voor onderzoeken die nooit verschenen, was er bij keuzes over <b>geld</b> gemiddeld bijna geen voorkeur voor het heden. Een bedrag dat je volgende maand krijgt, kun je immers nu al uitgeven door minder te sparen. Bij <b>inspanning</b> bleef het effect wel over: werk dat vandaag moet, telt zo’n 7 tot 10% zwaarder dan hetzelfde werk later.</p>
+  <h3>Jezelf vastleggen</h3>
+  <p>Als je weet dat je straks anders kiest, kun je nu alvast iets regelen. Een sportafspraak met een vriend, een spaarrekening waar je niet bij kunt, een telefoon in een andere kamer. Thaler en Shlomo Benartzi maakten daar in 1998 een spaarplan van. Werknemers beloofden een deel van hun <i>volgende</i> loonsverhogingen aan hun pensioen. Er ging dus nooit iets van het loon af. Van de mensen die het aanbod kregen, deed 78% mee. Hun inleg steeg in drie verhogingen van 3,5 naar 11,6% van hun loon.</p>
+  <p>Het werd een van de bekendste successen van het vak. Later onderzoek keek langer en breder. Mensen wisselen van baan, nemen geld op of slaan de verhoging over. Over vijf jaar gemeten levert zo’n automatische verhoging maar ongeveer 0,3% van het loon extra op. Het idee werkt, maar veel minder dan in het eerste bedrijf.</p>
+  <details class="diep"><summary>Twee manieren om ongeduld op te schrijven</summary><div class="diep-in">
+    <p>De rekenaar maakt een bedrag per periode met een vaste factor <i>δ</i> kleiner. Wie extra zwaar aan het heden hecht, zet voor alles wat niet nu is nog een factor <i>β</i>:</p>
+    <div class="formule"><math display="block"><mrow><mi>W</mi><mo>=</mo><mi>β</mi><mo>·</mo><msup><mi>δ</mi><mi>t</mi></msup><mo>·</mo><mi>x</mi></mrow></math></div>
+    <p>Bij <i>β</i> = 1 ben je consequent. Uit jouw twee antwoorden volgt <i>β</i> als het bedrag van over een jaar, gedeeld door het bedrag van vandaag: de <i>δ</i> valt weg. In het overzicht van Imai, Rutter en Camerer was <i>β</i> bijna 1 voor geld en 0,90 tot 0,93 voor inspanning.</p>
+    <p>De wekkergrafiek gebruikt een andere vorm, de <b>hyperbool</b>:</p>
+    <div class="formule"><math display="block"><mrow><mi>W</mi><mo>=</mo><mfrac><mi>x</mi><mrow><mn>1</mn><mo>+</mo><mi>k</mi><mo>·</mo><mi>t</mi></mrow></mfrac></mrow></math></div>
+    <p>Die daalt eerst snel en dan langzaam. Daardoor kunnen twee lijnen elkaar kruisen, wat bij een vaste factor nooit gebeurt. <i>k</i> is de schuif voor ongeduld. Met een kleine <i>k</i> verdwijnt het kruispunt en sta je gewoon op.</p>
+    <p>Deze sommen vangen niet alles. Misschien vertrouw je een belofte voor volgende maand niet, of heb je het geld nu nodig. Dan is ongeduld gewoon verstandig. Hetzelfde speelt bij <a href="../psychologie/#herhalen">de kleuter en het snoepje</a>: hoe lang een kind wacht, hangt ook samen met het gezin en de omgeving.</p>
+    <p>Een beroemd onderzoek naar deadlines ontbreekt hier met opzet. Lees <a href="#fraude">verderop</a> waarom.</p>
+  </div></details>
+</section>
+
+<section id="delen">
+  <h2>We betalen om eerlijk te blijven</h2>
+  <p>De rekenaar denkt alleen aan zichzelf. Jij ook? Je hebt tien munten en verdeelt ze met iemand die je niet kent en nooit meer ziet.</p>
+  <figure class="proef">
+    <p class="vraag" id="delen-vraag"></p>
+    <svg id="p-delen" role="img" aria-label="Twee figuren met tien munten ertussen, verdeeld volgens jouw keuze."></svg>
+    <div id="delen-schuif"><label for="bod">De ander krijgt <output id="bod-uit" for="bod"></output></label><input type="range" id="bod" min="0" max="10" value="0"></div>
+    <div class="kaartjes" id="delen-keus" hidden></div>
+    <p id="delen-tekst" class="uitkomst" aria-live="polite">Schuif, en doe je bod.</p>
+    <div class="rij"><button type="button" class="doe" id="delen-doe">Doe dit bod</button><button type="button" id="delen-opnieuw" hidden>Begin opnieuw</button></div>
+    <div id="delen-uit" hidden><div class="anderen"><p>Gemiddeld over honderden proeven:</p><svg id="p-gift" style="margin-top:12px" role="img" aria-label="Gemiddeld bod 40 procent, gemiddelde gift zonder weigering 28 procent, 36 procent gaf dan niets, 17 procent precies de helft."></svg></div></div>
+    <figcaption>De kans op een weigering is een schatting uit een eenvoudig model, gebaseerd op de vuistregel dat ongeveer de helft een bod onder een vijfde afwijst.</figcaption>
+  </figure>
+  <p>Het eerste spel heet het <b>ultimatumspel</b>, het laatste het <b>dictatorspel</b>. Volgens de rekenaar bied je in het eerste spel 1 munt, want iets is altijd beter dan niets. In werkelijkheid bieden mensen gemiddeld 40%, en wordt ongeveer een op de zes biedingen geweigerd. Mensen betalen dus om oneerlijkheid te straffen.</p>
+  <p>Valt de straf weg, dan zakt de gift naar 28%. Ruim een derde geeft dan niets. Een deel van onze eerlijkheid is dus rekening houden met een ander die boos kan worden. Een ander deel is het niet, want de meeste mensen geven ook iets als niemand ze kan tegenhouden.</p>
+  <h3>Eerlijk is niet overal hetzelfde</h3>
+  <p>In de jaren negentig speelden antropologen en economen het ultimatumspel in vijftien kleine samenlevingen.</p>
+  <div class="naast">
+    <figure class="proef"><svg id="p-wereld" role="img" aria-label="Gemiddeld bod per samenleving, van 26 procent bij de Machiguenga tot 58 procent in Lamalera."></svg><figcaption>Gemiddeld bod aan de ander, als deel van het geheel. Zeven voorbeelden.</figcaption></figure>
+    <div>
+      <figure class="foto"><img src="foto/lamalera.jpg" width="960" height="555" loading="lazy" alt="Een man springt met een lange harpoen van een houten boot op een walvis."><figcaption>Een harpoenier uit Lamalera springt op een walvis. Foto: <a href="https://commons.wikimedia.org/wiki/File:Lamafa_(spearer)_jumping_from_peledang_boat_to_a_whale.jpg">Indonesisch ministerie van Onderwijs en Cultuur, redactie Bambang Budi Utomo</a>, publiek domein</figcaption></figure>
+      <p>In het Indonesische Lamalera jaagt men met een dozijn mannen of meer in één boot op walvissen. Zonder vaste regels voor het verdelen lukt dat niet. Daar boden mensen gemiddeld meer dan de helft.</p>
+      <p>De Au en Gnau in Papoea-Nieuw-Guinea wezen ook heel <i>gulle</i> biedingen af. Een grote gift aannemen schept daar een schuld. Hoe dat werkt, staat bij <a href="../antropologie/">antropologie</a>.</p>
+    </div>
+  </div>
+  <p>Nergens gedroegen mensen zich als de rekenaar. Hoe meer mensen gewend waren om te handelen en samen te werken buiten hun eigen familie, hoe hoger ze boden.</p>
+  <h3>De pot die leegloopt</h3>
+  <p>Nu met z’n vieren. Iedereen krijgt elke ronde 20 munten en kiest hoeveel er in een gezamenlijke pot gaan. De pot wordt met 1,6 vermenigvuldigd en eerlijk verdeeld, ook over wie niets inlegde. Leggen jullie allemaal alles in, dan houdt ieder 32 munten over. Maar elke munt die jij inlegt, levert jou zelf maar 0,4 munt op.</p>
+  <figure class="proef">
+    <svg id="p-pot" role="img" aria-label="Staven per ronde met jouw inleg en die van drie anderen."></svg>
+    <p id="pot-tekst" class="uitkomst" aria-live="polite"></p>
+    <label for="inleg">Jij legt in <output id="inleg-uit" for="inleg"></output></label><input type="range" id="inleg" min="0" max="20" value="10">
+    <div class="rij"><button type="button" class="doe" id="pot-leg">Leg in</button><button type="button" class="doe" id="pot-boete" hidden>Speel met boetes</button><button type="button" id="pot-opnieuw" hidden>Begin opnieuw</button></div>
+    <figcaption>De drie anderen zijn een rekenmodel. Ze kijken naar wat de groep doet, zoals mensen in echte proeven.</figcaption>
+  </figure>
+  <p class="anderen">Ernst Fehr en Simon Gächter deden dit in 2000 met vaste groepen van vier, tien rondes lang. Zonder boetes zakte de inleg tot 3,2 van de 20 munten in de laatste ronde. Met boetes liep hij op tot 18,2.</p>
+  <p>De meeste mensen willen best meedoen, zolang de rest het ook doet. Een paar meelifters zijn genoeg om dat te laten wegzakken. Straffen kost de straffer ook geld, en toch doen mensen het. Dat verklaart iets over belasting, visserij en het schoonhouden van een studentenkeuken. Hoe zo’n gezamenlijke voorraad leegraakt en wat ertegen helpt, speel je na in <a href="../gamification/">het vismeer</a>.</p>
+</section>
+
+<section id="duwtjes">
+  <h2>Je bent al geduwd</h2>
+  <p>Bovenaan deze pagina stond een vakje: ‘Laat zien wat andere mensen kozen’. Het was al aangevinkt voor je er kwam.</p>
+  <div class="proef"><p id="vink-uit" class="uitkomst" style="min-height:0" aria-live="polite"></p><p>Zo’n keuze die vooraf voor je is ingevuld, heet een <b>standaard</b>. Je bent helemaal vrij om iets anders te kiezen. Toch maakt het veel uit wat er staat.</p></div>
+  <p>Thaler en de jurist Cass Sunstein gaven dit in 2008 een naam: een <b>nudge</b>, een duwtje. Je verandert hoe een keuze eruitziet, zonder iets te verbieden en zonder de prijs te veranderen. Fruit op ooghoogte in de kantine. Een brief waarin staat dat de meeste mensen al betaald hebben. Wie een formulier ontwerpt, duwt altijd een beetje, want er is geen formulier zonder volgorde.</p>
+  <h3>Eén vraag, drie formulieren</h3>
+  <p>Eric Johnson en Daniel Goldstein vroegen in 2003 aan 161 mensen of ze orgaandonor wilden zijn. Alleen de standaard verschilde. Kies een formulier.</p>
+  <figure class="proef"><div class="rij" id="donor-keus" role="group" aria-label="Kies een formulier"></div><svg id="p-donor" role="img" aria-label="Aandeel donoren per formulier."></svg><p id="donor-tekst" class="uitkomst" aria-live="polite">Welk formulier levert de meeste donoren op?</p></figure>
+  <p>In Nederland geldt sinds juli 2020 het tweede formulier. Wie niets invult, krijgt ‘geen bezwaar’ in het Donorregister. Zo stonden volwassenen er op 1 januari 2026 in:</p>
+  <figure class="proef"><svg id="p-register" role="img" aria-label="Ja 34 procent, geen bezwaar 25 procent, een ander beslist 11 procent, nee 31 procent."></svg><figcaption>Bron: CBS, oktober 2026. Door afronding tellen de percentages op tot 101.</figcaption></figure>
+  <p>Dat lijkt een groot succes. Maar een vinkje in een register is nog geen donor. Bij ‘geen bezwaar’ weigert de familie in 59% van de gevallen alsnog. Het aantal mensen dat zelf ‘nee’ invulde, steeg ook. Het aandeel mogelijke donoren met toestemming bleef daardoor rond de 35%, vóór en na de wet. In 2025 waren er 308 donoren na overlijden, tegen ongeveer 250 per jaar vóór 2020. Onderzoekers schrijven een deel van die stijging toe aan betere techniek in het ziekenhuis.</p>
+  <p>In vijf andere landen die overstapten, was de verandering ook niet in het aantal donoren terug te zien. Een standaard verandert dus vooral wat er op papier staat. Of dat genoeg is, hangt af van wat er daarna nog moet gebeuren.</p>
+  <h3>Hoeveel levert een duwtje op?</h3>
+  <p>Stel: van de 100 mensen doen er 17 iets nuttigs, zoals zich inschrijven of op tijd betalen. Je past de brief slim aan. Hoeveel komen erbij?</p>
+  <figure class="proef">
+    <div class="rij" id="honderd-keus" role="group" aria-label="Jouw schatting"></div>
+    <svg id="p-honderd" role="img" aria-label="Honderd stippen. Zeventien doen al mee; de gekleurde stippen komen erbij."></svg>
+    <p id="honderd-tekst" class="uitkomst" aria-live="polite">Kies een schatting.</p>
+  </figure>
+  <p>Waarom scheelt dat zo veel? Twee Amerikaanse duwteams van en voor de overheid lieten <i>al</i> hun proeven zien, ook de mislukte. In vaktijdschriften verschijnen vooral de geslaagde. Dat verklaart volgens de onderzoekers ongeveer 70% van het verschil. In 2022 herhaalden anderen die rekensom voor een groot overzicht van duwtjes. Na correctie bleef er gemiddeld bijna niets over. Hoe zo’n vertekening ontstaat, zie je bij <a href="../psychologie/#herhalen">psychologie</a>.</p>
+  <p>Toch kan klein genoeg zijn. Een Britse belastingbrief kreeg de zin dat negen van de tien mensen op tijd betalen, en dat de lezer bij een kleine minderheid hoorde. Dat gaf 5 procentpunt meer betalers binnen 23 dagen. De hele proef leverde in die tijd ongeveer £&nbsp;9 miljoen extra op, en een zin in een brief kost niets.</p>
+  <div class="naast">
+    <figure class="foto"><img src="foto/vlieg.jpg" width="960" height="720" loading="lazy" alt="Een wit urinoir met een afbeelding van een vlieg bij de afvoer."><figcaption>Een vlieg om op te mikken. Deze hangt niet op Schiphol. Foto: <a href="https://commons.wikimedia.org/wiki/File:Urinal_Fly.JPG">Gustav Broennimann</a>, <a href="https://creativecommons.org/licenses/by/3.0/ch/deed.en">CC BY 3.0 CH</a>, verkleind.</figcaption></figure>
+    <div>
+      <h3>De vlieg van Schiphol</h3>
+      <p>Dit is het beroemdste duwtje ter wereld. In de urinoirs op Schiphol kwam in de jaren negentig een vlieg. Mannen mikken erop, en er zou 80% minder naast gaan. Het staat in bijna elk boek over nudging.</p>
+      <p>Dat getal is nooit in een onderzoek gemeten, voor zover bekend. Aad Kieboom, die er op Schiphol bij was, noemde het zelf een ervaringscijfer. Dat mannen mikken is best aannemelijk. De 80% is een goed verhaal.</p>
+    </div>
+  </div>
+  <h3>Van duwtje naar tegenwerking</h3>
+  <p>Dezelfde kennis werkt ook tegen je. Aanmelden met één klik en opzeggen per brief. Een grote groene knop voor ‘alles accepteren’ en een grijs lettertje voor ‘weigeren’. Thaler noemt dat <b>sludge</b>, blubber: moeite die iemand er met opzet in legt. De Europese Commissie stelde op 11 november 2026 een wet voor die tien van zulke trucs verbiedt en een duidelijke opzegknop verplicht. Het Europees Parlement en de lidstaten moeten er nog over onderhandelen.</p>
+  <p>Drie vragen helpen om een duwtje te beoordelen. Zou de maker het hardop durven uitleggen? Kun je er makkelijk onderuit? En wie heeft er voordeel van, jij of de maker? Leg ze ook eens naast de trucs bij <a href="../gamification/">gamification</a>, of naast een app die leeft van <a href="../aandacht/#schermen">jouw aandacht</a>.</p>
+  <details class="diep"><summary>Welke duwtjes blijven over, en wat zegt een gemiddelde?</summary><div class="diep-in">
+    <p>Effecten worden vaak uitgedrukt in <i>d</i>: het verschil tussen twee groepen, gedeeld door de spreiding. Als grove maat is 0,2 klein en 0,8 groot. Een overzicht van Stephanie Mertens en anderen vond in 2022 gemiddeld <i>d</i> = 0,43. Maximilian Maier en anderen corrigeerden dezelfde gegevens voor ontbrekende onderzoeken en kwamen uit op 0,04, met een marge van 0,00 tot 0,14.</p>
+    <p>Er zat verschil tussen de soorten. Informatie geven kwam uit op 0,00. De keuze anders inrichten, waar standaarden onder vallen, hield nog het meest over: 0,12, met een ruime marge van 0,00 tot 0,43. Een apart overzicht van 58 onderzoeken naar standaarden vond <i>d</i> = 0,68, maar daarin is niet op dezelfde manier gecorrigeerd. De auteurs zagen ook grote verschillen: bij aankopen werken standaarden beter dan bij milieugedrag.</p>
+    <p>Een gemiddelde over alles heeft weinig betekenis als een zin in een brief en een automatisch pensioen op één hoop liggen. ‘Werken duwtjes?’ is dan de verkeerde vraag. Beter is: welk duwtje, bij wie, waarvoor, en hoe lang?</p>
+    <p>Er is ook een politiek bezwaar. Wie kleine duwtjes geeft, kan het grote werk laten liggen, zoals een belasting, een verbod of beter ingerichte zorg. Een vriendelijke brief lost een te hoge huur niet op.</p>
+  </div></details>
+</section>
+
+<section id="overeind">
+  <h2>Wat bleef overeind?</h2>
+  <p>In 2016 deden onderzoekers 18 economische proeven uit twee toptijdschriften opnieuw. In 11 gevallen, 61%, kwam er weer een duidelijk effect uit. Gemiddeld was het nog twee derde van de eerste uitkomst. Dit is de stand voor de onderwerpen op deze pagina.</p>
+  <div class="tabel"><table>
+    <thead><tr><th>Vondst</th><th>Stand</th><th>Wat er nu over te zeggen is</th></tr></thead>
+    <tbody>
+      <tr><th>Keuzes hangen af van hoe je ze omschrijft</th><td><span class="staat ja">Overeind</span></td><td>In 19 landen teruggevonden, meestal zwakker dan in 1979.</td></tr>
+      <tr><th>Verlies telt zwaarder</th><td><span class="staat deels">Deels</span></td><td>Vaak gevonden. Over de sterkte lopen schattingen uiteen van 1,3 tot 2 keer, en bij kleine bedragen is het onzeker.</td></tr>
+      <tr><th>Bezit maakt waardevoller</th><td><span class="staat deels">Deels</span></td><td>Het verschil in prijs is vaak gemeten. Het hangt sterk af van de proefopzet, en de oorzaak is omstreden.</td></tr>
+      <tr><th>Een getal in de vraag trekt je mee</th><td><span class="staat ja">Overeind</span></td><td>Zwakker bij getallen die zichtbaar toeval zijn, en bij wat je wilt betalen.</td></tr>
+      <tr><th>Voorkeur voor het heden</th><td><span class="staat deels">Deels</span></td><td>Bij inspanning wel, bij geld gemiddeld bijna niet.</td></tr>
+      <tr><th>Mensen straffen oneerlijke verdelingen</th><td><span class="staat ja">Overeind</span></td><td>Bij veel volken gevonden. Wat eerlijk is, verschilt per plek.</td></tr>
+      <tr><th>Een standaard stuurt de keuze</th><td><span class="staat ja">Overeind</span></td><td>Op het formulier zelf. Of er daarna echt iets verandert, is een tweede vraag.</td></tr>
+      <tr><th>Duwtjes in het algemeen</th><td><span class="staat deels">Klein</span></td><td>Gemiddeld 1 à 2 extra mensen per 100, met grote verschillen.</td></tr>
+      <tr><th>Tekenen bovenaan een formulier maakt eerlijker</th><td><span class="staat weg">Ingetrokken</span></td><td>Zes nieuwe proeven vonden niets, en in het oude artikel waren gegevens verzonnen.</td></tr>
+      <tr><th>Vaste deadlines leveren beter werk op</th><td><span class="staat weg">Ingetrokken</span></td><td>Een herhaling vond het in 2026 niet. Ook hier klopten de oude cijfers niet.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="bij">De woorden in de kolom ‘Stand’ zijn ons oordeel over de bronnen onderaan.</p>
+</section>
+
+<section id="fraude">
+  <h2>Verzonnen cijfers over eerlijkheid</h2>
+  <p>Een klant van een autoverzekeraar geeft door hoeveel mijl zijn auto heeft gereden. Hieronder staan twee reeksen van 4.000 auto’s. De ene lijkt op echte tellerstanden. De andere is gemaakt zoals iemand zonder nadenken cijfers verzint. Welke is verzonnen?</p>
+  <figure class="proef">
+    <div class="naast"><div><svg id="p-teller-0" role="img" aria-label="Verdeling van gereden mijlen in reeks 1."></svg><button type="button" id="teller-0" aria-pressed="false">Deze is verzonnen</button></div><div><svg id="p-teller-1" role="img" aria-label="Verdeling van gereden mijlen in reeks 2."></svg><button type="button" id="teller-1" aria-pressed="false">Deze is verzonnen</button></div></div>
+    <p id="teller-tekst" class="uitkomst" aria-live="polite">Kijk naar de vorm van de grafiek.</p>
+    <figcaption>Beide reeksen zijn door ons gemaakt om te oefenen. De verzonnen reeks volgt het patroon dat Data Colada in het artikel uit 2012 beschreef.</figcaption>
+  </figure>
+  <div class="naast breedlinks">
+    <div>
+      <p>Dit was geen bedacht voorbeeld. In 2012 schreven vijf onderzoekers dat mensen eerlijker zijn als ze een formulier <i>bovenaan</i> ondertekenen in plaats van onderaan. Een deel van het bewijs kwam van een Amerikaanse verzekeraar, met 13.488 klanten en hun kilometertellers. Het idee was simpel, gratis en populair bij overheden.</p>
+      <p>In 2021 bekeken drie onderzoekers van het blog Data Colada het gegevensbestand. Ze zagen het vlakke blok met de harde grens bij 50.000 mijl, geen enkel teken van afronden, en de helft van de rijen in een ander lettertype met bijna dezelfde getallen. Hun conclusie: de gegevens waren verzonnen.</p>
+    </div>
+    <figure class="foto"><img src="foto/teller.jpg" width="960" height="640" loading="lazy" alt="Een kilometerteller in een auto die op 140.000 mijl staat."><figcaption>Een kilometerteller. Foto: <a href="https://commons.wikimedia.org/wiki/File:Car_Odometer_140000_Miles.JPG">ParentingPatch</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, bijgesneden en verkleind.</figcaption></figure>
+  </div>
+  <h3>Wat er sindsdien gebeurde</h3>
+  <ul class="tijd">
+    <li><b>2020</b><span>De vijf auteurs melden zelf, samen met twee anderen, dat het effect in zes nieuwe proeven niet terugkomt. Daarbij maken ze de oude gegevens openbaar.</span></li>
+    <li><b>2021</b><span>Data Colada publiceert zijn analyse. Het artikel wordt ingetrokken. Dan Ariely, hoogleraar aan Duke, had het bestand van de verzekeraar ontvangen. Hij zegt dat zijn rol daarmee ophield. De verzekeraar, The Hartford, zegt in 2023 dat hij gegevens over ongeveer 3.700 polissen leverde, en dat die zijn aangepast en aangevuld met verzonnen gegevens.</span></li>
+    <li><b>2023</b><span>Data Colada beschrijft aanwijzingen voor aangepaste gegevens in vier artikelen van Francesca Gino, hoogleraar aan Harvard. Een daarvan is hetzelfde artikel uit 2012, maar een andere proef. Een onderzoek van Harvard concludeert dat zij met opzet, bewust of roekeloos de regels schond. Gino ontkent dat en klaagt Harvard en de bloggers aan. De drie andere artikelen worden ingetrokken.</span></li>
+    <li><b>2024</b><span>Ariely meldt in een door Duke goedgekeurde verklaring dat de universiteit geen bewijs vond dat hij gegevens heeft vervalst. Wel had hij meer moeten doen om foute gegevens uit het artikel te houden. Een rechter wijst Gino’s eisen tegen Data Colada af.</span></li>
+    <li><b>2025</b><span>Harvard neemt Gino haar vaste aanstelling af. Harvard dient ook een tegeneis in.</span></li>
+    <li><b>2026</b><span>Een herhaling van een bekend onderzoek van Ariely en Klaus Wertenbroch over deadlines, uit 2002, vindt het effect niet terug. Data Colada noemt een deel van die gegevens zwaar gemanipuleerd of verzonnen. Het artikel wordt op 2 september ingetrokken. Wertenbroch had daar zelf om gevraagd, en zegt dat hij de gegevens nooit had gezien. Ariely zegt dat de cijfers niet te vertrouwen zijn en dat hij niet weet hoe het is gebeurd. In november wijst een rechter Gino’s laatste eisen tegen Harvard af. Hij oordeelde over haar ontslag, en niet over de vraag of zij gegevens had vervalst. De tegeneis van Harvard loopt nog.</span></li>
+  </ul>
+  <p>Wie de kilometers en de deadlinecijfers heeft verzonnen, staat niet vast. Dat de cijfers in de twee ingetrokken artikelen van Ariely niet deugden, erkent hij zelf ook.</p>
+  <p>Er was eerder een zaak rond gezond eten. Brian Wansink van Cornell schreef over grote borden en soepkommen die zichzelf bijvullen. In 2018 stelde Cornell wetenschappelijk wangedrag vast, en meer dan tien artikelen zijn ingetrokken. Wansink erkende fouten, maar ontkende fraude. Veel tips voor gezonde kantines kwamen uit zijn lab.</p>
+  <h3>Wat je hiervan kunt onthouden</h3>
+  <p>Deze zaken zeggen niet dat het hele vak verzonnen is. Kahneman en Tversky zijn door anderen herhaald, in negentien landen. Ze laten wel zien wat er misging: niemand vroeg om het bestand, het resultaat was mooi, en de afzender was beroemd. De fout kwam pas aan het licht toen de gegevens openbaar werden. Steeds meer tijdschriften vragen daar nu om.</p>
+  <details class="diep"><summary>Hoe je aan cijfers kunt zien dat ze verzonnen zijn</summary><div class="diep-in">
+    <p>De bloggers gebruikten geen geheime bronnen. Ze vroegen zich af wat er in echte gegevens <i>altijd</i> te zien is.</p>
+    <ul>
+      <li><b>Vorm.</b> Hoeveel iemand rijdt, hangt af van veel dingen die elkaar versterken. Dat geeft een scheve bult met een lange staart. Een toevalsgetal tussen 0 en 50.000 geeft een vlak blok.</li>
+      <li><b>Afronding.</b> Mensen die een getal overschrijven, ronden vaak af op honderd of duizend. Een toevalsgenerator doet dat nooit. In het deadline-onderzoek was maar 12% van de zelf geschatte minuten een rond getal, tegen ongeveer 85% in de herhaling.</li>
+      <li><b>Tweelingen.</b> Rijen die bijna gelijk zijn, wijzen op kopiëren met een klein toevalsgetal erbij. In het deadline-onderzoek hadden 18 van de 20 mensen in één groep een dubbelganger, steeds precies tien nummers verder.</li>
+      <li><b>Samenhang.</b> Wie langer aan een taak werkt, vindt meestal meer fouten. Ontbreekt elk verband tussen zulke vragen, dan hebben er waarschijnlijk geen mensen geantwoord.</li>
+      <li><b>Grootte.</b> Een effect dat veel groter is dan alles wat in de buurt komt, is een reden om te gaan kijken.</li>
+    </ul>
+    <p>Geen van deze tekens is op zichzelf genoeg. Een typfout, een samengevoegd bestand of een vreemde meetmethode kan er ook een geven. Daarom vragen onderzoekers eerst de auteurs om uitleg.</p>
+  </div></details>
+</section>
+
+<section id="bonnetje">
+  <h2>Jouw kassabon</h2>
+  <p>Dit heb je op deze pagina gekozen. Het blijft in je eigen browser en gaat nergens heen. Eén keuze zegt weinig over wie je bent. Een andere dag had je misschien anders gekozen, en ook dat is een uitkomst.</p>
+  <div class="bon"><h3>Vanaf de basis</h3><ul id="bon"></ul><p>Dank voor uw keuzes</p></div>
+  <div class="rij"><button type="button" id="wis">Gooi de bon weg</button></div>
+  <h3>Wat heb je eraan?</h3>
+  <p>Weten dat een anker bestaat, maakt je er niet immuun voor. Wat vaker helpt, is de situatie veranderen in plaats van jezelf:</p>
+  <ul>
+    <li>Leg keuzes die bij elkaar horen naast elkaar, zoals alle abonnementen op één blad.</li>
+    <li>Schrijf je eigen bedrag op voor je het bedrag van een ander hoort.</li>
+    <li>Vraag bij iets wat je al hebt: zou ik het vandaag opnieuw kopen?</li>
+    <li>Regel het lastige op een moment dat het nog ver weg is, en maak terugkomen onhandig.</li>
+    <li>Kijk bij elk formulier wat er al is ingevuld, en voor wie dat handig is.</li>
+  </ul>
+  <p>En lees je dat een klein trucje een groot gevolg heeft? Vraag dan hoeveel mensen het per honderd zijn, en of iemand anders het ook heeft gevonden.</p>
+  <details class="diep"><summary>Bronnen en vakliteratuur</summary><div class="diep-in">
+  <ol class="literatuur">
+    <li>D. Kahneman en A. Tversky, Prospect theory (Econometrica, 1979). Herhaald door K. Ruggeri e.a., <a href="https://gwern.net/doc/psychology/cognitive-bias/2020-ruggeri.pdf">Replicating patterns of prospect theory</a> (Nature Human Behaviour, 2020), met 4.098 mensen.</li>
+    <li>A.L. Brown e.a., <a href="https://www.aeaweb.org/doi/10.1257/jel.20221698">Meta-analysis of empirical estimates of loss aversion</a> (Journal of Economic Literature, 2024). De 607 schattingen.</li>
+    <li>L. Walasek, T.L. Mullett en N. Stewart, <a href="https://wrap.warwick.ac.uk/185745">A meta-analysis of loss aversion in risky contexts</a> (Journal of Economic Psychology, 2024). Komt uit op 1,31.</li>
+    <li>M. Rabin en G. Weizsäcker, <a href="https://discovery-pp.ucl.ac.uk/14374/1/14374.pdf">Narrow bracketing and dominated choices</a> (American Economic Review, 2009). De twee keuzes samen, met de proef uit 1981.</li>
+    <li>J.L. Knetsch, <a href="https://cyber.harvard.edu/bridge/LawEconomics/knetch1.txt.htm">The endowment effect and evidence of nonreversible indifference curves</a> (American Economic Review, 1989). De beker en de reep.</li>
+    <li>D. Kahneman, J.L. Knetsch en R.H. Thaler, <a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf">Experimental tests of the endowment effect</a> (Journal of Political Economy, 1990).</li>
+    <li>C.R. Plott en K. Zeiler, <a href="https://typeset.io/pdf/exchange-asymmetries-incorrectly-interpreted-as-evidence-of-2rvsrnbd9t.pdf">Exchange asymmetries incorrectly interpreted as evidence of endowment effect theory</a> (American Economic Review, 2007). De kritiek.</li>
+    <li>Verzonken kosten: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12372683/">herhaling met 821 mensen</a> van een proef van D. Soman (2001).</li>
+    <li>I. Simonson en A. Tversky, <a href="https://cognition.aau.at/bg/BA/Simon%20&amp;%20tversky,%201992.pdf">Choice in context</a> (Journal of Marketing Research, 1992). De camera’s, toen in dollars. Over de grenzen van zulke effecten: <a href="https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/The-Limits-of-Attraction.pdf">The limits of attraction</a> (2014).</li>
+    <li>L. Li, Z. Maniadis en C. Sedikides, <a href="https://eprints.soton.ac.uk/444828">Anchoring in economics</a> (Journal of Behavioral and Experimental Economics, 2021). De 53 onderzoeken naar prijzen.</li>
+    <li>Autoriteit Consument &amp; Markt, <a href="https://www.acm.nl/nl/publicaties/acm-legt-boetes-op-aan-webwinkels-voor-nepkortingen">boetes voor nepkortingen</a> (2024).</li>
+    <li>T. Imai, T.A. Rutter en C.F. Camerer, <a href="https://epub.ub.uni-muenchen.de/69188/1/168.pdf">Meta-analysis of present-bias estimation using convex time budgets</a> (Economic Journal, 2021).</li>
+    <li>R.H. Thaler en S. Benartzi, <a href="https://www-apache.anderson.ucla.edu/faculty_pages/shlomo.benartzi/savemore.htm">Save More Tomorrow</a> (Journal of Political Economy, 2004). Lees daarna J.J. Choi e.a., <a href="https://www.nber.org/brd/20242/nudges-and-retirement-saving">Smaller than we thought?</a> (2024).</li>
+    <li>H. Oosterbeek, R. Sloof en G. van de Kuilen, <a href="https://econpapers.repec.org/RePEc:kap:expeco:v:7:y:2004:i:2:p:171-188">Cultural differences in ultimatum game experiments</a> (Experimental Economics, 2004).</li>
+    <li>C. Engel, <a href="https://www.cambridge.org/core/journals/experimental-economics/article/abs/dictator-games-a-meta-study/8597E66280017C3A83863C12A7F8F687">Dictator games: a meta study</a> (Experimental Economics, 2011).</li>
+    <li>J. Henrich e.a., <a href="https://econwpa.ub.uni-muenchen.de/econ-wp/mic/papers/0305/0305009.pdf">‘Economic man’ in cross-cultural perspective</a> (Behavioral and Brain Sciences, 2005). De vijftien samenlevingen.</li>
+    <li>E. Fehr en S. Gächter, <a href="https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/8/36875/files/2020/06/Fehr-Gachter-2000-AER.pdf">Cooperation and punishment in public goods experiments</a> (American Economic Review, 2000).</li>
+    <li>E.J. Johnson en D. Goldstein, Do defaults save lives? (Science, 2003), <a href="https://journalofethics.ama-assn.org/article/does-how-we-ask-organs-determine-whether-people-decide-donate/2005-09">hier besproken</a>.</li>
+    <li>CBS, <a href="https://www.cbs.nl/nl-nl/nieuws/2026/44/meer-mensen-als-geen-bezwaar-tegen-orgaandonatie-in-donorregister-vooral-jongeren">stand van het Donorregister op 1 januari 2026</a>. Aantal donoren: <a href="https://transplantatiestichting.nl/nieuws/jaarcijfers-2025-meer-mensen-kans-op-transplantatie">Nederlandse Transplantatie Stichting</a>.</li>
+    <li>Vijf jaar donorwet (Transplant International, september 2026), samengevat door <a href="https://www.nationalezorggids.nl/ziekenhuizen/nieuw-orgaandonatiesysteem-zorgt-voor-lichte-stijging-maar-effect-blijft-beperkt/">Nationale Zorggids</a> en <a href="https://tpo.nl/2026/09/17/donorwet-vijf-jaar-weinig-extra-donoren/">TPO</a>. Wij lazen de samenvattingen, niet het artikel zelf.</li>
+    <li>M. Dallacker e.a., <a href="https://www.mpg.de/23726833/organ-donation-opt-out-defaults-do-not-increase-donation-rates">Opt-out defaults do not increase organ donation rates</a> (Public Health, 2024). Vijf landen.</li>
+    <li>S. DellaVigna en E. Linos, <a href="https://www.hks.harvard.edu/publications/rcts-scale-comprehensive-evidence-two-nudge-units">RCTs to scale</a> (Econometrica, 2022). De twee duwteams.</li>
+    <li>M. Maier e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501">No evidence for nudging after adjusting for publication bias</a> (PNAS, 2022).</li>
+    <li>J.M. Jachimowicz e.a., <a href="https://collaborate.princeton.edu/en/publications/when-and-why-defaults-influence-decisions-a-meta-analysis-of-defa/">When and why defaults influence decisions</a> (Behavioural Public Policy, 2019).</li>
+    <li>M. Hallsworth e.a., The behavioralist as tax collector, <a href="https://www.nber.org/digest/aug14/innovative-ways-increase-tax-compliance">samengevat door NBER</a> (2014).</li>
+    <li>De vlieg: <a href="https://www.airtraveler.club/insider/airport-operations/the-houston-airport-baggage-claim-and-schiphol-urinal-fly-stories-are-unverified/">AirTraveler Club</a> over de herkomst van de 80%, en <a href="https://www.npr.org/2009/12/19/121310977/theres-a-fly-in-my-urinal">NPR</a> (2009).</li>
+    <li>Digital Fairness Act: <a href="https://www.legal500.com/intelligence/european-union/corporate-commercial-law/the-digital-fairness-act-what-the-commissions-proposal-means-for-traders">bespreking van het voorstel</a> (2026).</li>
+    <li>C.F. Camerer e.a., <a href="https://authors.library.caltech.edu/64988">Evaluating replicability of laboratory experiments in economics</a> (Science, 2016).</li>
+    <li>A.S. Kristal e.a., <a href="https://www.hks.harvard.edu/publications/signing-beginning-versus-end-does-not-decrease-dishonesty">Signing at the beginning versus at the end does not decrease dishonesty</a> (PNAS, 2020).</li>
+    <li>Data Colada, <a href="https://datacolada.org/98">Evidence of fraud in an influential field experiment about dishonesty</a> (2021) en <a href="https://datacolada.org/138">Artificial deadlines</a> (2026). De reactie van The Hartford en van Ariely: <a href="https://www.npr.org/transcripts/1190568472">NPR</a> (2023).</li>
+    <li><a href="https://danariely.com/wp-content/uploads/2024/04/ArielyEndofIStatment.pdf">Verklaring van Dan Ariely</a> (april 2024) en <a href="https://retractionwatch.com/2026/09/03/procrastination-study-duke-dan-ariely-psychological-science-data-colada-tampering-retraction/">Retraction Watch</a> over de intrekking in 2026, met de reacties van beide auteurs.</li>
+    <li>Francesca Gino: <a href="https://en.wikipedia.org/wiki/Francesca_Gino">overzicht met haar reactie</a> (Wikipedia), <a href="https://www.wgbh.org/news/education-news/2026-11-04/judge-rules-against-former-harvard-business-professor-francesca-gino-in-tenure-case">GBH</a> en <a href="https://casrai.org/news/francesca-gino-claims-against-harvard-dismissed">CASRAI</a> over de uitspraak van november 2026.</li>
+    <li>Brian Wansink: <a href="https://en.wikipedia.org/wiki/Brian_Wansink">overzicht met zijn reactie</a> (Wikipedia).</li>
+  </ol>
+  <p>Uit algemene kennis en niet per stuk nagezocht: Friedman, Simon en Gigerenzer, de losse percentages bij de twee keuzes uit 1981 (84, 87 en 3), de schattingen uit 1992 (0,88 en 0,61), de stelling van Rabin, de ruilproeven van List, de wijzigingen die Plott en Zeiler aanbrachten, het boek Nudge en het woord sludge, en de vuistregel dat ongeveer de helft een bod onder een vijfde weigert.</p>
+  </div></details>
+</section>
+<footer><p>Geschreven op 30 december 2026. De tekeningen zijn schematisch en de rekenmodellen zijn vereenvoudigingen. Dit is uitleg, geen financieel advies.</p></footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="munt.js?v=1"></script>
+<script src="samen.js?v=1"></script>
+<script src="anker.js?v=1"></script>
+<script src="later.js?v=1"></script>
+<script src="delen.js?v=1"></script>
+<script src="duw.js?v=1"></script>
+<script src="teller.js?v=1"></script>
+<script src="bon.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
