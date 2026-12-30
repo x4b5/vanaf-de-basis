@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="bewustzijn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bewustzijn, vanaf de basis</title>
+<meta name="description" content="Wat is bewustzijn, hoe meet je het, en wat weet nog niemand? Met proeven op jezelf: stippen die verdwijnen, een cijfer op de grens van zien en een stip die niet meer van jou voelt. Zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="bewustzijn.css?v=1">
+</head>
+<body>
+<header class="kop" id="begin">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="kopblad">
+      <div>
+        <h1>Wat jij meemaakt, en wat er is</h1>
+        <p class="lede">Hiernaast staan drie gele stippen. Ze blijven de hele tijd staan, op dezelfde plek en even fel. Toch raak je ze kwijt. Je ogen vangen ze op, je brein krijgt ze binnen, en jij merkt er niets van. Dat verschil is waar bewustzijn over gaat.</p>
+      </div>
+      <div class="proef">
+        <canvas id="stippen" role="img" aria-label="Een draaiend veld van blauwe kruisjes met drie stilstaande gele stippen en een witte stip in het midden."></canvas>
+        <p id="stip-tekst" class="uitkomst" aria-live="polite">Kijk 40 seconden alleen naar de witte stip. Houd de onderste knop ingedrukt zolang er een gele stip weg is.</p>
+        <div class="rij"><button type="button" class="doe" id="stip-start">Zet het veld in beweging</button></div>
+        <button type="button" id="weg" aria-pressed="false" disabled>Houd ingedrukt: er is er een weg</button>
+      </div>
+    </div>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De theorie, de rekenmodellen en de vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="woord">
+  <h2>Eén woord voor drie dingen</h2>
+  <p>Een thermostaat reageert op kou, maar heeft het niet koud. Jij wel. <b>Bewustzijn</b> is het woord voor dat verschil: er is iemand voor wie het ergens op lijkt. Het woord wordt alleen voor drie dingen door elkaar gebruikt, en dat geeft veel verwarring.</p>
+  <ul>
+    <li><b>Of je er bent.</b> Je bent wakker, je slaapt of je ligt onder narcose. Dat is de toestand.</li>
+    <li><b>Wat je meemaakt.</b> Van alles wat je brein nu verwerkt, merk je een klein deel. Dat is de inhoud. De gele stippen vielen daar even buiten.</li>
+    <li><b>Dat jij het bent.</b> Het gevoel dat dit jouw hand is en dat jij hem beweegt. Dat is het zelf.</li>
+  </ul>
+  <p>Deze pagina loopt ze alle drie langs. Omdat er over dit onderwerp veel stelligs wordt beweerd, staat er steeds bij hoe zeker iets is:</p>
+  <div class="uitleg-soort">
+    <p><span class="soort gemeten">gemeten</span> gevonden in proeven die anderen hebben herhaald of kunnen herhalen</p>
+    <p><span class="soort omstreden">omstreden</span> er zijn gegevens, maar onderzoekers lezen ze verschillend</p>
+    <p><span class="soort open">open</span> niemand weet het</p>
+  </div>
+</section>
+
+<section id="gat">
+  <h2>Er zit een gat in je beeld</h2>
+  <p>In elk oog is een plek waar de oogzenuw naar buiten gaat. Daar zitten geen cellen die licht opvangen. Je hebt dus in elk oog een blinde vlek, elf keer zo breed als de volle maan. Zoek hem op.</p>
+  <figure class="proef">
+    <svg id="p-vlek" role="img" aria-label="Links een rode stip, rechts een kruis."></svg>
+    <p>Houd je <b>rechteroog dicht</b> en kijk met je linkeroog naar het <b>kruis</b>. Beweeg langzaam met je hoofd naar het scherm toe en er weer vanaf. Ergens onderweg is de rode stip weg.</p>
+    <div class="rij"><button type="button" id="vlek-streep" aria-pressed="false">Teken er een streep doorheen</button></div>
+    <p id="vlek-tekst" class="uitkomst" aria-live="polite">De stip verdwijnt ongeveer als je oog vier keer zo ver van het scherm is als de stip van het kruis.</p>
+  </figure>
+  <p>Je zag geen zwart gat. Je zag gewoon de achtergrond doorlopen, en met de streep erbij een hele streep. <span class="soort gemeten">gemeten</span> Over een stuk van de wereld krijg je geen enkel bericht, en niets waarschuwt je. Wat je ervaart is dus geen doorgegeven beeld. Het is iets wat je brein maakt, zo aannemelijk mogelijk.</p>
+  <p>Bij de gele stippen ging het verder. Daar wás wel bericht. De stippen vielen gewoon op je netvlies, maar haalden het niet tot jouw ervaring. Yoram Bonneh en zijn collega’s beschreven dit in 2001. Waarom je brein de stippen laat vallen, is <span class="soort omstreden">omstreden</span>. Misschien wint het bewegende veld de strijd om aandacht, misschien houdt het brein iets wat niet meebeweegt voor een vlekje in je eigen oog.</p>
+</section>
+
+<section id="kubus">
+  <h2>Eén tekening, twee ervaringen</h2>
+  <p>Voor een onderzoeker is dit goud: iets op het scherm blijft gelijk, en alleen de ervaring verandert. Alles wat dan in het brein meeverandert, heeft misschien met bewustzijn te maken. Deze kubus uit 1832 kan het ook. Het vlak linksonder kan voor liggen of achter.</p>
+  <figure class="proef">
+    <div class="naast">
+      <div><svg id="p-kubus" role="img" aria-label="Een kubus van twaalf lijnen, zonder aanwijzing welke kant voor ligt."></svg></div>
+      <div>
+        <div class="rij" id="kubus-hulp" role="group" aria-label="Hulp om de kubus te zien"></div>
+        <p id="kubus-tekst" class="uitkomst" aria-live="polite">Zoek eerst beide kubussen op met de hulpkleur. Zet de hulp dan uit en meet een minuut lang hoe vaak hij omspringt.</p>
+        <div class="rij"><button type="button" class="doe" id="kubus-start">Meet een minuut</button><button type="button" id="kubus-om" disabled>Hij springt om</button></div>
+        <svg id="p-tijden" role="img" aria-label="Een balk van zestig seconden met de perioden van jouw twee kubussen."></svg>
+      </div>
+    </div>
+  </figure>
+  <p>Je ziet nooit een mengsel van de twee. Je ziet de ene kubus of de andere, en het omspringen overkomt je. Je kunt het een beetje sturen, maar niet tegenhouden.</p>
+  <h3>Welke cellen volgen jou, en welke het scherm?</h3>
+  <p>Nikos Logothetis en zijn groep deden iets soortgelijks met apen. Elk oog kreeg een ander plaatje. Dan zie je niet beide door elkaar, maar om en om. De apen hadden geleerd met een hendel aan te geven welk plaatje ze zagen. Intussen luisterden de onderzoekers mee met losse hersencellen. Welk deel van de cellen verandert mee met wat de aap ziet?</p>
+  <figure class="proef"><svg id="p-cellen" role="img" aria-label="Aandeel cellen dat de ervaring volgt: V1 18 procent, MT 20, V4 25, IT en STS 90 procent."></svg><figcaption>Deel van de cellen dat meeverandert met wat de aap zegt te zien. De halte V1 staat vooraan in de verwerking, IT en STS achteraan. Naar Sheinberg en Logothetis (1997).</figcaption></figure>
+  <p>Vooraan volgen de meeste cellen gewoon het scherm. Verderop volgen bijna alle cellen de ervaring. <span class="soort gemeten">gemeten</span> Dat was een van de eerste keren dat iemand de weg van beeld naar ervaring in cellen kon volgen.</p>
+  <details class="diep"><summary>Het zoeken naar het spoor van bewustzijn, en de valkuil erin</summary><div class="diep-in">
+    <p>Dit onderzoek zoekt naar het <b>neurale correlaat van bewustzijn</b>: de kleinste hoeveelheid hersenactiviteit die samen genoeg is voor één bepaalde ervaring. Francis Crick en Christof Koch maakten er in 1990 een onderzoeksprogramma van. De opzet is steeds dezelfde: houd de prikkel gelijk, laat de ervaring wisselen en trek de twee metingen van elkaar af.</p>
+    <p>Die aftreksom bevat meer dan je wilt. Wie iets ziet, trekt er ook zijn aandacht naartoe, onthoudt het en meldt het. De activiteit die daarbij hoort, blijft allemaal in het verschil zitten. Daarom zijn er proeven <b>zonder verslag</b>: de deelnemer hoeft niets te melden, en de onderzoeker leest uit oogbewegingen af wat iemand ziet. Een flink deel van de activiteit voor in de hersenen valt dan weg. Of alles daar wegvalt, is <span class="soort omstreden">omstreden</span>. Het is een van de hoofdvragen in de strijd tussen de theorieën verderop.</p>
+    <p>De perioden van een kubus zijn onregelmatig, maar niet willekeurig. De meeste duren enkele seconden en een paar duren veel langer. Jan Brascamp en collega’s vergeleken 192 van zulke verdelingen. Het best past een gammaverdeling op de <i>snelheid</i> van het omspringen, dus op één gedeeld door de duur. Modellen maken dat na met twee groepen cellen die elkaar onderdrukken, vermoeid raken en een beetje ruis hebben.</p>
+  </div></details>
+</section>
+
+<section id="grens">
+  <h2>Op de grens van zien</h2>
+  <p>Je kunt een cijfer zo kort tonen dat het wel binnenkomt, maar net niet doordringt. Daar is een truc voor: zet er meteen letters omheen. Dat heet een masker. Hoe sneller het masker komt, hoe minder je van het cijfer merkt. In deze proef varieert die tijd van 17 tot 100 duizendste seconden.</p>
+  <figure class="proef">
+    <div class="naast">
+      <div>
+        <div id="grens-scherm" role="img" aria-label="Vlak waarin steeds kort een cijfer en letters verschijnen."></div>
+        <p id="grens-tekst" class="uitkomst" aria-live="polite">Je krijgt 33 korte rondes, samen ongeveer twee minuten. Het cijfer staat boven of onder het midden. Soms staat er niets.</p>
+        <div class="rij"><button type="button" class="doe" id="grens-start">Begin</button></div>
+        <div class="grens-keus"><p>Ik heb het gezien, en het was</p><button type="button" data-gezien="1" data-groot="0" disabled>kleiner dan 5</button><button type="button" data-gezien="1" data-groot="1" disabled>groter dan 5</button><p>Ik zag niets, maar ik gok</p><button type="button" data-gezien="0" data-groot="0" disabled>kleiner dan 5</button><button type="button" data-gezien="0" data-groot="1" disabled>groter dan 5</button></div>
+      </div>
+      <div><svg id="p-grens" role="img" aria-label="Grafiek met hoe vaak je het cijfer zag en hoe vaak je het goed had, bij zes tijden tot het masker."></svg><p class="bij">Volle lijn: hoe vaak jij zei dat je het cijfer zag. Gestreepte lijn: hoe vaak je antwoord klopte. Met blind gokken zit die rond de 50 procent.</p></div>
+    </div>
+  </figure>
+  <p>Het laboratorium vond twee dingen. Het eerste is dat zien niet geleidelijk opkomt. Tussen 33 en 66 milliseconden springt het van bijna nooit naar bijna altijd. Bij de twaalf proefpersonen van Antoine Del Cul en Stanislas Dehaene lag de grens gemiddeld op 44 milliseconden. <span class="soort gemeten">gemeten</span></p>
+  <p>Het tweede is vreemder. Rond die grens zeiden mensen vaak dat ze niets zagen, en gokten ze toch vaker goed dan toeval. Er kwam dus iets binnen waar ze niets van merkten, en waar hun hand wel iets mee kon.</p>
+  <h3>Een blinde man die geen stoel raakt</h3>
+  <p>Bij de patiënt die in de vakliteratuur TN heet, was dat geen kwestie van milliseconden. Twee beroertes hadden aan beide kanten het eerste zichtgebied van zijn hersenen vernield. Hij was blind en liep met een stok. In 2008 vroegen Beatrice de Gelder en haar collega’s hem om zonder stok een lange gang door te lopen. Ze vertelden niet dat er dozen en stoelen stonden. TN liep er zonder botsing omheen, en had geen idee dat hij iets had ontweken.</p>
+  <p>Dit heet <b>blindzien</b>. Via andere wegen dan het eerste zichtgebied bereikt het licht nog wel de delen die je lichaam sturen. <span class="soort gemeten">gemeten</span> Zien om iets te doen en zien als ervaring zijn dus te scheiden.</p>
+  <details class="diep"><summary>Waarom het een sprong is: cellen die elkaar aan de praat houden</summary><div class="diep-in">
+    <p>Dehaene noemt de sprong <b>ontsteking</b>. Het idee: een zwakke prikkel dooft uit, een sterkere zet groepen cellen aan die elkaar blijven aanjagen, ook als de prikkel allang weg is. In één vergelijking, voor één groep cellen met activiteit <i>x</i>:</p>
+    <div class="formule"><math display="block"><mrow><mi>τ</mi><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>x</mi><mo>+</mo><mi>S</mi><mo stretchy="false">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></math></div>
+    <p>De activiteit zakt vanzelf weg (−<i>x</i>) en wordt aangejaagd door de prikkel <i>I</i> en door zichzelf (<i>w</i> keer <i>x</i>). <i>S</i> is een S-vormige kromme: weinig invoer doet bijna niets, veel invoer geeft bijna het maximum. τ is hier 40 milliseconden.</p>
+    <figure class="proef">
+      <svg id="p-ont" role="img" aria-labelledby="ont-tekst"></svg>
+      <div class="naast"><div><label for="ont-duur">Tijd tot het masker <output id="o-ont-duur" for="ont-duur"></output></label><input type="range" id="ont-duur" min="5" max="150" value="40"></div><div><label for="ont-terug"><span>Terugkoppeling <i>w</i></span> <output id="o-ont-terug" for="ont-terug"></output></label><input type="range" id="ont-terug" min="0" max="80" value="52"></div></div>
+      <p id="ont-tekst" class="uitkomst" aria-live="polite"></p>
+    </figure>
+    <p>Zet de terugkoppeling op nul en de sprong is weg. De waarden zijn zo gekozen dat de grens uitkomt rond de 44 milliseconden van Del Cul. Het model laat dus zien dat terugkoppeling een sprong <i>kan</i> geven, niet dat het in je hoofd zo gaat. Het volledige model van Dehaene en Changeux (2005) heeft vele lagen en is gebaseerd op losse, vurende cellen.</p>
+    <p>In de hersenmeting van Del Cul was één golf die dezelfde sprong maakte: de P3, vanaf ongeveer 270 milliseconden na het cijfer. Dat steunde de omroeptheorie verderop. Latere proeven zonder verslag vonden die golf vaak niet terug bij beelden die mensen wel zagen. Misschien hoort hij bij het melden, en niet bij het zien. <span class="soort omstreden">omstreden</span></p>
+    <p>Ook aan ‘niet gezien’ zit een haak. Wie zegt niets te zien, kan bedoelen: ik zag iets, maar te vaag om te durven zeggen. Dan lijkt een zwakke ervaring op geen ervaring. Een deel van de onderzoekers denkt daarom dat blindzien soms heel vaag zien is.</p>
+  </div></details>
+</section>
+
+<section id="kamer">
+  <h2>Je ziet minder dan je denkt</h2>
+  <p>Misschien denk je: goed, een flits kan ik missen, maar wat er gewoon voor mijn neus staat zie ik. In deze kamer verandert steeds één ding, groot genoeg om te zien. Je krijgt zes rondes. In de helft daarvan zit een leeg beeld van een zevende seconde tussen de twee plaatjes.</p>
+  <figure class="proef">
+    <svg id="p-kamer" viewBox="0 0 760 440" role="img" aria-label="Een woonkamer met raam, schilderij, boekenplank, bank, lamp, tafel en kat. Eén onderdeel verandert."></svg>
+    <p id="kamer-tekst" class="uitkomst" aria-live="polite">Tik op wat er verandert zodra je het ziet.</p>
+    <div class="rij"><button type="button" class="doe" id="kamer-start">Begin</button><button type="button" id="kamer-geef" disabled>Ik geef het op</button></div>
+  </figure>
+  <p>Ronald Rensink en collega’s lieten in 1997 foto’s zo wisselen. Zonder leeg beeld vonden mensen de verandering binnen een seconde, want beweging trekt vanzelf je blik. Met een leeg beeld ertussen duurde het bij onopvallende dingen gemiddeld bijna elf seconden. <span class="soort gemeten">gemeten</span> Je keek er vaak recht naar, en zag het niet, omdat je er geen aandacht voor had.</p>
+  <p>Hoe je dit moet lezen, is <span class="soort omstreden">omstreden</span>. De ene groep zegt: je ervaart alleen waar je aandacht is, en de rijke wereld daaromheen is een belofte die je brein doet. De andere groep zegt: je ervaart het hele beeld wel, maar je onthoudt het niet lang genoeg om de twee te vergelijken. Beide passen bij wat je net deed.</p>
+</section>
+
+<section id="uit">
+  <h2>Als het licht uitgaat</h2>
+  <p>Tot nu toe was jij er steeds bij. Elke nacht ben je er een paar uur niet, of toch wel, in een droom. Wie wakker is en wie iets beleeft, zijn niet altijd dezelfde mensen. Tik op een stip.</p>
+  <figure class="proef">
+    <div class="naast breedlinks"><svg id="p-staten" role="group" aria-label="Kaart van tien toestanden: naar rechts hoe wakker iemand lijkt, naar boven hoeveel iemand beleeft."></svg><div><h3 id="staten-naam"></h3><p id="staten-tekst" aria-live="polite"></p></div></div>
+    <figcaption>De plekken zijn bij benadering. Ze komen niet uit een meting. Hol en gestreept: weinig of geen beleving, voor zover bekend.</figcaption>
+  </figure>
+  <p>Van buiten zie je alleen de horizontale as: ogen open, een reactie, een kneepje. De verticale as moet je afleiden. Meestal gaat dat goed, omdat mensen het kunnen vertellen. Bij de andere mensen is het een probleem, en soms een heel groot probleem.</p>
+  <div class="naast">
+    <figure class="foto"><img src="foto/ether.jpg" width="960" height="771" loading="lazy" alt="Oude foto: mannen in donkere jassen staan rond een patiënt op een operatietafel."><figcaption>De eerste openbare operatie met ether, in Boston op 16 oktober 1846. Dit is een nagespeelde scène van kort daarna. Foto: <a href="https://commons.wikimedia.org/wiki/File:Southworth_%26_Hawes_-_First_etherized_operation_(re-enactment).jpg">Southworth &amp; Hawes</a>, publiek domein, verkleind.</figcaption></figure>
+    <div>
+      <h3>Is iemand onder narcose echt weg?</h3>
+      <p>Bijna altijd. In een Brits onderzoek meldde ongeveer 1 op de 19.600 mensen achteraf uit zichzelf dat ze iets van de operatie hadden meegekregen. Vraag je er gericht naar, dan is het ongeveer 1 op de 800.</p>
+      <p>Maar vergeten is iets anders dan niet meemaken. In een ander onderzoek hield een band om de arm de spierverslapper uit één hand. Vlak na het inbrengen van de beademingsbuis vroegen artsen: knijp in mijn hand. Van de 260 mensen deden 12 dat. Niemand van de ondervraagde patiënten wist er later iets van. <span class="soort gemeten">gemeten</span></p>
+      <p>Moet je zelf geopereerd worden, dan is dit iets om met de anesthesioloog te bespreken. De kans dat je iets naars onthoudt, is heel klein.</p>
+    </div>
+  </div>
+  <h3>Geef het brein een tik en luister naar de echo</h3>
+  <p>Marcello Massimini en zijn groep in Milaan zochten een meter die niets van de patiënt vraagt. Ze geven met een magneet door de schedel heen een tik op de hersenen en meten overal de echo. Hieronder staat een klein netwerk van zestig gebieden, van bovenaf gezien. Jij regelt twee dingen: hoe goed de gebieden met elkaar praten, en hoe verschillend ze zijn.</p>
+  <figure class="proef">
+    <div class="rij" id="echo-keus" role="group" aria-label="Kies een toestand"></div>
+    <div class="naast"><svg id="p-echo" role="img" aria-label="Hoofd van bovenaf met zestig gebieden. Volle gebieden zijn actief na de tik."></svg><svg id="p-strook" role="img" aria-label="Strook met de activiteit van elk gebied in de tijd."></svg></div>
+    <div class="naast"><div><label for="samen">Hoe goed praten ze met elkaar? <output id="o-samen" for="samen"></output></label><input type="range" id="samen" min="0" max="100" value="45"></div><div><label for="eigen">Hoe verschillend zijn ze? <output id="o-eigen" for="eigen"></output></label><input type="range" id="eigen" min="0" max="100" value="85"></div></div>
+    <div class="rij"><button type="button" class="doe" id="echo-tik">Geef een tik</button></div>
+    <p id="echo-tekst" class="uitkomst" aria-live="polite">Kies een toestand, of zet zelf de schuiven en geef een tik.</p>
+  </figure>
+  <p>Alleen met allebei wordt de echo rijk. Praten de gebieden niet, dan dooft de tik ter plekke. Zijn ze allemaal gelijk, dan golft er één groot, saai patroon doorheen. Dat verklaart iets raars: bij een zware epileptische aanval is het brein juist heel actief, en is de patiënt toch weg. Het gaat niet om hoeveel activiteit er is.</p>
+  <p>Bij echte mensen werkt het. De onderzoekers persen de echo samen, zoals je computer een bestand inpakt. Hoe slechter dat lukt, hoe rijker het patroon. Bij 150 mensen van wie bekend was of ze iets beleefden, scheidde één grenswaarde de twee groepen foutloos. <span class="soort gemeten">gemeten</span></p>
+  <figure class="proef"><svg id="p-pci" role="img" aria-label="Bereik van de meetwaarde: wakker 0,39 tot 0,70, droomslaap 0,36 tot 0,56, ketamine 0,36 tot 0,52. Diepe slaap, propofol en xenon liggen onder 0,31."></svg><figcaption>Hoogste meetwaarde per persoon, laagste tot hoogste. Vol: iemand vertelde meteen of later over een ervaring. Gestreept: gewekt zonder iets te kunnen melden. Naar Casarotto en collega’s (2016).</figcaption></figure>
+  <p>Let op ketamine. Van buiten lijkt dat op elke andere narcose, maar de echo zegt dat er iemand is, en de mensen zelf zeggen dat achteraf ook.</p>
+  <details class="diep"><summary>Hoe je een echo samenperst, en wat de meter niet kan</summary><div class="diep-in">
+    <p>De maat heet <b>perturbational complexity index</b>, kortweg PCI. Zet voor elk punt op de hersenschors en elk moment een 1 als de activiteit duidelijk boven de ruis uitkomt, en anders een 0. Tel dan met de methode van Lempel en Ziv (1976) uit hoeveel nieuwe stukjes die lange rij bestaat.</p>
+    <div class="formule"><math display="block"><mrow><mi>C</mi><mo>=</mo><mi>c</mi><mfrac><mrow><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.17em"/><mi>L</mi></mrow><mi>L</mi></mfrac></mrow></math></div>
+    <p><i>c</i> is het aantal stukjes, <i>L</i> de lengte van de rij. Zuiver toeval geeft een waarde rond 1, een herhalend patroon een waarde bij 0. Dit is de score in de proef hierboven, maal honderd. De echte PCI deelt ook nog door hoe scheef nullen en enen verdeeld zijn. De getallen van het model en van de patiënten zijn dus niet met elkaar te vergelijken.</p>
+    <p>Het netwerk hierboven bestaat uit zestig slingers die elkaar aanduwen. Het is geen model van echte slaap of narcose. De namen op de knoppen wijzen alleen aan in welke hoek van de schuiven onderzoekers die toestand denken te vinden.</p>
+    <p>Met de grens van 0,31 herkende PCI 36 van de 38 patiënten met minimaal bewustzijn. Bij de 43 patiënten die als niet-responsief te boek stonden, zaten er 9 bóven de grens. Zijn dat gemiste mensen of missers van de meter? Dat valt niet na te vragen. Het is ook geen test van één theorie: de maat is bedacht vanuit het idee van het geheel verderop, maar andere theorieën voorspellen hetzelfde.</p>
+    <p>De kaart met twee assen is ook niet heilig. Tim Bayne, Jakob Hohwy en Adrian Owen schreven in 2016 dat ‘niveau’ te simpel is: een droom is niet minder bewust dan waken, maar anders, met andere dingen die wel en niet kunnen.</p>
+  </div></details>
+</section>
+
+<section id="tennis">
+  <h2>Ja is tennissen, nee is door je huis lopen</h2>
+  <p>In 2005 lag er in Cambridge een vrouw van 23 die na een auto-ongeluk op niets reageerde. Adrian Owen legde haar in de hersenscanner en vroeg haar om zich voor te stellen dat ze tenniste. Een gebied voor beweging werd actief, net als bij gezonde mensen. Daarna vroeg hij haar om in gedachten door haar huis te lopen, en een gebied voor plekken deed mee.</p>
+  <p>Een paar jaar later kon een andere patiënt zo vragen beantwoorden: tennis voor ja, huis voor nee. Vijf van zijn zes antwoorden waren af te lezen, en alle vijf klopten. Lees zelf zes scans.</p>
+  <figure class="proef">
+    <svg id="p-tennis" role="img" aria-label="Twee metingen onder elkaar: het bewegingsgebied en het plekgebied. Gele stukken zijn denken, witte stukken rust."></svg>
+    <label for="tennis-min">Hoe lang scan je? <output id="o-tennis-min" for="tennis-min"></output></label><input type="range" id="tennis-min" min="1" max="10" value="2">
+    <p id="tennis-tekst" class="uitkomst" aria-live="polite">Zoek de lijn die in de gele stukken hoger ligt dan daartussen. Zie je het niet goed, scan dan langer.</p>
+    <div class="rij"><button type="button" data-lees="ja" aria-pressed="false" disabled>Ja</button><button type="button" data-lees="nee" aria-pressed="false" disabled>Nee</button><button type="button" data-lees="geen" aria-pressed="false" disabled>Geen antwoord</button><button type="button" class="doe" id="tennis-volg">Eerste patiënt</button></div>
+    <figcaption>Gespeelde patiënten met nagemaakte metingen, in dezelfde blokken van 30 seconden als in het echte onderzoek.</figcaption>
+  </figure>
+  <div class="naast">
+    <figure class="foto"><img src="foto/scanner.jpg" width="960" height="638" loading="lazy" alt="Een patiënt onder een groen laken wordt met het hoofd vooruit in een hersenscanner geschoven, een onderzoeker staat ernaast."><figcaption>In zo’n scanner lig je stil en alleen, met veel lawaai. Een halve minuut geconcentreerd aan tennis denken is dan al werk. Foto: <a href="https://commons.wikimedia.org/wiki/File:MRI_machine_with_patient_(23423505123).jpg">NIH Image Gallery</a>, publiek domein, verkleind.</figcaption></figure>
+    <div>
+  <p>In 2024 verscheen het grootste onderzoek tot nu toe, met zes centra. Van de 241 mensen die aan het bed geen enkele opdracht volgden, deed <b>een op de vier</b> dat in de scanner of met hersengolven wel. <span class="soort gemeten">gemeten</span></p>
+  <p>Een lege scan bewijst het omgekeerde niet. De opdracht is zwaar: een halve minuut volhouden, telkens weer. Van de patiënten die aan het bed wél zichtbaar reageerden, lukte het maar 38 procent. Voor familie is dat het moeilijke van deze uitkomst. Een antwoord zegt heel veel, en geen antwoord zegt weinig.</p>
+    </div>
+  </div>
+  <p class="bij">Dit is uitleg en geen medisch advies. Heb je iemand in je omgeving voor wie dit speelt, bespreek dan met de behandelend arts welk onderzoek mogelijk is en wat de uitkomst wel en niet zou zeggen.</p>
+</section>
+
+<section id="helften">
+  <h2>Kun je iemand in tweeën delen?</h2>
+  <p>Jij voelt als één persoon. Je hersenen bestaan uit twee helften, verbonden door een dikke bundel vezels: de hersenbalk. Bij een kleine groep mensen met zware epilepsie is die bundel doorgesneden, zodat een aanval niet kon overslaan. Wat links in beeld staat gaat naar je rechterhelft, en andersom. Praten zit bij de meeste mensen links.</p>
+  <figure class="proef">
+    <div class="naast">
+      <svg id="p-helften" role="img" aria-labelledby="helften-tekst"></svg>
+      <div>
+        <p><b>Links in beeld, heel kort</b></p><div class="rij" id="h-links" role="group" aria-label="Links in beeld"></div>
+        <p><b>Rechts in beeld</b></p><div class="rij" id="h-rechts" role="group" aria-label="Rechts in beeld"></div>
+        <p><b>De hersenbalk is</b></p><div class="rij" id="h-brug" role="group" aria-label="Hersenbalk"></div>
+        <p><b>Vraag aan de patiënt</b></p><div class="rij" id="h-vraag" role="group" aria-label="Vraag"></div>
+        <p id="helften-tekst" class="uitkomst" aria-live="polite"></p>
+      </div>
+    </div>
+    <figcaption>Het klassieke beeld, van achteren gezien. Bij echte patiënten is het minder zwart-wit.</figcaption>
+  </figure>
+  <p>Roger Sperry kreeg voor dit onderzoek in 1981 de Nobelprijs. Zijn conclusie was groot: er huizen twee bewuste wezens in één hoofd. Dat verhaal staat nog in veel boeken. Dat de waarneming gesplitst raakt, is <span class="soort gemeten">gemeten</span>. Dat het bewustzijn zelf splitst, is <span class="soort omstreden">omstreden</span>.</p>
+  <p>Yair Pinto van de Universiteit van Amsterdam onderzocht in 2017 twee patiënten opnieuw. Ze konden twee plaatjes links en rechts niet met elkaar vergelijken. Maar ze konden met beide handen, en ook met woorden, zeggen of en waar er iets stond, over het hele beeld. Buiten het laboratorium voelen deze mensen zich gewoon één persoon.</p>
+  <p>In 2025 kwam daar iets bij. Bij een patiënt bij wie de chirurg ongeveer een centimeter van de balk moest laten zitten, werkten de helften weer samen als bij ieder ander. Er is dus maar heel weinig verbinding nodig om één te blijven.</p>
+</section>
+
+<section id="wie">
+  <h2>Ben ik dat, die daar beweegt?</h2>
+  <p>Ook het gevoel dat jij het doet, wordt gemaakt. Je brein voorspelt wat er gebeurt als je je hand beweegt, en vergelijkt dat met wat het ziet. Klopt het, dan was jij het. Loopt het uit de pas, dan verdwijnt dat gevoel. Zoek op waar dat bij jou gebeurt.</p>
+  <figure class="proef">
+    <div class="naast">
+      <div><div id="wie-vlak"><p></p><span id="wie-stip" hidden></span></div><div class="rij" style="margin-top:14px"><button type="button" class="doe" id="wie-start">Begin</button><button type="button" id="wie-ja" disabled>Dit ben ik</button><button type="button" id="wie-nee" disabled>Dit ben ik niet</button></div></div>
+      <div><p id="wie-tekst" class="uitkomst" aria-live="polite">Twaalf korte rondes. Beweeg met je muis of vinger rondjes in het donkere vlak. De stip volgt je, soms meteen en soms te laat. Je muiswijzer is er niet te zien.</p><svg id="p-wie" role="img" aria-label="Zes staven: hoe vaak de stip als jouzelf voelde bij 0, 80, 160, 240, 360 en 500 milliseconden vertraging."></svg></div>
+    </div>
+  </figure>
+  <p>Er is een beroemde proef die nog verder gaat. Leg een rubberen hand voor je op tafel en verstop je eigen hand. Laat iemand beide tegelijk met een kwastje strijken. Na een tijdje zeggen veel mensen dat ze de streek in de rubberen hand voelen. Matthew Botvinick en Jonathan Cohen beschreven dat in 1998.</p>
+  <p>Wat er dan precies gebeurt, is <span class="soort omstreden">omstreden</span>. In 2020 liet Peter Lush zien dat mensen die gevoelig zijn voor suggestie de proef veel sterker ervaren, en dat veel mensen vooraf al weten wat ze horen te voelen. Het lichaamsgevoel is buigzaam, maar hoe buigzaam is met deze proef lastig vast te stellen.</p>
+</section>
+
+<section id="theorie">
+  <h2>Vijf antwoorden op dezelfde vraag</h2>
+  <p>Je hebt nu gezien wat een theorie van bewustzijn moet verklaren: waarom stippen wegvallen, waarom zien een sprong maakt, waarom een brein vol activiteit toch leeg kan zijn. Er zijn tientallen pogingen. Vijf ervan bepalen het gesprek. Vergelijk wat ze zeggen over vier lastige gevallen, want daar gaan ze uit elkaar.</p>
+  <figure class="proef">
+    <div class="rij" id="th-keus" role="group" aria-label="Kies een theorie"></div>
+    <div class="naast">
+      <svg id="p-theorie" viewBox="0 0 480 310" role="img" aria-label="Hersenen van opzij, met in vol oranjerood waar volgens deze theorie de ervaring zit."></svg>
+      <div><h3 id="th-naam"></h3><p class="bij" id="th-wie"></p><p id="th-idee" aria-live="polite"></p></div>
+    </div>
+    <div class="tabelwikkel"><table><thead><tr><th>Is er dan ervaring?</th><th>Volgens deze theorie</th></tr></thead><tbody id="th-gevallen"></tbody></table></div>
+    <figcaption>Onze samenvatting. Binnen elke theorie lopen de meningen uiteen, vooral over dieren en machines.</figcaption>
+  </figure>
+  <p>De kleine hersenen zijn een mooi toetsje. Daar zit ongeveer 80 procent van al je zenuwcellen. Toch kunnen mensen ze missen: in 2015 beschreven artsen een vrouw van 24 die zonder kleine hersenen was geboren. Ze liep en sprak moeizaam, maar was gewoon aanwezig. <span class="soort gemeten">gemeten</span> Veel cellen hebben is dus niet genoeg. Het gaat om hoe ze verbonden zijn.</p>
+  <h3>Twee theorieën in de ring</h3>
+  <p>Theorieën over bewustzijn werden jarenlang vooral getest door hun eigen aanhangers. Dat zie je terug: een analyse van 412 experimenten liet zien dat je uit de gekozen <i>opzet</i> al in 80 procent van de gevallen kon voorspellen welke theorie gelijk zou krijgen. Daarom spraken aanhangers van de omroep en van het geheel vooraf samen af welke uitkomst tegen hen zou tellen. Onafhankelijke laboratoria onderzochten daarna 256 mensen. De uitslag stond in 2025 in <i>Nature</i>. Wie kreeg gelijk, denk je?</p>
+  <figure class="proef">
+    <div class="rij" id="cog-keus" role="group" aria-label="Wie kreeg gelijk?"></div>
+    <div id="cog-uit" hidden>
+      <p id="cog-tekst" class="uitkomst" aria-live="polite"></p>
+      <div class="tabelwikkel"><table>
+        <thead><tr><th>Vooraf voorspeld</th><th>Uitkomst</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Omroep: wat je ziet, is voor in de hersenen af te lezen</th><td>Deels. Het soort beeld wel, de stand waarin het stond nauwelijks.</td></tr>
+          <tr><th scope="row">Omroep: een tweede uitbarsting als het beeld verdwijnt</th><td>Niet gevonden, bij geen van de 655 meetpunten.</td></tr>
+          <tr><th scope="row">Geheel: achterin duurt de activiteit zo lang als het beeld</th><td>Ja, bij een klein deel: 25 van de 657 meetpunten.</td></tr>
+          <tr><th scope="row">Geheel: gebieden achterin blijven al die tijd in de maat</th><td>Niet gevonden. Ze liepen maar kort gelijk op.</td></tr>
+        </tbody></table></div>
+    </div>
+  </figure>
+  <p>Dat klinkt als een mislukking, maar het is vooruitgang. Vooraf stond op papier wat er mis kon gaan, en bij beide ging er iets mis. Geen van de twee kampen gaf zijn theorie op.</p>
+  <details class="diep"><summary>Het geheel zelf uitrekenen, met vier cellen</summary><div class="diep-in">
+    <p>De theorie van de geïntegreerde informatie geeft bewustzijn een getal, Φ (phi). Het idee is een knipproef. Hoeveel weet een netwerk als geheel over zijn eigen vorige moment? Knip het dan door op de zwakste plek. Wat raak je kwijt?</p>
+    <div class="formule"><math display="block"><mrow><mi mathvariant="normal">Φ</mi><mo>=</mo><munder><mi>min</mi><mtext>knip</mtext></munder><mo stretchy="false">[</mo><mi>H</mi><mo stretchy="false">(</mo><mtext>geheel</mtext><mo stretchy="false">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false">(</mo><mtext>na de knip</mtext><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow></math></div>
+    <p><i>H</i> is het aantal bits dat de huidige stand over de vorige vertelt. Een cel gaat hier aan als een oneven aantal van zijn invoerlijnen aan staat. Een knip werkt één kant op: alle lijnen van de ene groep naar de andere geven voortaan ruis. Tik op een pijl om hem aan of uit te zetten.</p>
+    <figure class="proef">
+      <div class="rij" id="phi-keus" role="group" aria-label="Kies een netwerk"></div>
+      <div class="naast"><svg id="p-phi" viewBox="50 40 360 300" role="group" aria-label="Vier cellen met pijlen ertussen"></svg><p id="phi-tekst" class="uitkomst" aria-live="polite"></p></div>
+    </figure>
+    <p>Kijk naar de keten. Die geeft alles netjes door en weet drie bits, maar er loopt niets terug. Φ is nul. Volgens deze theorie heeft een systeem zonder kringen dus geen enkele ervaring, wat het ook doet. Daarom zegt ze nee tegen een taalmodel op gewone chips.</p>
+    <p>Dit is een oefenversie in de geest van IIT. De officiële berekening kijkt naar één bepaalde toestand, naar oorzaak én gevolg, en naar alle deelverzamelingen van het netwerk. Dat groeit zo snel dat het voor meer dan een handvol cellen niet te doen is, laat staan voor een brein.</p>
+    <p>Dat is ook de kern van de kritiek. De natuurkundige informaticus Scott Aaronson rekende in 2014 voor dat een simpel rooster van schakelaars een enorme Φ kan hebben. Aanhangers namen dat voor lief: dan is er in zo’n rooster ook iets. In 2025 noemde een groep van ongeveer honderd onderzoekers de theorie in <i>Nature Neuroscience</i> onwetenschappelijk, omdat haar kernbeweringen niet te toetsen zouden zijn. Anderen vonden dat oordeel onterecht. <span class="soort omstreden">omstreden</span></p>
+  </div></details>
+</section>
+
+<section id="hard">
+  <h2>Wat zelfs een perfecte scan niet vertelt</h2>
+  <p>Stel dat het allemaal lukt. We weten welke cellen vuren als jij rood ziet, wanneer dat begint en waarom het soms misgaat. Dan is er nog een vraag over: waarom vóélt dat ergens naar? Waarom gebeurt het niet gewoon in het donker, zoals bij een thermostaat?</p>
+  <p>De filosoof David Chalmers noemde dat in 1995 het <b>moeilijke probleem</b>. <span class="soort open">open</span> In een grote enquête onder filosofen uit 2020 zei 62 procent dat dit probleem echt bestaat, en 30 procent van niet. Die laatste groep denkt dat de vraag vanzelf oplost als je alle losse stukken begrijpt, zoals niemand meer vraagt welke geheime kracht iets levend maakt. Geen meting heeft de knoop doorgehakt.</p>
+  <p>Hoe zou je het ooit bij een machine kunnen weten? Daarover gaat de pagina <a href="../filosofie/">AI en filosofie</a>, met de denkproeven erbij. Of jouw rood hetzelfde is als het mijne, komt langs bij <a href="../kleur/#rood">kleur en licht</a>.</p>
+  <h3>Wie maakt er nog meer iets mee?</h3>
+  <p>Dezelfde enquête vroeg wie of wat er bewust is. Zeg eerst zelf wat je denkt.</p>
+  <figure class="proef"><div id="dieren"></div><figcaption>Percentages uit de PhilPapers-enquête van 2020: filosofen die het aannamen of ertoe neigden. Over AI is er sindsdien veel gebeurd, dus die cijfers kunnen nu anders liggen.</figcaption></figure>
+  <div class="naast">
+    <figure class="foto"><img src="foto/hommel.jpg" width="720" height="540" loading="lazy" alt="Een aardhommel hangt aan een paarse bloem."><figcaption>Een aardhommel. Met deze soort werd de proef met de balletjes gedaan. Foto: <a href="https://commons.wikimedia.org/wiki/File:Bombus_terrestris,_bumbar.jpg">Medenica Ivan</a>, CC BY-SA 4.0, bijgesneden.</figcaption></figure>
+    <div>
+  <p>Onder biologen schuift de grens op. In april 2024 verscheen de Verklaring van New York, bij de start ondertekend door 39 onderzoekers. Volgens hen is er sterk wetenschappelijk bewijs voor bewustzijn bij zoogdieren en vogels, en minstens een reële mogelijkheid bij alle gewervelde dieren en bij veel ongewervelde, zoals inktvissen, kreeftachtigen en insecten. Een van de aanleidingen was een proef uit Londen. Hommels kregen kleine houten balletjes en rolden die heen en weer, zonder beloning en zonder aanwijsbaar nut. Het leek op spelen.</p>
+    </div>
+  </div>
+  <p>Leek, want niemand kan het een hommel vragen. <span class="soort open">open</span> De ondertekenaars zeggen niet dat het vaststaat. Ze zeggen dat het onverstandig is om die mogelijkheid te negeren bij de keuzes die we over dieren maken.</p>
+</section>
+
+<section id="vast">
+  <h2>Wat staat er nu vast?</h2>
+  <p>Zes uitspraken die je zo in de krant kunt tegenkomen. Zeg van elke uitspraak hoe zeker ze is.</p>
+  <div class="proef" id="stellingen"></div>
+  <p>Zo ligt het er eind 2026 voor. Hoe bewustzijn aan- en uitgaat, en welke activiteit erbij hoort, wordt steeds beter meetbaar. Daar hebben patiënten nu al iets aan. Welke theorie klopt, is niet beslist. En waarom er überhaupt iemand is die het meemaakt, weet niemand.</p>
+  <h3>Wat je over jezelf hebt gemeten</h3>
+  <ul class="uitslag" id="uitslag"></ul>
+  <div class="rij"><button type="button" id="wis">Wis mijn metingen</button></div>
+  <p class="bij">Dit staat alleen in jouw browser. Een scherm thuis is geen laboratorium: vooral het cijfer en de stip hangen af van hoe snel jouw scherm ververst.</p>
+  <h3>Verder op deze site</h3>
+  <ul>
+    <li><a href="../slaap/">Slaap</a>: wat er gebeurt in de uren dat je er niet bent.</li>
+    <li><a href="../geheugen/">Het geheugen</a>: waarom je je dingen herinnert die er nooit waren.</li>
+    <li><a href="../muziek-in-je-brein/">Muziek in je brein</a>: een toon die je hoort en die er niet is.</li>
+    <li><a href="../filosofie/">AI en filosofie</a>: vrije wil, de Chinese kamer, en of een machine iets kan ervaren.</li>
+  </ul>
+  <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in"><ol class="literatuur">
+    <li>A.K. Seth en T. Bayne, <a href="https://www.nature.com/articles/s41583-022-00587-4.pdf">Theories of consciousness</a> (Nature Reviews Neuroscience, 2022). Het beste overzicht om mee te beginnen.</li>
+    <li>Y.S. Bonneh, A. Cooperman en D. Sagi, <a href="https://dx.doi.org/10.1038/35081073">Motion-induced blindness in normal observers</a> (Nature, 2001). De gele stippen.</li>
+    <li>D.L. Sheinberg en N.K. Logothetis, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC20383">The role of temporal cortical areas in perceptual organization</a> (PNAS, 1997). De cellen die de ervaring volgen.</li>
+    <li>J.W. Brascamp e.a., <a href="https://www.psy.gla.ac.uk/~martinl/Assets/MCMPS/Brascamp_etal_05.pdf">Distributions of alternation rates in various forms of bistable perception</a> (Journal of Vision, 2005). Het ritme van het omspringen.</li>
+    <li>A. Del Cul, S. Baillet en S. Dehaene, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1988856">Brain dynamics underlying the nonlinear threshold for access to consciousness</a> (PLoS Biology, 2007). De proef met het cijfer.</li>
+    <li>S. Dehaene en J.-P. Changeux, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1074751">Ongoing spontaneous activity controls access to consciousness</a> (PLoS Biology, 2005). Het grote model achter de ontsteking.</li>
+    <li>B. de Gelder e.a., <a href="https://cris.maastrichtuniversity.nl/en/publications/intact-navigation-skills-after-bilateral-loss-of-striate-cortex/">Intact navigation skills after bilateral loss of striate cortex</a> (Current Biology, 2008). Patiënt TN in de gang.</li>
+    <li>R.A. Rensink, J.K. O’Regan en J.J. Clark, <a href="https://www2.psych.ubc.ca/~rensink/publications/abs.96.2.html">To see or not to see</a> (Psychological Science, 1997). Zoeken naar wat verandert.</li>
+    <li>S. Casarotto e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5132045">Stratification of unresponsive patients by an independently validated index of brain complexity</a> (Annals of Neurology, 2016). De echo en de grens van 0,31.</li>
+    <li>R.D. Sanders e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/27984262/">Incidence of connected consciousness after tracheal intubation</a> (Anesthesiology, 2017), en een <a href="https://pubmed.ncbi.nlm.nih.gov/29210043/">overzicht van bewust worden tijdens narcose</a> (2018).</li>
+    <li>A.M. Owen e.a., Detecting awareness in the vegetative state (Science, 2006), en M.M. Monti e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/20130250/">Willful modulation of brain activity in disorders of consciousness</a> (New England Journal of Medicine, 2010). Tennis en het huis.</li>
+    <li>Y.G. Bodien e.a., Cognitive motor dissociation in disorders of consciousness (New England Journal of Medicine, 2024), helder samengevat door de <a href="https://www.cam.ac.uk/research/news/one-in-four-patients-in-vegetative-or-minimally-conscious-state-able-to-perform-cognitive-tasks">Universiteit van Cambridge</a>. Een op de vier.</li>
+    <li>R.W. Sperry, <a href="https://www.nobelprize.org/prizes/medicine/1981/sperry/25059-roger-w-sperry-nobel-lecture-1981/">Nobellezing</a> (1981); Y. Pinto e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/28122878/">Split brain: divided perception but undivided consciousness</a> (Brain, 2017); E.H.F. de Haan e.a., <a href="https://link.springer.com/article/10.1007/s11065-020-09439-3">Split-brain: what we know now</a> (2020). Lees ze in deze volgorde en zie de conclusie schuiven.</li>
+    <li>T. Santander e.a., <a href="https://www.icb.ucsb.edu/publications/5106">Full interhemispheric integration sustained by a fraction of posterior callosal fibers</a> (PNAS, 2025). De laatste centimeter.</li>
+    <li>M. Botvinick en J. Cohen, <a href="https://www.doi.org/10.1038/35784">Rubber hands ‘feel’ touch that eyes see</a> (Nature, 1998), met de kritiek van Peter Lush, toegelicht door de <a href="https://www.sussex.ac.uk/news/all?id=51729">Universiteit van Sussex</a> (2020).</li>
+    <li>F. Yu e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4614135/">A new case of complete primary cerebellar agenesis</a> (Brain, 2015), en F.A.C. Azevedo e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/19226510/">Equal numbers of neuronal and nonneuronal cells</a> (2009). De telling van de zenuwcellen.</li>
+    <li>Cogitate Consortium, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12137136">Adversarial testing of global neuronal workspace and integrated information theories of consciousness</a> (Nature, 2025). De wedstrijd zonder winnaar.</li>
+    <li>I. Yaron e.a., <a href="https://www.nature.com/articles/s41562-021-01284-5">The ContrastDB database</a> (Nature Human Behaviour, 2022). Hoe de opzet de uitkomst voorspelt.</li>
+    <li>D. Balduzzi en G. Tononi, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2386970">Integrated information in discrete dynamical systems</a> (2008), en de tegenpartij: M. Klincewicz e.a., <a href="https://research.tilburguniversity.edu/en/publications/what-makes-a-theory-of-consciousness-unscientific/">What makes a theory of consciousness unscientific?</a> (Nature Neuroscience, 2025).</li>
+    <li>D. Bourget en D.J. Chalmers, <a href="https://philarchive.org/archive/BOUPOP-3">Philosophers on philosophy: the 2020 PhilPapers survey</a>. De percentages.</li>
+    <li>Quanta Magazine, <a href="https://quantamagazine.org/insects-and-other-animals-have-consciousness-experts-declare-20240419/">Insects and other animals have consciousness, experts declare</a> (2024). Over de Verklaring van New York en de spelende hommels.</li>
+  </ol>
+  <p>Uit algemene kennis en niet per stuk nagezocht: de drie betekenissen van het woord, het programma van Crick en Koch, de kritiek van Aaronson, Bayne e.a. (2016), de beschrijving van coma, minimaal bewustzijn en locked-in, de datum van de etheroperatie en de samenvattingen van de vijf theorieën per lastig geval.</p>
+  </div></details>
+</section>
+<footer><p>Geschreven op 30 december 2026. De tekeningen zijn schematisch en de rekenmodellen zijn vereenvoudigingen; bij elk model staat wat het weglaat. Dit is uitleg, geen medisch advies.</p></footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="stippen.js?v=1"></script>
+<script src="kubus.js?v=1"></script>
+<script src="grens.js?v=1"></script>
+<script src="zoek.js?v=1"></script>
+<script src="staten.js?v=1"></script>
+<script src="tennis.js?v=1"></script>
+<script src="helften.js?v=1"></script>
+<script src="wie.js?v=1"></script>
+<script src="theorie.js?v=1"></script>
+<script src="uitslag.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

@@ -15,9 +15,13 @@ h1, h2 { font-weight: 800; }
 #zoek-uit a:hover strong { text-decoration: underline; text-underline-offset: 4px; } #zoek-uit a:focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
 #zoek-uit strong { display: block; font-synthesis: none; font: 700 1.3rem/1.25 var(--titel); } #zoek-uit span { display: block; margin-top: 4px; font-weight: 600; }
 #zoek-uit p { margin-top: 4px; font-size: 1rem; line-height: 1.45; overflow-wrap: anywhere; } #zoek-uit mark { padding: 0 2px; border-radius: 3px; background: #fff; color: #14181f; }
-.naar-groep { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } .zoekt .naar-groep { margin-top: 30px; }
-.naar-groep a { padding: 8px 14px; border: 1.5px solid var(--zacht); border-radius: 99px; color: inherit; font-weight: 600; text-decoration: none; } .naar-groep a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.groep-naam { scroll-margin-top: 20px; }
+/* de balk met groepen blijft bovenaan staan */
+.naar-groep { position: sticky; top: 0; z-index: 5; background: var(--band); border-bottom: 1.5px solid var(--lijn); }
+.naar-groep .kolom { display: flex; gap: 4px; padding-block: 8px; overflow-x: auto; scrollbar-width: none; }
+.naar-groep a { flex: none; padding: 8px 14px; border-radius: 99px; color: var(--inkt); font-weight: 600; text-decoration: none; }
+.naar-groep a:hover { text-decoration: underline; text-underline-offset: 4px; } .naar-groep a[aria-current] { background: var(--inkt); color: var(--papier); } .naar-groep a:focus-visible { outline: 3px solid var(--inkt); outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.groep-naam { scroll-margin-top: 84px; } .groep-naam small { margin-left: 12px; color: var(--zacht); font-size: 1rem; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
 .knop { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--ti); color: #fff; font-weight: 600; text-decoration: none; }
 .knop:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -38,7 +42,7 @@ main > .groep { display: block; margin-top: 56px; } main > .groep > * { max-widt
 [data-onderwerp=hoe-ai-leert] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 400; line-height: 1.6; }
 [data-onderwerp=morphine] h2, [data-onderwerp=synthesizers] h2, [data-onderwerp=filosofie] h2, [data-onderwerp=kernfusie] h2 { font-weight: 400; }
 /* deze letters hebben maar één dikte */
-:is([data-onderwerp=kansen], [data-onderwerp=hiphop], [data-onderwerp=jazz], [data-onderwerp=radiohead], [data-onderwerp=muziek-in-je-brein], [data-onderwerp=evolutie], [data-onderwerp=oerknal], [data-onderwerp=diepzee], [data-onderwerp=water], [data-onderwerp=kleur], [data-onderwerp=fotografie], [data-onderwerp=reggae], [data-onderwerp=soul-en-funk]) h2 { font-weight: 400; }
+:is([data-onderwerp=kansen], [data-onderwerp=hiphop], [data-onderwerp=jazz], [data-onderwerp=radiohead], [data-onderwerp=muziek-in-je-brein], [data-onderwerp=evolutie], [data-onderwerp=oerknal], [data-onderwerp=diepzee], [data-onderwerp=water], [data-onderwerp=kleur], [data-onderwerp=fotografie], [data-onderwerp=reggae], [data-onderwerp=soul-en-funk], [data-onderwerp=blues], [data-onderwerp=bosnetwerk], [data-onderwerp=zingen], [data-onderwerp=china], [data-onderwerp=gamification], [data-onderwerp=antropologie], [data-onderwerp=bewustzijn], [data-onderwerp=psychologie], [data-onderwerp=triphop], [data-onderwerp=humor]) h2 { font-weight: 400; }
 [data-onderwerp=computerscience] h2 { font-size: clamp(2.3rem, 3.3vw, 2.9rem); font-weight: 600; }
 [data-onderwerp=muziekproductie] h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); font-weight: 700; letter-spacing: -.045em; }
 [data-onderwerp=software-engineering] h2 { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 800; letter-spacing: -.055em; }
@@ -46,8 +50,9 @@ main > .groep { display: block; margin-top: 56px; } main > .groep > * { max-widt
 [data-onderwerp=quantumcomputer] h2 { font-size: clamp(1.6rem, 2.1vw, 1.875rem); }
 /* DM Serif Text heeft maar één dikte */
 .deur[data-onderwerp=multiple-sclerose] h2 { font-weight: 400; }
-/* Krona One en Michroma lopen breed */
-:is([data-onderwerp=oerknal], [data-onderwerp=fotografie]) h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); }
+[data-onderwerp=tijd] h2 { font-stretch: 112%; font-weight: 800; } [data-onderwerp=oorlog] h2 { font-weight: 800; }
+/* Krona One, Michroma en Bowlby One lopen breed */
+:is([data-onderwerp=oerknal], [data-onderwerp=fotografie], [data-onderwerp=gamification]) h2 { font-size: clamp(1.3rem, 1.75vw, 1.55rem); }
 [data-onderwerp=geheugen] h2 { font-weight: 600; }
 .idee { font-size: 1.1875rem; line-height: 1.35; text-wrap: balance; }
 .vragen { list-style: none; padding: 0 !important; display: block !important; border-top: 1.5px solid color-mix(in srgb, var(--ti) 35%, transparent); }
@@ -66,7 +71,9 @@ main > .groep { display: block; margin-top: 56px; } main > .groep > * { max-widt
 @media (max-width: 760px) {
   #zoek-uit { grid-template-columns: minmax(0, 1fr); }
 }
+/* telefoon: per groep een rij om doorheen te vegen, anders is de pagina bijna zestig deuren lang */
 @media (max-width: 640px) {
-  .deuren { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; } main > .groep { margin-top: 40px; } .groep-naam { margin-bottom: 14px; }
-  .deur, .deur:nth-last-child(n):nth-child(n) { grid-column: 1; grid-row: auto; grid-template-rows: none; }
+  main > .groep { margin-top: 36px; } main > .groep > .groep-naam { margin-bottom: 14px; }
+  .deuren { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 21rem); gap: 14px; margin-inline: calc(-1 * var(--rand)); padding-inline: var(--rand); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rand); overscroll-behavior-x: contain; }
+  .deur, .deur:nth-last-child(n):nth-child(n) { grid-column: auto; grid-row: 1 / span 5; scroll-snap-align: start; }
 }

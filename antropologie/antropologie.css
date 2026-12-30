@@ -1,0 +1,38 @@
+/* Antropologie: mensen als driehoek en rondje, met draden ertussen. Rood = familie, turkoois = een gift, geel = jij.
+   De bladspiegel komt uit ../stijl/plaat.css, labels uit ../stijl/helder.css. */
+[data-onderwerp=antropologie] { --kleur: #dba4ae; --ti: #1f2344; --fel: #ffd84a; --al: #0b5f69; --titel: "Bree Serif", Rockwell, Georgia, serif; }
+[hidden] { display: none !important; }
+h1, h2, h3, output { font-weight: 400; letter-spacing: 0; } h1 { font-size: clamp(2.6rem, 7vw, 5.25rem); } h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); line-height: 1.12; } h3 { font-size: 1.3125rem; line-height: 1.3; }
+button { border: 2px solid var(--inkt); border-radius: 10px; text-align: left; } button:disabled { opacity: .45; cursor: default; }
+button[aria-pressed=true]:not(.cijferlijst button) { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+button.hoofd { background: var(--ti); color: #fff; border-color: var(--ti); } button.hoofd:hover { background: color-mix(in srgb, var(--ti) 82%, #fff); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) button.hoofd { background: var(--kleur); color: var(--ti); border-color: var(--kleur); } } :root[data-theme=dark] button.hoofd { background: var(--kleur); color: var(--ti); border-color: var(--kleur); }
+article { margin-top: 108px; scroll-margin-top: 16px; } article > p { max-width: 44rem; margin-top: 14px; } article > h3 { margin-top: 52px; max-width: 44rem; } article > h3 + p { margin-top: 8px; }
+.plaat { margin-top: 20px; } .plaat svg { height: auto; border-radius: 14px; } svg text { font-variant-numeric: lining-nums tabular-nums; } .plaat svg text { fill: var(--ti); } .plaat svg text.wit { fill: #fff; }
+svg [data-w], svg [data-k], svg [data-g], svg [data-o] { cursor: pointer; } svg [tabindex]:focus-visible { outline: 3px solid var(--al); outline-offset: 2px; }
+.zeg { max-width: 44rem; min-height: 3.2em; margin-top: 14px; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.kies { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+label { flex-wrap: wrap; gap: 0 16px; } .schuif { max-width: 44rem; margin-top: 18px; }
+.opening { align-items: start; margin-bottom: 26px; } .kop .lede { max-width: 32em; } .kop .plaat svg { box-shadow: none; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; } .leeswijzer p { flex: 1 1 18em; max-width: 42rem; font-size: .9375rem; line-height: 1.5; }
+.notitie { max-width: 48rem; margin-top: 18px; min-height: 10.5em; padding: 18px clamp(16px, 3vw, 28px) 20px; border-radius: 14px; background: var(--papier); color: var(--inkt); } .notitie b { display: block; font: 400 1.1875rem/1.3 var(--titel); margin-bottom: 6px; } main .notitie { background: var(--papier-diep); }
+.cijferlijst { margin-top: 12px; }
+
+.naast { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 52px; align-items: start; margin-top: 44px; } .naast p + p, .naast h3 + p { margin-top: 12px; } .foto img { border-radius: 14px; } .foto.hoog img { max-height: 560px; width: auto; max-width: 100%; }
+
+/* zeggen en doen */
+.keuzes { display: grid; gap: 10px; max-width: 48rem; margin-top: 18px; } .keuze { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 16px; border-radius: 12px; background: var(--papier-diep); } .keuze p { grid-column: 1 / -1; font-size: 1rem; } .keuze > span { font-weight: 600; } .keuze .kies { margin: 0; } .goed { border-left: 8px solid #12908f; } .mis { border-left: 8px solid #c8321f; }
+/* vies of niet */
+.rooster { width: 100%; max-width: 48rem; margin-top: 20px; border-collapse: separate; border-spacing: 6px; table-layout: fixed; } .rooster th { font-weight: 600; text-align: left; padding: 4px; line-height: 1.25; } .rooster td { padding: 0; } .rooster button { width: 100%; min-height: 56px; text-align: center; padding: 4px; border-width: 1.5px; } .rooster button[aria-pressed=true] { background: #7a4a2b; color: #fff; }
+/* de tijdlijn van het vak */
+.jaren { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; } .jaren button { min-width: 74px; text-align: center; font: 400 1.125rem/1.2 var(--titel); }
+
+details.diep { border: 0; padding: 0; margin-top: 34px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 24%, var(--papier)); } details.diep + details.diep { margin-top: 12px !important; }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { max-width: 56rem; padding: 4px 16px 24px 54px; } .diep-in > * + *, .diep-in > * + p { margin-top: 16px; } .diep-in > p { max-width: 44rem; } .diep-in > .zeg { font-size: 1.0625rem; }
+.literatuur { padding-left: 1.4em !important; display: grid; gap: 10px; max-width: 48rem; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.25em; } .formule { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+@media (max-width: 860px) { .naast { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { article { margin-top: 80px; } .diep-in { padding: 4px 14px 20px; } .keuze { grid-template-columns: minmax(0, 1fr); } .rooster { border-spacing: 4px; } .rooster th, .rooster button { font-size: .9375rem; } }

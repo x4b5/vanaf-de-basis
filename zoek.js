@@ -2,7 +2,8 @@
    Een nieuwe deur doet dus vanzelf mee. Twee dingen mag je op een deur zetten (<section class="deur">):
    data-zoek   woorden die mensen intikken maar die niet op de pagina staan, gescheiden door komma's
    data-lees   wat er nog meer gelezen moet worden, vanaf de map van de pagina, gescheiden door spaties: een .js met teksten erin, of een pagina
-               eronder. Achter een # staat het onderdeel waar een treffer naartoe leidt, zoals tijdperken.js#geschiedenis. */
+               eronder. Achter een # staat het onderdeel waar een treffer naartoe leidt, zoals tijdperken.js#geschiedenis.
+               Bij tijdperken.js#vak-* wordt elk tijdvak apart gelezen en leidt een treffer naar #vak-<id van het tijdvak>. */
 (function () {
   'use strict';
   const veld = document.getElementById('zoek'), lijst = document.getElementById('zoek-uit'), stand = document.getElementById('zoek-stand');
@@ -50,7 +51,13 @@
   }
   // alleen de teksten uit een .js: alles tussen aanhalingstekens dat op taal lijkt
   function leesTeksten(thema, url, js) {
-    const [bestand, anker] = url.split('#'), s = stuk(anker ? new URL('./#' + anker, bestand).href : thema.url, '');
+    const [bestand, anker] = url.split('#');
+    if (anker && anker.endsWith('*')) { // elk tijdvak begint met { id: 'naam', van: ... of { id: 'naam', deel: ...
+      const delen = js.split(/^ {4}\{ id: '([\w-]+)', (?=van:|deel:)/m);
+      for (let i = 1; i < delen.length; i += 2) leesTeksten(thema, bestand + '#' + anker.replace('*', delen[i]), delen[i + 1]);
+      return;
+    }
+    const s = stuk(anker ? new URL('./#' + anker, bestand).href : thema.url, '');
     js = js.replace(/\/\*[^]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
     for (const m of js.matchAll(/'((?:\\.|[^'\\\n])*)'|"((?:\\.|[^"\\\n])*)"|`((?:\\.|[^`\\])*)`/g)) {
       const t = (m[1] || m[2] || m[3] || '').replace(/<[^>]*>/g, ' ').replace(/\\(.)/g, '$1');
@@ -70,8 +77,10 @@
       while (rij.length) {
         const [thema, url] = rij.shift();
         try {
-          const r = await fetch(url);
-          if (r.ok) (/\.js(#|$)/.test(url) ? leesTeksten : leesPagina)(thema, url, await r.text());
+          let r = await fetch(url).catch(() => 0);
+          // mislukt? wacht even en probeer het nog een keer
+          for (let keer = 1; keer < 3 && !(r && (r.ok || r.status === 404)); keer++) { await new Promise(k => setTimeout(k, 800 * keer)); r = await fetch(url).catch(() => 0); }
+          if (r && r.ok) (/\.js(#|$)/.test(url) ? leesTeksten : leesPagina)(thema, url, await r.text());
         } catch (e) { /* geen verbinding met deze pagina: dan zoekt hij in wat er wel is */ }
         klaar++;
         if (veld.value.trim() && (klaar % 8 === 0 || klaar === totaal)) toon();

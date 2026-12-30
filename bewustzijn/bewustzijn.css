@@ -1,0 +1,70 @@
+/* Bewustzijn. Tekenstijl: vol en hol. Vol oranjerood is wat iemand meemaakt; een holle, gestreepte lijn is wat het brein doet zonder dat iemand het merkt.
+   Geel is wat je zelf kiest. De vier kleuren en de letter horen in ../stijl/helder.css; staan ze daar, dan mag de volgende regel weg. */
+[data-onderwerp=bewustzijn] { --kleur: #ffefc2; --ti: #20204a; --fel: #ffd23f; --al: #b8321a; --titel: "Gloock", Georgia, serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.005em; }
+.kop { padding-bottom: 48px; }
+.kopblad { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px 56px; align-items: center; margin-top: 24px; }
+.kop h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.02; } .kop .lede { margin-top: 20px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 32px; } .leeswijzer p { max-width: 44rem; }
+
+main > section { display: block; margin-top: 104px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 44rem; margin-top: 18px; }
+main > section > h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; max-width: 22ch; margin: 0; }
+main > section > h2 + * { margin-top: 22px; }
+main > section > h3 { margin-top: 56px; font-size: 1.65rem; line-height: 1.2; }
+main > section > .proef, main > section > .diep, main > section > .naast, main > section > .uitslag { max-width: none; }
+svg text { fill: var(--ti); font-family: var(--tekst); } main p a, main li a { color: var(--al); text-decoration-color: currentColor; }
+
+button { border: 2px solid var(--inkt); border-radius: 8px; }
+button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+button:disabled { opacity: .42; cursor: default; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* een proef ligt altijd op een licht vlak, ook op een donker scherm */
+.proef { --inkt: var(--ti); --zacht: #5c5c78; --papier: #fff; --papier-diep: #fff7e0; --lijn: #d9d4c4; --accent: var(--al); color: var(--ti); background: #fffaf0; border-radius: 6px; padding: clamp(18px, 2.6vw, 34px); box-shadow: inset 0 0 0 2px #f0e3bd; }
+main > section > .proef { margin-top: 32px; } main > section > .proef + p, main > section > .proef + h3, main > section > .naast + p { margin-top: 32px; }
+.proef > * + * { margin-top: 16px; } .proef > p { max-width: 46rem; }
+.proef button { background: #fff; } .proef button:hover { background: #fff2cc; } .proef button[aria-pressed=true] { background: var(--fel); }
+.proef button.doe { background: var(--ti); color: #fff; border-color: var(--ti); } .proef button.doe:hover { background: #38386e; }
+.uitkomst { font-weight: 600; min-height: 3.1em; }
+output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+input[type=range] { background: linear-gradient(#d9d4c4, #d9d4c4) center / 100% 6px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; border: 3px solid #20204a; background: #ffd23f; box-shadow: none; }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid #20204a; background: #ffd23f; box-shadow: none; }
+.naast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 44px; align-items: start; } .naast > div > * + * { margin-top: 14px; } .naast.breedlinks { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+main > section > .naast { margin-top: 32px; }
+
+/* hoe zeker is het? woord en vorm zeggen het, niet alleen de kleur */
+.soort { display: inline-block; padding: 1px 9px; border: 2px solid var(--ti); border-radius: 4px; background: #fff; color: var(--ti); font: 600 .875rem/1.5 var(--tekst); white-space: nowrap; }
+.soort.gemeten { background: var(--ti); color: #fff; } .soort.omstreden { background: linear-gradient(90deg, #ffd23f 50%, #fff 50%); } .soort.open { border-style: dashed; }
+.uitleg-soort { display: grid; gap: 8px; } .uitleg-soort .soort { min-width: 7.2em; text-align: center; margin-right: 8px; }
+
+#stippen { display: block; width: 100%; aspect-ratio: 1; max-height: 540px; border-radius: 6px; background: #14143a; touch-action: manipulation; }
+#weg { width: 100%; min-height: 60px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#p-vlek { background: #ffefc2; } #p-kubus { max-width: 440px; margin-inline: auto; }
+#grens-scherm { display: grid; place-items: center; height: 220px; background: #fff; border: 2px solid var(--ti); border-radius: 6px; font: 600 2.4rem/1 var(--tekst); position: relative; overflow: hidden; }
+#grens-scherm i { position: absolute; left: 50%; top: 50%; font-style: normal; transform: translate(-50%, -50%); }
+.grens-keus { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 34rem; } .grens-keus p { grid-column: 1 / -1; font-weight: 600; font-size: .9375rem; } .grens-keus p + button { grid-column: 1; }
+#p-kamer { background: #ffefc2; border-radius: 6px; cursor: crosshair; }
+#p-staten [data-staat], #p-theorie, .klik { cursor: pointer; } [role=button]:focus-visible { outline: 3px solid var(--al); }
+#wie-vlak { width: 100%; height: 280px; border-radius: 6px; background: #14143a; color: #fff; position: relative; touch-action: none; cursor: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
+#wie-vlak p { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; pointer-events: none; } #wie-stip { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #ff7a55; pointer-events: none; }
+.tabelwikkel { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1rem; } th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--lijn); } th { font-weight: 600; }
+#p-phi { max-width: 460px; }
+.stelling { padding: 18px 0; border-top: 2px solid var(--lijn); display: grid; gap: 10px; } .stelling .na { max-width: 44rem; }
+.dier { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 8px 0; border-top: 1px solid var(--lijn); } .dier .balk { height: 22px; border: 2px dashed #b9b4a4; border-radius: 4px; overflow: hidden; } .dier .balk i { display: block; height: 100%; background: #f4512c; } .dier button { min-height: 40px; padding: 4px 12px; }
+.dier .pct { grid-column: 2; font-size: .9375rem; }
+.foto img { border-radius: 4px; }
+main ul.uitslag { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 32px; } .uitslag li { display: grid; gap: 4px; padding: 14px 0; border-top: 2px solid var(--lijn); } .uitslag a { color: inherit; } .uitslag b { font-weight: 600; } .uitslag .leeg { color: var(--zacht); }
+
+details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--lijn); border-radius: 6px; background: var(--papier); } main > section > :not(details) + details.diep { margin-top: 32px !important; }
+.diep > summary { padding: 14px 18px; font-weight: 600; } .diep-in { padding: 0 18px 20px; } .diep-in > * { max-width: 44rem; } .diep-in > * + *, .diep-in p { margin-top: 12px; } .diep-in > .proef { max-width: none; margin-top: 20px; }
+.formule { overflow-x: auto; padding: 8px 0; } math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.25rem; } .literatuur { padding-left: 1.3em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) main > section > p a, :root:not([data-theme=light]) main > section > ul a, :root:not([data-theme=light]) .diep-in > p a, :root:not([data-theme=light]) .literatuur a { color: var(--kleur); } }
+@media (max-width: 860px) { .kopblad, .naast, .naast.breedlinks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  main > section { margin-top: 76px; } main > section > .proef { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 24px var(--rand); }
+  .dier { grid-template-columns: minmax(0, 1fr) auto; } .dier .balk { grid-column: 1 / -1; grid-row: 2; } .dier .pct { grid-column: 1 / -1; } .diep-in > .proef { margin-inline: -18px; padding: 20px 18px; }
+  td, th { min-width: 9em; }
+}
