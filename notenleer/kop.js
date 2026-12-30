@@ -15,7 +15,7 @@
       if (t < 0.98) g += `<rect x="${f(hx)}" y="${f(y - bh / 2)}" width="${f(bw)}" height="${f(bh)}" rx="${f(mix(4, bh / 2, t))}" fill="${kl}" opacity="${halve ? f(1 - t) : 1}"/>`;
       if (t > 0.02) { const op = n.s < 34, sx = hx + (op ? 1.12 : 0.06) * sp, paar = n.d === 0.5, ey = paar ? Math.min(yn, S.hoog(lied[tel % 1 ? i - 1 : i + 1].s, 'g', y0 + 46, sp)) - 3.5 * sp : y + (op ? -3.5 : 3.5) * sp;
         g += `<g opacity="${f(t)}">` + S.hulp(hx + 0.59 * sp, n.s, 'g', y0 + 46, sp) + S.teken(halve ? 'half' : 'vol', hx, y, sp, kl) + S.streep(sx, y, sx, ey, 1.7, kl) + (paar && !(tel % 1) ? S.streep(sx - 0.8, ey + sp * 0.25, sx + pt / 2 + 0.8, ey + sp * 0.25, sp * 0.5) : '') + '</g>'; }
-      if (n.w) g += S.zeg(n.w, x + (n.d >= 1 ? pt / 2 : pt * (n.w === 'Alle' ? 0.17 : 0.4)), y0 + rijH - 9, b < 560 ? 14 : pt < 32 ? 14 : 15);
+      if (n.w) g += S.zeg(n.w, x + (n.d >= 1 ? pt / 2 : pt * (n.w === 'Alle' ? 0.27 : 0.45)), y0 + rijH - 9, b < 560 ? 14 : pt < 32 ? 14 : 15);
       s += `<g class="noot" data-i="${i}">${g}</g>`; tel += n.d;
     });
     el.innerHTML = s; const v = +$('morf').value;
