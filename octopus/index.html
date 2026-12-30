@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="octopus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De octopus vanaf de basis</title>
+<meta name="description" content="Verstop zelf een octopus, ontdek wat een arm zonder het brein kan, kijk in een opengewerkt lijf en zoek uit wat gemeten is en wat een mooi verhaal.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&family=Sour+Gummy:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="octopus.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Verstop de octopus</h1>
+      <div><p class="lede">Een octopus heeft geen schelp, geen botten en geen stekels. Hij is een zak vlees in een zee vol tanden. Wat hem redt, is zijn huid. Bedien die huid hier zelf.</p>
+      <div class="leeswijzer"><p>De pagina gaat van buiten naar binnen: huid, armen, brein. Vakliteratuur staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="camo">
+      <div class="camo-rij"><div class="keuzerij" id="c-grond" role="group" aria-label="Bodem"></div><div class="keuzerij"><button type="button" id="c-grijs" aria-pressed="false">Kijk zonder kleur</button><button type="button" class="hoofd" id="c-zelf">Laat de octopus het doen</button></div></div>
+      <div class="plaat"><canvas id="camo" role="img" aria-label="Een octopus op de zeebodem, met de huid die je hebt ingesteld"></canvas></div>
+      <div class="camo-onder">
+        <div class="stapel"><div class="keuzerij" id="c-patroon" role="group" aria-label="Patroon van de huid"></div>
+          <div class="schuiven"><div><label for="c-licht">Licht <output id="o-c-licht" for="c-licht"></output></label><input type="range" id="c-licht" min="0" max="100" value="18"></div><div><label for="c-tint">Kleur <output id="o-c-tint" for="c-tint"></output></label><input type="range" id="c-tint" min="0" max="100" value="95"></div><div><label for="c-ruw">Bobbels <output id="o-c-ruw" for="c-ruw"></output></label><input type="range" id="c-ruw" min="0" max="100" value="60"></div></div></div>
+        <div class="uitslag" aria-live="polite"><h2 id="c-kop"></h2><p>Opvallen: <b id="c-getal"></b> van 100</p><div id="c-meter"></div><p id="c-tekst"></p></div>
+      </div>
+      <p class="bij">Het cijfer wordt gemeten in het plaatje zelf: de huid naast de bodem, op licht, kleur, vlekken en ruwheid. Het is een eigen maat, geen model van een echt vissenoog.</p>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section id="patronen">
+    <h2>Weinig patronen zijn genoeg</h2>
+    <div class="twee vol midden"><div class="stapel"><p>Een octopus maakt geen foto van de bodem. Hij kiest uit een paar soorten patronen: egaal, gespikkeld, of grote lichte en donkere vlakken die zijn omtrek breken. Voor een rover is dat genoeg. Die zoekt namelijk geen octopus, maar iets met de vorm van een octopus.</p><p>De Amerikaanse bioloog Roger Hanlon volgde octopussen op het rif en telde gemiddeld 177 wisselingen per uur. Een wisseling kan in een vijfde seconde klaar zijn. Een kameleon doet er veel langer over, omdat bij hem geen spieren aan de kleur trekken.</p></div>
+      <figure class="foto"><img src="foto/verstopt.jpg" width="1280" height="942" alt="Een begroeide rots onder water. In het midden zit een octopus met dezelfde groene en witte vlekken als de rots." loading="lazy"><figcaption>Een gewone octopus bij Marseille. Zoek eerst de sifon, het ronde buisje linksboven. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_Yves_Bas_-_320909133.jpeg">Yves Bas</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure></div>
+    <div class="twee vol om midden"><figure class="foto"><img src="foto/bobbels.jpg" width="1100" height="733" alt="Een gele octopus met grove bobbels op kop en mantel, en een oranjerood oog met liggende pupil." loading="lazy"><figcaption>Een gewone octopus met opgerichte bobbels, bij de Medes-eilanden in Spanje. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Common_octopus_(Octopus_vulgaris),_Pedra_de_Deu,_Medes_Islands,_Spain.jpg">Jouni Kuisma, DiveCodex.com</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure><div class="stapel"><p>De bobbels horen erbij. Met spiertjes in de huid trekt een octopus puntjes omhoog, papillen, en laat die ook weer verdwijnen. Op een ruwe rots valt een gladde huid namelijk ook op, zelfs met de goede kleur.</p></div></div>
+    <h3>Een huid vol spieren</h3>
+    <p>In de huid zitten miljoenen elastische zakjes met geel, rood of bruin pigment. Om elk zakje staan spiertjes als de spaken van een wiel. Trekken ze aan, dan wordt het stipje een schijf. Laten ze los, dan veert het zakje terug. De zenuwen naar die spieren komen rechtstreeks uit het brein, en daardoor gaat het zo snel.</p>
+    <figure class="plaat vol"><svg id="z-svg" role="img" aria-label="Links een pigmentzakje met spieren eromheen, rechts een stuk huid met honderden zakjes in geel, rood en bruin"></svg></figure>
+    <div class="twee vol"><div class="stapel"><div><label for="z-geel">Spieren van geel <output id="o-z-geel" for="z-geel"></output></label><input type="range" id="z-geel" min="0" max="100" value="30"></div><div><label for="z-rood">Spieren van rood <output id="o-z-rood" for="z-rood"></output></label><input type="range" id="z-rood" min="0" max="100" value="60"></div><div><label for="z-bruin">Spieren van bruin <output id="o-z-bruin" for="z-bruin"></output></label><input type="range" id="z-bruin" min="0" max="100" value="5"></div></div>
+      <div class="stapel"><div><button type="button" id="z-wit" aria-pressed="true">Witte laag aan</button></div><p class="uitkomst" id="z-tekst" aria-live="polite"></p></div></div>
+    <details class="diep"><summary>Wat er onder het pigment ligt</summary><div class="diep-in">
+      <p>De pigmentzakjes heten chromatoforen. Daaronder liggen twee lagen die licht terugkaatsen. Iridoforen bestaan uit dunne plaatjes die, net als een zeepbel, blauw en groen geven. Leukoforen kaatsen alle kleuren terug: in wit licht zijn ze wit, in blauwgroen water vanzelf blauwgroen. Een deel van het passen bij de omgeving gebeurt dus zonder dat het dier iets hoeft te weten.</p>
+      <p>Hanlon schat het aantal chromatoforen van een octopus op 10 tot 20 miljoen. In het brein van de gewone octopus houden ruim een half miljoen zenuwcellen zich met deze zakjes bezig (Messenger, 2001). De indeling in drie hoofdpatronen komt vooral uit proeven met zeekatten, neven van de octopus.</p>
+      <p>De ondergronden en patronen bovenaan zijn getekend, niet gefotografeerd. De stand waar de knop naartoe springt, is de beste die met deze drie schuiven te vinden was.</p>
+    </div></details>
+  </section>
+
+  <section id="kleurenblind">
+    <h2>Hij ziet zelf geen kleur</h2>
+    <p>Dit is het vreemdste aan die huid. Een mens heeft drie soorten kegeltjes en vergelijkt hun signalen: zo ontstaat kleur. De octopus heeft één soort lichtcel. Voor hem is een kleur alleen licht of donker. Hoe bewijs je zoiets bij een dier? Zoek de stand waarbij de strepen voor hem verdwijnen.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="s-svg" role="img" aria-label="Boven blauwe en groene strepen, onder dezelfde strepen in grijstinten zoals een octopus ze ziet"></svg></figure>
+      <div class="stapel"><div><label for="s-groen">Helderheid van het groen <output id="o-s-groen" for="s-groen"></output></label><input type="range" id="s-groen" min="80" max="250" value="110"></div><p class="uitkomst" id="s-tekst" aria-live="polite"></p><p>In 1973 deden Britse onderzoekers dit met echte octopussen. Bij bewegende strepen die verschilden in helderheid, volgden de ogen de beweging. Bij strepen van gelijke helderheid en een andere kleur bijna nooit.</p></div></div>
+    <p>Hoe een kleurenblind dier toch de goede kleur kiest, is niet opgelost. Een deel is verklaarbaar: de witte laag neemt het licht van de omgeving over, en helderheid en patroon doen het meeste werk. In de huid zitten dezelfde lichtgevoelige stoffen als in het oog. Een los stukje huid zet in blauw licht vanzelf zijn zakjes open, maar daar gaan seconden overheen. Of een levende octopus er iets aan heeft, is niet aangetoond.</p>
+    <div class="twee vol om midden"><figure class="foto"><img src="foto/oog.jpg" width="1200" height="900" alt="Close-up van een roodbruin octopusoog met een donkere, liggende pupil, tussen witte en oranje bobbels." loading="lazy"><figcaption>Het oog van een gewone octopus, met een pupil als een brievenbus en opgerichte papillen eromheen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Dettaglio_dell%27occhio_di_un_polpo.jpg">Federico Stefanelli</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <div class="stapel"><p>Verder is het een uitstekend oog, gebouwd als een camera, met een lens. Dat lijkt op het onze, maar het is los van het onze ontstaan. De laatste gezamenlijke voorouder van mens en octopus leefde ongeveer 600 miljoen jaar geleden. Dat was waarschijnlijk een wormachtig diertje met hooguit lichtgevoelige vlekjes.</p><p>Bij ons lopen de zenuwen vóór het netvlies langs en gaan ze er op één plek doorheen: de blinde vlek. Bij de octopus liggen ze erachter. Hij heeft geen blinde vlek.</p><p>Meer over zulke dubbele uitvindingen staat bij <a href="../evolutie/">evolutie</a>, en over kijken met andere ogen bij <a href="../kleur/">kleur en licht</a>.</p></div></div>
+    <details class="diep"><summary>Eén pigment, en een omstreden uitweg</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>R</mi><mo>=</mo><mo>∑</mo><mi>I</mi><mo>(</mo><mi>λ</mi><mo>)</mo><mo>·</mo><mi>S</mi><mo>(</mo><mi>λ</mi><mo>)</mo></mrow></math><p>De reactie <i>R</i> van een lichtcel is de som over alle golflengten λ van het licht <i>I</i> maal de gevoeligheid <i>S</i>. Er komt één getal uit. Twee kleuren met hetzelfde getal zijn voor dat oog gelijk. Met drie soorten cellen heb je drie getallen, en dan vallen verschillen bijna altijd op.</p></div>
+      <p>Het proefje rekent met een piek van 485 nanometer, blauwgroen. Bij vier kustoctopussen werd 484 tot 488 gemeten (Chung en Marshall, 2016). Voor rood licht is zo'n oog vrijwel blind. De kleuren van je scherm zijn benaderd met drie vaste pieken.</p>
+      <p>In 2016 opperden Alexander en Christopher Stubbs een uitweg. Een lens zet blauw en rood op een andere afstand scherp. Door scherp te stellen, zou een octopus uit de onscherpte de kleur kunnen afleiden. Hun bewijs is een berekening. Andere onderzoekers betwijfelen of het in echt, troebel water werkt. Een gedragsproef die het beslist, ontbreekt volgens onze bronnen nog.</p>
+      <p>De losse huid reageerde het snelst op blauw licht van ongeveer 480 nanometer en had gemiddeld 6,5 seconde nodig om volledig open te gaan (Ramirez en Oakley, 2015). Een huid met één soort lichtgevoelige stof lost het kleurprobleem ook niet op: die meet weer alleen helderheid.</p>
+    </div></details>
+  </section>
+
+  <section id="arm">
+    <h2>Wat kan een arm zonder de baas?</h2>
+    <p>Twee derde van de zenuwcellen van een octopus zit niet in zijn kop maar in zijn armen. Wat doen ze daar? Onderzoekers keken naar armen die van het lichaam waren gescheiden, bij verdoofde of gedode dieren. Kies een taak en voorspel of de arm het alleen kan.</p>
+    <div class="keuzerij vol" id="a-taak" role="group" aria-label="Taak voor de arm"></div>
+    <figure class="plaat vol"><svg id="a-svg" role="img" aria-label="Een losse octopusarm met een zenuwstreng, los van het brein"></svg></figure>
+    <div class="twee vol"><div class="stapel"><p class="vraag" id="a-vraag"></p><div class="keuzerij"><button type="button" id="a-ja">Ja</button><button type="button" id="a-nee">Nee</button></div><p id="a-stand" aria-live="polite"></p></div><p class="uitkomst" id="a-tekst" aria-live="polite" style="margin:0;min-height:9em"></p></div>
+    <h3>Een dunne lijn naar boven, een nog dunnere naar beneden</h3>
+    <p>De verdeling van het werk is te zien aan de bedrading. Kies een richting en kijk hoe smal het wordt.</p>
+    <div class="keuzerij" id="v-kant" role="group" aria-label="Richting"></div>
+    <figure class="plaat vol"><svg id="v-svg" role="img" aria-label="Een baan die smaller of breder wordt, naar het aantal zenuwvezels"></svg><figcaption>Schattingen voor alle armen samen. De breedte loopt mee met de wortel van het aantal, anders was het dunne eind onzichtbaar.</figcaption></figure>
+    <p class="uitkomst" id="v-tekst" aria-live="polite" style="min-height:3.2em"></p>
+    <h3>Proeven met je arm</h3>
+    <div class="twee vol om midden"><figure class="foto"><img src="foto/zuignappen.jpg" width="900" height="900" alt="Een paarsroze octopus drukt de onderkant van een arm met twee rijen witte zuignappen tegen de ruit." loading="lazy"><figcaption>Elke zuignap kan los van de andere bewegen, zuigen, voelen en proeven. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Octopus_Head.jpg">MathieuTTL</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bijgesneden en verkleind.</figcaption></figure><div class="stapel"><p>Een octopus jaagt vaak door zijn armen in spleten te steken waar hij niets ziet. Dat werkt omdat een zuignap ongeveer 10 duizend zintuigcellen heeft. Sommige meten druk, andere proeven stoffen die niet in water oplossen maar aan een oppervlak blijven kleven.</p><p>Hieronder ligt er van alles in een donker hol. Schuif de arm langs de bodem en beslis alleen op wat hij doorgeeft.</p></div></div>
+    <figure class="plaat vol" style="margin-top:28px"><svg id="t-svg" role="img" aria-label="Een arm in een donker hol met vijf verborgen dingen"></svg></figure>
+    <div class="twee vol"><div class="stapel"><div><label for="t-plek">Plek in het hol</label><input type="range" id="t-plek" min="0" max="100" value="3"></div><div class="keuzerij"><button type="button" class="hoofd" id="t-pak">Pak het</button><button type="button" id="t-laat">Laat liggen</button></div><p class="uitkomst" id="t-tekst" aria-live="polite"></p></div><div class="stapel"><div id="t-balk"></div><p class="bij">De balken zijn verzonnen waarden. Welke dingen een octopus uit elkaar houdt, komt uit proeven.</p></div></div>
+    <details class="diep"><summary>Hoe een arm van binnen is geregeld</summary><div class="diep-in">
+      <p>De zenuwstreng is opgedeeld in stukjes. In 2025 telden onderzoekers uit Chicago bij de Californische tweevlekoctopus gemiddeld 7,5 stukje per zuignap. Vanuit elk stukje lopen zenuwen naar een eigen deel van de zuignap, zodat de streng een kaart van de zuignappen bevat. Bij pijlinktvissen hebben alleen de delen mét zuignappen zo'n indeling.</p>
+      <p>Een arm heeft geen gewrichten en kan op elke plek buigen. In theorie zijn er dus oneindig veel standen. Het strekken met een lopende bocht maakt het rekenwerk klein: er hoeft maar één ding langs de arm te schuiven. De beweging van een losse arm volgde vrijwel dezelfde baan als die van een levend dier (Sumbre en anderen, 2001).</p>
+      <p>In 25 filmpjes van wilde octopussen telden onderzoekers in 2025 bijna 4.000 armbewegingen. Elke arm kon alles, maar de voorste worden meer gebruikt om te verkennen en de achterste meer om te lopen.</p>
+      <p>De smaakcellen in de zuignappen zijn in 2020 beschreven door de groep van Nicholas Bellono in Harvard. In 2025 liet die groep zien waar ze op letten: bacteriën. Levende krabben hadden er weinig op hun schild, rottende veel, en die laatste werden geweigerd. Ook een nepei met een stof van zulke bacteriën ging het nest uit.</p>
+      <p>Proeven met octopussen vallen in de Europese Unie sinds 2013 onder dezelfde wet als proeven met gewervelde dieren. Er moet toestemming voor zijn, en onnodige pijn is verboden.</p>
+    </div></details>
+  </section>
+
+  <section id="binnen">
+    <h2>Het lijf van binnen</h2>
+    <p>Kop, armen en romp zitten in een onverwachte volgorde: de armen groeien uit de kop, en wat op een groot hoofd lijkt, is de buik. Kies een cijfer.</p>
+    <figure class="plaat vol"><svg id="d-svg" role="img" aria-label="Doorsnede van een octopus van opzij, met zestien genummerde delen"></svg><figcaption>De mantel, de kop en een arm zijn opengewerkt. Vereenvoudigd en niet op schaal.</figcaption></figure>
+    <div class="cijferlijst vol" id="d-lijst"></div><p class="plaattekst" id="d-tekst" aria-live="polite"></p>
+    <h3>Drie harten, en zwemmen zet ze stil</h3>
+    <div class="twee vol"><figure class="plaat"><svg id="h-svg" role="img" aria-label="Schema van de bloedsomloop met twee kieuwharten en een lichaamshart"></svg></figure><div class="stapel"><div class="keuzerij" id="h-doe" role="group" aria-label="Wat de octopus doet"></div><p class="uitkomst" id="h-tekst" aria-live="polite" style="min-height:7.6em"></p><p>Het bloed is blauw. Het vervoert zuurstof met koper, waar ons bloed ijzer gebruikt. Die stof is minder efficiënt en maakt het bloed stroperig. Extra harten helpen om het toch door de fijne vaatjes van de kieuwen te krijgen.</p></div></div>
+    <h3>Hoe klein mag het gat zijn?</h3>
+    <p>Zonder botten kun je bijna overal doorheen. In november 2026 verscheen een proef die dat netjes uitzocht, met gaten net groter en net kleiner dan de afstand tussen de ogen. Daar zit het kraakbeen om het brein, het stugste deel op de snavel na.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="g-svg" role="img" aria-label="Een octopus die door een gat in een wand gaat"></svg></figure><div class="stapel"><div><label for="g-gat">Gat <output id="o-g-gat" for="g-gat"></output></label><input type="range" id="g-gat" min="12" max="36" value="30"></div><div><button type="button" class="hoofd" id="g-knop"></button></div><p class="uitkomst" id="g-tekst" aria-live="polite" style="min-height:7.6em"></p></div></div>
+    <details class="diep"><summary>Bij de metingen aan hart en gat</summary><div class="diep-in">
+      <p>Martin Wells mat in 1979 en 1980 hartslag en bloeddruk bij vrij bewegende gewone octopussen. In rust vond hij bij 22 graden 40 tot 50 slagen per minuut en een bovendruk van ongeveer 40 centimeter water, bij inspanning kwam die boven de 100. Bij schrik sloeg het lichaamshart soms een paar slagen over. Dat de harten bij krachtig stralen stoppen, schreven Wells en collega's in 1987. Dat artikel hebben we niet zelf kunnen inzien, alleen citaten eruit.</p>
+      <p>De proef met de gaten is gedaan met drie gewone octopussen en vier Maya-octopussen. De ogen stonden 15 tot 35 millimeter uit elkaar, het krappe gat was 5 millimeter smaller dan dat. In 30 uitgewerkte pogingen gebruikten de gewone octopussen de drie stappen vooral bij het ruime gat en de vier stappen alleen bij het krappe. De Maya-octopussen lieten het krappe gat links liggen. In het proefje staan de ogen 25 millimeter uit elkaar.</p>
+    </div></details>
+  </section>
+
+  <section id="breinen">
+    <h2>Eén brein of negen?</h2>
+    <p>Overal lees je dat een octopus negen breinen heeft. Dat getal is niet gemeten, het is een keuze. Elke stip hieronder staat voor zenuwcellen. Kies wat jij een brein noemt en tel mee.</p>
+    <div class="keuzerij vol" id="n-def" role="group" aria-label="Wat is een brein"></div>
+    <figure class="plaat vol"><svg id="n-svg" role="img" aria-label="Stippen voor zenuwcellen in het centrale brein, de oogkwabben en de acht armen"></svg><figcaption>Aantallen in miljoenen. Op een breed scherm is elke stip een miljoen cellen, op een smal scherm tweeënhalf miljoen.</figcaption></figure>
+    <div class="twee vol om midden"><p class="telling" aria-live="polite"><b id="n-getal"></b> <span id="n-woord"></span></p><p class="uitkomst" id="n-tekst" aria-live="polite" style="margin:0"></p></div>
+    <p>Een goed beeld is een orkest met één dirigent. Die geeft het stuk en het tempo aan, de muzikanten weten zelf hoe ze hun instrument bespelen. Op één punt gaat het beeld mank: deze muzikanten zitten ook aan elkaar vast. Rond de mond loopt een zenuwring die de armen onderling verbindt, zonder omweg langs het brein.</p>
+    <p>Of er in zo'n arm ook iets beleefd wordt, is een andere vraag. Daar gaat de pagina over <a href="../bewustzijn/">bewustzijn</a> over.</p>
+    <details class="diep"><summary>Waar de 500 miljoen vandaan komt</summary><div class="diep-in">
+      <p>Vrijwel elk getal over octopushersenen gaat terug op tellingen die John Young in 1963 publiceerde: ongeveer 500 miljoen zenuwcellen, een getal dat vaak met dat van een hond wordt vergeleken. Daarvan zitten er 45 tot 50 miljoen in het centrale brein, 120 tot 180 miljoen in de oogkwabben en ongeveer 350 miljoen in de armen. Een overzicht uit 2023 houdt het op 200 miljoen in de kop en 300 miljoen in de armen. Reken dus op een ruime marge.</p>
+      <p>Het aantal vezels tussen armen en brein is ook een schatting: ongeveer 140 duizend omhoog en 32 duizend omlaag, tegenover 18 miljoen zintuigcellen in de zuignappen en 3 miljoen motorische cellen in de armen.</p>
+      <p>Lang dachten onderzoekers dat een octopus niet weet waar zijn armen zijn. In 2011 leerden octopussen een arm door een doorzichtig doolhof naar een zichtbaar doel te sturen. In 2020 volgde een doolhof waarin ze de arm niet konden zien. Ook dat lukte vijf van de zes dieren. Er komt dus wel degelijk informatie over de stand van de arm in het brein aan.</p>
+      <p>Filosoof Sidney Carls-Diamante stelde in 2022 de vraag of een octopus één gezichtspunt heeft of meer. Een antwoord is er niet.</p>
+    </div></details>
+  </section>
+
+  <section id="slaap">
+    <h2>Slapen in kleur</h2>
+    <p>Een slapende octopus is bleek en stil. Ongeveer eens per uur verandert dat: ruim een minuut lang jagen er patronen over zijn huid. Schuif door vier uur slaap, of spring naar zo'n moment.</p>
+    <div class="twee vol"><div class="stapel"><figure class="plaat"><canvas id="sl-cv" role="img" aria-label="Een slapende octopus, bleek of vol patronen"></canvas></figure><svg id="sl-svg" aria-hidden="true"></svg></div>
+      <div class="stapel"><div><label for="sl-min">Geslapen <output id="o-sl-min" for="sl-min"></output></label><input type="range" id="sl-min" min="0" max="240" step="0.05" value="20"></div><div><button type="button" class="hoofd" id="sl-speel">Naar de volgende actieve slaap</button></div><p class="uitkomst" id="sl-tekst" aria-live="polite" style="min-height:7.6em"></p><p>Onderzoekers op Okinawa controleerden of dit echt slaap is. Een zachte tik wekte de dieren niet. Hielden ze een octopus twee dagen wakker, dan had hij daarna vaker actieve slaap. Hij haalde het dus in.</p></div></div>
+    <p>Ook mensen wisselen rustige en actieve slaap af. De overeenkomst is opvallend, juist omdat onze laatste gezamenlijke voorouder nauwelijks een brein had. Misschien heeft elk ingewikkeld brein zoiets nodig. Meer daarover staat bij <a href="../slaap/">slaap</a>.</p>
+  </section>
+
+  <section id="verhalen">
+    <h2>Gemeten of mooi verteld?</h2>
+    <p>Over geen zeedier gaan zoveel sterke verhalen. Hier zijn er zeven. Beslis eerst zelf.</p>
+    <div class="verhaal vol"><p id="q-teller"></p><p id="q-zin"></p><div class="keuzerij" id="q-knoppen" role="group" aria-label="Jouw oordeel"></div><p id="q-tekst" aria-live="polite"></p><div class="verhaal-voet"><button type="button" class="hoofd" id="q-verder" hidden></button><span id="q-stand"></span></div></div>
+    <figure class="foto" style="margin-top:32px"><img src="foto/nabootser.jpg" width="1100" height="822" alt="Een octopus met bruin-witte ringen ligt met gespreide armen op zandgrond." loading="lazy"><figcaption>De nabootsoctopus uit Zuidoost-Azië werd pas in 1998 ontdekt. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Mimic_Octopus2.jpg">Silke Baron</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+  </section>
+
+  <section id="leven">
+    <h2>Zo slim, en zo kort</h2>
+    <div class="twee vol midden"><div class="stapel"><p>Een gewone octopus wordt een tot twee jaar oud. Alles wat hij kan, leert hij in die tijd, en zonder ouders. Een vrouwtje legt één keer eieren, 100 duizend tot 500 duizend, in strengen aan het dak van een hol. Ze maakt ze schoon, wappert er vers water langs en eet zelf niet meer. Rond de tijd dat ze uitkomen, sterft ze.</p><p>Dat sterven staat onder leiding van een klier bij de ogen. In 1977 haalde Jerome Wodinsky die weg bij broedende moeders van een Caribische soort. Ze verlieten hun eieren, gingen weer eten en leefden maanden langer. In 2022 bleek dat de klier na het leggen heel andere stoffen gaat maken, waaronder bouwstenen van cholesterol en hormonen.</p></div>
+      <figure class="foto"><img src="foto/hol.jpg" width="1200" height="802" alt="Een octopus kijkt met rood oog uit een hol, achter een muurtje van losse stenen." loading="lazy"><figcaption>Een gewone octopus in zijn hol in het noorden van Griekenland. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_-_Radu_Teodoreanu_-_560872281.jpeg">Radu Teodoreanu</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure></div>
+    <h3>Hoeveel eieren zijn genoeg?</h3>
+    <p>Tweehonderdduizend eieren per moeder klinkt als een overvloed. Zoek de overlevingskans waarbij de zee niet volloopt en ook niet leegraakt.</p>
+    <div class="twee vol"><figure class="plaat"><svg id="e-svg" role="img" aria-label="Aantal volwassen octopussen in zes opeenvolgende generaties"></svg><figcaption>Volwassen dieren per generatie, begonnen met honderd. De helft is vrouw.</figcaption></figure><div class="stapel"><div><label for="e-kans">Volwassen wordt <output id="o-e-kans" for="e-kans"></output></label><input type="range" id="e-kans" min="4.3" max="5.6" step="0.01" value="4.6"></div><p class="uitkomst" id="e-tekst" aria-live="polite"></p></div></div>
+    <h3>Op ons bord</h3>
+    <p>Mensen eten veel octopus, en bijna alles komt uit het wild. Het Spaanse bedrijf Nueva Pescanova wilde op Gran Canaria de eerste grote kwekerij bouwen, voor ongeveer een miljoen dieren per jaar. In juli 2026 trok het de aanvraag in, volgens het bedrijf vanwege nieuwe eisen tijdens de vergunning. Dierenorganisaties voerden jaren actie. Zij vinden dat een dier dat alleen leeft en zoveel leert, niet in een bak met soortgenoten hoort.</p>
+    <p>Misschien is dat het bijzondere aan de octopus. Slim zijn is op aarde minstens twee keer ontstaan. Bij ons en onze verwanten hoort het bij een lang leven, een familie en één brein dat de leiding heeft. De octopus deed het in twee jaar, alleen, met armen die meedenken.</p>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. Bouw van het lijf, de werking van blauw bloed, de blinde vlek en de Europese proefdierwet komen uit algemene kennis en zijn niet per stuk opgezocht.</p>
+    <ul>
+      <li><b>Huid:</b> <a href="https://dan.org/alert-diver/article/natures-best-and-fastest-camouflage/">Hanlon over snelheid en patronen</a>, <a href="https://www.ted.com/ideas/oddballs-with-high-level-intelligence-a-q-a-with-roger-hanlon-about-the-amazing-octopus/">Hanlon over 177 wisselingen per uur</a>, <a href="https://scilit.com/publications/31c7fe3cf771b50c8b14c3448a079635">Messenger (2001)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4448664">Ramirez en Oakley (2015)</a> over licht op losse huid.</li>
+      <li><b>Kleurenblind:</b> <a href="https://scilit.com/publications/3ff87291b114f9a042099fd289f4d248">Messenger, Wilson en Hedge (1973)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5031660">Chung en Marshall (2016)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4961147">Stubbs en Stubbs (2016)</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5111659">hun antwoord aan critici</a>.</li>
+      <li><b>Losse armen:</b> <a href="https://cris.huji.ac.il/en/publications/control-of-octopus-arm-extension-by-a-peripheral-motor-program/">Sumbre en anderen (2001)</a>, <a href="https://www.scientificamerican.com/blog/octopus-chronicles/even-severed-octopus-arms-have-smart-moves/">Scientific American over de knijpproef (2013)</a>, <a href="https://www.sciencedaily.com/releases/2014/05/140515123254.htm">Nesher en anderen (2014)</a> over niet verward raken.</li>
+      <li><b>Arm en brein:</b> <a href="https://cris.huji.ac.il/en/publications/octopus-vulgaris-uses-visual-information-to-determine-the-locatio/">Gutnick en anderen (2011)</a>, <a href="https://www.oist.jp/node/35601">de doolhofproef uit 2020</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11736069">zenuwstreng in stukjes (2025)</a>, <a href="https://www.fau.edu/newsdesk/articles/octopus-arms-in-action">armen in het wild (2025)</a>.</li>
+      <li><b>Aantallen zenuwcellen:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8988249">Carls-Diamante (2022)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10792511/">Albertin en Katz (2023)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9339708">vezels tussen arm en brein (2022)</a>.</li>
+      <li><b>Proeven met zuignappen:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7605239">Van Giesen en anderen (2020)</a>, <a href="https://news.harvard.edu/gazette/story/2025/06/a-taste-for-microbes/">Harvard over bacteriën (2025)</a>.</li>
+      <li><b>Harten:</b> <a href="https://cob.silverchair.com/jeb/article-pdf/78/1/87/2413831/jexbio_78_1_87.pdf">Wells (1979)</a>, <a href="https://cob.silverchair.com/jeb/article-pdf/85/1/111/3193607/jexbio_85_1_111.pdf">Wells (1980)</a>, <a href="https://tonmo.com/threads/octopus-primary-heart-does-not-beat-while-swimming.17029/">citaten uit Wells en anderen (1987)</a>, <a href="https://www.livescience.com/how-many-hearts-does-an-octopus-have">Live Science</a>.</li>
+      <li><b>Het gat:</b> <a href="https://www.sci.news/biology/octopus-squeezing-behavior-15183.html">Xin en anderen (2026)</a> via Sci.News, <a href="https://connectsci.au/news/news-parent/10357/Octopuses-squeeze-through-tiny-holes-But-how">maten bij ConnectSci</a>.</li>
+      <li><b>Slaap:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10322707">Pophale en anderen (2023)</a>, bij drie dieren over 24 uur.</li>
+      <li><b>Verhalen:</b> <a href="https://pubmed.ncbi.nlm.nih.gov/20563906/">mensen herkennen (2010)</a>, <a href="https://en.wikipedia.org/wiki/Mimic_octopus">nabootsoctopus</a>, <a href="https://www.millersville.edu/biology/faculty/boal-pdf/23.boal-biol-rev-1996.pdf">Boal (1996)</a> over afkijken, <a href="https://news.uchicago.edu/story/octopuses-other-cephalopods-can-adjust-cold-editing-their-rna">RNA en kou (2023)</a>, <a href="https://www.space.com/40654-octopuses-are-not-aliens-panspermia.html">niet uit de ruimte</a>, <a href="https://en.wikipedia.org/wiki/Paul_the_Octopus">Paul</a>.</li>
+      <li><b>Voorouder:</b> <a href="https://www.popsci.com/environment/octopus-brain-evolution/">Popular Science</a>.</li>
+      <li><b>Levensloop en kweek:</b> <a href="https://animaldiversity.org/accounts/Octopus_vulgaris/">Animal Diversity Web</a>, <a href="https://news.uchicago.edu/story/what-causes-octopus-death-spiral-new-study-points-changes-cholesterol-production">Universiteit van Chicago (2022)</a>, <a href="https://www.mispeces.com/en/news/Nueva-Pescanova-withdraw-from-the-Canary-Islands-octopus-farm-project/">Mis Peces (juli 2026)</a>, <a href="https://this-is-vegan.com/en/octopus-farm-scrapped-nueva-pescanova/">This Is Vegan</a> over de omvang van de kwekerij.</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="huid.js?v=1"></script>
+<script src="cel.js?v=1"></script>
+<script src="arm.js?v=1"></script>
+<script src="lijf.js?v=1"></script>
+<script src="verhalen.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

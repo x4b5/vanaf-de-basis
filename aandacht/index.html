@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="aandacht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aandacht, vanaf de basis</title>
+<meta name="description" content="Wat is aandacht, waarom mis je dingen die voor je neus staan, en wordt onze aandacht echt korter? Met proeven op jezelf over zoeken, volhouden, twee dingen tegelijk doen en luisteren. Zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="aandacht.css?v=1">
+</head>
+<body>
+<header class="kop" id="begin">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="kopblad">
+      <div>
+        <h1>Waar let je op?</h1>
+        <p class="lede">Eerst een opdracht. Er bewegen vier witte en vier zwarte letters door het beeld. Tel hoe vaak een <b>witte</b> letter de rand raakt. Het duurt vijftien seconden en je moet er goed bij blijven. Lees pas daarna verder.</p>
+      </div>
+      <div class="proef">
+        <canvas id="tel-doek" role="img" aria-label="Vier witte en vier zwarte letters bewegen door een grijs vlak."></canvas>
+        <p id="tel-tekst" class="uitkomst" aria-live="polite">Tel alleen de witte letters. Elke keer dat er een de rand raakt, telt mee.</p>
+        <div id="tel-antwoord"></div>
+        <div class="rij"><button type="button" class="doe" id="tel-start">Begin met tellen</button></div>
+      </div>
+    </div>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De theorie, de rekenmodellen en de vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="missen">
+  <h2>Je mist wat je niet zoekt</h2>
+  <p id="tel-na" hidden>Had je het kruis gemist, dan ben je in goed gezelschap.</p>
+  <p>Halverwege de opdracht schuift er een zwart kruis door het beeld. Het is vijf seconden lang te zien en gaat dwars door het midden. Toch missen de meeste mensen het. Er is niets mis met hun ogen. Ze waren met iets anders bezig.</p>
+  <p>Dat is de kern van aandacht. Er komt veel meer binnen dan je kunt verwerken, dus je brein kiest. <b>Aandacht</b> is die keuze: het ene krijgt voorrang, en de rest krijgt minder. Meestal merk je er niets van, want je weet niet wat je mist.</p>
+  <h3>Je opdracht bepaalt wat je ziet</h3>
+  <p>Steven Most en zijn collega’s deden deze proef in 2001 met kruisen in vier tinten. Kies wat de mensen moesten volgen, en kijk welk kruis ze zagen.</p>
+  <figure class="proef">
+    <div class="rij" id="volg-keus" role="group" aria-label="Wat moesten mensen volgen?"></div>
+    <svg id="p-kruis" role="img" aria-labelledby="kruis-tekst"></svg>
+    <p id="kruis-tekst" class="uitkomst" aria-live="polite"></p>
+    <figcaption>Hoeveel procent van de deelnemers het kruis opmerkte. Naar Most en collega’s (2001), proef 1.</figcaption>
+  </figure>
+  <p>Een kruis valt dus niet op doordat het fel is. Het valt op als het lijkt op wat je zoekt. Je hebt een filter aangezet zonder het te weten.</p>
+  <p>De bekendste versie is een filmpje uit 1999. Daarin gooien mensen een bal over, en jij telt de worpen. Intussen loopt er iemand in een gorillapak of een vrouw met een paraplu door het beeld. Van de 192 kijkers zag 46 procent dat niet.</p>
+  <h3>Ervaring helpt niet altijd</h3>
+  <p>Trafton Drew vroeg in 2013 aan 24 radiologen om op longscans naar kleine knobbeltjes te zoeken. Dat is hun vak. In de laatste scan zat een plaatje van een gorilla, 48 keer zo groot als een gemiddeld knobbeltje. Twintig van de 24 zagen hem niet. Van hen hadden er twaalf er recht naar gekeken.</p>
+  <p>Kijken en opmerken zijn dus twee dingen. Dat het bij radiologen gebeurt, betekent niet dat ze slecht zoeken: ze vonden veel meer knobbeltjes dan leken. Ze zochten alleen geen gorilla.</p>
+  <details class="diep"><summary>Wat gebeurt er met het beeld dat je mist?</summary><div class="diep-in">
+    <p>Het verschijnsel heet <b>onoplettendheidsblindheid</b>. Er is al lang discussie over waar het misgaat. Volgens een <i>vroege</i> selectie, het idee van Donald Broadbent uit 1958, komt het gemiste beeld niet verder dan de eerste verwerking. Volgens een <i>late</i> selectie wordt het wel herkend, maar bereikt het je geheugen of je bewustzijn niet.</p>
+    <p>Beide kunnen kloppen. Nilli Lavie stelde voor dat het van de drukte afhangt. Vraagt je taak alle capaciteit, dan valt de rest vroeg weg. Is de taak makkelijk, dan glipt er meer door. Daarom is iemand die zich verveelt sneller afgeleid.</p>
+    <p>Er is ook een verwant verschijnsel: een verandering missen in een beeld waar je naar kijkt. Dat kun je op jezelf proberen bij <a href="../bewustzijn/#kamer">bewustzijn</a> en bij <a href="../psychologie/#verslag">psychologie</a>.</p>
+  </div></details>
+</section>
+
+<section id="zoeken">
+  <h2>Soms springt het eruit, soms moet je zoeken</h2>
+  <p>Een rood jasje op een grijs plein zie je meteen. Je eigen zwarte koffer op de band kost meer moeite. Meet het verschil. Je krijgt 24 korte rondes en zoekt steeds hetzelfde: de blauwe cirkel.</p>
+  <figure class="proef">
+    <svg id="p-zoek" viewBox="0 0 700 420" role="img" aria-label="Veld met gekleurde vormen. Tik op de blauwe cirkel."></svg>
+    <p id="zoek-tekst" class="uitkomst" aria-live="polite">Soms zijn alle andere vormen oranje cirkels. Soms staan er ook blauwe vierkanten tussen.</p>
+    <div class="rij"><button type="button" class="doe" id="zoek-start">Begin met zoeken</button></div>
+    <svg id="p-zoektijd" role="img" aria-label="Grafiek van je zoektijd bij 6, 14 en 26 vormen. Gestippeld: alleen op kleur. Doorgetrokken: op kleur en vorm samen."></svg>
+    <figcaption>Gestippelde lijn: het doel verschilt alleen in kleur. Doorgetrokken lijn: het doel is een combinatie van kleur en vorm.</figcaption>
+  </figure>
+  <p>Verschilt het doel in één duidelijk kenmerk, dan maakt het bijna niet uit hoeveel er omheen staat. Je ziet het in één keer. Heb je een combinatie nodig, blauw én rond, dan kost elke extra vorm tijd. Anne Treisman en Garry Gelade beschreven dat in 1980.</p>
+  <p>Kleur, beweging, grootte en stand werken het best om iets te laten opvallen. Daarom is een veiligheidshesje fel en knippert een zwaailicht. Het werkt alleen zolang niet alles fel is.</p>
+  <h3>Wat bijna nooit voorkomt, mis je vaker</h3>
+  <div class="naast">
+    <figure class="foto"><img src="foto/koffer.jpg" width="960" height="698" loading="lazy" alt="Röntgenbeeld van bagage in oranje, groen en blauw, met overlappende voorwerpen."><figcaption>Een tas op het scherm van een bagagescanner, in het Zwitserse verkeersmuseum. Foto: <a href="https://commons.wikimedia.org/wiki/File:Xray-verkehrshaus.jpg">IDuke</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>, verkleind.</figcaption></figure>
+    <div>
+      <p>Wie tassen controleert, ziet bijna nooit een wapen. Jeremy Wolfe bootste dat na. Zat het gezochte voorwerp in de helft van de beelden, dan misten mensen het in 7 procent van de gevallen. Zat het in 1 op de 100 beelden, dan misten ze het in <b>30 procent</b> van de gevallen.</p>
+      <p>Het voorwerp was even goed te zien. Maar wie honderd keer niets vindt, stopt eerder met zoeken. Dat speelt ook bij het bekijken van medische foto’s, waar de meeste mensen niets hebben.</p>
+    </div>
+  </div>
+  <details class="diep"><summary>De helling van de lijn, en waarom zoeken geen lampje is</summary><div class="diep-in">
+    <p>De zoektijd wordt beschreven met een rechte lijn:</p>
+    <div class="formule"><math display="block"><mrow><mi>T</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>·</mo><mi>n</mi></mrow></math></div>
+    <p><i>n</i> is het aantal vormen, <i>a</i> de tijd voor alles wat geen zoeken is, zoals tikken, en <i>b</i> de tijd per extra vorm. Bij een doel dat eruit springt ligt <i>b</i> vlak bij nul. Bij een letter T tussen letters L, een zoektaak waarbij niets je op weg helpt, is het 20 tot 50 milliseconden. Jouw proef geeft een schatting van <i>b</i> met de kleinste kwadraten over de drie medianen.</p>
+    <p>Treisman dacht dat je kenmerken overal tegelijk verwerkt, en dat aandacht nodig is om ze aan elkaar te plakken: haar <b>kenmerkintegratietheorie</b>. Later bleek de grens minder scherp. Wolfe legde een miljoen zoekbeurten naast elkaar en vond geen twee groepen, maar een glijdende schaal. In zijn model van <b>gestuurd zoeken</b> gebruikt je aandacht de kenmerken als gids. Bij de blauwe cirkel kun je alle oranje vormen overslaan, en dan hoef je nog maar de helft af te gaan.</p>
+    <p>Met Todd Horowitz noemde hij in 2017 vijf dingen die het zoeken sturen: wat uit zichzelf opvalt, wat je zoekt, wat je van zo’n plek weet, wat iets je oplevert en waar je het net nog vond.</p>
+  </div></details>
+</section>
+
+<section id="richten">
+  <h2>Je aandacht beweegt los van je ogen</h2>
+  <p>Meestal kijk je naar waar je op let. Maar het kan ook anders. Je kijkt je gesprekspartner aan en houdt intussen de deur in de gaten. Hermann von Helmholtz merkte dat in de negentiende eeuw al: hij kon zijn aandacht vooraf op een plek richten terwijl zijn ogen op één punt bleven.</p>
+  <p>Michael Posner maakte er een meting van. Kijk naar het midden. Een pijl zegt waar er straks waarschijnlijk een stip komt. In één op de vijf rondes klopt dat niet.</p>
+  <figure class="proef">
+    <div class="naast">
+      <div><svg id="p-pijl" viewBox="0 0 700 220" role="img" aria-label="Twee vakken met een pijl ertussen. In een van de vakken verschijnt een zwarte stip."></svg><button type="button" class="groot" id="pijl-nu" disabled>Druk zodra je de stip ziet</button><div class="rij" style="margin-top:12px"><button type="button" class="doe" id="pijl-start">Begin</button></div></div>
+      <div><p id="pijl-tekst" class="uitkomst" aria-live="polite">Houd je ogen in het midden. Het duurt ongeveer anderhalve minuut. De spatiebalk werkt ook.</p><svg id="p-pijltijd" role="img" aria-label="Twee balken: je reactietijd als de pijl klopte en als hij niet klopte."></svg></div>
+    </div>
+  </figure>
+  <p>Het verschil is klein, vaak enkele tientallen milliseconden, maar het komt steeds terug. De pijl verplaatst iets in je hoofd naar links of rechts, nog voor er iets te zien is. Klopt hij niet, dan moet je eerst terug.</p>
+  <h3>Twee netwerken die om het stuur vechten</h3>
+  <p>Soms richt jij je aandacht. Soms doet de wereld het voor je, bijvoorbeeld als er een glas valt. Dat zijn in de hersenen voor een deel verschillende netwerken. Kies een situatie en tik op een cijfer.</p>
+  <figure class="proef">
+    <div class="rij" id="brein-keus" role="group" aria-label="Kies een situatie"></div>
+    <svg id="p-brein" role="img" aria-label="De rechter hersenhelft van opzij, voorkant rechts, met zeven gebieden die bij aandacht horen."></svg>
+    <p id="brein-sit" class="uitkomst" aria-live="polite"></p>
+    <div class="cijferlijst" id="brein-lijst"></div>
+    <p id="brein-tekst" aria-live="polite"></p>
+    <figcaption>Schematisch. Gestreept omlijnd ligt diep in het midden. Naar het overzicht van Corbetta, Patel en Shulman (2008).</figcaption>
+  </figure>
+  <p>Je hebt beide nodig. Zonder het eerste netwerk maak je niets af. Zonder het tweede merk je de auto niet die op je afkomt. Afgeleid worden is dus geen storing. Het is een alarm dat ook afgaat als er niets aan de hand is.</p>
+  <h3>Als de helft van de wereld wegvalt</h3>
+  <div class="naast">
+    <figure class="proef"><svg id="p-klok" viewBox="0 0 320 300" role="img" aria-labelledby="klok-tekst"></svg><div class="rij" id="klok-keus" role="group" aria-label="Wie tekende de klok?"></div><p id="klok-tekst" class="uitkomst" aria-live="polite"></p><figcaption>Nagemaakt voorbeeld van zo’n tekening.</figcaption></figure>
+    <div>
+      <p>Na een beroerte kan iemand één kant kwijtraken zonder blind te zijn. Hij eet de rechterhelft van zijn bord leeg, scheert de rechterhelft van zijn gezicht en tekent een klok met alle cijfers aan één kant. Dat heet <b>neglect</b>.</p>
+      <p>Het komt vaak voor: bij ongeveer 38 procent van de mensen met schade rechts in de hersenen, en bij 18 procent met schade links. Bij schade rechts verdwijnt de linkerkant.</p>
+      <p>In Milaan vroegen onderzoekers patiënten om zich het domplein voor te stellen, staand tegenover de dom. Ze noemden alleen de gebouwen rechts. Daarna moesten ze in gedachten op de trappen van de dom gaan staan. Nu noemden ze de andere gebouwen. Ook in het geheugen ontbrak dus steeds de linkerkant.</p>
+      <p class="bij">Merk je zoiets plotseling bij iemand, denk dan aan een beroerte en bel 112.</p>
+    </div>
+  </div>
+  <details class="diep"><summary>Schijnwerper, wedstrijd, of geen van beide</summary><div class="diep-in">
+    <p>Aandacht wordt vaak een <b>schijnwerper</b> genoemd: een lichtkring die je over de wereld beweegt. Dat past goed bij de proef van Posner. Het beeld houdt op bij mensen die twee dingen door elkaar heen zien en er toch één kunnen volgen. Je kunt dus ook op een ding letten en niet alleen op een plek.</p>
+    <p>Robert Desimone en John Duncan draaiden het in 1995 om. Alles in beeld vecht om dezelfde hersencellen, en aandacht is de uitkomst van die <b>wedstrijd</b>. Wat je zoekt, krijgt een duwtje. Er is dan geen lamp en niemand die hem vasthoudt.</p>
+    <p>William James schreef in 1890: iedereen weet wat aandacht is. In 2019 schreef een groep onderzoekers onder leiding van Bernhard Hommel een artikel met de titel ‘Niemand weet wat aandacht is’. Hun punt: het woord dekt zoveel verschillende processen dat het niets meer verklaart. Zoeken, volhouden, wisselen en richten hebben elk hun eigen mechanisme. Lees ‘aandacht’ op deze pagina daarom als verzamelnaam.</p>
+    <p>Ook in taalmodellen bestaat iets dat ‘attention’ heet. Dat is een rekensom die bepaalt hoe zwaar elk eerder woord meetelt. De naam is geleend. Hoe dat werkt, staat bij <a href="../ai-toepassen/">Werken met Claude</a>.</p>
+  </div></details>
+</section>
+
+<section id="feest">
+  <h2>Op een feestje hoor je maar één gesprek</h2>
+  <p>In een volle kamer versta je degene tegenover je, terwijl er tien anderen even hard praten. Colin Cherry onderzocht dat in 1953 door mensen in elk oor een ander verhaal te laten horen. Hier doe je het met lezen. Lees alleen de <mark>gemarkeerde</mark> woorden, liefst hardop en vlot.</p>
+  <figure class="proef">
+    <div class="rij"><button type="button" class="doe" id="feest-start">Toon de tekst</button></div>
+    <p id="feest-tekst" hidden></p>
+    <div class="rij"><button type="button" id="feest-klaar" hidden>Ik heb het gelezen</button></div>
+    <div id="feest-uit" aria-live="polite"></div>
+  </figure>
+  <p>Bij Cherry wisten mensen achteraf nauwelijks iets over het andere oor. Ze hoorden wel dat er een stem was, en of het een man of een vrouw was. De inhoud was weg.</p>
+  <p>Eén ding komt er soms doorheen: je eigen naam. In twee onderzoeken, uit 1959 en 1995, merkte ongeveer <b>een derde</b> van de mensen dat hun naam in het genegeerde oor werd genoemd. Twee derde dus niet, ook al voelt het op een feestje alsof je je naam altijd hoort. De keren dat je hem mist, ken je niet.</p>
+  <p>Wie hem hoorden, was een verrassing. Van de mensen met een klein werkgeheugen hoorde 65 procent de eigen naam, van de mensen met een groot werkgeheugen maar 20 procent. Je naam horen was in deze proef geen teken van goede aandacht. Het betekende dat het filter lekte.</p>
+</section>
+
+<section id="tegelijk">
+  <h2>Twee dingen tegelijk is meestal om en om</h2>
+  <p>Lopen en praten gaat samen, want lopen gaat vanzelf. Maar twee dingen waar je bij moet nadenken, doe je zelden echt tegelijk. Je schakelt heen en weer. Meet wat dat kost met twee heel makkelijke vragen over een cijfer.</p>
+  <figure class="proef">
+    <div class="naast">
+      <div><div id="wissel-kaart" aria-live="off"></div><div class="twee" style="margin-top:12px"><button type="button" id="wissel-l" disabled>even<br>of kleiner dan 5</button><button type="button" id="wissel-r" disabled>oneven<br>of groter dan 5</button></div><div class="rij" style="margin-top:12px"><button type="button" class="doe" id="wissel-start">Begin</button></div></div>
+      <div><p id="wissel-tekst" class="uitkomst" aria-live="polite">Je krijgt 48 cijfers, samen ongeveer een minuut. De pijltjestoetsen links en rechts werken ook.</p><svg id="p-wissel" role="img" aria-label="Twee balken: je tijd per cijfer als de taken na elkaar kwamen en als ze om en om kwamen."></svg></div>
+    </div>
+  </figure>
+  <p>Omschakelen is dus zelf werk. Je moet de ene regel loslaten en de andere ophalen. Dat blijft een beetje kosten, ook als je ruim de tijd krijgt om je voor te bereiden.</p>
+  <h3>Bellen in de auto</h3>
+  <p>In 2018 werden 93 onderzoeken naar bellen achter het stuur samengenomen, met 4.382 deelnemers. Wie belt, reageert trager, mist meer en botst vaker in de rijsimulator. Dat gold ook voor <b>handsfree</b> bellen. Je handen waren het probleem niet, of in elk geval niet het enige. Nummers intoetsen maakte het nog erger, want dan zijn ook je ogen weg.</p>
+  <p>Praten met een passagier gaf in dit overzicht een vergelijkbaar nadeel. Vaak wordt gezegd dat een passagier meekijkt en stilvalt als het druk wordt. Dat kan helpen, maar het haalt het nadeel niet zomaar weg.</p>
+  <h3>Gestoord worden kost meer dan de storing</h3>
+  <p>Gloria Mark volgde in 2005 mensen op kantoor. Werk dat werd onderbroken en dezelfde dag weer werd opgepakt, bleef gemiddeld 25 minuten liggen. Daar is een hardnekkig verhaal van gemaakt: je zou na elke melding 23 minuten nodig hebben om je weer te concentreren. Dat is niet gemeten. In die tijd deden mensen gewoon ander werk.</p>
+  <p>Wat een onderbreking echt doet, onderzocht ze in 2008 met 48 studenten. Ze waren mét onderbrekingen zelfs sneller klaar, en maakten niet duidelijk meer fouten. Ze schreven wel korter, en voelden meer stress, haast en frustratie. Je haalt het in, en je betaalt het op een andere manier.</p>
+  <details class="diep"><summary>Wisselkosten, mengkosten en wat er na voorbereiding overblijft</summary><div class="diep-in">
+    <p>Arthur Jersild liet in 1927 mensen al lijsten afwerken met één soort som of met twee soorten om en om. Jouw proef lijkt daarop. Het verschil bevat twee dingen:</p>
+    <ul>
+      <li><b>Mengkosten</b>: je bent trager in een blok met twee taken, ook als de taak een keer hetzelfde blijft. Je moet beide regels paraat houden.</li>
+      <li><b>Wisselkosten</b>: je bent nog wat trager op het moment dat de taak echt verandert.</li>
+    </ul>
+    <p>Robert Rogers en Stephen Monsell haalden die uit elkaar met een vast patroon: twee keer taak A, twee keer taak B. Dan zitten herhalen en wisselen in hetzelfde blok. Meer voorbereidingstijd maakt de wisselkosten kleiner, maar er blijft een rest over. Over de oorzaak is geen overeenstemming. De ene uitleg is dat je de nieuwe regel pas helemaal kunt instellen als het cijfer er staat. De andere is dat de vorige regel nog nawerkt.</p>
+    <p>In deze proef zitten ook dezelfde knoppen aan beide taken vast. Een 4 is even én kleiner dan 5, dus links en links. Een 3 is oneven maar kleiner dan 5: rechts of links. Zulke botsingen vergroten het verschil.</p>
+  </div></details>
+</section>
+
+<section id="dwalen">
+  <h2>Je gedachten gaan er vanzelf vandoor</h2>
+  <p>Tot nu toe was er steeds iets dat je afleidde. Dat is niet nodig. Bij saai werk doe je het zelf. Druk hieronder bij elk cijfer, maar <b>niet bij de 3</b>. Het duurt anderhalve minuut, en saai is precies de bedoeling.</p>
+  <figure class="proef">
+    <div class="naast">
+      <div><div id="dwaal-scherm" role="img" aria-label="Vlak waarin steeds kort een cijfer verschijnt."></div><button type="button" class="groot" id="dwaal-druk" style="margin-top:12px" disabled>Druk, behalve bij de 3</button><div class="rij" style="margin-top:12px"><button type="button" class="doe" id="dwaal-start">Begin</button></div></div>
+      <div><p id="dwaal-tekst" class="uitkomst" aria-live="polite">Je krijgt 72 cijfers, waarvan 8 keer een 3. De spatiebalk werkt ook.</p><div id="dwaal-vraag"></div><svg id="p-dwaal" role="img" aria-label="Elke druk als stip in de tijd. Onderaan de acht drieën: een groen rondje is goed, een kruis is fout."></svg></div>
+    </div>
+    <figcaption>Onderaan de acht drieën: een groen rondje is goed ingehouden, een kruis is toch gedrukt.</figcaption>
+  </figure>
+  <p>Het lastige is juist dat je steeds hetzelfde doet. Je hand gaat door op de automaat, en je merkt pas bij de 3 dat jij er niet meer bij was. Bij gezonde vrijwilligers die dit tien keer achter elkaar deden, ging het bij 41 procent van de drieën mis.</p>
+  <h3>Hoe vaak dwaal je af?</h3>
+  <p>Matthew Killingsworth en Daniel Gilbert stuurden 2.250 mensen op willekeurige momenten een vraag op hun telefoon. In 47 procent van de gevallen dachten ze aan iets anders dan wat ze deden. Dat getal wordt veel aangehaald, maar het hangt sterk af van hoe je het vraagt. Met andere antwoordmogelijkheden kom je ergens uit tussen 10 en 60 procent.</p>
+  <p>Afdwalen is ook niet alleen verlies. Je denkt dan vaak aan wat nog komt of wat je nog moet regelen. Vervelend wordt het pas als je er niet voor kiest, of als je achter het stuur zit.</p>
+  <h3>Na een half uur zakt het in</h3>
+  <div class="naast">
+    <figure class="foto"><img src="foto/radar.jpg" width="960" height="727" loading="lazy" alt="Een vrouw in uniform met koptelefoon zit aan een radartoestel vol knoppen."><figcaption>Denise Miley aan de radar in Bawdsey, mei 1945. Foto: <a href="https://commons.wikimedia.org/wiki/File:WAAF_radar_operator_Denise_Miley_plotting_aircraft_on_a_cathode_ray_tube_in_the_Receiver_Room_at_Bawdsey_'Chain_Home'_station,_May_1945._CH15332.jpg">fotograaf van de Britse luchtmacht, Imperial War Museums</a>, publiek domein, verkleind.</figcaption></figure>
+    <div>
+      <p>In de Tweede Wereldoorlog misten radarwaarnemers onderzeeërs die wel op hun scherm stonden. Norman Mackworth zocht uit waarom. Hij liet mensen twee uur lang naar een wijzer kijken die elke seconde een stapje deed. Heel soms sloeg de wijzer een stap over, en dat moesten ze melden.</p>
+      <p>De grootste daling kwam al in het eerste half uur. Een pauze na dat half uur herstelde de prestatie. Afwisselen werkte dus beter dan beter je best doen.</p>
+    </div>
+  </div>
+  <h3>Als het sturen altijd moeite kost</h3>
+  <p>Bij <b>ADHD</b> is de aandacht niet simpelweg te klein. Mensen met ADHD kunnen soms urenlang in iets opgaan. Het sturen is lastig: beginnen, volhouden, stoppen en op het juiste moment wisselen. Het moet al in de kindertijd spelen, op meer plekken dan alleen school of werk, en je leven echt in de weg zitten. Af en toe een 3 missen zegt daar niets over.</p>
+  <p>In Nederland had 3,2 procent van de volwassenen in een jaar ADHD, volgens een groot onderzoek van het Trimbos-instituut. Van de kinderen van 4 tot 12 heeft volgens de ouders 4,7 procent het. Het gebruik van medicijnen is sterk gegroeid, van 78.000 mensen in 2006 naar bijna 300.000 in 2023. Dat betekent niet dat ADHD zelf verviervoudigd is: het wordt ook vaker herkend, vooral bij vrouwen en volwassenen.</p>
+  <p class="bij">Dit is uitleg en geen medisch advies. Herken je jezelf hierin en heb je er last van, bespreek het dan met je huisarts.</p>
+</section>
+
+<section id="korter">
+  <h2>Hebben we minder aandacht dan een goudvis?</h2>
+  <div class="naast">
+    <figure class="foto"><img src="foto/goudvis.jpg" width="818" height="400" loading="lazy" alt="Een oranje goudvis van opzij, van dichtbij."><figcaption>De goudvis wordt onterecht beschuldigd. Foto: <a href="https://commons.wikimedia.org/wiki/File:Common_goldfish.JPG">Bjwebb</a>, publiek domein.</figcaption></figure>
+    <div><p>Je hebt het vast gehoord: onze aandacht is gekrompen tot acht seconden, en een goudvis haalt er negen. Volg het spoor van dat getal terug naar de bron.</p></div>
+  </div>
+  <div class="proef"><ol id="spoor" aria-live="polite"></ol><div class="rij"><button type="button" class="doe" id="spoor-verder">En waar haalden zij het vandaan?</button></div></div>
+  <p>Er is dus geen meting. Die kan er ook niet zijn, want ‘de aandachtsspanne’ bestaat niet als vast getal. Hoe lang je ergens bij blijft, hangt af van wat het is. Dezelfde persoon haakt na tien seconden af bij een folder en kijkt drie uur naar een film.</p>
+  <h3>Wat er wel is gemeten</h3>
+  <p>Gloria Mark hield bij hoe lang mensen naar één scherm kijken voor ze naar een ander scherm of venster gaan.</p>
+  <figure class="proef"><svg id="p-scherm" role="img" aria-label="Gemiddelde tijd op één scherm: 150 seconden in 2003, 75 in 2012 en 47 rond 2020."></svg><figcaption>Gemiddelde tijd op één scherm of venster, bij kantoorwerk. Bron: Gloria Mark, Universiteit van Californië. Het zijn verschillende groepen mensen en verschillende meetmethoden.</figcaption></figure>
+  <p>We wisselen dus vaker. Maar dat is gedrag, en geen vermogen. Je hebt nu ook veel meer vensters om naartoe te gaan. Kúnnen we het ook minder goed? Daar bestaat een test voor. Je streept daarbij onder tijdsdruk bepaalde letters aan. Onderzoekers verzamelden 179 onderzoeken met die test uit de jaren 1990 tot 2021, samen goed voor 21.291 mensen.</p>
+  <div class="proef"><p><b>Hoe deden volwassenen het in 2021, vergeleken met 1990?</b></p><div class="rij" id="raad" role="group" aria-label="Jouw schatting"></div><div id="raad-uit" hidden aria-live="polite"><p class="uitkomst" style="min-height:0" id="raad-kop"></p><p>Volwassenen scoorden in de loop van de jaren iets <b>beter</b>. Bij kinderen was de score niet duidelijk veranderd, maar ze maakten wel meer fouten. Het effect is klein tot matig. In de Duitstalige landen, waar de meeste gegevens vandaan komen, was de stijging apart niet aan te tonen.</p></div></div>
+  <p>Dat onze aandacht instort, is dus niet aangetoond. Dat ons gedrag is veranderd wel. Dat is een belangrijk verschil, want gedrag kun je veranderen.</p>
+</section>
+
+<section id="schermen">
+  <h2>Je aandacht is geld waard</h2>
+  <div class="naast">
+    <div>
+      <p>In 1971 schreef de econoom Herbert Simon dat een overvloed aan informatie zorgt voor armoede aan aandacht. Informatie kost aandacht, dus wie veel informatie heeft, komt aandacht tekort. Vijftig jaar later zijn er bedrijven die daarvan leven. Jij betaalt niets, en zij verkopen de tijd dat je kijkt.</p>
+      <p>Daar hoort een ontwerp bij: een lijst zonder einde, een filmpje dat vanzelf begint, een rood bolletje. Al die dingen gebruiken het alarm uit het tweede netwerk.</p>
+      <p>Willen mensen dat zelf ook? Economen lieten deelnemers een grens instellen voor hun eigen gebruik. Velen deden dat, en gingen flink minder op hun telefoon. De onderzoekers schatten dat <b>31 procent</b> van de tijd op sociale media komt door gebrek aan zelfbeheersing. De rest is tijd die mensen er zelf aan willen besteden.</p>
+    </div>
+    <figure class="foto"><img src="foto/metro.jpg" width="960" height="720" loading="lazy" alt="Reizigers in de metro van Seoul, bijna allemaal kijken ze op hun telefoon."><figcaption>De metro van Seoul, november 2010. Foto: <a href="https://commons.wikimedia.org/wiki/File:People_engaging_with_their_phones_on_the_Seoul_Metro_-_5166351572_4e33242d3e_o.jpg">Marc Smith</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, verkleind.</figcaption></figure>
+  </div>
+  <h3>Hak je eigen dag in stukken</h3>
+  <p>Hieronder staat een werkdag van acht uur. Roze is de tijd die een onderbreking kost, met het terugkomen erbij. Groen zijn stukken van minstens 25 minuten waarin niemand je stoort. Grijs is te kort om ergens in te komen.</p>
+  <figure class="proef">
+    <div class="rij" id="dag-manier" role="group" aria-label="Wanneer komen de meldingen binnen?"></div>
+    <svg id="p-dag" role="img" aria-labelledby="dag-tekst"></svg>
+    <div class="naast"><div><label for="dag-n">Meldingen waar je op kijkt <output id="o-dag-n" for="dag-n"></output></label><input type="range" id="dag-n" min="0" max="80" value="24"></div><div><label for="dag-t">Kijken en weer terugkomen <output id="o-dag-t" for="dag-t"></output></label><input type="range" id="dag-t" min="1" max="15" value="4"></div></div>
+    <p id="dag-tekst" class="uitkomst" aria-live="polite"></p>
+    <figcaption>Een rekenvoorbeeld. Hoe lang terugkomen duurt, verschilt per persoon en per klus, dus stel het zelf in.</figcaption>
+  </figure>
+  <p>Het gaat minder om hoeveel meldingen je krijgt dan om wanneer. Bij vier minuten per keer hakken vierentwintig losse meldingen bijna de helft van de dag stuk. Dezelfde vierentwintig in drie bundels laten twee lange stukken over.</p>
+  <p>Dit is ook met mensen geprobeerd. In India kregen ruim 200 deelnemers twee weken lang hun meldingen op verschillende manieren. Drie keer per dag gebundeld werkte het best: ze voelden zich productiever, aandachtiger en minder gestrest. Elk uur een bundel hielp nauwelijks. Helemaal geen meldingen ook niet, want die groep werd juist onrustiger. Het is één onderzoek, dus houd het bij een aanwijzing.</p>
+  <h3>En als hij alleen maar op tafel ligt?</h3>
+  <p>Een bekend onderzoek uit 2017 beweerde dat een telefoon in de buurt al genoeg is om slechter te denken, ook als hij uitstaat. Dat is vaak herhaald. Alles samen vond een overzicht met 22 onderzoeken een klein nadeel voor het geheugen, en geen aantoonbaar nadeel voor de aandacht. Een later overzicht van 56 onderzoeken kwam op ongeveer hetzelfde uit. Leg hem dus gerust weg, maar verwacht er geen wonderen van.</p>
+  <details class="diep"><summary>De kans op een heel half uur</summary><div class="diep-in">
+    <p>Als meldingen op willekeurige momenten komen, met gemiddeld λ per minuut, dan is de kans dat je vanaf een willekeurig moment <i>t</i> minuten niets hoort:</p>
+    <div class="formule"><math display="block"><mrow><mi>P</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></mrow></math></div>
+    <p>Deze kans daalt steil. Met <i>t</i> = 25 minuten en een dag van 480 minuten is λ het aantal meldingen gedeeld door 480. <span id="dag-kans"></span></p>
+    <p>In het echt komen meldingen niet willekeurig, maar in vlagen, omdat mensen op elkaar reageren. Dan zijn de rustige stukken langer dan deze formule zegt. Het model laat ook weg dat mensen zichzelf onderbreken. In het veldwerk van Mark kwam dat veel voor, en na een onderbreking door jezelf duurde het zelfs langer voor je terug was: gemiddeld 29 minuten, tegen 23 minuten na een onderbreking van buiten.</p>
+    <p>Het verschil in uitkomst tussen ‘telefoon op tafel’-onderzoeken is groot: het overzicht van 22 onderzoeken vond gemiddeld <i>g</i> = −0,14, met −0,23 voor geheugen en −0,07 voor aandacht. Het laatste verschilde niet aantoonbaar van nul.</p>
+  </div></details>
+</section>
+
+<section id="geven">
+  <h2>Aandacht kun je ook geven</h2>
+  <p>Tot hier was aandacht iets van jou alleen: een filter, een voorraad, iets dat je kunt verliezen. Maar je zegt ook dat je iemand aandacht <i>geeft</i>. Voor de ander is dat iets heel anders dan een filter. Het begint vroeg.</p>
+  <figure class="proef">
+    <svg id="p-kijk" viewBox="0 0 640 360" role="group" aria-label="Een gezicht met vijf dingen eromheen: bal, beker, blok, ster en lamp. De ogen kijken naar een ervan."></svg>
+    <p id="kijk-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="rij"><button type="button" class="doe" id="kijk-volg">Volgende blik</button><button type="button" id="kijk-wit" aria-pressed="false">Maak het oogwit donker</button></div>
+  </figure>
+  <p>Je leest een blik zonder moeite. Rond tien tot elf maanden begint een baby dat ook te doen: hij kijkt waar jij naar kijkt. Kinderen die dat goed deden, begrepen een paar maanden later gemiddeld meer woorden. Dat is logisch, want zo weet je waar het woord ‘bal’ bij hoort. Ons oogwit helpt daarbij. Met donker oogwit, zoals bij veel apen, is een blik veel lastiger te volgen.</p>
+  <h3>Een gezicht dat niets teruggeeft</h3>
+  <p>Edward Tronick liet in de jaren zeventig moeders eerst gewoon met hun baby spelen. Daarna moesten ze even met een strak gezicht terugkijken, zonder te reageren. De baby probeert van alles om haar terug te krijgen, en wordt dan onrustig of kijkt weg. Een overzicht van tientallen herhalingen bevestigt het: minder vrolijkheid, minder oogcontact, meer onvrede. En als de moeder weer meedoet, is de baby niet meteen de oude.</p>
+  <p>Even op je telefoon kijken is niet hetzelfde als die proef, en iedere ouder is weleens afwezig. Wat de proef laat zien, is hoe jong mensen al merken of er iemand bij ze is.</p>
+  <h3>Wie heeft het licht?</h3>
+  <p>De socioloog Charles Derber luisterde naar gewone gesprekken en hoorde steeds twee soorten antwoorden. Het ene laat de aandacht bij de ander, het andere trekt haar naar jezelf. Een vriendin vertelt je iets. Kies wat je zou zeggen.</p>
+  <div class="proef"><div class="naast"><svg id="p-gesprek" role="img" aria-label="Twee mensen met een vraagteken ertussen. De groene markering staat bij wie de aandacht heeft."></svg><div id="gesprek-vak" aria-live="polite"></div></div></div>
+  <p>Een eigen ervaring vertellen is niet fout. Vaak is het bedoeld als troost, en soms werkt het zo. Een goede raad kan ook precies zijn wat iemand zoekt. Maar probeer het gesprek eens drie keer op een andere manier, en kijk wat je na afloop van haar weet.</p>
+  <h3>We merken niet dat de ander er niet is</h3>
+  <div class="naast">
+    <div>
+      <p>Hanne Collins en haar collega’s lieten vreemden met elkaar praten en vroegen tussendoor of ze nog luisterden. In <b>24 procent</b> van de gevallen waren mensen met hun gedachten elders. Hun gesprekspartner had dat meestal niet door. Sprekers dachten dat er beter geluisterd werd dan in het echt gebeurde.</p>
+      <p>Knikken en ‘hm-hm’ zijn dus makkelijk na te doen. Een vraag die verdergaat op wat iemand net zei, is dat niet. Daarvoor moet je het gehoord hebben.</p>
+      <p>Bij stellen is ook gekeken naar de telefoon aan tafel. Over 30 groepen met ruim 9.000 mensen hing een partner die vaak op zijn telefoon zit samen met iets minder tevredenheid over de relatie. Wat oorzaak is en wat gevolg, kun je daar niet uit aflezen. Misschien pak je je telefoon ook eerder als het al stroef loopt.</p>
+    </div>
+    <figure class="foto"><img src="foto/lezen.jpg" width="500" height="560" loading="lazy" alt="Schilderij van een moeder die een kind voorleest."><figcaption>Samen in één boek. Carlton Alfred Smith, <i>Moeder en kind lezen een verhaal</i>. Via <a href="https://commons.wikimedia.org/wiki/File:Carlton_Alfred_Smith_-_Mother_and_child_reading_a_story.jpg">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
+  </div>
+  <h3>De zeldzaamste vorm van vrijgevigheid</h3>
+  <blockquote>Aandacht is de zeldzaamste en zuiverste vorm van vrijgevigheid.</blockquote>
+  <p>Dat schreef de Franse filosoof Simone Weil in 1942 aan de dichter Joë Bousquet, die sinds de Eerste Wereldoorlog verlamd in bed lag. Bij haar is aandacht geen inspanning met gefronste wenkbrauwen. Het is eerder ophouden met invullen: wachten, en de ander laten zijn wie hij is. Haar leven en denken hebben een eigen pagina: <a href="../simone-weil/">Simone Weil</a>.</p>
+  <p>Leg dat naast het begin van deze pagina. Je ziet vooral waar je naar zoekt. Wie luistert om zijn eigen antwoord te kunnen geven, hoort wat bij dat antwoord past. De rest schuift voorbij als een zwart kruis.</p>
+</section>
+
+<section id="helpt">
+  <h2>Wat kun je ermee?</h2>
+  <p>Er wordt veel verkocht om je aandacht te verbeteren. Dit is wat het onderzoek op deze pagina ondersteunt, en hoe sterk.</p>
+  <div class="helpt">
+    <div><b>Eén ding tegelijk</b><p>Goed onderbouwd. Wisselen kost tijd en moeite, ook bij simpele taken. In het verkeer het meest van belang.</p></div>
+    <div><b>Pauze of wisselen van taak</b><p>Goed onderbouwd voor saai kijkwerk. De prestatie zakt binnen een half uur en komt na een pauze terug.</p></div>
+    <div><b>Meldingen bundelen</b><p>Aanwijzing uit één onderzoek. Drie vaste momenten werkte beter dan alles meteen, en ook beter dan niets.</p></div>
+    <div><b>Telefoon uit het zicht</b><p>Klein effect op geheugen, geen aantoonbaar effect op aandacht. Dat je hem dan ook minder pakt, is een ander voordeel.</p></div>
+    <div><b>Mindfulness</b><p>Klein tot matig effect over 111 onderzoeken met loting. Vergeleken met een andere cursus is het verschil kleiner dan vergeleken met niets doen.</p></div>
+    <div><b>Genoeg slapen</b><p>Goed onderbouwd. Volgehouden aandacht lijdt als een van de eerste dingen onder slaaptekort. Zie <a href="../slaap/">slaap</a>.</p></div>
+    <div><b>Vraag door</b><p>Kost niets. Bij het gesprek hierboven zag je wat het oplevert: je weet daarna iets wat je nog niet wist.</p></div>
+  </div>
+</section>
+
+<section id="jij">
+  <h2>Wat je over jezelf hebt gemeten</h2>
+  <p>Deze uitslagen staan alleen in jouw browser. Het zijn korte proefjes met weinig metingen, dus ze zeggen iets over hoe aandacht werkt en weinig over hoe goed jij bent.</p>
+  <ul class="uitslag" id="uitslag"></ul>
+  <div class="rij"><button type="button" id="wis">Wis mijn uitslagen</button></div>
+  <details class="diep"><summary>Bronnen en vakliteratuur</summary><div class="diep-in">
+  <ol class="literatuur">
+    <li>S.B. Most e.a., <a href="https://www.psychologicalscience.org/journals/psychological-science/1467-9280.00303/">How not to be seen</a> (Psychological Science, 2001). De proef bovenaan en de vier kruisen.</li>
+    <li>D.J. Simons en C.F. Chabris, <a href="https://journals.sagepub.com/doi/10.1068/p281059">Gorillas in our midst</a> (Perception, 1999), met de cijfers samengevat door <a href="https://www.tutor2u.net/psychology/reference/simons-and-chabris-1999">tutor2u</a>.</li>
+    <li>T. Drew e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612">The invisible gorilla strikes again</a> (Psychological Science, 2013). De radiologen.</li>
+    <li>A. Treisman en G. Gelade, <a href="https://www.cs.princeton.edu/courses/archive/spring08/cos598B/Readings/TreismanGelade1980.pdf">A feature-integration theory of attention</a> (Cognitive Psychology, 1980). Lees daarna J.M. Wolfe, <a href="https://www.cns.nyu.edu/~msl/courses/2223/Readings/WolfeMillionTrials.pdf">What can 1 million trials tell us about visual search?</a> (1998).</li>
+    <li>J.M. Wolfe en T.S. Horowitz, <a href="https://search.bwh.harvard.edu/new/pubs/FiveFactors_Wolfe-Horowitz_2017.pdf">Five factors that guide attention in visual search</a> (Nature Human Behaviour, 2017).</li>
+    <li>J.M. Wolfe, T.S. Horowitz en N.M. Kenner, Rare items often missed in visual searches (Nature, 2005), aangehaald in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4224304">dit vervolgonderzoek</a>.</li>
+    <li>M. Corbetta, G. Patel en G.L. Shulman, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2441869">The reorienting system of the human brain</a> (Neuron, 2008). De twee netwerken, neglect en de blauwe kern.</li>
+    <li>Prevalentie van neglect na een beroerte, 41 onderzoeken met 6.324 patiënten, samengevat in <a href="https://www.eurekalert.org/news-releases/929733">dit persbericht</a> (2021).</li>
+    <li>B. Hommel e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6848248">No one knows what attention is</a> (Attention, Perception &amp; Psychophysics, 2019).</li>
+    <li>A.R.A. Conway, N. Cowan en M.F. Bunting, <a href="https://memory.psych.missouri.edu/assets/doc/articles/2001/conway-et-al-pbr-2001.pdf">The cocktail party phenomenon revisited</a> (2001). Je eigen naam, met de eerdere cijfers van Moray en van Wood en Cowan.</li>
+    <li>A. Kiesel e.a., <a href="https://www.psychologie.uni-freiburg.de/Members/kiesel/Publications/Kieseletal2010PsychologicalBulletin.pdf/at_download/file">Control and interference in task switching</a> (Psychological Bulletin, 2010). Overzicht van wisselkosten.</li>
+    <li>J.K. Caird e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/29351023/">Does talking on a cell phone, with a passenger, or dialing affect driving performance?</a> (Human Factors, 2018).</li>
+    <li>G. Mark, D. Gudith en U. Klocke, The cost of interrupted work: more speed and stress (2008). Over de herkomst van de 23 minuten: <a href="https://scienceblog.com/23-minutes-return-focus-interruption/">ScienceBlog</a>.</li>
+    <li>De proef met de 3, bij 25 gezonde vrijwilligers: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2246084">PMC2246084</a>. De taak komt van I.H. Robertson e.a. (1997).</li>
+    <li>M.A. Killingsworth en D.T. Gilbert, <a href="https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/">A wandering mind is an unhappy mind</a> (Science, 2010), met de kanttekening van P. Seli e.a., <a href="https://pure.psu.edu/en/publications/how-pervasive-is-mind-wandering-really/">How pervasive is mind wandering, really?</a> (2018).</li>
+    <li>N.H. Mackworth (1948), besproken in <a href="https://www.nap.edu/read/2045/chapter/8">dit handboek</a> en in <a href="https://ora.ox.ac.uk/objects/uuid:8defa456-f46c-457d-b8cc-f5d5f29e3dbc/files/r4b29b6363">dit onderzoek uit Oxford</a>.</li>
+    <li>ADHD: <a href="https://www.nji.nl/cijfers/adhd">Nederlands Jeugdinstituut</a>, <a href="https://www.tijdschriftvoorpsychiatrie.nl/media/6/65-2023-6-have.pdf">NEMESIS-3</a> (Trimbos, 2023) en <a href="https://www.cbs.nl/nl-nl/nieuws/2025/29/verstrekking-adhd-middelen-sinds-2006-verviervoudigd">CBS</a> (2025).</li>
+    <li>De goudvis: <a href="https://internet.psych.wisc.edu/wp-content/uploads/532-Master/532-UnitPages/Unit-09/Goldfish_MythBusting.pdf">bundel met de stukken van The Wall Street Journal en de BBC</a> (2017).</li>
+    <li>Tijd per scherm: <a href="https://www.universityofcalifornia.edu/news/cant-pay-attention-youre-not-alone">gesprek met Gloria Mark</a> (Universiteit van Californië).</li>
+    <li>D. Andrzejewski, E.L. Zeilinger en J. Pietschnig, <a href="https://internet.psych.wisc.edu/wp-content/uploads/532-Master/532-UnitPages/Unit-09/Andrzejewski_PID_2024.pdf">Is there a Flynn effect for attention?</a> (Personality and Individual Differences, 2024).</li>
+    <li>H.A. Simon, Designing organizations for an information-rich world (1971), <a href="https://conversableeconomist.com/2015/08/17/economics-of-information-overload-thoughts-from-herb-simon/">hier aangehaald</a>.</li>
+    <li>H. Allcott, M. Gentzkow en L. Song, <a href="https://ideas.repec.org/a/aea/aecrev/v112y2022i7p2424-63.html">Digital addiction</a> (American Economic Review, 2022).</li>
+    <li>N. Fitz e.a. (2019), <a href="https://communities.springernature.com/posts/batching-notifications-can-improve-attention-well-being-and-productivity">over het bundelen van meldingen</a>.</li>
+    <li>De telefoon op tafel: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10525686/">Does the brain drain effect really exist?</a> (2023) en <a href="https://research.vu.nl/en/publications/does-the-mere-presence-of-a-smartphone-impact-cognitive-performan/">een overzicht van de Vrije Universiteit</a>.</li>
+    <li>R. Brooks en A.N. Meltzoff, <a href="https://ilabs.uw.edu/wp-content/uploads/05BrooksMeltzoff_DS.pdf">The development of gaze following</a> (Developmental Science, 2005).</li>
+    <li>J. Mesman e.a., The many faces of the still-face paradigm (2009), besproken in <a href="https://scholarlypublications.universiteitleiden.nl/access/item%3A3161175/view">dit Leidse proefschriftdeel</a>.</li>
+    <li>C. Derber, The pursuit of attention, over <a href="https://en.wikipedia.org/wiki/Conversational_narcissism">verschuivende en steunende antwoorden</a>.</li>
+    <li>H.K. Collins e.a., <a href="https://www.hks.harvard.edu/publications/conveying-and-detecting-listening-during-live-conversation">Conveying and detecting listening during live conversation</a> (Journal of Experimental Psychology: General, 2023).</li>
+    <li>Telefoon en relatie: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12106345">overzicht van 52 onderzoeken</a> (Frontiers in Psychology, 2025).</li>
+    <li>De zin van Weil in het Frans, met de vindplaats: <a href="https://kfitz.info/la-plus-rare-et-la-plus-pure/">La plus rare et la plus pure</a>.</li>
+    <li>Mindfulness: <a href="https://pubmed.ncbi.nlm.nih.gov/37578065/">overzicht van 111 onderzoeken met loting</a> (2023).</li>
+  </ol>
+  <p>Uit algemene kennis en niet per stuk nagezocht: Broadbent, Lavie, Desimone en Duncan, de grootte van het effect bij Posner, wat mensen bij Cherry wel hoorden, het domplein in Milaan, het oogwit bij apen, de omschrijving van ADHD, de verklaring voor de groei van medicijngebruik, de aanleiding voor het werk van Mackworth en de verlamming van Bousquet.</p>
+  </div></details>
+</section>
+<footer><p>Geschreven op 30 december 2026. De tekeningen zijn schematisch en de rekenmodellen zijn vereenvoudigingen. Dit is uitleg, geen medisch advies.</p></footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="tel.js?v=1"></script>
+<script src="zoek.js?v=1"></script>
+<script src="pijl.js?v=1"></script>
+<script src="hersenen.js?v=1"></script>
+<script src="feest.js?v=1"></script>
+<script src="wissel.js?v=1"></script>
+<script src="dwaal.js?v=1"></script>
+<script src="spanne.js?v=1"></script>
+<script src="dag.js?v=1"></script>
+<script src="kijk.js?v=1"></script>
+<script src="gesprek.js?v=1"></script>
+<script src="uitslag.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

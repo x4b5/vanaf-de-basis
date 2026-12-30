@@ -98,6 +98,11 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Aphex Twin | zand met amber en framboos | Chakra Petch | Klankfoto: tijd naar rechts, toonhoogte omhoog, donkerder is harder. Alles wat klinkt, is ook zo te zien |
 | Triphop | rookroze met petrol | Saira Stencil One | Spuitsjabloon op een muur: effen vormen met een waas verf eromheen. Elke rol heeft een vaste kleur: kick oranje, snare rood, hihat geel, bas petrol, oude plaat roze, stem paars. In de tijdlijn is oranje altijd Bristol |
 | Humor | bananengeel met inktblauw | Chango | Tekenfilm: vlakke figuren. Blauw is wat je verwacht of wat in orde is, rood de draai of wat mis is, geel waar gelachen wordt |
+| De octopus | diep turkoois met aubergine | Sour Gummy | Oranje is octopus, blauw is zenuw, turkoois is bloed. Schuiven zijn een arm met zuignappen |
+| Zwermen | avondrood met nachtblauw | Oleo Script | Avondlucht met vogels als silhouet: oranje is afstand houden, blauw meedraaien, groen bijeenblijven, geel de gekozen vogel, rood de valk |
+| De slijmzwam | dooiergeel met aubergine | Modak | Petrischaal van boven: geel is slijmzwam, bruin voedsel, lila het slijmspoor, rood wat hij vies vindt, blauw ben jij. Dikte van een buis is hoeveel erdoor stroomt |
+| Aandacht | markeerstiftgroen met inktpaars | Calistoga | Potlood en markeerstift: alles is bleek, een groene haal is waar aandacht op ligt. Roze is wat haar wegtrekt of kost |
+| Simone Weil | grijslila met lichtgeel | Marcellus | Licht en lood: geel licht is aandacht, donkerpaars lood is zwaarte of macht, mensen zijn een hoofd en een romp zonder gezicht |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
