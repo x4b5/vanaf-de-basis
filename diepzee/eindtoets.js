@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'diepzee', vragen: [
+  { vraag: 'Je neemt een ballon met lucht mee naar beneden. Waar krimpt hij het meest: van 0 naar 10 meter, of van 1.000 naar 1.010 meter?', naar: 'lucht',
+    goed: ['Van 0 naar 10 meter', 'Daar verdubbelt de druk, dus de lucht houdt nog de helft van haar ruimte. Op duizend meter is tien meter extra bijna niets.'],
+    fout: [['Van 1.000 naar 1.010 meter', 'De druk is daar hoger, maar hij verandert er maar met ongeveer een procent. Het gaat om de verhouding.'], ['Even veel, want er komt evenveel druk bij', 'Er komt inderdaad evenveel bij. Alleen is dat bovenaan een verdubbeling en diep een klein beetje extra.']] },
+  { vraag: 'Waarom wordt een diepzeevis niet geplet?', naar: 'lucht',
+    goed: ['Er zit geen lucht in zijn lijf', 'Hij bestaat vooral uit water, en dat laat zich nauwelijks samenpersen. Druk is een probleem voor holtes met lucht.'],
+    fout: [['Hij heeft een extra stevig skelet', 'Diepzeedieren zijn juist vaak slap, met weinig spieren. Er is geen holte die open moet blijven.'], ['Op grote diepte neemt de druk weer af', 'De druk blijft toenemen, elke tien meter evenveel. Het dier merkt er alleen weinig van.']] },
+  { vraag: 'In de donkere diepzee leven veel knalrode garnalen. Wat hebben ze aan die kleur?', naar: 'kleur',
+    goed: ['Zonder rood licht zijn ze zwart', 'Water slikt rood als eerste in. Er is daar niets om terug te kaatsen, dus een rode garnaal valt weg.'],
+    fout: [['Rood waarschuwt rovers dat ze giftig zijn', 'Niemand ziet daar het rood. Pas in de lamp van een duikrobot verschijnt de kleur.'], ['Rood licht dringt het diepst door in water', 'Het is andersom. Rood is na een paar meter op, blauw houdt het honderden meters vol.']] },
+  { vraag: 'Een bijlvis heeft lampen in zijn buik. Waarom maken die hem onzichtbaar?', naar: 'verstoppen',
+    goed: ['Ze vullen zijn schaduw precies op', 'Van onderen is hij een donkere vlek tegen het schijnsel van boven. Even fel licht maakt die vlek weg.'],
+    fout: [['Ze verblinden de rover die eronder zwemt', 'Te felle lampen verraden hem juist. Ze moeten precies zo zwak zijn als het licht van boven.'], ['Ze lokken rovers naar een andere plek', 'Sommige dieren lokken met licht, maar deze lampen zitten op zijn eigen buik en moeten hem verbergen.']] },
+  { vraag: 'Miljarden dieren zwemmen elke avond omhoog en elke ochtend weer omlaag. Waarom blijven ze niet boven, waar het eten is?', naar: 'nacht',
+    goed: ['Overdag worden ze daar gezien', 'Boven groeit het eten, maar licht betekent gevaar. ’s Nachts eten en overdag schuilen lost dat op.'],
+    fout: [['Overdag is het water daar te warm', 'De reis volgt het licht. In het donker gaan ze naar datzelfde water toe.'], ['Overdag zakt het eten naar de diepte', 'De algen blijven boven, want ze hebben licht nodig. De dieren schuilen terwijl het eten boven blijft.']] },
+  { vraag: 'Bij hete bronnen leven kokerwormen zonder mond. Waar komt hun voedsel vandaan?', naar: 'bron', kop: 'Een oase zonder zon',
+    goed: ['Bacteriën maken het, met energie uit een gas', 'Ze verbranden zwavelwaterstof uit de bron. Dat heet chemosynthese.'],
+    fout: [['Ze halen hun energie uit de warmte van het water', 'De warmte zelf is geen voedsel. De energie zit in het gas dat meekomt.'], ['Ze nemen zeesneeuw op door hun huid', 'Van boven komt maar weinig. Zoveel leven op één plek kan alleen omdat er een eigen brandstof is.']] },
+  { vraag: 'Waarom zwemmen er onder ongeveer 8.200 meter geen vissen, en wel vlokreeftjes?', naar: 'vis',
+    goed: ['Vissen kunnen niet nog meer TMAO kwijt', 'Die stof beschermt hun eiwitten tegen de druk. Rond die diepte is een vis even zout als de zee. Dat is de best onderbouwde verklaring, geen bewezen wet.'],
+    fout: [['Er is daar niet genoeg te eten voor vissen', 'De vlokreeftjes redden het wel, en die zijn zelf voedsel. Aan het eten ligt het niet.'], ['Hun botten worden daar door de druk gebroken', 'De druk werkt op de eiwitten in hun cellen. Die verliezen hun vorm.']] },
+  { vraag: 'Je leest: "De hele zeebodem staat al op de kaart." Wat klopt daar niet aan?', naar: 'kaart-deel',
+    goed: ['Satellieten zien alleen grove vormen', 'Voor details moet er een schip met geluid overheen. In 2026 was 28,7 procent zo gemeten, en veel minder ooit met een camera gezien.'],
+    fout: [['Er bestaat nog helemaal geen kaart van', 'Die is er wel, uit satellietmetingen. Alleen ontbreken de details.'], ['Satellieten kijken alleen bij helder weer tot de bodem', 'Ze zien de bodem nooit. Ze meten hoe het zeeoppervlak een beetje opbolt boven een berg.']] }
+] };

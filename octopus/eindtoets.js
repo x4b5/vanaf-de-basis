@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'octopus', vragen: [
+  { vraag: 'Een octopus verstopt zich door zijn huid aan te passen. Hoe pakt hij dat aan?', naar: 'patronen',
+    goed: ['Hij kiest uit een paar soorten patronen', 'Egaal, gespikkeld of grote vlakken. Dat is genoeg, want een rover zoekt de vorm van een octopus.'],
+    fout: [['Hij maakt een precieze kopie van de bodem', 'Dat hoeft niet. Als zijn omtrek wegvalt, herkent een rover hem al niet meer.'], ['Hij kruipt altijd naar een bodem die al bij hem past', 'Hij past zich juist aan, gemiddeld 177 keer per uur bij de dieren die Hanlon volgde.']] },
+  { vraag: 'Waarom verandert een octopus zoveel sneller van kleur dan een kameleon?', naar: 'patronen', kop: 'Een huid vol spieren',
+    goed: ['Spiertjes trekken zijn kleurzakjes open', 'Zenuwen uit het brein sturen die spiertjes rechtstreeks aan. Laten ze los, dan veert het zakje terug.'],
+    fout: [['Zijn bloed pompt snel nieuwe kleurstof naar de huid', 'De kleurstof zit er al. Alleen de grootte van elk zakje verandert.'], ['Zijn huid maakt voortdurend nieuwe kleurcellen aan', 'Dat zou dagen duren. Een wisseling kan in een vijfde seconde klaar zijn.']] },
+  { vraag: 'Hoe weten we dat een octopus geen kleur ziet?', naar: 'kleurenblind',
+    goed: ['Strepen van gelijke helderheid volgde hij niet', 'Verschilden de strepen in licht en donker, dan volgden zijn ogen ze wel. Alleen kleurverschil was bijna nooit genoeg.'],
+    fout: [['Zijn huid heeft vaak de verkeerde kleur', 'Hij kiest juist vaak goed. Hoe dat kan zonder kleur te zien, is nog niet opgelost.'], ['Zijn oog lijkt niet op dat van een mens', 'Het lijkt er erg op, met een lens. Het verschil is dat hij maar één soort lichtcel heeft.']] },
+  { vraag: 'Een arm die losstaat van het brein, trekt zich terug als je erin knijpt. Wat laat dat zien?', naar: 'arm',
+    goed: ['De arm regelt veel dingen zelf', 'Twee derde van de zenuwcellen zit in de armen. Het is een reflex, zoals jouw hand die van een hete pan wegtrekt.'],
+    fout: [['De arm voelt pijn, net als het hele dier', 'Een reflex bewijst geen beleving. Of er in een arm iets gevoeld wordt, is een open vraag.'], ['Het brein heeft over de armen niets te zeggen', 'Dat gaat te ver. Het brein geeft de opdracht, de arm werkt de beweging uit.']] },
+  { vraag: 'Iemand zegt: "Een octopus heeft negen breinen." Wat is een goed antwoord?', naar: 'breinen',
+    goed: ['Dat hangt af van wat je een brein noemt', 'De zenuwcellen zijn geteld, de breinen niet. Eén dirigent en muzikanten die veel zelf kunnen, past beter.'],
+    fout: [['Klopt, dat is met tellingen aangetoond', 'De tellingen gaan over zenuwcellen. Of je een zenuwstreng in een arm een brein noemt, kies je zelf.'], ['Onzin, alle zenuwcellen zitten in zijn kop', 'De meeste zitten juist in de armen. Ook de armen zijn onderling verbonden, buiten het brein om.']] },
+  { vraag: 'Een octopus zonder botten past door een klein gat. Wat bepaalt hoe klein dat gat mag zijn?', naar: 'binnen', kop: 'Hoe klein mag het gat zijn?',
+    goed: ['Het kraakbeen tussen zijn ogen', 'Daar zit het stugste deel, op de snavel na. In de proef waren de gaten net groter en net kleiner dan de afstand tussen de ogen.'],
+    fout: [['De dikte van zijn langste arm', 'Armen zijn zacht en kunnen heel smal worden. Het gaat om het deel dat niet meegeeft.'], ['De omvang van zijn grote ronde mantel', 'Dat is zijn buik, en die is zacht. Hij perst zich er gewoon doorheen.']] },
+  { vraag: 'Onderzoekers hielden een octopus twee dagen wakker. Waarom was dat nuttig om te weten of hij echt slaapt?', naar: 'slaap',
+    goed: ['Hij haalde de slaap daarna in', 'Hij had vaker actieve slaap. Inhalen wijst erop dat zijn lijf het nodig heeft, en dat hij niet alleen stilzat.'],
+    fout: [['Zijn huid liet daarna geen patronen meer zien', 'Het was andersom: de momenten met patronen kwamen juist vaker.'], ['Hij bleek helemaal zonder slaap te kunnen', 'Dan had hij het daarna niet ingehaald.']] },
+  { vraag: 'Een moeder legt 200.000 eieren, en toch raakt de zee niet vol. Hoeveel worden er gemiddeld volwassen als het aantal dieren gelijk blijft?', naar: 'leven', kop: 'Hoeveel eieren zijn genoeg?',
+    goed: ['Twee', 'Een voor de moeder en een voor de vader. Bij drie groeit het aantal elke generatie, bij een halveert het.'],
+    fout: [['Ongeveer de helft', 'Dan zou elke moeder tienduizenden volwassen dieren opleveren, en die elk weer tienduizenden. De zee liep vol.'], ['Ongeveer duizend', 'Dat klinkt klein naast 200.000. Toch zou het aantal dieren dan elke generatie vijfhonderd keer zo groot worden.']] }
+] };
