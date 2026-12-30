@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="ontwikkelingen.css?v=6">
+<link rel="stylesheet" href="ontwikkelingen.css?v=7">
 </head>
 <body>
 <header class="kop">
@@ -198,6 +198,10 @@
   <article class="pand" id="kiosk" style="--k:var(--kiosk)">
     <header class="dak"><svg class="model" data-model="kiosk" viewBox="-80 -160 170 175" aria-hidden="true"></svg><div><p class="adres">De kiosk</p><h2>Wet, planning of schatting?</h2><p class="kern">Zes koppen over de onderwerpen op deze pagina. Ze klinken allemaal even zeker.</p></div></header>
     <div class="begane"><p>Alleen de herkomst verraadt hoe zeker een kop is. Bepaal per kop of het om een wet, een planning of een schatting gaat.</p><div id="kranten"></div><p class="uitkomst" id="krant-tekst" aria-live="polite"></p>
+    <div class="vertelling"><div><h3>Twintig jaar lang te laag</h3><p>Het Internationaal Energieagentschap (IEA) schrijft elk jaar een dik rapport over de energie van de toekomst. Regeringen maken er plannen mee. De Nederlandse onderzoeker Auke Hoekstra ziet iets vreemds aan de hoofdstukken over zonnepanelen. Elk jaar verwacht het rapport dat de groei afvlakt. Bijna elk jaar groeit het juist harder. Hij zet alle verwachtingen in één grafiek, met de werkelijkheid erbij.</p>
+      <p>In 2010 rekende het IEA voor 2025 op ongeveer 200 gigawatt aan zonnepanelen in de hele wereld. Het werd <a href="https://datahub.io/blog/solar-forecast-gap" target="_blank" rel="noopener">2.380</a>, bijna twaalf keer zoveel. In november 2026 werkte Hoekstra zijn grafiek weer bij, en schreef erbij:</p>
+      <blockquote><p>Het is duidelijk dat de werkelijkheid het IEA blijft verrassen.</p><footer>Naar “It’s clear reality keeps surprising the IEA.” Auke Hoekstra, bij <a href="https://reneweconomy.com.au/chart-of-the-day-reality-keeps-surprising-the-iea-when-it-comes-to-global-solar-growth/amp/" target="_blank" rel="noopener">RenewEconomy</a></footer></blockquote>
+      <p>Helemaal eerlijk is dat niet. Zo’n verwachting is een rekensom: wat gebeurt er als landen <a href="https://datahub.io/blog/solar-forecast-gap" target="_blank" rel="noopener">alleen doen wat ze hebben afgesproken</a>? Het is geen belofte over wat er komt. Maar in het nieuws verdwijnt dat “als” meestal. Kijk dus bij elke schatting op deze pagina welk “als” erachter zit, ook bij de cijfers van het IEA zelf.</p></div><figure class="foto"><img src="foto/iea.jpg" width="850" height="620" alt="Grafiek van 2000 tot 2030. Een zwarte lijn met pijlen schiet vanaf 2010 steil omhoog naar 75. Uit die lijn takken twaalf gekleurde lijnen af, die bijna allemaal vlak lopen." loading="lazy"><figcaption>Hoeveel zonnepanelen er per jaar bij kwamen, in gigawatt. Zwart is wat er echt gebeurde, elke gekleurde lijn is een verwachting uit een ander jaar. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Reality_versus_IEA_predictions_-_annual_photovoltaic_additions_2002-2016.png" target="_blank" rel="noopener">Auke Hoekstra, Maarten Steinbuch en Geert Verbong</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, bijgesneden en verkleind.</figcaption></figure></div>
     <details class="diep"><summary>Hoe je meet of een voorspeller goed is</summary><div class="diep-in"><div><p>“Het is goed mogelijk” kan niet fout zijn, en is dus ook niet te controleren. Een voorspelling met een kans erbij wel. Een veelgebruikte maat is de <b>Brierscore</b>, in 1950 bedacht voor het weerbericht:</p><div class="formule"><math display="block"><mrow><mi>B</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mi>N</mi></mrow></munderover><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&#x02212;</mo><msub><mi>o</mi><mi>i</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></math><p>p is de voorspelde kans, o is 1 als het gebeurde en 0 als het niet gebeurde. N is het aantal voorspellingen. Lager is beter.</p></div><p>Stel dat de werkelijke kans q is en dat je p noemt. Gemiddeld krijg je dan:</p><div class="formule"><math display="block"><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>B</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>p</mi><mo>&#x02212;</mo><mi>q</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x0002B;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo></mrow></math><p>Het eerste deel is jouw fout. Het tweede deel is het toeval zelf, en dat raak je nooit kwijt.</p></div><p>Je scoort dus het best als je precies zegt wat je denkt. Overdrijven kost punten, en voorzichtig op 50% blijven ook. Een maat met die eigenschap heet <b>proper</b>.</p><p>Eén voorspelling zegt weinig. Wie 70% noemt en ongelijk krijgt, kan het toch goed hebben gezien. Pas over tientallen voorspellingen zie je of 70% ook echt in 70% van de gevallen uitkomt.</p></div><div class="model"><h3>Overdrijven of terughouden</h3><svg id="g-brier" class="grafiek" role="img" aria-label="Verwachte Brierscore tegen de genoemde kans."></svg><label for="brier-q">Werkelijke kans <output id="o-brier-q" for="brier-q"></output></label><input type="range" id="brier-q" min="0" max="100" step="1" value="70"><label for="brier-p">Genoemde kans <output id="o-brier-p" for="brier-p"></output></label><input type="range" id="brier-p" min="0" max="100" step="1" value="95"><p id="t-brier" class="uit"></p><ol class="literatuur"><li>G.W. Brier, <i>Verification of forecasts expressed in terms of probability</i> (Monthly Weather Review, 1950). Drie bladzijden, nog steeds leesbaar.</li><li>P.E. Tetlock en D. Gardner, <i>Superforecasting</i> (2015). Over wat mensen die hier goed in zijn anders doen.</li></ol></div></div></details>
 </div>
   </article>
@@ -214,7 +218,18 @@
 
   <nav class="verder" aria-label="Verder door de straat"><button type="button" id="terug-straat">↑ Terug naar de straat</button><button type="button" id="volgend-pand"></button></nav>
 
-  <footer>
+  <section class="raakt" id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../ai-en-werk/"><img src="../foto/ai-en-werk.jpg" alt="" loading="lazy"><b>AI en werk</b><span>Wat er met banen gebeurt als AI langere taken aankan.</span></a></li>
+    <li><a href="../energie/"><img src="../foto/saldering.jpg" alt="" loading="lazy"><b>Energie</b><span>Wat je doet met zonnestroom als salderen stopt.</span></a></li>
+    <li><a href="../quantumcomputer/"><img src="../foto/quantum.jpg" alt="" loading="lazy"><b>De quantumcomputer</b><span>Hoe die machine van binnen rekent.</span></a></li>
+    <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Hoe je beter schat, en merkt wanneer je te zeker bent.</span></a></li>
+    <li><a href="../klimaat/"><img src="../foto/klimaat.jpg" alt="" loading="lazy"><b>Klimaat</b><span>Nog een plek waar een schatting echt iets uitmaakt.</span></a></li>
+    <li><a href="../dna/"><img src="../foto/dna.jpg" alt="" loading="lazy"><b>DNA aanpassen</b><span>Een behandeling die er al is, voor een kleine groep.</span></a></li>
+  </ul>
+</section>
+<footer>
     <p>Geschreven op 22 december 2026, met de cijfers van dat moment. Planningen verschuiven, dus kijk bij de bron voor de laatste stand. Dit is uitleg, geen medisch of financieel advies.</p>
   </footer>
 </main>
