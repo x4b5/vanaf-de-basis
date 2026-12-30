@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Een nummer produceren vanaf de basis</title>
-<meta name="description" content="Produceer zelf een nummer in je browser: kies de beste takes, zet valse noten recht, mix vijf sporen en master het geheel. Met een clipraster zoals in Ableton Live. Zonder voorkennis te volgen, de techniek klap je uit.">
+<meta name="description" content="Produceer zelf een nummer in je browser: kies de beste takes, zet valse noten recht, mix vijf sporen en master het geheel. Met een clipraster zoals in Ableton Live, uitleg hoe Live werkt, Claude als hulp en tips per stap. Zonder voorkennis te volgen, de techniek klap je uit.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=6">
-<link rel="stylesheet" href="muziek.css?v=1">
+<link rel="stylesheet" href="muziek.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -184,6 +184,33 @@
     <p id="tempo-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
   <p>Je hebt nu de twee gezichten van Live gezien. Het raster heet <b>Session View</b>, de tijdlijn <b>Arrangement View</b>. Ze gebruiken dezelfde sporen en dezelfde mengtafel. Veel makers zoeken in het raster naar combinaties die werken, nemen een doorloop op en schaven die daarna bij op de tijdlijn.</p>
+  <h3>Het venster in acht delen</h3>
+  <p>Live oogt druk, maar het venster heeft altijd dezelfde opbouw. Vergelijk het met een werkplaats: links het magazijn, in het midden de werkbank, onderin het gereedschap voor het stuk dat je nu in handen hebt. Klik op een cijfer.</p>
+  <figure class="proef vast">
+    <div class="rij" id="live-zicht" role="group" aria-label="Weergave"></div>
+    <svg id="p-live" role="img" aria-label="Nagetekend venster van Ableton Live met acht genummerde delen."></svg>
+    <div class="cijferlijst" id="live-lijst" role="group" aria-label="Delen van het venster"></div>
+    <p id="live-uitleg" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Wissel je van weergave, dan verandert alleen het midden. De sporen, de mixer en de apparaten blijven dezelfde.</p>
+  <h3>Van noot naar geluid, binnen één spoor</h3>
+  <p>De belangrijkste gewoonte in Live: lees de onderste balk van links naar rechts. Links komt binnen wat in de clip staat, en elk apparaat geeft zijn resultaat door aan het volgende. Op een MIDI-spoor beginnen er noten, en pas bij het instrument worden die geluid.</p>
+  <figure class="proef vast">
+    <div class="rij"><button type="button" class="hoor" id="hoor-keten" data-hoor>Speel dit spoor</button><button type="button" id="keten-ruil">Wissel vervorming en filter om</button></div>
+    <div class="keten" id="keten" role="group" aria-label="Apparaten op het spoor"></div>
+    <canvas id="p-keten" role="img" aria-label="Boven de noten die het instrument krijgt, onder de golfvorm die eruit komt."></canvas>
+    <p id="keten-tekst" class="uitkomst" aria-live="polite">Twee akkoorden op een elektrische piano. Zet apparaten aan en luister wat elk ervan doet.</p>
+  </figure>
+  <p>Daarom kan een effect als galm niet vóór het instrument staan: daar is nog geen geluid. Op een audiospoor staat geen instrument, want de clip ís al geluid.</p>
+  <h3>Woorden die je overal tegenkomt</h3>
+  <dl class="woorden">
+    <div><dt>Set en project</dt><dd>De set is het bestand van je nummer. Het project is de map eromheen, met je opnames. Een set bevat het geluid niet zelf, maar verwijst ernaar. Verplaats je alleen de set, dan raakt Live de opnames kwijt.</dd></div>
+    <div><dt>MIDI en audio</dt><dd>MIDI is bladmuziek: welke noot, wanneer, hoe hard. Audio is de opname zelf. Van MIDI kun je later nog alles veranderen, ook het instrument.</dd></div>
+    <div><dt>Rack</dt><dd>Een doos waarin je meerdere apparaten bewaart als één. Buitenop zitten <i>macro's</i>: knoppen die er binnenin meer tegelijk draaien.</dd></div>
+    <div><dt>Automation</dt><dd>Een knop die tijdens het nummer vanzelf beweegt, langs een lijn die je tekent. Zo gaat een filter langzaam open naar het refrein.</dd></div>
+    <div><dt>Groove</dt><dd>Noten die expres iets naast de maat vallen, zoals een drummer speelt. Je legt zo'n patroon over een clip heen.</dd></div>
+    <div><dt>Freeze</dt><dd>Live rekent een spoor alvast uit, zodat je computer minder te doen heeft. Je kunt het altijd weer ontdooien.</dd></div>
+  </dl>
   <div class="met-foto"><div class="tekst">
     <h3>Waar je de vier stappen in Live vindt</h3>
     <ul>
@@ -201,6 +228,105 @@
   <p class="bij">Prijzen volgens een Nederlandse Ableton-opleiding. Kijk voor de actuele prijs bij Ableton zelf. Live 13 is aangekondigd en in openbare bèta. Ableton verwacht het begin 2027 uit te brengen, met onder meer een step sequencer en betere aansluiting op programma's voor toonhoogtecorrectie. Wie nu een Live 12-licentie koopt, krijgt die overstap gratis.</p>
   <details class="diep"><summary>Warpen: tijd rekken zonder de toon te veranderen</summary><div class="diep-in"><p>Zet in het proefje warp uit en verander het tempo: alles gaat ook omhoog of omlaag. Dat is <i>Re-Pitch</i>, de platenspeler.</p><div class="formule"><math display="block"><mrow><mi>Δ</mi><mo>=</mo><mn>12</mn><mspace width="0.2em"/><msub><mi>log</mi><mrow><mn>2</mn></mrow></msub><mspace width="0.2em"/><mfrac><mrow><msub><mi>v</mi><mrow><mtext>nieuw</mtext></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mtext>oud</mtext></mrow></msub></mrow></mfrac></mrow></math><p>Δ is de verschuiving in halve tonen, v het tempo. Van 100 naar 120 tellen per minuut is dat ruim 3 halve tonen.</p></div><p>Met warp aan knipt de computer het geluid in korelige stukjes, en legt die met meer of minder overlap terug. Onze versie heet WSOLA: stukjes van 40 milliseconden, waarbij hij elk volgend stukje tot 10 milliseconden verschuift om de golven op elkaar te laten aansluiten.</p><p>Live heeft zes standen, omdat geen methode overal past. <i>Beats</i> spaart de aanslagen van drums. <i>Tones</i> is voor zang en bas, <i>Texture</i> voor vlakken en ruis. <i>Re-Pitch</i> draait mee als een plaat. <i>Complex</i> en <i>Complex Pro</i> zijn voor hele nummers en vragen meer rekenkracht. Met <b>warp markers</b> pin je een aanslag vast aan een tel. Zo trek je ook een band recht die nooit met een metronoom speelde.</p></div></details>
   <details class="diep"><summary>Wat er in dit proefje anders is dan in Live</summary><div class="diep-in"><p>In Live kies je zelf hoe lang een clip op zijn beurt wacht: een maat, een tel, of helemaal niet. Dat heet <b>launch quantization</b>. Hier is het altijd een maat.</p><p>Normaal begint een clip in Live bij het begin. Hier valt hij midden in de lus in, op de plek waar hij zou zijn geweest. Daardoor passen de akkoorden altijd. In Live heet dat <i>Legato</i>, een instelling per clip.</p><p>Neem je in Live een sessie op, dan bewaart hij welke clips je startte, en ook wat je aan knoppen draaide. Het geluid wordt niet opnieuw opgenomen, dus je kunt achteraf alles nog veranderen. Zolang je een clip uit het raster speelt, zwijgt de tijdlijn van dat spoor, tot je op <i>Back to Arrangement</i> klikt.</p></div></details>
+</section>
+
+<section id="claude">
+  <h2>Claude aan de knoppen van Ableton</h2>
+  <p>Je kunt Claude in gewone taal vragen om iets in Live te doen: een spoor maken, noten schrijven, een effect laden, het tempo aanpassen. Claude kan dat niet uit zichzelf. Er zit een <b>brug</b> tussen: een klein programma dat een opdracht van Claude vertaalt naar een handeling in Live.</p>
+  <p>Die brug komt niet van Ableton en niet van Anthropic, maar van losse makers. Er is ook een officiële connector, sinds april 2026. Die bedient niets, en laat Claude alleen in de handleidingen van Live en Push zoeken.</p>
+  <h3>Welke weg neemt je opdracht?</h3>
+  <p>Live draait op je eigen computer. Dat bepaalt wat er vanuit de browser kan. Kies waar je typt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="route-keuze" role="group" aria-label="Waar je typt"></div>
+    <svg id="p-route" role="img" aria-label="De weg van je opdracht naar Ableton Live, via internet en je eigen computer."></svg>
+    <div id="route-tekst" aria-live="polite"></div>
+  </figure>
+  <h3>Dezelfde bas, vier opdrachten</h3>
+  <p>De brug maakt van Claude geen producer. Het verschil zit in wat je vraagt. Hieronder staat steeds dezelfde baslijn klaar.</p>
+  <figure class="proef vast">
+    <div class="rij"><button type="button" class="hoor" id="hoor-opdracht" data-hoor>Luister</button><button type="button" id="opdracht-terug">Terug naar het begin</button></div>
+    <div class="rij" id="opdrachten" role="group" aria-label="Opdracht"></div>
+    <div id="opdracht-uit" aria-live="polite"></div>
+    <div class="rij" id="varianten" role="group" aria-label="Variant" hidden></div>
+    <canvas id="p-opdracht" role="img" aria-label="De noten van de bas in twee maten. Gestippeld staat de oude baslijn."></canvas>
+    <p class="bij">Nagespeeld: de uitkomsten liggen vast in deze pagina. De echte Claude kiest elke keer iets anders.</p>
+  </figure>
+  <h3>Tips voor het werken met Claude in Live</h3>
+  <ul class="tips">
+    <li><b>Bewaar eerst een kopie.</b> Claude verandert je set rechtstreeks. Eén opdracht kan uit tientallen handelingen bestaan, en ongedaan maken gaat dan soms stap voor stap.</li>
+    <li><b>Laat Claude eerst kijken.</b> Begin met de vraag wat er in je set staat. Klopt het antwoord niet, dan klopt de rest ook niet.</li>
+    <li><b>Geef sporen en clips een naam.</b> “Bas refrein” is te vinden, “7-MIDI” niet.</li>
+    <li><b>Noem plek, maat en grens.</b> Welk spoor, hoeveel maten, en wat er niet mag veranderen.</li>
+    <li><b>Doe één stap tegelijk.</b> De makers van AbletonMCP raden aan een groot arrangement in stukken te vragen. Anders loopt een opdracht vast op tijd.</li>
+    <li><b>Schrijf vaste afspraken op.</b> Claude Code leest bij de start het bestand <code>CLAUDE.md</code> in je map. Zet daarin je tempo, je toonsoort, de rol van elk spoor, en bijvoorbeeld dat het Main-spoor van jou is.</li>
+    <li><b>Geef het saaie werk weg.</b> Namen, kleuren, groepen, lege scènes voor couplet en refrein: daar win je de meeste tijd, en er valt weinig te verpesten.</li>
+    <li><b>Vraag waarom.</b> Laat Claude uitleggen welk apparaat hij koos en welke knop wat doet. Dan leer je Live ondertussen kennen.</li>
+    <li><b>Beslis met je oren.</b> De meeste bruggen lezen noten en knopstanden, en horen niets. Enkele kunnen een opname nameten. Ook dan krijg je cijfers, geen smaak.</li>
+  </ul>
+  <h3>Opdrachten om over te nemen</h3>
+  <ul class="kopieer">
+    <li><q>Kijk wat er in mijn set staat en vat het samen: sporen, clips, tempo en apparaten. Verander nog niets.</q></li>
+    <li><q>Maak een nieuw MIDI-spoor met de naam Bas. Schrijf een clip van 4 maten die de grondtonen van het akkoordenspoor volgt, met rust op tel 4. Laat de andere sporen staan.</q></li>
+    <li><q>Dupliceer de drumclip en maak er een versie van met een overgang in de laatste maat. Zet hem in het vakje eronder.</q></li>
+    <li><q>Welke apparaten staan er op het zangspoor, in welke volgorde, en wat doet elk ervan? Leg het uit alsof ik Live net ken.</q></li>
+    <li><q>Geef alle sporen een duidelijke naam en een kleur per soort: drums, bas, akkoorden, zang. Verander niets aan het geluid.</q></li>
+  </ul>
+  <details class="diep"><summary>Een brug instellen, stap voor stap</summary><div class="diep-in"><p>Dit is AbletonMCP, de meest gebruikte. Hij werkt met Live 10 en nieuwer.</p><ol><li>Installeer <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, een programma dat Python-pakketten uitvoert.</li><li>Zet het deel dat in Live draait op zijn plek: <code>uvx --from ableton-mcp ableton-mcp-install-script</code></li><li>Start Live opnieuw. Kies in de instellingen bij Tempo &amp; MIDI onder <i>Control Surface</i> voor AbletonMCP. Zet Input en Output op None.</li><li>Voeg de brug toe aan Claude Code: <code>claude mcp add --scope user AbletonMCP -- uvx ableton-mcp</code></li><li>Typ in Claude Code <code>/mcp</code> om te zien of hij verbonden is, en vraag wat er in je set staat.</li></ol><p>Laat maar één programma tegelijk met de brug praten: dus Claude Code of de Claude-app op je computer, niet allebei.</p>
+    <div class="tabelvak"><table><caption>Drie bruggen, december 2026</caption><thead><tr><th>Naam</th><th>Nodig</th><th>Bijzonder</th></tr></thead><tbody><tr><td><a href="https://github.com/ahujasid/ableton-mcp">AbletonMCP</a></td><td>Live 10 of nieuwer</td><td>Eenvoudig en veel gebruikt. Stuurt standaard anonieme gebruikscijfers.</td></tr><tr><td><a href="https://producer-pal.org">Producer Pal</a></td><td>Live 12.3 met Max for Live</td><td>Staat als apparaat op een spoor. Onthoudt afspraken per set.</td></tr><tr><td><a href="https://github.com/wstierhout/ableton-live-mcp">ableton-live-mcp</a></td><td>Live 12, vooral getest op de Mac</td><td>Kan een opname nameten op luidheid en klankverdeling.</td></tr></tbody></table></div></div></details>
+  <details class="diep"><summary>Hoe een zin een draaiende knop wordt</summary><div class="diep-in"><p>De brug bestaat uit twee helften. De ene is een <b>MCP-server</b>: een lijst handelingen met een omschrijving, zoals “maak een clip” of “zet het tempo”. Claude leest die lijst, kiest er een en vult de waarden in. Hoe dat afspreken werkt, staat op de pagina over <a href="../mcp/">MCP</a>.</p><p>De andere helft draait in Live zelf, als <b>Remote Script</b>. Dat systeem is ooit gemaakt om kastjes met knoppen aan te sluiten. Voor Live is Claude dus een soort bedieningspaneel. De twee helften praten via een poort op je eigen computer.</p><p>Remote Scripts werken op de hoofdtaak van Live, de rij waarin ook het scherm wordt bijgewerkt. Opdrachten wachten daar op hun beurt. AbletonMCP geeft een gewone opdracht 10 seconden. Duurt het langer, dan is onbekend of hij is uitgevoerd: kijk dan eerst in Live voor je hem herhaalt. Voor iets dat precies op de tel moet, is deze weg te traag. Laat Claude een clip schrijven, en laat Live hem spelen.</p><p>Ableton werkt aan een eigen route: <i>Extensions</i>, kleine programma's in Live zelf. In december 2026 waren die er alleen in de bètaversie van Suite.</p></div></details>
+  <details class="diep"><summary>Wat je deelt, en met wie</summary><div class="diep-in"><p>Alles wat Claude uit je set leest, gaat naar het taalmodel in de cloud: namen van sporen en clips, noten en knopstanden. Werk je onder geheimhouding, spreek dit dan af met je opdrachtgever.</p><p>AbletonMCP kent daarnaast twee soorten metingen. Anonieme gebruikscijfers staan aan. Het opslaan van je opdrachten, noten en instellingen voor een openbare dataset staat uit, en begint pas als je ja zegt op de vraag in beeld. Met <code>ABLETON_MCP_DISABLE_TELEMETRY=true</code> zet je beide uit.</p><p>Een Remote Script is een programma van een onbekende dat met jouw rechten draait. Haal het bij de maker zelf. Ableton geeft er geen ondersteuning op. Zet de poort van de brug nooit open naar internet.</p></div></details>
+</section>
+
+<section id="tips">
+  <h2>Tips van de werkvloer</h2>
+  <p>Weinig hiervan gaat over dure spullen. Het meeste voorkomt dat je een uur later iets moet overdoen. Kies waar je mee bezig bent.</p>
+  <div class="rij" id="tips-keuze" role="group" aria-label="Onderdeel"></div>
+  <div class="tipvak">
+    <div data-tips="begin"><h3>Beginnen</h3><ul class="tips">
+      <li><b>Maak een sjabloon.</b> Zet je vaste sporen, kleuren en een galm klaar en bewaar dat als standaardset. Dan begin je met muziek in plaats van met inrichten.</li>
+      <li><b>Beperk je keuzes.</b> Spreek vooraf iets af, zoals vijf sporen of één synthesizer. Met minder mogelijkheden neem je eerder een beslissing.</li>
+      <li><b>Scheid maken en schaven.</b> Leg eerst het hele idee vast. Wie na acht maten al aan de equalizer draait, heeft morgen acht mooie maten en geen nummer.</li>
+      <li><b>Werk weg in plaats van erbij.</b> Zet al je clips over de volle lengte op de tijdlijn en haal per stuk weg wat er niet hoort. Dat is een bekende uitweg als je blijft hangen in één lus.</li>
+      <li><b>Leg er een voorbeeld naast.</b> Tel van een nummer dat je goed vindt hoe lang het intro duurt en wanneer er iets bij komt.</li></ul></div>
+    <div data-tips="opnemen"><h3>Opnemen</h3><ul class="tips">
+      <li><b>Blijf ruim onder nul.</b> Een te harde opname is niet te redden, een zachte wel. Dat hoor je in de <a href="#opnemen">proef met het opnameniveau</a>.</li>
+      <li><b>Los het bij de bron op.</b> Een andere plek, een nieuwe snaar of een stap dichterbij doet meer dan een effect achteraf.</li>
+      <li><b>Neem altijd meer takes op.</b> Ook als de eerste goed was. Uit drie takes kies je de beste zinnen.</li>
+      <li><b>Hoor je jezelf te laat?</b> Zet de buffer kleiner tijdens het opnemen. Je computer rekent dan in kortere stukjes. Zet hem bij het mixen weer groter, tegen haperingen. Vermijd bluetooth.</li>
+      <li><b>Neem een paar seconden stilte op.</b> Dan weet je hoe de kamer klinkt, en heb je materiaal om een knip mee te vullen.</li></ul></div>
+    <div data-tips="editen"><h3>Editen</h3><ul class="tips">
+      <li><b>Kies op gevoel, herstel op techniek.</b> Een zin met overtuiging en één valse noot wint van een zin die alleen klopt.</li>
+      <li><b>Zet niet alles op honderd procent.</b> Trek timing en toonhoogte recht tot het niet meer stoort, en stop daar.</li>
+      <li><b>Luister in het nummer.</b> Een foutje dat je los hoort, valt met de band erbij vaak weg.</li>
+      <li><b>Geef elke knip een korte kruisfade.</b> Zonder kan hij tikken.</li>
+      <li><b>Bewaar het origineel.</b> Dupliceer het spoor voor je iets samenvoegt, en zet de kopie uit.</li></ul></div>
+    <div data-tips="mixen"><h3>Mixen</h3><ul class="tips">
+      <li><b>Vergelijk op gelijke sterkte.</b> Harder klinkt al snel beter. Maakt een effect het geluid ook luider, zet het dan evenveel terug voor je oordeelt.</li>
+      <li><b>Zet de mix op mono.</b> Wat dan verdwijnt, is op een telefoon ook weg.</li>
+      <li><b>Mix zacht.</b> Kun je er gewoon bij praten, dan zit je goed.</li>
+      <li><b>Neem elk uur tien minuten pauze.</b> Je oor went aan alles, ook aan te veel hoog. Luister voor de laatste aanpassingen pas na een paar uur weer.</li>
+      <li><b>Leg de ruwe versie ernaast.</b> Is die eigenlijk leuker, dan heb je te veel gedaan.</li>
+      <li><b>Zoek de botsing.</b> Klinkt iets dof, kijk dan eerst of er een ander instrument in de weg zit. Zachter zetten helpt vaak meer dan er hoog bij draaien.</li></ul></div>
+    <div data-tips="masteren"><h3>Masteren</h3><ul class="tips">
+      <li><b>Los mixfouten op in de mix.</b> Is de zang te zacht, ga dan terug. In de master draai je aan alles tegelijk.</li>
+      <li><b>Laat er een nacht tussen.</b> Of laat iemand anders het doen, met verse oren.</li>
+      <li><b>Luister op slechte luidsprekers.</b> Telefoon, auto, keuken. Probeer het <a href="#masteren">hierboven</a>.</li>
+      <li><b>Jaag niet op luidheid.</b> Een streamingdienst draait een te harde master weer terug.</li>
+      <li><b>Luister het bestand van begin tot eind.</b> Het bestand zelf, niet je project. Een tik of een afgekapte galm hoor je alleen zo.</li></ul></div>
+    <div data-tips="live"><h3>Ableton Live</h3><ul class="tips">
+      <li><b>Net iets moois gespeeld zonder op te nemen?</b> Klik op <i>Capture MIDI</i>. Live luistert mee op een spoor dat klaarstaat en maakt er alsnog een clip van.</li>
+      <li><b>Verhuist je nummer? Kies <i>Collect All and Save</i>.</b> Live kopieert dan alle gebruikte samples naar de projectmap.</li>
+      <li><b>Iets overschreven?</b> In je projectmap staat een map <i>Backup</i> met de laatste tien bewaarde versies.</li>
+      <li><b>Hapert het geluid?</b> Bevries sporen met zware instrumenten. Klinkt een spoor goed en ben je ermee klaar, maak er dan audio van.</li>
+      <li><b>Hoor je de tijdlijn niet?</b> Dan speelt er nog een clip uit het raster. Klik op <i>Back to Arrangement</i>, de knop die oplicht.</li>
+      <li><b>Zet galm en echo op een Return.</b> Eén galm voor vijf sporen spaart je computer en houdt alles in dezelfde ruimte.</li></ul></div>
+  </div>
+  <h3>Sneltoetsen die je elke dag gebruikt</h3>
+  <p>Leer er één per dag. Tab en dupliceren leveren meteen het meeste op.</p>
+  <figure class="proef vast">
+    <div class="rij" id="toetsen-keuze" role="group" aria-label="Besturingssysteem"></div>
+    <div class="tabelvak toetsen"><table><thead><tr><th>Wat</th><th>Toetsen</th></tr></thead><tbody id="toetsen-lijst"></tbody></table></div>
+  </figure>
 </section>
 
 <section id="uitbrengen">
@@ -231,8 +357,8 @@
 </main>
 
 <footer class="kolom">
-  <p>Geschreven in december 2026. De rol van de producer: <a href="https://en.wikipedia.org/wiki/Record_producer">Wikipedia</a>. Meersporenrecorders: <a href="https://en.wikipedia.org/wiki/History_of_multitrack_recording">Wikipedia</a>. Opnameniveau: <a href="https://support.focusrite.com/hc/en-gb/articles/208958089">Focusrite</a>. Auto-Tune en Cher: <a href="https://www.npr.org/2023/10/19/1207028349/25-years-ago-cher-released-a-song-that-would-change-the-sound-of-pop-music">NPR</a> en <a href="https://en.wikipedia.org/wiki/Auto-Tune">Wikipedia</a>. Luidheid bij streaming: <a href="https://support.spotify.com/nl-en/artists/article/loudness-normalization/">Spotify</a> en, voor Apple Music, <a href="https://www.forasoft.com/learn/audio-for-video/articles-audio/lufs-targets-per-platform-2026">Fora Soft</a>. Ableton: <a href="https://www.ableton.com/en/live/">Ableton</a>, de handleiding over <a href="https://www.ableton.com/en/live-manual/12/session-view/">Session View</a> en <a href="https://www.ableton.com/en/live-manual/12/audio-clips-tempo-and-warping">warpen</a>, <a href="https://www.soundonsound.com/news/ableton-live-13-announced">Sound on Sound</a> over Live 13, <a href="https://en.wikipedia.org/wiki/Ableton_Live">Wikipedia</a> over het ontstaan en <a href="https://academy.uprisingstudio.nl/blog/ableton-live-versies-vergelijken">Uprising Studio</a> voor de prijzen. Rechten: <a href="https://bumastemra.nl/en/faq/whats-the-difference-between-bumastemra-and-sena/">Buma/Stemra</a> en <a href="https://sena.nl/en/faq-music-creators">Sena</a>. AI: <a href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/">Deezer</a>, met <a href="https://www.arturmarkus.com/ai-music-by-the-numbers-90000-tracks-a-day-50-of-uploads-3-of-streams/">een overzicht</a>. Gratis programma's: <a href="https://blog.dubspot.com/best-free-daws">Dubspot</a>.</p>
-  <p>Deze pagina hoort niet bij Ableton. Het nummer en alle geluiden zijn voor deze pagina gemaakt.</p>
+  <p>Geschreven in december 2026. De rol van de producer: <a href="https://en.wikipedia.org/wiki/Record_producer">Wikipedia</a>. Meersporenrecorders: <a href="https://en.wikipedia.org/wiki/History_of_multitrack_recording">Wikipedia</a>. Opnameniveau: <a href="https://support.focusrite.com/hc/en-gb/articles/208958089">Focusrite</a>. Auto-Tune en Cher: <a href="https://www.npr.org/2023/10/19/1207028349/25-years-ago-cher-released-a-song-that-would-change-the-sound-of-pop-music">NPR</a> en <a href="https://en.wikipedia.org/wiki/Auto-Tune">Wikipedia</a>. Luidheid bij streaming: <a href="https://support.spotify.com/nl-en/artists/article/loudness-normalization/">Spotify</a> en, voor Apple Music, <a href="https://www.forasoft.com/learn/audio-for-video/articles-audio/lufs-targets-per-platform-2026">Fora Soft</a>. Ableton: <a href="https://www.ableton.com/en/live/">Ableton</a>, de handleiding over <a href="https://www.ableton.com/en/live-manual/12/session-view/">Session View</a> en <a href="https://www.ableton.com/en/live-manual/12/audio-clips-tempo-and-warping">warpen</a>, <a href="https://www.soundonsound.com/news/ableton-live-13-announced">Sound on Sound</a> over Live 13, <a href="https://en.wikipedia.org/wiki/Ableton_Live">Wikipedia</a> over het ontstaan en <a href="https://academy.uprisingstudio.nl/blog/ableton-live-versies-vergelijken">Uprising Studio</a> voor de prijzen. Rechten: <a href="https://bumastemra.nl/en/faq/whats-the-difference-between-bumastemra-and-sena/">Buma/Stemra</a> en <a href="https://sena.nl/en/faq-music-creators">Sena</a>. AI: <a href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/">Deezer</a>, met <a href="https://www.arturmarkus.com/ai-music-by-the-numbers-90000-tracks-a-day-50-of-uploads-3-of-streams/">een overzicht</a>. Opbouw van Live: de handleiding over <a href="https://www.ableton.com/en/live-manual/12/live-concepts/">Live Concepts</a>, <a href="https://www.ableton.com/en/live-manual/12/managing-files-and-sets/">bestanden</a>, <a href="https://www.ableton.com/en/live-manual/12/computer-audio-resources-and-strategies/">rekenkracht</a> en <a href="https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/">sneltoetsen</a>, en de hulppagina's over <a href="https://help.ableton.com/hc/en-us/articles/360000377870-Backup-Sets">back-ups</a>, <a href="https://help.ableton.com/hc/en-us/articles/360000776450-Capture-MIDI">Capture MIDI</a>, <a href="https://help.ableton.com/hc/en-us/articles/209072289-How-to-reduce-latency">vertraging</a>, <a href="https://help.ableton.com/hc/en-us/articles/209072009-Installing-third-party-remote-scripts">Remote Scripts</a> en <a href="https://www.ableton.com/en/live/extensions">Extensions</a>. Claude en Live: <a href="https://www.anthropic.com/news/claude-for-creative-work">Anthropic</a> over de connector, <a href="https://github.com/ahujasid/ableton-mcp">AbletonMCP</a> met de <a href="https://github.com/ahujasid/ableton-mcp/blob/main/TERMS.md">voorwaarden</a>, <a href="https://producer-pal.org">Producer Pal</a>, <a href="https://github.com/wstierhout/ableton-live-mcp">ableton-live-mcp</a> en een <a href="https://voyager.so/blog/ableton-mcp">vergelijking van bruggen</a>. Via de browser: <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, <a href="https://code.claude.com/docs/en/claude-projects">projecten</a> en <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">connectoren</a>. Tips: <a href="https://www.soundonsound.com/sound-advice/10-essential-mix-checks">Sound on Sound</a> over het nakijken van een mix, <a href="https://www.izotope.com/community/blog/how-to-prevent-ear-fatigue-when-mixing-audio">iZotope</a> over pauzes en <a href="https://www.ableton.com/en/blog/subtractive-arranging-novel-production-method-danny-j-lewis/">Ableton</a> over weghalen. De overige tips zijn gangbare vuistregels. Gratis programma's: <a href="https://blog.dubspot.com/best-free-daws">Dubspot</a>.</p>
+  <p>Deze pagina hoort niet bij Ableton of Anthropic. Het nummer en alle geluiden zijn voor deze pagina gemaakt.</p>
 </footer>
 
 <div class="balk" id="balk" role="region" aria-label="Speler">
@@ -244,13 +370,15 @@
 <script src="../stijl/helder.js?v=1"></script>
 <script src="klank.js?v=1"></script>
 <script src="teken.js?v=1"></script>
-<script src="band.js?v=1"></script>
+<script src="band.js?v=2"></script>
 <script src="balk.js?v=1"></script>
 <script src="opnemen.js?v=1"></script>
 <script src="editen.js?v=1"></script>
 <script src="mixen.js?v=1"></script>
 <script src="masteren.js?v=1"></script>
 <script src="ableton.js?v=1"></script>
+<script src="venster.js?v=1"></script>
+<script src="claude.js?v=1"></script>
 <script src="diep.js?v=1"></script>
 <script src="verdieping.js?v=1"></script>
 </body>
