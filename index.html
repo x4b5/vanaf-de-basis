@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanaf de basis</title>
-<meta name="description" content="Leersites in gewone taal, zonder voorkennis. Kies een onderwerp over AI, computers en techniek, energie, aarde en heelal, je lichaam, geld en kansen, of muziek: van hoe AI leert, kernfusie, zwarte gaten, slaap en statistiek tot jazz, hiphop, metal en elektronische muziek.">
+<meta name="description" content="Leersites in gewone taal, zonder voorkennis. Kies een onderwerp over AI, computers en techniek, energie, aarde en heelal, leven en natuur, je lichaam en brein, geld en samenleving, of muziek: van de oerknal, evolutie, de diepzee en het geheugen tot het bestuur van Nederland, jazz, reggae, soul en hiphop.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Anybody:wght@800&family=Baloo+2:wght@700&family=Besley:wght@700&family=Big+Shoulders:opsz,wght@10..72,800&family=Bodoni+Moda:opsz,wght@6..96,700&family=Bricolage+Grotesque:wght@700&family=DM+Serif+Text&family=Dela+Gothic+One&family=Epilogue:wght@800&family=Familjen+Grotesk:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Fredoka:wght@600&family=Funnel+Display:wght@700&family=Gabarito:wght@700&family=Grenze+Gotisch:wght@700&family=Handjet:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&family=JetBrains+Mono:wght@800&family=Lexend:wght@700&family=Outfit:wght@700&family=Playwrite+NL:wght@400&family=Righteous&family=Schibsted+Grotesk:wght@700&family=Spectral:wght@700&family=Syne:wght@700&family=Tilt+Neon&family=Unbounded:wght@700&family=Yeseva+One&family=Young+Serif&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Anybody:wght@800&family=Baloo+2:wght@700&family=Besley:wght@700&family=Big+Shoulders:opsz,wght@10..72,800&family=Bitter:wght@800&family=Bodoni+Moda:opsz,wght@6..96,700&family=Bricolage+Grotesque:wght@700&family=Caprasimo&family=DM+Serif+Text&family=Dela+Gothic+One&family=Epilogue:wght@800&family=Familjen+Grotesk:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Fredoka:wght@600&family=Funnel+Display:wght@700&family=Gabarito:wght@700&family=Grenze+Gotisch:wght@700&family=Handjet:wght@600&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&family=JetBrains+Mono:wght@800&family=Krona+One&family=Lexend:wght@700&family=Lilita+One&family=Michroma&family=Outfit:wght@700&family=Paytone+One&family=Playwrite+NL:wght@400&family=Righteous&family=Saira+Stencil+One&family=Sansita+Swashed:wght@600&family=Schibsted+Grotesk:wght@700&family=Shrikhand&family=Spectral:wght@700&family=Syne:wght@700&family=Tilt+Neon&family=Unbounded:wght@700&family=Yeseva+One&family=Young+Serif&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stijl/plaat.css?v=2">
-<link rel="stylesheet" href="stijl/helder.css?v=12">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="stijl/helder.css?v=13">
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 <header class="kop">
@@ -21,19 +21,21 @@
       <h1>Voor welk probleem is dit de oplossing?</h1>
       <p class="lede">Die vraag komt in elk onderwerp terug. Je leest wat er misging en wat iemand bedacht, en draait zelf aan de knoppen. Voorkennis heb je niet nodig. Wie verder wil, klapt de verdieping open, tot universitair niveau.</p>
     </div>
-    <figure class="plaat">
-      <svg id="huis" viewBox="0 0 1180 812" role="group" aria-label="Een opengewerkt huis op 21 december, met een oefenkelder vol muziek, een schuur ernaast en een hoogspanningsmast. De cijfers horen bij de onderwerpen."></svg>
-      <figcaption>Elk onderwerp zit ergens in huis, en alle muziek in de kelder. Klik op een cijfer of op het ding zelf.</figcaption>
-    </figure>
-    <div class="cijferlijst" id="huis-lijst" role="group" aria-label="Kies een onderwerp"></div>
-    <div class="huis-onder">
-      <div class="huis-uur">
-        <label for="uur">21 december <output id="o-uur" for="uur"></output></label>
-        <input type="range" id="uur" min="0" max="23.75" step="0.25" value="13">
-        <p id="huis-tekst" aria-live="polite"></p>
-      </div>
-      <div class="huis-kaart" id="huis-kaart" aria-live="polite"></div>
-    </div>
+    <form class="zoek" role="search">
+      <label for="zoek">Zoek op een woord</label>
+      <input type="search" id="zoek" placeholder="Bijvoorbeeld melatonine" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <p id="zoek-stand" aria-live="polite"></p>
+      <ul id="zoek-uit"></ul>
+    </form>
+    <nav class="naar-groep" aria-label="Ga naar een groep">
+      <a href="#g-ai">AI</a>
+      <a href="#g-techniek">Computers en techniek</a>
+      <a href="#g-aarde">Energie, aarde en heelal</a>
+      <a href="#g-leven">Leven en natuur</a>
+      <a href="#g-lichaam">Lichaam en brein</a>
+      <a href="#g-samenleving">Geld en samenleving</a>
+      <a href="#g-muziek">Muziek</a>
+    </nav>
   </div>
 </header>
 
@@ -41,7 +43,7 @@
 <section class="groep" aria-labelledby="g-ai">
 <h2 class="groep-naam" id="g-ai">AI</h2>
 <div class="deuren">
-  <section class="deur" data-onderwerp="ai" data-site="ai" aria-labelledby="ai-titel">
+  <section class="deur" data-onderwerp="ai" data-zoek="kunstmatige intelligentie, chatbot, ChatGPT, taalmodel, LLM, Gemini, Copilot" data-site="ai" aria-labelledby="ai-titel">
     <figure class="beeld"><img src="foto/ai.jpg" width="1100" height="861" alt="Een man bedient een machine met lampen die een grote letter C leest." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg">National Museum of the U.S. Navy</a>, publiek domein, bewerkt</figcaption></figure>
     <h2 id="ai-titel">AI</h2>
     <p class="idee">Een machine met knoppen die zichzelf afstelt.</p>
@@ -57,7 +59,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="hoe-ai-leert" aria-labelledby="leren-titel">
+  <section class="deur" data-onderwerp="hoe-ai-leert" data-zoek="neuraal netwerk, machine learning, deep learning, handschriftherkenning" aria-labelledby="leren-titel">
     <figure class="beeld"><img src="foto/leren.jpg" width="1100" height="733" alt="Drie scholieren schrijven met potlood een toets." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Kinderen_van_Berlageschool_bezig_met_Citotoets,_Bestanddeelnr_933-8932.jpg">Roland Gerrits, Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bewerkt</figcaption></figure>
     <h2 id="leren-titel">Hoe AI leert</h2>
     <p class="idee">Leer een leeg netwerk jouw handschrift lezen.</p>
@@ -72,7 +74,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="ai-toepassen" aria-labelledby="toe-titel">
+  <section class="deur" data-onderwerp="ai-toepassen" data-zoek="Anthropic, Claude Code, prompts, prompten, assistent" data-lees="vakmanschap.js#woorden" aria-labelledby="toe-titel">
     <figure class="beeld"><img src="foto/toepassen.jpg" width="1094" height="1100" alt="Twee vrouwen zitten elk aan een eigen bureau te typen." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bewerkt</figcaption></figure>
     <h2 id="toe-titel">Werken met Claude</h2>
     <p class="idee">Een taalmodel schrijft wat waarschijnlijk volgt. Jij bepaalt de grenzen.</p>
@@ -87,7 +89,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="mcp" aria-labelledby="mcp-titel">
+  <section class="deur" data-onderwerp="mcp" data-zoek="Model Context Protocol, koppeling, integratie, plugin" aria-labelledby="mcp-titel">
     <figure class="beeld"><img src="foto/mcp.jpg" width="830" height="1100" alt="Een kast met twintig verschillende telefoonladers." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:ArrayOfPhoneChargers.jpg">Ewlyahoocom</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt</figcaption></figure>
     <h2 id="mcp-titel">MCP</h2>
     <p class="idee">Eén stekker tussen AI en je mail, bestanden en apps.</p>
@@ -102,7 +104,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="ai-en-werk" aria-labelledby="werk-titel">
+  <section class="deur" data-onderwerp="ai-en-werk" data-zoek="baan, banen, ontslag, automatisering, werkloosheid" aria-labelledby="werk-titel">
     <figure class="beeld"><img src="foto/ai-en-werk.jpg" width="960" height="620" alt="Een lange rij telefonistes steekt snoeren in een schakelbord." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_Women_Working_at_a_Bell_System_Telephone_Switchboard_(3660047829).jpg">U.S. National Archives</a>, geen bekend auteursrecht, bewerkt</figcaption></figure>
     <h2 id="werk-titel">AI en werk</h2>
     <p class="idee">Een baan is een bundel taken. Welke neemt AI over?</p>
@@ -117,7 +119,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="ai-en-milieu" aria-labelledby="milieu-titel">
+  <section class="deur" data-onderwerp="ai-en-milieu" data-zoek="duurzaamheid, CO2, stroomverbruik, waterverbruik, klimaat" aria-labelledby="milieu-titel">
     <figure class="beeld"><img src="foto/milieu.jpg" width="960" height="540" alt="Luchtfoto van een groot datacenter tussen windmolens, met een elektriciteitscentrale erachter." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Google_data_center_and_wind_turbines_in_Eemshaven.jpg">Wvdp</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind</figcaption></figure>
     <h2 id="milieu-titel">AI en het milieu</h2>
     <p class="idee">Eén vraag weegt bijna niets, alles samen wel.</p>
@@ -132,7 +134,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="filosofie" aria-labelledby="filo-titel">
+  <section class="deur" data-onderwerp="filosofie" data-zoek="bewustzijn, ethiek, robotrechten, ziel" aria-labelledby="filo-titel">
     <figure class="beeld"><img src="foto/filosofie.jpg" width="640" height="420" alt="Oude prent van een opengewerkte schaakmachine: tussen de tandwielen zit een man verstopt." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg">Joseph Racknitz</a>, publiek domein, bewerkt</figcaption></figure>
     <h2 id="filo-titel">AI en filosofie</h2>
     <p class="idee">Een chatbot zegt dat hij je begrijpt. Is daar iemand?</p>
@@ -151,7 +153,7 @@
 <section class="groep" aria-labelledby="g-techniek">
 <h2 class="groep-naam" id="g-techniek">Computers en techniek</h2>
 <div class="deuren">
-  <section class="deur" data-onderwerp="computerscience" data-site="cs" aria-labelledby="cs-titel">
+  <section class="deur" data-onderwerp="computerscience" data-zoek="informatica, algoritme, programmeren, processor, bits, internet" data-site="cs" aria-labelledby="cs-titel">
     <figure class="beeld"><img src="foto/cs.jpg" width="513" height="450" alt="Grace Hopper achter het bedieningspaneel van een grote computer." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Grace_Hopper_and_UNIVAC.jpg">Smithsonian Institution</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt</figcaption></figure>
     <h2 id="cs-titel">Computer science</h2>
     <p class="idee">Een computer kent maar twee dingen: aan en uit.</p>
@@ -167,7 +169,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="software-engineering" aria-labelledby="se-titel">
+  <section class="deur" data-onderwerp="software-engineering" data-zoek="programmeren, coderen, developer, testen, DevOps" aria-labelledby="se-titel">
     <figure class="beeld"><img src="foto/software.jpg" width="1100" height="733" alt="Twee programmeurs achter één scherm. De een wijst iets aan, de ander heeft de muis." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Pair_programming_1.jpg">Lisamarie Babik</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt</figcaption></figure>
     <h2 id="se-titel">Software engineering</h2>
     <p class="idee">Code schrijven kost bijna niets meer. Weten dat ze klopt wel.</p>
@@ -182,7 +184,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="git" aria-labelledby="git-titel">
+  <section class="deur" data-onderwerp="git" data-zoek="versiebeheer, broncode, branch, commit, pull request" data-lees="verhaal.js" aria-labelledby="git-titel">
     <figure class="beeld"><img src="foto/git.jpg" width="960" height="520" alt="Een spoorwissel: één spoor splitst zich in twee." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Rails_de_trains.jpg">Houaito Affo Daniel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt</figcaption></figure>
     <h2 id="git-titel">Git en GitHub</h2>
     <p class="idee">Eén bestand, met alle oude versies erachter.</p>
@@ -197,7 +199,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="digitale-veiligheid" aria-labelledby="veilig-titel">
+  <section class="deur" data-onderwerp="digitale-veiligheid" data-zoek="phishing, hacker, hacken, wachtwoord, virus, cybersecurity, bankfraude, oplichting, privacy, back-up" data-lees="gegevens.js aan-de-slag.html een-avond.html een-weekend.html fort-afbouwen.html geld-terug.html huischeck.html inbraakspel.html inloggen.html mensen-om-je-heen.html morgen.html noodgeval.html onderhoud.html oplichting.html plattegrond.html storm.html verder.html waarom-saai.html wie-bewaart-je-sleutel.html woordenboek.html" aria-labelledby="veilig-titel">
     <figure class="beeld"><img src="foto/veilig.jpg" width="960" height="640" alt="Een sleutelbos in het slot van een voordeur." loading="lazy"><figcaption>Beeld: <a href="https://stocksnap.io/photo/keys-door-Z1TKDI29FZ">WDnet Studio</a>, CC0, bewerkt</figcaption></figure>
     <h2 id="veilig-titel">Digitale veiligheid</h2>
     <p class="idee">Elk account is een deur. Welke staan er bij jou open?</p>
@@ -212,7 +214,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="quantumcomputer" aria-labelledby="quantum-titel">
+  <section class="deur" data-onderwerp="quantumcomputer" data-zoek="qubit, kwantum, encryptie, cryptografie" aria-labelledby="quantum-titel">
     <figure class="beeld"><img src="foto/quantum.jpg" width="1100" height="733" alt="Drie mensen in witte pakken werken aan een goudkleurig binnenwerk vol draden." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Measuring_a_qubit_leaves_no_room_for_error.jpg">Sergey Kushlevich, FMNLab</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, bewerkt</figcaption></figure>
     <h2 id="quantum-titel">Quantum&shy;computer</h2>
     <p class="idee">Hij rekent met golven die elkaar uitdoven.</p>
@@ -227,7 +229,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="ontwikkelingen" aria-labelledby="straks-titel">
+  <section class="deur" data-onderwerp="ontwikkelingen" data-zoek="toekomst, robots, zelfrijdende auto, netcongestie, innovatie" aria-labelledby="straks-titel">
     <figure class="beeld"><img src="foto/straks.jpg" width="1100" height="733" alt="Een lange rij hoogspanningsmasten in een vlak landschap." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Onder_hoogspanning_(32242390415).jpg">m66roepers</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bewerkt</figcaption></figure>
     <h2 id="straks-titel">Wat komt eraan?</h2>
     <p class="idee">Zes ontwikkelingen die je gaat merken, en hoe zeker dat is.</p>
@@ -241,12 +243,27 @@
       <p class="stand">1 pagina, ongeveer 20 minuten</p>
     </div>
   </section>
+
+  <section class="deur" data-onderwerp="fotografie" data-zoek="camera, foto, lens, diafragma, sluitertijd, ISO, scherptediepte" aria-labelledby="fotografie-titel">
+    <figure class="beeld"><img src="foto/fotografie.jpg" width="610" height="705" alt="Een lens van voren, met een helder licht gat in het midden." loading="lazy"><figcaption>Foto: <a href="https://commons.wikimedia.org/wiki/File:Lenses_with_different_apetures.jpg">KoeppiK</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bijgesneden en opschrift weggehaald</figcaption></figure>
+    <h2 id="fotografie-titel">Fotografie</h2>
+    <p class="idee">Een camera doet één ding: hij laat even licht binnen.</p>
+    <ul class="vragen">
+      <li><a href="fotografie/#snee">Waarom wordt de achtergrond wazig?</a></li>
+      <li><a href="fotografie/#tijd">Waarom is de oudste straatfoto leeg?</a></li>
+      <li><a href="fotografie/#telefoon">Hoe ziet je telefoon in het donker?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="fotografie/">Maak je eerste foto</a>
+      <p class="stand">1 pagina, vijf foto-opdrachten, ongeveer 35 minuten</p>
+    </div>
+  </section>
 </div>
 </section>
 <section class="groep" aria-labelledby="g-aarde">
 <h2 class="groep-naam" id="g-aarde">Energie, aarde en heelal</h2>
 <div class="deuren">
-  <section class="deur" data-onderwerp="energie" aria-labelledby="energie-titel">
+  <section class="deur" data-onderwerp="energie" data-zoek="zonnepanelen, salderen, energierekening, batterij, accu, kerncentrale, stroom, atoomstroom" data-lees="../saldering/ ../thuisbatterij/ ../kernenergie/" aria-labelledby="energie-titel">
     <figure class="beeld"><img src="foto/saldering.jpg" width="788" height="1100" alt="Een zonnepaneel gaat langs een ladder omhoog naar het dak." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Installing_solar_power_panels_in_Vleuten,_Holland.jpg">Jeroen Komen</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bewerkt</figcaption></figure>
     <h2 id="energie-titel">Energie</h2>
     <p class="idee">De zon schijnt overdag. Jij kookt 's avonds.</p>
@@ -262,7 +279,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="kernfusie" aria-labelledby="fusie-titel">
+  <section class="deur" data-onderwerp="kernfusie" data-zoek="tokamak, ITER, plasma, waterstof" aria-labelledby="fusie-titel">
     <figure class="beeld"><img src="foto/fusie.jpg" width="1100" height="646" alt="Iemand in een wit pak staat in een blauwe, bolvormige kamer onder een lange metalen arm." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg">Lawrence Livermore National Security</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bewerkt</figcaption></figure>
     <h2 id="fusie-titel">Kernfusie</h2>
     <p class="idee">Stook een ster na, en houd hem vast zonder hem aan te raken.</p>
@@ -277,7 +294,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="klimaat" aria-labelledby="klimaat-titel">
+  <section class="deur" data-onderwerp="klimaat" data-zoek="broeikaseffect, opwarming van de aarde, klimaatverandering, CO2, zeespiegel" aria-labelledby="klimaat-titel">
     <figure class="beeld"><img src="foto/klimaat.jpg" width="960" height="635" alt="Een dun plakje ijs vol kleine luchtbelletjes, tegen het licht." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_521_Bubbles_in_Ice.jpg">Atmospheric Research, CSIRO</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind</figcaption></figure>
     <h2 id="klimaat-titel">Het klimaat</h2>
     <p class="idee">Bouw de aarde na en draai aan de toekomst.</p>
@@ -292,7 +309,22 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="kortste-dag" aria-labelledby="dag-titel">
+  <section class="deur" data-onderwerp="water" data-zoek="dijken, polder, watersnood, Deltawerken, overstroming, waterschap, zeespiegel" aria-labelledby="water-titel">
+    <figure class="beeld"><img src="foto/water.jpg" width="960" height="640" alt="Een lange rij betonnen pijlers met witte schuifinstallaties, met hoge golven ervoor." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Oosterscheldedam_storm_Rens_Jacobs.jpg">Rens Jacobs, Beeldbank V&amp;W</a>, vrij met naamsvermelding, bijgesneden</figcaption></figure>
+    <h2 id="water-titel">Nederland en het water</h2>
+    <p class="idee">Een kwart van dit land hoort onder water. Houd jij het droog?</p>
+    <ul class="vragen">
+      <li><a href="water/">Hoe hoog ligt jouw woonplaats?</a></li>
+      <li><a href="water/#polder">Wat gebeurt er als het gemaal stopt?</a></li>
+      <li><a href="water/#dijk">Houdt jouw dijk de storm van 1953 tegen?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="water/">Laat het stormen</a>
+      <p class="stand">1 pagina, ongeveer 35 minuten</p>
+    </div>
+  </section>
+
+  <section class="deur" data-onderwerp="kortste-dag" data-zoek="winter, zonnewende, midwinter, zonsopkomst, zonsondergang, seizoenen" aria-labelledby="dag-titel">
     <figure class="beeld"><img src="foto/dag.jpg" width="1100" height="771" alt="De zon komt op tussen de stenen van Stonehenge." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:StonehengeSunrise1980s.jpg">Mark Grant</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>, bewerkt</figcaption></figure>
     <h2 id="dag-titel">De kortste dag</h2>
     <p class="idee">De avond wint al licht terwijl de dagen nog korter worden.</p>
@@ -307,7 +339,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="zwarte-gaten" aria-labelledby="gaten-titel">
+  <section class="deur" data-onderwerp="zwarte-gaten" data-zoek="zwart gat, Einstein, relativiteit, ruimtetijd, zwaartekracht, Hawking, heelal, sterren" aria-labelledby="gaten-titel">
     <figure class="beeld"><img src="foto/zwarte-gaten.jpg" width="960" height="640" alt="Een zwart gat met een gloeiende gasschijf, voor een blauwe sterrenhemel met een krom getrokken raster." loading="lazy"><figcaption>Beeld: berekend met het proefje op de pagina</figcaption></figure>
     <h2 id="gaten-titel">Zwarte gaten</h2>
     <p class="idee">Kies een zwart gat en val erin.</p>
@@ -321,27 +353,42 @@
       <p class="stand">1 pagina, ongeveer 30 minuten</p>
     </div>
   </section>
-</div>
-</section>
-<section class="groep" aria-labelledby="g-lichaam">
-<h2 class="groep-naam" id="g-lichaam">Je lichaam</h2>
-<div class="deuren">
-  <section class="deur" data-onderwerp="vaccins" aria-labelledby="vaccins-titel">
-    <figure class="beeld"><img src="foto/vaccins.jpg" width="1100" height="728" alt="Een arts en zijn assistente delen in een schoolklas suikerklontjes met vaccin uit." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Dr._P._Brouwer_en_zijn_assistente_gaan_in_de_klas_rond_met_de_geprepareerde_suik,_Bestanddeelnr_919-6625.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bewerkt</figcaption></figure>
-    <h2 id="vaccins-titel">Vaccins en mRNA</h2>
-    <p class="idee">Je afweer oefent op één eiwit, zonder het virus zelf.</p>
+
+  <section class="deur" data-onderwerp="oerknal" data-zoek="big bang, heelal, universum, kosmologie, donkere materie, sterrenkunde" aria-labelledby="oerknal-titel">
+    <figure class="beeld"><img src="foto/oerknal.jpg" width="960" height="640" alt="Blauwe, groene, gele en rode vlekken: de oudste straling van het heelal in kaart gebracht." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:WMAP_2012.png">NASA / WMAP Science Team</a>, publiek domein, bijgesneden</figcaption></figure>
+    <h2 id="oerknal-titel">De oerknal</h2>
+    <p class="idee">Reis van het eerste moment naar nu, en zie hoe we het weten.</p>
     <ul class="vragen">
-      <li><a href="vaccins/#spuit">Wat zit er eigenlijk in de spuit?</a></li>
-      <li><a href="vaccins/#letters">Hoe maakt je cel van 4.284 letters een eiwit?</a></li>
-      <li><a href="vaccins/#samen">Waarom moet 95% geprikt zijn tegen mazelen?</a></li>
+      <li><a href="oerknal/#midden">Waar was de oerknal?</a></li>
+      <li><a href="oerknal/#recept">Waar is het heelal van gemaakt?</a></li>
+      <li><a href="oerknal/#atomen">Hoeveel van jou komt uit de oerknal?</a></li>
     </ul>
     <div class="voet">
-      <a class="knop" href="vaccins/">Begin met vaccins</a>
-      <p class="stand">1 pagina, ongeveer 15 minuten</p>
+      <a class="knop" href="oerknal/">Stap in de tijdmachine</a>
+      <p class="stand">1 pagina, tien proeven, ongeveer 35 minuten</p>
+    </div>
+  </section>
+</div>
+</section>
+<section class="groep" aria-labelledby="g-leven">
+<h2 class="groep-naam" id="g-leven">Leven en natuur</h2>
+<div class="deuren">
+  <section class="deur" data-onderwerp="evolutie" data-zoek="Darwin, natuurlijke selectie, soorten, aap, mutatie" aria-labelledby="evolutie-titel">
+    <figure class="beeld"><img src="foto/evolutie.jpg" width="960" height="570" alt="Een witte mot met zwarte spikkels, vleugels gespreid." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Biston.betularia.7200.jpg">Olaf Leillinger</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl">CC BY-SA 2.5</a>, verkleind</figcaption></figure>
+    <h2 id="evolutie-titel">Evolutie</h2>
+    <p class="idee">Geen enkel dier verandert, en toch verandert de soort.</p>
+    <ul class="vragen">
+      <li><a href="evolutie/#berkenspanner">Waarom werden motten zwart?</a></li>
+      <li><a href="evolutie/#oog">Hoe kom je aan een oog?</a></li>
+      <li><a href="evolutie/#stamboom">Hoe ver ben je familie van een eik?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="evolutie/">Stel een omgeving in</a>
+      <p class="stand">1 pagina, acht proefjes, ongeveer 40 minuten</p>
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="dna" aria-labelledby="dna-titel">
+  <section class="deur" data-onderwerp="dna" data-zoek="CRISPR, genen, genetica, gentherapie, erfelijkheid, gmo, sikkelcelziekte" aria-labelledby="dna-titel">
     <figure class="beeld"><img src="foto/dna.jpg" width="960" height="669" alt="Drie rijpe rode tomaten aan de plant." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:ARS_Ohio_processing_tomato.jpg">Penny Greb, USDA ARS</a>, publiek domein, bewerkt</figcaption></figure>
     <h2 id="dna-titel">DNA aanpassen</h2>
     <p class="idee">Eén verkeerde letter op drie miljard. Knip jij hem eruit?</p>
@@ -356,7 +403,41 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="multiple-sclerose" aria-labelledby="ms-titel">
+  <section class="deur" data-onderwerp="diepzee" data-zoek="oceaan, zee, vissen, onderzeeër, Marianentrog" aria-labelledby="diepzee-titel">
+    <figure class="beeld"><img src="foto/diepzee.jpg" width="610" height="705" alt="Witte kokers met felrode pluimen op zwart gesteente in het donker." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Riftia_tube_worm_colony_Galapagos_2011.jpg">NOAA Okeanos Explorer</a>, publiek domein, bijgesneden</figcaption></figure>
+    <h2 id="diepzee-titel">De diepzee</h2>
+    <p class="idee">Daal af tot elf kilometer en kijk wie daar woont.</p>
+    <ul class="vragen">
+      <li><a href="diepzee/#kleur">Waarom zijn zoveel diepzeedieren knalrood?</a></li>
+      <li><a href="diepzee/#vis">Waarom zwemt er onder 8.200 meter geen vis?</a></li>
+      <li><a href="diepzee/#bol">Houdt jouw duikbol het tot de bodem?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="diepzee/">Daal af</a>
+      <p class="stand">1 pagina, ongeveer 35 minuten</p>
+    </div>
+  </section>
+</div>
+</section>
+<section class="groep" aria-labelledby="g-lichaam">
+<h2 class="groep-naam" id="g-lichaam">Lichaam en brein</h2>
+<div class="deuren">
+  <section class="deur" data-onderwerp="vaccins" data-zoek="inenting, prik, corona, covid, immuunsysteem, virus, RIVM" data-lees="proeven.js" aria-labelledby="vaccins-titel">
+    <figure class="beeld"><img src="foto/vaccins.jpg" width="1100" height="728" alt="Een arts en zijn assistente delen in een schoolklas suikerklontjes met vaccin uit." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Dr._P._Brouwer_en_zijn_assistente_gaan_in_de_klas_rond_met_de_geprepareerde_suik,_Bestanddeelnr_919-6625.jpg">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bewerkt</figcaption></figure>
+    <h2 id="vaccins-titel">Vaccins en mRNA</h2>
+    <p class="idee">Je afweer oefent op één eiwit, zonder het virus zelf.</p>
+    <ul class="vragen">
+      <li><a href="vaccins/#spuit">Wat zit er eigenlijk in de spuit?</a></li>
+      <li><a href="vaccins/#letters">Hoe maakt je cel van 4.284 letters een eiwit?</a></li>
+      <li><a href="vaccins/#samen">Waarom moet 95% geprikt zijn tegen mazelen?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="vaccins/">Begin met vaccins</a>
+      <p class="stand">1 pagina, ongeveer 15 minuten</p>
+    </div>
+  </section>
+
+  <section class="deur" data-onderwerp="multiple-sclerose" data-zoek="MS, zenuwstelsel, auto-immuunziekte, hersenen, zenuwen" aria-labelledby="ms-titel">
     <figure class="beeld"><img src="foto/ms.jpg" width="600" height="600" alt="Een zenuwdraad in doorsnede, met een dikke donkere ring van isolatie eromheen." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Myelinated_neuron.jpg">Roadnottaken</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a></figcaption></figure>
     <h2 id="ms-titel">Multiple sclerose</h2>
     <p class="idee">Dezelfde ziekte, telkens op een andere plek.</p>
@@ -371,7 +452,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="slaap" aria-labelledby="slaap-titel">
+  <section class="deur" data-onderwerp="slaap" data-zoek="slapen, slapeloosheid, bioritme, cafeïne, koffie, dromen, vermoeid, hersenen" aria-labelledby="slaap-titel">
     <figure class="beeld"><img src="foto/slaap.jpg" width="960" height="640" alt="Getekende doorsnede van een slaapkamer bij nacht, met iemand in bed en een klok aan de muur." loading="lazy"><figcaption>Beeld: getekend voor de pagina</figcaption></figure>
     <h2 id="slaap-titel">Slaap</h2>
     <p class="idee">Stel je eigen nacht in en kijk wat er in je lichaam gebeurt.</p>
@@ -385,12 +466,42 @@
       <p class="stand">1 pagina, ongeveer 30 minuten</p>
     </div>
   </section>
+
+  <section class="deur" data-onderwerp="geheugen" data-zoek="onthouden, vergeten, leren, studeren, dementie, Alzheimer, hersenen" aria-labelledby="geheugen-titel">
+    <figure class="beeld"><img src="foto/geheugen.jpg" width="960" height="640" alt="Tien woorden links en tien rechts. Rode draden verbinden zes paren, vier draden zijn afgebroken." loading="lazy"><figcaption>Beeld: getekend voor de pagina</figcaption></figure>
+    <h2 id="geheugen-titel">Het geheugen</h2>
+    <p class="idee">Leer tien woordparen en ontdek wat er aan het eind nog hangt.</p>
+    <ul class="vragen">
+      <li><a href="geheugen/#vals">Waarom herinner je je een film die nooit is gemaakt?</a></li>
+      <li><a href="geheugen/#vergeten">Wanneer moet je leren voor een toets over een maand?</a></li>
+      <li><a href="geheugen/#huis">Hoe onthoud je acht boodschappen op volgorde?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="geheugen/">Leer de tien paren</a>
+      <p class="stand">1 pagina, ongeveer 40 minuten</p>
+    </div>
+  </section>
+
+  <section class="deur" data-onderwerp="kleur" data-zoek="kleurenblind, ogen, zien, oog, regenboog, verf" aria-labelledby="kleur-titel">
+    <figure class="beeld"><img src="foto/kleur.jpg" width="1000" height="780" alt="Twee schilderijen van dezelfde brug: links fris groen met een lichtblauwe brug, rechts roodbruin en oranje." loading="lazy"><figcaption>Beeld: Claude Monet, <a href="https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Water_Lilies_and_Japanese_Bridge.jpg">1899</a> en <a href="https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Japanese_Footbridge.jpg">1920-1922</a>, publiek domein, bewerkt</figcaption></figure>
+    <h2 id="kleur-titel">Kleur en licht</h2>
+    <p class="idee">Waarom twee mensen dezelfde kleur anders zien.</p>
+    <ul class="vragen">
+      <li><a href="kleur/#licht">Waarom passen je sokken thuis niet meer bij elkaar?</a></li>
+      <li><a href="kleur/#brein">Was die jurk nu wit of blauw?</a></li>
+      <li><a href="kleur/#rood">Is jouw rood mijn rood?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="kleur/">Haal het licht weg</a>
+      <p class="stand">1 pagina, veertien proefjes, ongeveer 40 minuten</p>
+    </div>
+  </section>
 </div>
 </section>
-<section class="groep" aria-labelledby="g-geld">
-<h2 class="groep-naam" id="g-geld">Geld en kansen</h2>
+<section class="groep" aria-labelledby="g-samenleving">
+<h2 class="groep-naam" id="g-samenleving">Geld en samenleving</h2>
 <div class="deuren">
-  <section class="deur" data-onderwerp="economie" data-site="economie" aria-labelledby="eco-titel">
+  <section class="deur" data-onderwerp="economie" data-zoek="geld, inflatie, rente, beleggen, aandelen, beurs, crypto, bitcoin, pensioen, hypotheek, bank" data-site="economie" aria-labelledby="eco-titel">
     <figure class="beeld"><img src="foto/economie.jpg" width="1100" height="923" alt="Schilderij van een groot zeilschip van de VOC bij Hoorn." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:A_Castro,_Lorenzo_-_A_Dutch_East-Indiaman_off_Hoorn_-_Google_Art_Project.jpg">Lorenzo a Castro</a>, publiek domein, bewerkt</figcaption></figure>
     <h2 id="eco-titel">Economie</h2>
     <p class="idee">Geld is een afspraak die iedereen nakomt.</p>
@@ -406,7 +517,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="kansen" aria-labelledby="kansen-titel">
+  <section class="deur" data-onderwerp="kansen" data-zoek="statistiek, kansrekening, toeval, wiskunde, gokken, loterij, peiling, percentage" aria-labelledby="kansen-titel">
     <figure class="beeld"><img src="foto/kansen.jpg" width="610" height="705" alt="Een houten bord met pinnen en vakken vol kogeltjes, in het midden het hoogst." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Galton_box.jpg">Matemateca (IME/USP), Rodrigo Tetsuo Argenton</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bewerkt</figcaption></figure>
     <h2 id="kansen-titel">Kansen en statistiek</h2>
     <p class="idee">Een cijfer zegt pas iets als je weet: van hoeveel?</p>
@@ -420,12 +531,27 @@
       <p class="stand">1 pagina, zes gokken, ongeveer 35 minuten</p>
     </div>
   </section>
+
+  <section class="deur" data-onderwerp="bestuur" data-zoek="politiek, democratie, verkiezingen, Tweede Kamer, Eerste Kamer, kabinet, regering, stemmen, Den Haag, wet, minister" aria-labelledby="bestuur-titel">
+    <figure class="beeld"><img src="foto/bestuur.jpg" width="800" height="600" alt="De lege plenaire zaal van de Tweede Kamer met houten banken in een halve cirkel." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Plenaire_Zaal_Bezuidenhoutseweg_67.jpg">Dassenman</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind</figcaption></figure>
+    <h2 id="bestuur-titel">Hoe Nederland wordt bestuurd</h2>
+    <p class="idee">Niemand heeft een meerderheid. Vind er zelf een.</p>
+    <ul class="vragen">
+      <li><a href="bestuur/#coalitie">Wie kan er met wie regeren?</a></li>
+      <li><a href="bestuur/#wet">Hoe komt een wet door twee Kamers?</a></li>
+      <li><a href="bestuur/#tegenmacht">Wie houdt wie tegen?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="bestuur/">Vorm een coalitie</a>
+      <p class="stand">1 pagina, acht proeven, ongeveer 35 minuten</p>
+    </div>
+  </section>
 </div>
 </section>
 <section class="groep" aria-labelledby="g-muziek">
 <h2 class="groep-naam" id="g-muziek">Muziek</h2>
 <div class="deuren">
-  <section class="deur" data-onderwerp="muziek-in-je-brein" aria-labelledby="brein-titel">
+  <section class="deur" data-onderwerp="muziek-in-je-brein" data-zoek="oorwurm, gehoor, hersenen, emotie, kippenvel" aria-labelledby="brein-titel">
     <figure class="beeld"><img src="foto/muziek-in-je-brein.jpg" width="960" height="600" alt="Close-up van iemand met een grote koptelefoon op en de ogen dicht." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Music_listener.jpg">Kashirin Nickolai</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bijgesneden</figcaption></figure>
     <h2 id="brein-titel">Muziek in je brein</h2>
     <p class="idee">Er trilt alleen lucht. De muziek maak je zelf.</p>
@@ -440,7 +566,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="notenleer" aria-labelledby="noten-titel">
+  <section class="deur" data-onderwerp="notenleer" data-zoek="muziektheorie, bladmuziek, noten lezen, akkoorden, toonladder, harmonie, piano" aria-labelledby="noten-titel">
     <figure class="beeld"><img src="foto/notenleer.jpg" width="960" height="600" alt="Een opengeslagen boek met bladmuziek, met een viool erop." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Classic_music.jpg">XMQ1111</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind</figcaption></figure>
     <h2 id="noten-titel">Notenleer</h2>
     <p class="idee">Je kent het liedje al. Nu nog de tekens.</p>
@@ -457,7 +583,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="muziekproductie" aria-labelledby="muziek-titel">
+  <section class="deur" data-onderwerp="muziekproductie" data-zoek="Ableton, mixen, masteren, opnemen, DAW, studio, producer" aria-labelledby="muziek-titel">
     <figure class="beeld"><img src="foto/muziek.jpg" width="960" height="640" alt="Een lange mengtafel vol schuiven en knoppen, met luidsprekers erboven." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Neve_81_Series_Mixing_Console.jpg">Cashlee69</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind</figcaption></figure>
     <h2 id="muziek-titel">Muziekproductie</h2>
     <p class="idee">Van ruwe opname naar een nummer dat overal goed klinkt.</p>
@@ -472,7 +598,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="synthesizers" aria-labelledby="synth-titel">
+  <section class="deur" data-onderwerp="synthesizers" data-zoek="synth, acid, TB-303, Moog, oscillator, Roland" data-lees="tijdperken.js#geschiedenis woorden.js#woorden" aria-labelledby="synth-titel">
     <figure class="beeld"><img src="foto/synth.jpg" width="960" height="540" alt="Het zilverkleurige paneel van een Roland TB-303 met zes draaiknoppen en een klein klavier." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Roland_TB-303_Panel.jpg">Steve Sims</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, bijgesneden en verkleind</figcaption></figure>
     <h2 id="synth-titel">Synthesizers</h2>
     <p class="idee">Klank uit stroom, tot aan het gillende acidgeluid.</p>
@@ -487,7 +613,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="jazz" aria-labelledby="jazz-titel">
+  <section class="deur" data-onderwerp="jazz" data-zoek="swing, bebop, blues, improviseren, saxofoon, trompet" data-lees="tijdperken.js#geschiedenis stijlen.js" aria-labelledby="jazz-titel">
     <figure class="beeld"><img src="foto/jazz.jpg" width="960" height="640" alt="Louis Armstrong blaast op zijn trompet en kijkt omhoog." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Louis_Armstrong_restored.jpg">New York World-Telegram, Library of Congress</a>, publiek domein, bijgesneden</figcaption></figure>
     <h2 id="jazz-titel">Jazz</h2>
     <p class="idee">Eén liedje van twaalf maten, en elke generatie speelt het anders.</p>
@@ -502,7 +628,37 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="hiphop" aria-labelledby="hiphop-titel">
+  <section class="deur" data-onderwerp="soul-en-funk" data-zoek="Motown, James Brown, groove, gospel, r&amp;b" data-lees="tijdperken.js#overzicht" aria-labelledby="soul-en-funk-titel">
+    <figure class="beeld"><img src="foto/soul-en-funk.jpg" width="960" height="686" alt="Zeven bandleden, mannen en vrouwen, zwart en wit, lachen en wijzen naar de camera." loading="lazy"><figcaption>Sly and the Family Stone, 1968. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Sly_and_the_Family_Stone_(1968_publicity_photo).jpg">persfoto</a>, publiek domein, verkleind</figcaption></figure>
+    <h2 id="soul-en-funk-titel">Soul en funk</h2>
+    <p class="idee">Haal alles uit een lied weg tot alleen de beweging overblijft.</p>
+    <ul class="vragen">
+      <li><a href="soul-en-funk/#stad">Hoe hoor je uit welke stad een plaat komt?</a></li>
+      <li><a href="soul-en-funk/#tel-een">Waarom kun je bij één akkoord niet stilzitten?</a></li>
+      <li><a href="soul-en-funk/#recht">Van wie is een groove?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="soul-en-funk/">Zet de band aan</a>
+      <p class="stand">1 pagina, 106 momenten, ongeveer een uur</p>
+    </div>
+  </section>
+
+  <section class="deur" data-onderwerp="reggae" data-zoek="Bob Marley, Jamaica, dub, ska, dancehall, rastafari" data-lees="tijdperken.js#reis-door-de-tijd" aria-labelledby="reggae-titel">
+    <figure class="beeld"><img src="foto/reggae.jpg" width="614" height="409" alt="Twee mensen tillen een speaker tussen twee manshoge stapels zwarte kasten onder de bomen." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Sound_System.jpg">Dubdem e FabDub</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, bijgesneden</figcaption></figure>
+    <h2 id="reggae-titel">Reggae en dub</h2>
+    <p class="idee">Muziek die begint waar niets klinkt: op de eerste tel.</p>
+    <ul class="vragen">
+      <li><a href="reggae/#kasten">Waarom hoor je drie straten verder alleen de bas?</a></li>
+      <li><a href="reggae/#bouwen">Wat gebeurt er als je de eerste tel weglaat?</a></li>
+      <li><a href="reggae/#vak-dub">Hoe werd een technicus de ster van de plaat?</a></li>
+    </ul>
+    <div class="voet">
+      <a class="knop" href="reggae/">Zet de speakers aan</a>
+      <p class="stand">1 pagina, ruim 100 momenten, ongeveer een uur</p>
+    </div>
+  </section>
+
+  <section class="deur" data-onderwerp="hiphop" data-zoek="rap, rappen, dj, sample, beat, breakdance, scratchen" data-lees="tijdperken.js#overzicht" aria-labelledby="hiphop-titel">
     <figure class="beeld"><img src="foto/hiphop.jpg" width="720" height="960" alt="Een man met koptelefoon en pet buigt zich over een mengpaneel met een draaitafel ernaast." loading="lazy"><figcaption>Kool Herc. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Herc_on_the_Wheels_of_Steel.JPG">Bigtimepeace</a>, publiek domein, verkleind</figcaption></figure>
     <h2 id="hiphop-titel">Hiphop</h2>
     <p class="idee">Het begon met het beste stukje van de plaat.</p>
@@ -517,7 +673,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="elektronische-muziek" aria-labelledby="dance-titel">
+  <section class="deur" data-onderwerp="elektronische-muziek" data-zoek="techno, house, trance, drum and bass, dubstep, ambient, dance, rave, dj" data-lees="stijlen.js#stamboom" aria-labelledby="dance-titel">
     <figure class="beeld"><img src="foto/elektronische-muziek.jpg" width="960" height="540" alt="Een robotpop met een mensengezicht staat achter een lessenaar op een donker podium met rode en groene vlakken." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Kraftwerk_live_in_Ferrara_2005_(6).JPG">Daniele Dalledonne</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>, bijgesneden en verkleind</figcaption></figure>
     <h2 id="dance-titel">Geschiedenis van elektronische muziek</h2>
     <p class="idee">97 stijlen in één stamboom, van een kist vol herrie tot harde techno.</p>
@@ -532,7 +688,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="metal" aria-labelledby="metal-titel">
+  <section class="deur" data-onderwerp="metal" data-zoek="rock, heavy metal, gitaar, Black Sabbath, Metallica, grunt, hardcore" data-lees="stijlen.js#boomdeel gebeurd.js" aria-labelledby="metal-titel">
     <figure class="beeld"><img src="foto/metal.jpg" width="960" height="540" alt="Een muur van achttien Marshall-luidsprekerkasten op een podium." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:MarshallStack_Slayer.jpg">Jaakonam</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bijgesneden en verkleind</figcaption></figure>
     <h2 id="metal-titel">Hardrock en metal</h2>
     <p class="idee">Eén riff in 33 stijlen, van 1951 tot nu.</p>
@@ -547,7 +703,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="radiohead" aria-labelledby="radiohead-titel">
+  <section class="deur" data-onderwerp="radiohead" data-zoek="Thom Yorke, Jonny Greenwood, OK Computer, Kid A, alternatieve rock" aria-labelledby="radiohead-titel">
     <figure class="beeld"><img src="foto/radiohead.jpg" width="1280" height="465" alt="De vijf leden van Radiohead tijdens een concert, naast elkaar gemonteerd." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:RadioheadO2211125_composite.jpg">Raph_PH</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind</figcaption></figure>
     <h2 id="radiohead-titel">Radiohead en The Smile</h2>
     <p class="idee">Zodra iets werkte, gooide deze band het weg.</p>
@@ -562,7 +718,7 @@
     </div>
   </section>
 
-  <section class="deur" data-onderwerp="morphine" aria-labelledby="morphine-titel">
+  <section class="deur" data-onderwerp="morphine" data-zoek="Mark Sandman, saxofoon, basgitaar, band" aria-labelledby="morphine-titel">
     <figure class="beeld"><img src="foto/morphine.jpg" width="790" height="494" alt="Mark Sandman staat in oranje podiumlicht over zijn instrument gebogen." loading="lazy"><figcaption>Beeld: <a href="https://commons.wikimedia.org/wiki/File:Mark_Sandman_Mississippi_Nights_1997.04.09.jpg">Grayson Lang</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, bijgesneden</figcaption></figure>
     <h2 id="morphine-titel">Morphine</h2>
     <p class="idee">Een rockband zonder gitaar, met een bas van twee snaren.</p>
@@ -582,8 +738,7 @@
   <p>Je voortgang blijft in je eigen browser staan. De economiesite geeft uitleg, geen beleggingsadvies. De pagina over MS vervangt geen arts.</p>
 </footer>
 </main>
-<script src="stijl/helder.js?v=1"></script>
-<script src="huis.js?v=34"></script>
+<script src="zoek.js?v=1"></script>
 <script src="voortgang.js?v=4"></script>
 </body>
 </html>

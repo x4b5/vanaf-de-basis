@@ -1,0 +1,54 @@
+/* Hoe Nederland wordt bestuurd: een stembiljet. Elke zetel is een rondje. Rood potlood = doet mee of stemt voor, leeg = niet.
+   Partijen krijgen nergens een eigen kleur. De bladspiegel komt uit ../stijl/plaat.css, kleuren en labels uit ../stijl/helder.css. */
+[data-onderwerp=bestuur] { --kleur: #7fd0c2; --ti: #1c2340; --fel: #ffd54a; --al: #b5202c; --titel: "Bitter", Rockwell, Georgia, serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; } h1 { font-size: clamp(2.5rem, 7vw, 5.25rem); } h3 { font-size: 1.25rem; line-height: 1.35; } output { font-weight: 800; }
+button { border: 2px solid var(--inkt); border-radius: 8px; text-align: left; } button:disabled { opacity: .5; cursor: default; }
+button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+button.hoofd { background: #c81f2e; color: #fff; border-color: #c81f2e; } button.hoofd:hover { background: #a01623; }
+article { margin-top: 104px; scroll-margin-top: 16px; } article > p, article > ul, article > ol { max-width: 44rem; margin-top: 14px; } article > h3 { margin-top: 48px; max-width: 44rem; }
+.opening { align-items: start; margin-bottom: 26px; } .kop .lede { max-width: 32em; }
+.plaat { margin-top: 20px; } .plaat svg { height: auto; border-radius: 14px; } svg text { font-variant-numeric: lining-nums tabular-nums; }
+.zeg { max-width: 48rem; min-height: 3.2em; margin-top: 14px; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.kies { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; } .leeswijzer p { flex: 1 1 18em; max-width: 42rem; font-size: .9375rem; line-height: 1.5; }
+.schuiven { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; margin-top: 18px; } label { flex-wrap: wrap; gap: 0 16px; } label output { text-align: right; }
+
+/* de lijst van een stembiljet: elke fractie een regel met een rondje */
+.biljet { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 14px; margin-top: 18px; padding: 10px 16px; background: #fff; color: #1c2340; border-radius: 10px; }
+.biljet button { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; min-height: 44px; padding: 4px 2px; border: 0; border-bottom: 1px solid #c9d0da; border-radius: 0; background: none; color: inherit; font-weight: 600; }
+.biljet button:hover { background: #eef6f4; } .biljet i { width: 24px; height: 24px; border: 2px solid #1c2340; border-radius: 50%; background: #fff; }
+.biljet [aria-pressed=true] { background: none; } .biljet [aria-pressed=true] i { background: repeating-linear-gradient(128deg, #d3202f 0 3px, #e4505c 3px 4.5px); box-shadow: inset 0 0 0 1px #fff; }
+.biljet small { font-size: .875rem; font-weight: 400; color: #4d556f; white-space: nowrap; } .biljet button:disabled { opacity: 1; } .biljet button:disabled small { font-style: italic; }
+.zalen { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 10fr); gap: 10px 32px; align-items: end; } .zalen h3 { margin: 18px 0 6px; font-size: 1.0625rem; } .zalen svg { height: auto; }
+.zalen.gelijk { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.zalen > div { min-width: 0; } .kop .zalen, .vel { background: #f4fbf9; color: #1c2340; border-radius: 14px; padding: 4px 18px 16px; } .vel { margin-top: 18px; } .vel svg text { fill: #1c2340; }
+.zalen svg text { fill: #1c2340; }
+.steunzalen .biljet { align-self: center; border: 1px solid #c9d0da; } #blok-ek:not([hidden]) + .biljet { grid-column: 1 / -1; }
+
+/* stappen op een rij: de weg van een wet, de formatie */
+.route { max-width: 60rem !important; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin-top: 24px; padding: 0 !important; list-style: none; } .route li { position: relative; }
+.route li::before { content: ''; position: absolute; top: 21px; left: 0; right: 0; height: 6px; background: var(--kleur); } .route li:first-child::before { left: 50%; } .route li:last-child::before { right: 50%; }
+.route button { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 0 4px; border: 0; background: none; text-align: center; font-size: .9375rem; line-height: 1.3; overflow-wrap: anywhere; }
+.route b { display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid #1c2340; border-radius: 50%; background: #fff; color: #1c2340; font: 800 1.125rem/1 var(--titel); } .route [aria-pressed=true] { background: none; color: inherit; } .route [aria-pressed=true] b { background: var(--fel); }
+.uitleg { max-width: 48rem; margin-top: 18px; padding: 18px 22px; border-radius: 12px; background: var(--papier-diep); min-height: 8em; } .uitleg h3 { margin-bottom: 6px; } .uitleg ol { margin-top: 8px; }
+
+/* wie gaat erover */
+.laag { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--lijn); } .laag > p { font-weight: 600; } .laag .kies { margin: 0; gap: 6px; } .laag button { min-height: 44px; padding: 4px 11px; font-size: .9375rem; }
+.laag .goed { background: #d8f2df; border-color: #1b7a3c; color: #12351f; } .laag .fout { border-style: dashed; opacity: .75; text-decoration: line-through; } .laag .waarom { grid-column: 1 / -1; font-size: .9375rem; font-weight: 400; max-width: 48rem; }
+
+.naast { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 52px; align-items: start; margin-top: 32px; } .naast p + p { margin-top: 14px; } .naast h3 { margin-bottom: 10px; } .foto img { border-radius: 14px; }
+
+details.diep { border: 0; padding: 0; margin-top: 34px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 22%, var(--papier)); } details.diep + details.diep { margin-top: 12px !important; }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #c81f2e; color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { max-width: 58rem; padding: 4px 16px 24px 54px; } .diep-in > * + *, .diep-in > * + p { margin-top: 16px; } .diep-in > p { max-width: 44rem; } .diep-in > h3 { font-size: 1.125rem; }
+.literatuur { padding-left: 1.4em !important; display: grid; gap: 10px; max-width: 48rem; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.25em; } .formule { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+@media (max-width: 860px) { .naast, .zalen, .zalen.gelijk { grid-template-columns: minmax(0, 1fr); } .laag { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  article { margin-top: 76px; } .schuiven { grid-template-columns: minmax(0, 1fr); } .diep-in { padding: 4px 14px 20px; } .biljet { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 10px; } .biljet button { gap: 6px; font-size: .875rem; letter-spacing: -.01em; }
+  .kop .zalen, .vel { margin-inline: calc(var(--rand) * -1 + 6px); padding-inline: 10px; }
+  .route { grid-template-columns: 1fr; } .route li::before { top: 0 !important; bottom: 0; left: 21px !important; right: auto !important; width: 6px; height: auto; } .route li:first-child::before { top: 24px !important; } .route li:last-child::before { bottom: 24px; } .route button { grid-template-columns: 48px 1fr; align-items: center; justify-items: start; text-align: left; font-size: 1rem; padding: 4px 0; gap: 14px; }
+}

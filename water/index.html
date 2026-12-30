@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="water">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nederland en het water vanaf de basis</title>
+<meta name="description" content="Zet Nederland onder water op de echte hoogtekaart, zet een gemaal stil, maak je eigen storm en bouw de dijk die hem keert.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=12">
+<link rel="stylesheet" href="water.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <div>
+        <h1>Een kwart van dit land hoort onder water</h1>
+        <p class="lede" style="margin-top:20px">Dit is de echte hoogtekaart van Nederland. Schuif het water omhoog en omlaag, of klik op je eigen woonplaats. De kaart kijkt alleen naar hoogte en doet alsof er geen duinen, dijken en pompen zijn.</p>
+        <div class="kaart-stand"><label for="peil">Waterpeil ten opzichte van NAP <output id="o-peil" for="peil"></output></label><input type="range" id="peil" min="-7" max="10" step="0.25" value="0">
+        <div class="keuzerij peilknoppen" id="peilknoppen"></div></div>
+        <p class="uitkomst" id="kaart-tekst" aria-live="polite" style="margin-top:18px;min-height:9em"></p>
+        <p style="margin-top:14px">NAP is het Normaal Amsterdams Peil. Dat is een vast nulpunt, ongeveer gelijk aan het gemiddelde zeeniveau. Alle hoogtes op deze pagina zijn daarmee gemeten.</p>
+        <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+      </div>
+      <figure class="kaart"><canvas id="kaart" role="img" aria-label="Hoogtekaart van Nederland. Wat lager ligt dan het gekozen waterpeil kleurt blauw."></canvas>
+        <ul class="legenda"><li><i style="background:#18549f"></i>diep onder het peil</li><li><i style="background:#8ec8f0"></i>net onder het peil</li><li><i style="background:#96d06e"></i>laag land</li><li><i style="background:#ddb062"></i>hoger dan 35 m</li></ul>
+        <figcaption>Hoogte: Actueel Hoogtebestand Nederland, via PDOK, in blokken van 600 meter.</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="veen">
+    <h2>We hebben het land zelf laten zakken</h2>
+    <p>Rond het jaar 1000 lag het westen van Nederland niet onder zeeniveau. Het was moeras: kussens van veen, op veel plekken een meter of twee boven de zee. Veen bestaat uit plantenresten die onder water niet verteren. Boeren groeven sloten om het droog te maken voor akkers en vee.</p>
+    <p>Daarmee begon een lus die nog steeds loopt. Droog veen klinkt in en verteert aan de lucht. Het land zakt, wordt weer nat, en de sloot moet dieper. Dan zakt het verder. Kies hoe diep de sloot staat en schuif de jaren vooruit.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="veen-svg" role="img" aria-label="Doorsnede van een veenpolder met boezem, kade, weiland, sloot en een huis op palen. Het land zakt met de jaren."></svg><figcaption>De boezem is het kanaal dat het polderwater afvoert. Hij ligt hoger dan het land. Het huis staat op palen tot in het zand en zakt niet mee.</figcaption></figure>
+      <div class="stapel">
+        <div><label for="sloot">Sloot onder het maaiveld <output id="o-sloot" for="sloot"></output></label><input type="range" id="sloot" min="20" max="120" step="5" value="60"></div>
+        <div class="keuzerij" id="peilkeuze"></div>
+        <div><label for="jaren">Tijd <output id="o-jaren" for="jaren"></output></label><input type="range" id="jaren" min="0" max="200" step="5" value="0"></div>
+        <div aria-live="polite"><p class="getal" id="veen-getal"></p><p class="uitkomst" id="veen-tekst" style="margin-top:10px;min-height:8em"></p></div>
+      </div>
+    </div>
+    <p>Dit is een keuze zonder gratis antwoord. Een lage sloot is goed voor de boer van nu en kost over honderd jaar een meter land. Een hoge sloot spaart de bodem en maakt het land te nat voor zware machines. Verterend veen stoot ook CO₂ uit.</p>
+    <details class="diep"><summary>De formule voor zakkend veen, en duizend jaar in cijfers</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>v</mi><mo>=</mo><mn>15,5</mn><mspace width="0.2em"/><mi>s</mi><mo>+</mo><mn>2,75</mn></mrow></math><p><i>v</i> is de daling in millimeter per jaar en <i>s</i> de afstand tussen maaiveld en slootpeil in meter. Dit is een lijn door metingen in Nederlandse veenweiden zonder kleidek (STOWA). Met een dun kleidek erop is de daling ruim 6 millimeter per jaar kleiner.</p></div>
+      <p>Het model telt dit per jaar op tot vijf meter veen op is. De formule is een gemiddelde. Beter voorspelt de laagste grondwaterstand in de zomer, die ongeveer 80 procent van de daling bepaalt. Bij een laag slootpeil, zeer nat land of een warmer klimaat wijkt de werkelijkheid af.</p>
+      <p>Over de hele kustvlakte zakte het ontgonnen land sinds het jaar 1000 gemiddeld 1,9 meter, dus 1,9 millimeter per jaar. Er verdween bijna 20 kubieke kilometer bodem: twee derde door ontwatering en een derde doordat mensen veen uitgroeven als brandstof. Daarbij kwam naar schatting 3 miljard ton CO₂ vrij (Erkens en anderen, 2016). Het tempo ligt nu hoger dan dat gemiddelde, omdat pompen het water veel dieper kunnen houden dan een sloot die vanzelf leegloopt.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="polder">
+    <h2>Een polder is een badkuip met een pomp</h2>
+    <p>Zodra het land lager ligt dan het water eromheen, loopt niets meer vanzelf weg. Regen en grondwater moeten omhoog, dag en nacht, voor altijd. Eerst deden molens dat, daarna stoom, nu elektriciteit. Er draaien in Nederland ruim 6.000 gemalen. Zet er een uit en kijk hoe lang het duurt.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="polder-svg" role="img" aria-label="Doorsnede van een droogmakerij met ringvaart, ringdijk, een rij molens, een poldersloot en een huis. Zonder gemaal stijgt het water."></svg><figcaption>Links de ringvaart, rechts de bodem van het oude meer. Een rij molens die het water in trappen omhoog brengt, heet een molengang.</figcaption></figure>
+      <div class="stapel">
+        <div><label for="diepte">Diepte van de polder <output id="o-diepte" for="diepte"></output></label><input type="range" id="diepte" min="10" max="65" step="5" value="35"></div>
+        <div><label for="uit">Het gemaal <output id="o-uit" for="uit"></output></label><input type="range" id="uit" min="0" max="20" step="1" value="0"></div>
+        <div aria-live="polite"><p class="getal" id="polder-getal"></p><p class="uitkomst" id="polder-tekst" style="margin-top:10px;min-height:7em"></p></div>
+      </div>
+    </div>
+    <p>In 1612 viel de Beemster zo droog, met 43 molens. De Haarlemmermeer was te groot voor wind. Daar pompten drie stoomgemalen 800 miljoen kubieke meter weg, tot het meer in 1852 leeg was.</p>
+    <figure class="foto" style="max-width:760px"><img src="foto/molengang.jpg" width="960" height="663" alt="Drie poldermolens met rieten kap achter elkaar in een vlak groen landschap." loading="lazy"><figcaption>Een molengang in Noord-Holland. Eén van de molens is nu museum. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Molengang_waaronder_museummolen_Dhr._K._Davidse_heeft_in_het_jaar_2009_in_opdracht_van_het_Regionaal_-_RAA003024781_-_RAA_Davidse.jpg">K. Davidse, Regionaal Archief Alkmaar</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl">CC0</a>, verkleind.</figcaption></figure>
+    <details class="diep"><summary>Hoe het model rekent, en wat pompen aan energie kost</summary><div class="diep-in">
+      <p>Het model neemt 3 millimeter water per dag: wat er in een nat winterhalfjaar ongeveer aan regen overblijft na verdamping, plus een beetje kwel. Dat is een ronde, eigen aanname. Sloten beslaan 6 procent van het land en staan een meter onder het maaiveld. Zolang het water in de sloten past, stijgt het dus 3 / 0,06 = 50 millimeter per dag. Na twintig dagen zijn ze vol. Daarna verdeelt het zich over de hele polder en gaat het om 3 millimeter per dag. In een droge zomer duurt alles langer, na een wolkbreuk zijn de sloten in een dag vol.</p>
+      <div class="formule"><math display="block"><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mi>g</mi><mi>V</mi><mi>H</mi></mrow><mi>η</mi></mfrac></mrow></math><p>De energie <i>E</i> om volume <i>V</i> over hoogte <i>H</i> op te tillen. ρ is 1.000 kilo per kubieke meter, <i>g</i> is 9,81 en η het rendement van de pomp.</p></div>
+      <p>Een kubieke meter 5 meter optillen kost bij een rendement van 60 procent 0,023 kilowattuur. Dat is weinig: een huishouden dat 100 kubieke meter per jaar laat wegpompen, gebruikt daar ruim 2 kilowattuur voor. Droge voeten zijn vooral duur door dijken, onderhoud en de piek. Een gemaal moet de zwaarste bui aankunnen, niet de gemiddelde.</p>
+      <p>Het grootste gemaal van Europa staat in IJmuiden. Zes pompen verzetten samen 260 kubieke meter per seconde. Dat is nodig als de zee te hoog staat om het Noordzeekanaal vrij te laten uitstromen.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="storm">
+    <h2>Hoe hoog kan de zee komen?</h2>
+    <p>Pompen houden het land droog tegen regen. De zee is een andere tegenstander. Twee dingen bepalen hoe hoog zij komt: het getij, dat je jaren vooruit kunt uitrekenen, en de wind, die het water tegen de kust opstuwt. De ramp ontstaat als die twee samenvallen.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg class="lijngrafiek" id="storm-svg" role="img" aria-label="Waterstand gedurende 36 uur: getij, opstuwing door wind en de som daarvan"></svg><figcaption>Waterstand bij Hoek van Holland volgens een eenvoudig model, geijkt op 1953.</figcaption></figure>
+      <div class="stapel">
+        <div><label for="wind">Wind op de Noordzee <output id="o-wind" for="wind"></output></label><input type="range" id="wind" min="18" max="36" step="1" value="27"></div>
+        <div><label for="later">Piek van de storm <output id="o-later" for="later"></output></label><input type="range" id="later" min="-7" max="7" step="0.5" value="0"></div>
+        <div><p class="keuzekop">Kracht van het getij</p><div class="keuzerij" id="tijkeuze"></div></div>
+        <div aria-live="polite"><p class="getal" id="storm-getal"></p><p class="uitkomst" id="storm-tekst" style="margin-top:10px"></p></div>
+      </div>
+    </div>
+    <p>In de nacht van 31 januari op 1 februari 1953 stond er een noordwesterstorm met windkracht 10 over een strook van duizend kilometer Noordzee. In het zuidwesten hield windkracht 9 of meer ongeveer twintig uur aan. Het was springtij, en toch had het slechter gekund: twee weken later zou het water 40 centimeter hoger zijn gekomen.</p>
+    <p>Er verdronken 1.836 mensen. Ruim 150.000 hectare liep onder en 72.000 mensen moesten weg. De tweede vloed, op zondagmiddag, maakte volgens Rijkswaterstaat meer slachtoffers dan de eerste. Dat de dijken te laag en te zwak waren, was geen verrassing. Er was al jaren gewaarschuwd en te weinig geld uitgegeven.</p>
+    <figure class="foto" style="max-width:760px"><img src="foto/papendrecht-1953.jpg" width="930" height="546" alt="Kolkend water stroomt door een gat in een dijk, met huizen op de achtergrond." loading="lazy"><figcaption>De dijk bij Papendrecht op 1 februari 1953. Het water stroomt door het gat de Alblasserwaard in. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Watersnoodramp_1953_-_Dijkdoorbraak_in_de_Alblasserwaard_bij_Papendrecht.jpg">Scheermeyer, Nationaal Archief</a>, <a href="https://www.flickr.com/commons/usage/">geen bekende auteursrechten</a>, verkleind en bijgesneden.</figcaption></figure>
+    <details class="diep"><summary>Waarom twee keer zoveel wind vier keer zoveel water geeft</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>ΔS</mi><mo>=</mo><mi>c</mi><mfrac><mrow><msup><mi>U</mi><mn>2</mn></msup><mi>L</mi></mrow><mrow><mi>g</mi><mi>d</mi></mrow></mfrac></mrow></math><p>De opzet <i>ΔS</i> groeit met het kwadraat van de windsnelheid <i>U</i> en met de afstand <i>L</i> waarover de wind waait. Hij krimpt met de waterdiepte <i>d</i>. De zuidelijke Noordzee is ondiep en loopt uit in een trechter. Daarom komt het water juist hier hoog.</p></div>
+      <p>Het model gebruikt alleen het kwadraat van de wind. De rest zit in één getal, zo gekozen dat 27 meter per seconde 3,04 meter opzet geeft, zoals in 1953. Die wind mat Den Helder gemiddeld over een uur. De storm heeft hier een vaste vorm en de wind waait altijd uit de slechtste hoek. In het echt telt de baan van de storm zwaar mee.</p>
+      <p>Hoe vaak een stand voorkomt, is moeilijk te weten: er is ruim een eeuw gemeten en de vraag gaat over tienduizend jaar. De pagina trekt een lijn door twee historische schattingen voor Hoek van Holland: 4 meter eens in de 300 jaar (1940) en 5 meter eens in de 10.000 jaar (Deltacommissie, 1960). Elke 66 centimeter hoger is dan tien keer zo zeldzaam. Nieuwer werk van het KNMI vult de metingen aan met ongeveer 8.500 jaar aan gerekend weer en komt lager uit, op ruim 4,5 meter voor eens in de 10.000 jaar.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="dijk">
+    <h2>Bouw een dijk en laat het stormen</h2>
+    <p>Hier ligt een dijk zoals er in 1953 veel lagen: 4,60 meter hoog, met een steile achterkant en slecht gras. Hij is 75 centimeter hoger dan het water dat komt. Laat het stormen en kijk of dat genoeg is.</p>
+    <div class="schuiven kaal"><div><p class="keuzekop">Begin met</p><div class="keuzerij" id="dijkkeuze"></div></div><div><p class="keuzekop">De storm</p><div class="keuzerij" id="stormkeuze"></div></div></div>
+    <figure class="plaat"><svg id="dijk-svg" role="img" aria-label="Doorsnede van zee, dijk en polder. De waterstand en de golven volgen de gekozen storm."></svg><figcaption>De hoogte is op schaal, de breedte is samengedrukt. Oranje is waar het misgaat.</figcaption></figure>
+    <div class="tijdbalk kaal"><button type="button" class="doen" id="speel">Laat het stormen</button><div><label for="stormuur">Tijd in de storm <output id="o-uur" for="stormuur"></output></label><input type="range" id="stormuur" min="-18" max="18" step="0.25" value="-18"></div></div>
+    <div class="naast kaal">
+      <div><p class="getal" id="dijk-getal" aria-live="polite"></p><p class="uitkomst" id="dijk-tekst" style="margin-top:10px"></p><p class="bij" id="dijk-maat" style="margin-top:10px"></p>
+        <div class="vinkjes" style="margin-top:16px"><button type="button" id="gras" aria-pressed="false">Dichte, goed onderhouden grasmat</button><button type="button" id="steen" aria-pressed="true">Steen of asfalt aan de zeekant</button><button type="button" id="zeehoger" aria-pressed="false">De zee staat een meter hoger</button></div></div>
+      <div class="stapel">
+        <div><label for="kruin">Hoogte van de kruin <output id="o-kruin" for="kruin"></output></label><input type="range" id="kruin" min="30" max="110" step="1"></div>
+        <div><label for="buiten">Helling aan de zeekant <output id="o-buiten" for="buiten"></output></label><input type="range" id="buiten" min="20" max="60" step="1"></div>
+        <div><label for="binnen">Helling aan de landkant <output id="o-binnen" for="binnen"></output></label><input type="range" id="binnen" min="15" max="40" step="1"></div>
+        <p class="bij">1 op 3 betekent: drie meter opzij voor elke meter omhoog. Een groter getal is dus een flauwere helling.</p>
+      </div>
+    </div>
+    <p>De meeste mensen zetten eerst de kruin hoger. Dat helpt, maar probeer het ook eens met de hellingen en het gras. Golven lopen op een flauwe helling minder hoog op. En een dijk breekt vaak van achteren: het water dat eroverheen slaat, spoelt de landkant weg. Een dijk hoeft dus niet elke druppel te keren, als de achterkant maar tegen een beetje water kan.</p>
+    <p>De opgave: kies de storm van eens in de 10.000 jaar en houd de polder droog met zo min mogelijk grond. Zet daarna de zee een meter hoger.</p>
+    <details class="diep"><summary>Hoeveel water slaat er over een dijk?</summary><div class="diep-in">
+      <p>Voor golven die op het talud breken, geldt volgens het Europese handboek EurOtop:</p>
+      <div class="formule"><math display="block"><mrow><mfrac><mi>q</mi><msqrt><mrow><mi>g</mi><msup><mi>H</mi><mn>3</mn></msup></mrow></msqrt></mfrac><mo>=</mo><mfrac><mrow><mn>0,067</mn><mspace width="0.2em"/><mi>ξ</mi></mrow><msqrt><mrow><mi>tan</mi><mspace width="0.15em"/><mi>α</mi></mrow></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mn>4,3</mn><mspace width="0.15em"/><mi>R</mi><mo>/</mo><mo>(</mo><mi>H</mi><mi>ξ</mi><mo>)</mo></mrow></msup></mrow></math><p><i>q</i> is de overslag per strekkende meter, <i>H</i> de golfhoogte, <i>R</i> de hoogte van de kruin boven het water en α de helling. ξ is de helling gedeeld door de wortel van de golfsteilheid. Bij steile taluds geldt een bovengrens: 0,2 keer <i>e</i> tot de macht −2,3 <i>R</i>/<i>H</i>.</p></div>
+      <div class="proef"><div class="schuiven"><div><label for="ov-h">Waterstand <output id="o-ov-h"></output></label><input type="range" id="ov-h" min="20" max="60" step="1" value="50"></div><div><label for="ov-t">Helling zeekant <output id="o-ov-t"></output></label><input type="range" id="ov-t" min="20" max="60" step="1" value="40"></div></div><svg class="grafiek" id="g-over" role="img" aria-label="Overslag tegen de kruinhoogte, op een logaritmische schaal"></svg><p class="gevolg" id="over-uit" aria-live="polite"></p></div>
+      <p>De overslag daalt bijna exponentieel met de hoogte. Halverwege de grafiek scheelt een meter extra kruin al meer dan een factor tien. Als grens geldt vaak 5 liter per seconde per meter voor goed gras en 0,1 voor slecht gras.</p>
+      <p><b>Wat hier is aangenomen.</b> De golfhoogte is 0,4 keer de waterdiepte op een voorland op NAP. De korting voor een steile achterkant, de tijd die gras standhoudt en de grens voor golven aan de zeekant zijn eigen vuistregels. Ze laten zien wat waarvan afhangt en zijn niet geschikt om een dijk mee te toetsen. Ook afschuiven van de hele dijk en golven die schuin invallen ontbreken.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="genoeg">
+    <h2>Hoe hoog is hoog genoeg?</h2>
+    <p>Een dijk die nooit breekt, bestaat niet. Er is altijd een zwaardere storm denkbaar. De vraag is dus welke kans we aanvaarden. In Nederland staat die kans per stuk dijk in de wet. Maar "eens in de 300 jaar" klinkt veiliger dan het is. Elk bolletje hieronder is iemand die tachtig jaar achter dezelfde dijk woont. Oranje bolletjes maken een overstroming mee.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="norm-svg" role="img" aria-label="Duizend bolletjes. Het aantal oranje bolletjes is het aantal mensen dat in tachtig jaar een overstroming meemaakt."></svg></figure>
+      <div class="stapel"><div><label for="norm">Kans op een overstroming <output id="o-norm" for="norm"></output></label><input type="range" id="norm" min="0" max="7" step="1" value="2"></div><div aria-live="polite"><p class="getal" id="norm-getal"></p><p class="uitkomst" id="norm-tekst" style="margin-top:10px"></p></div></div>
+    </div>
+    <p>Risico is kans maal gevolg. Waar een doorbraak weinig mensen treft, mag de kans groter zijn dan bij een grote stad. Sinds 2017 geldt daarbij een ondergrens voor iedereen: achter een grote dijk of duin mag de kans om door een overstroming te sterven niet groter zijn dan 1 op 100.000 per jaar.</p>
+    <p>Dat is het doel voor 2050, niet de stand van nu. Van de ongeveer 3.500 kilometer grote dijken, duinen en dammen moet zo'n 1.700 kilometer nog sterker worden. Bij het landelijke programma daarvoor was in 2026 245 kilometer afgerond.</p>
+    <details class="diep"><summary>De som van Van Dantzig: een dijk die precies duur genoeg is</summary><div class="diep-in">
+      <p>Na 1953 kreeg de wiskundige David van Dantzig de vraag hoe hoog de dijken moesten worden. Hij telde twee bedragen op: de kosten van de dijk, die stijgen met de hoogte, en de schade die je nog mag verwachten, die daalt. De beste dijk ligt waar de som het kleinst is.</p>
+      <div class="formule"><math display="block"><mrow><mi>X</mi><mo>=</mo><mfrac><mn>1</mn><mi>α</mi></mfrac><mspace width="0.15em"/><mi>ln</mi><mspace width="0.15em"/><mfrac><mrow><mi>α</mi><mspace width="0.1em"/><msub><mi>p</mi><mn>0</mn></msub><mspace width="0.1em"/><mi>V</mi></mrow><mrow><mi>δ</mi><mspace width="0.1em"/><mi>I</mi></mrow></mfrac></mrow></math><p><i>X</i> is de verhoging boven 4,25 meter. α = 2,6 per meter zegt hoe snel hoge standen zeldzamer worden, <i>p</i><sub>0</sub> = 0,0038 is de kans per jaar op 4,25 meter, <i>V</i> de schade, <i>I</i> = 42 miljoen gulden per meter verhoging en δ = 4 procent rente.</p></div>
+      <div class="proef"><div><label for="vd-v">Schade bij een doorbraak <output id="o-vd-v"></output></label><input type="range" id="vd-v" min="2" max="200" step="2" value="20"></div><svg class="grafiek" id="g-vd" role="img" aria-label="Kosten van de dijk, verwachte schade en de som tegen de hoogte"></svg><p class="gevolg" id="vd-uit" aria-live="polite"></p></div>
+      <p>Met zijn 20 miljard gulden schade komt de som op 6,1 meter. Van Dantzig noemde zelf ongeveer 6 meter een redelijke schatting. De Deltacommissie koos 5 meter, met een kans van 1 op 10.000 per jaar. Economische groei en bodemdaling zijn hier weggelaten. Ook staat er geen bedrag voor mensenlevens in, en juist daarover gaat de discussie tot vandaag. De norm van 2017 lost dat op met een aparte ondergrens voor de kans om te sterven.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="oosterschelde">
+    <h2>Dicht, open of iets ertussenin</h2>
+    <p>Je kunt elke dijk langs elke zeearm ophogen, of de zeearm zelf afsluiten. De Deltawerken deden vooral het tweede. De kustlijn kromp daardoor van ongeveer 700 naar 80 kilometer. Bij de Oosterschelde kwam daar verzet tegen. Wat zou jij doen?</p>
+    <div class="schuiven kaal"><div class="keuzerij" id="kering-keuze"></div><div class="keuzerij" id="weer-keuze"></div></div>
+    <figure class="plaat"><svg class="lijngrafiek" id="kering-svg" role="img" aria-label="Waterstand op zee en in de Oosterschelde gedurende zestig uur"></svg></figure>
+    <dl class="gevolgen kaal" aria-live="polite"><div><dt>Veilig bij storm?</dt><dd id="k-storm"></dd></div><div><dt>Eb en vloed?</dt><dd id="k-tij"></dd></div><div><dt>Natuur en visserij</dt><dd id="k-natuur"></dd></div><div><dt>Dijken erachter</dt><dd id="k-dijk"></dd></div></dl>
+    <p>Het plan was een dichte dam, en de bouw begon in 1967. Vissers, mosselkwekers en natuurbeschermers voerden actie met de leus "Laat de Oosterschelde open". Het werd een kering met 62 schuiven die bijna altijd openstaan. Zij kwam in gebruik in 1986 en is volgens Rijkswaterstaat 27 keer dichtgegaan om hoogwater te keren.</p>
+    <p>Ook die tussenweg kostte iets. Het getij is zwakker geworden en brengt minder zand op de platen, terwijl golven er wel zand af halen. Sinds de Deltawerken is ongeveer 1.100 hectare aan platen, slikken en schorren verdwenen. Dat heet zandhonger. Voor de vogels die er bij eb eten zoeken, spuit Rijkswaterstaat er zand op.</p>
+    <figure class="foto" style="max-width:760px"><img src="foto/oosterscheldekering.jpg" width="960" height="640" alt="Een lange rij betonnen pijlers met witte schuifinstallaties, met hoge golven ervoor." loading="lazy"><figcaption>De Oosterscheldekering in de storm van 27 februari 1990. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Oosterscheldedam_storm_Rens_Jacobs.jpg">Rens Jacobs, Beeldbank V&amp;W</a>, vrij te gebruiken met naamsvermelding, verkleind en bijgesneden.</figcaption></figure>
+  </section>
+
+  <section class="breed" id="rivier">
+    <h2>Het water komt ook van achteren</h2>
+    <p>De Rijn voert smeltwater en regen aan uit een groot deel van West-Europa. Eeuwenlang was het antwoord op hoog water een hogere dijk. In 1995 stond de rivier zo hoog dat ruim 250.000 mensen uit voorzorg vertrokken. Daarna draaide het denken om: geef de rivier ruimte, dan zakt het water.</p>
+    <figure class="plaat"><svg id="rivier-svg" role="img" aria-label="Doorsnede van een rivier met uiterwaard, dijk en het land erachter"></svg><figcaption>De Waal in doorsnede, met alleen de noordkant getekend. De dijk ligt op 5,60 meter boven de uiterwaard. Onder de klei zit zand, en daar kan water doorheen.</figcaption></figure>
+    <div class="naast kaal">
+      <div class="stapel"><div><label for="afvoer">Rijn bij Lobith <output id="o-afvoer" for="afvoer"></output></label><input type="range" id="afvoer" min="10" max="180" step="5" value="160"></div>
+      <div aria-live="polite"><p class="getal" id="rivier-getal"></p><p class="uitkomst" id="rivier-tekst" style="margin-top:10px;min-height:7em"></p></div></div>
+      <div class="vinkjes"><button type="button" id="r-geul" aria-pressed="false">Nevengeul graven</button><button type="button" id="r-laag" aria-pressed="false">Uiterwaard een meter afgraven</button><button type="button" id="r-dijk" aria-pressed="false">Dijk 350 meter landinwaarts leggen</button><button type="button" id="r-scherm" aria-pressed="false">Scherm in de grond tegen zand dat wegspoelt</button></div>
+    </div>
+    <p>Een storm op zee duurt een dag, hoog water in de rivier duurt weken. Daarom hebben rivierdijken een extra zwakke plek: het water zoekt een weg onder de dijk door. In het vak heet dat piping. Dijkwachters letten op wellen en leggen er een ring van zandzakken omheen, zodat het water minder hard stroomt.</p>
+    <p>Bij Lent, tegenover Nijmegen, ging de dijk echt 350 meter naar achteren. Een vijftigtal huizen moest weg en de Waal kreeg een tweede geul. Het water staat er bij hoogwater 35 centimeter lager door. Op 34 plekken langs de Rijntakken gebeurde iets dergelijks, samen voor 2,3 miljard euro.</p>
+    <figure class="foto" style="max-width:760px"><img src="foto/lent.jpg" width="960" height="426" alt="Een brede waterloop met een flauwe oever, bruggen erover en een trein op de achterste brug." loading="lazy"><figcaption>De Spiegelwaal bij Lent, de geul die er voor hoogwater bij kwam. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Nijmegen-Lent_Spiegelwaal_thv_Lentse_Warande_(37032946666).jpg">Rob Dammers</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+    <p>Ook te weinig water is een gevaar. In augustus 2003 schoof bij Wilnis een kade van uitgedroogd veen de polder in, zonder storm en zonder hoogwater. In augustus 2026 vond het waterschap Delfland 180 scheuren in zijn droogtegevoelige dijken. Er stroomde toen 614 kubieke meter per seconde bij Lobith binnen, waar 1.850 normaal is.</p>
+    <details class="diep"><summary>De formules achter de rivier en de wel</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>Q</mi><mo>=</mo><mo>∑</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>B</mi><msup><mi>h</mi><mrow><mn>5</mn><mo>/</mo><mn>3</mn></mrow></msup><msqrt><mi>i</mi></msqrt></mrow></math><p>De formule van Manning. <i>B</i> is de breedte, <i>h</i> de waterdiepte, <i>i</i> het verhang en <i>n</i> de ruwheid. De som loopt over het rivierbed, de uiterwaard en de nevengeul.</p></div>
+      <p>Diepte telt met de macht 5/3, dus een geul doet meer dan een even brede uiterwaard. Struiken en bomen maken de uiterwaard ruwer en het water hoger. Dat maakt natuur en veiligheid soms tegenstanders. Het model rekent met een bed van 280 meter breed en 8 meter diep, een uiterwaard van 700 meter en een verhang van 11 centimeter per kilometer. Twee derde van het Rijnwater gaat door de Waal. Dit zijn ronde, aangenomen maten.</p>
+      <p>De daling valt in het model groter uit dan de 35 centimeter bij Lent. Het model doet alsof de maatregel over een heel lang stuk rivier geldt. In werkelijkheid is de verruiming kort en stuwt de rivier stroomafwaarts het water weer op.</p>
+      <div class="formule"><math display="block"><mrow><mi>ΔH</mi><mo>−</mo><mn>0,3</mn><mspace width="0.15em"/><mi>d</mi><mo>≤</mo><mfrac><mi>L</mi><mi>C</mi></mfrac></mrow></math><p>De regel van Bligh uit 1910 voor piping. <i>ΔH</i> is het verschil in waterhoogte, <i>d</i> de dikte van de kleilaag, <i>L</i> de weg die het water onder de dijk aflegt en <i>C</i> een getal voor het zand. Hier is <i>C</i> 15, <i>d</i> 3 meter en <i>L</i> 55 meter. Het scherm telt als 25 meter extra.</p></div>
+      <p>Bligh leidde zijn regel af uit ingestorte dammen in India. Tegenwoordig rekent men met het model van Sellmeijer, dat de stroming in het zand en het evenwicht van de korrels beschrijft. Beter begrip van piping is een van de redenen dat veel rivierdijken die goed leken, nu worden versterkt.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="plekken">
+    <h2>Duizend jaar op één kaart</h2>
+    <p>Bijna elke grote stap volgde op een ramp of een bijna-ramp. Kies een plek. Alles wat blauw is, ligt onder NAP.</p>
+    <div class="plekken kaal"><figure class="kaart"><canvas id="plek-kaart" role="img" aria-label="Kaart van Nederland met twaalf genummerde plekken"></canvas></figure><ol id="plek-lijst"></ol></div>
+    <p>Wie regelt dit allemaal? Vooral de waterschappen. Er zijn er nu 21. Boeren en steden spraken in de Middeleeuwen al af wie welk stuk dijk onderhield, want één zwak stuk zet iedereen onder water. De waterschappen hebben nog steeds een eigen bestuur, eigen verkiezingen en een eigen belasting. Een gezin met een koophuis betaalt er in 2026 gemiddeld 511 euro voor, inclusief het zuiveren van rioolwater.</p>
+  </section>
+
+  <section class="breed" id="straks">
+    <h2>Hoe lang gaat dit goed?</h2>
+    <p>De zee stijgt, en hoe hard hangt af van onze uitstoot. Bij <a href="../klimaat/#knoppen">Het klimaat</a> draai je daar zelf aan, en <a href="../klimaat/#graad">daar</a> staat ook wat dat met de zeespiegel doet. Hier gaat het om de vraag wat wij dan moeten doen. Schuif de zee omhoog en kijk wat het eerst knelt.</p>
+    <label for="stijging" style="margin-top:20px">Stijging van de zeespiegel <output id="o-stijging" for="stijging"></output></label><input type="range" id="stijging" min="0" max="300" step="5" value="15">
+    <figure class="plaat"><svg id="straks-svg" role="img" aria-label="Peilschaal van nul tot drie meter zeespiegelstijging, met de punten waarop maatregelen niet meer voldoen"></svg><figcaption>Stijging ten opzichte van 1995 tot 2014. Bron: Kennisprogramma Zeespiegelstijging, 2026.</figcaption></figure>
+    <div aria-live="polite"><p class="getal" id="straks-getal"></p><p class="uitkomst" id="straks-tekst" style="margin-top:8px;max-width:46rem"></p></div>
+    <p>De dijken blijken niet het eerste probleem. Eerder knellen de keringen die te vaak dicht moeten, de sluizen die niet meer vanzelf lozen, en het zoute water dat in droge zomers de rivieren en polders in dringt. Tot 3 meter kan Nederland zich volgens het kennisprogramma zeker blijven beschermen, en in principe tot 5 meter als het niet te snel gaat. Bij 3 meter gaat het dan wel om meer dan 2.000 kilometer dijk die op veel plekken 3 tot 6 meter hoger wordt.</p>
+    <h3>Vier richtingen voor later</h3>
+    <div class="richtingen kaal">
+      <article><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M0 46H120V120H0Z" fill="#2f86d6"/><path d="M60 120 112 26h22l56 66h70v28Z" fill="#6fbf4b" stroke="#0a1f3a" stroke-width="3"/></svg><h3>Beschermen</h3><p>Hogere dijken, meer pompen en meer zand op de kust. Zeearmen kunnen dicht als dat nodig is.</p></article>
+      <article><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M0 46H70V120H0Z" fill="#2f86d6"/><path d="M70 72H200V120H70Z" fill="#8fc4ef"/><path d="M24 120 60 26h18l34 94Z" fill="#f2d68a" stroke="#0a1f3a" stroke-width="3"/><path d="M176 120 200 62h12l20 30h28v28Z" fill="#6fbf4b" stroke="#0a1f3a" stroke-width="3"/></svg><h3>Zeewaarts</h3><p>Een nieuwe kust in zee, met een meer erachter dat rivierwater opvangt.</p></article>
+      <article><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M0 46H150V120H0Z" fill="#2f86d6"/><path d="M0 104 90 74 170 38 260 30V120H0Z" fill="#b98a5a" stroke="#0a1f3a" stroke-width="3"/><path d="M96 72v-18M112 65v-20M128 58v-20M144 50V28M160 43V22" stroke="#4d9a30" stroke-width="6" stroke-linecap="round"/></svg><h3>Meegroeien</h3><p>Zand en slib krijgen de ruimte om de rand van het land te laten stijgen met de zee.</p></article>
+      <article><svg viewBox="0 0 260 120" aria-hidden="true"><path d="M0 62H260V120H0Z" fill="#2f86d6"/><path d="M34 62h70v14H34Z" fill="#7f8b99" stroke="#0a1f3a" stroke-width="3"/><path d="M46 62V38h46v24ZM40 40 69 16 98 40Z" fill="#fff" stroke="#0a1f3a" stroke-width="3" stroke-linejoin="round"/><path d="M150 120V62l30-14h80v72Z" fill="#6fbf4b" stroke="#0a1f3a" stroke-width="3"/><path d="M198 48V26h40v22ZM192 28l26-20 26 20Z" fill="#fff" stroke="#0a1f3a" stroke-width="3" stroke-linejoin="round"/></svg><h3>Meebewegen</h3><p>Hoger of drijvend bouwen, en gewassen telen die tegen zout kunnen.</p></article>
+    </div>
+    <p>Ze sluiten elkaar niet uit. Het Deltaprogramma houdt de opties open: zand en ruimte reserveren, en de keuze voor de keringen op tijd voorbereiden. De maatregelen tot 2050 kosten naar schatting 40 miljard euro, met een marge van 4. In het budget zit 28 miljard.</p>
+    <details class="diep"><summary>Waarom een beetje zeespiegel zo hard doortikt</summary><div class="diep-in">
+      <p>Hoge waterstanden worden exponentieel zeldzamer met de hoogte. Stijgt de zee, dan schuift die hele lijn op. In het model van deze pagina wordt elke stand tien keer zo gewoon bij 66 centimeter stijging:</p>
+      <div class="formule"><math display="block"><mrow><mfrac><msub><mi>p</mi><mtext>nieuw</mtext></msub><msub><mi>p</mi><mtext>oud</mtext></msub></mfrac><mo>=</mo><msup><mn>10</mn><mrow><mi>z</mi><mo>/</mo><mn>0,66</mn></mrow></msup></mrow></math><p><i>z</i> is de zeespiegelstijging in meter. De stormen zelf blijven in deze som gelijk.</p></div>
+      <p>Deltares rekende voor de Maeslantkering uit hoe vaak zij dicht moet: 0,11 keer per jaar bij 15 centimeter, 0,67 bij 60, 1,6 bij 82 en bijna 9 bij 124. De pagina trekt daar een vloeiende lijn doorheen. Rond een meter gaat het dus van zeldzaam naar maandelijks in het stormseizoen. Een hoger sluitpeil helpt, maar dan moeten de dijken erachter hoger.</p>
+      <p>De Oosterscheldekering haalt bij ongeveer 60 centimeter zo'n tien sluitingen per jaar. Voor de zoetwatervoorziening telt vooral dat zout water onder het zoete door de rivier op kruipt. Vanaf een halve meter is in een droge zomer twee keer zoveel rivierwater nodig om dat terug te duwen, juist als de rivier weinig geeft.</p>
+    </div></details>
+    <details class="diep"><summary>Vakliteratuur om verder te lezen</summary><div class="diep-in"><ul>
+      <li><a href="https://publications.tno.nl/publication/34644411/wpuzLNZF/erkens-2016-double.pdf">Double trouble: subsidence and CO₂ respiration due to 1,000 years of Dutch coastal peatlands cultivation</a> (Erkens en anderen, 2016). Reconstrueert hoeveel land er verdween.</li>
+      <li><a href="https://ir.cwi.nl/pub/8233/8233D.pdf">Economic decision problems for flood prevention</a> (Van Dantzig, 1956). Het begin van rekenen met risico in de waterbouw.</li>
+      <li><a href="https://www.cpb.nl/sites/default/files/publicaties/download/optimal-safety-standards-dike-ring-areas.pdf">Optimal safety standards for dike-ring areas</a> (Eijgenraam, CPB, 2006). Corrigeert Van Dantzig voor economische groei.</li>
+      <li><a href="https://data-ww3.ifremer.fr/BIB/eurotop.pdf">EurOtop: wave overtopping of sea defences</a> (2007). Het handboek achter de dijksom. Er is een nieuwere uitgave uit 2018.</li>
+      <li><a href="https://tl.iplo.nl/publish/pages/144712/tr-15_technischrapportzandmeevoerendewellen.pdf">Technisch rapport zandmeevoerende wellen</a> (TAW, 1999). Over Bligh, Lane en Sellmeijer.</li>
+      <li><a href="https://www.rivm.nl/bibliotheek/rapporten/500799002.pdf">Risico's in bedijkte termen</a> (RIVM, 2004). Geschiedenis en kritiek van de veiligheidsnormen.</li>
+    </ul></div></details>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. Cijfers over dijkversterking, kosten, belasting en zeespiegel veranderen snel.</p>
+    <ul>
+      <li><b>Hoogte:</b> <a href="https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&amp;REQUEST=GetCapabilities">Actueel Hoogtebestand Nederland</a> (Rijkswaterstaat en anderen, via PDOK). Uit de kaart volgt dat 26,8 procent lager ligt dan NAP. Het <a href="https://www.pbl.nl/correctie-formulering-over-overstromingsrisico-nederland-in-ipcc-rapport">Planbureau voor de Leefomgeving</a> noemt 26 procent.</li>
+      <li><b>Veen en polders:</b> <a href="https://www.stowa.nl/deltafacts/ruimtelijke-adaptatie/adaptief-deltamanagement/bodemdaling">bodemdaling</a> (STOWA), <a href="https://www.canonvannederland.nl/en/beemster">de Beemster</a> (Canon van Nederland), <a href="https://gemalen.nl/download/verhalen/De%20Haarlemmermeerpolder.pdf">de Haarlemmermeer</a> (Nederlandse Gemalenstichting), <a href="https://www.flevolandsgeheugen.nl/page/12815/discharge-from-polders-by-windmills">poldermolens</a> (Flevolands Geheugen), <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/dammen-sluizen-en-stuwen/sluizencomplex-ijmuiden">IJmuiden</a> (Rijkswaterstaat).</li>
+      <li><b>1953 en stormvloeden:</b> <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/watersnoodramp-1953">Watersnoodramp</a> (Rijkswaterstaat), <a href="https://www.knmi.nl/kennis-en-datacentrum/achtergrond/watersnoodramp-1953">het weer van 1953</a>, <a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/stormvloed">stormvloeden</a> en <a href="https://www.knmi.nl/over-het-knmi/nieuws/hoe-hoog-zijn-de-stormvloeden-die-onze-zeedijken-moeten-keren">nieuwe berekening van zeldzame standen</a> (KNMI), <a href="https://www.rivm.nl/bibliotheek/rapporten/500799002.pdf">oude normen</a> (RIVM).</li>
+      <li><b>Dijken en normen:</b> <a href="https://en.wikipedia.org/wiki/Wave_overtopping">golfoverslag</a> (Wikipedia, naar EurOtop), <a href="https://iplo.nl/thema/water/waterveiligheid/primaire-waterkeringen/normen/">normen</a> (Informatiepunt Leefomgeving), <a href="https://developer.omgevingswet.overheid.nl/publish/pages/132792/14_289_dp2015_factsheet_waterveiligheid_def_internet.pdf">normklassen</a> (Deltaprogramma), <a href="https://www.hwbp.nl/over-hwbp/cijfers-en-resultaten">stand van de dijkversterking</a> (Hoogwaterbeschermingsprogramma), <a href="https://unievanwaterschappen.nl/wp-content/uploads/waterschapspeil_2026.pdf">Waterschapspeil 2026</a> (Unie van Waterschappen).</li>
+      <li><b>Deltawerken:</b> <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken">overzicht</a>, <a href="https://www.rijkswaterstaat.nl/nieuws/archief/40-jaar-oosterscheldekering-van-dam-naar-stormvloedkering">veertig jaar Oosterscheldekering</a> en <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen/deltawerken/maeslantkering">Maeslantkering</a> (Rijkswaterstaat), <a href="https://iplo.nl/publish/pages/228778/watersystemen-oosterschelde.pdf">sluitingen en zandhonger</a> (Informatiepunt Leefomgeving), <a href="https://www.scheldepost.nl/nieuws/algemeen/174211/oosterscheldekering-wacht-grote-keuze-aanpassen-of-afscheid-n">toekomst van de kering</a> (Scheldepost, juli 2026).</li>
+      <li><b>Rivieren, regen en droogte:</b> <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/maatregelen-om-overstromingen-te-voorkomen/ruimte-voor-de-rivieren">Ruimte voor de Rivier</a> en <a href="https://www.rijkswaterstaat.nl/nieuws/archief/2025/01/evacuatie-1995-door-extreem-hoogwater-staat-nog-scherp-op-het-netvlies">1995</a> (Rijkswaterstaat), <a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/room-for-the-river-waal-2013-protecting-the-city-of-nijmegen">Nijmegen en Lent</a> (Climate-ADAPT), <a href="https://klimaatadaptatienederland.nl/publish/pages/192998/hoogwater-2021-feiten-en-duiding.pdf">Limburg 2021</a> (Expertise Netwerk Waterveiligheid), <a href="https://www.stowa.nl/sites/default/files/assets/DELTAFACTS/Deltafacts%20NL%20PDF%20nieuw%20format/Stabiliteit%20veenkades.pdf">Wilnis</a> (STOWA), <a href="https://www.gwwtotaal.nl/2026/08/31/toenemende-aantal-scheuren-in-dijken-in-westen/">droogte in 2026</a> (GWW Totaal).</li>
+      <li><b>Geschiedenis:</b> <a href="https://en.wikipedia.org/wiki/St._Elizabeth%27s_flood_(1421)">Sint-Elisabethsvloed</a> (Wikipedia), <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/100-jaar-zuiderzeewet">Zuiderzeewerken</a> (Rijkswaterstaat).</li>
+      <li><b>Toekomst:</b> <a href="https://www.deltaprogramma.nl/site/binaries/site-content/collections/documents/2026/06/18/zeespiegelstijging-en-nederland-hoe-houden-we-het-veilig-en-leefbaar/zeespi-1.PDF">Kennisprogramma Zeespiegelstijging</a> (juni 2026), <a href="https://www.deltaprogramma.nl/site/binaries/site-content/collections/documents/2026/04/10/levensduur-maeslantkering/levensduur-maeslantkering-deltares.pdf">levensduur Maeslantkering</a> (Deltares, april 2026), <a href="https://www.deltaprogramma.nl/site/binaries/site-content/collections/documents/2026/09/15/hoofdlijnen-deltaprogramma-2027/deltaprogramma-2027-hoofdlijnen-nl.pdf">Deltaprogramma 2027</a> (september 2026).</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="hoogte.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="grafiek.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="polder.js?v=1"></script>
+<script src="dijk.js?v=1"></script>
+<script src="rivier.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

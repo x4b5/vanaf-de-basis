@@ -74,6 +74,16 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Jazz | mosterd met inktblauw | Anton | Platenhoes: geknipte vormen zonder omtrek. Elke rol in de band houdt overal dezelfde kleur: melodie rood, tegenstem paars, akkoorden geel, bas blauw, ritme groen |
 | Hiphop | spuitbusoranje met nachtblauw | Dela Gothic One | Platenhoes: donkerblauw vinyl. Elke klank heeft een vaste kleur: bastrommel oranje, klap blauw, hihat geel, bas groen, sample roze, stem paars, scratch lichtblauw |
 | Radiohead en The Smile | ijsblauw met oranje | Anton | Geluidsband: elk instrument is een spoor met blokjes. Een kleur is altijd dezelfde muzikant, op het podium en op de band |
+| Evolutie | eucalyptus met roestbruin | Caprasimo | Landschap met één bedacht dier. Elke eigenschap heeft een vaste kleur: roze oren, blauw vachtdikte, groen poten, bruin vachtkleur |
+| De oerknal | vanille met gloeiend oranje en paarse inkt | Krona One | Korrels: alles bestaat uit stippen. Rood is proton, blauw neutron, groen elektron, oranje licht, paars donkere materie. De achtergrond heeft de kleur van de hitte |
+| De diepzee | zeeblauw met koraalrood | Paytone One | Waterkolom: de kleur van het water is altijd de diepte. Rood is een dier dat zich verbergt, turkoois licht dat een dier zelf maakt, geel lamplicht, wit eten dat valt |
+| Nederland en het water | zeeblauw met oranje | Saira Stencil One | Peilschaal: elke tekening is een doorsnede met de NAP-lijn erin. Blauw is water, groen gras, bruin veen of klei, geel zand, oranje is waar het misgaat |
+| Het geheugen | zeegroen met robijnrood | Sansita Swashed | Draad en knopen: een herinnering is een draad tussen twee knopen. Rood is vastgehouden, grijs en gerafeld is kwijt, blauw gestreept is door je brein zelf ingevuld, geel is nu aan de beurt |
+| Kleur en licht | magenta met inktpaars | Caprasimo | Verfstalen op neutraal grijs, want elke andere achtergrond verandert de kleur ernaast. Rood, groen en blauw zijn de drie soorten kegels, verder is kleur altijd iets om naar te kijken |
+| Fotografie | grijskaart met vier knopkleuren | Michroma | Doorsnede van een camera en een berekende foto. Paars is diafragma, oranje sluitertijd, groen ISO, geel is licht |
+| Bestuur van Nederland | zeegroen met potloodrood | Bitter | Stembiljet: elke zetel is een rondje. Rood potlood is voor of doet mee, leeg is niet. Partijen krijgen nergens een eigen kleur |
+| Reggae en dub | grasgroen met goudgeel en rood | Lilita One | Sound system: beschilderde houten kasten en banen met blokjes. Elke rol heeft een vaste kleur: hihat lichtblauw, gitaar geel, orgel oranje, melodie roze, drum blauw, bas rood. De gele strook is altijd tel 1, turkoois is echo |
+| Soul en funk | paars met goud | Shrikhand | Weefsel: elke speler is een draad met een vaste kleur. Drums groen, bas paars, gitaar oranje, toetsen blauw, blazers rood, stem roze. Dik waar hij klinkt, dun waar hij zwijgt |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

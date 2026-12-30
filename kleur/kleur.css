@@ -1,0 +1,49 @@
+/* Kleur en licht: verfstalen op neutraal grijs. Rood, groen en blauw zijn de drie soorten kegels; verder is kleur altijd iets om naar te kijken.
+   De bladspiegel komt uit ../stijl/plaat.css, kleuren en labels uit ../stijl/helder.css. */
+[data-onderwerp=kleur] { --kleur: #f06ac6; --ti: #241432; --fel: #ffe23d; --al: #a80f78; --titel: "Caprasimo", Georgia, serif; }
+[hidden] { display: none !important; }
+h1, h2, h3, output { font-weight: 400; letter-spacing: 0; } h1 { font-size: clamp(2.6rem, 7vw, 5.5rem); } h2 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.18; } h3 { font-size: 1.1875rem; line-height: 1.35; }
+button { border: 2px solid var(--inkt); border-radius: 10px; text-align: left; } button:disabled { opacity: .45; cursor: default; }
+button[aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+button.hoofd { background: var(--ti); color: #fff; border-color: var(--ti); } button.hoofd:hover { background: color-mix(in srgb, var(--ti) 82%, #fff); }
+button.stil { border-color: transparent; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) button.hoofd { background: var(--kleur); color: var(--ti); border-color: var(--kleur); } } :root[data-theme=dark] button.hoofd { background: var(--kleur); color: var(--ti); border-color: var(--kleur); }
+article { margin-top: 104px; scroll-margin-top: 16px; } article > p, .smal { max-width: 44rem; margin-top: 14px; } article > h3 { margin-top: 44px; max-width: 44rem; }
+.plaat { margin-top: 20px; } .plaat svg { height: auto; border-radius: 14px; } svg text { font-variant-numeric: lining-nums tabular-nums; } .los-svg text, .plaat svg text { fill: var(--ti); }
+.zeg { max-width: 44rem; min-height: 3.2em; margin-top: 14px; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.kies { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.knoppen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; margin-top: 18px; } .knoppen > div { min-width: 0; } label output { text-align: right; } .zeker { white-space: nowrap; }
+label { flex-wrap: wrap; gap: 0 16px; }
+.opening { align-items: start; margin-bottom: 26px; } .kop .plaat svg { box-shadow: none; } .kop .lede { max-width: 32em; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; } .leeswijzer p { flex: 1 1 18em; max-width: 42rem; font-size: .9375rem; line-height: 1.5; }
+
+/* foto naast tekst */
+.naast { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px 52px; align-items: start; margin-top: 48px; max-width: none !important; } .naast.om { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .naast p + p { margin-top: 14px; } .naast h3 { margin-bottom: 10px; } .foto img { border-radius: 14px; }
+
+
+
+/* de verdieping: dicht tot je haar opent */
+details.diep { border: 0; padding: 0; margin-top: 34px !important; border-radius: 14px; background: color-mix(in srgb, var(--kleur) 22%, var(--papier)); } details.diep + details.diep { margin-top: 12px !important; }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 6px; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { max-width: 56rem; padding: 4px 16px 24px 54px; } .diep-in > * + *, .diep-in > * + p { margin-top: 16px; } .diep-in > p { max-width: 44rem; } .diep-in > .zeg { font-size: 1.0625rem; }
+.literatuur { padding-left: 1.4em !important; display: grid; gap: 10px; max-width: 48rem; }
+math { font-family: "STIX Two Math", "Cambria Math", math; font-size: clamp(1rem, 3.6vw, 1.25em); } .formule { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+.vragenlijst { counter-reset: v; list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 52px !important; margin-top: 26px; } .vragenlijst li { padding-left: 52px; position: relative; } .vragenlijst b { display: block; font: 400 1.125rem/1.35 var(--titel); margin-bottom: 4px; }
+.vragenlijst li::before { counter-increment: v; content: counter(v); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 8px; background: var(--al); color: #fff; font: 400 1.125rem/36px var(--titel); text-align: center; }
+
+@media (max-width: 860px) { .naast, .naast.om { grid-template-columns: minmax(0, 1fr); } .naast .foto { order: 2; } .vragenlijst { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { article { margin-top: 76px; } .knoppen { grid-template-columns: minmax(0, 1fr); } .diep-in { padding: 4px 14px 20px; } }
+
+/* eigen onderdelen */
+#jurkplaat, #nabeeld, #mozaiek { touch-action: manipulation; }
+.vink { display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; font-weight: 600; cursor: pointer; } .vink input { width: 24px; height: 24px; accent-color: var(--al); flex: none; }
+.keuzerij { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; } .keuzerij > span { min-width: 5em; font-weight: 600; }
+select { min-height: 44px; padding: 6px 12px; border: 2px solid var(--inkt); border-radius: 10px; background: var(--papier); color: var(--inkt); font: 600 1rem/1.2 var(--tekst); }
+input[type=range]:disabled { opacity: .35; }
+.paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; align-items: start; }
+.maten { border-collapse: collapse; width: 100%; max-width: 54rem; margin-top: 24px; } .maten td, .maten th { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--lijn); text-align: left; vertical-align: top; } .maten th { font-weight: 600; width: 32%; }
+@media (max-width: 640px) { .maten, .maten tbody, .maten tr, .maten td, .maten th { display: block; width: auto; } .maten th { border: 0; padding: 14px 0 0; } .maten td { padding: 2px 0 14px; } }
+.cijferlijst button[aria-pressed=true] { background: none; color: inherit; } .cijferlijst button { border: 0; }
+.plaat + label { margin-top: 14px; }
