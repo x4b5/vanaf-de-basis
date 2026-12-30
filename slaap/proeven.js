@@ -74,6 +74,7 @@
     const bed = Number($('bed').value);
     S.uur = uurtje === undefined ? bed - 1 : (uurtje < 7 ? uurtje + 24 : uurtje);
     S.lamp = !['stadia', 'helpt'].includes(zicht.target.id);
+    S.scherm = !['stadia', 'helpt'].includes(zicht.target.id);
     S.gordijn = zicht.target.id === 'helpt';
     if (plaat && plaat !== S.plaat) { S.plaat = plaat; S.deel = 0; delete $('aflees-tekst').dataset.vast; }
     reken();
