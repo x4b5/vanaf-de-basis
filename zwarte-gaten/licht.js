@@ -6,7 +6,7 @@
     // begint ver weg op de rechte lijn; daar is de afbuiging nog verwaarloosbaar
     let x = -ver, y = b, vx = 1, vy = 0, hoek = 0; const h2 = b * b, p = [[x, y]]; let vast = false;
     for (let i = 0; i < 200000; i++) {
-      const r = Math.hypot(x, y), dt = Math.min(1, 0.02 * r) * (r < 4 ? fijn : 1), a = -1.5 * h2 / r ** 5, hx = vx + a * x * dt / 2, hy = vy + a * y * dt / 2, nx = x + hx * dt, ny = y + hy * dt, q = Math.hypot(nx, ny), a2 = -1.5 * h2 / q ** 5; const wx = hx + a2 * nx * dt / 2, wy = hy + a2 * ny * dt / 2;
+      const r = Math.hypot(x, y), dt = Math.min(1, 0.02 * r) * (r < 4 ? fijn : Math.min(1, fijn * 5)), a = -1.5 * h2 / r ** 5, hx = vx + a * x * dt / 2, hy = vy + a * y * dt / 2, nx = x + hx * dt, ny = y + hy * dt, q = Math.hypot(nx, ny), a2 = -1.5 * h2 / q ** 5; const wx = hx + a2 * nx * dt / 2, wy = hy + a2 * ny * dt / 2;
       hoek += Math.atan2(vx * wy - vy * wx, vx * wx + vy * wy); x = nx; y = ny; vx = wx; vy = wy; p.push([x, y]); if (q < 1) { vast = true; break; } if (q > ver * 1.01 && x * vx + y * vy > 0) break;
     }
     return { p, vast, hoek: Math.abs(hoek) };
