@@ -6,6 +6,8 @@
   const TOTAAL = 10840;
   const euro = (n) => '€\u00a0' + Math.round(n).toLocaleString('nl-NL');
   const $ = (id) => document.getElementById(id);
+  // een link naar een andere site opent in een nieuw venster
+  const buiten = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : '');
 
   let sloten = { mail: false, limiet: false, briefje: false };
   let pad = [];
@@ -362,13 +364,13 @@
     $('waarom').hidden = !sc.uitleg;
     if (sc.uitleg) {
       const [v, h, url, l] = sc.uitleg; $('waarom').open = false;
-      $('waarom').innerHTML = `<summary>${v}</summary>${h}<p><a href="${url}">${l}</a></p>`;
+      $('waarom').innerHTML = `<summary>${v}</summary>${h}<p><a href="${url}"${buiten(url)}>${l}</a></p>`;
     }
     $('spoor').hidden = !spoor.length;
     $('spoor-lijst').replaceChildren(...spoor.map(([, t], i) => { const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', () => { pad.length = i; teken(true); }); li.append(b); return li; }));
     $('terugblik').hidden = !sc.einde;
     if (sc.einde) {
-      $('avond').innerHTML = s.log.filter((x, i, l) => l.findIndex((y) => y[1] === x[1]) === i).map(([ok, t, url, l]) => `<li class="${ok ? 'goed' : 'fout'}"><b>${ok ? 'Dicht' : 'Open'}</b><span>${t} <a href="${url}">${l}</a></span></li>`).join('') || '<li class="goed"><b>Dicht</b><span>Je nam niet op en keek zelf in je app.</span></li>';
+      $('avond').innerHTML = s.log.filter((x, i, l) => l.findIndex((y) => y[1] === x[1]) === i).map(([ok, t, url, l]) => `<li class="${ok ? 'goed' : 'fout'}"><b>${ok ? 'Dicht' : 'Open'}</b><span>${t} <a href="${url}"${buiten(url)}>${l}</a></span></li>`).join('') || '<li class="goed"><b>Dicht</b><span>Je nam niet op en keek zelf in je app.</span></li>';
       document.querySelectorAll('[data-bij]').forEach((i) => { i.checked = sloten[i.dataset.bij]; });
     }
     if (gekozen) {

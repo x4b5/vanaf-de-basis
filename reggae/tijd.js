@@ -4,7 +4,7 @@
   'use strict';
   const S = window.Speler, K = window.Klank, { $, INKT, LAAG, doek, lijn, vlak, rond, tekst, lagen, riddimbaan, loop, getal } = window.Teken, T = window.TIJDPERKEN, FOTO = window.FOTOS || {};
   const CC = 'https://creativecommons.org/', LIC = { pd: ['publiek domein', ''], by2: ['CC BY 2.0', 'licenses/by/2.0/'], bysa2: ['CC BY-SA 2.0', 'licenses/by-sa/2.0/'], by25: ['CC BY 2.5', 'licenses/by/2.5/'], bysa25: ['CC BY-SA 2.5', 'licenses/by-sa/2.5/'], by3: ['CC BY 3.0', 'licenses/by/3.0/'], bysa3: ['CC BY-SA 3.0', 'licenses/by-sa/3.0/'], by4: ['CC BY 4.0', 'licenses/by/4.0/'], bysa4: ['CC BY-SA 4.0', 'licenses/by-sa/4.0/'], cc0: ['CC0', 'publicdomain/zero/1.0/'], bysa3nl: ['CC BY-SA 3.0 NL', 'licenses/by-sa/3.0/nl/'], bysa3de: ['CC BY-SA 3.0 DE', 'licenses/by-sa/3.0/de/'] };
-  const fotoHtml = (k, f) => { const [l, u] = LIC[f.lic]; return `<img src="foto/${k}.jpg" width="${f.b}" height="${f.h}" alt="${f.alt}" loading="lazy"><figcaption>${f.bij} Foto: <a href="${f.bron}">${f.maker}</a>, ${u ? `<a href="${CC + u}">${l}</a>` : l}, ${f.snede ? 'bijgesneden en ' : ''}verkleind.</figcaption>`; };
+  const fotoHtml = (k, f) => { const [l, u] = LIC[f.lic]; return `<img src="foto/${k}.jpg" width="${f.b}" height="${f.h}" alt="${f.alt}" loading="lazy"><figcaption>${f.bij} Foto: <a href="${f.bron}" target="_blank" rel="noopener">${f.maker}</a>, ${u ? `<a href="${CC + u}" target="_blank" rel="noopener">${l}</a>` : l}, ${f.snede ? 'bijgesneden en ' : ''}verkleind.</figcaption>`; };
   document.querySelectorAll('[data-foto]').forEach(e => { const f = FOTO[e.dataset.foto]; if (f) e.innerHTML = fotoHtml(e.dataset.foto, f); else e.remove(); });
   const wanneer = s => s.label || String(s.jaar), smal = () => innerWidth < 700;
 
