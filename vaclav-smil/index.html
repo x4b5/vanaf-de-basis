@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=17">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="smil.css?v=1">
 </head>
 <body>
@@ -25,7 +25,8 @@
   </div>
   <div class="proef tafel" id="eten">
     <div>
-      <div id="bord" role="group" aria-label="Wat ligt er op je bord?"></div>
+      <p class="kijkwijzer">Stel een maaltijd samen met plus en min. Je ziet meteen hoeveel diesel het kost om dat eten te maken: elk glas is een kwart liter. Wissel ook tussen de zuinigste en de duurste manier van maken.</p>
+    <div id="bord" role="group" aria-label="Wat ligt er op je bord?"></div>
     </div>
     <div>
       <div class="knoppen" id="laag-hoog" role="group" aria-label="Hoe is het eten gemaakt?"></div>
@@ -71,9 +72,10 @@
     <h2>De uitvinding die niemand noemt</h2>
     <p>Vraag naar de belangrijkste uitvinding van de twintigste eeuw en je hoort: de computer, het vliegtuig, kernenergie. Smil zegt: het maken van ammoniak.</p>
     <p>Planten hebben stikstof nodig. De lucht zit er vol mee, maar de meeste planten kunnen er niet bij. Vroeger haalde een boer stikstof uit mest en uit gewassen als klaver en bonen, en daar was te weinig van. <a href="https://nl.wikipedia.org/wiki/Haber-Boschproces" target="_blank" rel="noopener">Fritz Haber en Carl Bosch</a> vonden rond 1910 een manier om stikstof uit de lucht te halen, met veel druk, warmte en waterstof.</p>
-    <p>Wat gebeurt er als je die kraan dichtdraait? Elk poppetje staat voor honderd miljoen mensen.</p>
+    <p>Wat gebeurt er als je die kraan dichtdraait?</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elk poppetje staat voor honderd miljoen mensen. Een gevuld poppetje heeft eten, een hol poppetje niet. Draai de kunstmest terug en kijk hoeveel er hol worden.</p>
     <label for="kraan">Kunstmest, vergeleken met nu <output id="o-kraan" for="kraan"></output></label>
     <input type="range" id="kraan" min="0" max="100" step="5" value="100">
     <svg id="p-mensen" role="img" aria-label="82 poppetjes. Gevuld is wie er eten heeft, hol is wie er zonder kunstmest geen eten heeft."></svg>
@@ -94,9 +96,9 @@
     <h2>Vier dingen waar alles op staat</h2>
     <p>We praten over apps en kunstmatige intelligentie. Maar zonder telefoon komt een samenleving de week wel door. Zonder cement, staal, kunststof en ammoniak niet. Smil noemt ze de <a href="https://time.com/6175734/reliance-on-fossil-fuels/" target="_blank" rel="noopener">vier pijlers van de moderne wereld</a>.</p>
     <p>Hij noemt ze om een reden. Samen kosten ze volgens hem ongeveer 17 procent van alle energie en geven ze een kwart van alle CO₂ uit fossiele brandstof. En juist hier helpt een zonnepaneel op het dak maar een beetje. Een stekker is hier niet genoeg: er gaan cokes, gas en olie in.</p>
-    <p>Kies een pijler. Het vlak is wat er per wereldburger per jaar wordt gemaakt. Vol is het getal van Smil, de stippelrand is het nieuwste.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elk vlak is wat er per wereldburger per jaar wordt gemaakt: hoe groter het vlak, hoe meer kilo. Het gekleurde vlak is het getal van Smil, de stippelrand is het nieuwste. Kies een pijler om te lezen waar het voor dient.</p>
     <svg id="p-pijlers" role="group" aria-label="Vier vierkanten op schaal: cement, staal, kunststof en ammoniak, in kilo per persoon per jaar."></svg>
     <p class="groot-getal" id="pijler-getal" style="font-size:1.375rem"></p>
     <p id="pijler-tekst" class="uitkomst" aria-live="polite" style="font-weight:400"></p>
@@ -124,9 +126,9 @@
     <h2>Hoeveel land kost een stopcontact?</h2>
     <p>Een gascentrale is een gebouw. Een zonnepark is een landschap. Smil maakte daar een maat van: hoeveel watt haal je het hele jaar door gemiddeld van één vierkante meter? Dat heet <a href="https://en.wikipedia.org/wiki/Surface_power_density" target="_blank" rel="noopener">vermogensdichtheid</a>.</p>
     <p>Neem alle stroom die Nederland in 2025 maakte. Kies waar die vandaan moet komen, en kijk hoe groot het vierkant wordt.</p>
-    <p>Het donkere vlak is het gunstigste getal van Smil, het lichte vlak zijn ongunstigste. De stippelrand is nieuwer onderzoek.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Het grote vierkant is al het land van Nederland. Daarin staat hoeveel land je bron nodig heeft: het donkere vlak is het gunstigste getal van Smil, het lichte vlak zijn ongunstigste. De stippelrand is nieuwer onderzoek. Kies een bron en verander hoeveel stroom die moet leveren.</p>
     <div class="knoppen" id="bronnen" role="group" aria-label="Waar komt de stroom vandaan?"></div>
     <div><label for="deel">Deel van de Nederlandse stroom <output id="o-deel" for="deel"></output></label><input type="range" id="deel" min="5" max="100" step="5" value="100"></div>
     <svg id="p-land" role="img" aria-label="Een vierkant zo groot als al het land van Nederland, met daarin het vierkant dat de gekozen energiebron nodig heeft."></svg>
@@ -167,6 +169,7 @@
     <p id="gok-tekst" class="uitkomst" aria-live="polite" style="min-height:3em"></p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Van links naar rechts gaan de jaren voorbij, geteld vanaf het moment dat een brandstof vijf procent van alle energie gaf. Hoe hoger de lijn, hoe groter het deel. De lijnen verschijnen als je eerst je gok hebt gedaan.</p>
     <svg id="p-overgang" role="img" aria-label="Grafiek met het aandeel van kolen, olie en gas in alle energie, gerekend vanaf het jaar dat ze vijf procent haalden."></svg>
     <label for="jaren">Jaren na de vijf procent <output id="o-jaren" for="jaren"></output></label>
     <input type="range" id="jaren" min="0" max="60" value="30">
@@ -198,9 +201,9 @@
     <h2>Niets groeit eeuwig, maar wanneer stopt het?</h2>
     <p>Een zonnebloem groeit eerst langzaam, dan hard en dan niet meer. Een stad doet dat ook, en een nieuwe techniek ook. In zijn boek <a href="https://physicsworld.com/a/an-uncertain-growth/" target="_blank" rel="noopener">Growth</a> laat Smil die vorm steeds opnieuw zien: een uitgerekte S.</p>
     <p>Het lastige is dat het begin van een S precies lijkt op groei zonder eind. Probeer het met mobiele telefoons. Kies een jaar en doe alsof je de rest nog niet weet.</p>
-    <p>Oranje gaat door met hetzelfde percentage per jaar. Blauw zijn S-krommen die allemaal ongeveer even goed bij de stippen passen.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De zwarte stippen zijn wat je al weet: het aantal mobiele abonnementen per honderd mensen. Na de rode streep begint het voorspellen. Oranje gaat door met hetzelfde percentage per jaar. Blauw zijn S-krommen die allemaal ongeveer even goed bij de stippen passen. Verschuif het jaar en kijk hoe ver de lijnen uit elkaar lopen.</p>
     <div class="knoppen" id="vorm" role="group" aria-label="Welke lijnen wil je zien?"></div>
     <svg id="p-groei" role="img" aria-label="Grafiek met mobiele abonnementen per honderd mensen vanaf 1990, met voorspellingen vanaf het gekozen jaar."></svg>
     <label for="knip">Je weet alles tot en met <output id="o-knip" for="knip"></output></label>
@@ -240,6 +243,7 @@
     <p>Hoe groot zijn zon en wind dan? Dat hangt af van je telwijze. Beide zijn eerlijk, als je erbij zegt welke je gebruikt.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De hele balk is alle energie die de wereld in 2025 gebruikte. Het blauwe stuk is het deel van zon en wind. Wissel van telwijze: de wereld blijft hetzelfde, het blauwe stuk niet.</p>
     <div class="knoppen" id="telwijze" role="group" aria-label="Hoe tel je zonnestroom?"></div>
     <svg id="p-tel" role="img" aria-label="Balk met alle energie van de wereld en daarin het deel van zon en wind."></svg>
     <p id="tel-tekst" class="uitkomst" aria-live="polite" style="font-weight:400"></p>
@@ -263,6 +267,7 @@
     <p>Zijn favoriete voorbeeld is saai. Het is een raam.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elke balk is de warmte die door 20 vierkante meter raam naar buiten lekt, terwijl het binnen 20 graden is. Hoe korter de balk, hoe beter het glas. Maak het buiten kouder of warmer.</p>
     <label for="buiten">Buiten is het <output id="o-buiten" for="buiten"></output></label>
     <input type="range" id="buiten" min="-15" max="20" value="0">
     <svg id="p-glas" role="img" aria-label="Balken met het warmteverlies door vier soorten glas."></svg>
@@ -279,9 +284,10 @@
 <section class="blok wit" id="boeken"><div class="kolom">
   <div class="praat">
     <h2>Waar begin je?</h2>
-    <p>Vijftig boeken is veel, en ze lijken op elkaar. Dezelfde voorbeelden komen terug, soms met nieuwere cijfers. Een paar zijn voor iedereen, de meeste zijn naslagwerken. Tik op een rug.</p>
+    <p>Vijftig boeken is veel, en ze lijken op elkaar. Dezelfde voorbeelden komen terug, soms met nieuwere cijfers. Een paar zijn voor iedereen, de meeste zijn naslagwerken.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Tien boeken van Smil, van oud naar nieuw. Kies een rug en je leest wat erin staat en voor wie het is.</p>
     <div id="plank" role="group" aria-label="Tien boeken van Smil, van oud naar nieuw"></div>
     <p class="groot-getal" id="boek-naam" style="font-size:1.625rem"></p>
     <p id="boek-tekst" class="uitkomst" aria-live="polite" style="font-weight:400"></p>

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=17">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="sociale-dilemmas.css?v=1">
 </head>
 <body>
@@ -20,7 +20,8 @@
     <h1>Iedereen doet wat verstandig is. Samen gaat het mis.</h1>
     <p class="lede">Je zit in een concertzaal en ziet het podium prima. Dan staat er vooraan iemand op. Wat doe jij, en waar eindigt dat?</p>
   </div>
-  <svg id="zaal" role="group" aria-label="Een concertzaal van opzij, met links het podium en acht mensen achter elkaar. Kies een persoon om die te laten opstaan of zitten."></svg>
+  <p class="kijkwijzer">Je ziet de zaal van opzij, en jij bent de gele. De stippellijn is jouw blik op het podium. Een open oog onder een stoel betekent dat die persoon iets ziet. Tik op iemand om die te laten opstaan of zitten, en kijk welke ogen dichtgaan.</p>
+    <svg id="zaal" role="group" aria-label="Een concertzaal van opzij, met links het podium en acht mensen achter elkaar. Kies een persoon om die te laten opstaan of zitten."></svg>
   <div class="balie">
     <p id="zaal-tekst" aria-live="polite"></p>
     <div class="knoppen"><button type="button" class="vol" id="zaal-op">Sta op</button><button type="button" id="zaal-loop">Laat de rest kiezen</button><button type="button" id="zaal-zit">Iedereen tegelijk zitten</button></div>
@@ -45,9 +46,9 @@
 
   <div class="praat onder">
     <h3>Eén tekening, vier namen</h3>
-    <p>De rode lijn is hoe het jou vergaat als je je kans pakt, de blauwe als je je inhoudt. Links doet niemand anders mee, rechts iedereen. Wissel van naam en kijk wat er aan de tekening verandert.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De rode lijn is hoe het jou vergaat als je je kans pakt, de blauwe als je je inhoudt. Links doet niemand anders mee, rechts iedereen. De gele stip is waar jij nu staat. Wissel van naam en kijk wat er aan de tekening verandert.</p>
     <div class="knoppen" id="namen" role="group" aria-label="Welke val?"></div>
     <p id="namen-wat"></p>
     <svg id="p-namen" role="img" aria-labelledby="namen-tekst"></svg>
@@ -85,6 +86,7 @@
     <table class="tabel punten"><thead><tr><th></th><th>De ander werkt samen</th><th>De ander verraadt</th></tr></thead><tbody><tr><th>Jij werkt samen</th><td>3 punten</td><td>0 punten</td></tr><tr><th>Jij verraadt</th><td>5 punten</td><td>1 punt</td></tr></tbody></table>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Bovenaan staan jouw zetten, eronder die van de ander. Elke ronde komt er bij allebei een figuurtje bij: blauw werkte samen, rood verried. Kijk hoe de ander op jou reageert.</p>
     <svg id="p-duel" role="img" aria-labelledby="duel-tekst"></svg>
     <p id="duel-tekst" class="uitkomst" aria-live="polite"></p>
     <div class="knoppen"><button type="button" class="mee" id="zet-mee">Werk samen</button><button type="button" class="pak" id="zet-pak">Verraad</button><button type="button" id="duel-weer">Nieuwe tegenstander</button></div>
@@ -97,6 +99,7 @@
     <p>Hieronder begint elke gewoonte met een vijfde van de bevolking. Wie veel punten haalt, krijgt meer navolgers. Draai aan de twee dingen die ertoe doen: hoe vaak je elkaar ziet, en hoe vaak er iets misgaat.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elke kleur is een gewoonte, en van links naar rechts gaat de tijd voorbij. Hoe dikker een kleur, hoe meer mensen zo doen. Links beginnen ze allemaal even groot. Rechts zie je wie er overblijft.</p>
     <svg id="p-toernooi" role="img" aria-labelledby="toernooi-tekst"></svg>
     <ul id="legenda" class="legenda"></ul>
     <div class="twee"><div><label for="rondes">Rondes per ontmoeting <output id="o-rondes" for="rondes"></output></label><input type="range" id="rondes" min="1" max="50" value="1"></div><div><label for="fout">Een zet pakt verkeerd uit <output id="o-fout" for="fout"></output></label><input type="range" id="fout" min="0" max="10" value="0"></div></div>
@@ -109,6 +112,7 @@
     <p>In het Britse tv-spel <a href="https://repub.eur.nl/pub/31292/SplitorSteal_2012.pdf" target="_blank" rel="noopener">Golden Balls</a> kozen twee kandidaten tegelijk ‘delen’ of ‘stelen’, om een pot van gemiddeld ruim 13.000 pond. Ze zagen elkaar daarna waarschijnlijk nooit meer. Hoeveel procent koos delen?</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De hele balk is alle spelers. Blauw is het deel dat samenwerkt, rood het deel dat verraadt. Zet de grens waar jij denkt dat hij ligt en druk op Laat zien.</p>
     <svg id="p-echt" role="img" aria-labelledby="echt-tekst"></svg>
     <label for="gok">Jouw gok <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="100" value="20">
     <button type="button" class="vol" id="gok-toon">Laat zien</button>
@@ -141,6 +145,7 @@
     <p>Een meent is een weide die een dorp samen gebruikt. Stel dat er precies genoeg koeien lopen. Eén extra koe levert 100 aan melk op, en kost door kaalgevreten gras 200. Voor het dorp is dat een slechte ruil. Voor jou ook?</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De gele balk is wat de extra koe jou oplevert. De rode balk is wat het kaalgevreten gras jou kost, de balk daaronder wat het de anderen samen kost. Is geel langer dan jouw rood, dan loont de koe voor jou. Laat meer boeren meedoen en kijk wat er verschuift.</p>
     <svg id="p-koe" role="img" aria-labelledby="koe-tekst"></svg>
     <label for="boeren">Wie delen de weide? <output id="o-boeren" for="boeren"></output></label><input type="range" id="boeren" min="1" max="50" value="1">
     <p id="koe-tekst" class="uitkomst" aria-live="polite"></p>
@@ -159,6 +164,7 @@
     <p>Ostrom en haar collega’s bootsten het na met proefpersonen die geld verdienden aan een gedeelde bron. 100% is wat er samen te halen viel. Eén aanpak was duidelijk de beste. Welke, denk je?</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elke balk is een aanpak. Hoe langer de balk, hoe meer er samen uit de bron werd gehaald. Kies eerst welke volgens jou het best werkte, dan verschijnen de uitkomsten.</p>
     <div class="knoppen" id="ostrom" role="group" aria-label="Welke aanpak leverde het meest op?"></div>
     <svg id="p-ostrom" role="img" aria-labelledby="ostrom-tekst"></svg>
     <p id="ostrom-tekst" class="uitkomst" aria-live="polite">Kies een aanpak. Daarna zie je alle vijf de uitkomsten.</p>
@@ -191,6 +197,7 @@
     <p>Speel daarna nog eens met een bodem: een tarief waar niemand onder mag.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Jij bent het gele land, de vijf buren zijn paars. De bovenste staven zijn het belastingtarief, de groene eronder wat het de schatkist oplevert. Kies een tarief, leg het jaar vast en kijk wat je buren doen.</p>
     <svg id="p-race" role="img" aria-labelledby="race-tekst"></svg>
     <p id="race-tekst" class="uitkomst" aria-live="polite"></p>
     <div class="twee"><div><label for="tarief">Jouw tarief <output id="o-tarief" for="tarief"></output></label><input type="range" id="tarief" min="0" max="40" value="30"></div><div><label for="bodem">Bodem voor iedereen <output id="o-bodem" for="bodem"></output></label><input type="range" id="bodem" min="0" max="30" step="5" value="0"></div></div>
@@ -223,9 +230,10 @@
   <div class="praat">
     <h2>Veel spelers: één afvaller is genoeg</h2>
     <p>Met twee partijen kun je elkaar in de ogen kijken. Bij een multipolar trap zijn er veel, en trekt degene met de minste scrupules de rest mee. Wie niet volgt, verliest klanten, kiezers of terrein en doet op den duur niet meer mee.</p>
-    <p>Daardoor wordt een afspraak kwetsbaar. Hieronder staan honderd mogelijke werelden. In een blauwe wereld houdt iedereen zijn woord. In een rode breekt er minstens één.</p>
+    <p>Daardoor wordt een afspraak kwetsbaar. Hoe kwetsbaar, zie je als je het honderd keer laat gebeuren.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">Elk teken is een mogelijke wereld, honderd in totaal. In een blauwe cirkel houdt iedereen zijn woord. In een rode driehoek breekt er minstens één. Voeg partijen toe en kijk hoe snel het blauw verdwijnt.</p>
     <svg id="p-werelden" role="img" aria-labelledby="werelden-tekst"></svg>
     <p id="werelden-tekst" class="uitkomst" aria-live="polite"></p>
     <div class="twee"><div><label for="partijen">Aantal partijen <output id="o-partijen" for="partijen"></output></label><input type="range" id="partijen" min="2" max="50" value="2"></div><div><label for="woord">Kans dat één partij woord houdt <output id="o-woord" for="woord"></output></label><input type="range" id="woord" min="50" max="100" value="95"></div></div>
@@ -286,6 +294,7 @@
     <p>Zet eerst alles op nul en kijk hoe het afloopt. Draai dan aan de regels en probeer iedereen aan het inleggen te krijgen, met zo min mogelijk.</p>
   </div>
   <figure class="proef">
+    <p class="kijkwijzer">De rode lijn is wat jij per ronde overhoudt als je je geld houdt, de blauwe als je inlegt. Hoe verder naar rechts, hoe meer anderen er inleggen. De tien figuurtjes zijn de groep: blauw legt in, rood houdt. Zolang rood boven blauw ligt, loont het om niets in te leggen.</p>
     <svg id="p-regels" role="img" aria-labelledby="regel-tekst"></svg>
     <p id="regel-tekst" class="uitkomst" aria-live="polite"></p>
     <div class="twee">
