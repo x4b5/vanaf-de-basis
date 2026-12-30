@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'oerknal', vragen: [
+  { vraag: 'Bijna alle sterrenstelsels bewegen van ons af. Staan wij dus in het midden van het heelal?', naar: 'midden',
+    goed: ['Nee, vanuit elk stelsel ziet het er zo uit', 'De ruimte rekt overal evenveel uit. Waar je ook gaat staan, alles lijkt van jou weg te gaan.'],
+    fout: [['Ja, daar vond de oerknal plaats', 'De oerknal was geen ontploffing op één plek. Hij begon overal tegelijk, ook waar jij nu zit.'], ['Nee, het midden ligt ver weg en is nog niet gevonden', 'Er valt niets te vinden. Een uitrekkende ruimte heeft geen midden nodig.']] },
+  { vraag: 'Hoe kun je uit de beweging van sterrenstelsels afleiden dat er een begin was?', naar: 'weg',
+    goed: ['Draai de beweging om en alles komt samen', 'Verre stelsels gaan sneller dan nabije. Uit het tempo volgt ook hoe lang geleden het ongeveer was.'],
+    fout: [['Je telt hoeveel stelsels er zijn verdwenen', 'Het gaat niet om aantallen. De snelheid en de afstand vertellen het verhaal.'], ['De stelsels remmen af, dus ze raken uitgeput', 'Dat remmen hoeft niet voor dit argument. De uitdijing versnelt nu zelfs.']] },
+  { vraag: 'In heel oud gas zit 24,6 procent helium. Waarom is dat een toets voor de oerknal?', naar: 'helium',
+    goed: ['Sterren alleen kunnen zoveel niet maken', 'De eerste minuten van een heet heelal wel, en de berekening komt op dit getal uit.'],
+    fout: [['Helium kan nergens anders ontstaan', 'Sterren maken het ook. Alleen niet genoeg om dit aandeel te verklaren.'], ['Helium is het zwaarste element uit die tijd', 'Er kwam ook een spoortje lithium. Het gaat om de hoeveelheid helium, die je kunt voorspellen en nameten.']] },
+  { vraag: 'Waarom kunnen we met een telescoop niet verder terugkijken dan 372.000 jaar na het begin?', naar: 'licht-vrij',
+    goed: ['Daarvoor botste licht steeds op losse elektronen', 'Het heelal was een gloeiende mist. Pas toen atomen ontstonden, vloog het licht rechtdoor.'],
+    fout: [['Daarvoor bestond er nog geen licht', 'Er was juist enorm veel licht. Het kwam alleen nergens.'], ['Onze telescopen zijn daar nog te klein voor', 'Een grotere telescoop helpt niet. Van voor die tijd is er geen licht dat vrijuit naar ons toe kwam.']] },
+  { vraag: 'Penzias en Wilson hoorden ruis die uit alle richtingen even sterk kwam. Wat was het?', naar: 'gloed',
+    goed: ['Het uitgerekte licht van het hete begin', 'Ooit gloeide het oranje, nu zijn het microgolven. Het vult nog steeds de hele ruimte.'],
+    fout: [['De echo van een klap die in één punt begon', 'Dan zou de ruis uit één richting komen. Juist omdat ze overal vandaan kwam, past ze bij een heelal zonder midden.'], ['Straling van de sterren in de Melkweg', 'Die is sterker in de richting van de Melkweg. Deze ruis was overal gelijk.']] },
+  { vraag: 'In een berekend heelal zet je de donkere materie uit. Wat gebeurt er met de sterrenstelsels?', naar: 'eerste-sterren',
+    goed: ['Er is te weinig samengeklonterd', 'Donkere materie werd niet door het licht uit elkaar geduwd. Haar klonten lagen al klaar toen het gas vrijkwam.'],
+    fout: [['Ze ontstaan sneller, want er zit minder in de weg', 'Donkere materie zit niet in de weg. Haar zwaartekracht gaf het gas juist een voorsprong.'], ['Er verandert weinig, want je kunt haar toch niet zien', 'Ze doet niets met licht, maar trekt wel aan alles eromheen. Zonder haar zijn de klonten nu ongeveer elf keer zo zwak.']] },
+  { vraag: 'Welke atomen in je lichaam komen uit de oerknal zelf?', naar: 'atomen',
+    goed: ['De waterstof', 'De rest, zoals koolstof en zuurstof, is later in sterren gemaakt. Je bent dus een mengsel van oud en jonger.'],
+    fout: [['Allemaal, want alles begon daar', 'De oerknal leverde alleen waterstof, helium en een spoortje lithium. Verder kwam het niet.'], ['Geen, alles komt uit sterren', 'Waterstof wordt niet in sterren gemaakt. Die atomen zijn bijna zo oud als het heelal.']] },
+  { vraag: 'Een vriend zegt: ‘De oerknal legt uit hoe alles uit niets ontstond.’ Klopt dat?', naar: 'begin',
+    goed: ['Nee, het nulpunt heeft niemand beschreven', 'De theorie vertelt wat er gebeurde toen alles heet en dicht was. Heel dicht bij het begin houdt elke bekende theorie op.'],
+    fout: [['Ja, dat is in deeltjesversnellers nagedaan', 'Die reiken tot een biljoenste seconde na het begin. Het begin zelf ligt erbuiten.'], ['Nee, want de oerknal is nooit gemeten', 'Er is veel gemeten: het helium, de gloed en de uitdijing. Alleen gaat dat over wat erna kwam.']] }
+] };

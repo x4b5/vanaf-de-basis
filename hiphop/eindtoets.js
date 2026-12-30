@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'hiphop', vragen: [
+  { vraag: 'De break op een plaat duurt vijf seconden. Hoe laat een dj er minutenlang op dansen?', naar: 'draaien',
+    goed: ['Met twee dezelfde platen, om en om', 'Terwijl de ene de break speelt, draait hij de andere terug naar het begin.'],
+    fout: [['Door de plaat veel langzamer te draaien', 'Dan zakken tempo en toonhoogte mee, en win je hooguit een paar seconden.'], ['Door de drummer te vragen langer te spelen', 'Het staat al op een oude plaat. De vondst was dat een dj het zelf kon verlengen.']] },
+  { vraag: 'Grandmaster Flash zette met vetkrijt een streep op het etiket. Welk probleem loste dat op?', naar: 'draaien',
+    goed: ['De naad tussen twee breaks bleef hoorbaar', 'Op het oog legde je de naald net naast het begin. Met de streep telde hij slagen en kwam hij precies uit.'],
+    fout: [['Hij kon zijn platen niet uit elkaar houden', 'De streep zei iets over de stand van de plaat, niet over welke plaat het was.'], ['De naald sprong uit de groef', 'De naald bleef liggen. Het ging erom dat ze op dezelfde klap terugkwam.']] },
+  { vraag: 'Je duwt een plaat met de hand twee keer zo snel onder de naald door. Wat hoor je?', naar: 'krassen',
+    goed: ['Hetzelfde geluid, hoger', 'De trillingen in de groef komen sneller voorbij. Zo maak je van een plaat een stem.'],
+    fout: [['Hetzelfde geluid, harder', 'Een echte naald geeft wel wat meer geluid, maar wat je vooral hoort veranderen is de toonhoogte.'], ['Alleen gekras, het geluid is weg', 'Wat in de groef staat blijft hoorbaar, ook achterstevoren. Theodore vond dat juist mooi.']] },
+  { vraag: 'Een band speelt een oud soulstukje noot voor noot na. Toch klinkt het anders dan de sample. Waarom?', naar: 'knippen',
+    goed: ['In een sample zitten ook de kamer en het vinyl', 'Je neemt meer mee dan noten: de microfoon, een tik, een ademhaling, en de hapering waar je knipt.'],
+    fout: [['Een band kan nooit precies in de maat spelen', 'De oude band was ook een band. Het verschil zit in alles wat er behalve de noten op die opname staat.'], ['Een sampler zet elke noot zuiver op toon', 'Een oude sampler maakte het geluid juist grover. Die korrel werd een smaak.']] },
+  { vraag: 'Twee rappers zeggen precies dezelfde tekst, en toch klinkt het heel anders. Waar zit dat in?', naar: 'rijmen',
+    goed: ['Op welke tel de woorden vallen', 'Dat heet flow. Rakim liet horen dat een rijm niet aan het eind van de zin hoeft te staan.'],
+    fout: [['In het aantal lettergrepen per seconde', 'Dat gemiddelde is door de jaren heen vrijwel gelijk gebleven. De verdeling over de maat veranderde.'], ['In het volume van de beat', 'De beat kan hetzelfde zijn. Schuif de woorden een stukje op en het wordt een andere rap.']] },
+  { vraag: 'Een producer wil een stukje van een bekende plaat gebruiken. Wie moet meestal toestemming geven?', naar: 'recht',
+    goed: ['De eigenaar van het liedje én die van de opname', 'Op elk nummer rusten twee rechten. Een sample raakt vaak aan allebei.'],
+    fout: [['De drummer die het speelde', 'Zo zou het eerlijk kunnen voelen, maar Gregory Coleman kreeg voor de bekendste break nooit iets.'], ['Niemand, zolang het korter is dan twee seconden', 'Juist over twee seconden is jarenlang geprocedeerd. Een veilige lengte bestaat niet.']] },
+  { vraag: 'De beats van J Dilla lijken te struikelen. Hoe komt dat?', naar: 'schuiven',
+    goed: ['Elke klank heeft een eigen, vaste verschuiving', 'Die komt elke maat terug. Je hoort twee rasters over elkaar.'],
+    fout: [['Hij speelde slordig en liet de fouten staan', 'Toevallige fouten wisselen per maat. Bij hem keert de afwijking steeds hetzelfde terug.'], ['Hij veranderde steeds het tempo van het nummer', 'Het tempo ligt vast. Alleen de klanken schuiven ten opzichte van elkaar, een paar honderdste seconde.']] },
+  { vraag: 'Een telefoon kan de diepe bas van een 808 niet weergeven. Toch hoor je hem soms. Wat maakt dat mogelijk?', naar: 'achtnulacht',
+    goed: ['Vervorming voegt hogere tonen toe', 'Die kan het luidsprekertje wel aan. Je hersenen bedenken de lage toon er zelf bij.'],
+    fout: [['De producer zet de bas gewoon harder', 'Harder helpt niet als een luidspreker zo laag niet kan. Er komt dan nog steeds niets uit.'], ['Je voelt de trilling in je hand', 'Zo’n luidsprekertje maakt die lage trilling nauwelijks. Wat je hoort, zijn de hogere tonen die erbij horen.']] }
+] };

@@ -177,14 +177,14 @@ Elke pagina eindigt met een korte meerkeuzetoets, vlak voor *Hier raakt dit aan 
 bronnen. De voorpagina krijgt er geen. Het onderdeel is overal hetzelfde, de vragen staan in `eindtoets.js` in de map van het onderwerp.
 
 ```html
-<link rel="stylesheet" href="../stijl/eindtoets.css?v=1">          <!-- na telefoon.css -->
+<link rel="stylesheet" href="../stijl/eindtoets.css?v=2">          <!-- na telefoon.css -->
 
 <section class="eindtoets" id="eindtoets">
   <h2>Wat weet je nog?</h2>
 </section>
 
 <script src="eindtoets.js?v=1"></script>                            <!-- de vragen -->
-<script src="../stijl/eindtoets.js?v=1"></script>                   <!-- daarna het onderdeel, en telefoon.js als laatste -->
+<script src="../stijl/eindtoets.js?v=2"></script>                   <!-- daarna het onderdeel, en telefoon.js als laatste -->
 ```
 
 ```js

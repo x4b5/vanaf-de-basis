@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'evolutie', vragen: [
+  { vraag: 'In een steeds warmere streek worden de oren van een soort in honderd generaties groter. Wat is er gebeurd?', naar: 'voorwaarden',
+    goed: ['Dieren met grotere oren kregen meer jongen', 'Elk dier ging dood met de oren waarmee het geboren was. De groep veranderde, geen enkel dier.'],
+    fout: [['De oren groeiden mee met de hitte, bij elk dier een beetje', 'Tijdens een leven verandert er niets aan de erfelijke oren. Het verschil zit in wie er jongen krijgt.'], ['De hitte zorgde voor de juiste mutaties', 'Mutaties ontstaan op toeval. Ze houden geen rekening met wat er nodig is.']] },
+  { vraag: 'Van een groep zijn alle dieren erfelijk precies gelijk. Het klimaat verandert. Wat kan natuurlijke selectie nu doen?', naar: 'voorwaarden',
+    goed: ['Niets, tot er nieuwe verschillen ontstaan', 'Selectie kiest uit wat er al is. Zonder verschillen valt er niets te kiezen.'],
+    fout: [['De best passende dieren uitkiezen', 'Er zijn geen beter passende dieren als ze allemaal gelijk zijn.'], ['Ervoor zorgen dat de dieren zich sneller aanpassen', 'Selectie is geen kracht die helpt. Ze is het gevolg van verschillen in wie jongen krijgt.']] },
+  { vraag: 'Zwarte motten worden per jaar maar iets vaker opgegeten dan lichte. Kan dat een soort echt veranderen?', naar: 'berkenspanner',
+    goed: ['Ja, want het telt elk jaar op', 'Bij Liverpool ging het in ruim veertig jaar van boven de negentig procent zwart naar onder de tien. Schonere lucht hielp mee.'],
+    fout: [['Nee, daar moet het nadeel veel groter voor zijn', 'Leg de lijn maar door de stippen op de pagina. Een klein nadeel dat blijft terugkomen, is genoeg.'], ['Alleen als vogels de zwarte motten allemaal opeten', 'Er hoeven er geen honderd procent te verdwijnen. Een klein verschil in kans is voldoende.']] },
+  { vraag: 'Een variant die niets uitmaakt, heeft op een klein eiland na lange tijd iedereen bereikt. Hoe kan dat?', naar: 'toeval',
+    goed: ['Door toeval', 'In een kleine groep bepaalt geluk veel. Dat heet genetische drift, en daar is geen voordeel voor nodig.'],
+    fout: [['Hij moet stiekem toch een voordeel hebben', 'Dat hoeft niet. Niet elke verandering is een aanpassing.'], ['Kleine groepen krijgen meer mutaties', 'Per dier niet. Wel slaat het toeval er sterker uit, omdat er minder dieren meedoen.']] },
+  { vraag: 'Iemand zegt: ‘Aan een half oog heb je niets, dus een oog kan niet stap voor stap ontstaan.’ Wat is het beste antwoord?', naar: 'oog',
+    goed: ['Een vlek die licht voelt is al nuttig', 'Elke stap geeft een iets scherper beeld dan de vorige. Alle tussenvormen bestaan nog, zoals bij platwormen en de nautilus.'],
+    fout: [['Klopt, het oog ontstond in één grote sprong', 'Daar is niets voor nodig. Een berekening kwam op 1.829 kleine stappen.'], ['De natuur wist waar het naartoe moest', 'Er is geen plan. Elke stap moest op dat moment zelf iets opleveren.']] },
+  { vraag: 'Een berg scheidt twee groepen van één soort, maar elke generatie steekt er één dier over. Worden het twee soorten?', naar: 'soorten',
+    goed: ['Meestal niet, die ene is al genoeg', 'Zijn genen mengen zich in de groep. Pas zonder verkeer stapelt elk dal zijn eigen mutaties op.'],
+    fout: [['Ja, één dier kan een hele groep niet bij elkaar houden', 'Het lijkt weinig, maar het model laat zien dat het genoeg is. De grootte van de groep maakt daarbij niet uit.'], ['Ja, zodra beide groepen een andere kleur hebben', 'Kleur kan verschillen door selectie, terwijl ze nog gewoon samen jongen kunnen krijgen.']] },
+  { vraag: 'Bacteriën overleven een middel dat hen vroeger doodde. Wat deed het antibioticum?', naar: 'bacterien',
+    goed: ['Het ruimde de gevoelige bacteriën op', 'Wie door een toevallige mutatie al iets beter bestand was, kreeg daardoor alle ruimte.'],
+    fout: [['Het maakte de bacteriën sterker, zoals training', 'Een bacterie went er niet aan. Het middel kiest uit verschillen die er al waren of toevallig ontstaan.'], ['Het maakte het lichaam ongevoelig voor het middel', 'Resistent worden de bacteriën, niet de patiënt.']] },
+  { vraag: 'Onderzoekers vonden Tiktaalik, half vis en half landdier, in gesteente dat ze vooraf hadden uitgezocht. Waarom is dat zo sterk?', naar: 'stamboom',
+    goed: ['De theorie zei vooraf waar je moest graven', 'Uit de ouderdom van vissen en viervoeters volgde in welk gesteente een tussenvorm kon zitten.'],
+    fout: [['Het bewijst dat wij rechtstreeks van dit dier afstammen', 'Van fossielen weet je dat zelden zeker. Misschien was het een zijtak van een oudere groep.'], ['Het was de eerste keer dat iemand een fossiel vond', 'Fossielen kende men al lang. Bijzonder is dat de plek en de ouderdom vooraf waren voorspeld.']] }
+] };
