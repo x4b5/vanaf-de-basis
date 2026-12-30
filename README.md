@@ -24,7 +24,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, speelt met clips zoals in Ableton Live, en leest hoe Live werkt en hoe je het met Claude bedient, staat in deze repo in `muziekproductie/`
 - AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
 - Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur; deel 2, `notenleer/harmonie/`, gaat van septiemakkoorden tot negatieve harmonie, staat in deze repo in `notenleer/`
-- Synthesizers: je bouwt een klank uit oscillator, filter en verloop, bespeelt elf instrumenten uit de geschiedenis en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
+- Synthesizers: je bouwt een klank uit oscillator, filter en verloop, hoort de hele geschiedenis in ruim zeventig instrumenten, leert de Engelse termen en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -159,8 +159,8 @@ De foto's in `notenleer/foto/` komen van Wikimedia Commons, met maker en licenti
 
 In `synthesizers/` zit geen enkel geluidsbestand. `motor.js` rekent al het geluid uit en draait op twee plekken: als AudioWorklet in de browser, en gewoon op de pagina (of in Node) voor de tekeningen en om na te rekenen. Daarin zitten het klavier met acht
 stemmen, de baslijnmachine en de twee filters, waarvan de formules ook in de verdieping staan. Verandert `motor.js`, verhoog dan `?v=` in `index.html` én in `speler.js`. `speler.js` houdt één klank bij voor de hele pagina (`S.patch`) en bedient het klavier onderaan;
-elke schuif met `data-p` verandert die klank. `toetsen.js` heeft de zes klavieren en het paneel, `golven.js` de oscillator, `filter.js` ook het verloop, de LFO en het nabouwen, `tijd.js` de geschiedenis met per instrument tekst, klank en loopje (de foto's staan in `fotos.js`),
-`acid.js` de TB-303 en `diep.js` de verdieping. Snel verouderen de gratis programma's en de prijs van de TD-3. De foto's in `synthesizers/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+elke schuif met `data-p` verandert die klank. `toetsen.js` heeft de zes klavieren en het paneel, `golven.js` de oscillator, `filter.js` ook het verloop, de LFO en het nabouwen, `tijd.js` de geschiedenis: een overzicht en negen tijdvakken. De teksten, klanken en loopjes per instrument staan in `tijdperken.js`, de tekeningen in `tijdplaten.js` en de foto's in `fotos.js`. Een instrument erbij is één regel in `tijdperken.js`. `woorden.js` is de lijst met Nederlandse en Engelse termen,
+`acid.js` de TB-303 en `diep.js` de verdieping. Snel verouderen de gratis programma's, de prijs van de TD-3 en het laatste tijdvak van de geschiedenis. De foto's in `synthesizers/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
 testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.

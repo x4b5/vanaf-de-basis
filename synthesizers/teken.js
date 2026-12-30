@@ -21,8 +21,8 @@
   // sterkte van de eerste n boventonen in één periode
   const spectrum = (x, n) => Array.from({ length: n }, (_, k) => { let s = 0, c = 0; x.forEach((v, i) => { const w = 2 * Math.PI * (k + 1) * i / x.length; s += v * Math.sin(w); c += v * Math.cos(w); }); return 2 * Math.hypot(s, c) / x.length; });
   /* Een draaiknop: sleep omhoog of naar rechts, of gebruik de pijltjes. waarde loopt van 0 tot 1. */
-  function knop(el, { naam, waarde, toon, zet, kleur = KLEUR.rood }) {
-    let v = waarde, van = null; el.className = 'draai'; el.innerHTML = `<div class="knopvlak" role="slider" tabindex="0" aria-label="${naam}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="spoor" d="M19.5 65.5A33 33 0 1 1 60.5 65.5"/><path class="stand" style="stroke:${kleur}" pathLength="100" d="M19.5 65.5A33 33 0 1 1 60.5 65.5"/><circle cx="40" cy="40" r="24"/><path class="streep" d="M40 34V19"/></svg></div><b>${naam}</b><span></span>`;
+  function knop(el, { naam, sub = '', waarde, toon, zet, kleur = KLEUR.rood }) {
+    let v = waarde, van = null; el.className = 'draai'; el.innerHTML = `<div class="knopvlak" role="slider" tabindex="0" aria-label="${naam}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="spoor" d="M19.5 65.5A33 33 0 1 1 60.5 65.5"/><path class="stand" style="stroke:${kleur}" pathLength="100" d="M19.5 65.5A33 33 0 1 1 60.5 65.5"/><circle cx="40" cy="40" r="24"/><path class="streep" d="M40 34V19"/></svg></div><b>${naam}</b>${sub ? `<small>${sub}</small>` : ''}<span></span>`;
     const k = el.firstChild, stand = el.querySelector('.stand'), streep = el.querySelector('.streep');
     const teken = () => { stand.style.strokeDasharray = `${v * 100} 200`; streep.setAttribute('transform', `rotate(${-141 + v * 282} 40 40)`); k.setAttribute('aria-valuenow', Math.round(v * 100)); const t = toon(v); k.setAttribute('aria-valuetext', t); el.lastChild.textContent = t; };
     const naar = (n, stilte) => { v = Math.max(0, Math.min(1, n)); teken(); if (!stilte) zet(v); };

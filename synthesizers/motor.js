@@ -83,7 +83,7 @@
         if (p.fm) { s.fe *= Math.exp(-kort * 3 / p.fmd); s.fp = (s.fp + f * p.fmv * kort) % 1; const dt = f * kort; s.ph[0] = (s.ph[0] + dt) % 1; x = Math.sin(TAU * s.ph[0] + p.fm * (p.fmd > 9 ? 1 : s.fe) * Math.sin(TAU * s.fp)); }
         else { const n = p.aantal; for (let i = 0; i < n; i++) { const plek = n > 1 ? (2 * i / (n - 1) - 1) / 2 : 0, dt = Math.min(0.45, f * (p.ontstem ? 2 ** (plek * p.ontstem / 1200) : 1) * kort); let ph = s.ph[i] + dt; if (ph >= 1) ph -= 1; s.ph[i] = ph; x += p.golf === 'zaag' ? zaag(ph, dt) : p.golf === 'blok' ? blok(ph, dt, br) : p.golf === 'sinus' ? Math.sin(TAU * ph) : p.golf === 'ruw' ? 2 * ph - 1 : lees(p.golf === 'driehoek' ? DRIEHOEK : this.tabel, ph, dt); } x /= Math.sqrt(n); }
         if (p.sub) { const dt = f * 0.5 * kort; s.sub = (s.sub + dt) % 1; x += p.sub * blok(s.sub, dt, 0.5); } if (p.ruis) x += p.ruis * this.toeval();
-        if (p.cutoff < 17500 || p.res > 0.02 || p.env) { if (s.t % 8 === 1) { const c = Math.min(17000, Math.max(25, p.cutoff * 2 ** (p.env * s.e + (p.doel === 'filter' ? l * 3 : 0)))); s.F = p.filter === 'diode' ? s.di : s.fl; s.F.stel(c, sr); } x = s.F.stap(x * 0.5, p.res * (p.filter === 'diode' ? 16 : 4.05)) * 2; }
+        if (p.cutoff < 17500 || p.res > 0.02 || p.env) { if (s.t % 8 === 1 || !s.F) { const c = Math.min(17000, Math.max(25, p.cutoff * 2 ** (p.env * s.e + (p.doel === 'filter' ? l * 3 : 0)))); s.F = p.filter === 'diode' ? s.di : s.fl; s.F.stel(c, sr); } x = s.F.stap(x * 0.5, p.res * (p.filter === 'diode' ? 16 : 4.05)) * 2; }
         uit += x * s.e * s.kracht * (p.doel === 'volume' ? 1 - p.diepte * 0.5 + l * 0.5 : 1);
       }
       return uit * 0.3 * p.sterk;
