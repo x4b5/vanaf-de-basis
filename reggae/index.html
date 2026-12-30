@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="reggae">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reggae en dub vanaf de basis</title>
+<meta name="description" content="De hele geschiedenis van reggae en dub in ruim honderd momenten, van de trommels van de Maroons tot 2026. Bouw zelf een riddim, zet een sound system neer, laat een bandecho rondzingen en raad de stijl. Alle klank wordt in je browser berekend. Zonder voorkennis te volgen, de techniek klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=12">
+<link rel="stylesheet" href="reggae.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Reggae begint waar niets klinkt</h1>
+    <p class="lede">Bijna alle popmuziek slaat het hardst op de eerste tel. Reggae laat juist daar een gat vallen. De gitaar speelt tussen de tellen, de bastrom komt te laat, en de bas vertelt het verhaal. Dat bedacht niemand in één keer. Het kostte een klein eiland vijftig jaar, een paar honderd luidsprekers en een technicus die vergat de zang aan te zetten.</p>
+    <div class="vast kopvak">
+      <canvas id="p-kop" role="img" aria-label="Een stapel beschilderde luidsprekers. Bovenin de hihat, daaronder gitaar en orgel, dan trommels, en onderin twee grote baskasten."></canvas>
+      <div>
+        <div class="koprij" id="kop-stappen" role="group" aria-label="Van popmaat naar reggae in vier stappen"></div>
+        <p id="kop-tekst" aria-live="polite"></p>
+        <canvas id="p-kopbaan" role="img" aria-label="Twee maten van links naar rechts, met per instrument een rij blokjes. De eerste tel is geel."></canvas>
+        <div class="legenda" data-legenda></div>
+        <div class="rij"><button type="button" class="hoor" id="kop-hoor">Luister</button></div>
+        <p class="bij">De gele strook is tel 1. Zet het volume eerst laag, en gebruik een koptelefoon: een telefoon laat de bas grotendeels weg. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat.</p>
+      </div>
+    </div>
+    <div class="leeswijzer"><p>Je leest de hele geschiedenis op volgorde. Komt er een nieuwe vondst langs, dan probeer je die daar zelf uit.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="tellen">
+  <h2>Tel mee: één en twee en drie en vier en</h2>
+  <p>Zeg het hardop op het tempo van een rustige wandeling. Klap nu alleen op “en”. Dat is de gitaar. Stamp met je voet op twee en op vier. Dat is de drum. En op één doe je niets. Lastig? Dat komt doordat je hele leven muziek je heeft geleerd dat één de belangrijkste is.</p>
+  <p>Het woord dat je op deze pagina het vaakst tegenkomt, is <b>riddim</b>: de bas en de drum van een nummer, los van het liedje. In reggae is dat het eigenlijke werkstuk. De zang wisselt, de riddim blijft.</p>
+  <details class="diep"><summary>Valt de one drop op twee en vier, of op drie?</summary><div class="diep-in">
+    <p>Allebei, afhankelijk van hoe snel je telt. In veel leerboeken staat dat bastrom en rand samen op <b>drie</b> vallen en de gitaar op twee en vier. Zij tellen twee keer zo snel als wij hier. Een nummer dat bij ons 72 tellen per minuut heeft, heeft er bij hen 144. Je hoort precies hetzelfde.</p>
+    <div class="formule"><math display="block"><mrow><mtext>slag van de gitaar om de</mtext><mspace width=".3em"/><mfrac><mn>60</mn><mn>72</mn></mfrac><mo>≈</mo><mn>0,83</mn><mtext>&nbsp;s</mtext></mrow></math><p>Zestig seconden gedeeld door 72 tellen. De drum valt om de 1,67 seconde, precies daartussenin.</p></div>
+    <p>Deze pagina telt langzaam. Dan kun je ska, reggae en dancehall naast elkaar leggen: de gitaar valt in alle drie op “en”, en alleen het tempo en de benen veranderen.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom een gat je laat bewegen</summary><div class="diep-in">
+    <p>Je hersenen voorspellen de volgende tel. Valt een klap net ergens anders, dan ontstaat er spanning. Dat heet syncopering. Maria Witek en collega’s lieten mensen in 2014 online naar vijftig drumritmes luisteren en vroegen hoe graag ze wilden bewegen. Het verband had de vorm van een omgekeerde U: bij heel voorspelbare ritmes weinig zin, bij een gemiddelde hoeveelheid verrassing het meest, en bij heel ingewikkelde ritmes weer weinig.</p>
+    <p>Reggae zit in dat midden. De gitaar is zo regelmatig als een klok, dus je raakt de tel niet kwijt. En juist daarom valt op dat er op één iets ontbreekt. Het onderzoek ging over funk, niet over reggae, dus dit laatste is een redenering en geen meting.</p>
+  </div></details>
+</section>
+
+<section id="reis-door-de-tijd">
+  <h2>Eén liedje, elf keer opnieuw</h2>
+  <p>Hier staat een klein liedje met steeds dezelfde akkoorden. Schuif het door de jaren. Let eerst alleen op de rode blokjes: de bas gaat van lopen naar praten. Let daarna op het blauw: de trommels.</p>
+  <figure class="proef vast">
+    <canvas id="p-reis" role="img" aria-label="Een lijn door de tijd met het tempo van elf stijlen. Ska is het snelst, rond 1973 is de muziek het langzaamst."></canvas>
+    <label for="reis">Jaar en stijl <output id="o-reis" for="reis"></output></label><input type="range" id="reis" min="0" max="10" step="1" value="5">
+    <canvas id="p-reisbaan" role="img" aria-label="Twee maten van het liedje in de gekozen stijl, met per instrument een rij."></canvas>
+    <div class="legenda" data-legenda></div>
+    <div class="rij"><button type="button" class="hoor" id="reis-hoor">Luister</button></div>
+    <p id="reis-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De lijn laat het tempo van deze voorbeelden zien. Echte platen liggen er vaak een eind omheen, maar de vorm klopt: razendsnel rond 1964, een duik in 1966, het diepste punt in de jaren zeventig, en daarna weer omhoog.</p>
+  <h3>De hele geschiedenis</h3>
+  <p>Hieronder staan ruim honderd momenten in twaalf tijdvakken. Bij bijna elk moment hoort een begeleiding in de stijl van toen.</p>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+  <div class="rij vast"><button type="button" class="hoor" id="hoor-alles">Hoor de hele geschiedenis</button></div>
+  <p id="alles-tekst" aria-live="polite">Elk moment klinkt twee maten lang. Alles samen duurt ongeveer tien minuten.</p>
+  <div class="rij" role="group" aria-label="Meteen naar een proef"><span class="kopje">Meteen zelf doen:</span><a href="#hartslag">trommelen</a><a href="#kasten">sound system</a><a href="#lenen">één riddim, veel platen</a><a href="#bouwen">riddim bouwen</a><a href="#machines">echo, veer en phaser</a><a href="#keyboard">keyboard</a><a href="#raden">stijlen raden</a></div>
+</section>
+
+<section id="vak-wortels"></section>
+<section id="hartslag" class="vervolg">
+  <h2>Zelf doen: speel de derde trommel</h2>
+  <p>Bij <i>nyabinghi</i>, de ceremonie van de Rastafari, zijn er drie trommels. De <b>bas</b> slaat hard op de ene tel en zacht op de volgende, als een hart. De <b>funde</b> houdt daartussen de regelmaat vast. De <b>repeater</b> is hoog en vrij: die praat. Twee ervan spelen al. De derde ben jij.</p>
+  <figure class="proef vast"><div class="tromvak">
+    <canvas id="p-trom" role="img" aria-label="Een ronde klok van twee maten. Binnenin de basslagen, daaromheen de funde, en aan de rand jouw slagen."></canvas>
+    <div>
+      <div class="rij"><button type="button" class="hoor" id="trom-hoor">Start de trommels</button></div>
+      <div class="slaan"><button type="button" data-trom="p">Hoog</button><button type="button" data-trom="q">Laag</button></div>
+      <p id="trom-tekst" class="uitkomst" aria-live="polite">Start eerst de trommels. Tik dan op hoog en laag. Je slagen komen elke ronde terug.</p>
+      <div class="rij"><button type="button" id="trom-voor">Doe het voor</button><button type="button" id="trom-wis">Begin opnieuw</button></div>
+    </div>
+  </div></figure>
+  <p>Kijk waar de blauwe funde staat: steeds precies tussen de rode slagen. Op die plek speelt later de gitaar van ska en reggae. Of het een van het ander komt, is niet te bewijzen, want er waren meer bronnen. Maar wie met deze trommels opgroeide, vond die gitaar vast heel gewoon.</p>
+  <details class="diep"><summary>Waar komt de slag op “en” echt vandaan?</summary><div class="diep-in">
+    <p>Er zijn minstens vier verklaringen, en waarschijnlijk hebben ze allemaal een beetje gelijk.</p>
+    <ol><li><b>Mento.</b> De gitaar en de banjo sloegen al na de tel.</li><li><b>Rhythm-and-blues.</b> Pianisten in New Orleans en zangers als Rosco Gordon legden de nadruk al achter de tel. Hun platen waren in Kingston geliefd.</li><li><b>Trommels.</b> Count Ossie bouwde nyabinghi op uit ouder trommelen, zoals kumina en <i>burru</i>.</li><li><b>Eén persoon.</b> Prince Buster, gitarist Ernest Ranglin en bassist Cluett Johnson zijn alle drie als uitvinder genoemd, soms door zichzelf.</li></ol>
+    <p>Historici wantrouwen het laatste soort verhaal. Muzikanten speelden elke dag samen, voor verschillende bazen, en niemand hield een logboek bij. Wie er later geïnterviewd werd, bepaalt voor een deel wie de eer krijgt.</p>
+  </div></details>
+</section>
+
+<section id="vak-systeem"></section>
+<section id="kasten" class="vervolg">
+  <h2>Zelf doen: zet een sound system neer</h2>
+  <p>Waarom hoor je van een feest drie straten verderop alleen nog de bas? Zet kasten neer, loop weg, en ga eens een huis binnen. De balken laten zien hoeveel er van elke toonhoogte overblijft. Grijs is te zacht om te horen.</p>
+  <figure class="proef vast">
+    <canvas id="p-sys" role="img" aria-label="Links een stapel luidsprekers, rechts een luisteraar op afstand. Onderaan acht balken, van lage naar hoge tonen."></canvas>
+    <div class="twee"><div><label for="sys-kast">Baskasten <output id="o-sys-kast" for="sys-kast"></output></label><input type="range" id="sys-kast" min="0" max="4" step="1" value="2"></div><div><label for="sys-ver">Afstand <output id="o-sys-ver" for="sys-ver"></output></label><input type="range" id="sys-ver" min="0" max="100" step="1" value="26"></div></div>
+    <label class="vink"><input type="checkbox" id="sys-binnen"> Luister binnen, achter een houten wand</label>
+    <div class="rij"><button type="button" class="hoor" id="sys-hoor">Luister mee</button></div>
+    <p id="sys-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="met-foto"><div class="tekst"><p>Twee dingen halen de hoge tonen weg. Lucht dempt ze, een klein beetje per meter. En een wand houdt ze tegen, terwijl lage tonen de hele wand gewoon laten meetrillen. De bas is dus de reclame: iedereen in de wijk weet waar het feest is.</p><p>Voor een sound system was de bas ook een wapen. Bij een <i>sound clash</i> staan twee systemen tegenover elkaar. Om de beurt draaien ze, met platen die speciaal zijn ingezongen om de ander te beledigen. Zo’n enig exemplaar heet een <i>dubplate</i>. Het publiek beslist door te juichen. Wil het een plaat nog eens horen, dan roept het om een <i>pull up</i>: de naald gaat terug naar het begin.</p><p>De cijfers in de proef zijn van een groot systeem, vlak bij de kasten ruim boven wat gezond is. Oordoppen zijn daar geen aanstellerij.</p></div><figure class="foto" data-foto="kasten"></figure></div>
+  <details class="diep"><summary>Het rekenmodel achter de balken</summary><div class="diep-in">
+    <p>Per octaafband tellen we op en trekken we af:</p>
+    <div class="formule"><math display="block"><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><mn>20</mn><msub><mi>log</mi><mn>10</mn></msub><mi>n</mi><mo>−</mo><mn>20</mn><msub><mi>log</mi><mn>10</mn></msub><mi>r</mi><mo>−</mo><mi>α</mi><mi>r</mi><mo>−</mo><mi>R</mi></mrow></math><p>L₁ is de sterkte van één kast op een meter, n het aantal baskasten, r de afstand in meters, α de demping van de lucht en R die van de wand.</p></div>
+    <p><b>Meer kasten.</b> Staan baskasten dicht tegen elkaar, dan bewegen ze samen als één grote. Elke verdubbeling geeft dan 6 decibel, en niet 3. Dat werkt zolang de stapel klein is tegenover de golflengte. Bij 50 trillingen per seconde is die 343 : 50, dus bijna zeven meter. Voor heel grote stapels is het model daarom iets te optimistisch.</p>
+    <p><b>Lucht.</b> Bij 30 graden en 70 procent vochtigheid verdwijnt er per kilometer 0,1 decibel van een toon van 63 hertz, en ongeveer 59 decibel van een toon van 8.000 hertz. Dat zijn de waarden uit de norm ISO 9613.</p>
+    <p><b>Wand.</b> Een lichte houten wand volgt ongeveer de massawet: <math><mi>R</mi><mo>≈</mo><mn>20</mn><msub><mi>log</mi><mn>10</mn></msub><mo stretchy="false">(</mo><mi>f</mi><mi>m</mi><mo stretchy="false">)</mo><mo>−</mo><mn>47</mn></math>, met m = 20 kilo per vierkante meter. Een octaaf hoger betekent 6 decibel minder. Kieren en open ramen zijn niet meegerekend, net zomin als huizen onderweg en de wind.</p>
+    <p><b>Je oren.</b> De veilige tijd volgt het advies van het Amerikaanse instituut NIOSH: acht uur bij 85 dB(A), en elke 3 decibel erbij halveert dat. Bij 100 dB(A) is dat een kwartier. De A-weging telt lage tonen minder mee. Dat past bij gehoorschade, maar niet bij wat je in je borst voelt.</p>
+  </div></details>
+</section>
+
+<section id="vak-ska"></section>
+<section id="vak-rocksteady"></section>
+<section id="lenen" class="vervolg">
+  <h2>Zelf doen: één riddim, zes platen</h2>
+  <p>In de popmuziek hoort een begeleiding bij een liedje. In Jamaica is het andersom: het liedje is de gast. Hier ligt één riddim, met zes stemmen die er los van elkaar voor zijn gemaakt. Zet ze aan en uit terwijl hij speelt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="ver-knoppen" role="group" aria-label="Kies wat er klinkt"></div>
+    <canvas id="p-ver" role="img" aria-label="Zes banen met de noten van de stemmen, en daaronder de riddim die ze delen."></canvas>
+    <div class="rij"><button type="button" class="hoor" id="ver-hoor">Start de riddim</button></div>
+    <p id="ver-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Dit is ook gewoon slim zakendoen. De band is één keer betaald. Daarna kan elke zanger die binnenloopt er een plaat op maken. Op een feest draait de selector ze achter elkaar, zodat de dansers nooit van ritme hoeven te wisselen. Dat heet <i>juggling</i>.</p>
+  <details class="diep"><summary>Van wie is een riddim?</summary><div class="diep-in">
+    <p>De muzikanten die in de jaren zestig de beroemdste baslijnen bedachten, kregen meestal een vast bedrag per sessie. Als componist stond vaak de producer genoemd. Bij <i>Real Rock</i> is dat Clement Dodd, terwijl er zes muzikanten speelden. Tot 1993 gold op Jamaica een oude Britse wet uit de koloniale tijd, die in de praktijk weinig bescherming gaf.</p>
+    <p>Dat had twee gevolgen, en ze trekken aan elkaar. Zonder strenge regels kon iedereen vrij op elkaars werk bouwen, en zo ontstond in korte tijd ongelooflijk veel muziek. Maar de bedenkers stierven vaak arm. Hoe verder een ritme reist, hoe groter dat gat wordt. In de zaak over <i>Fish Market</i>, helemaal aan het eind van deze geschiedenis, probeert iemand het alsnog te dichten.</p>
+    <p>De musicoloog Peter Manuel en de socioloog Wayne Marshall noemen dit de <i>riddim method</i>. Zij beschrijven het als een eigen manier van componeren, en niet als een gebrek aan originaliteit.</p>
+  </div></details>
+</section>
+
+<section id="vak-vroeg"></section>
+<section id="vak-roots"></section>
+<section id="bouwen" class="vervolg">
+  <h2>Zelf doen: bouw een riddim</h2>
+  <p>Kies eerst de benen: waar valt de bastrom? Teken dan een baslijn. De tweede maat speelt vanzelf hetzelfde, een toon lager. Dat is de goedkoopste truc uit de reggae, en hij werkt altijd.</p>
+  <figure class="proef vast">
+    <div class="rij" role="group" aria-label="Kies de drums"><span class="kopje">Benen:</span><button type="button" data-benen="onedrop">One drop</button><button type="button" data-benen="rockers">Rockers</button><button type="button" data-benen="steppers">Steppers</button></div>
+    <div id="bouw-raster"></div>
+    <div class="rij" role="group" aria-label="Voorbeelden van baslijnen"><span class="kopje">Baslijn:</span><button type="button" data-bas="praat">Praat</button><button type="button" data-bas="zwaar">Zwaar</button><button type="button" data-bas="vol">Te vol</button><button type="button" data-bas="leeg">Leeg</button></div>
+    <div class="twee"><div><label for="bouw-tempo">Tempo <output id="o-bouw-tempo" for="bouw-tempo"></output></label><input type="range" id="bouw-tempo" min="58" max="130" step="1" value="74"></div><div class="rij" role="group" aria-label="Wat speelt er mee"><button type="button" data-met="skank">Gitaar</button><button type="button" data-met="orgel">Orgel</button></div></div>
+    <div class="rij"><button type="button" class="hoor" id="bouw-hoor">Speel jouw riddim</button></div>
+    <p id="bouw-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Begin eens met “Te vol” en haal noot voor noot weg. Er komt een moment waarop de lijn ineens gaat spreken. De stilte erna is dan een deel van de zin geworden. Aston Barrett, de bassist van The Wailers, zei het ongeveer zo: de drum is de hartslag en de bas de ruggengraat.</p>
+  <details class="diep"><summary>Waarom de bas in reggae zo rond klinkt</summary><div class="diep-in">
+    <p>Een snaar trilt niet alleen in zijn geheel, maar ook in helften, derden en kwarten. Die boventonen maken een klank helder. Reggaebassisten halen ze weg. Ze slaan aan met het vlees van de duim, vlak bij de hals, dempen met hun handpalm en draaien de hoge tonen op de versterker dicht. Over blijft bijna alleen de grondtoon.</p>
+    <p>De laagste noot in jouw riddim is een G van <math><mn>440</mn><mo>·</mo><msup><mn>2</mn><mrow><mo stretchy="false">(</mo><mn>31</mn><mo>−</mo><mn>69</mn><mo stretchy="false">)</mo><mo>/</mo><mn>12</mn></mrow></msup><mo>≈</mo><mn>49</mn></math> trillingen per seconde. Een telefoon geeft onder ongeveer 300 nauwelijks iets weer. Toch hoor je daar vaak nog een baslijn: je hersenen vullen de grondtoon zelf in uit de boventonen die er wél zijn. Hoe ronder de bas, hoe minder daarvan over is. Reggae heeft dus echt een grote luidspreker nodig.</p>
+  </div></details>
+</section>
+
+<section id="vak-dub"></section>
+<section id="machines" class="vervolg">
+  <h2>Zelf doen: drie machines uit de dubstudio</h2>
+  <p>Een heel nummer mixen met schuiven en echo doe je bij de <a href="../elektronische-muziek/#mengtafel">geschiedenis van elektronische muziek</a>. Hier maken we de apparaten zelf open. Alle drie doen ze iets eenvoudigs, en alle drie kun je ze laten ontsporen.</p>
+  <figure class="proef vast">
+    <p class="kopje">1. De bandecho</p>
+    <p>Een lus band loopt rond. Eén kop zet geluid erop, een stukje verderop leest een andere kop het weer af. Dat is alles. De afstand en de snelheid bepalen hoe lang je wacht.</p>
+    <canvas id="p-echo" role="img" aria-label="Een lopende lus band met één opneemkop en drie weergavekoppen. Gele stippen zijn klanken die meereizen."></canvas>
+    <div class="rij" role="group" aria-label="Gooi een klank in de echo"><button type="button" class="hoor" id="echo-hoor">Zet de band aan</button><button type="button" data-gooi="rand">Tik op de rand</button><button type="button" data-gooi="slag">Gitaar</button><button type="button" data-gooi="noot">Melodica</button><button type="button" data-gooi="sirene">Sirene</button></div>
+    <div class="rij" role="group" aria-label="Weergavekoppen"><span class="kopje">Koppen:</span><button type="button" data-kop="0" aria-pressed="true">Kop 1</button><button type="button" data-kop="1" aria-pressed="false">Kop 2</button><button type="button" data-kop="2" aria-pressed="false">Kop 3</button><label class="vink"><input type="checkbox" id="echo-drum"> Drum en bas eronder</label></div>
+    <div class="twee"><div><label for="echo-v">Snelheid van de band <output id="o-echo-v" for="echo-v"></output></label><input type="range" id="echo-v" min="6" max="40" step="1" value="20"></div><div><label for="echo-t">Wat er opnieuw in gaat <output id="o-echo-t" for="echo-t"></output></label><input type="range" id="echo-t" min="0" max="110" step="1" value="60"></div></div>
+    <p id="echo-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Gooi een sirene in de echo en draai dan pas aan de snelheid. De toon buigt mee, want wat al op de band staat, wordt nu langzamer of sneller afgelezen. Zet daarna de tweede schuif voorbij 100 procent. De machine eet zichzelf op. Hier zit een begrenzer in, in 1974 zat die in het verzadigen van de band.</p>
+  <figure class="proef vast">
+    <p class="kopje">2. De galmveer</p>
+    <p>Een echte galmkamer is duur. In goedkope versterkers zit daarom een metalen veer. Aan de ene kant duwt een spoeltje het geluid erin, aan de andere kant komt het eruit, en een deel kaatst terug. Geef je het kastje een schop, dan klinkt het als onweer.</p>
+    <canvas id="p-veer" role="img" aria-label="Boven een metalen veer. Daaronder een grafiek: na de tik komen eerst de lage tonen aan en daarna de hoge, telkens opnieuw."></canvas>
+    <label for="veer-l">Lengte van de veer <output id="o-veer" for="veer-l"></output></label><input type="range" id="veer-l" min="25" max="70" step="1" value="37">
+    <div class="rij"><button type="button" class="hoor" data-veer="schop">Geef een schop</button><button type="button" data-veer="r">Tik op de rand</button><button type="button" data-veer="t">Hoge trommel</button></div>
+    <p id="veer-tekst" class="uitkomst" aria-live="polite">Elke rode boog is één keer heen en weer door de veer.</p>
+  </figure>
+  <figure class="proef vast">
+    <p class="kopje">3. De phaser</p>
+    <p>Lee Perry haalde er hele nummers doorheen. Het apparaat maakt een kopie van het geluid, verschuift die een beetje en telt hem op bij het origineel. Waar de twee elkaar tegenwerken, valt een gat. Die gaten schuiven langzaam heen en weer.</p>
+    <canvas id="p-phas" role="img" aria-label="Hoeveel er van elke toonhoogte overblijft. Twee gaten schuiven heen en weer."></canvas>
+    <label for="phas-snel">Hoe snel hij draait <output id="o-phas" for="phas-snel"></output></label><input type="range" id="phas-snel" min="8" max="300" step="1" value="35">
+    <div class="rij"><button type="button" class="hoor" id="phas-hoor">Luister</button><button type="button" id="phas-uit" aria-pressed="false">Phaser uit</button></div>
+  </figure>
+  <details class="diep"><summary>De bandecho in formules</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>T</mi><mo>=</mo><mfrac><mi>d</mi><mi>v</mi></mfrac><mo>,</mo><mspace width="1.2em"/><mi>n</mi><mo>=</mo><mfrac><mn>60</mn><mrow><mo>−</mo><mn>20</mn><msub><mi>log</mi><mn>10</mn></msub><mi>g</mi></mrow></mfrac></mrow></math><p>T is de wachttijd, d de afstand tussen de koppen, v de snelheid van de band. Een deel g gaat opnieuw de band op. Na n herhalingen is het geluid 60 decibel zachter en dus zo goed als weg. Bij g = 0,6 zijn dat er veertien.</p></div>
+    <p>De koppen staan in deze proef op 4, 8 en 12 centimeter. Dat zijn ronde getallen, niet de maten van een echte RE-201. Dubmakers zetten de wachttijd graag op drie zestienden van de maat. Bij 72 tellen per minuut is dat <math><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>·</mo><mfrac><mn>60</mn><mn>72</mn></mfrac><mo>=</mo><mn>0,625</mn></math> seconde. De echo valt dan steeds tussen de tellen en maakt een nieuw ritme.</p>
+    <p>Bij elke ronde gaat er hoog en laag verloren. Daarom klinkt een bandecho steeds verder weg. Een digitale echo doet dat niet uit zichzelf, dus bouwen fabrikanten het er weer in. In deze proef zit het ook: elke ronde gaat door een filter en een zachte vervorming.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom een veer “pjiew” zegt</summary><div class="diep-in">
+    <p>In lucht reist elke toon even snel. In een gewikkelde veer niet. Voor tonen onder een overgangsfrequentie <math><msub><mi>f</mi><mi>c</mi></msub></math>, bij veel galmveren ergens rond 4.000 hertz, neemt de reistijd toe met de toonhoogte. De grafiek gebruikt deze eenvoudige benadering:</p>
+    <div class="formule"><math display="block"><mrow><mi>t</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>T</mi><mn>0</mn></msub></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mi>f</mi><mo>/</mo><msub><mi>f</mi><mi>c</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math><p>T₀ is de tijd voor één keer heen en terug bij lage tonen, k telt de rondes. Vlak onder de grens loopt de reistijd op naar oneindig: die tonen smeren het verst uit.</p></div>
+    <p>Een tik bevat alle tonen tegelijk. Na de veer komen ze één voor één aan, van laag naar hoog. Dat hoor je als een korte, omhoog buigende toon. Een echte veer heeft ook een tweede, snellere golfsoort, en in de meeste kastjes zitten twee of drie veren van verschillende lengte. Dat zit niet in dit model. Stefan Bilbao en Julian Parker hebben het wel helemaal doorgerekend.</p>
+  </div></details>
+</section>
+
+<section id="vak-engeland"></section>
+<section id="vak-dancehall"></section>
+<section id="keyboard" class="vervolg">
+  <h2>Zelf doen: draai een ritme langzamer</h2>
+  <p>Zo klein was de stap van 1985. Hier speelt een goedkoop keyboard een rockritme. Trek het tempo omlaag en luister wanneer het reggae wordt.</p>
+  <figure class="proef vast">
+    <canvas id="p-dig" role="img" aria-label="Twee maten van een digitaal ritme, met bas, drums en korte akkoorden."></canvas>
+    <label for="dig-tempo">Tempo <output id="o-dig" for="dig-tempo"></output></label><input type="range" id="dig-tempo" min="60" max="176" step="1" value="152">
+    <div class="toetsen" role="group" aria-label="Kies de toon waarop het ritme speelt"><button type="button" data-toets="C">C</button><button type="button" data-toets="D">D</button><button type="button" data-toets="E">E</button><button type="button" data-toets="F">F</button><button type="button" data-toets="G">G</button><button type="button" data-toets="A">A</button><button type="button" data-toets="B">B</button></div>
+    <label class="vink"><input type="checkbox" id="dig-prater"> Zet er een deejay op</label>
+    <div class="rij"><button type="button" class="hoor" id="dig-hoor">Druk op het ritme</button></div>
+    <p id="dig-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Er verandert geen noot. Toch wordt het een ander soort muziek, want bij een lager tempo krijgt elke bastoon de tijd om na te dreunen. Voor studiomuzikanten was dit slecht nieuws. Een middag met één toetsenist kostte bijna niets. Voor jongeren zonder geld voor een band was het juist een open deur.</p>
+</section>
+
+<section id="vak-ragga"></section>
+<section id="vak-wereld"></section>
+<section id="vak-nu"></section>
+
+<section id="raden">
+  <h2>Zelf doen: kun jij het horen?</h2>
+  <p>Een <i>selector</i> herkent een riddim binnen twee seconden. Je krijgt acht nieuwe, elke keer andere. Kies in welke stijl ze staan.</p>
+  <figure class="proef vast">
+    <p id="sel-nr"></p>
+    <div class="rij"><button type="button" class="hoor" id="sel-hoor">Luister</button></div>
+    <div id="sel-opties" role="group" aria-label="Kies de stijl"></div>
+    <p id="sel-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="rij"><button type="button" id="sel-door" hidden>Volgende</button></div>
+  </figure>
+</section>
+
+<section id="woorden">
+  <h2>De woorden op een rij</h2>
+  <dl class="taal">
+    <div><dt>Riddim</dt><dd>Bas en drum van een nummer, waar telkens nieuwe stemmen op komen.</dd></div>
+    <div><dt>Version</dt><dd>De B-kant zonder zang, om zelf overheen te praten.</dd></div>
+    <div><dt>Dub</dt><dd>Een version waarin de technicus instrumenten weghaalt en in echo laat vallen.</dd></div>
+    <div><dt>Dubplate</dt><dd>Een plaat waarvan maar één exemplaar bestaat, gemaakt voor één sound system.</dd></div>
+    <div><dt>Deejay</dt><dd>De prater aan de microfoon. Wie de platen draait, heet hier de selector.</dd></div>
+    <div><dt>Skank</dt><dd>De korte gitaarslag op “en”. Ook de naam van de dans die erbij hoort.</dd></div>
+    <div><dt>Babylon</dt><dd>Bij Rastafari: elke macht die mensen onderdrukt, zoals politie, staat en koloniaal bestuur.</dd></div>
+    <div><dt>Slackness</dt><dd>Schuine teksten. Het tegendeel heet <i>conscious</i> of <i>culture</i>.</dd></div>
+  </dl>
+  <details class="diep"><summary>Verder lezen en luisteren</summary><div class="diep-in"><ol class="literatuur">
+    <li>Lloyd Bradley, <i>Bass Culture: When Reggae Was King</i> (2000). De hele geschiedenis, verteld door de mensen die erbij waren. Begin hier.</li>
+    <li>Michael Veal, <i>Dub: Soundscapes and Shattered Songs in Jamaican Reggae</i> (2007). Een muziekwetenschapper over de studio als instrument.</li>
+    <li>David Katz, <i>Solid Foundation: An Oral History of Reggae</i> (2003). Honderden interviews. Je ziet hoe vaak herinneringen elkaar tegenspreken.</li>
+    <li>Norman Stolzoff, <i>Wake the Town and Tell the People</i> (2000). Een antropoloog tussen de sound systems.</li>
+    <li>Carolyn Cooper, <i>Sound Clash: Jamaican Dancehall Culture at Large</i> (2004). Verdedigt dancehall tegen wie het alleen maar grof vindt.</li>
+    <li>Peter Manuel en Wayne Marshall, <i>The Riddim Method: Aesthetics, Practice, and Ownership in Jamaican Dancehall</i> (Popular Music, 2006). Over lenen als manier van componeren.</li>
+    <li>Maria Witek en collega’s, <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3989225/">Syncopation, Body-Movement and Pleasure in Groove Music</a> (PLoS ONE, 2014).</li>
+    <li>Stefan Bilbao en Julian Parker, <a href="https://dafx.de/paper-archive/details/MBjqiMDVjnAseoN9C-fzBw">Spring Reverberation: A Physical Perspective</a> (DAFx, 2009). De wiskunde van de galmveer.</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. De geschiedenis steunt vooral op de Engelse Wikipedia, per onderwerp nagelezen: <a href="https://en.wikipedia.org/wiki/Reggae">reggae</a>, <a href="https://en.wikipedia.org/wiki/Mento">mento</a>, <a href="https://en.wikipedia.org/wiki/Ska">ska</a>, <a href="https://en.wikipedia.org/wiki/Rocksteady">rocksteady</a>, <a href="https://en.wikipedia.org/wiki/Dub_music">dub</a>, <a href="https://en.wikipedia.org/wiki/Dancehall">dancehall</a>, <a href="https://en.wikipedia.org/wiki/Lovers_rock">lovers rock</a>, <a href="https://en.wikipedia.org/wiki/One_drop_rhythm">one drop</a>, <a href="https://en.wikipedia.org/wiki/Nyabinghi_rhythm">nyabinghi</a>, <a href="https://en.wikipedia.org/wiki/Sound_system_(Jamaican)">sound systems</a>, <a href="https://en.wikipedia.org/wiki/Rastafari">Rastafari</a>, <a href="https://en.wikipedia.org/wiki/King_Tubby">King Tubby</a>, <a href="https://en.wikipedia.org/wiki/Lee_%22Scratch%22_Perry">Lee Perry</a>, <a href="https://en.wikipedia.org/wiki/Bob_Marley">Bob Marley</a>, <a href="https://en.wikipedia.org/wiki/Skatalites">The Skatalites</a>, <a href="https://en.wikipedia.org/wiki/Count_Ossie">Count Ossie</a>, <a href="https://en.wikipedia.org/wiki/Real_Rock">Real Rock</a>, <a href="https://en.wikipedia.org/wiki/One_Love_Peace_Concert">One Love Peace Concert</a>, <a href="https://en.wikipedia.org/wiki/Vybz_Kartel">Vybz Kartel</a>, <a href="https://en.wikipedia.org/wiki/Jimmy_Cliff">Jimmy Cliff</a>, <a href="https://en.wikipedia.org/wiki/Koffee_(singer)">Koffee</a> en <a href="https://en.wikipedia.org/wiki/Roland_Space_Echo">Space Echo</a>.</p>
+  <p>Verder: het begin van dub bij <a href="https://daily.redbullmusicacademy.com/2018/08/the-roots-of-dub">Red Bull Music Academy</a>, Hiroko Okuda bij <a href="https://www.nippon.com/en/japan-topics/g02027/okuda-hiroko-the-casio-employee-behind-the-sleng-teng-riddim-that-revolutionized-reggae.html">Nippon.com</a>, het erfgoed bij <a href="https://ich.unesco.org/en/RL/reggae-music-of-jamaica-01398">Unesco</a>, São Luís bij <a href="https://globalvoices.org/2025/05/12/in-sao-luis-the-city-known-as-the-brazilian-jamaica-reggae-is-a-local-identity/">Global Voices</a>, Doe Maar bij <a href="https://nporadio2.nl/artist/431/doe-maar">NPO Radio 2</a>, het radioverbod van 2022 bij <a href="https://www.euronews.com/2022/10/13/jamaica-bans-broadcasts-deemed-to-glorify-drugs-and-crime">Euronews</a>, de rechtszaak bij <a href="https://www.dancehallmag.com/2026/12/06/news/judge-denies-bid-to-revive-steely-clevies-dembow-copyright-claims-against-bad-bunny-drake-and-more.html">DancehallMag</a>, het strafrecht bij <a href="https://jamaica-gleaner.com/article/news/20261211/un-tells-jamaica-repeal-buggery-laws-remove-charter-shield">The Gleaner</a> en Sly Dunbar bij <a href="https://www.euronews.com/2026/01/27/sly-dunbar-pioneering-reggae-music-producer-and-drummer-dies-aged-73">Euronews</a>.</p>
+  <p>Zwakkere bronnen: wie iets als eerste deed, berust in deze geschiedenis vaak op herinneringen. Dat geldt voor het ontstaan van ska, de eerste reggaeplaat, de eerste dubelpee en de plaat zonder zang van Ruddy Redwood. Een deel van de anekdotes komt uit algemene kennis en is niet per stuk opgezocht.</p>
+  <p>Er staan geen bestaande opnames en geen bestaande songteksten op deze pagina. Alle begeleidingen zijn hiervoor bedacht, in de stijl van hun tijd, en worden in je browser berekend. De pagina hoort bij geen artiest, label of fabrikant.</p>
+</footer>
+
+<div class="balk" id="balk" role="status" hidden><p id="balk-tekst"></p><button type="button" id="balk-stop">Stop</button></div>
+<script src="klank.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijdperken.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="trommels.js?v=1"></script>
+<script src="systeem.js?v=1"></script>
+<script src="versie.js?v=1"></script>
+<script src="bouw.js?v=1"></script>
+<script src="echo.js?v=1"></script>
+<script src="digitaal.js?v=1"></script>
+<script src="selector.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
