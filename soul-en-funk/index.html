@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="soul-en-funk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soul en funk vanaf de basis</title>
+<meta name="description" content="De hele geschiedenis van soul en funk in ruim honderd momenten, van de ring shout tot 2026. Zet zelf spelers aan en uit, hoor één liedje in zes steden, zoek tel één en weef je eigen groove. Al het geluid wordt in je browser berekend.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="soul.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Soul en funk: van lied naar groove</h1>
+    <p class="lede">Soul begon toen iemand een kerklied pakte en er een liefdesliedje van maakte. Tien jaar later haalde James Brown uit dat liedje bijna alles weg: de akkoorden, het refrein, het verhaal. Wat overbleef was een ritme waarin iedereen een stukje speelt. Dat heet funk. Schuif hieronder van het een naar het ander.</p>
+    <div class="vast kopvak">
+      <div class="kopstand"><p class="jaar" id="kop-jaar"></p><div><h2 id="kop-naam"></h2><p id="kop-tekst" aria-live="polite"></p></div></div>
+      <label class="schuif-kop" for="kop-stand"><span>lied</span><input type="range" id="kop-stand" min="0" max="4" step="1" value="4"><span>groove</span></label>
+      <div class="rij"><button type="button" class="hoor" id="kop-hoor">Luister</button><p class="hint">Klik daarna op een speler om die te laten zwijgen.</p></div>
+      <div id="kop-weef"></div>
+      <div class="cijfers" id="kop-cijfers"></div>
+      <p class="bij">Zo lees je het weefsel: elke speler is een draad, en de tijd loopt van links naar rechts. Waar de draad dik is, klinkt er iets. De dikke streep in het midden is het begin van de tweede maat. Zet het volume eerst laag. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat.</p>
+    </div>
+    <div class="leeswijzer"><p>Je leest de hele geschiedenis op volgorde. Komt er een nieuw idee langs, dan probeer je het daar zelf.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="overzicht">
+  <h2>Ruim honderd momenten, één lap stof</h2>
+  <p>Elke smalle streep hieronder is een moment uit de geschiedenis, met een kort stukje muziek in de stijl van toen. Hoe voller de kleur, hoe drukker die speler het heeft. Links dragen stem en toetsen het bijna alleen. Dan komen drums en bas erbij, en halverwege de jaren zestig krijgt ineens de gitaar het druk. Dat is het moment waarop soul funk wordt.</p>
+  <figure class="proef vast">
+    <div class="rij"><button type="button" class="hoor" id="hoor-alles">Hoor de hele geschiedenis</button></div>
+    <canvas id="p-lap" tabindex="0" role="application" aria-label="Alle momenten van deze pagina als strepen naast elkaar, met de zes spelers onder elkaar. Pijltjes links en rechts kiezen een moment, enter laat het horen. Dezelfde momenten staan als knoppen in de tijdvakken."></canvas>
+    <div class="legenda" id="lap-legenda"></div>
+    <p id="lap-tekst" class="uitkomst" aria-live="polite">Klik op een streep om daar te beginnen.</p>
+  </figure>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+  <div class="rij" role="group" aria-label="Meteen naar een proef"><span class="kopje">Meteen zelf doen:</span><a href="#kerk">roep en antwoord</a><a href="#stad">zes steden</a><a href="#tel-een">zoek tel één</a><a href="#weven">zelf weven</a><a href="#wah">wah-wah</a><a href="#slap">slappen</a><a href="#recht">van wie is een groove?</a></div>
+</section>
+
+<section id="vak-wortels"></section>
+<section id="vak-doorbraak"></section>
+
+<section id="kerk" class="vervolg">
+  <h2>Zelf doen: iemand roept, iemand antwoordt</h2>
+  <p>Een solozanger heeft een probleem: hoe krijg je een zaal vol mensen mee die het lied niet kennen? De kerk had een oplossing. Je zingt een korte zin, en de groep zegt iets terug. Kies een roep, kies een antwoord, en zweep het daarna op.</p>
+  <figure class="proef vast">
+    <div class="twee"><div><p class="kopje">De roep</p><div class="rij" id="roep" role="group" aria-label="De roep"></div></div><div><p class="kopje">Het antwoord</p><div class="rij" id="antwoord" role="group" aria-label="Het antwoord"></div></div></div>
+    <div><label for="drive">Opzwepen <output id="o-drive" for="drive"></output></label><input type="range" id="drive" min="0" max="3" step="1" value="1"></div>
+    <div class="rij"><button type="button" class="hoor" id="roep-hoor">Luister</button></div>
+    <div id="roep-weef"></div>
+    <p id="roep-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="met-foto">
+    <div class="tekst"><p>Zet het antwoord op ‘niets’ en luister nog eens. Het gat dat dan valt, is het belangrijkste onderdeel. Wie roept, moet durven zwijgen.</p><p>Dit patroon zit overal in soul. Eerst antwoordt een koor. Bij Ray Charles doen de Raelettes het, bij Otis Redding de blazers. Bij James Brown roept hij, en antwoordt de hele band met één klap. En in <a href="../jazz/">jazz</a> heet hetzelfde spel ‘vier om vier’.</p></div>
+    <figure class="foto" data-foto="kerkfoto"></figure>
+  </div>
+  <h3>Eén lettergreep, veel tonen</h3>
+  <p>De kerk leverde nog iets: de zanger mag een lettergreep uitrekken over een hele rij tonen. Dat heet een melisma. Het werkt als een omweg naar huis. Je komt op dezelfde plek uit, maar onderweg heb je iets meegemaakt.</p>
+  <figure class="proef vast">
+    <div><label for="mel">Hoeveel tonen op één ‘aa’ <output id="o-mel" for="mel"></output></label><input type="range" id="mel" min="1" max="14" step="1" value="6"></div>
+    <div class="rij"><button type="button" class="hoor" id="mel-hoor">Luister</button></div>
+    <canvas id="p-mel" role="img" aria-label="De toonhoogte van de stem als lijn, met een stip bij elke toon."></canvas>
+    <p id="mel-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Welke tonen kiest een gospelzanger?</summary><div class="diep-in">
+    <p>De tonen in deze proef zijn geen willekeurige ladder. Ze komen vrijwel allemaal uit de grote pentatoniek: de eerste, tweede, derde, vijfde en zesde toon van de toonladder. Daar zitten geen halve afstanden in, dus elke toon past bij bijna elk akkoord eronder. Je kunt snel bewegen zonder dat er iets schuurt. Vanaf negen tonen komt er één kleur bij, de verlaagde zevende.</p>
+    <p>Spannend wordt het bij de derde toon. In West-Afrikaanse en Afro-Amerikaanse zang ligt die vaak tussen groot en klein in, en hij beweegt. Notenschrift heeft daar geen teken voor. Een piano kan hem niet spelen, en daarom slaan gospelpianisten twee toetsen naast elkaar aan. De theorie erachter staat bij <a href="../notenleer/">notenleer</a>.</p>
+    <p>De stem in deze proef glijdt van toon naar toon met een vertraging van ongeveer twintig milliseconden, en krijgt pas trilling als een toon langer dan twee tienden van een seconde duurt. Zonder die twee dingen klinkt het als een deurbel.</p>
+  </div></details>
+  <details class="diep"><summary>Was het heiligschennis?</summary><div class="diep-in">
+    <p>De harde grens tussen kerk en kroeg wordt vaak als feit verteld, en veel gelovigen voelden hem ook zo. Sam Cooke bracht zijn eerste popliedje onder een andere naam uit. Toch liep er altijd verkeer. Thomas Dorsey speelde schuine blues voor hij de vader van de gospel werd, en Sister Rosetta Tharpe stond in de jaren dertig al in de Cotton Club.</p>
+    <p>Muziekhistorici zien de grens daarom liever als iets dat mensen telkens opnieuw trokken, om te laten zien wie ze waren. Wat Ray Charles deed was niet als eerste mengen. Hij deed het zo openlijk dat niemand meer kon doen alsof het niet gebeurde.</p>
+  </div></details>
+</section>
+
+<section id="vak-steden"></section>
+
+<section id="stad" class="vervolg">
+  <h2>Zelf doen: één liedje, zes steden</h2>
+  <p>Er was geen internet en geen vaste geluidsbibliotheek. Elke stad had een paar studio’s, met een vaste band die elke dag samen speelde. Daardoor kreeg een plaats een eigen klank, zoals een streek een eigen brood heeft. Hier zingt telkens dezelfde stem dezelfde melodie over dezelfde vier akkoorden. Alleen de band verandert.</p>
+  <figure class="proef vast stadproef">
+    <svg id="p-kaart" role="group" aria-label="Kaart van het oosten van de Verenigde Staten met zes steden"></svg>
+    <div class="stadtekst"><h3 id="stad-naam"></h3><p id="stad-tekst" aria-live="polite"></p><div class="rij"><button type="button" class="hoor" id="stad-hoor">Luister</button></div></div>
+    <div id="stad-weef"></div>
+  </figure>
+  <p>Zet in elke stad de stem uit en vergelijk alleen de drums. In Detroit klapt de tamboerijn mee, in Philadelphia loopt de bastrom door, in New Orleans rolt alles. Een kenner hoort binnen twee seconden waar een plaat vandaan komt.</p>
+  <div class="met-foto">
+    <div class="tekst"><p>De bands zelf bleven onbekend. De Funk Brothers speelden op bijna alle grote hits van Motown, maar hun namen stonden pas in 1971 voor het eerst op een hoes. In Memphis en Muscle Shoals speelden zwarte en witte muzikanten samen, in een tijd dat ze in dezelfde stad niet samen in een restaurant mochten zitten.</p></div>
+    <figure class="foto" data-foto="stadfoto"></figure>
+  </div>
+  <details class="diep"><summary>De klap komt te laat. Hoeveel eigenlijk?</summary><div class="diep-in">
+    <p>Van de band van Stax wordt verteld dat de klap op twee en vier een fractie na de tel kwam. Hoe dat klinkt, kun je hier instellen. De hihat blijft precies op tijd, snaredrum en gitaar schuiven op.</p>
+    <div class="vast"><label for="laat">Vertraging <output id="o-laat" for="laat"></output></label><input type="range" id="laat" min="0" max="80" step="1" value="20"></div>
+    <div class="rij vast"><button type="button" class="hoor" id="laat-hoor">Luister</button></div>
+    <canvas id="p-laat" class="vast" role="img" aria-label="De hihat op nul milliseconden en de klap een stukje later."></canvas>
+    <p id="laat-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Is dat het geheim van een goede groove? Onderzoekers zijn er niet zeker van. Olivier Senn en collega’s lieten in 2016 160 mensen naar funk en swing luisteren. De echte timing van de muzikanten en een versie die de computer precies recht had gezet, scoorden even goed. Overdreven timing scoorde slechter, vooral bij ervaren muzikanten. In 2025 mat Ainsworth veertien vroege funkplaten uit 1967 tot 1974 na. Op zeven daarvan kwam de klap iets te laat, maar hooguit zoveel dat je het nét kunt merken.</p>
+    <p>Het lijkt er dus op dat het patroon zwaarder weegt dan de milliseconden. Bij <a href="../hiphop/">hiphop</a>, waar producers als J Dilla veel verder gingen, ligt dat misschien anders.</p>
+  </div></details>
+  <details class="diep"><summary>Wat James Jamerson met een baslijn deed</summary><div class="diep-in">
+    <p>Voor 1960 speelde een bas in popmuziek vooral de grondtoon en de vijfde, om en om. Jamerson, de vaste bassist van Motown, kwam uit de jazz. Hij voegde drie dingen toe. Hij speelde tonen die een halve stap van het volgende akkoord af liggen, zodat het akkoord aankomt als een landing. Hij bond noten over de tel heen. En hij gebruikte open snaren als springplank, ook als ze eigenlijk niet in het akkoord pasten.</p>
+    <p>Hij deed dat met één vinger van zijn rechterhand, die de bijnaam ‘the hook’ kreeg, en met snaren die hij zo lang mogelijk liet zitten. Oude snaren klinken dof, en dof mengt goed met een bastrom. Kies Detroit en zet alles uit behalve de bas: de lijn vertelt zelf waar de akkoorden heen gaan.</p>
+  </div></details>
+</section>
+
+<section id="vak-een"></section>
+
+<section id="tel-een" class="vervolg">
+  <h2>Zelf doen: waar is de één?</h2>
+  <p>Je telt muziek meestal in vieren. In soul klap je op twee en vier. James Brown vroeg zijn band om iets anders: leg alle gewicht op de eerste tel, en doe daarna wat je wilt. Hij noemde dat ‘the one’. Kun jij hem vinden?</p>
+  <figure class="proef vast">
+    <div class="rij" id="zoek-soort" role="group" aria-label="Welke muziek"><button type="button" data-g="soul" aria-pressed="true">Soul: klap op twee en vier</button><button type="button" data-g="funk" aria-pressed="false">Funk: alles op de één</button></div>
+    <div class="rij"><button type="button" class="hoor" id="zoek-hoor">Luister</button><button type="button" id="zoek-nu" disabled>Nu is het één!</button></div>
+    <canvas id="p-zoek" role="img" aria-label="Het weefsel, dat pas zichtbaar wordt nadat je hebt getikt."></canvas>
+    <p id="zoek-tekst" class="uitkomst" aria-live="polite">Begin met soul, en doe daarna funk. Je mag zo vaak tikken als je wilt.</p>
+  </figure>
+  <div class="met-foto">
+    <div class="tekst"><p>Waarom maakt dat zoveel uit? Vergelijk het met een spijker in de muur. Hangt er één stevige spijker, dan kun je er van alles aan ophangen, ook scheef. Zolang iedereen op dezelfde plek terugkomt, mag elke speler ertussenin zijn eigen weg gaan. Daarom konden de akkoorden weg. De tel hield het geheel bij elkaar.</p></div>
+    <figure class="foto" data-foto="brownfoto"></figure>
+  </div>
+</section>
+
+<section id="weven" class="vervolg">
+  <h2>Zelf doen: weef je eigen groove</h2>
+  <p>Een maat is verdeeld in zestien stappen. Elke rij is een speler. Tik vakjes aan of uit, of schuif met de pijltjes een hele speler naar voren of naar achteren. Begin met ‘Alles op de tel’ en verander telkens één ding.</p>
+  <figure class="proef vast">
+    <div class="rij" id="weef-voor" role="group" aria-label="Voorbeelden"></div>
+    <div id="weefraster"></div>
+    <div class="rij"><button type="button" class="hoor" id="weef-hoor">Luister</button><button type="button" id="weef-wis">Maak leeg</button></div>
+    <div class="cijfers" id="weef-cijfers"></div>
+    <p id="weef-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Merk je dat de beste grooves gaten hebben? Een goed weefsel is geen dichte plank. In een goede funkband speelt bijna niemand veel. Hij speelt weinig, telkens hetzelfde, op een plek waar een ander zwijgt.</p>
+  <details class="diep"><summary>Verrassing meten: syncopen in een getal</summary><div class="diep-in">
+    <p>Een syncope is een slag op een lichte plek, gevolgd door stilte op een zware plek. Je verwacht iets, en het was er net al. Christopher Longuet-Higgins en Christopher Lee maakten daar in 1984 een rekensom van. Elke stap krijgt een gewicht: 0 voor tel één, −1 voor tel drie, −2 voor twee en vier, −3 voor de achtsten ertussen en −4 voor de rest. Per slag tel je dan:</p>
+    <div class="formule"><math display="block"><mrow><mi>S</mi><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mi>max</mi><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mspace width="0.2em"/><msub><mi>w</mi><mtext>stilte</mtext></msub><mo>−</mo><msub><mi>w</mi><mtext>slag</mtext></msub><mo stretchy="false">)</mo></mrow></math><p>w<sub>slag</sub> is het gewicht van de plek waar gespeeld wordt, w<sub>stilte</sub> dat van de zwaarste lege plek tot aan de volgende slag. Een slag op stap 16, met stilte op stap 1, levert het meeste op: 0 − (−4) = 4 punten.</p></div>
+    <p>De teller hierboven doet dit voor elke speler apart, zonder de hihat, en telt alles op. Maria Witek en collega’s vroegen in 2014 66 mensen naar vijftig drumpatronen. Een beetje syncope gaf weinig zin om te dansen, veel ook niet. Het midden won. Er kwam een omgekeerde U uit, voor plezier en voor zin om te bewegen.</p>
+    <canvas id="p-u" class="vast" role="img" aria-label="Een heuvelvormige lijn: weinig verrassing geeft weinig zin om te bewegen, een beetje meer, veel weer minder. Een stip toont jouw groove."></canvas>
+    <p>De stip is jouw groove. De heuvel is een schets van dat idee, geen meting: hun maat was anders opgebouwd en ging alleen over drums. Lees hun resultaat ook voorzichtig. Het was een vragenlijst via internet, en niemand heeft gemeten of de deelnemers echt bewogen.</p>
+  </div></details>
+  <details class="diep"><summary>Eén akkoord, en toch niet saai</summary><div class="diep-in">
+    <p>Een gewoon lied werkt met spanning en ontspanning. Het akkoord op de vijfde trap, bijvoorbeeld B7 in E, wil terug naar huis. Funk blijft vaak minutenlang op één akkoord staan, en kiest er een dat zelf al spanning heeft: E9, met de tonen e, gis, b, d en fis. Tussen gis en d zit een tritonus, het interval dat normaal om een oplossing vraagt. Die komt niet. Het akkoord hangt, en jij hangt mee.</p>
+    <p>De bas speelt daar vaak mineur tegenaan: een g waar de gitaar een gis heeft. Het beroemde akkoord E7♯9 doet allebei tegelijk. Musicoloog Anne Danielsen beschrijft wat er met de luisteraar gebeurt. In een lied wacht je op wat er komt. In een groove valt er niets te verwachten, dus gaat je aandacht naar hóé het klinkt, elke ronde opnieuw.</p>
+  </div></details>
+</section>
+
+<section id="vak-albums"></section>
+
+<section id="wah" class="vervolg">
+  <h2>Zelf doen: een gitaar die oe en ie zegt</h2>
+  <p>In 1966 zocht een technicus een goedkope schakelaar voor een versterker. Hij draaide aan een knop en hoorde de klank praten. Zet zo’n knop onder een voetpedaal en je hebt een wah-wah. Het pedaal laat telkens maar een smal stukje van het geluid door. Je mond doet hetzelfde als je van ‘oe’ naar ‘ie’ gaat.</p>
+  <figure class="proef vast">
+    <canvas id="p-wah" role="img" aria-label="Een voetpedaal dat kantelt, met ernaast een heuvel die laat zien welke tonen het pedaal doorlaat."></canvas>
+    <div><label for="voet">Jouw voet</label><input type="range" id="voet" min="0" max="100" step="1" value="50"></div>
+    <div class="rij" id="wah-wie" role="group" aria-label="Wie beweegt het pedaal?"><button type="button" data-w="zelf" aria-pressed="true">Ik doe het zelf</button><button type="button" data-w="tel" aria-pressed="false">Op de maat</button><button type="button" data-w="sloom" aria-pressed="false">Heel langzaam</button><button type="button" data-w="aanslag" aria-pressed="false">De aanslag doet het</button></div>
+    <div class="rij"><button type="button" class="hoor" id="wah-hoor">Luister</button></div>
+    <p id="wah-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Wat het pedaal doet met het geluid</summary><div class="diep-in">
+    <p>Een wah-wah is een banddoorlaatfilter waarvan je het midden verschuift. Voor een toon met frequentie f laat het dit deel door:</p>
+    <div class="formule"><math display="block"><mrow><mo stretchy="false">|</mo><mi>H</mi><mo stretchy="false">|</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mi>Q</mi><mn>2</mn></msup><msup><mrow><mo>(</mo><mfrac><mi>f</mi><msub><mi>f</mi><mn>0</mn></msub></mfrac><mo>−</mo><mfrac><msub><mi>f</mi><mn>0</mn></msub><mi>f</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math><p>f₀ is het midden, dat je voet verplaatst: hier van 380 tot 2300 trillingen per seconde. Q is de smalte van de piek, hier 4,5. Hoe hoger Q, hoe meer het klinkt als praten.</p></div>
+    <p>Een klinker in je mond heeft twee of drie van zulke pieken, de formanten. Voor ‘oe’ ligt de tweede piek rond 800 trillingen per seconde, voor ‘ie’ boven de 2000. Het pedaal heeft er maar één, en toch hoort je brein een stem. Een clavinet door hetzelfde pedaal klinkt daarom als iemand die met een volle mond ruziemaakt.</p>
+    <p>Bij ‘De aanslag doet het’ stuurt de sterkte van het signaal zelf het filter aan. Zo’n automatische versie heet een envelope filter. Meer over filters staat bij <a href="../synthesizers/">synthesizers</a>.</p>
+  </div></details>
+</section>
+
+<section id="vak-ruimteschip"></section>
+
+<section id="slap" class="vervolg">
+  <h2>Zelf doen: een bas als drumstel</h2>
+  <p>Larry Graham speelde als tiener in het bandje van zijn moeder. Toen de drummer wegviel, sloeg hij met zijn duim op de lage snaren voor de bastrom, en trok hij met zijn vinger aan de hoge voor de klap. Het was een noodoplossing. Later speelde hij zo bij Sly and the Family Stone, en iedere funkbassist deed hem na.</p>
+  <figure class="proef vast">
+    <div class="rij" id="slap-voor" role="group" aria-label="Voorbeelden"></div>
+    <p class="kopje">Tik op een vakje: duim, pluk, tik zonder toon, leeg</p>
+    <div id="slap-rij" role="group" aria-label="Zestien stappen"></div>
+    <div class="legenda"><span><b class="d1">D</b>duim, laag</span><span><b class="d2">P</b>pluk, hoog</span><span><b class="d3">×</b>tik zonder toon</span></div>
+    <div class="rij"><button type="button" class="hoor" id="slap-hoor">Luister</button><label class="vink"><input type="checkbox" id="slap-drum" checked> Drummer erbij</label></div>
+    <p id="slap-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+</section>
+
+<section id="vak-machines"></section>
+<section id="vak-neosoul"></section>
+
+<section id="recht" class="vervolg">
+  <h2>Van wie is een groove?</h2>
+  <p>Bij een lied is het duidelijk wat je bedacht hebt: de melodie en de woorden. Bij funk ligt dat lastiger. Een baslijn van vier noten, een drumpatroon, een sfeer: kun je daar eigenaar van zijn? Clyde Stubblefield speelde een van de meest gesamplede drumpartijen ooit, op Funky Drummer. Hij stond niet als schrijver op de plaat, en zag van al die samples bijna niets. Hieronder drie echte Amerikaanse rechtszaken. Wat vind jij?</p>
+  <div id="zaken" class="vast"></div>
+  <p id="recht-tekst" class="uitkomst" aria-live="polite"></p>
+  <details class="diep"><summary>Twee rechten op één plaat</summary><div class="diep-in">
+    <p>Op elke plaat rusten twee aparte rechten. Het ene hoort bij de compositie: melodie, tekst, en alles wat genoeg eigen keuze bevat. Het andere hoort bij de opname: precies dit geluid, op deze band. Speel je een baslijn na, dan raak je alleen het eerste recht. Knip je een stukje uit de plaat, dan raak je ze allebei. Daarom huren producers soms een band in om een sample na te spelen.</p>
+    <p>Auteursrecht beschermt de uitwerking van een idee, niet het idee zelf. Een genre, een tempo of een gewoon akkoordenschema is vrij. Alleen: funk heeft de compositie juist verplaatst naar dingen die de wet als bijzaak ziet, zoals klank, plaatsing en timing. Een wet die is gemaakt voor bladmuziek ziet daardoor het werk van een drummer slecht. Veel juristen en musicologen noemen dat een structureel nadeel voor zwarte muziek. Anderen vrezen dat ruimere bescherming nieuwe muziek juist smoort. Beide zorgen kloppen, en ze trekken in tegengestelde richting.</p>
+    <p>Hoe een sample werkt, probeer je op de pagina over <a href="../hiphop/#vak-sampler">hiphop</a>.</p>
+  </div></details>
+</section>
+
+<section id="vak-nu"></section>
+
+<section id="verder" class="vervolg">
+  <h2>Verder luisteren met nieuwe oren</h2>
+  <p>Pak een plaat die je al kent en probeer een van deze dingen.</p>
+  <ul class="lijst">
+    <li><b>Volg één speler.</b> Luister een nummer drie keer: eerst alleen naar de bas, dan alleen naar de gitaar, dan alleen naar de hihat.</li>
+    <li><b>Tel de akkoorden.</b> Zijn het er vier of meer, dan zit je dichter bij soul. Is het er één, dan zit je in de funk.</li>
+    <li><b>Zoek het antwoord.</b> Als de zanger zwijgt, wie zegt er dan iets terug?</li>
+    <li><b>Ga door op deze site.</b> <a href="../jazz/">Jazz</a> en <a href="../hiphop/">hiphop</a> zijn naaste familie. <a href="../elektronische-muziek/">Elektronische muziek</a> vertelt wat er na de disco gebeurde, en <a href="../muziek-in-je-brein/">Muziek in je brein</a> waarom je voet vanzelf meetikt.</li>
+  </ul>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>Met waarom je ze zou lezen. Alles is Engels.</p><ol class="literatuur">
+    <li>Peter Guralnick, <i>Sweet Soul Music</i> (1986). Het verhaal van het zuiden, verteld door de mensen die erbij waren.</li>
+    <li>Nelson George, <i>The Death of Rhythm and Blues</i> (1988). Over geld, radio en wat zwarte muziek verloor toen de grote platenmaatschappijen kwamen.</li>
+    <li>Rickey Vincent, <i>Funk: The Music, the People, and the Rhythm of the One</i> (1996). De standaardgeschiedenis van de funk.</li>
+    <li>Samuel A. Floyd Jr., <i>The Power of Black Music</i> (1995). Volgt roep, antwoord en de ring shout door alle zwarte Amerikaanse muziek.</li>
+    <li>Anne Danielsen, <i>Presence and Pleasure: The Funk Grooves of James Brown and Parliament</i> (2006). Musicologie van de herhaling.</li>
+    <li>Maria Witek e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3989225/">Syncopation, Body-Movement and Pleasure in Groove Music</a> (PLoS ONE, 2014).</li>
+    <li>Olivier Senn e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5050221/">The Effect of Expert Performance Microtiming on Listeners’ Experience of Groove</a> (Frontiers in Psychology, 2016).</li>
+    <li>Ainsworth, <a href="https://www.gmth.de/zeitschrift/artikel/1224.aspx">Microtiming in Early Funk</a> (ZGMTH 22/1, 2025). Veertien platen op de milliseconde nagemeten.</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. De geschiedenis steunt vooral op de Engelse Wikipedia, per onderwerp nagelezen. Stijlen en wortels: <a href="https://en.wikipedia.org/wiki/Soul_music">soul</a>, <a href="https://en.wikipedia.org/wiki/Funk">funk</a>, <a href="https://en.wikipedia.org/wiki/Rhythm_and_blues">rhythm and blues</a>, <a href="https://en.wikipedia.org/wiki/Fisk_Jubilee_Singers">Fisk Jubilee Singers</a>, <a href="https://en.wikipedia.org/wiki/Azusa_Street_Revival">Azusa Street</a>, <a href="https://en.wikipedia.org/wiki/Sister_Rosetta_Tharpe">Rosetta Tharpe</a>, <a href="https://en.wikipedia.org/wiki/Mahalia_Jackson">Mahalia Jackson</a>, <a href="https://en.wikipedia.org/wiki/Professor_Longhair">Professor Longhair</a>, <a href="https://en.wikipedia.org/wiki/Sam_Cooke">Sam Cooke</a>, <a href="https://en.wikipedia.org/wiki/I_Got_a_Woman">I Got a Woman</a>, <a href="https://en.wikipedia.org/wiki/What%27d_I_Say">What’d I Say</a>, <a href="https://en.wikipedia.org/wiki/Shout_(The_Isley_Brothers_song)">Shout</a>.</p>
+  <p>Steden en labels: <a href="https://en.wikipedia.org/wiki/Motown">Motown</a>, <a href="https://en.wikipedia.org/wiki/The_Funk_Brothers">Funk Brothers</a>, <a href="https://en.wikipedia.org/wiki/James_Jamerson">James Jamerson</a>, <a href="https://en.wikipedia.org/wiki/Stax_Records">Stax</a>, <a href="https://en.wikipedia.org/wiki/Green_Onions">Green Onions</a>, <a href="https://en.wikipedia.org/wiki/Otis_Redding">Otis Redding</a>, <a href="https://en.wikipedia.org/wiki/In_the_Midnight_Hour">In the Midnight Hour</a>, <a href="https://en.wikipedia.org/wiki/FAME_Studios">FAME</a>, <a href="https://en.wikipedia.org/wiki/When_a_Man_Loves_a_Woman">When a Man Loves a Woman</a>, <a href="https://en.wikipedia.org/wiki/Respect_(song)">Respect</a>, <a href="https://en.wikipedia.org/wiki/People_Get_Ready">People Get Ready</a>, <a href="https://en.wikipedia.org/wiki/Dancing_in_the_Street">Dancing in the Street</a>, <a href="https://en.wikipedia.org/wiki/Philadelphia_International_Records">Philadelphia International</a>, <a href="https://en.wikipedia.org/wiki/Soul_Train">Soul Train</a>, <a href="https://en.wikipedia.org/wiki/Wattstax">Wattstax</a>, <a href="https://en.wikipedia.org/wiki/Northern_soul">northern soul</a>.</p>
+  <p>Funk en daarna: <a href="https://en.wikipedia.org/wiki/James_Brown">James Brown</a>, <a href="https://en.wikipedia.org/wiki/Papa%27s_Got_a_Brand_New_Bag">Papa’s Got a Brand New Bag</a>, <a href="https://en.wikipedia.org/wiki/Cold_Sweat">Cold Sweat</a>, <a href="https://en.wikipedia.org/wiki/Say_It_Loud_%E2%80%93_I%27m_Black_and_I%27m_Proud">Say It Loud</a>, <a href="https://en.wikipedia.org/wiki/Funky_Drummer">Funky Drummer</a>, <a href="https://en.wikipedia.org/wiki/Get_Up_(I_Feel_Like_Being_a)_Sex_Machine">Sex Machine</a>, <a href="https://en.wikipedia.org/wiki/Sly_Stone">Sly Stone</a>, <a href="https://en.wikipedia.org/wiki/Slapping">slappen</a>, <a href="https://en.wikipedia.org/wiki/Wah-wah_pedal">wah-wah</a>, <a href="https://en.wikipedia.org/wiki/Clavinet">clavinet</a>, <a href="https://en.wikipedia.org/wiki/The_Meters">The Meters</a>, <a href="https://en.wikipedia.org/wiki/What%27s_Going_On_(album)">What’s Going On</a>, <a href="https://en.wikipedia.org/wiki/Theme_from_Shaft">Shaft</a>, <a href="https://en.wikipedia.org/wiki/Super_Fly_(soundtrack)">Super Fly</a>, <a href="https://en.wikipedia.org/wiki/Superstition_(song)">Superstition</a>, <a href="https://en.wikipedia.org/wiki/Afrobeat">afrobeat</a>, <a href="https://en.wikipedia.org/wiki/P-Funk_mythology">P-Funk</a>, <a href="https://en.wikipedia.org/wiki/Flash_Light_(song)">Flash Light</a>, <a href="https://en.wikipedia.org/wiki/Go-go">go-go</a>, <a href="https://en.wikipedia.org/wiki/Good_Times_(Chic_song)">Good Times</a>, <a href="https://en.wikipedia.org/wiki/Minneapolis_sound">Minneapolis</a>, <a href="https://en.wikipedia.org/wiki/New_jack_swing">new jack swing</a>, <a href="https://en.wikipedia.org/wiki/Neo_soul">neo soul</a>, <a href="https://en.wikipedia.org/wiki/Voodoo_(D%27Angelo_album)">Voodoo</a>, <a href="https://en.wikipedia.org/wiki/Daptone_Records">Daptone</a>, <a href="https://en.wikipedia.org/wiki/Back_to_Black">Back to Black</a>, <a href="https://en.wikipedia.org/wiki/Uptown_Funk">Uptown Funk</a>, <a href="https://en.wikipedia.org/wiki/Silk_Sonic">Silk Sonic</a>, <a href="https://en.wikipedia.org/wiki/2026_in_rhythm_and_blues_music">2026</a>.</p>
+  <p>Rechtszaken: <a href="https://en.wikipedia.org/wiki/Pharrell_Williams_v._Bridgeport_Music">Williams tegen Bridgeport</a>, <a href="https://en.wikipedia.org/wiki/Bridgeport_Music,_Inc._v._Dimension_Films">Bridgeport tegen Dimension</a>, <a href="https://en.wikipedia.org/wiki/VMG_Salsoul_v_Ciccone">VMG Salsoul</a> en de <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/24-981.html">zaak rond Let’s Get It On</a> bij het Hooggerechtshof. Nederland: <a href="https://www.nldiscografie.nl/american-gypsy">Nederlandse Discografie</a>. Nieuwe platen van 2026: <a href="https://faroutmagazine.co.uk/best-soul-albums-of-2026/">Far Out</a>. De landvorm op de kaart komt van <a href="https://www.naturalearthdata.com/">Natural Earth</a>, publiek domein.</p>
+  <p>Niet per stuk opgezocht en dus algemene kennis: de theorie over akkoorden, toonladders en klinkers, de beschrijving van de zes stadsklanken, de literatuurlijst en een deel van de anekdotes. Verhalen over wie iets als eerste deed, verschillen per verteller.</p>
+  <p>Deze pagina bevat geen bestaande opnames en geen bestaande liedteksten. Elke klank wordt in je browser berekend. De stukjes zijn voor deze pagina gemaakt in de stijl van hun tijd, het zijn geen kopieën van de genoemde nummers. De pagina hoort bij geen artiest, label of fabrikant.</p>
+</footer>
+
+<div class="balk" id="balk" role="status" hidden><p id="balk-tekst"></p><button type="button" id="balk-stop">Stop</button></div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="klank.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijdperken.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="kerk.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="steden.js?v=1"></script>
+<script src="een.js?v=1"></script>
+<script src="weef.js?v=1"></script>
+<script src="filter.js?v=1"></script>
+<script src="recht.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
