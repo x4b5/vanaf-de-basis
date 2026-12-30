@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="blues">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De blues vanaf de basis</title>
+<meta name="description" content="De hele geschiedenis van de blues, van West-Afrika tot 2026, in veertien tijdvakken en 163 momenten. Speel op één draad aan een plankenwand, laat een spoorploeg gelijk werken, leg je eigen couplet, bespeel een mondharmonica en vul een kroeg tot niemand je meer hoort.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="blues.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Blues</h1>
+    <p class="lede">Geen geld voor een gitaar? Trek een ijzerdraad uit de bezem, span hem op de muur van het huis en schuif er een fles overheen. Zo begonnen Muddy Waters en B.B. King naar eigen zeggen ook. Sleep de fles en pluk.</p>
+    <div class="proef vast kopproef">
+      <canvas id="p-draad" role="slider" tabindex="0" aria-label="Een draad op een plankenwand. Pijltjes verschuiven de fles, spatie plukt." aria-valuemin="0" aria-valuemax="26" aria-valuenow="7"></canvas>
+      <div class="rij"><button type="button" class="hoor" id="draad-voor">Speel het voor</button><span class="bij">Of tik op de wand en sleep. Glijden is de bedoeling.</span></div>
+      <p id="draad-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="bij">Alle klanken op deze pagina worden in je browser berekend. Het zijn schetsen van een stijl, geen opnames. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat.</p>
+    <div class="leeswijzer"><p>De blauwe strepen liggen naast de pianotoetsen. Daar woont deze muziek. Hieronder lees je hoe ze van een veranda in Mississippi op alle podia van de wereld terechtkwam.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="reis-vak">
+  <h2>Een eeuw op reis</h2>
+  <p>De blues heeft geen geboortedatum en geen uitvinder. Ze heeft wel een route. Schuif door de jaren en kijk waar het gebeurt. Let op de jaren na 1940: dan trekt de muziek met haar publiek mee langs het spoor naar het noorden.</p>
+  <figure class="proef vast">
+    <div class="jaar"><output id="o-reis" for="reis"></output><b id="reis-volk"></b></div>
+    <canvas id="p-reis" role="img" aria-label="Kaart van het zuiden en midden van de Verenigde Staten, met de rivier de Mississippi, de spoorlijn van New Orleans naar Chicago en de plaatsen waar in het gekozen jaar iets gebeurt."></canvas>
+    <input type="range" id="reis" min="1865" max="2026" value="1903" aria-label="Jaar">
+    <div class="rij"><button type="button" class="hoor" id="reis-speel">Laat de jaren lopen</button><span class="bij">Klik op een plaats voor wat er gebeurde.</span></div>
+    <p id="reis-tekst"></p>
+  </figure>
+  <p>Spring naar een tijdvak, of lees gewoon door. Bij elk moment hoort een schets van hoe het toen klonk. Zet spelers uit en je hoort wie wat doet.</p>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+</section>
+
+<section>
+  <div id="vak-wortels"></div>
+  <details class="diep"><summary>Komt de blues uit Afrika? Wat je wel en niet kunt zeggen</summary><div class="diep-in"><p>Er bestaat geen plek in Afrika waar je de blues van 1900 kant-en-klaar aantreft. Wel zijn er trekken die je los terugvindt. De etnomusicoloog Gerhard Kubik zocht ze vooral in de strook savanne tussen Mali en Noord-Kameroen: een solozanger met een snaarinstrument, een steeds herhaald patroon, lange uitgesponnen tonen met versiering, en weinig nadruk op ingewikkeld slagwerk.</p><p>Dat laatste past bij de geschiedenis aan de andere kant. In grote delen van Noord-Amerika waren trommels voor slaafgemaakten verboden, zeker na de opstand bij de Stono in 1739. Snaren en stemmen bleven over. In Cuba en Brazilië mochten trommels vaker blijven, en daar klinkt de muziek ook anders.</p><p>Een kringloop maakt het lastig. Ali Farka Touré uit Mali klinkt veel mensen als John Lee Hooker in de oren, maar hij had in de jaren zestig diens platen gehoord. Lijkt een Afrikaanse gitarist op een Amerikaanse, dan kan dat dus oeroud zijn of van vorige week.</p></div></details>
+</section>
+
+<section>
+  <div id="vak-vrij"></div>
+  <h3>Eén stem die acht man tilt</h3>
+  <p>Een spoorrail van tien meter weegt al gauw een halve ton. Duwt iedereen op zijn eigen moment, dan gebeurt er niets. Duwt iedereen op dezelfde tel, dan schuift hij. Daarom betaalde de spoorwegmaatschappij een man die zong. Hoe goed luistert jouw ploeg?</p>
+  <figure class="proef vast">
+    <canvas id="p-rails" role="img" aria-label="Acht mannen met een breekijzer duwen een kromme rail recht. Een balk toont hoeveel kracht er op één moment komt."></canvas>
+    <div><label for="volgt">Zoveel volgen ze de zanger <output id="o-volgt" for="volgt"></output></label><input type="range" id="volgt" min="0" max="100" value="0"></div>
+    <div class="rij"><button type="button" class="hoor" id="rails-hoor">Aan het werk</button><button type="button" id="rails-weer">Buig de rail weer krom</button></div>
+    <p id="rails-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De voorzanger roept, de ploeg antwoordt met een duw. Die vorm van roep en antwoord hoor je straks terug tussen zanger en gitaar.</p>
+  <details class="diep"><summary>Vuurvliegjes, applaus en spoorploegen: de wiskunde van gelijk lopen</summary><div class="diep-in"><p>Elke man in de tekening is een kleine klok met een eigen tempo. Steeds als hij merkt dat hij voor- of achterloopt op de zanger, past hij zich iets aan. Dat is een variant van het model dat Yoshiki Kuramoto in 1975 opschreef:</p><div class="formule"><math display="block"><mrow><mfrac><mrow><mi>d</mi><msub><mi>θ</mi><mi>i</mi></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><msub><mi>ω</mi><mi>i</mi></msub><mo>+</mo><mi>K</mi><mi>sin</mi><mo>(</mo><mi>Θ</mi><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo>)</mo></mrow></math></div><p>Hier is <i>θ</i> de plek van een man in zijn beweging, <i>ω</i> zijn eigen tempo, <i>Θ</i> de plek van de zanger en <i>K</i> hoe sterk hij luistert. Iemand haakt vast zodra <i>K</i> groter is dan het verschil tussen zijn tempo en dat van de zanger. Wie het meest afwijkt, haakt dus als laatste aan. In het echte Kuramoto-model is er geen leider en luistert iedereen naar iedereen, zoals bij applaus dat vanzelf gelijk wordt.</p></div></details>
+</section>
+
+<section>
+  <div id="vak-getuigen"></div>
+  <h3>Leg je eigen couplet</h3>
+  <p>Zeg iets. Zeg het nog eens. Geef dan antwoord. Die herhaling lijkt zuinig, maar ze lost iets op: tijdens de tweede keer heeft de zanger vier maten om te bedenken hoe het afloopt. Kies je regels en bepaal hoe treurig de blauwe toon ligt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="vers-rijm" role="group" aria-label="Kies een rijm"></div>
+    <div class="twee"><div class="groep"><span>De vraag, twee keer</span><div id="vers-a" role="group" aria-label="Kies de vraag"></div></div><div class="groep"><span>Het antwoord</span><div id="vers-b" role="group" aria-label="Kies het antwoord"></div></div></div>
+    <div id="vers-blad"></div>
+    <div class="twee"><div><label for="blauw">De blauwe toon <output id="o-blauw" for="blauw"></output></label><input type="range" id="blauw" min="0" max="100" value="40"></div><div class="groep"><span>Na elke regel</span><div class="rij" id="vers-antwoord" role="group" aria-label="Na elke regel"></div></div></div>
+    <button type="button" class="hoor" id="vers-hoor">Zing het</button>
+    <div id="vers-bord"></div>
+    <p id="vers-tekst" class="uitkomst" aria-live="polite"></p>
+    <p class="bij">De stem zingt alleen de klinkers. De medeklinkers doe je er zelf bij, hardop, als er niemand kijkt.</p>
+  </figure>
+  <p>Hetzelfde schema van twaalf maten in twintig jazzstijlen, met de akkoorden erbij, staat bij <a href="../jazz/#blues">jazz</a>.</p>
+  <details class="diep"><summary>Waarom de blauwe toon geen vaste plek heeft</summary><div class="diep-in"><p>Tussen de grondtoon en de kleine terts zitten op de piano 300 cent, tot de grote terts 400. Een cent is een honderdste van een halve toon. Zangers in de blues landen er vaak tussenin, en blijven daar ook niet stilliggen. Er zijn drie verklaringen die elkaar niet uitsluiten.</p><table><tr><th>Interval</th><th>Verhouding</th><th>Cent</th></tr><tr><td>Kleine terts, piano</td><td></td><td>300</td></tr><tr><td>Reine kleine terts</td><td>6 : 5</td><td>316</td></tr><tr><td>Neutrale terts</td><td>11 : 9</td><td>347</td></tr><tr><td>Reine grote terts</td><td>5 : 4</td><td>386</td></tr><tr><td>Grote terts, piano</td><td></td><td>400</td></tr><tr><td>Natuurzeven</td><td>7 : 4</td><td>969</td></tr><tr><td>Kleine septiem, piano</td><td></td><td>1000</td></tr></table><p>De eerste verklaring kijkt naar boventonen: de zevende boventoon ligt 31 cent lager dan de septiem op de piano en klinkt boven een grondtoon opvallend rustig. De tweede kijkt naar Afrikaanse toonstelsels waarin de octaaf anders verdeeld is. De derde zegt dat het geen toon is, maar een gebied waar je doorheen beweegt. Metingen aan oude opnames steunen vooral die laatste: dezelfde zanger raakt in één couplet verschillende hoogtes, afhankelijk van waar de melodie heen gaat.</p><p>Meer over boventonen en stemming staat bij <a href="../notenleer/">notenleer</a>.</p></div></details>
+  <details class="diep"><summary>Twaalf maten, of elf, of dertien en een half</summary><div class="diep-in"><p>W.C. Handy en andere bladmuziekschrijvers zetten de vorm vast: drie regels van vier maten, met de akkoorden van de eerste, vierde en vijfde trap. Een band heeft zo’n afspraak nodig. Een man alleen niet. Hij wisselt wanneer zijn regel af is. Bij Charley Patton, Blind Lemon Jefferson en John Lee Hooker tel je maten van wisselende lengte en rondjes die korter of langer uitvallen.</p><p>Er bestaan ook vaste blues van acht maten, zoals ‘Key to the Highway’, en van zestien. En er is de blues op één akkoord, die in de heuvels van Mississippi nooit wegging. Wie de twaalf maten tot kenmerk maakt, gooit een flink deel van de blues eruit.</p></div></details>
+</section>
+
+<section><div id="vak-koninginnen"></div></section>
+
+<section>
+  <div id="vak-alleen"></div>
+  <h3>Eén gitaar, drie baantjes</h3>
+  <p>Een band kost geld. Dus speelt je duim de bas, doen je vingers de melodie en stampt je voet de maat. Hoe je dat werk verdeelt, hangt af van waar je opgroeide. Zet de duim uit en merk wat er wegvalt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="streek" role="group" aria-label="Kies een streek"></div>
+    <button type="button" class="hoor" id="streek-hoor">Luister</button>
+    <div id="streek-bord"></div>
+    <p id="streek-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Zulke streken zijn achteraf getekend. Muzikanten reisden, en platen reisden sneller. Een jongen in Mississippi kon zijn halve repertoire van een grammofoon hebben.</p>
+  <details class="diep"><summary>Wie bepaalde eigenlijk wat blues was?</summary><div class="diep-in"><p>Zwarte muzikanten van rond 1925 speelden wat het publiek vroeg: walsen, balladen, kerkliederen, schlagers, countrydeuntjes. De platenmaatschappijen wilden iets anders. Ze zochten nieuw materiaal waarop ze het auteursrecht konden houden, en ze verdeelden hun catalogus in ‘race’ en ‘hillbilly’. Zwarte muzikanten moesten dus blues opnemen en witte muzikanten geen blues, wat ze op de veranda ook speelden.</p><p>Elijah Wald beschrijft in <i>Escaping the Delta</i> hoe dat ons beeld heeft gevormd. De Mississippi Sheiks verkochten honderdduizenden platen met een viool, en vallen buiten het plaatje. Son House verkocht bijna niets en staat er middenin. Wat jij als echte blues herkent, is voor een deel gekozen door witte verzamelaars in de jaren vijftig en zestig, die van het ruwe en eenzame hielden.</p></div></details>
+</section>
+
+<section>
+  <div id="vak-crisis"></div>
+  <h3>Robert Johnson: klopt dat?</h3>
+  <p>Er zijn 29 liedjes, een handvol foto’s en heel veel verhalen. Welke daarvan houden stand?</p>
+  <ul class="kaarten vast" id="zeg"></ul>
+  <p>Het duivelsverhaal zegt meer over wie het vertelt. In de kerk heette de blues duivelsmuziek. Voor een blueszanger was dat ook gewoon goede reclame.</p>
+</section>
+
+<section><div id="vak-trek"></div></section>
+
+<section>
+  <div id="vak-stroom"></div>
+  <h3>Waarom de gitaar aan de stroom moest</h3>
+  <p>Op een veranda hoort iedereen je. In een kroeg in Chicago praat het publiek erdoorheen, en hoe voller het wordt, hoe harder iedereen gaat praten om zichzelf te verstaan. Vul de zaak en kijk wie de gitaar nog hoort.</p>
+  <figure class="proef vast">
+    <canvas id="p-kroeg" role="img" aria-label="Bovenaanzicht van een kroeg. Gasten die de gitaar horen zijn geel, de anderen grijs. Twee balken vergelijken lawaai en gitaar in decibel."></canvas>
+    <div class="twee"><div><label for="gasten">Gasten <output id="o-gasten" for="gasten"></output></label><input type="range" id="gasten" min="2" max="200" value="20"></div><div class="groep"><span>De muzikant speelt</span><div class="rij" id="kroeg-gitaar" role="group" aria-label="Kies een gitaar"></div></div></div>
+    <button type="button" class="hoor" id="kroeg-hoor">Luister op drie meter</button>
+    <p id="kroeg-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Toen de versterker er eenmaal stond, zette iemand hem te hard. De buizen konden de golf niet meer volgen en sneden de toppen eraf. Officieel was dat een storing.</p>
+  <figure class="proef vast">
+    <canvas id="p-golf" role="img" aria-label="Een geluidsgolf die tegen de grens van de versterker botst. De toppen worden plat."></canvas>
+    <div><label for="open">De volumeknop <output id="o-open" for="open"></output></label><input type="range" id="open" min="0" max="100" value="45"></div>
+    <button type="button" class="hoor" id="golf-hoor">Speel</button>
+    <p id="golf-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>De rekensom achter een rumoerige kroeg</summary><div class="diep-in"><p>Mensen gaan harder praten als hun omgeving lawaaiig is. Dat heet het Lombard-effect. In een volle zaal versterkt iedereen elkaar. De Deense akoesticus Jens Holger Rindel maakte er in 2010 een eenvoudig model van. Een zaal is ‘vol voor het oor’ als het gemiddelde lawaai 71 decibel is. Praten op een meter afstand gaat dan nog net. Dat gebeurt bij</p><div class="formule"><math display="block"><mrow><msub><mi>N</mi><mtext>vol</mtext></msub><mo>=</mo><mfrac><mi>V</mi><mrow><mn>20</mn><mi>T</mi></mrow></mfrac></mrow></math></div><p>gasten, met <i>V</i> het volume in kubieke meter en <i>T</i> de nagalm in seconden. Elke verdubbeling van het aantal gasten geeft er 6 decibel bij. Zonder het Lombard-effect zouden het er 3 zijn. Deze kroeg meet 250 kubieke meter en galmt 0,6 seconde. Bij 21 gasten is hij vol voor het oor, terwijl er nog stoelen genoeg zijn.</p><p>De sterkte van de drie gitaren op een meter afstand (78, 84 en 104 decibel) is een schatting van deze pagina. Een gitaar die twee decibel onder het lawaai zit, telt als net hoorbaar.</p></div></details>
+  <h3>Een harmonica achterstevoren gebruiken</h3>
+  <p>De mondharmonica van een paar dubbeltjes kwam uit Duitsland en was gemaakt voor volksliedjes. Zwarte muzikanten ontdekten dat hij beter wordt als je hem verkeerd gebruikt: in een andere toonsoort dan erop staat, en vooral zuigend. Houd een vakje ingedrukt. De ronde vakjes zijn gebogen tonen, die de fabriek er niet in heeft gestopt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="harp-pos" role="group" aria-label="Kies hoe je speelt"></div>
+    <div id="harp" role="group" aria-label="Mondharmonica met tien gaten. Boven de nummers blazen, eronder zuigen."></div>
+    <div class="uitleg-kleur"><span style="--k:#9fdcc6">hoort bij het thuisakkoord</span><span style="--k:#8cc0f8">blauwe toon</span><span style="--k:#fff">boven de nummers blazen, eronder zuigen</span></div>
+    <div class="rij"><button type="button" class="hoor" id="harp-band">Zet de band eronder</button><span class="bij">Cijfertoetsen 1 tot en met 0 zuigen, met shift blazen.</span></div>
+    <p id="harp-stand" class="uitkomst" aria-live="polite"></p>
+    <svg id="p-riet" viewBox="0 0 560 244" role="img" aria-label="Doorsnede van mond en harmonica, met twee metalen tongetjes in één gat."></svg>
+    <p id="harp-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Little Walter hield er een goedkope microfoon tegenaan en stak die in een gitaarversterker. Zo werd een zakinstrument de blazerssectie van Chicago.</p>
+  <details class="diep"><summary>Waarom je alleen tot het andere tongetje kunt buigen</summary><div class="diep-in"><p>In elk gat zitten twee metalen tongen: één die reageert op blazen en één op zuigen. Zuig je gewoon, dan werkt vooral de zuigtong. Maak je de holte achter je tong groter, dan trekt je mond de toon omlaag. Vlak boven de toon van de blaastong gaat die meedoen, als een deur die naar buiten opengaat. Samen landen ze op een toon ertussen.</p><p>Daarom hangt de ruimte af van het verschil tussen de twee. Bij gat 3 liggen B en G vier halve tonen uit elkaar en zijn er drie gebogen tonen mogelijk. Bij gat 5 liggen F en E naast elkaar en kan er bijna niets. De pagina rekent alle vakjes met die ene regel uit. Bij de hoge gaten ligt de blaastoon bovenaan, en daar buig je dus blazend.</p></div></details>
+</section>
+
+<section>
+  <div id="vak-wijken"></div>
+  <h3>Eén noot die blijft staan</h3>
+  <p>B.B. King speelde zelden akkoorden en kon naar eigen zeggen niet tegelijk zingen en spelen. Zijn gitaar kreeg haar eigen regels, als een tweede zangeres. Wat maakt één noot tot een stem? De weg ernaartoe en wat er daarna mee gebeurt.</p>
+  <figure class="proef vast">
+    <canvas id="p-noot" role="img" aria-label="De hoogte van één noot in de tijd: eerst omhoog geduwd, daarna trillend."></canvas>
+    <div class="rij" id="noot-keuze" role="group" aria-label="Kies een manier"></div>
+    <div class="twee">
+      <div><label for="n-op">Omhoog duwen <output id="o-n-op" for="n-op"></output></label><input type="range" id="n-op" min="0" max="300" step="25" value="200"></div>
+      <div><label for="n-na">Wachten met trillen <output id="o-n-na" for="n-na"></output></label><input type="range" id="n-na" min="0" max="120" step="5" value="35"></div>
+      <div><label for="n-diep">Diepte van het trillen <output id="o-n-diep" for="n-diep"></output></label><input type="range" id="n-diep" min="0" max="120" step="5" value="45"></div>
+      <div><label for="n-snel">Snelheid <output id="o-n-snel" for="n-snel"></output></label><input type="range" id="n-snel" min="2" max="10" step="0.2" value="5.6"></div>
+    </div>
+    <div class="rij"><button type="button" class="hoor" id="noot-gitaar">Op gitaar</button><button type="button" class="hoor" id="noot-stem">Gezongen</button></div>
+    <p id="noot-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Hoe hard je moet trekken voor twee toetsen</summary><div class="diep-in"><p>De toon van een snaar volgt uit zijn lengte <i>L</i>, de spankracht <i>F</i> en het gewicht per meter <i>μ</i>:</p><div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>L</mi></mrow></mfrac><msqrt><mfrac><mi>F</mi><mi>μ</mi></mfrac></msqrt></mrow></math></div><p>Twee halve tonen hoger is een factor 1,122. De spankracht staat onder een wortel, dus die moet met het kwadraat daarvan omhoog: 26 procent erbij. Dat haal je met één vinger, door de snaar een kleine centimeter opzij te duwen. Dunne snaren onder weinig spanning maken het makkelijker. Albert King stemde zijn gitaar laag en trok zo grote stukken omlaag, want hij speelde linkshandig op een gitaar met de snaren andersom.</p><p>Bij de fles aan de muur verandert juist <i>L</i>. Daarom komt daar elke toon even gemakkelijk langs.</p></div></details>
+</section>
+
+<section><div id="vak-overzee"></div></section>
+
+<section>
+  <div id="vak-rock"></div>
+  <h3>Wie had het eerst?</h3>
+  <p>Deze liedjes ken je misschien van een rockband. Bijna allemaal hebben ze een ouder leven. Soms wist de schrijver ervan en werd er betaald. Soms kwam er eerst een advocaat aan te pas.</p>
+  <ul class="kaarten vast" id="raad"></ul>
+  <p id="raad-tekst" class="uitkomst" aria-live="polite"></p>
+  <details class="diep"><summary>Lenen, stelen en het papier waarop het staat</summary><div class="diep-in"><p>In de blues was een regel van een ander hergebruiken geen diefstal. Coupletten zwierven rond, zoals grappen rondzwerven. Robert Johnson bouwde ‘Sweet Home Chicago’ op een ouder liedje van Kokomo Arnold. Zolang iedereen arm was en iedereen leende, deed het weinig kwaad.</p><p>Auteursrecht kent dat systeem niet. Het wil één naam en één datum. Wie in de jaren twintig opnam, kreeg meestal een vast bedrag en stond de rechten af, vaak zonder dat het erbij gezegd werd. Later werd er miljoenen aan verdiend door wie het papier had. Willie Dixon richtte in de jaren tachtig met geld uit zijn schikkingen de Blues Heaven Foundation op, die muzikanten hielp hun rechten terug te halen. Hij wist hoe het werkte. Hij had er zelf dertig jaar aan de verkeerde kant van gezeten.</p></div></details>
+</section>
+
+<section><div id="vak-door"></div></section>
+<section><div id="vak-bron"></div></section>
+<section><div id="vak-nu"></div></section>
+
+<section id="bronnen">
+  <h2>Verder lezen en luisteren</h2>
+  <p>Kies uit elk tijdvak één opname en zet die drie keer op. Luister eerst naar de stem, dan naar wat er gebeurt als de stem zwijgt, dan naar de voet.</p>
+  <ul class="literatuur">
+    <li>Gerhard Kubik, <i>Africa and the Blues</i> (1999). Wat je over de wortels kunt weten en wat niet.</li>
+    <li>LeRoi Jones (Amiri Baraka), <i>Blues People</i> (1963). De geschiedenis van zwart Amerika, gelezen door zijn muziek.</li>
+    <li>Angela Davis, <i>Blues Legacies and Black Feminism</i> (1998). Over Ma Rainey, Bessie Smith en Billie Holiday.</li>
+    <li>Elijah Wald, <i>Escaping the Delta</i> (2004). Robert Johnson zonder duivel.</li>
+    <li>Bruce Conforth en Gayle Dean Wardlow, <i>Up Jumped the Devil</i> (2019). De meest uitgezochte biografie van Johnson.</li>
+    <li>Robert Palmer, <i>Deep Blues</i> (1981). Van de Delta naar Chicago, geschreven als een reis.</li>
+    <li>Jeff Todd Titon, <i>Early Downhome Blues</i> (1977). Muzikale analyse van de platen uit de jaren twintig.</li>
+    <li>Marybeth Hamilton, <i>In Search of the Blues</i> (2007). Over de verzamelaars die bepaalden wat echt was.</li>
+  </ul>
+  <details class="diep"><summary>Bronnen en verantwoording</summary><div class="diep-in">
+    <p>Geschreven in december 2026. Alle muziek en alle coupletten zijn voor deze pagina gemaakt. Ze volgen de regels van een stijl en doen geen bestaande opname na.</p>
+    <p>Jaartallen en namen zijn nagelopen op Wikipedia, onder meer bij <a href="https://en.wikipedia.org/wiki/Blues">Blues</a>, <a href="https://en.wikipedia.org/wiki/Origins_of_the_blues">Origins of the blues</a>, <a href="https://en.wikipedia.org/wiki/Diddley_bow">Diddley bow</a>, <a href="https://en.wikipedia.org/wiki/Stono_Rebellion">Stono Rebellion</a>, <a href="https://en.wikipedia.org/wiki/Slave_Songs_of_the_United_States">Slave Songs of the United States</a>, <a href="https://en.wikipedia.org/wiki/Gandy_dancer">Gandy dancer</a>, <a href="https://en.wikipedia.org/wiki/Dallas_Blues">Dallas Blues</a>, <a href="https://en.wikipedia.org/wiki/Crazy_Blues">Crazy Blues</a>, <a href="https://en.wikipedia.org/wiki/Race_record">Race record</a>, <a href="https://en.wikipedia.org/wiki/Paramount_Records">Paramount Records</a>, <a href="https://en.wikipedia.org/wiki/Ma_Rainey">Ma Rainey</a>, <a href="https://en.wikipedia.org/wiki/Blind_Lemon_Jefferson">Blind Lemon Jefferson</a>, <a href="https://en.wikipedia.org/wiki/Charley_Patton">Charley Patton</a>, <a href="https://en.wikipedia.org/wiki/Son_House">Son House</a>, <a href="https://en.wikipedia.org/wiki/Skip_James">Skip James</a>, <a href="https://en.wikipedia.org/wiki/Memphis_Minnie">Memphis Minnie</a>, <a href="https://en.wikipedia.org/wiki/Great_Mississippi_Flood_of_1927">de overstroming van 1927</a>, <a href="https://en.wikipedia.org/wiki/Mississippi_State_Penitentiary">Parchman</a>, <a href="https://en.wikipedia.org/wiki/Rhythm_Club_fire">de brand in Natchez</a>, <a href="https://en.wikipedia.org/wiki/King_Biscuit_Time">King Biscuit Time</a>, <a href="https://en.wikipedia.org/wiki/Muddy_Waters">Muddy Waters</a>, <a href="https://en.wikipedia.org/wiki/Howlin%27_Wolf">Howlin’ Wolf</a>, <a href="https://en.wikipedia.org/wiki/John_Lee_Hooker">John Lee Hooker</a>, <a href="https://en.wikipedia.org/wiki/B.B._King">B.B. King</a>, <a href="https://en.wikipedia.org/wiki/Willie_Dixon">Willie Dixon</a>, <a href="https://en.wikipedia.org/wiki/American_Folk_Blues_Festival">American Folk Blues Festival</a>, <a href="https://en.wikipedia.org/wiki/British_blues">British blues</a>, <a href="https://en.wikipedia.org/wiki/Cuby_%2B_Blizzards">Cuby + Blizzards</a>, <a href="https://en.wikipedia.org/wiki/Hill_country_blues">Hill country blues</a>, <a href="https://en.wikipedia.org/wiki/Alligator_Records">Alligator Records</a>, <a href="https://en.wikipedia.org/wiki/Mississippi_Blues_Trail">Mississippi Blues Trail</a> en <a href="https://en.wikipedia.org/wiki/Buddy_Guy">Buddy Guy</a>.</p>
+    <p>Robert Johnson: <a href="https://en.wikipedia.org/wiki/Robert_Johnson">Wikipedia</a> en de <a href="https://www.nps.gov/">National Park Service</a>. Lenen en betalen: <a href="https://www.loudersound.com/">Louder, How the blues was stolen</a>. Lawaai in een volle zaal: J.H. Rindel, <i>Verbal communication and noise in eating establishments</i>, Applied Acoustics 71 (2010), en <a href="https://odeon.dk/">zijn artikel voor BNAM 2012</a>. Mondharmonica: <a href="https://en.wikipedia.org/wiki/Richter-tuned_harmonica">Richter-tuned harmonica</a>. Inwoners van Chicago: <a href="https://en.wikipedia.org/wiki/Great_Migration_(African_American)">Great Migration</a>; de aantallen voor 1920, 1930 en 1950 zijn uit percentages afgeleid, en de kaart trekt daartussen een rechte lijn.</p>
+    <p>Het laatste jaar: <a href="https://bluesmatters.com/">Blues Matters over de Blues Music Awards 2026</a>, <a href="https://bluesroadhouse.com/">Blues Roadhouse over de Grammy’s van 2026</a>, <a href="https://www.alligator.com/">Alligator Records</a> en <a href="https://en.wikipedia.org/wiki/Sinners_(2025_film)">Sinners</a>. Cuby: <a href="https://cubymuseumgrolloo.nl/">het C+B Museum in Grolloo</a>.</p>
+    <p>Algemene kennis, niet per stuk opgezocht: een deel van de anekdotes en luistervoorbeelden, de natuurkunde van snaar en tongetje, de theorieën over de blauwe toon, de streekstijlen en de literatuurlijst. De kaart is gemaakt met gegevens van <a href="https://www.naturalearthdata.com/">Natural Earth</a>, publiek domein.</p></div></details>
+</section>
+<footer><p><a href="../">← Alle onderwerpen</a></p><p>Verwant: <a href="../jazz/">jazz</a>, <a href="../metal/">hardrock en metal</a>, <a href="../soul-en-funk/">soul en funk</a>, <a href="../hiphop/">hiphop</a> en <a href="../notenleer/">notenleer</a>.</p></footer>
+</main>
+<div id="balk" hidden><span id="balk-tekst"></span><button type="button" id="balk-stop">Stop</button></div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="klank.js?v=1"></script>
+<script src="stijlen.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="tijdperken.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="rails.js?v=1"></script>
+<script src="vers.js?v=1"></script>
+<script src="streken.js?v=1"></script>
+<script src="raad.js?v=1"></script>
+<script src="kroeg.js?v=1"></script>
+<script src="harp.js?v=1"></script>
+<script src="noot.js?v=1"></script>
+<script src="reis.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+/* De draad aan de muur (diddley bow). Slepen verschuift de fles, tikken plukt de draad. De toonhoogte volgt uit de lengte die overblijft: f = 110 / (1 - x). */
+(function () {
+  'use strict';
+  const { $, INKT, KLEUR, doek, lijn, vlak, rond, tekst, planken, teken, klem, stil } = window.Teken, S = window.Speler, K = window.Klank, cv = $('p-draad'), uitleg = $('draad-tekst');
+  const PLEK = o => 1 - 2 ** (-o / 12), MERK = [[0, 'thuis', 'gitaar'], [3.4, 'blauw', 'blauw'], [5, 'vierde', ''], [7, 'vijfde', ''], [10, 'blauw', 'blauw'], [12, 'thuis', 'gitaar'], [15.4, 'blauw', 'blauw'], [19, 'vijfde', ''], [24, 'thuis', 'gitaar']], TOP = PLEK(26); let x = PLEK(7), slag = 0, motor = null, laden = null, raf = 0;
+  const maat = b => { const l = b < 600 ? 26 : 70, r = b - (b < 600 ? 20 : 60); return { l, r, X: p => l + 14 + p / TOP * (r - l - 60) }; }, hz = () => 110 / (1 - x);
+  async function aan() { await S.start(); if (motor) return motor; laden ||= (async () => { try { await S.ctx.audioWorklet.addModule('snaarmotor.js?v=1'); const n = new AudioWorkletNode(S.ctx, 'snaar', { numberOfInputs: 0, outputChannelCount: [1] }); n.connect(S.uit); return { stuur: d => n.port.postMessage(d) }; } catch (e) { let oud = null; return { stuur: d => { if (d.tik) { oud?.weg(); S.tik(K.los({ i: 'staal', m: 45 + 12 * Math.log2(d.f / 110), d: 2.5, v: .9 })).then(q => { oud = q; }); } } }; } })(); return motor = await laden; }
+  async function pluk(v = .9, nu = true) { const m = await aan(); m.stuur({ f: hz(), nu, los: false }); m.stuur({ tik: v, f: hz() }); slag = performance.now(); zeg(); rol(); }
+  async function zet(p) { x = klem(p, 0, TOP); teken_(); if (motor) motor.stuur({ f: hz() }); zeg(); }
+  function zeg() { const o = 12 * Math.log2(1 / (1 - x)), d = MERK.reduce((a, m) => Math.abs(m[0] - o) < Math.abs(a[0] - o) ? m : a), ver = Math.abs(d[0] - o); cv.setAttribute('aria-valuenow', Math.round(o * 10) / 10); cv.setAttribute('aria-valuetext', `${o.toFixed(1).replace('.', ',')} halve tonen boven de losse draad`); uitleg.textContent = ver < .55 ? { thuis: 'Hier ben je thuis. Een zin die hier eindigt, klinkt af.', blauw: 'Dit is een blauwe toon. Hij ligt tussen twee pianotoetsen in en klinkt alsof iemand iets niet zegt.', vierde: 'De vierde toon. Hij hangt en wil verder omlaag.', vijfde: 'De vijfde toon. Stevig, een goede plek om te beginnen.' }[d[1]] : 'Hier staat geen streep, en toch mag het. De fles kent geen verkeerde plek, alleen een weg erheen.'; }
+  function teken_() {
+    const { c, b, h } = doek(cv); if (!b) return; const { l, r, X } = maat(b), y = h * .36, smal = b < 600; planken(c, b, h, 6);
+    MERK.forEach(([o, n, k], i) => { const p = X(PLEK(o)), kl = k ? KLEUR[k] : '#6f5a45'; c.globalAlpha = .92; vlak(c, p - (k ? 7 : 3), y + 26, k ? 14 : 6, h * .26, kl, 2); c.globalAlpha = 1; if (!smal || i < 6 || n === 'thuis') tekst(c, n, p + (o === 0 ? 4 : 0), y + 26 + h * .26 + 19, INKT, o === 0 && smal ? 'center' : 'center', k === 'gitaar', smal ? 13 : 15); });
+    /* blik onder de linkerkant, spijkers, draad */
+    vlak(c, l - 22, y - 9, 26, 62, '#c3ccd4', 4); vlak(c, l - 22, y + 4, 26, 34, KLEUR.stem, 0); [l - 14, r + 6].forEach(p => { rond(c, p, y - 14, 6, '#8d99a3', 2); });
+    const t = (performance.now() - slag) / 1000, A = slag && !stil ? 9 * Math.exp(-t * 1.6) : 0, xb = X(x), eind = r + 6, pt = [[l - 14, y - 14], [l + 6, y - 3]]; if (x > .004) pt.push([xb, y + 1]); const van = x > .004 ? xb : l + 6; for (let i = 1; i <= 40; i++) { const q = i / 40; pt.push([van + (eind - van) * q, y - 14 * q + A * Math.sin(Math.PI * q) * Math.sin(t * 95) + (x > .004 ? 1 - q : -3 * (1 - q))]); } lijn(c, pt, '#4b545c', 3.2);
+    c.save(); c.translate(xb, y); c.rotate(-.12); vlak(c, -13, -74, 26, 84, '#58b4a5', 9); vlak(c, -6, -104, 12, 36, '#58b4a5', 3); vlak(c, -8, -108, 16, 8, '#2f7d70', 2); vlak(c, -8, -64, 5, 62, '#b9e8df', 3); vlak(c, -13, -46, 26, 24, '#fff4d9', 0); c.restore();
+  }
+  const rol = () => { cancelAnimationFrame(raf); const f = () => { teken_(); if (performance.now() - slag < 3200 && !stil) raf = requestAnimationFrame(f); }; f(); };
+  const uit = e => { const r = cv.getBoundingClientRect(), m = maat(r.width); return (e.clientX - r.left - m.X(0)) / (m.X(TOP) - m.X(0)) * TOP; }; let hand = false;
+  cv.addEventListener('pointerdown', e => { if (e.button) return; stopVoor(); S.stop(); hand = true; cv.setPointerCapture(e.pointerId); zet(uit(e)); pluk(); e.preventDefault(); }); cv.addEventListener('pointermove', e => { if (hand) zet(uit(e)); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { hand = false; }));
+  cv.addEventListener('keydown', e => { const o = 12 * Math.log2(1 / (1 - x)), d = { ArrowRight: .5, ArrowLeft: -.5, ArrowUp: .5, ArrowDown: -.5 }[e.key]; if (d) { e.preventDefault(); zet(PLEK(Math.max(0, o + d))); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); stopVoor(); S.stop(); pluk(); } });
+  /* voorspelen: [wanneer in ms, halve tonen, plukken] */
+  const DEUN = [[0, 10, 1], [260, 12, 0], [900, 12, 1], [1250, 10, 1], [1550, 7, 0], [2300, 0, 1], [2650, 0, 1], [3000, 3, 1], [3180, 3.5, 0], [3800, 0, 0], [4700, 7, 1], [4900, 5, 0], [5300, 3.4, 1], [5900, 0, 0], [6900, 10, 1], [7060, 12, 0], [7600, 14.5, 1], [7750, 15.5, 0], [8200, 12, 0], [8900, 10, 1], [9200, 7, 0], [9700, 3.3, 1], [10100, 0, 0]]; let klokken = [];
+  const stopVoor = () => { klokken.forEach(clearTimeout); klokken = []; motor?.stuur({ los: true }); };
+  S.hoor('draad-voor', 'Een deuntje op één draad', async ik => { await aan(); if (!ik()) return; klokken = DEUN.map(([t, o, p]) => setTimeout(() => { zet(PLEK(o)); if (p) pluk(.9, false); }, t)); klokken.push(setTimeout(() => S.stop(), 12500)); }, stopVoor);
+  teken(teken_);
+})();
