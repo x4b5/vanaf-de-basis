@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="zwermen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zwermen, vanaf de basis</title>
+<meta name="description" content="Hoe vliegen duizenden spreeuwen als één geheel, zonder leider? Bestuur zelf een zwerm, laat een valk aanvallen en ontdek wat er gemeten is.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Oleo+Script:wght@700&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="zwermen.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Zwermen</h1>
+      <div><p class="lede">Duizenden spreeuwen draaien als één wolk door de lucht, en geen enkele vogel heeft de leiding. Hieronder vliegt zo'n zwerm op drie eenvoudige regels. Zet er een uit en kijk wat er stukgaat. Of jaag er met je muis of vinger doorheen: dan ben jij de valk.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="lucht">
+      <div class="luchtknoppen">
+        <div class="keuzerij" role="group" aria-label="Regels aan of uit"><button type="button" class="regel" data-regel="afstand" aria-pressed="true"><i style="--k:#e8590c"></i>Houd afstand</button><button type="button" class="regel" data-regel="richting" aria-pressed="true"><i style="--k:#1f6fd6"></i>Draai mee</button><button type="button" class="regel" data-regel="bijeen" aria-pressed="true"><i style="--k:#1f8a4c"></i>Blijf bijeen</button></div>
+        <div class="keuzerij"><button type="button" class="valkknop" id="lucht-valk">Laat een valk los</button><button type="button" id="lucht-weer">Begin opnieuw</button><button type="button" data-pauze="lucht">Pauze</button></div>
+      </div>
+      <canvas id="lucht" role="img" aria-label="Een zwerm vogels die als één geheel rondvliegt"></canvas>
+      <div class="onder"><p class="uitkomst" id="lucht-tekst" aria-live="polite"></p><div class="stapel"><p id="lucht-maat"></p><p class="bij">Dit is een rekenmodel in een plat vlak, geen opname van echte vogels.</p></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="regels">
+    <h2>Geen leider en geen telepathie</h2>
+    <p>Wie een zwerm ziet, zoekt vanzelf naar een baas. De Britse vogelkenner Edmund Selous keek meer dan dertig jaar en vond er geen. Zijn verklaring, in een boek uit 1931: de vogels lezen elkaars gedachten.</p>
+    <p>Het kan eenvoudiger. In 1986 liet programmeur Craig Reynolds stipjes over een scherm vliegen die alleen naar hun buren keken. Houd afstand, vlieg dezelfde kant op en blijf in de buurt. Er kwam een zwerm uit die niemand had getekend. Zes jaar later vlogen er met zijn methode vleermuizen door de film <i>Batman Returns</i>.</p>
+    <p>Hier zie je één vogel, de gele, met zijn drie wensen. Versleep de buren. De dikke donkere pijl is de optelsom: daar stuurt hij heen.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="vogel-svg" role="group" aria-label="Een gele vogel met drie buren die je kunt verslepen"></svg></figure>
+      <div class="stapel"><p class="regel"><i style="--k:#e8590c"></i>Weg van wie te dichtbij komt</p><p class="regel"><i style="--k:#1f6fd6"></i>Dezelfde kant op als de buren</p><p class="regel"><i style="--k:#1f8a4c"></i>Naar het midden van de buren</p><p class="uitkomst" id="vogel-tekst" aria-live="polite"></p></div>
+    </div>
+    <p>Elke vogel maakt die som, telkens opnieuw. Als iedereen het tegelijk doet, ontstaat er iets dat in geen enkele vogel zit: een vorm, een draai, een gat dat weer dichtgroeit. Dat heet <b>emergentie</b>. Het is net een file: die bestaat uit auto's, maar geen auto heeft hem gemaakt, en hij kan achteruit bewegen terwijl alle auto's vooruit willen.</p>
+    <p>Een kloppend plaatje is nog geen bewijs. Reynolds wilde een mooie animatie maken, geen spreeuw verklaren. Andere regels kunnen dezelfde wolk geven. Daarvoor moet je naar echte vogels kijken.</p>
+    <details class="diep"><summary>De som die elke vogel in dit model maakt</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi mathvariant="bold">f</mi><mo>=</mo><msub><mi>w</mi><mi>a</mi></msub><munder><mo>∑</mo><mrow><mi>j</mi><mo>:</mo><msub><mi>d</mi><mi>j</mi></msub><mo>&lt;</mo><mi>r</mi></mrow></munder><mo>(</mo><mfrac><msub><mi>d</mi><mi>j</mi></msub><mi>r</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo><msub><mi mathvariant="bold">e</mi><mi>j</mi></msub></mrow></math><math display="block"><mrow><mo>+</mo><msub><mi>w</mi><mi>r</mi></msub><mo>(</mo><mover><mi mathvariant="bold">h</mi><mo>¯</mo></mover><mo>−</mo><mi mathvariant="bold">h</mi><mo>)</mo><mo>+</mo><msub><mi>w</mi><mi>b</mi></msub><mi>g</mi><mo>(</mo><mi>D</mi><mo>)</mo><mi mathvariant="bold">c</mi></mrow></math><p><b>f</b> is de stuurkracht. <b>e</b><sub>j</sub> wijst naar buur <i>j</i> op afstand <i>d<sub>j</sub></i>, <i>r</i> is 1,7 lichaamslengtes. <b>h</b> is de eigen richting, met een streep erboven de gemiddelde richting van de buren. <b>c</b> wijst naar het midden van de buren op afstand <i>D</i>, en <i>g</i> groeit met die afstand tot een maximum. De drie knoppen zetten de gewichten <i>w</i> op 1 of 0.</p></div>
+      <p>Elke vogel let op zijn zeven dichtstbijzijnde buren buiten een blinde hoek van ruim 50 graden achter hem. Er komt wat willekeur bij, en een zachte trek naar het midden van het beeld, zoals echte spreeuwen bij hun slaapplaats blijven. Het model kent geen hoogte, wind of zwaartekracht. Realistischere modellen, zoals StarDisplay uit Groningen, laten vogels ook hellen in de bocht.</p>
+      <p>Natuurkundigen onderzochten een nog kalere versie. In het model van Tamás Vicsek en anderen (1995) is er alleen meedraaien, plus ruis. Bij weinig ruis of hoge dichtheid springt de groep van wanorde naar orde, ongeveer zoals een magneet dat doet.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="zeven">
+    <h2>Op wie let een spreeuw?</h2>
+    <p>Dat werd gemeten in Rome. 's Winters slapen er duizenden spreeuwen bij station Termini. Italiaanse natuurkundigen zetten er camera's op dertig meter hoogte en rekenden uit waar elke vogel in de ruimte vloog, in groepen tot 2.600 stuks.</p>
+    <p>Je zou verwachten dat een spreeuw let op iedereen binnen een bepaalde afstand. Dat bleek niet te passen. In dichte en in ijle zwermen reikte de invloed even ver, geteld in vogels: ongeveer <b>zes tot zeven buren</b>, of die nu dichtbij of ver weg waren. Wat maakt dat uit? Laat dezelfde valk door twee zwermen vliegen.</p>
+    <div class="naast gelijk kaal">
+      <div class="stapel"><h3>Een vast aantal buren</h3><figure class="plaat"><canvas id="sky-aantal" role="img" aria-label="Zwerm waarin elke vogel op een vast aantal buren let"></canvas></figure><div><label for="buren">Let op <output id="o-buren" for="buren"></output></label><input type="range" id="buren" min="1" max="15" step="1" value="7"></div></div>
+      <div class="stapel"><h3>Iedereen binnen een afstand</h3><figure class="plaat"><canvas id="sky-afstand" role="img" aria-label="Zwerm waarin elke vogel op iedereen binnen een vaste afstand let"></canvas></figure><div><label for="straal">Let op alles binnen <output id="o-straal" for="straal"></output></label><input type="range" id="straal" min="1.5" max="6" step="0.5" value="2.5"></div></div>
+    </div>
+    <div class="keuzerij" style="margin-top:18px"><button type="button" class="valkknop" id="sky-valk">Laat de valk los</button><button type="button" id="sky-weer">Begin opnieuw</button></div>
+    <p class="uitkomst" id="sky-tekst" aria-live="polite"></p>
+    <p>De onderzoekers deden zelf ook zo'n rekenproef. Met een vaste afstand raakte 43 procent van de brokstukken los als eenling, met een vast aantal 5 procent. Een spreeuw die op zeven buren let, blijft verbonden als de zwerm uitrekt.</p>
+    <figure class="foto"><img src="foto/rome.jpg" width="800" height="1008" style="max-width:30rem" alt="Honderden spreeuwen als stippen in een paarsblauwe avondlucht, met een palm en donkere bomen eronder." loading="lazy"><figcaption>Spreeuwen boven station Termini in Rome, december 2024. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Starling_murmuration_at_Rome%27s_termini_station_01.jpg">Moskenes</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en bijgesneden.</figcaption></figure>
+    <h3>Hoe zeker is die zeven?</h3>
+    <p>Niemand heeft een spreeuw zien tellen. Het getal is afgeleid uit de plek van de vogels, in tien zwermen, op één slaapplaats. Een andere rekenmethode kwam voor dezelfde Romeinse zwermen eerst op 21 uit, en na correctie op bijna 8. Bij kauwen is het ook 7 tot 8, maar alleen op weg naar huis. Jagen ze samen een vos weg, dan letten ze op alles binnen vijf meter. Zeven is dus een goed onderbouwde schatting voor spreeuwen, geen wet voor zwermen.</p>
+    <details class="diep"><summary>Hoe je buren telt die je niet kunt aanwijzen</summary><div class="diep-in">
+      <p>Ballerini en anderen (2008) keken waar de naaste buur zich bevindt. Recht voor en achter een spreeuw is opvallend vaak niemand. Bij de tweede en derde buur is dat patroon zwakker, en vanaf een bepaalde buur is het weg. Die grens lag bij 6,5 ± 0,9 buren. De gemiddelde afstand tot de naaste buur liep intussen uiteen van 0,68 tot 1,51 meter. Uitgedrukt in meters schoof de grens mee met de dichtheid (<i>R</i>² = 0,78), uitgedrukt in buren niet (<i>R</i>² = 0,0002).</p>
+      <p>Bialek en anderen (2012) gebruikten alleen hoe sterk vliegrichtingen op elkaar lijken. Ze zochten het eenvoudigste model dat die gelijkenis verklaart en vonden 21,2 ± 1,7 buren. Vogels wisselen onderweg van buur, waardoor de methode te hoog uitkomt. Geijkt met een simulatie werd het ongeveer 7,8.</p>
+      <p>Perna en anderen (2014) waarschuwen dat vaste posities in een groep, of meetruis, op een regel kunnen lijken die er niet is. Pearce en anderen (2014) denken dat buren alleen niet genoeg zijn. In hun model let een vogel ook op het patroon van licht en donker om zich heen, waardoor een zwerm vanzelf net niet ondoorzichtig wordt.</p>
+      <p>In het proefje hierboven geeft een afstand van 2,5 lichaamslengtes voor de aanval gemiddeld bijna zeven buren, dus de start is gelijk. In veertien proefaanvallen viel de linkerzwerm in 2 tot 5 stukken uiteen en de rechter in 10 tot 18, losse vogels meegeteld.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="golf-deel">
+    <h2>Een bericht dat sneller vliegt dan de vogels</h2>
+    <p>Als elke vogel op zeven buren let, hoe weet de achterkant dan dat de voorkant draait? Het bericht wordt doorgegeven, van buur naar buur. In twaalf gefilmde bochten begon het steeds bij een paar vogels die dicht bij elkaar vlogen. Vandaar liep de draai met 20 tot 40 meter per seconde door de groep, terwijl de vogels zelf 7 tot 12 meter per seconde vlogen. Een zwerm van 400 is in ruim een halve seconde om.</p>
+    <p>Bij een aanval zie je nog iets anders: een donkere band die door de zwerm rolt. Het lijkt alsof de vogels samenpersen. Volgens een model uit Groningen kantelen ze alleen even opzij, waardoor je meer vleugel ziet. Stel hieronder zelf zo'n golf in.</p>
+    <figure class="plaat"><canvas id="golf" role="img" aria-label="Vijf rijen vogels van opzij. Een voor een kantelen ze, waardoor een donkere band van links naar rechts loopt"></canvas></figure>
+    <div class="naast kaal">
+      <div class="stapel"><div><label for="reactie">Reactietijd <output id="o-reactie" for="reactie"></output></label><input type="range" id="reactie" min="40" max="200" step="2" value="76"></div><div><label for="ruimte">Ruimte tussen de vogels <output id="o-ruimte" for="ruimte"></output></label><input type="range" id="ruimte" min="0.7" max="1.9" step="0.1" value="1.3"></div><div><p class="keuzekop">Een vogel reageert op</p><div class="keuzerij" id="golf-rijen"></div></div></div>
+      <div class="stapel"><p class="getal" id="golf-getal"></p><p class="uitkomst" id="golf-tekst" aria-live="polite" style="min-height:3.2em"></p><figure class="plaat"><svg id="golf-schaal" role="img" aria-label="Schaal van 0 tot 60 meter per seconde met gemeten snelheden"></svg><figcaption>Meter per seconde. De balken zijn gemeten in echte zwermen, de streep is jouw instelling.</figcaption></figure></div>
+    </div>
+    <p>De schuiven beginnen bij gemeten waarden: 76 duizendste seconde is de schrikreactie van spreeuwen in een laboratorium, 1,3 meter een gewone afstand in een zwerm. De uitkomst ligt dan midden tussen de gemeten golven. Er is geen signaal nodig dat de hele zwerm in één keer bereikt.</p>
+    <details class="diep"><summary>Waarom een bocht onderweg niet uitdooft</summary><div class="diep-in">
+      <p>Als vogels alleen de richting van hun buren zouden middelen, zou een draai zich verspreiden als inkt in water. Dan geldt het linkerverband hieronder. Attanasi en anderen (2014) maten het rechter: de afstand groeit gelijkmatig met de tijd, bijna zonder verzwakking.</p>
+      <div class="formule"><math display="block"><mrow><mi>x</mi><mo>∝</mo><msqrt><mi>t</mi></msqrt><mspace width="2em"/><mi>x</mi><mo>=</mo><msub><mi>c</mi><mi>s</mi></msub><mi>t</mi></mrow></math><p><i>x</i> is hoe ver de draai gekomen is, <i>t</i> de tijd en <i>c<sub>s</sub></i> de snelheid, tussen 20 en 40 meter per seconde. Verspreiding als inkt haalt nooit een grote zwerm.</p></div>
+      <p>Hun verklaring is dat een vogel niet alleen een richting heeft, maar ook een draaiing die hij vasthoudt. Dat geeft het geheel een soort traagheid. De wiskunde lijkt op die van geluid en van supervloeibaar helium. Of de vogel die traagheid in zijn vleugels, zijn hoofd of allebei heeft, volgt niet uit de meting.</p>
+      <p>Cavagna en anderen (2010) maten in 24 zwermen, van 122 tot 4.268 vogels, hoe ver kleine afwijkingen samenhangen. Die afstand was steeds ongeveer 35 procent van de lengte van de zwerm, hoe groot die ook was. Invloed reikt dus veel verder dan zeven buren, via tussenvogels.</p>
+      <p>Het proefje rekent met snelheid = afstand × rijen / reactietijd. Hemelrijk en anderen (2015) deden dit in drie dimensies en vonden dat twee tot zeven buren genoeg zijn voor de gemeten 3,7 tot 25 meter per seconde.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="valk">
+    <h2>Waarom zou je in een zwerm vliegen?</h2>
+    <p>Een wolk van duizenden vogels valt op. Toch is hij voor een valk lastig, want die moet er één kiezen. Probeer het zelf. Volg de gele spreeuw. Na twee seconden wordt hij net zo donker als de rest, en als de zwerm stilstaat, tik je hem aan.</p>
+    <div class="naast smal kaal">
+      <figure class="plaat"><canvas id="spel" class="speel" role="img" aria-label="Spel: volg één spreeuw in een zwerm en tik hem aan"></canvas></figure>
+      <div class="stapel"><div><p class="keuzekop">Hoeveel spreeuwen?</p><div class="keuzerij" id="spel-aantal"></div></div><div class="keuzerij"><button type="button" class="valkknop" id="spel-start">Start</button></div><p class="uitkomst" id="spel-tekst" aria-live="polite">Onthoud de gele spreeuw en druk op start.</p><div id="spel-stand" class="staven" style="margin:0!important"></div></div>
+    </div>
+    <p>Britse en Groningse onderzoekers lieten 25 mensen in een vergelijkbaar computerspel op spreeuwen jagen. Hoe groter de zwerm, tot 5.000 vogels, hoe verder ze ernaast zaten, vooral als de vogels dicht opeen vlogen. Dit heet het <b>verwarringseffect</b>. Mensen achter een scherm zijn natuurlijk geen valken.</p>
+    <div class="naast kaal">
+      <figure class="foto"><img src="foto/valk.jpg" width="760" height="1044" alt="Een dichte, gebogen sliert van duizenden spreeuwen tegen een grijze lucht. Rechts ervan vliegt één grotere roofvogel." loading="lazy"><figcaption>Een zwerm bij de Iraanse stad Qom buigt weg van een roofvogel, rechts, februari 2014. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Starling_flock_with_nearby_predator.jpg">Mostafameraji</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind. Een kabel is digitaal weggehaald.</figcaption></figure>
+      <div class="stapel"><h3>Wat een zwerm doet bij gevaar</h3><p>Boven twee slaapplaatsen in Rome werden 182 jachten van slechtvalken gefilmd. Onderzoekers telden 795 reacties van de groep. Drie daarvan kun je zelf leren herkennen.</p><p><b>Verdonkeren.</b> De zwerm of een deel ervan wordt ineens donkerder. Dit kwam het vaakst voor: 289 keer.</p><p><b>De golf.</b> Een of meer donkere banden rollen door de groep.</p><p><b>De flits.</b> Alle vogels schieten uiteen, weg van het midden. Vooral bij snelle aanvallen.</p><p>Veel zeldzamer is een gat midden in de groep: dat zagen ze maar vijf keer.</p></div>
+    </div>
+    <h3>Maar de meeste zwermen zien geen valk</h3>
+    <p>In een groot Brits telproject zagen vrijwilligers bij 30 procent van de avondvluchten een roofvogel. Waarom dansen ze dan ook op de andere avonden? Misschien uit voorzorg, misschien om soortgenoten te lokken voor een warme nacht samen. De metingen passen beter bij veiligheid: met een roofvogel erbij waren de zwermen groter, vlogen ze langer en doken ze vaker samen de slaapplaats in. Bewezen is het niet. Een grote zwerm trekt ook roofvogels aan.</p>
+    <details class="diep"><summary>Wat 3.000 tellingen wel en niet zeggen</summary><div class="diep-in">
+      <p>Goodenough en anderen (2017) kregen ruim 3.000 meldingen uit 23 landen, vooral uit het Verenigd Koninkrijk. Een zwerm telde gemiddeld 30.082 vogels en de grootste 750.000. Een avondvlucht duurde gemiddeld 26 minuten. Temperatuur voorspelde de grootte van de zwerm niet en de duur maar een beetje. Daglengte deed dat laatste beter. Dat pleit tegen warmte als belangrijkste reden.</p>
+      <p>De aantallen zijn schattingen van ongetrainde kijkers en zijn niet na te rekenen. Mensen melden ook eerder een spectaculaire zwerm dan een saaie.</p>
+      <p>Een bekend idee is dat elk dier naar het midden vlucht om een ander tussen zichzelf en de rover te krijgen, de egoïstische kudde. Duiven die door een robotvalk werden opgejaagd, deden dat niet. Ze gingen niet dichter op elkaar vliegen, maar draaiden mee met hun buren, weg van de valk. In een model van Papadopoulou en anderen (2022) ontstaat dat gezamenlijke wegdraaien zonder dat een duif hoeft te weten hoe dichtbij de valk is.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="vissen">
+    <h2>Dezelfde dans, andere regels</h2>
+    <p>Een school vissen lijkt op een zwerm vogels, maar heeft meer gezichten. Hier zwemmen zestig vissen die afstand houden en bij elkaar willen blijven. De schuif bepaalt tot hoe ver ze op de richting van anderen letten. Zoek drie verschillende vormen.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><canvas id="school" role="img" aria-label="Zestig vissen van boven gezien"></canvas></figure>
+      <div class="stapel"><div><label for="zicht">Zwem mee met vissen binnen <output id="o-zicht" for="zicht"></output></label><input type="range" id="zicht" min="1" max="14" step="0.5" value="3"></div><p class="uitkomst" id="school-tekst" aria-live="polite"></p><button type="button" data-pauze="school" style="justify-self:start">Pauze</button><p>Echte scholen doen dit ook. Goudwitvissen in een ondiepe bak wisselden vanzelf tussen kluwen, stroom en molen. Met 30 vissen was het meestal een stroom, met 300 vooral een molen.</p></div>
+    </div>
+    <figure class="foto"><img src="foto/barracuda.jpg" width="500" height="313" style="max-width:500px" alt="Tientallen barracuda's zwemmen in een ronde kolom door blauw water." loading="lazy"><figcaption>Een molen van barracuda's bij het Sanganeb-rif in Soedan, februari 2007. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Barracuda_Tornado.jpg">Robin Hughes</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl">CC BY-SA 2.0</a>.</figcaption></figure>
+    <h3>Toen de regel sneuvelde</h3>
+    <p>Het model klopt dus prachtig met het plaatje. En toch letten echte vissen misschien nauwelijks op elkaars richting. Bij muskietenvisjes vonden onderzoekers daar maar zwak bewijs voor. De visjes reageerden vooral op hun ene naaste buur: afremmen of versnellen als die te dichtbij was, erheen als die verder weg zwom. Dat ze daarna dezelfde kant op gaan, volgt vanzelf.</p>
+    <p>Bij sprinkhanen ging het nog verder. In een bekende proef uit 2006 begonnen jonge woestijnsprinkhanen samen op te marcheren zodra het er genoeg waren: vanaf ongeveer 25 op een vierkante meter. Dat leek een schoolvoorbeeld van meedraaien. In 2025 zetten onderzoekers sprinkhanen in een virtuele wereld tussen twee zwermen die dezelfde kant op liepen. Volgens de theorie moesten ze meelopen. Ze draaiden zich juist naar één van de zwermen toe. Niet de drukte telde, maar wat ze zagen bewegen.</p>
+    <p>De les geldt voor deze hele pagina. Dat een model de juiste vorm maakt, bewijst niet dat het dier die regel gebruikt.</p>
+    <details class="diep"><summary>Het zonemodel, en waarom een school een geheugen heeft</summary><div class="diep-in">
+      <p>De vissen volgen Couzin en anderen (2002), hier in een plat vlak. Binnen 1 lichaamslengte wijkt een vis uit, en dat gaat voor. Tussen 1 en <i>r</i><sub>o</sub>, jouw schuif, neemt hij de richting van anderen over. Tussen <i>r</i><sub>o</sub> en 30 zwemt hij naar ze toe. Hij ziet niets in de 90 graden achter zich en draait hooguit 60 graden per seconde. Eén ding is toegevoegd: een vis die iedereen kwijt is, zwemt terug naar het midden.</p>
+      <p>In het oorspronkelijke model, in drie dimensies, maakt het uit waar je vandaan komt. Vergroot je <i>r</i><sub>o</sub>, dan ontstaat onderweg een molen. Verklein je hem weer, dan slaat de school die molen over. De groep onthoudt dus iets wat geen enkele vis weet. Schuif langzaam heen en weer om te zien of dat hier ook gebeurt.</p>
+      <p>Tunstrøm en anderen (2013) filmden goudwitvissen 56 minuten per keer. Met 30 vissen was de school 57 procent van de tijd gericht en 3 procent een molen. Met 300 vissen was dat 5 en 45 procent. De wanden van de bak droegen daaraan bij, en het standaardmodel volgde de echte vissen maar ten dele.</p>
+      <p>Bij de sprinkhanen (Buhl en anderen, 2006) liepen de dieren bij 25 tot 62 per vierkante meter samen op, met plotselinge omkeringen. Boven 74 bleven ze urenlang dezelfde kant op gaan. Sayin en anderen (2025) verklaren hun nieuwe proeven met een netwerk in de hersenen dat richtingen naar soortgenoten tegen elkaar afweegt.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="mieren">
+    <h2>Mieren schrijven het op de grond</h2>
+    <p>Spreeuwen kijken naar elkaar. Mieren kunnen ook een bericht achterlaten voor wie later komt. Veel soorten leggen onderweg een geurspoor, en andere mieren volgen liefst het sterkste spoor. Op een brug met twee wegen vindt een kolonie zo meestal de kortste, zonder dat iemand ze vergelijkt. Wie de korte weg neemt, is eerder terug, dus daar ligt sneller geur.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><canvas id="brug" role="img" aria-label="Een nest en een voerplek met een korte en een lange weg ertussen, waarover mieren lopen"></canvas><figcaption>De rode streep is geur. De lange weg kost twee keer zoveel tijd en is niet op schaal getekend.</figcaption></figure>
+      <div class="stapel"><div><p class="keuzekop">De korte weg</p><div class="keuzerij" id="mier-laat"></div></div><div><p class="keuzekop">De geur</p><div class="keuzerij" id="mier-geur"></div></div><button type="button" id="mier-weer" style="justify-self:start">Nog een keer</button><p class="getal" id="mier-getal" style="font-size:1.75rem"></p><p class="uitkomst" id="mier-tekst" aria-live="polite"></p></div>
+    </div>
+    <p>Laat de korte weg pas later opengaan en je ziet de keerzijde. De kolonie zit vast aan haar eigen spoor. Ook echte wegmieren stappen meestal niet over als er later een kortere weg bij komt. Een spoor dat snel vervaagt, maakt soepeler, maar dan komt er ook minder snel een keuze.</p>
+    <p>Het kan nog slechter aflopen. Trekmieren die hun hoofdspoor kwijt zijn, volgen soms alleen nog elkaar. Dan lopen ze in een kring. De bioloog William Beebe beschreef in 1921 een kring van 370 meter, waarin een mier er tweeënhalf uur over deed om rond te komen. Zo'n kring kan doorgaan tot de dieren van uitputting sterven. Iedere mier volgt de regel, en de groep loopt vast.</p>
+    <details class="diep"><summary>De kans op links of rechts</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>P</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mi>A</mi><mo>)</mo></mrow><mi>n</mi></msup><mrow><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mi>A</mi><mo>)</mo></mrow><mi>n</mi></msup><mo>+</mo><msup><mrow><mo>(</mo><mi>k</mi><mo>+</mo><mi>B</mi><mo>)</mo></mrow><mi>n</mi></msup></mrow></mfrac></mrow></math><p><i>P</i> is de kans op weg A. <i>A</i> en <i>B</i> zijn de hoeveelheden geur. <i>k</i> zegt hoeveel geur er moet liggen voordat het uitmaakt, <i>n</i> hoe scherp de keuze is.</p></div>
+      <p>Alleen als <i>n</i> groter is dan 1 wint één weg het. Voor de Argentijnse mier werd ongeveer 2 gevonden. Dit model gebruikt <i>n</i> = 2 en <i>k</i> = 20, met twee even lange wegen kiest het willekeurig een winnaar. De brugproef werd bekend door Goss, Deneubourg en collega's (1989).</p>
+      <p>Perna en anderen (2012) keken naar losse mieren in plaats van de hele kolonie. Die draaiden mee met het verschil tussen links en rechts, gedeeld door het totaal. Dat is minder scherp dan de formule. Door onnauwkeurigheid in het draaien komt er voor de groep toch bijna hetzelfde uit.</p>
+      <p>Informatici maakten er een zoekmethode van, <i>ant colony optimization</i>. Die wordt gebruikt voor lastige puzzels als de kortste rondreis langs veel plaatsen en het sturen van verkeer door telefoonnetten.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="vuurvliegjes">
+    <h2>Een klok die niemand draagt</h2>
+    <p>Niet alleen beweging kan gelijk gaan lopen. In de Great Smoky Mountains in de Verenigde Staten flitsen elk jaar duizenden vuurvliegjes van de soort <i>Photinus carolinus</i> samen, ongeveer elke twaalf seconden. Je zou denken dat elk dier een klokje heeft. Onderzoekers zetten er daarom een in zijn eentje in een tent. Die flitste wanneer het uitkwam, soms na een paar seconden, soms pas na minuten. Zet er steeds meer bij.</p>
+    <figure class="plaat"><canvas id="vlieg" role="img" aria-label="Vuurvliegjes in het donker, met daaronder een tijdlijn van hun flitsen"></canvas><figcaption>Tien keer versneld. Elk streepje is een reeks flitsen. Een oranje ring wijst aan wie begon.</figcaption></figure>
+    <div class="naast kaal"><div><label for="vliegen">Vuurvliegjes in de tent <output id="o-vliegen" for="vliegen"></output></label><input type="range" id="vliegen" min="1" max="20" step="1" value="1"></div><p class="uitkomst" id="vlieg-tekst" aria-live="polite"></p></div>
+    <p>De regel is klein. Na een flits moet je even wachten. Daarna flits je op een willekeurig moment, of meteen als je een ander ziet flitsen. Met veel dieren is er altijd wel een die bijna direct na de rust begint. Zo wordt het ritme strakker naarmate de groep groeit. In de tent verscheen het vanaf ongeveer vijftien dieren. Steeds is een ander de eerste, en niemand geeft de maat aan.</p>
+    <figure class="foto"><img src="foto/vuurvliegjes.jpg" width="1100" height="733" alt="Een donker bos met honderden geelgroene lichtstipjes laag boven de grond en een paar strepen licht dichtbij." loading="lazy"><figcaption><i>Photinus carolinus</i> in de Great Smoky Mountains, mei 2017. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Photinus_carolinus_Great_Smoky_Mountains.jpg">Niemand für Polyphemus</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+    <details class="diep"><summary>De snelste van twintig wachters</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><msub><mi>T</mi><mtext>groep</mtext></msub><mo>=</mo><mo>min</mo><mo>(</mo><msub><mi>T</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>T</mi><mi>N</mi></msub><mo>)</mo></mrow></math><math display="block"><mrow><msub><mi>P</mi><mi>N</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>N</mi><mi>b</mi><mo>(</mo><mi>t</mi><mo>)</mo><msup><mrow><mo>[</mo><msubsup><mo>∫</mo><mi>t</mi><mi>∞</mi></msubsup><mi>b</mi><mo>(</mo><mi>s</mi><mo>)</mo><mi>d</mi><mi>s</mi><mo>]</mo></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math><p><i>b</i>(<i>t</i>) is de kans dat één vuurvliegje na een pauze <i>t</i> begint. De groep neemt van <i>N</i> pauzes telkens de kortste. Bij grote <i>N</i> blijft alleen de kortst mogelijke pauze over.</p></div>
+      <p>Dit is de verklaring van Sarfati en anderen (2023). Zij gebruikten de gemeten pauzes van losse dieren, die liepen van ruim 5 tot 1.400 seconden, en testten groepen van 5, 10, 15 en 20. Het proefje rekent eenvoudiger: 12 seconden rust plus een willekeurige wachttijd van gemiddeld 70 seconden. Die 70 is hier gekozen, niet gemeten.</p>
+      <p>Andere soorten doen het anders. Voor de mangrovevuurvliegjes van Zuidoost-Azië gaan de klassieke modellen wel uit van een eigen klok per dier, die door elke flits van een ander wordt bijgesteld. Van de ongeveer 2.200 soorten flitst maar een handvol samen.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="mensen">
+    <h2>En wij?</h2>
+    <p>In een zaal in Keulen kregen 200 mensen de opdracht om rond te lopen zonder te praten of te gebaren, en bij de groep te blijven. Een paar van hen kregen stiekem een doel. Hoeveel ingewijden zijn er nodig om bijna iedereen daarheen te krijgen?</p>
+    <label for="gok" style="max-width:46rem">Jouw schatting <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="1" max="100" step="1" value="50" style="max-width:46rem">
+    <div class="keuzerij" style="margin-top:12px"><button type="button" id="gok-open">Laat de uitkomst zien</button></div>
+    <div id="gok-uit" class="kaal" hidden><p class="uitkomst" id="gok-tekst" aria-live="polite" style="min-height:0;max-width:46rem"></p><div class="staven"><div class="staaf"><span>5 ingewijden</span><span><i style="width:5%"></i><em>5% kwam bij het doel</em></span></div><div class="staaf"><span>10 ingewijden</span><span><i style="width:89%"></i><em>89%</em></span></div><div class="staaf"><span>20 ingewijden</span><span><i style="width:100%"></i><em>100%</em></span></div></div><p class="bij" style="margin-top:12px">Het percentage telt de mensen die van niets wisten. Met 200 mensen is elke variant één keer gedaan, dus de onderzoekers noemen het zelf een aanwijzing en geen bewijs.</p></div>
+    <p>Zonder ingewijden gebeurde er ook iets. Na een halve minuut liep de hele groep in een grote kring, net als de vissen.</p>
+    <h3>Als kiezen niet meer kan</h3>
+    <p>Een zwerm werkt zolang ieder zelf kan sturen. In een te volle menigte houdt dat op. Dan duwen lichamen elkaar voort en gedraagt de massa zich meer als een vloeistof dan als een groep. Maak het voller.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><canvas id="plein" role="img" aria-label="Mensen van boven gezien, met een kader van één vierkante meter"></canvas><figcaption>Schouders zijn hier 45 centimeter breed getekend. De beweging bij hoge dichtheid is nagebootst, met de gemeten rondetijd van 18 seconden.</figcaption></figure>
+      <div class="stapel"><div><label for="dicht">Drukte <output id="o-dicht" for="dicht"></output></label><input type="range" id="dicht" min="1" max="8" step="0.5" value="1.5"></div><p class="uitkomst" id="plein-tekst" aria-live="polite"></p><p>Natuurkundigen filmden vier jaar lang het begin van het feest San Fermín in Pamplona, met ruim 5.000 mensen op een klein plein. Boven ongeveer vier mensen per vierkante meter ging de massa vanzelf rondjes draaien. Zij denken dat camera's zulke trage rondjes kunnen herkennen voordat het gevaarlijk wordt. In de praktijk is dat nog niet bewezen.</p></div>
+    </div>
+    <p>Andersom werkt het ook: zwermregels zijn te bouwen. In 2018 liet een Hongaars team dertig drones samen in formatie vliegen, tot 8 meter per seconde en om hindernissen heen. Er was geen centrale computer die ze stuurde. De instellingen waren vooraf op een computer gekweekt, met een methode die op evolutie lijkt.</p>
+  </section>
+
+  <section class="breed" id="zeker">
+    <h2>Gemeten, berekend of nog open?</h2>
+    <p>Bij zwermen lopen metingen en modellen makkelijk door elkaar, omdat een goed model er zo echt uitziet. Dit is de stand eind 2026.</p>
+    <table class="weet kaal"><thead><tr><th></th><th>Gemeten</th><th>Uit een model</th><th>Nog open</th></tr></thead><tbody>
+      <tr><th scope="row">Spreeuwen</th><td data-k="Gemeten">Waar ze vliegen, hoe snel een bocht zich verspreidt, hoe vaak een valk aanvalt.</td><td data-k="Uit een model">Dat zes tot zeven buren genoeg zijn om bij elkaar te blijven. Dat de donkere golf door kantelen komt.</td><td data-k="Nog open">Waar een spreeuw precies naar kijkt. Waarom ze ook zonder valk zo lang vliegen.</td></tr>
+      <tr><th scope="row">Vissen en sprinkhanen</th><td data-k="Gemeten">De drie vormen van een school. Dat naderen en uitwijken belangrijker zijn dan meedraaien.</td><td data-k="Uit een model">Hoe de ene vorm in de andere omslaat.</td><td data-k="Nog open">Of er één verklaring is voor alle soorten. Het ziet er niet naar uit.</td></tr>
+      <tr><th scope="row">Mieren en vuurvliegjes</th><td data-k="Gemeten">Dat ze een spoor volgen. Dat één vuurvliegje geen vast ritme heeft en een groep wel.</td><td data-k="Uit een model">Dat de kortste weg wint door snellere terugkeer. Dat de eerste flitser de rest meeneemt.</td><td data-k="Nog open">Hoe een losse mier geur precies weegt.</td></tr>
+      <tr><th scope="row">Mensen</th><td data-k="Gemeten">Het omslagpunt in Pamplona.</td><td data-k="Uit een model">Waarom de massa rondjes draait.</td><td data-k="Nog open">Of je een ramp op tijd ziet aankomen. Of tien op tweehonderd ook buiten een zaal genoeg is.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="breed" id="kijken">
+    <h2>Zelf kijken</h2>
+    <p>In Nederland overwinteren naar schatting 1 tot 3 miljoen spreeuwen, waarvan een deel uit het noorden en oosten komt. In de herfst en winter verzamelen ze zich rond zonsondergang bij een slaapplaats, vaak in riet of in een stad. De plek wisselt, dus kijk op waarnemingssites waar ze die week zitten. Let op vier dingen.</p>
+    <div class="naast kaal">
+      <figure class="foto"><img src="foto/texel.jpg" width="1280" height="850" alt="Een brede wolk van duizenden spreeuwen voor blauwe en zalmkleurige wolken, boven een duinrand." loading="lazy"><figcaption>Spreeuwen op weg naar De Hors op Texel, december 2016. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Ecomare_-_vlucht_spreeuwen_richting_De_Hors_(sw-spreeuwen-richting-hors-01).jpg">Ecomare/Salko de Wolf</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+      <ul><li><b>Zoek het begin van een bocht.</b> Waar draait de eerste groep? Is dat steeds een andere plek?</li><li><b>Zoek een donkere golf.</b> Worden de vogels dichter, of kantelen ze?</li><li><b>Zoek de rand.</b> Die is vaak scherp, niet rafelig.</li><li><b>Zoek de roofvogel.</b> Vaak zie je de zwerm eerder reageren dan dat je de valk of sperwer zelf ziet.</li></ul>
+    </div>
+    <p>Het zijn er minder dan vroeger. Sinds 1990 nam het aantal broedende spreeuwen in Nederland met ongeveer 60 procent af, tot 400.000 à 700.000 paren in 2018 tot 2020. De laatste twaalf jaar is het aantal ongeveer stabiel.</p>
+    <figure class="foto"><img src="foto/gretna.jpg" width="1280" height="653" alt="Een enorme zwerm spreeuwen in de vorm van een walvis boven een donker landschap met kale bomen." loading="lazy"><figcaption>Een zwerm bij Gretna in Schotland, november 2018. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Starling_Murmuration,_Gretna,_Dumfriesshire_(44032515620).jpg">Caroline Legg</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. Alle bewegende beelden zijn eigen rekenmodellen. Waar ze op een gepubliceerd model lijken, staat dat in de verdieping.</p>
+    <ul>
+      <li><b>Geschiedenis:</b> <a href="https://www.americanscientist.org/sites/americanscientist.org/files/2010126134858279-2011-01ComputingScience-Hayes.pdf">Hayes in American Scientist (2011)</a> over Selous, Reynolds en Vicsek, <a href="https://en.wikipedia.org/wiki/Boids">Wikipedia over Boids</a>.</li>
+      <li><b>Buren tellen:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2234121">Ballerini en anderen (2008)</a>, <a href="https://arxiv.org/pdf/1107.0604">Bialek en anderen (2012)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6858344">Ling en anderen (2019)</a> over kauwen, <a href="https://wrap.warwick.ac.uk/id/eprint/65615">Pearce en anderen (2014)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4337765">Perna en anderen (2014)</a>.</li>
+      <li><b>Bochten en golven:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4173114">Attanasi en anderen (2014)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2900681">Cavagna en anderen (2010)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4564680">Hemelrijk en anderen (2015)</a>.</li>
+      <li><b>De valk:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6404399">Storms en anderen (2019)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5319319">Hogan en anderen (2017)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5476259">Goodenough en anderen (2017)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8782486">Papadopoulou en anderen (2022)</a>.</li>
+      <li><b>Vissen en sprinkhanen:</b> <a href="https://www.cs.princeton.edu/courses/archive/fall24/cos597C/bib/couzinKJRF.pdf">Couzin en anderen (2002)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3585391">Tunstrøm en anderen (2013)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3219133">Herbert-Read en anderen (2011)</a>, <a href="https://www.scidev.net/global/news/trigger-for-locust-swarming-identified/">SciDev.Net over Buhl en anderen (2006)</a>, <a href="https://www.mpg.de/24278514/rewriting-the-rules-of-swarming-locusts">Max-Planck-Gesellschaft over Sayin en anderen (2025)</a>.</li>
+      <li><b>Mieren:</b> <a href="https://link.springer.com/article/10.1007/BF00462870">Goss en anderen (1989)</a>, <a href="https://ar5iv.arxiv.org/html/1201.5827">Perna en anderen (2012)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2817102">Dussutour en anderen (2009)</a> over vastzitten aan een oud spoor, <a href="https://jobsis.in.tum.de/lehre/1999SS/optprak/BC.04-DorDic-NIO99.pdf">Dorigo en Di Caro (1999)</a>, <a href="https://en.wikipedia.org/wiki/Ant_mill">Wikipedia over de mierenkring</a>.</li>
+      <li><b>Vuurvliegjes:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12629593">Sarfati en anderen (2023)</a>, <a href="https://quantamagazine.org/how-do-fireflies-flash-in-sync-studies-suggest-a-new-answer-20220920/">Quanta Magazine (2022)</a>.</li>
+      <li><b>Mensen en drones:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2689712">Dyer en anderen (2009)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11798876">Gu en anderen (2025)</a>, <a href="https://hal.elte.hu/drones/scirob2018.html">Vásárhelyi en anderen (2018)</a>.</li>
+      <li><b>Nederland:</b> <a href="https://stats.sovon.nl/stats/soort/15820">Sovon, Spreeuw</a>.</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="lucht.js?v=1"></script>
+<script src="valk.js?v=1"></script>
+<script src="dieren.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
