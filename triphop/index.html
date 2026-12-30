@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="triphop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Triphop vanaf de basis</title>
+<meta name="description" content="De hele geschiedenis van triphop in 76 momenten, van de kelderfeesten in Bristol tot 2026. Zet zelf een break op de rem, loop over je eigen plaat, stapel twee platen die niet passen en fluister in een microfoon. Al het geluid wordt in je browser berekend. Zonder voorkennis te volgen, de techniek klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="triphop.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Triphop is hiphop op de rem</h1>
+    <p class="lede">Eind jaren tachtig danste heel Engeland steeds sneller. In één havenstad, Bristol, draaide een groep vrienden de knop de andere kant op. Ze namen een hiphopbeat, zetten hem op de rem en vulden de stilte met bas, oude filmmuziek en een stem vlak bij je oor. Een journalist noemde het later triphop. Zij vonden dat een belachelijk woord.</p>
+    <div class="vast kopvak">
+      <canvas id="p-kop" role="img" aria-label="Vijf banen op een muur: drums, bas, oude plaat, stem en gekraak. Lagen die aanstaan zijn gekleurd."></canvas>
+      <div>
+        <div class="rij lagen" id="kop-lagen" role="group" aria-label="Zet lagen aan en uit"></div>
+        <div><label for="kop-tempo">Tempo <output id="o-kop-tempo" for="kop-tempo"></output></label><input type="range" id="kop-tempo" min="64" max="112" step="1" value="104"></div>
+        <p id="kop-tekst" class="uitkomst" aria-live="polite"></p>
+        <div class="rij"><button type="button" class="hoor" id="kop-hoor">Luister</button><button type="button" id="kop-klaar">Zet alles goed</button></div>
+        <p class="bij">Zet het volume eerst laag. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat. Er staan geen bestaande opnames op deze pagina: elke klank wordt in je browser berekend.</p>
+      </div>
+    </div>
+    <div class="leeswijzer"><p>Je leest de hele geschiedenis op volgorde. Komt er een nieuwe werkwijze langs, dan doe je die daar zelf.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="overzicht">
+  <h2>Zestig jaar in één oogopslag</h2>
+  <p>Hieronder staan 76 momenten, in negen tijdvakken. Bij de meeste hoort een korte beat in de stijl van toen. De kleur van een stip vertelt waar hij vandaan komt. Hoe hoger de stip, hoe sneller de beat. De oranje stippen, die uit Bristol, blijven meestal laag.</p>
+  <figure class="proef vast eeuw">
+    <div class="rij"><button type="button" class="hoor" id="hoor-eeuw">Hoor de hele geschiedenis</button></div>
+    <canvas id="p-eeuw" role="img" aria-label="Alle beats van deze pagina als stippen: opzij het jaar, omhoog het tempo. Alle gebeurtenissen staan ook als knop in de tijdvakken hieronder."></canvas>
+    <div class="legenda" id="eeuw-uitleg"></div>
+    <p id="eeuw-tekst" class="uitkomst">Klik op een stip om daar te beginnen.</p>
+  </figure>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+  <div class="rij" role="group" aria-label="Meteen naar een proef"><span class="kopje">Meteen zelf doen:</span><a href="#rem">op de rem</a><a href="#kamer">fluisteren</a><a href="#slijten">plaat vertrappen</a><a href="#stapelen">platen stapelen</a><a href="#bron">één bron, twee nummers</a><a href="#gras">concert doorrekenen</a><a href="#zelf">eigen beat</a></div>
+</section>
+
+<section id="stad">
+  <h2>Een stad waar je elkaar wel moest tegenkomen</h2>
+  <p>Londen had voor elke stijl een eigen club. Bristol had er een handvol, en daar kwam iedereen. Punks stonden naast reggaefans, studenten naast jongens uit de buurt. Van St Pauls loop je in een kwartier naar het centrum, en in een uur naar Knowle West. Alleen Portishead ligt verderop, aan zee. Klik de plekken aan.</p>
+  <figure class="proef vast kaartvak">
+    <svg id="kaart" role="img" aria-label="Kaart van Bristol met zes plekken uit het verhaal. Kies ze met de knoppen ernaast."></svg>
+    <div><h3 id="kaart-naam"></h3><p id="kaart-tekst" aria-live="polite"></p><div class="rij" id="kaart-knoppen" role="group" aria-label="Plekken"></div></div>
+  </figure>
+</section>
+
+<section id="vak-haven"></section>
+
+<section id="vak-wild"></section>
+
+<section id="vak-langzaam"></section>
+<section id="rem" class="vervolg">
+  <h2>Zelf doen: zet een break op de rem</h2>
+  <p>Een break is een paar maten drums uit een oude funkplaat. Deze staat op 125 tellen per minuut, het tempo van een housefeest. Haal de snelheid eraf en kijk wat er tussen de klappen ontstaat. Leg er daarna een bas in.</p>
+  <figure class="proef vast">
+    <canvas id="p-rem" role="img" aria-label="Vier seconden geluid. Hoe lager het tempo, hoe minder klappen erin passen."></canvas>
+    <div><label for="rem-snel">Snelheid <output id="o-rem" for="rem-snel"></output></label><input type="range" id="rem-snel" min="50" max="100" step="1" value="100"></div>
+    <div class="rij" role="group" aria-label="Hoe vertraag je?"><button type="button" id="rem-plaat">Rem de plaat af</button><button type="button" id="rem-los">Speel hem langzamer na</button><label class="vink"><input type="checkbox" id="rem-bas"> Sound system eronder</label></div>
+    <div class="rij"><button type="button" class="hoor" id="rem-hoor">Luister</button></div>
+    <p id="rem-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Bij de eerste knop gebeurt er meer dan vertragen. Een trommel op een afgeremde plaat klinkt lager en langer, alsof hij in een grotere ruimte staat. Je hoort niet iemand die langzaam speelt, je hoort de tijd zelf langzamer lopen. Dat dromerige effect krijg je niet van een drummer.</p>
+  <details class="diep"><summary>Hoeveel zakt de toon?</summary><div class="diep-in">
+    <p>Draai je een plaat met een factor <math><mi>v</mi></math> van de gewone snelheid, dan worden alle trillingen met dezelfde factor langzamer. In halve tonen, de stapjes van een piano, is dat:</p>
+    <div class="formule"><math display="block"><mrow><mi>n</mi><mo>=</mo><mn>12</mn><mo>·</mo><msub><mi>log</mi><mn>2</mn></msub><mi>v</mi><mo>,</mo><mspace width="1em"/><mi>v</mi><mo>=</mo><mfrac><mn>82</mn><mn>125</mn></mfrac><mspace width="0.4em"/><mo>⇒</mo><mspace width="0.4em"/><mi>n</mi><mo>≈</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7,3</mn></mrow></math><p>Van 125 naar 82 tellen per minuut is dus ruim zeven halve tonen omlaag. Een bastrom van 52 trillingen per seconde komt uit op 34. Dat kunnen de meeste luidsprekers thuis niet meer weergeven, een sound system wel.</p></div>
+    <p>De naam op een sampler voor deze knop is meestal <i>pitch</i> of <i>tune</i>. Apparaten die het tempo kunnen veranderen zonder de toon te raken, bestonden al, maar het resultaat klonk korrelig. Veel makers kozen daarom gewoon voor de toon die eruit kwam.</p>
+  </div></details>
+  <details class="diep"><summary>Waarom je bij 80 niet springt</summary><div class="diep-in">
+    <p>Mensen voelen een ritme het makkelijkst als de tellen ongeveer een halve tot zes tiende seconde uit elkaar liggen. Dat is 100 tot 120 tellen per minuut. Leon van Noorden en Dirk Moelants beschreven dat in 1999 als een soort resonantie: het lichaam heeft een eigen voorkeurstempo, zoals een schommel. Dansmuziek zit er vaak net op of erboven.</p>
+    <p>Bij 80 duurt een tel driekwart seconde. Je kunt nog meebewegen, maar je moet erop wachten. Veel luisteraars gaan vanzelf knikken op elke tel, of verdubbelen de telling in hun hoofd. Dat de muziek daardoor ‘voor het hoofd’ is, is een beeld van Daddy G en geen meting. Het past er wel goed bij.</p>
+  </div></details>
+</section>
+
+<section id="vak-blauw"></section>
+<section id="kamer" class="vervolg">
+  <h2>Zelf doen: hoe dichtbij mag een stem komen?</h2>
+  <p>In een zaal moet een zanger de achterste rij halen. In triphop zingt niemand voor de achterste rij. De stem is zacht en staat tegen de microfoon aan, en in de mix is hij harder dan het orkest. In het echte leven hoor je iemand alleen zo als hij in je oor praat. Schuif de zangeres heen en weer.</p>
+  <figure class="proef vast">
+    <canvas id="p-kamer" role="img" aria-label="Een hoofd en een microfoon van opzij, met daaronder twee balken: hoeveel je van de stem hoort en hoeveel van de kamer."></canvas>
+    <div><label for="ka-afstand">Afstand tot de microfoon <output id="o-ka" for="ka-afstand"></output></label><input type="range" id="ka-afstand" min="0" max="100" step="1" value="62"></div>
+    <div class="rij" id="ka-zaal" role="group" aria-label="In welke ruimte?"></div>
+    <div class="rij"><button type="button" class="hoor" id="ka-hoor">Luister</button></div>
+    <p id="ka-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="met-foto">
+    <div class="tekst"><p>Drie dingen veranderen tegelijk als je dichterbij komt. De kamer verdwijnt, de adem wordt hoorbaar en de lage tonen worden dikker. Dat laatste doet de microfoon, niet de zanger.</p><p>Tricky legde er nog een laag op: hij fluisterde dezelfde woorden als Martina Topley-Bird, net voor of net na haar. Je hoort dan twee mensen op één plek. Het klinkt als iemand met een gedachte die niet weggaat.</p></div>
+    <figure class="foto" data-foto="martina"></figure>
+  </div>
+  <details class="diep"><summary>De afstand waarop de kamer wint</summary><div class="diep-in">
+    <p>Het geluid dat rechtstreeks van de mond komt, wordt zes decibel zwakker bij elke verdubbeling van de afstand. De nagalm is overal in de ruimte ongeveer even sterk. Op één afstand zijn ze gelijk. Die heet de <i>kritische afstand</i>:</p>
+    <div class="formule"><math display="block"><mrow><msub><mi>d</mi><mi>c</mi></msub><mo>≈</mo><mn>0,057</mn><msqrt><mfrac><mi>V</mi><mi>T</mi></mfrac></msqrt></mrow></math><p>V is de inhoud van de ruimte in kubieke meter, T de nagalmtijd in seconden. Voor een studio van 60 kubieke meter met 0,4 seconde nagalm is dat 70 centimeter, voor een kerk van 8.000 kubieke meter met 4 seconden 2,5 meter. De formule geldt voor een bron die naar alle kanten evenveel uitstraalt. Een mond is wat gerichter, en een goede microfoon ook, dus in het echt mag je iets verder weg.</p></div>
+    <p>De dikkere lage tonen heten het <i>nabijheidseffect</i>. Een richtmicrofoon meet deels het drukverschil tussen voor- en achterkant. Vlak bij de bron is dat verschil bij lange golven veel groter dan verderop. Bij vijf centimeter komt er op 100 hertz in theorie 15 decibel bij. Deze proef rekent met die formule, met een ondergrens zoals de meeste microfoons die ook hebben.</p>
+  </div></details>
+</section>
+
+<section id="vak-naam"></section>
+<section id="slijten" class="vervolg">
+  <h2>Zelf doen: loop over je eigen plaat</h2>
+  <p>Geoff Barrow wilde de klank van een oude plaat, maar geen gedoe met andermans muziek. Dus speelde Portishead iets in, liet het op vinyl zetten, legde de plaat op de studiovloer en liep eroverheen. Pas daarna ging hij in de sampler. Hier ligt een schone opname. Maak hem oud.</p>
+  <figure class="proef vast plaatvak">
+    <canvas id="p-plaat" role="img" aria-label="Een plaat van boven. Klik erop om er een kras in te zetten, of gebruik de knop om eroverheen te lopen."></canvas>
+    <div>
+      <div class="rij"><button type="button" class="hoor" id="pl-hoor">Luister</button><button type="button" id="pl-loop">Loop eroverheen</button></div>
+      <div><label for="pl-scheef">Kromgetrokken <output id="o-pl-scheef" for="pl-scheef"></output></label><input type="range" id="pl-scheef" min="0" max="20" step="1" value="0"></div>
+      <div><label for="pl-stof">Stof in de groef <output id="o-pl-stof" for="pl-stof"></output></label><input type="range" id="pl-stof" min="0" max="100" step="1" value="0"></div>
+      <div><label for="pl-drijf">Kapotte versterker <output id="o-pl-drijf" for="pl-drijf"></output></label><input type="range" id="pl-drijf" min="0" max="100" step="1" value="0"></div>
+      <label class="vink"><input type="checkbox" id="pl-drums" checked> Nieuwe drums erbij</label>
+      <div class="rij"><button type="button" id="pl-nieuw">Nieuwe plaat</button><button type="button" id="pl-dummy">Een beetje van alles</button></div>
+      <p id="pl-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+  </figure>
+  <p>Haal de drums eens weg en luister naar alleen de plaat. Zet ze dan terug. De drums zijn schoon en strak, de plaat is moe en zweeft. Dat verschil doet het werk: je hoort twee tijden tegelijk, vandaag en iets van lang geleden.</p>
+  <div class="met-foto">
+    <div class="tekst"><p>Voor de gitaar zorgde Adrian Utley. Hij was ouder dan de rest en kende de jazz en de filmmuziek uit de jaren zestig van binnenuit. Hij wist welke versterker erbij hoorde en hoe je speelt als je denkt dat er niemand luistert. Zo maakte Portishead samples van platen die nooit hadden bestaan.</p></div>
+    <figure class="foto" data-foto="barrow"></figure>
+  </div>
+  <details class="diep"><summary>Waarom een kras een ritme is</summary><div class="diep-in">
+    <p>Een lp draait 33⅓ keer per minuut. Eén omwenteling duurt dus:</p>
+    <div class="formule"><math display="block"><mrow><mi>T</mi><mo>=</mo><mfrac><mn>60</mn><mn>33⅓</mn></mfrac><mo>=</mo><mn>1,8</mn><mtext>&nbsp;s</mtext></mrow></math><p>Een kras dwars over de groef komt elke 1,8 seconde onder de naald. De lus hierboven duurt precies drie omwentelingen, 5,4 seconden. Daarom valt elke kras steeds op dezelfde plek in de maat. Bij een echte plaat klopt dat zelden, en schuift de tik door de muziek heen.</p></div>
+    <p>Een kromme plaat, of een gat dat niet precies in het midden zit, laat de snelheid één keer per omwenteling op en neer gaan: 0,56 keer per seconde. In het Engels heet dat <i>wow</i>. Eén procent snelheidsverschil is 17 honderdste van een halve toon. Een geoefend oor merkt bij lange tonen al een fractie daarvan. Bij een trommel merk je het nauwelijks, want die is al weg voordat de toon verschuift. Vandaar dat hier vooral de strijkers zweven.</p>
+    <p>Gekraak is iets anders dan ruis. Ruis is er altijd. Gekraak bestaat uit losse tikjes op toevallige momenten, met een stilte ertussen. Je gehoor plaatst zulke tikjes apart van de muziek, als iets in de kamer.</p>
+  </div></details>
+</section>
+<section id="stapelen" class="vervolg">
+  <h2>Zelf doen: twee platen die niet bij elkaar horen</h2>
+  <p>Mark Saunders, die <i>Maxinquaye</i> mee opnam, vertelde dat Tricky hem twee platen gaf met tientallen tellen per minuut verschil, in een andere toonsoort, en vroeg om ze tegelijk te laten lopen. Dat kan eigenlijk niet. Ze schoven aan de snelheid tot het toch ging. Probeer het zelf. Plaat A ligt vast.</p>
+  <figure class="proef vast">
+    <div class="rij" id="tw-platen" role="group" aria-label="Kies plaat B"></div>
+    <canvas id="p-twee" role="img" aria-label="Boven de tellen van plaat A, daaronder die van plaat B. Onderaan een meter die laat zien of de tonen bij elkaar passen."></canvas>
+    <div><label for="tw-b">Snelheid van plaat B <output id="o-tw-b" for="tw-b"></output></label><input type="range" id="tw-b" min="600" max="1600" step="1" value="1000"></div>
+    <div class="rij"><button type="button" class="hoor" id="tw-hoor">Speel ze samen</button><button type="button" id="tw-zoek">Zoek het tempo voor mij</button><label class="vink"><input type="checkbox" id="tw-los"> Laat een computer van nu het oplossen</label></div>
+    <p id="tw-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Bij twee van de drie platen heb je geluk. Bij de fluit niet: krijg je de tellen gelijk, dan wringt de toon, en andersom. Een nette producer legt zo’n plaat terug. Tricky liet het vaak staan. Zo werd een beperking van het apparaat een stijl.</p>
+  <details class="diep"><summary>Waarom je maar één kans hebt</summary><div class="diep-in">
+    <p>Tempo en toon zitten bij een plaat aan dezelfde knop vast. Heeft plaat A tempo <math><msub><mi>T</mi><mi>A</mi></msub></math> en plaat B tempo <math><msub><mi>T</mi><mi>B</mi></msub></math>, dan moet B met de factor <math><msub><mi>T</mi><mi>A</mi></msub><mo>/</mo><msub><mi>T</mi><mi>B</mi></msub></math> worden versneld. De verschuiving in halve tonen ligt daarmee vast:</p>
+    <div class="formule"><math display="block"><mrow><mi>n</mi><mo>=</mo><mn>12</mn><mo>·</mo><msub><mi>log</mi><mn>2</mn></msub><mfrac><msub><mi>T</mi><mi>A</mi></msub><msub><mi>T</mi><mi>B</mi></msub></mfrac><mo>=</mo><mn>12</mn><mo>·</mo><msub><mi>log</mi><mn>2</mn></msub><mfrac><mn>96</mn><mn>68</mn></mfrac><mo>≈</mo><mn>5,97</mn></mrow></math><p>Het orgel staat op 68 tellen in es mineur. Zes halve tonen hoger is dat a mineur, en daar staat plaat A in. Dat kwam dus toevallig uit.</p></div>
+    <p>Ook als je aan allebei de platen draait, helpt dat niet. De verhouding tussen de tempo’s blijft hetzelfde, en dus ook het verschil in toon. B half zo snel laten lopen, twee tellen tegen één, verandert ook niets: een factor twee is een octaaf, en dan heet de noot hetzelfde. Een nieuwe toonsoort krijg je alleen met een andere maatverhouding, zoals drie tegen twee.</p>
+    <p>De computer van nu knipt het geluid in korte stukjes, een paar honderdste seconde lang, en zet die verder uit elkaar of dichter op elkaar. Zo komen tempo en toon los van elkaar. Hier valt niets te knippen, want de browser speelt plaat B gewoon opnieuw in het juiste tempo.</p>
+  </div></details>
+</section>
+<section id="bron" class="vervolg">
+  <h2>Zelf doen: één bron, twee nummers</h2>
+  <p>In 1994 en 1995 gebruikten Portishead en Tricky hetzelfde stukje van Isaac Hayes, uit <i>Ike’s Rap II</i>. Het werden <i>Glory Box</i> en <i>Hell Is Round the Corner</i>. Dezelfde stad, bijna hetzelfde moment, dezelfde strijkers. Toch haalt niemand ze door elkaar. Hier zijn andere akkoorden, met hetzelfde idee: strijkers die telkens een klein stapje zakken.</p>
+  <figure class="proef vast ikevak">
+    <canvas id="p-ike" role="img" aria-label="Een plaat met ringen voor drums, bas, strijkers en stem."></canvas>
+    <div>
+      <div class="rij" role="group" aria-label="Kies een versie"><button type="button" data-voor="bron">De bron</button><button type="button" data-voor="zij">Zoals Portishead</button><button type="button" data-voor="hij">Zoals Tricky</button></div>
+      <div class="rij" role="group" aria-label="Stem"><span class="kopje">Stem:</span><button type="button" data-ike="stem:geen">geen</button><button type="button" data-ike="stem:zingen">zingen</button><button type="button" data-ike="stem:fluisteren">fluisteren</button></div>
+      <div class="rij" role="group" aria-label="Drums"><span class="kopje">Drums:</span><button type="button" data-ike="drums:geen">geen</button><button type="button" data-ike="drums:zwaar">zwaar</button><button type="button" data-ike="drums:mager">mager</button><button type="button" data-ike="bas:true">bas</button></div>
+      <div><label for="ike-t">Tempo <output id="o-ike-t" for="ike-t"></output></label><input type="range" id="ike-t" min="56" max="90" step="1" value="74"></div>
+      <div class="rij"><button type="button" class="hoor" id="ike-hoor">Luister</button></div>
+      <p id="ike-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+  </figure>
+  <p>Een sample is dus geen kortere weg naar een liedje. Het is een vertrekpunt. Van wie zo’n stukje geluid is, en wat dat kost, staat bij <a href="../hiphop/#recht">hiphop</a>.</p>
+  <details class="diep"><summary>Is triphop een genre?</summary><div class="diep-in">
+    <p>De makers zeggen van niet, de platenzaak zegt van wel. Musicoloog Jeff Wragg stelde in 2016 een uitweg voor. Hij noemt triphop een <i>genre</i> en het geluid van Bristol een <i>stijl</i>. Een genre is een afspraak tussen makers, journalisten, winkels en publiek. Het vertelt wat je kunt verwachten. Een stijl zit in de klank zelf, in hoe iemand werkt. De twee overlappen, maar ze hoeven niet samen te vallen. Hij onderzocht daarvoor vooral de klankkleur van een aantal nummers, niet de noten.</p>
+    <p>Er zit ook iets ongemakkelijks aan het woord. Hiphop en dub zijn zwarte muziek. Een nieuwe naam uit een Londens blad kon de indruk wekken dat dit iets anders was, netter en witter. Schrijver Vanessa Okoth-Obbo wees daar in 2024 op, dertig jaar na <i>Protection</i>. Haar slotsom is mild: de naam klopt niet, maar hij helpt mensen om de volgende plaat te vinden.</p>
+  </div></details>
+</section>
+
+<section id="vak-wereld"></section>
+<section id="somber" class="vervolg">
+  <h2>Waarom wil je hier eigenlijk verdrietig van worden?</h2>
+  <p>De platen uit deze jaren zijn niet vrolijk, en toch zetten mensen ze op om zich beter te voelen. Dat is geen tegenspraak. In een onderzoek onder 772 mensen werd bij droevige muziek niet verdriet het vaakst genoemd, maar nostalgie. Verdriet kwam pas op de vierde plaats, na rust en tederheid.</p>
+  <details class="diep"><summary>Wat 772 luisteraars zeiden</summary><div class="diep-in">
+    <p>Liila Taruffi en Stefan Koelsch vroegen in 2014 online wat droevige muziek oproept. Mensen mochten meer dan één gevoel noemen: nostalgie 76 procent, vredigheid 57,5, tederheid 51,6, verdriet 44,9 en verwondering 38,3. Zij onderscheiden vier beloningen: je fantasie krijgt ruimte, je krijgt grip op je eigen stemming, je leeft met iemand mee, en er hangt niets van af in het echte leven.</p>
+    <p>Let op wat het niet zegt. Het is een vragenlijst onder mensen die zelf meededen, en ze kozen hun eigen muziek. Het onderzoek ging niet over triphop. Wie heel somber is, kan er ook in blijven hangen. Het gekraak op deze platen past wel opvallend goed bij die eerste plaats: het is een geluid dat zegt dat dit al voorbij is.</p>
+  </div></details>
+</section>
+
+<section id="vak-lounge"></section>
+
+<section id="vak-erfenis"></section>
+
+<section id="vak-nu"></section>
+<section id="gras" class="vervolg">
+  <h2>Zelf doen: reken een concert door</h2>
+  <p>Bij Act 1.5 in augustus 2024 ging bijna alles anders. De stroom kwam uit accu’s, het eten was plantaardig en de artiesten reisden met minder uitstoot. Onderzoekers van het Tyndall Centre telden het na. De verrassing zat bij het publiek: vijf procent kwam met het vliegtuig. Schuif met dat getal.</p>
+  <figure class="proef vast">
+    <canvas id="p-gras" role="img" aria-label="Blokjes voor de uitstoot van het concert. Oranje is van vliegreizen, blauw is al het andere."></canvas>
+    <div><label for="gr-vlieg">Bezoekers die vlogen <output id="o-gr" for="gr-vlieg"></output></label><input type="range" id="gr-vlieg" min="0" max="40" step="1" value="10"></div>
+    <div class="rij"><button type="button" id="gr-echt">Zet op de echte waarde</button></div>
+    <p id="gr-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Een band kan veel zelf regelen, maar de grootste post zit in de keuze van een paar mensen in de zaal. Daarom kregen buurtbewoners bij de verkoop voorrang.</p>
+  <details class="diep"><summary>De cijfers en het sommetje</summary><div class="diep-in">
+    <p>Volgens de universiteit van Manchester lag de uitstoot van de stroom 81 tot 98 procent lager dan bij een vergelijkbaar evenement, die van het eten 89, van het vrachtvervoer 70 en van de artiestenreizen 73 procent. Er waren ruim 32.000 bezoekers en vijf keer zoveel extra treinen als gewoonlijk.</p>
+    <p>Bij 5 procent vliegers hoort 64 procent van de uitstoot. De rest is dan 36. De proef neemt aan dat elke vlieger evenveel bijdraagt en dat de rest gelijk blijft:</p>
+    <div class="formule"><math display="block"><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mn>36</mn><mo>+</mo><mfrac><mn>64</mn><mn>5</mn></mfrac><mspace width="0.2em"/><mi>p</mi></mrow></math><p>p is het aantal vliegers per honderd bezoekers, U de uitstoot, met 100 voor het echte concert. Wie niet vliegt, komt in het echt met de trein of auto en stoot ook iets uit. Dat is weggelaten.</p></div>
+    <p>Bronnen zijn het niet helemaal eens over de noemer. De universiteit schrijft 64 procent van de uitstoot van de hele show, muziekblad DJ Mag schrijft 64 procent van de publieksreizen. Hier is de universiteit gevolgd.</p>
+  </div></details>
+</section>
+
+<section id="zelf">
+  <h2>Maak je eigen nacht in Bristol</h2>
+  <p>Je hebt nu alle onderdelen gehad: een trage beat, een bas die de kamer vult, iets ouds, een stem dichtbij en wat slijtage. Kies ze zelf. De beste triphop heeft minder lagen dan je denkt.</p>
+  <figure class="proef vast">
+    <canvas id="p-zelf" role="img" aria-label="Jouw beat als ronddraaiende plaat."></canvas>
+    <div class="keuzes" id="ze-keuzes"></div>
+    <div><label for="ze-tempo">Tempo <output id="o-ze" for="ze-tempo"></output></label><input type="range" id="ze-tempo" min="60" max="100" step="1" value="78"></div>
+    <div class="rij"><button type="button" class="hoor" id="ze-hoor">Luister</button><button type="button" id="ze-gok">Verras me</button></div>
+  </figure>
+</section>
+
+<section id="verder">
+  <h2>Zelf verder</h2>
+  <ul>
+    <li><b>Begin met drie platen, in deze volgorde.</b> <i>Blue Lines</i> van Massive Attack, <i>Dummy</i> van Portishead en <i>Maxinquaye</i> van Tricky. Samen ruim twee uur, en daarna weet je waar je van houdt.</li>
+    <li><b>Luister naar de bron.</b> Zet eerst <i>Ike’s Rap II</i> van Isaac Hayes op, dan <i>Glory Box</i>, dan <i>Hell Is Round the Corner</i>.</li>
+    <li><b>Hoor waar het stopt.</b> Draai <i>Dummy</i> en meteen daarna <i>Third</i>. Dezelfde drie mensen, veertien jaar ertussen.</li>
+    <li><b>Lees verder op deze site.</b> De break en de sampler staan bij <a href="../hiphop/">Hiphop</a>, het sound system en de lege eerste tel bij <a href="../reggae/">Reggae en dub</a>, en de stijlen ernaast bij <a href="../elektronische-muziek/">Elektronische muziek</a>.</li>
+  </ul>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>Met waarom je ze zou lezen. Alles is Engels.</p><ol class="literatuur">
+    <li>Phil Johnson, <i>Straight Outa Bristol: Massive Attack, Portishead, Tricky and the Roots of Trip-Hop</i> (1996). Geschreven door een journalist uit de stad, terwijl het gebeurde.</li>
+    <li>Peter Webb, <i>Exploring the Networked Worlds of Popular Music: Milieu Cultures</i> (2007). Een socioloog die er zelf bij was, over hoe vriendschappen en plekken een klank maken.</li>
+    <li>R.J. Wheaton, <i>Dummy</i> (2011). Een heel boekje over één album, tot en met het gekraak.</li>
+    <li>Tricky, <i>Hell Is Round the Corner</i> (2019). Zijn eigen verhaal, met de stemmen van familie erbij.</li>
+    <li>Jeff Wragg, <a href="https://www.cambridge.org/core/journals/organised-sound/article/just-dont-call-it-trip-hop-reconciling-the-bristol-sound-style-with-the-trip-hop-genre/B4944FEFB7C30977DA7CF0CB3AC07465">Just Don’t Call It Trip Hop</a> (Organised Sound, 2016). Over genre tegenover stijl.</li>
+    <li>Liila Taruffi en Stefan Koelsch, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4203803">The Paradox of Music-Evoked Sadness</a> (PLoS ONE, 2014). De enquête hierboven.</li>
+    <li>Leon van Noorden en Dirk Moelants, <i>Resonance in the Perception of Musical Pulse</i> (Journal of New Music Research, 1999). Over het voorkeurstempo.</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. De geschiedenis steunt vooral op de Engelse Wikipedia, per onderwerp nagelezen: <a href="https://en.wikipedia.org/wiki/Trip_hop">trip hop</a>, <a href="https://en.wikipedia.org/wiki/Bristol_sound">Bristol sound</a>, <a href="https://en.wikipedia.org/wiki/Bristol_Bus_Boycott">de busboycot</a>, <a href="https://en.wikipedia.org/wiki/1980_St_Pauls_riot">St Pauls 1980</a>, <a href="https://en.wikipedia.org/wiki/The_Pop_Group">The Pop Group</a>, <a href="https://en.wikipedia.org/wiki/The_Wild_Bunch_(sound_system)">The Wild Bunch</a>, <a href="https://en.wikipedia.org/wiki/Smith_%26_Mighty">Smith &amp; Mighty</a>, <a href="https://en.wikipedia.org/wiki/Massive_Attack">Massive Attack</a>, <a href="https://en.wikipedia.org/wiki/Blue_Lines">Blue Lines</a>, <a href="https://en.wikipedia.org/wiki/Unfinished_Sympathy">Unfinished Sympathy</a>, <a href="https://en.wikipedia.org/wiki/Mezzanine_(album)">Mezzanine</a>, <a href="https://en.wikipedia.org/wiki/Teardrop_(song)">Teardrop</a>, <a href="https://en.wikipedia.org/wiki/Portishead_(band)">Portishead</a>, <a href="https://en.wikipedia.org/wiki/Dummy_(album)">Dummy</a>, <a href="https://en.wikipedia.org/wiki/Sour_Times">Sour Times</a>, <a href="https://en.wikipedia.org/wiki/Glory_Box">Glory Box</a>, <a href="https://en.wikipedia.org/wiki/Third_(Portishead_album)">Third</a>, <a href="https://en.wikipedia.org/wiki/Tricky_(musician)">Tricky</a>, <a href="https://en.wikipedia.org/wiki/Maxinquaye">Maxinquaye</a>, <a href="https://en.wikipedia.org/wiki/Endtroducing.....">Endtroducing</a>, <a href="https://en.wikipedia.org/wiki/Mo%27_Wax">Mo’ Wax</a>, <a href="https://en.wikipedia.org/wiki/Morcheeba">Morcheeba</a>, <a href="https://en.wikipedia.org/wiki/6_Underground_(song)">6 Underground</a>, <a href="https://en.wikipedia.org/wiki/Hooverphonic">Hooverphonic</a>, <a href="https://en.wikipedia.org/wiki/The_Gathering_(band)">The Gathering</a>, <a href="https://en.wikipedia.org/wiki/The_K%26D_Sessions">The K&amp;D Sessions</a>, <a href="https://en.wikipedia.org/wiki/Lives_Outgrown">Lives Outgrown</a>, <a href="https://en.wikipedia.org/wiki/Bristol_Beacon">Bristol Beacon</a>, <a href="https://en.wikipedia.org/wiki/Boots_on_the_Ground_(Massive_Attack_song)">Boots on the Ground</a>.</p>
+  <p>Andere bronnen. Het woord triphop: <a href="https://mixmag.net/feature/how-your-favourite-genre-got-its-name/60">Mixmag</a> en <a href="https://thequietus.com/?p=252673">The Quietus</a>. De scene in Bristol: <a href="https://www.npr.org/sections/therecord/2012/01/31/142607358/local-groove-does-good-the-story-of-trip-hops-rise-from-bristol">NPR</a>, <a href="https://www.electronicsound.co.uk/features/long-reads/trip-hop-the-mighty-sound-of-bristol/">Electronic Sound</a>, <a href="https://thevinylfactory.com/features/smith-and-mighty-interview/">The Vinyl Factory</a>, <a href="https://museums.bristol.gov.uk/narratives.php?irn=16588">Bristol Museums</a> en <a href="https://www.timeout.com/bristol/blog/12-sorely-missed-bristol-venues-and-clubs-101415">Time Out</a>. Nummer één in Nederland: <a href="https://top40.nl/massive/massive-unfinished-sympathy-9329">Top 40</a>. Act 1.5: <a href="https://www.manchester.ac.uk/about/news/tyndall-centre-roadmap-helps-deliver-lowest-carbon-live-music-event-of-its-kind/">University of Manchester</a> en <a href="https://djmag.com/news/massive-attack-detail-unprecedented-reduction-greenhouse-gas-emissions-bristol-climate-action">DJ Mag</a>. De terugkeer: <a href="https://firstfloor.substack.com/p/trip-hopor-something-close-to-itis">First Floor</a> en <a href="https://www.mixcloud.com/blog/2026/03/30/how-women-are-reinventing-trip-hop/">Mixcloud</a>. Singapore: <a href="https://aljazeera.com/news/2026/8/3/massive-attack-says-members-held-after-pro-palestine-display-in-singapore">Al Jazeera</a>.</p>
+  <p>Zwakkere kant: verhalen over hoe mensen elkaar leerden kennen, komen van de betrokkenen zelf en verschillen per interview. Niet alle details zijn per stuk opgezocht, zoals het muurtje waar Martina op zat, de spuitbus met dna en de app die op je hartslag reageerde. De boeken in de lijst zijn niet voor deze pagina herlezen.</p>
+  <p>Deze pagina bevat geen bestaande opnames, hoezen of songteksten. De beats zijn voor deze pagina gemaakt in de stijl van hun tijd, het zijn geen kopieën van de genoemde nummers. De pagina hoort bij geen artiest of label.</p>
+</footer>
+
+<div class="balk" id="balk" role="status" hidden><p id="balk-tekst"></p><button type="button" id="balk-stop">Stop</button></div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="klank.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijdperken.js?v=1"></script>
+<script src="tijdplaten.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="rem.js?v=1"></script>
+<script src="kamer.js?v=1"></script>
+<script src="plaat.js?v=1"></script>
+<script src="twee.js?v=1"></script>
+<script src="ike.js?v=1"></script>
+<script src="gras.js?v=1"></script>
+<script src="zelf.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
