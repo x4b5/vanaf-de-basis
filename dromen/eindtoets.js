@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'dromen', vragen: [
+  { vraag: 'Je wekt iemand buiten de REM-slaap. Kan die persoon net gedroomd hebben?', naar: 'wek',
+    goed: ['Ja, in bijna de helft van de gevallen', 'Uit REM komt vaker een verslag, en dromen zijn daar vaak levendiger. Maar REM en dromen zijn niet hetzelfde.'],
+    fout: [['Nee, dromen doe je alleen in REM', 'Dat dacht men lang. Buiten REM leverde wekken nog altijd in 43 procent van de gevallen iets op.'], ['Dat valt niet te onderzoeken', 'Wel door te wekken en te vragen. Dat is duizenden keren gedaan.']] },
+  { vraag: 'Je wordt wakker en kunt je even niet bewegen. Wat gebeurt er?', naar: 'rem',
+    goed: ['De rem op je spieren staat nog aan', 'Je hoofd is al wakker. Het zijn twee losse schakelaars. Het kan beangstigend zijn, maar je ademt gewoon door.'],
+    fout: [['Je spieren zijn te moe van het rennen in je droom', 'Je benen hebben niet gerend. De hersenstam hield de opdracht juist tegen.'], ['Je slaapt nog en droomt dat je wakker bent', 'Dat kan ook voorkomen, maar slaapverlamming overkomt je terwijl je echt wakker bent.']] },
+  { vraag: 'Je vriendin weet bijna elke ochtend een droom, jij nooit. Wat is een goede verklaring?', naar: 'vergeten',
+    goed: ['Zij ligt ’s nachts wat langer wakker', 'Een droom vastzetten kost ongeveer twee minuten wakker zijn. Slaap je meteen door, dan is hij weg.'],
+    fout: [['Jij droomt niet', 'Dat je niets weet, betekent niet dat er niets was. Het onthouden gaat mis, niet het dromen.'], ['Zij slaapt beter dan jij', 'Eerder andersom. Dromen onthouden hangt samen met langer wakker liggen.']] },
+  { vraag: 'Een droomuitleg uit een boek past verbluffend goed bij jou. Wat bewijst dat?', naar: 'uitleg',
+    goed: ['Weinig, het past op bijna iedereen', 'Studenten van Forer gaven allemaal dezelfde beschrijving een hoog cijfer. Elk woordenboek zegt bovendien iets anders.'],
+    fout: [['Dat dit boek betrouwbaarder is dan andere', 'Een goed gevoel is geen toets. Leg er een ander boek naast en de betekenis is weer anders.'], ['Dat dromen nergens over gaan', 'Dat volgt er niet uit. Dromen gaan vaak over de mensen en zorgen die je overdag bezighouden.']] },
+  { vraag: 'Waarom is zo moeilijk vast te stellen waarvoor dromen dienen?', naar: 'waarom',
+    goed: ['Je kunt niet alleen de droom weghalen', 'Haal je REM-slaap weg, dan verdwijnen slaap en droom samen. Wat wat doet, krijg je niet uit elkaar.'],
+    fout: [['Omdat niemand het heeft onderzocht', 'Er zijn minstens vijf serieuze ideeën en veel proeven. Ze zijn alleen moeilijk tegen elkaar te testen.'], ['Omdat dromen voor iedereen iets anders doen', 'Dat weten we niet. Het probleem zit eerder, bij het apart meten van de droom.']] },
+  { vraag: 'Hoe kon een slaper in het laboratorium bewijzen dat hij wist dat hij droomde?', naar: 'helder',
+    goed: ['Met een afgesproken beweging van de ogen', 'De rem op de spieren slaat de ogen over. De rest van de meting liet gewoon REM-slaap zien.'],
+    fout: [['Door na het wakker worden precies te vertellen wat er gebeurde', 'Dan blijft de vraag of iemand even wakker was. Het teken moest uit de slaap zelf komen.'], ['Door zijn hand op te steken', 'Dat houdt de rem op de spieren tegen. Een hand komt niet omhoog.']] },
+  { vraag: 'Je droomt een reis van een hele dag. Hoe lang duurt zo’n droom waarschijnlijk?', naar: 'praten', kop: 'Hoe lang duurt een droom?',
+    goed: ['Veel korter, maar met stukken overgeslagen', 'Handelingen in een droom duren ongeveer zo lang als wakker, of langer. Een droom kan wel springen, zoals een film.'],
+    fout: [['Een paar tellen, want dromen flitsen voorbij', 'Slapers gaven met hun ogen aan wanneer ze telden. Dat duurde ongeveer even lang als wakker.'], ['Even lang als de reis zelf', 'Zo lang slaap je niet aan één stuk in een droom. De tijd ertussen wordt overgeslagen.']] },
+  { vraag: 'Iemand heeft steeds dezelfde nachtmerrie. Welke aanpak raden slaapartsen het sterkst aan?', naar: 'nachtmerries',
+    goed: ['Overdag een nieuwe afloop bedenken en oefenen', 'Je stelt je de nieuwe versie elke dag 10 tot 20 minuten voor. Hij hoeft niet eens logisch te zijn.'],
+    fout: [['Eerst uitzoeken wat de droom betekent', 'Een nachtmerrie is geen boodschap die je moet ontcijferen voor er iets aan te doen is.'], ['Later naar bed gaan om minder te dromen', 'Minder slapen lost de droom niet op. Gaat het over iets ergs dat je meemaakte, doe het dan samen met een behandelaar.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'psychologie', vragen: [
+  { vraag: 'Je kunt een gedachte niet zien. Hoe mat Donders er toch iets aan?', naar: 'duur',
+    goed: ['Hij trok twee reactietijden van elkaar af', 'Komt er een denkstap bij, dan duurt het langer. Het verschil is de tijd van die stap.'],
+    fout: [['Hij vroeg mensen hoe lang ze nadachten', 'Daar heb je zelf geen zicht op. Het gaat om tientallen milliseconden.'], ['Hij keek naar de hersenen onder een microscoop', 'Hij had alleen een klok en een slimme vergelijking nodig.']] },
+  { vraag: 'Iemand legt uitgebreid uit waarom hij voor deze foto koos, terwijl hij de andere koos. Wat laat die proef zien?', naar: 'verslag',
+    goed: ['We bedenken redenen zonder het te merken', 'Een antwoord op ‘waarom deed je dat?’ is een theorie over jezelf, en die kan fout zijn.'],
+    fout: [['De meeste mensen liegen tegen onderzoekers', 'Ze merkten de wissel niet en geloofden hun uitleg zelf.'], ['Je kunt mensen dus nooit iets vragen', 'Alleen jij weet of je pijn hebt. Vooral over oorzaken zit je er makkelijk naast.']] },
+  { vraag: 'Een cursus belooft geluk, en deelnemers zijn na afloop gelukkiger dan anderen. Iedereen mocht zelf kiezen om mee te doen. Wat nu?', naar: 'loten',
+    goed: ['Loten wie meedoet', 'Misschien melden vrolijke mensen zich eerder aan. Door te loten zijn de groepen vooraf gemiddeld gelijk.'],
+    fout: [['Meer deelnemers zoeken', 'Dat maakt dezelfde fout alleen overtuigender. De groepen verschillen nog steeds vanaf het begin.'], ['De cursus aanraden, het verschil is gemeten', 'Het verschil kan er al geweest zijn. Dat weet je pas als het lot de groepen maakt.']] },
+  { vraag: 'Iemand is na een behandeling niet meer bang voor honden, maar op vakantie komt de angst terug. Hoe kan dat?', naar: 'gedrag',
+    goed: ['Afleren wist het oude spoor niet uit', 'Er komt een tweede spoor overheen, en dat is brozer. Daarom oefen je op verschillende plekken.'],
+    fout: [['De behandeling heeft niets gedaan', 'Thuis werkte ze wel. Het nieuwe spoor houdt alleen minder goed stand op een andere plek.'], ['Er zijn daar gevaarlijkere honden', 'Dat hoeft niet. Ook zonder nieuwe schrik kan een oude angst terugkomen.']] },
+  { vraag: 'Het paard Hans kon niet meer rekenen als de vrager het antwoord niet wist. Welke regel hield de psychologie daaraan over?', naar: 'gedrag', kop: 'Het paard dat kon rekenen',
+    goed: ['Wie de proef afneemt, mag het antwoord niet kennen', 'Hans zag een kleine beweging van het hoofd. De vrager gaf die zonder het te weten. Dit heet blind testen.'],
+    fout: [['Dieren zijn niet geschikt voor onderzoek', 'Hans was juist heel goed in kijken. Het lag aan de opzet, niet aan het paard.'], ['Let altijd op of iemand bedrog pleegt', 'Von Osten geloofde er zelf in, en een commissie vond geen bedrog. Eerlijke mensen geven ook hints.']] },
+  { vraag: 'Je doet twee keer dezelfde persoonlijkheidstest en krijgt eerst een I en een maand later een E. Wat is de waarschijnlijkste uitleg?', naar: 'karakter',
+    goed: ['Je zit dicht bij het midden, en daar knipt de test', 'De meeste mensen zitten daar. Een kleine verschuiving geeft dan een ander type.'],
+    fout: [['Je karakter is in een maand omgeslagen', 'Op een schaal zou je zien dat je ongeveer bleef waar je was.'], ['Je hebt een van de twee keren gelogen', 'Dat is niet nodig. Elke meting schommelt een beetje, en rond het knippunt is dat genoeg.']] },
+  { vraag: 'Milgram veranderde steeds één ding aan zijn proef. Wat hielp mensen het sterkst om te weigeren?', naar: 'bevel',
+    goed: ['Iemand naast hen die ook weigerde', 'De situatie deed veel. Dezelfde soort mensen ging in de ene versie bijna allemaal door, in de andere bijna niemand.'],
+    fout: [['Een sterk karakter', 'Karakter speelt mee, maar tussen de versies verschilde alleen de situatie, en de uitslag liep enorm uiteen.'], ['Een strenger bevel van de onderzoeker', 'Een bevel was bedoeld om mensen door te laten gaan. Dat ‘u hebt geen keus’ slecht werkte, klopt wel, maar een ander die weigerde maakte het grote verschil.']] },
+  { vraag: 'Een eerste onderzoek met weinig deelnemers vindt een groot effect. Bij herhaling is het veel kleiner. Hoe komt dat meestal?', naar: 'herhalen',
+    goed: ['Alleen toevallig grote uitslagen haalden het tijdschrift', 'De rest belandde in een la. Daardoor overschat een eerste publicatie het effect bijna altijd.'],
+    fout: [['De eerste onderzoekers verzonnen hun cijfers', 'Bedrog bestaat, maar meestal is het niet nodig. Kleine groepen en kieskeurige tijdschriften zijn genoeg.'], ['Mensen zijn in de tussentijd veranderd', 'Dat kan een enkele keer spelen. De selectie op opvallende uitslagen verklaart het patroon veel beter.']] }
+] };
