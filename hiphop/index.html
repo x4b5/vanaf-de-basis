@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="hiphop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiphop vanaf de basis</title>
+<meta name="description" content="De hele geschiedenis van hiphop in ruim honderd stappen, van de griot tot 2026. Wissel zelf twee platen, scratch, programmeer een drumcomputer, knip een sample en schuif met de maat. Al het geluid wordt in je browser berekend. Zonder voorkennis te volgen, de techniek klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="hiphop.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Hiphop begon met het beste stukje van de plaat</h1>
+    <p class="lede">Op een funkplaat uit de jaren zestig valt halverwege de band stil. Alleen de drummer speelt door, een paar seconden lang. In de Bronx zag een dj dat iedereen juist dan ging dansen. Dus liet hij dat stukje niet meer ophouden. Alles wat daarna kwam, is een nieuwe manier om hetzelfde te doen: een goed stukje pakken, het herhalen en er iets overheen zeggen.</p>
+    <div class="vast kopvak">
+      <canvas id="p-kop" role="img" aria-label="Een ronddraaiende plaat. Elke ring is een klank: van buiten naar binnen hihat, klap, bastrommel, scratch, bas, melodie en stem."></canvas>
+      <div>
+        <div class="koprij" id="kop-stappen" role="group" aria-label="Hoor zes manieren om met een break te werken"></div>
+        <p id="kop-tekst" aria-live="polite"></p>
+        <div class="rij"><button type="button" class="hoor" id="kop-hoor">Luister</button></div>
+        <p class="bij">Eén omwenteling is twee maten, de naald staat bovenaan. Zet het volume eerst laag. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat. Er staan geen bestaande opnames op deze pagina: elke klank wordt in je browser berekend.</p>
+      </div>
+    </div>
+    <div class="leeswijzer"><p>Je leest de hele geschiedenis op volgorde. Komt er een nieuwe techniek langs, dan doe je die daar zelf.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="overzicht">
+  <h2>Van twee draaitafels naar één laptop</h2>
+  <p>Hieronder staan ruim honderd momenten, in tien tijdvakken. Bij bijna elk moment hoort een korte beat in de stijl van toen. De kleur van een stip vertelt waarmee je die maakte: met draaitafels, met een echte band, met een drumcomputer, met een sampler of op een computer. Let op hoe de kleuren elkaar aflossen.</p>
+  <figure class="proef vast eeuw">
+    <div class="rij"><button type="button" class="hoor" id="hoor-eeuw">Hoor de hele geschiedenis</button></div>
+    <canvas id="p-eeuw" role="img" aria-label="Alle beats van deze pagina als stippen: opzij het jaar, omhoog het tempo. Alle gebeurtenissen staan ook als knop in de tijdvakken hieronder."></canvas>
+    <div class="legenda" id="eeuw-uitleg"></div>
+    <p id="eeuw-tekst" class="uitkomst">Klik op een stip om daar te beginnen. Hoe hoger de stip, hoe sneller de beat.</p>
+  </figure>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+  <div class="rij" role="group" aria-label="Meteen naar een proef"><span class="kopje">Meteen zelf doen:</span><a href="#draaien">platen wisselen</a><a href="#krassen">scratchen</a><a href="#programmeren">drumcomputer</a><a href="#knippen">sample knippen</a><a href="#rijmen">rijmen</a><a href="#schuiven">uit de maat</a><a href="#achtnulacht">808</a></div>
+</section>
+
+<section id="vak-wortels"></section>
+
+<section id="vak-bronx"></section>
+<section id="draaien" class="vervolg">
+  <h2>Zelf doen: laat de break niet ophouden</h2>
+  <p>De break duurt hier twee maten, nog geen vijf seconden. Je hebt twee dezelfde platen. Terwijl plaat A de break speelt, ligt B klaar aan het begin ervan. Is A klaar, dan schuif je naar B en draai je A terug. En weer.</p>
+  <figure class="proef vast">
+    <canvas id="p-platen" role="img" aria-label="Twee draaitafels met een schuif ertussen. Onderaan de plaat als strook, met de break in oranje."></canvas>
+    <div class="rij"><button type="button" class="hoor" id="platen-hoor">Start plaat A</button><button type="button" id="wissel" disabled>Wissel</button></div>
+    <div class="rij" role="group" aria-label="Hoe leg je de naald neer?"><button type="button" data-stand="oog">Naald op het oog</button><button type="button" data-stand="streep">Streep op de plaat</button><button type="button" id="platen-zelf" aria-pressed="false">Laat de machine wisselen</button></div>
+    <p id="platen-tekst" class="uitkomst" aria-live="polite">Begin met ‘op het oog’. Zo deed Kool Herc het. Probeer daarna de streep van Grandmaster Flash.</p>
+  </figure>
+  <div class="met-foto">
+    <div class="tekst"><p>Met ‘op het oog’ kan je timing perfect zijn, en toch struikelt de maat. De naald ligt dan net naast het begin. Dat was de zwakke plek van het feest van Herc: hij vond de break, maar de naad bleef hoorbaar.</p><p>Grandmaster Flash zette met vetkrijt een streep op het etiket. Daarna hoefde hij alleen nog slagen te tellen: zoveel keer terugdraaien, en de naald staat weer op dezelfde klap. Zijn platen lagen op een vilten doekje, zodat hij ze kon vasthouden terwijl de draaitafel eronder doordraaide. Dat klinkt klein, maar vanaf dat moment was een draaitafel een instrument.</p></div>
+    <figure class="foto" data-foto="herc2"></figure>
+  </div>
+  <details class="diep"><summary>Hoeveel slagen moet je terugdraaien?</summary><div class="diep-in">
+    <p>Een lp draait 33⅓ keer per minuut, dus één omwenteling duurt 1,8 seconde. Hoe lang de break duurt, volgt uit het tempo. Bij 108 tellen per minuut en acht tellen:</p>
+    <div class="formule"><math display="block"><mrow><mi>n</mi><mo>=</mo><mfrac><mrow><mn>8</mn><mo>·</mo><mfrac><mn>60</mn><mn>108</mn></mfrac></mrow><mn>1,8</mn></mfrac><mo>≈</mo><mn>2,47</mn></mrow></math><p>De break duurt 4,44 seconde. Deel dat door de duur van één slag, en je weet hoe vaak de plaat rondging: bijna tweeënhalve slag, ofwel ongeveer 889 graden.</p></div>
+    <p>Daarom staat de streep na het terugdraaien niet altijd op dezelfde plek van de klok. De dj leert voor elke plaat uit zijn hoofd hoeveel slagen het zijn. Een fout van tien graden is 50 milliseconden. Dat is al hoorbaar, want twee klappen die meer dan ongeveer 30 milliseconden uit elkaar liggen, vallen voor het oor uiteen.</p>
+    <p>Een direct aangedreven draaitafel hielp ook. Bij de Technics SL-1200, uit 1972, zit de plaat recht op de motor, zonder rubberen snaar. Hij is daardoor snel weer op toeren nadat je hem hebt vastgehouden.</p>
+  </div></details>
+  <details class="diep"><summary>Is hiphop echt op 11 augustus 1973 ontstaan?</summary><div class="diep-in">
+    <p>Die datum is een gekozen verjaardag. Op die avond gaf Cindy Campbell een feest in 1520 Sedgwick Avenue om schoolkleren te kunnen betalen. Haar broer Clive, geboren in Kingston en sinds 1967 in New York, draaide. Er is een uitnodiging bewaard. Dat maakt het moment bruikbaar, en daarom staat het in de resoluties en op de herdenkingen.</p>
+    <p>Maar Herc verlengde de break waarschijnlijk pas later, en andere dj’s in de Bronx, Brooklyn en Harlem draaiden toen ook al op straatfeesten. Historici kijken daarom liever naar de omstandigheden: een wijk die werd doorsneden door een snelweg, waar huizen afbrandden en muzieklessen verdwenen, en waar bendes in 1971 een bestand sloten. Zo’n verhaal heeft geen begindatum. Bij wie je de eer legt, hangt ook af van wie er later geïnterviewd is.</p>
+  </div></details>
+</section>
+<section id="krassen" class="vervolg">
+  <h2>Zelf doen: de plaat als stem</h2>
+  <p>Wie de plaat terugduwt terwijl de luidspreker aanstaat, hoort het geluid achterstevoren. Dj’s deden dat altijd stiekem, in hun koptelefoon. Theodore Livingston, bijna nog een kind, vond het juist mooi. Hij oefende er maanden op voor hij het liet horen.</p>
+  <figure class="proef vast">
+    <canvas id="p-kras" tabindex="0" role="application" aria-label="Een plaat die je heen en weer kunt slepen, met ernaast de beweging als lijn in de tijd."></canvas>
+    <div class="rij"><button type="button" class="hoor" id="kras-hoor">Laat de plaat draaien</button><button type="button" id="kras-dicht">Schuif dicht (houd vast)</button><label class="vink"><input type="checkbox" id="kras-beat"> Beat eronder</label></div>
+    <p class="kopje">Doe het voor:</p><div class="rij" id="kras-trucs" role="group" aria-label="Bekende scratches"></div>
+    <p id="kras-tekst" class="uitkomst" aria-live="polite">Pak de plaat vast en beweeg heen en weer. Langzaam klinkt laag, snel klinkt hoog.</p>
+  </figure>
+  <p>De lijn in de tekening is de schrijfwijze die dj’s er zelf voor bedachten: opzij de tijd, omhoog de plek op de plaat. Een steile lijn is een hoge toon. Een gat in de lijn betekent dat de schuif dicht was.</p>
+  <details class="diep"><summary>Waarom een snelle beweging hoger klinkt</summary><div class="diep-in">
+    <p>De naald leest de groef als een functie van de plaats, niet van de tijd. Beweeg je de plaat met snelheid <math><mi>v</mi></math>, dan komen alle trillingen in dezelfde verhouding sneller voorbij:</p>
+    <div class="formule"><math display="block"><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>,</mo><mspace width="1.2em"/><msub><mi>f</mi><mtext>hoor</mtext></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">|</mo><mi>v</mi><mo stretchy="false">|</mo></mrow><msub><mi>v</mi><mn>0</mn></msub></mfrac><msub><mi>f</mi><mtext>groef</mtext></msub></mrow></math><p>s is wat er in de groef staat, x(t) de plek onder de naald, v₀ de normale snelheid. Bij het keerpunt is v nul, dus even stil. Terug hoor je dezelfde toonhoogte, maar met het begin van elke klank achteraan.</p></div>
+    <p>Deze proef rekent precies zo: 44.100 keer per seconde de plek op de plaat, en daartussen vloeiend invullen. Een echt element meet de snelheid van de groefwand in plaats van de uitwijking, waardoor langzaam bewegen ook zachter klinkt. Dat is hier meegenomen.</p>
+  </div></details>
+</section>
+
+<section id="vak-plaat"></section>
+
+<section id="vak-doos"></section>
+<section id="programmeren" class="vervolg">
+  <h2>Zelf doen: zestien knoppen zijn een drummer</h2>
+  <p>Een maat is verdeeld in zestien stapjes. De gele vakjes zijn de vier tellen waarop je zou meeklappen. Tik vakjes aan terwijl hij speelt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="doos-voor" role="group" aria-label="Voorbeelden"></div>
+    <div id="raster"></div>
+    <div class="twee"><div><label for="doos-tempo">Tempo <output id="o-doos-tempo" for="doos-tempo"></output></label><input type="range" id="doos-tempo" min="65" max="165" step="1" value="101"></div><div><label for="doos-swing">Swing <output id="o-doos-swing" for="doos-swing"></output></label><input type="range" id="doos-swing" min="50" max="70" step="1" value="50"></div></div>
+    <div class="rij" role="group" aria-label="Kies de klanken"><button type="button" data-kit="dmx">Klanken: DMX</button><button type="button" data-kit="t808">TR-808</button><button type="button" data-kit="echt">Echte trommels</button><button type="button" data-kit="trap">Trap</button></div>
+    <div class="rij"><button type="button" class="hoor" id="doos-hoor">Speel af</button></div>
+    <p id="doos-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Probeer drie dingen. Haal de klap op stap 13 weg: de maat hangt ineens. Verschuif één bastrommel een vakje: het hele gevoel verandert. En vul alles: dan is het geen ritme meer, maar ruis. Een goede beat is vooral weglaten.</p>
+  <details class="diep"><summary>Hoe een 808 klinkt zonder opname</summary><div class="diep-in">
+    <p>De Oberheim DMX speelde korte opnames van echte trommels af. De Roland TR-808, gemaakt van 1980 tot 1983, had daar geen geheugen voor. Hij maakt elke klank met een schakeling. De bastrommel is een kring die je aantikt en die uitsterft, zoals een glas dat je laat klinken:</p>
+    <div class="formule"><math display="block"><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mi>τ</mi></mrow></msup><mspace width="0.2em"/><mi>sin</mi><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi>d</mi><mi>s</mi><mo stretchy="false">)</mo></mrow></mrow></math><p>τ bepaalt hoe lang hij naklinkt: dat is de knop ‘decay’. f begint hoog en zakt in een fractie van een seconde naar ongeveer 50 trillingen per seconde. Dat snelle zakken hoor je als de klap.</p></div>
+    <p>De hihat en koebel zijn opgebouwd uit blokgolven die expres niet bij elkaar passen. Muzikanten vonden de 808 destijds nep klinken, en na ongeveer 12.000 stuks hield Roland ermee op. Tweedehands was hij daarna betaalbaar, en zo kwam hij bij mensen terecht die er geen echte drums van verwachtten.</p>
+  </div></details>
+</section>
+
+<section id="vak-sampler"></section>
+<section id="knippen" class="vervolg">
+  <h2>Zelf doen: knip een sample</h2>
+  <p>Dit is het hart van de pagina. Hier ligt een soulplaatje van vier maten dat nooit heeft bestaan. Luister eerst naar het origineel. Knip het daarna in acht stukken, en maak van die stukken iets nieuws. Je mag alles van volgorde veranderen, weglaten en herhalen.</p>
+  <figure class="proef vast">
+    <p class="kopje">1. Leg de messen</p>
+    <div class="rij"><button type="button" class="hoor" id="sam-plaat">Luister naar de plaat</button><button type="button" id="sam-aanslag">Knip op de aanslag</button><button type="button" id="sam-tel">Knip op de tel</button></div>
+    <canvas id="p-golf" tabindex="0" role="application" aria-label="De plaat als golfvorm, met acht messen. Sleep een mes, of kies een stuk en verschuif het begin met de pijltjestoetsen."></canvas>
+    <p class="kopje">2. Speel de stukken, ook met de toetsen 1 tot en met 8</p>
+    <div class="pads" id="sam-pads" role="group" aria-label="Acht stukken"></div>
+    <p class="kopje">3. Zet het gekozen stuk in een vakje. Elk stuk klinkt door tot het volgende begint</p>
+    <div id="sam-rij" role="group" aria-label="Zestien vakjes, samen twee maten"></div>
+    <canvas id="p-beat" role="img" aria-label="De twee maten met de stukken die je hebt neergelegd."></canvas>
+    <div class="rij"><button type="button" class="hoor" id="sam-beat">Speel jouw beat</button><button type="button" id="sam-voorbeeld">Ander voorbeeld</button><button type="button" id="sam-husel">Gooi de dobbelstenen</button><button type="button" id="sam-wis">Maak leeg</button></div>
+    <p class="kopje">4. Maak het van jou</p>
+    <div class="twee"><div><label for="sam-snel">Snelheid van de plaat <output id="o-sam-snel" for="sam-snel"></output></label><input type="range" id="sam-snel" min="65" max="150" step="1" value="100"></div><div><label for="sam-tempo">Tempo van de beat <output id="o-sam-tempo" for="sam-tempo"></output></label><input type="range" id="sam-tempo" min="70" max="110" step="1" value="88"></div><div><label for="sam-dof">Hoge tonen <output id="o-sam-dof" for="sam-dof"></output></label><input type="range" id="sam-dof" min="0" max="100" step="1" value="100"></div><div class="rij" role="group" aria-label="Drums eronder"><button type="button" data-drums="geen">Geen drums</button><button type="button" data-drums="boom">Boom bap</button><button type="button" data-drums="loom">Lui</button><button type="button" data-drums="trap">Trap</button></div></div>
+    <label class="vink"><input type="checkbox" id="sam-oud"> Speel af alsof hij uit een oude, grove sampler komt</label>
+    <p id="sam-tekst" class="uitkomst" aria-live="polite">Een roze stuk begint waar het mes valt. Leg een mes net vóór een aanslag, niet erop: anders ben je de klap kwijt.</p>
+  </figure>
+  <p>Zet de snelheid eens op 135 procent. De zanger klinkt dan als een kind, en dat is precies het geluid van Kanye West rond 2001. Op 75 procent wordt alles zwaar en stroperig, zoals bij DJ Screw. En zet de hoge tonen dicht: dan blijft alleen de baslijn over, en heb je twee samples uit één plaat.</p>
+  <div class="met-foto">
+    <div class="tekst"><p>Waarom klinkt een sample anders dan een band die hetzelfde speelt? Omdat je meer meeneemt dan noten. In elk stuk zit de kamer, de microfoon, de tik van het vinyl, en een zanger die net ademhaalt. Op een nieuwe plek krijgt dat een andere betekenis. En waar je knipt, breekt een klank af die een muzikant nooit zo zou afbreken. Die hapering hoort bij het geluid.</p><p>De E-mu SP-1200, uit 1987, had in totaal tien seconden geheugen, en niet meer dan tweeënhalve seconde per klank. Producers vonden er een truc op. Ze draaiden een lp op 45 toeren, namen hem versneld op, en zetten hem in het apparaat weer langzamer. Zo paste er ruim een derde meer in. De korrel die dat gaf, werd een smaak.</p></div>
+    <figure class="foto" data-foto="sp1200"></figure>
+  </div>
+  <details class="diep"><summary>De korrel in getallen: bits en meetpunten</summary><div class="diep-in">
+    <p>Een sampler meet het geluid duizenden keren per seconde en rondt elke meting af op een vast aantal niveaus. Beide keuzes laten iets weg, elk op een andere manier. Te weinig meetpunten kost hoge tonen. Te weinig niveaus geeft ruis.</p>
+    <canvas id="p-korrel" class="vast" role="img" aria-label="Een vloeiende golf, met eroverheen de trap die de machine bewaart."></canvas>
+    <div class="twee vast"><div><label for="k-bits">Niveaus <output id="o-k-bits" for="k-bits"></output></label><input type="range" id="k-bits" min="3" max="16" step="1" value="4"></div><div><label for="k-fs">Meetpunten <output id="o-k-fs" for="k-fs"></output></label><input type="range" id="k-fs" min="0" max="100" step="1" value="40"></div></div>
+    <div class="rij vast"><button type="button" class="hoor" id="k-hoor">Luister</button><button type="button" id="k-sp">Zet op SP-1200</button></div><p id="k-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="formule"><math display="block"><mrow><msub><mi>f</mi><mtext>max</mtext></msub><mo>=</mo><mfrac><msub><mi>f</mi><mi>s</mi></msub><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>26,04</mn><mn>2</mn></mfrac><mo>≈</mo><mn>13,0</mn><mtext>&nbsp;kHz</mtext><mo>,</mo><mspace width="1.2em"/><mtext>SNR</mtext><mo>≈</mo><mn>6,02</mn><mi>N</mi><mo>+</mo><mn>1,76</mn><mtext>&nbsp;dB</mtext></mrow></math><p>Boven de helft van het aantal metingen kun je een toon niet meer onderscheiden van een lagere (Nyquist). Elke bit erbij maakt de afrondingsruis ongeveer zes decibel zachter. Met N = 12 kom je op 74 decibel, tegen 98 bij een cd.</p></div>
+    <p>De truc met 45 toeren rekent zo: 45 gedeeld door 33⅓ is 1,35, dus de opname duurt 26 procent korter. In toonhoogte is dat <math><mn>12</mn><mo>·</mo><msub><mi>log</mi><mn>2</mn></msub><mn>1,35</mn><mo>≈</mo><mn>5,2</mn></math> halve tonen omhoog, en daarna weer terug. Bij dat terugzetten telt het apparaat meetpunten dubbel, zonder ertussen te rekenen. Daardoor verschijnen spiegelbeelden van tonen boven de 13 kHz. Dat is het heldere zand op oude drums.</p>
+  </div></details>
+  <details class="diep"><summary>Hoe vindt de computer een aanslag?</summary><div class="diep-in">
+    <p>Een aanslag is een plotselinge toename van energie, vooral in de hoge tonen. Deze pagina neemt eerst het verschil tussen opeenvolgende meetpunten, wat hoge tonen benadrukt. Daarna telt hij de energie per blokje van 12 milliseconden, en zoekt de grootste sprongen:</p>
+    <div class="formule"><math display="block"><mrow><msub><mi>d</mi><mi>k</mi></msub><mo>=</mo><msub><mi>E</mi><mi>k</mi></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>E</mi><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow></math><p>E is de sterkte van een blokje. De laatste term drukt plekken weg waar het al even hard was. De zeven grootste waarden die ver genoeg uit elkaar liggen, worden messen.</p></div>
+    <p>Trommels vind je zo makkelijk, een aanzwellende stem niet. Betere methodes vergelijken het hele spectrum van blokje tot blokje. Producers doen het nog steeds vaak met het oor, omdat het mooiste knippunt niet altijd de hardste klap is.</p>
+  </div></details>
+</section>
+<section id="rijmen" class="vervolg">
+  <h2>Zelf doen: woorden op de tel</h2>
+  <p>Rakim liet in 1987 horen dat een rijm niet aan het eind van de zin hoeft te staan. Sindsdien is de vraag niet alleen wat je zegt, maar op welke tel. Dat heet <i>flow</i>. Hier zijn vier manieren om dezelfde twee maten te vullen. Lees hardop mee terwijl hij loopt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="flow-keuze" role="group" aria-label="Kies een flow"></div>
+    <canvas id="p-flow" role="img" aria-label="Twee maten van zestien stappen met de lettergrepen op hun plek. Gelijke kleuren rijmen."></canvas>
+    <label for="flow-schuif">Begin later <output id="o-flow" for="flow-schuif"></output></label><input type="range" id="flow-schuif" min="0" max="4" step="1" value="0">
+    <div class="rij"><button type="button" class="hoor" id="flow-hoor">Luister</button></div>
+    <p id="flow-tekst" class="uitkomst" aria-live="polite"></p><p id="flow-cijfers" class="bij"></p>
+  </figure>
+  <p>De teksten zijn voor deze pagina geschreven. De stem brengt alleen klinkers voort. Dat is met opzet: je hoort zo beter waar de rijmen vallen. Gelijke kleuren rijmen op elkaar, het blauwe vakje is tel vier.</p>
+  <details class="diep"><summary>Rap geteld: wat 62.466 lettergrepen laten zien</summary><div class="diep-in">
+    <p>De musicoloog Nathaniel Condit-Schultz schreef 124 populaire rapnummers van 86 rappers uit, lettergreep voor lettergreep: 62.466 in totaal. Hij noteerde ritme, klemtoon, toonverloop en rijm. Drie uitkomsten:</p>
+    <ol><li>Rappers halen gemiddeld ongeveer 4,5 lettergreep per seconde, en dat is door de jaren heen niet veranderd. Alleen de verdeling over de maat werd grilliger.</li><li>Ongeveer een kwart van de beklemtoonde lettergrepen rijmt. Die dichtheid nam toe tot ongeveer 2002, en bleef daarna gelijk.</li><li>Rijmen klonteren samen rond tel vier, ook bij rappers die bekendstaan om hun vrije flow. De maatstreep blijft het ankerpunt, ook voor wie eroverheen praat.</li></ol>
+    <p>Muziektheoretici zoals Kyle Adams beschrijven flow met twee soorten kenmerken: waar accenten en rijmen in de maat vallen, en hoe je ze uitspreekt, bijvoorbeeld strak of net achter de tel. Dezelfde tekst krijgt zo een andere betekenis. Dat doet de schuif hierboven in het klein.</p>
+  </div></details>
+</section>
+
+<section id="vak-kusten"></section>
+<section id="recht" class="vervolg">
+  <h2>Van wie is twee seconden geluid?</h2>
+  <p>Op elk nummer rusten twee rechten. Het ene hoort bij het <b>liedje</b>: melodie en tekst, meestal van de schrijver en een muziekuitgever. Het andere hoort bij de <b>opname</b>: dit ene bandje, meestal van een platenlabel. Wie sampelt, raakt vaak aan allebei. Kies een werkwijze.</p>
+  <figure class="proef vast">
+    <div class="rij" id="recht-keuze" role="group" aria-label="Kies een werkwijze"></div>
+    <div class="recht" aria-live="polite"><div id="recht-liedje"><b>Het liedje</b>melodie en tekst<br><span></span></div><div id="recht-opname"><b>De opname</b>dit ene bandje<br><span></span></div></div>
+    <p id="recht-tekst" class="uitkomst"></p>
+  </figure>
+  <p>Dit is uitleg, geen juridisch advies. De regels verschillen per land, en over de nieuwste is de rechter nog bezig.</p>
+  <details class="diep"><summary>De vijf uitspraken achter deze proef</summary><div class="diep-in">
+    <ol class="literatuur">
+      <li><b>Grand Upright tegen Warner, 17 december 1991.</b> Biz Markie had een stuk van Gilbert O’Sullivan gebruikt. Rechter Duffy begon zijn vonnis met ‘Gij zult niet stelen’ en gaf de zaak door aan justitie voor mogelijke strafvervolging. Die kwam er niet. Wel ging elk label voortaan vooraf betalen.</li>
+      <li><b>Bridgeport tegen Dimension Films, 3 juni 2005.</b> Het ging om twee seconden gitaar van Funkadelic, verlaagd en herhaald. Het hof: neem een licentie of sample niet. Zelfs de kleinste hoeveelheid van een opname telt.</li>
+      <li><b>VMG Salsoul tegen Ciccone, 2016.</b> Een ander Amerikaans hof vond over een blazersklap van 0,23 seconde in <i>Vogue</i> van Madonna het omgekeerde: wat niemand herkent, is geen inbreuk. Het Hooggerechtshof heeft de knoop nooit doorgehakt.</li>
+      <li><b>Pelham tegen Hütter, Europees Hof, 29 juli 2019.</b> Over twee seconden Kraftwerk uit 1977. De maker van een opname mag sampelen verbieden, behalve als het fragment voor het oor onherkenbaar is veranderd.</li>
+      <li><b>Pelham II, Europees Hof, 14 april 2026.</b> Dezelfde twee seconden. Een herkenbare sample kan een pastiche zijn. Het nieuwe werk moet dan merkbaar verschillen en een herkenbaar artistiek gesprek met het oude voeren. Verborgen nabootsing valt er niet onder. De Duitse rechter past dit nog toe.</li>
+    </ol>
+    <p>Onderzoekers wijzen op een gevolg dat niemand bedoelde. Een plaat uit honderd snippers, zoals die van Public Enemy uit 1988, werd na 1991 onbetaalbaar. Eén grote, herkenbare sample bleef mogelijk voor wie een hit verwachtte. Zo veranderde een vonnis de klank.</p>
+  </div></details>
+</section>
+<section id="schuiven" class="vervolg">
+  <h2>Zelf doen: uit de maat, met opzet</h2>
+  <p>De meeste apparaten trekken elke klap netjes naar het raster. J Dilla uit Detroit zette dat uit, of schoof klanken juist verschillend op. Zijn beats lijken te struikelen en vallen nooit om. Denk aan drie mensen die samen lopen: de een iets gehaast, de ander wat traag, en toch zijn ze samen onderweg.</p>
+  <figure class="proef vast">
+    <div class="rij" id="t-keuze" role="group" aria-label="Kies een voorbeeld"></div>
+    <canvas id="p-timing" role="img" aria-label="Eén maat met drie rijen klappen. Een gekleurde streep toont hoe ver een klap van het raster af ligt."></canvas>
+    <div class="twee"><div><label for="t-snare">De klap <output id="o-t-snare" for="t-snare"></output></label><input type="range" id="t-snare" min="-60" max="40" step="2" value="0"></div><div><label for="t-kick">De bastrommel <output id="o-t-kick" for="t-kick"></output></label><input type="range" id="t-kick" min="0" max="60" step="2" value="0"></div><div><label for="t-swing">Swing <output id="o-t-swing" for="t-swing"></output></label><input type="range" id="t-swing" min="50" max="70" step="1" value="50"></div></div>
+    <div class="rij"><button type="button" class="hoor" id="t-hoor">Luister</button></div>
+    <p id="t-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Wissel tijdens het luisteren tussen ‘Op het raster’ en ‘Naar Dilla’, en let op je nek. De noten zijn dezelfde. Er verandert alleen iets van een paar honderdste seconde.</p>
+  <details class="diep"><summary>Swing als verhouding, en wat onderzoek vond</summary><div class="diep-in">
+    <p>Swing schrijf je als het deel van een paar zestienden dat naar de eerste gaat. Is dat 50 procent, dan is het recht. Bij 66,7 procent is het een triool: twee delen lang, één kort. Daartussen liggen verhoudingen die geen gewone notennaam hebben:</p>
+    <div class="formule"><math display="block"><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>=</mo><mn>66,7</mn><mi>%</mi><mo>,</mo><mspace width="1em"/><mfrac><mn>3</mn><mn>5</mn></mfrac><mo>=</mo><mn>60</mn><mi>%</mi><mo>,</mo><mspace width="1em"/><mfrac><mn>4</mn><mn>7</mn></mfrac><mo>=</mo><mn>57,1</mn><mi>%</mi></mrow></math><p>Verdeel een tel in drieën, vijven of zevenen, en je krijgt deze drie. De laatste twee heten kwintool- en septoolswing. Ze worden vaak gebruikt om het gevoel van Dilla na te maken.</p></div>
+    <p>Is slordigheid de geheime saus? Zo simpel is het niet. Kilchenmann en Senn lieten in 2015 aan 160 mensen funk en swing horen, met de afwijkingen van echte muzikanten: tot ongeveer 50 milliseconden van het raster. Daarna maakten ze die afwijkingen kleiner of groter. Alleen ervaren muzikanten gingen er meer van bewegen dan van een strakke versie. Dat gebeurde het duidelijkst toen de afwijkingen met 60 procent waren verkleind. Bij gewone luisteraars vonden ze geen verschil.</p>
+    <p>Bij Dilla gaat het dan ook niet om toeval. Elke klank heeft een vaste, eigen verschuiving, en die komt elke maat terug. Je hoort dus geen fout, maar twee rasters over elkaar.</p>
+  </div></details>
+</section>
+
+<section id="vak-groot"></section>
+
+<section id="vak-internet"></section>
+<section id="achtnulacht" class="vervolg">
+  <h2>Zelf doen: maak van een trommel een baslijn</h2>
+  <p>De bastrommel van de TR-808 kun je zo lang laten naklinken dat je er een toon in hoort. Geef elke klap een andere toon, en je hebt geen bassist meer nodig. Er is alleen een probleem: de meeste mensen luisteren op een telefoon, en die kan zulke lage tonen niet weergeven.</p>
+  <figure class="proef vast">
+    <canvas id="p-acht" role="img" aria-label="Links één klap in de tijd, rechts de tonen die erin zitten."></canvas>
+    <div class="twee"><div><label for="a-lang">Laat naklinken <output id="o-a-lang" for="a-lang"></output></label><input type="range" id="a-lang" min="1" max="12" step="1" value="1"></div><div><label for="a-scheur">Vervorming <output id="o-a-scheur" for="a-scheur"></output></label><input type="range" id="a-scheur" min="0" max="100" step="1" value="0"></div></div>
+    <div class="rij"><label class="vink"><input type="checkbox" id="a-glij"> Laat de toon glijden</label><label class="vink"><input type="checkbox" id="a-tel"> Luister via een telefoon</label></div>
+    <div class="rij"><button type="button" class="hoor" id="a-hoor">Luister</button></div>
+    <p id="a-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Zet ‘telefoon’ aan met de vervorming op nul: de bas verdwijnt. Draai dan de vervorming open. De bas komt terug, terwijl het luidsprekertje er nog altijd niet bij kan. Vervorming voegt hogere tonen toe die bij de lage horen, en je hersenen bedenken de rest.</p>
+  <details class="diep"><summary>De bas die je hoort en die er niet is</summary><div class="diep-in">
+    <p>Vervorming betekent hier dat harde pieken worden platgedrukt. De proef gebruikt daarvoor een gladde kromme:</p>
+    <div class="formule"><math display="block"><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>tanh</mi><mo stretchy="false">(</mo><mi>g</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mi>tanh</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>x</mi><mo>=</mo><mi>sin</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo><mspace width="0.6em"/><mo>⇒</mo><mspace width="0.6em"/><mi>y</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>k</mi><mtext>&nbsp;oneven</mtext></mrow></munder><msub><mi>b</mi><mi>k</mi></msub><mspace width="0.2em"/><mi>sin</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>k</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo></mrow></math><p>g is de vervorming. De kromme is symmetrisch, dus er komen alleen oneven veelvouden bij: van 55 Hz naar 165, 275, 385. In de rechter tekening zie je ze groeien.</p></div>
+    <p>Hoor je 165, 275 en 385 Hz samen, dan hoor je toch een toon van 55 Hz. Het patroon van die drie herhaalt zich namelijk 55 keer per seconde, en je gehoor let op dat patroon. Dat heet de <i>ontbrekende grondtoon</i>. De Nederlandse onderzoeker J.F. Schouten beschreef het rond 1940 bij Philips.</p>
+  </div></details>
+</section>
+
+<section id="vak-nu"></section>
+
+<section id="vak-wereld"></section>
+
+<section id="verder">
+  <h2>Zelf verder</h2>
+  <p>Je hebt nu alle gereedschappen gehad: twee platen, zestien stappen, acht knoppen en een bas. Zo kun je verder:</p>
+  <ul>
+    <li><b>Luister paarsgewijs.</b> Zet een nummer op en daarna de plaat waar het uit komt. De site WhoSampled houdt dat bij. Begin met <i>They Reminisce Over You</i> van Pete Rock &amp; CL Smooth, en dan <i>Today</i> van Tom Scott.</li>
+    <li><b>Knip in het echt.</b> Een gratis programma zoals Audacity of BandLab is genoeg. Gebruik eigen opnames: een deur, een gitaar, je oma.</li>
+    <li><b>Schrijf zestien maten.</b> Zet een beat van deze pagina aan en tel vier keer vier. Begin met het laatste woord van elke regel.</li>
+    <li><b>Lees verder op deze site.</b> <a href="../muziekproductie/">Muziekproductie</a> gaat over opnemen en mixen, <a href="../synthesizers/">Synthesizers</a> over hoe een machine klank maakt, en <a href="../notenleer/">Notenleer</a> over de akkoorden in je sample.</li>
+  </ul>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>Met waarom je ze zou lezen. Alles is Engels.</p><ol class="literatuur">
+    <li>Tricia Rose, <i>Black Noise: Rap Music and Black Culture in Contemporary America</i> (1994). Het boek waarmee hiphop een vak aan de universiteit werd.</li>
+    <li>Jeff Chang, <i>Can’t Stop Won’t Stop: A History of the Hip-Hop Generation</i> (2005). De politieke geschiedenis, van de brandende Bronx tot de eeuwwisseling.</li>
+    <li>Joseph G. Schloss, <i>Making Beats: The Art of Sample-Based Hip-Hop</i> (2004). Een onderzoeker tussen producers: welke ongeschreven regels hebben zij voor wat je wel en niet mag sampelen?</li>
+    <li>Dan Charnas, <i>Dilla Time</i> (2022). Biografie en ritmeleer in één, met tekeningen van het raster.</li>
+    <li>Erik Nielson en Andrea L. Dennis, <i>Rap on Trial</i> (2019). Over songteksten als bewijs in de rechtszaal.</li>
+    <li>Nathaniel Condit-Schultz, <a href="https://emusicology.org/article/view/4961">MCFlow: A Digital Corpus of Rap Transcriptions</a> (Empirical Musicology Review, 2016). De telling van lettergrepen hierboven.</li>
+    <li>Kyle Adams, <a href="https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.adams.html">On the Metrical Techniques of Flow in Rap Music</a> (Music Theory Online, 2009). Flow als muziektheorie.</li>
+    <li>Lorenz Kilchenmann en Olivier Senn, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542135/">Microtiming in Swing and Funk affects the body movement behavior of music expert listeners</a> (Frontiers in Psychology, 2015).</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. De geschiedenis steunt vooral op de Engelse Wikipedia, per onderwerp nagelezen. Begin: <a href="https://en.wikipedia.org/wiki/DJ_Kool_Herc">Kool Herc</a>, <a href="https://en.wikipedia.org/wiki/Grandmaster_Flash">Grandmaster Flash</a>, <a href="https://en.wikipedia.org/wiki/Afrika_Bambaataa">Afrika Bambaataa</a>, <a href="https://en.wikipedia.org/wiki/Hoe_Avenue_peace_meeting">Hoe Avenue</a>, <a href="https://en.wikipedia.org/wiki/TAKI_183">TAKI 183</a>, <a href="https://en.wikipedia.org/wiki/Cross_Bronx_Expressway">Cross Bronx Expressway</a>, <a href="https://en.wikipedia.org/wiki/Amen_break">Amen break</a>, <a href="https://en.wikipedia.org/wiki/Funky_Drummer">Funky Drummer</a>. Platen en stijlen: <a href="https://en.wikipedia.org/wiki/Hip-hop">hiphop</a>, <a href="https://en.wikipedia.org/wiki/Rapper%27s_Delight">Rapper’s Delight</a>, <a href="https://en.wikipedia.org/wiki/The_Breaks_(song)">The Breaks</a>, <a href="https://en.wikipedia.org/wiki/Planet_Rock_(song)">Planet Rock</a>, <a href="https://en.wikipedia.org/wiki/Sucker_M.C.%27s">Sucker M.C.’s</a>, <a href="https://en.wikipedia.org/wiki/Roxanne_Wars">Roxanne Wars</a>, <a href="https://en.wikipedia.org/wiki/Marley_Marl">Marley Marl</a>, <a href="https://en.wikipedia.org/wiki/It_Takes_a_Nation_of_Millions_to_Hold_Us_Back">Public Enemy</a>, <a href="https://en.wikipedia.org/wiki/Straight_Outta_Compton">N.W.A</a>, <a href="https://en.wikipedia.org/wiki/2_Live_Crew">2 Live Crew</a>, <a href="https://en.wikipedia.org/wiki/The_Chronic">The Chronic</a>, <a href="https://en.wikipedia.org/wiki/DJ_Screw">DJ Screw</a>, <a href="https://en.wikipedia.org/wiki/J_Dilla">J Dilla</a>, <a href="https://en.wikipedia.org/wiki/The_Miseducation_of_Lauryn_Hill">Lauryn Hill</a>, <a href="https://en.wikipedia.org/wiki/808s_%26_Heartbreak">808s &amp; Heartbreak</a>, <a href="https://en.wikipedia.org/wiki/Crank_That_(Soulja_Boy)">Crank That</a>, <a href="https://en.wikipedia.org/wiki/Trap_music">trap</a>, <a href="https://en.wikipedia.org/wiki/Drill_music">drill</a>, <a href="https://en.wikipedia.org/wiki/Grime_music">grime</a>, <a href="https://en.wikipedia.org/wiki/Damn_(Kendrick_Lamar_album)">DAMN.</a>. Apparaten: <a href="https://en.wikipedia.org/wiki/Roland_TR-808">TR-808</a>, <a href="https://en.wikipedia.org/wiki/E-mu_SP-1200">SP-1200</a>, <a href="https://en.wikipedia.org/wiki/Akai_MPC">MPC</a>, <a href="https://en.wikipedia.org/wiki/Technics_SL-1200">SL-1200</a>. Wereld: <a href="https://en.wikipedia.org/wiki/French_hip-hop">Frankrijk</a>, <a href="https://en.wikipedia.org/wiki/African_hip-hop">Afrika</a>, <a href="https://en.wikipedia.org/wiki/Brazilian_hip-hop">Brazilië</a>, <a href="https://en.wikipedia.org/wiki/Korean_hip-hop">Zuid-Korea</a>, <a href="https://en.wikipedia.org/wiki/German_hip-hop">Duitsland</a>, <a href="https://en.wikipedia.org/wiki/Dutch_hip-hop">Nederland</a>, <a href="https://en.wikipedia.org/wiki/DAM_(band)">DAM</a>, <a href="https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics">breaken op de Spelen</a>.</p>
+  <p>Het feest van 1973: <a href="https://www.npr.org/2023/07/11/1186407223/">NPR</a>. De scratch: <a href="https://www.npr.org/2023/12/09/1218415793/">NPR</a>. Rechten: <a href="https://en.wikipedia.org/wiki/Grand_Upright_Music,_Ltd._v._Warner_Bros._Records_Inc.">Grand Upright</a>, <a href="https://en.wikipedia.org/wiki/Bridgeport_Music,_Inc._v._Dimension_Films">Bridgeport</a>, <a href="https://en.wikipedia.org/wiki/VMG_Salsoul_v_Ciccone">VMG Salsoul</a> en het <a href="https://curia.europa.eu/site/upload/docs/application/pdf/2026-04/cp260050en.pdf">persbericht van het Europese Hof</a> van 14 april 2026. Swing: het artikel van Kilchenmann en Senn hierboven. Nederland: <a href="https://nos.nl/l/2486244">NOS</a>. Marktaandelen: Nielsen (2017) en Luminate (2024 en halverwege 2026), via de vakpers.</p>
+  <p>Zwakkere bronnen: wie de eerste was in het Maastrichts en in Dakar berust op verhalen van betrokkenen en fans. Details als bijnamen, sfeer en wie wat bedacht, verschillen vaak per interview.</p>
+  <p>Deze pagina bevat geen bestaande opnames en geen bestaande rapteksten. De beats zijn voor deze pagina gemaakt in de stijl van hun tijd, het zijn geen kopieën van de genoemde nummers. De pagina hoort bij geen artiest, label of fabrikant.</p>
+</footer>
+
+<div class="balk" id="balk" role="status" hidden><p id="balk-tekst"></p><button type="button" id="balk-stop">Stop</button></div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="klank.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijdperken.js?v=1"></script>
+<script src="tijdplaten.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="platen.js?v=1"></script>
+<script src="kras.js?v=1"></script>
+<script src="doos.js?v=1"></script>
+<script src="sampler.js?v=1"></script>
+<script src="flow.js?v=1"></script>
+<script src="recht.js?v=1"></script>
+<script src="timing.js?v=1"></script>
+<script src="bas808.js?v=1"></script>
+<script src="diep.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
