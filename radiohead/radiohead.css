@@ -1,0 +1,58 @@
+/* Radiohead en The Smile. Tekenstijl: geluidsband. Elke muzikant heeft één kleur, op het podium en op elk spoor (K in teken.js).
+   De kleuren van het thema staan hier, tot ze een regel in ../stijl/helder.css krijgen. */
+[data-onderwerp=radiohead] { --kleur: #b4dfea; --ti: #1c1f3b; --fel: #ff9a68; --al: #b32a1a; --titel: "Anton", Impact, "Arial Narrow", sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 400; letter-spacing: 0; }
+.kop h1 { font-size: clamp(3rem, 11.4vw, 9rem); line-height: 1; margin: 26px 0 20px; } .kop h1 span { display: inline-block; }
+.kop .lede { max-width: 42rem; } .kop .bij { color: var(--inkt); margin-top: 12px; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 18px; }
+.vast, .diep[open] { --accent: var(--al); }
+.vast { --inkt: var(--ti); --zacht: #51566f; --papier: #fff; --lijn: #c3d3da; color: var(--ti); }
+
+main > section { display: block; margin-top: 100px; padding-top: 0; border: 0; scroll-margin-top: 20px; }
+main > section > * { max-width: 46rem; margin-top: 18px; } main > section > h2 { font-size: clamp(2.1rem, 5vw, 3.9rem); line-height: 1.12; max-width: 19ch; margin: 0; }
+main > section > h2 + * { margin-top: 20px; } main > section > h3 { margin-top: 60px; font-size: 1.75rem; line-height: 1.2; scroll-margin-top: 20px; }
+main > section > .jaartal { margin: 0; font: 600 1.0625rem/1.4 var(--tekst); color: var(--zacht); } main > section > .jaartal + h2 { margin-top: 2px; }
+main > section > .proef, main > section > .diep, main > section > .met-foto, main > section > .fotorij { max-width: none; }
+svg { overflow: visible; } #p-podium, #p-smile { overflow: hidden; border-radius: 4px; }
+button { border: 2px solid var(--inkt); border-radius: 4px; } button[aria-pressed=true] { background: var(--ti); color: #fff; border-color: var(--ti); }
+.vast button { background: #fff; } .vast button:hover { background: #e4f2f6; } .vast button[aria-pressed=true] { background: var(--ti); }
+button.hoor { background: var(--fel); color: var(--ti); border-color: var(--ti); padding-inline: 24px; font-weight: 600; } .vast button.hoor:hover { background: #ffb38f; } .vast button.hoor { background: var(--fel); } .vast button.hoor.klinkt { background: #d3203a; color: #fff; }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .rij > .naam { font-weight: 600; min-width: 9rem; }
+.stip { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ti); margin-right: 8px; vertical-align: -1px; }
+
+.proef { padding: clamp(14px, 2.4vw, 28px); border-radius: 6px; background: #fff; border: 3px solid var(--kleur); } .proef > * + * { margin-top: 16px; }
+.kopproef { margin-top: 28px; border-color: var(--ti); } .kopproef .uitkomst { min-height: 3.2em; }
+.uitkomst { font-weight: 600; min-height: 3.1em; max-width: 46rem; } output { font: 600 1.0625rem/1.2 var(--tekst); font-variant-numeric: tabular-nums; }
+input[type=range] { background: linear-gradient(#cfe0e6, #cfe0e6) center / 100% 8px no-repeat; }
+input[type=range]::-webkit-slider-thumb { width: 18px; height: 34px; border: 2.5px solid #1c1f3b; border-radius: 4px; background: var(--fel); box-shadow: none; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 30px; border: 2.5px solid #1c1f3b; border-radius: 4px; background: var(--fel); box-shadow: none; }
+.man, #p-podium [data-cijfer], #p-smile [data-cijfer] { cursor: pointer; }
+.cijferlijst button { background: none !important; color: var(--ti) !important; }
+
+.papier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 32px; align-items: start; } .papier > * { margin-top: 0; } .papier label { display: block; font-weight: 600; margin-bottom: 8px; }
+textarea { width: 100%; min-height: 250px; padding: 12px; border: 2px solid var(--ti); border-radius: 4px; background: #fff; color: var(--ti); font: 400 1.0625rem/1.55 var(--tekst); resize: vertical; }
+#hoed-uit { min-height: 280px; padding: 18px 16px; border-radius: 4px; background: #dbeef3; } #hoed-uit p { display: flex; flex-wrap: wrap; gap: 6px 10px; } #hoed-uit p + p { margin-top: 10px; } #hoed-uit span { padding: 4px 12px; background: #fff; box-shadow: 0 1px 3px #1c1f3b44; font-size: 1.125rem; overflow-wrap: anywhere; }
+#p-ondes { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; } #p-knip, #p-ondes { outline-offset: 6px; }
+button.groot { min-height: 76px; flex: 1 1 220px; font-size: 1.25rem; font-weight: 600; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .vast button.groot { background: var(--kleur); } .vast button.groot:active { background: #8ccbdc; }
+.sleutel { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; } .schuiven { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+
+.lus { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 128px; gap: 6px 14px; align-items: center; } .lus + .lus { margin-top: 10px; } .vakjes { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.vakjes button { min-height: 48px; padding: 0; min-width: 0; border-width: 2px; } .vast .vakjes button { background: #eef5f7; border-color: #9db4bf; } .vast .vakjes button[aria-pressed=true] { background: var(--k); border-color: var(--ti); } .vast .vakjes button:disabled { opacity: 0; } .vakjes button.nu { box-shadow: 0 0 0 4px #d3203a; }
+.lengte { display: flex; align-items: center; justify-content: space-between; } .lengte button { width: 44px; padding: 0; font-size: 1.375rem; } .lengte output { min-width: 1.4em; text-align: center; }
+
+.met-foto { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; } .met-foto > * + * { margin-top: 0; } .tekst > * + * { margin-top: 14px; } .foto img { border-radius: 4px; } .met-foto .foto img { max-height: 460px; object-fit: cover; }
+#plaat-uit h3 { font-size: 1.75rem; } #plaat-uit { min-height: 15rem; } #plaat-uit p { margin-top: 8px; max-width: 46rem; }
+footer.kolom { margin-top: 90px; margin-bottom: 48px; }
+#plaat-lijst button { font-weight: 400; }
+
+details.diep { margin-top: 14px !important; padding: 0; border: 2px solid var(--lijn); border-radius: 6px; background: var(--papier); } main > section > :not(.diep) + details.diep { margin-top: 30px !important; }
+.diep > summary { padding: 14px 18px; font-weight: 600; } .diep[open] { --inkt: var(--ti); --zacht: #51566f; --papier: #fff; --lijn: #c3d3da; --papier-diep: #e4f2f6; color: var(--ti); background: #fff; }
+.diep > :not(summary) { margin: 16px 18px 0; } .diep > :last-child { margin-bottom: 20px; } .diep > svg { width: calc(100% - 36px); } .diep-in { max-width: 46rem; } .diep-in > * + * { margin-top: 12px; } .diep-in p { margin-top: 12px; } .diep a { color: #b32a1a; }
+.formule { overflow-x: auto; padding: 12px 0; } math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.3rem; } .literatuur { padding-left: 1.3em; }
+
+@media (max-width: 860px) { .met-foto, .papier { grid-template-columns: minmax(0, 1fr); } textarea { min-height: 190px; } }
+@media (max-width: 700px) {
+  main > section { margin-top: 76px; } .proef { margin-inline: calc(var(--rand) * -1); border-inline: 0; border-radius: 0; padding: 18px 16px; } .kopproef { border: 0; }
+  .lus { grid-template-columns: minmax(0, 1fr) 128px; } .vakjes { grid-column: 1 / -1; grid-row: 2; gap: 4px; } .schuiven { grid-template-columns: minmax(0, 1fr); } .rij > .naam { flex-basis: 100%; } #plaat-uit { min-height: 21rem; }
+}
