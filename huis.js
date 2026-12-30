@@ -26,6 +26,7 @@
     { id: 'software-engineering', aan: 'schuur', bij: [66, 556], naar: [104, 474], kort: 'Software', naam: 'Het veiligheidshesje in de schuur', vraag: 'Hoe weet je dat code klopt, wie haar ook schreef?', onderwerp: 'software engineering', url: 'software-engineering/' },
     { id: 'muziekproductie', aan: 'huis', bij: [-34, 290], klein: [6, 290], naar: [66, 303], links: true, kort: 'Muziek', naam: 'De luidspreker op het bureau', vraag: 'Wat gebeurt er tussen de opname en het nummer dat je hoort?', onderwerp: 'muziekproductie', url: 'muziekproductie/' },
     { id: 'ai-en-milieu', aan: 'huis', bij: [-34, 440], klein: [4, 446], naar: [80, 481], links: true, kort: 'Milieu', naam: 'De weegschaal onder de keukentafel', vraag: 'Weegt een vraag aan AI meer of minder dan je denkt?', onderwerp: 'AI en het milieu', url: 'ai-en-milieu/' },
+    { id: 'notenleer', aan: 'huis', bij: [381, 584], klein: [351, 556], naar: [381, 452], kort: 'Notenleer', naam: 'De muziekstandaard in de woonkamer', vraag: 'Hoe zet je een liedje dat je al kent op papier?', onderwerp: 'notenleer', url: 'notenleer/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -89,6 +90,8 @@
     s += pad('M288 454q0 -16 14 -16h64q14 0 14 16v26h-92Z', '#f9c9b3', 1.6, STIL) + pad('M278 462q0 -8 8 -8t8 8v8h80v-8q0 -8 8 -8t8 8v24H278Z', '#fcdccd', 1.6, STIL);
     s += ding('vaccins', pad('M376 396v-6q0 -4 4 -4h12q4 0 4 4v6', 'none', 3, T) + vak(362, 396, 46, 34, K, 3, 5, T) + rond(385, 413, 11, WIT, 2, T) + pad('M385 407v12M379 413h12', 'none', 4.5, A));
     s += ding('filosofie', `<ellipse cx="312" cy="404" rx="21" ry="27" fill="${K}" stroke="${T}" stroke-width="3"/><ellipse cx="312" cy="404" rx="14" ry="20" fill="#fff3c4" stroke="${T}" stroke-width="2"/>` + pad('M302 418q0 -9 10 -9t10 9q-10 8 -20 0Z', A, 0) + rond(312, 401, 6, A, 0));
+    // voor de bank: een muziekstandaard met een blad vol noten
+    s += ding('notenleer', pad('M381 462v18M381 478l-13 14M381 478l13 14', 'none', 3.5, T) + pad('M359 434l22 4l22 -4v30l-22 4l-22 -4Z', WIT, 3, T) + pad('M381 438v30', 'none', 2.4, T) + pad('M364 442l12 2M364 455l12 2M386 444l12 -2M386 457l12 -2', 'none', 2, K) + pad('M371 455v-10M394 454v-10', 'none', 2.4, T) + rond(368.5, 455, 3, A, 1.4, T) + rond(391.5, 454, 3, A, 1.4, T) + pad('M357 466l24 5l24 -5', 'none', 4.5, K) + pad('M356 469l25 5l25 -5', 'none', 2, T));
     s += poten([420, 468, 24], [474, 468, 24]) + vak(408, 462, 78, 8, HOUT, 1.6, 2, STIL);
     s += ding('mcp', pad('M432 459v5q0 20 18 20h14q14 0 14 -14v-32', 'none', 4, A) + vak(416, 402, 32, 58, K, 3, 6, T) + vak(421, 409, 22, 40, WIT, 2, 2, T) + pad('M434 414l-8 15h7l-3 14l9 -17h-7Z', '#ffd84a', 2, T) + vak(468, 418, 20, 22, K, 3, 4, T) + pad('M473 418v-8M483 418v-8', 'none', 4, T));
 
