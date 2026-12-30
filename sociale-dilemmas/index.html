@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="sociale-dilemmas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sociale dilemma’s vanaf de basis</title>
+<meta name="description" content="Prisoner’s dilemma, tragedie van de meent, race to the bottom en multipolar trap: vier namen voor één val. Speel ze zelf, zie waarin ze verschillen en verander de regels tot je eruit bent.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
+<link rel="stylesheet" href="sociale-dilemmas.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <div class="begin">
+    <h1>Iedereen doet wat verstandig is. Samen gaat het mis.</h1>
+    <p class="lede">Je zit in een concertzaal en ziet het podium prima. Dan staat er vooraan iemand op. Wat doe jij, en waar eindigt dat?</p>
+  </div>
+  <svg id="zaal" role="group" aria-label="Een concertzaal van opzij, met links het podium en acht mensen achter elkaar. Kies een persoon om die te laten opstaan of zitten."></svg>
+  <div class="balie">
+    <p id="zaal-tekst" aria-live="polite"></p>
+    <div class="knoppen"><button type="button" class="vol" id="zaal-op">Sta op</button><button type="button" id="zaal-loop">Laat de rest kiezen</button><button type="button" id="zaal-zit">Iedereen tegelijk zitten</button></div>
+  </div>
+  <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis en zonder formules. In de uitklapblokken staan de rekenmodellen, de cijfers en de discussies.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+</div></header>
+
+<main>
+<section id="deler"><div class="kolom">
+  <div class="praat breed">
+    <h2>De gemene deler</h2>
+    <p class="groot">Prisoner’s dilemma, tragedie van de meent, race to the bottom en multipolar trap zijn vier namen voor dezelfde soort val. In elk ervan kiest ieder voor zich het beste, en is de uitkomst slechter voor iedereen.</p>
+  </div>
+  <ol class="drie">
+    <li><h3>Pakken loont</h3><p>Wat de anderen ook doen, voor jou apart is je kans pakken beter dan je inhouden. In de zaal: opstaan.</p></li>
+    <li><h3>Samen pakken kost</h3><p>Doet iedereen het, dan is iedereen slechter af dan wanneer niemand het had gedaan. Evenveel zicht, zere benen.</p></li>
+    <li><h3>Alleen kom je er niet uit</h3><p>Wie als enige stopt, verliest en verandert niets. Er is iets nodig wat voor iedereen tegelijk geldt.</p></li>
+  </ol>
+  <p class="praat">Er hoeft dus niemand dom of slecht te zijn. Dat maakt deze vallen lastig: je kunt lang zoeken naar een schuldige die er niet is.</p>
+  <figure class="foto breed"><img src="foto/fans.jpg" width="1280" height="511" loading="lazy" alt="Een honkballer slaat, terwijl op de volle tribune erachter vrijwel iedereen staat."><figcaption>Het publiek in Toronto gaat staan voor honkballer Ichiro Suzuki, 2012. Wie hier als enige blijft zitten, mist hem. Foto: <a href="https://commons.wikimedia.org/wiki/File:Fans_stand_as_Ichiro_bats_with_2_out_in_the_9th._(8037037369).jpg">James G</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+
+  <div class="praat onder">
+    <h3>Eén tekening, vier namen</h3>
+    <p>De rode lijn is hoe het jou vergaat als je je kans pakt, de blauwe als je je inhoudt. Links doet niemand anders mee, rechts iedereen. Wissel van naam en kijk wat er aan de tekening verandert.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="namen" role="group" aria-label="Welke val?"></div>
+    <p id="namen-wat"></p>
+    <svg id="p-namen" role="img" aria-labelledby="namen-tekst"></svg>
+    <label for="anderen">Zoveel anderen houden zich in <output id="o-anderen" for="anderen"></output></label><input type="range" id="anderen" min="0" max="1" value="1">
+    <div><p class="bij">Jouw keuze</p><div class="knoppen" id="eigen" role="group" aria-label="Jouw keuze"></div></div>
+    <p id="namen-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p class="praat">Bij alle vier ligt rood overal boven blauw, en toch eindigt blauw rechts hoger dan rood links begint. In dat plaatje zit de hele val. Bij de hertenjacht kruisen de lijnen. Dat verschil komt straks terug, want het is ook de uitweg.</p>
+  <p class="praat"><b>En de ‘bipolar trap’?</b> Als vaste term is die niet te vinden. Meestal wordt de <b>multipolar trap</b> bedoeld, de val met veel spelers. Met maar twee spelers, twee polen, krijg je gewoon het prisoner’s dilemma terug.</p>
+
+  <div class="diepen">
+    <details class="diep"><summary>De definitie in twee regels, en waarom iedereen vastzit</summary><div class="diep-in">
+      <p>De psycholoog Robyn Dawes legde in 1980 vast wat een sociaal dilemma is. Noem <i>D(k)</i> wat pakken je oplevert als <i>k</i> anderen zich inhouden, en <i>C(k)</i> wat inhouden oplevert. Bij <i>n</i> spelers geldt dan:</p>
+      <div class="formule"><math display="block"><mrow><mi>D</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>&gt;</mo><mi>C</mi><mo>(</mo><mi>k</mi><mo>)</mo><mspace width="1em"/><mtext>voor elke </mtext><mi>k</mi></mrow></math><math display="block"><mrow><mi>C</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>&gt;</mo><mi>D</mi><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math><p>De eerste regel zegt dat pakken altijd loont. De tweede zegt dat allemaal inhouden beter is dan allemaal pakken.</p></div>
+      <p>Uit de eerste regel volgt dat ‘iedereen pakt’ een <b>Nash-evenwicht</b> is: niemand kan er in zijn eentje op vooruitgaan. Het is ook het enige evenwicht. Een evenwicht is dus geen gunstige of eerlijke uitkomst. Het is een plek waar je niet vanzelf weggaat.</p>
+      <p>De tekening met twee lijnen komt van Thomas Schelling. Hij gebruikte haar in 1973 voor onder meer ijshockeyhelmen. Zonder helm speel je iets beter, dus wie er een draagt staat op achterstand, terwijl spelers best voor een verplichting konden zijn. In 1979 stelde de NHL de helm verplicht voor nieuwe spelers. De laatste speler zonder stopte in 1997.</p>
+    </div></details>
+    <details class="diep"><summary>Vier namen uit vier vakgebieden</summary><div class="diep-in">
+      <table class="tabel"><thead><tr><th>Naam</th><th>Waar hij vandaan komt</th></tr></thead><tbody>
+        <tr><td>Prisoner’s dilemma</td><td>Wiskunde. Merrill Flood en Melvin Dresher bedachten het spel in 1950 bij de denktank RAND. Albert Tucker maakte er het verhaal met de gevangenen bij.</td></tr>
+        <tr><td>Tragedie van de meent</td><td>Ecologie. Garrett Hardin gebruikte het beeld in 1968. Het voorbeeld van de koeien nam hij over van William Forster Lloyd, uit 1833.</td></tr>
+        <tr><td>Race to the bottom</td><td>Recht. Rechter Louis Brandeis beschreef in 1933 hoe Amerikaanse staten met soepele regels om bedrijven vochten. William Cary noemde dat in 1974 een ‘race for the bottom’.</td></tr>
+        <tr><td>Multipolar trap</td><td>Internet. Scott Alexander zette in 2014 veertien van zulke situaties naast elkaar in zijn essay ‘Meditations on Moloch’, van wapenwedlopen tot kanker.</td></tr>
+      </tbody></table>
+      <p>Alexander merkte zelf op dat het eigenlijk allemaal races to the bottom zijn, alleen heeft één ervan de naam ingepikt.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section id="twee" class="lucht"><div class="kolom">
+  <div class="praat">
+    <h2>Met z’n tweeën: verraden of niet</h2>
+    <p>Twee verdachten kunnen niet met elkaar overleggen. Ze zien elkaar één keer en daarna nooit meer. Dan is verraad de verstandige zet.</p>
+    <p>In het gewone leven kom je elkaar opnieuw tegen: collega’s, buren, landen. Wat gebeurt er dan? Speel het tegen iemand met een vaste gewoonte, en raad na afloop wie het was.</p>
+    <table class="tabel punten"><thead><tr><th></th><th>De ander werkt samen</th><th>De ander verraadt</th></tr></thead><tbody><tr><th>Jij werkt samen</th><td>3 punten</td><td>0 punten</td></tr><tr><th>Jij verraadt</th><td>5 punten</td><td>1 punt</td></tr></tbody></table>
+  </div>
+  <figure class="proef">
+    <svg id="p-duel" role="img" aria-labelledby="duel-tekst"></svg>
+    <p id="duel-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="knoppen"><button type="button" class="mee" id="zet-mee">Werk samen</button><button type="button" class="pak" id="zet-pak">Verraad</button><button type="button" id="duel-weer">Nieuwe tegenstander</button></div>
+    <div class="knoppen" id="raad" role="group" aria-label="Met wie speelde je?" hidden></div>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Laat de gewoontes tegen elkaar strijden</h3>
+    <p>Rond 1980 vroeg Robert Axelrod onderzoekers om een computerprogramma dat dit spel zo goed mogelijk speelt. Veertien deden er mee, en daarna in een tweede ronde drieënzestig. Beide keren won een van de eenvoudigste: begin aardig, doe daarna wat de ander de vorige keer deed. In het Engels heet dat tit for tat, hier lik op stuk.</p>
+    <p>Hieronder begint elke gewoonte met een vijfde van de bevolking. Wie veel punten haalt, krijgt meer navolgers. Draai aan de twee dingen die ertoe doen: hoe vaak je elkaar ziet, en hoe vaak er iets misgaat.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-toernooi" role="img" aria-labelledby="toernooi-tekst"></svg>
+    <ul id="legenda" class="legenda"></ul>
+    <div class="twee"><div><label for="rondes">Rondes per ontmoeting <output id="o-rondes" for="rondes"></output></label><input type="range" id="rondes" min="1" max="50" value="1"></div><div><label for="fout">Een zet pakt verkeerd uit <output id="o-fout" for="fout"></output></label><input type="range" id="fout" min="0" max="10" value="0"></div></div>
+    <p id="toernooi-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p class="praat">Twee lessen dus. Zonder kans op een volgende keer is er niets om voor in te staan. En omdat mensen zich vergissen, werkt een beetje vergeven beter dan altijd terugslaan.</p>
+
+  <div class="praat onder">
+    <h3>Wat doen echte mensen?</h3>
+    <p>In het Britse tv-spel Golden Balls kozen twee kandidaten tegelijk ‘delen’ of ‘stelen’, om een pot van gemiddeld ruim 13.000 pond. Ze zagen elkaar daarna waarschijnlijk nooit meer. Hoeveel procent koos delen?</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-echt" role="img" aria-labelledby="echt-tekst"></svg>
+    <label for="gok">Jouw gok <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="100" value="20">
+    <button type="button" class="vol" id="gok-toon">Laat zien</button>
+    <p id="echt-tekst" class="uitkomst" aria-live="polite">Schuif naar jouw gok. Daarna zie je ook wat studenten deden, en wat vrouwen deden die echt in de gevangenis zaten.</p>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Hoe groot moet de kans op een volgende keer zijn?</summary><div class="diep-in">
+      <p>Noem de vier uitkomsten T (jij verraadt alleen, 5), R (samen, 3), P (allebei verraad, 1) en S (jij wordt verraden, 0). Een prisoner’s dilemma vraagt T &gt; R &gt; P &gt; S. Tegen iemand die na één verraad nooit meer samenwerkt, loont trouw blijven zodra de kans <i>δ</i> op een volgende ronde groot genoeg is:</p>
+      <div class="formule"><math display="block"><mrow><mi>δ</mi><mo>≥</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mi>R</mi></mrow><mrow><mi>T</mi><mo>−</mo><mi>P</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>3</mn></mrow><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0,5</mn></mrow></math><p>Boven de teller staat wat verraad nu extra oplevert, eronder wat er in totaal op het spel staat.</p></div>
+      <p>Proefpersonen reageren er ook op. In het overzicht van Dal Bó en Fréchette (2018) stijgt de samenwerking met de kans op een vervolg, en dat verschil groeit naarmate mensen het spel vaker hebben gespeeld.</p>
+      <p>Let op: samenwerken is dan een mógelijk evenwicht. Altijd verraden blijft er ook een.</p>
+    </div></details>
+    <details class="diep"><summary>Waarom lik op stuk niet de beste strategie is</summary><div class="diep-in">
+      <p>Een beste strategie bestaat niet. Het hangt ervan af wie er meedoen. Een heruitvoering van Axelrods tweede toernooi (2025) liet zien dat zijn opzet opvallend gunstig was voor lik op stuk. In een veld van 272 strategieën haalt het de top zestien niet.</p>
+      <p>Bij vergissingen gaat het mis. Doet één van twee lik-op-stukkers per ongeluk iets lelijks, dan slaan ze om en om terug. Martin Nowak en Karl Sigmund lieten in 1992 zien dat lik op stuk daardoor vooral de weg vrijmaakt voor gullere strategieën. De vergevende speler hierboven laat één op de drie verraden passeren. Dat is bij deze puntentelling precies de grens waarop je nog niet wordt uitgebuit.</p>
+      <p>Het toernooi hierboven is exact uitgerekend, zonder loting. Voor elk paar volgen we de kansen op de vier uitkomsten van ronde tot ronde. Daarna groeit elk aandeel mee met zijn score, gedeeld door het gemiddelde. De verzameling van vijf strategieën is onze keuze. Met andere deelnemers kan een andere winnen.</p>
+    </div></details>
+    <details class="diep"><summary>De cijfers over echte mensen, en wat je er niet uit mag halen</summary><div class="diep-in">
+      <p>Voor Golden Balls bekeken Van den Assem, Van Dolder en Thaler 287 uitzendingen: 52,8% van de 574 finalisten koos delen. Wie vooraf uitdrukkelijk beloofde te delen, deed dat ongeveer 31 procentpunt vaker. De gemiddelde pot was 13.416 pond, de middelste 4.300. Strikt genomen is dit een zwakke vorm van het dilemma: steelt de ander, dan krijg je hoe dan ook niets.</p>
+      <p>Khadjavi en Lange lieten in 2013 92 studenten en 90 gevangenen in Duitsland het spel spelen. Kozen ze tegelijk, dan werkte 37% van de studenten samen en 56% van de gevangenen. Kozen ze om de beurt, dan steeg de samenwerking bij de studenten naar ongeveer 63% en verdween het verschil vrijwel. De twee groepen verschilden in meer dan alleen de gevangenis, dus als bewijs over criminelen is het dun.</p>
+      <p>Bij het allereerste experiment, in 1950, speelden een econoom en een wiskundige honderd rondes. De een werkte 68 keer samen, de ander 78 keer. De theorie voorspelde nul.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section id="meent"><div class="kolom">
+  <div class="praat">
+    <h2>De meent: een koe erbij kan altijd</h2>
+    <p>Een meent is een weide die een dorp samen gebruikt. Stel dat er precies genoeg koeien lopen. Eén extra koe levert 100 aan melk op, en kost door kaalgevreten gras 200. Voor het dorp is dat een slechte ruil. Voor jou ook?</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-koe" role="img" aria-labelledby="koe-tekst"></svg>
+    <label for="boeren">Wie delen de weide? <output id="o-boeren" for="boeren"></output></label><input type="range" id="boeren" min="1" max="50" value="1">
+    <p id="koe-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p class="praat">Hoe meer mensen delen, hoe minder je van je eigen schade merkt. Met vis gaat het net zo. Volgens de VN-voedselorganisatie FAO werd in 2024 37,6% van de visbestanden in zee overbevist. Op de pagina over gamification kun je <a href="../gamification/#meer">zelf een meer leegvissen</a>.</p>
+
+  <div class="praat onder">
+    <h3>Alleen liep het in Törbel anders</h3>
+    <p>Ecoloog Garrett Hardin schreef in 1968 dat vrijheid op een meent iedereen ruïneert. Volgens hem hielp alleen dwang van bovenaf of alles verdelen in privébezit. Politicoloog Elinor Ostrom ging kijken bij gemeenschappen die al eeuwen een weide, bos of waterkanaal deelden.</p>
+    <p>In het Zwitserse bergdorp Törbel geldt sinds 1517 een regel: je mag niet meer koeien de alp op sturen dan je zelf de winter door kunt voeren. Wie dat voer niet heeft, valt meteen op. De boeren kiezen zelf iemand die boetes mag uitdelen, en kunnen die ook weer wegsturen.</p>
+    <p>Ook Nederland had zulke gronden. In het Gooi deelden de erfgooiers eeuwenlang heide en weide. Hoeveel dieren een gezin mocht laten grazen, stond in zogeheten schaarbrieven. De vereniging hief zichzelf pas in 1979 op.</p>
+  </div>
+  <figure class="foto"><img src="foto/koeien.jpg" width="1280" height="960" loading="lazy" alt="Zwarte koeien met hoorns en een grote bel grazen op een steile bergweide bij houten huizen, met bergtoppen op de achtergrond."><figcaption>Koeien bij de afdaling van de alp in Saint-Luc, september 2026. Dat ligt net als Törbel in het kanton Wallis. Foto: <a href="https://commons.wikimedia.org/wiki/File:Herd_grazing_near_chalets,_Place_du_Praz,_Saint-Luc.jpg">Espandero</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+  <div class="praat onder">
+    <h3>Welke aanpak werkte in het lab?</h3>
+    <p>Ostrom en haar collega’s bootsten het na met proefpersonen die geld verdienden aan een gedeelde bron. 100% is wat er samen te halen viel. Eén aanpak was duidelijk de beste. Welke, denk je?</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="ostrom" role="group" aria-label="Welke aanpak leverde het meest op?"></div>
+    <svg id="p-ostrom" role="img" aria-labelledby="ostrom-tekst"></svg>
+    <p id="ostrom-tekst" class="uitkomst" aria-live="polite">Kies een aanpak. Daarna zie je alle vijf de uitkomsten.</p>
+  </figure>
+  <p class="praat">De tragedie is dus geen natuurwet. Hardin beschreef een weide zonder regels en zonder gesprek. Zodra mensen elkaar kennen, elkaar kunnen zien en zelf over de regels gaan, loopt het vaak goed af. Bij een oceaan of de lucht ontbreekt dat meestal.</p>
+
+  <div class="diepen">
+    <details class="diep"><summary>De acht principes van Ostrom, en hoe goed ze standhouden</summary><div class="diep-in">
+      <p>Ostrom vergeleek gemeenschappen waar het eeuwen goed ging met gemeenschappen waar het misliep. In 1990 kwam ze uit op acht kenmerken van de eerste groep:</p>
+      <ol><li>Het is duidelijk wie mag meedoen en waar de grens ligt.</li><li>De regels passen bij de plek, en wie meer krijgt draagt ook meer bij.</li><li>Wie onder de regels valt, kan ze mee veranderen.</li><li>Er is toezicht, door de gebruikers zelf of door iemand die aan hen verantwoording aflegt.</li><li>Straffen beginnen licht en lopen op.</li><li>Ruzies zijn snel en goedkoop op te lossen.</li><li>De overheid laat de groep haar eigen regels maken.</li><li>Grote systemen bestaan uit kleinere groepen in lagen.</li></ol>
+      <p>Cox, Arnold en Villamayor-Tomás legden ze in 2010 naast 91 studies en vonden ze goed onderbouwd. Ze noemden ze geen recept: het zijn kenmerken van groepen die het redden, geen garantie. In Nepal werkten irrigatiesystemen van boeren zelf gemiddeld beter dan die van de overheid, in een vergelijking van 150 systemen (Lam, 1998).</p>
+      <figure class="foto smal"><img src="foto/ostrom.jpg" width="560" height="840" loading="lazy" alt="Een vrouw met grijs haar en een bril kijkt opzij. Ze draagt een rode jas en een naamkaartje."><figcaption>Elinor Ostrom in Stockholm, december 2009. Foto: <a href="https://commons.wikimedia.org/wiki/File:Nobel_Laureate_Elinor_Ostrom_(Economics).jpg">US Embassy Sweden</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+      <p>Hardin zei later dat hij had moeten schrijven over de meent <i>zonder regels</i>. Ostrom kreeg in 2009 de Nobelprijs voor de economie.</p>
+    </div></details>
+    <details class="diep"><summary>De cijfers uit het lab, vóór en na de kosten van straffen</summary><div class="diep-in">
+      <table class="tabel"><thead><tr><th>Aanpak</th><th>Opbrengst</th><th>Na boetes en kosten</th></tr></thead><tbody><tr><td>Geen overleg</td><td>21%</td><td>21%</td></tr><tr><td>Eén keer overleg</td><td>55%</td><td>55%</td></tr><tr><td>Herhaald overleg</td><td>73%</td><td>73%</td></tr><tr><td>Opgelegde boetes, geen overleg</td><td>37%</td><td>9%</td></tr><tr><td>Opgelegde boetes, één keer overleg</td><td>85%</td><td>67%</td></tr><tr><td>Overleg en zelf voor boetes gekozen</td><td>93%</td><td>90%</td></tr></tbody></table>
+      <p>Het gaat om de proeven waarin deelnemers veel te besteden hadden, en de verleiding dus groot was. De standaardtheorie verwacht dat praten zonder sancties niets uitmaakt. Een belofte is immers niet afdwingbaar. In het lab maakte praten het grootste verschil.</p>
+    </div></details>
+    <details class="diep"><summary>Waarom de vis het ene cijfer slechter maakt dan het andere</summary><div class="diep-in">
+      <p>De 37,6% telt elk visbestand even zwaar. Kijk je naar de hoeveelheid gevangen vis, dan komt 72,6% uit bestanden die houdbaar worden bevist. Grote bestanden worden gemiddeld beter beheerd. In het vorige rapport, twee jaar eerder, was 64,5% van de bestanden nog houdbaar, nu 62,4%. Een deel van die daling komt door een andere manier van tellen.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section id="race" class="zon"><div class="kolom">
+  <div class="praat">
+    <h2>De race: telkens net iets lager</h2>
+    <p>Een meent raakt op, een race zakt. Elke stap is klein, elke stap is een antwoord op de vorige, en niemand kiest het eindpunt.</p>
+    <p>Jij bent minister van Financiën. Zes landen heffen 30% belasting op winst. Bedrijven kunnen verhuizen. Haal in acht jaar zo veel mogelijk op.</p>
+    <p>Speel daarna nog eens met een bodem: een tarief waar niemand onder mag.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-race" role="img" aria-labelledby="race-tekst"></svg>
+    <p id="race-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="twee"><div><label for="tarief">Jouw tarief <output id="o-tarief" for="tarief"></output></label><input type="range" id="tarief" min="0" max="40" value="30"></div><div><label for="bodem">Bodem voor iedereen <output id="o-bodem" for="bodem"></output></label><input type="range" id="bodem" min="0" max="30" step="5" value="0"></div></div>
+    <div class="knoppen"><button type="button" class="vol" id="race-verder">Leg jaar 1 vast</button><button type="button" id="race-weer">Begin opnieuw</button></div>
+  </figure>
+  <div class="praat onder">
+    <h3>En in het echt?</h3>
+    <p>Wereldwijd zakte het gemiddelde tarief voor winstbelasting van 28% in 2000 naar 21,5% in 2019. Dat lijkt op het spel. Daarna stopte de daling: over 2020 tot en met 2026 is het gemiddelde 21,2%.</p>
+  </div>
+  <div class="praat onder">
+    <p>De opbrengst is bovendien niet ingestort. In 2023 was die gemiddeld 3,5% van de economie. Een race hoeft dus niet tot nul door te gaan. Bedrijven kijken ook naar wegen, scholen en personeel, en kiezers willen dat er belasting binnenkomt.</p>
+    <p>Ruim 145 landen en gebieden spraken in 2021 een bodem af van 15% voor grote bedrijven. Sinds januari 2026 is er een uitzondering voor Amerikaanse concerns. Zo zie je meteen de zwakke plek van een bodem: hij moet voor iedereen gelden.</p>
+  </div>
+  <div class="diepen">
+    <details class="diep"><summary>Het rekenmodel onder de race</summary><div class="diep-in">
+      <p>Er is 600 aan winst te verdelen. Het deel dat naar land <i>i</i> gaat, hangt af van zijn tarief <i>t</i> en dat van de rest:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msub><mi>t</mi><mi>i</mi></msub></mrow></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><msub><mi>t</mi><mi>j</mi></msub></mrow></msup></mrow></mfrac></mrow></math><p>De opbrengst is s × t × 600. Hoe groter a, hoe makkelijker bedrijven verhuizen. Hier is a = 0,12 per procentpunt.</p></div>
+      <p>Zoekt elk land het tarief dat hem het meest oplevert, dan komt het uit op:</p>
+      <div class="formule"><math display="block"><mrow><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>a</mi><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>)</mo></mrow></mfrac><mo>=</mo><mn>10</mn><mo>%</mo></mrow></math><p>Met meer landen of beweeglijker bedrijven wordt dat lager. Het wordt nooit nul.</p></div>
+      <p>De buren kijken niet vooruit en verlagen hooguit vier punten per jaar. De waarde van a hebben we gekozen om het effect goed te laten zien. Ze is niet geschat uit echte belastingcijfers.</p>
+    </div></details>
+    <details class="diep"><summary>Bestaat de race to the bottom eigenlijk wel?</summary><div class="diep-in">
+      <p>Dat verschilt per onderwerp. Bij belastingtarieven is de daling goed zichtbaar. Bij arbeidsrechten lopen de uitkomsten uiteen. Davies en Vadlamannati vonden dat landen elkaar volgen in het minder streng handhaven van arbeidswetten, vooral buiten de rijke landen. Guasti en Koenig-Archibugi vonden in 2022 geen bewijs dat wereldhandel arbeidsnormen omlaag trekt. Politicoloog Daniel Drezner noemde de race een mythe, omdat regeringen ook aan kiezers verantwoording afleggen.</p>
+      <p>Het schoolvoorbeeld blijft de Amerikaanse staat Delaware, met regels waar bedrijven graag onder vallen. Ongeveer twee derde van de vijfhonderd grootste Amerikaanse bedrijven staat er ingeschreven, en er zijn meer dan twee miljoen ondernemingen geregistreerd. Cary noemde dat een race naar de bodem. Anderen zien er juist een race naar betere regels in, omdat beleggers slechte regels zouden afstraffen. Die discussie loopt nog.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section id="velen"><div class="kolom">
+  <div class="praat">
+    <h2>Veel spelers: één afvaller is genoeg</h2>
+    <p>Met twee partijen kun je elkaar in de ogen kijken. Bij een multipolar trap zijn er veel, en trekt degene met de minste scrupules de rest mee. Wie niet volgt, verliest klanten, kiezers of terrein en doet op den duur niet meer mee.</p>
+    <p>Daardoor wordt een afspraak kwetsbaar. Hieronder staan honderd mogelijke werelden. In een blauwe wereld houdt iedereen zijn woord. In een rode breekt er minstens één.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-werelden" role="img" aria-labelledby="werelden-tekst"></svg>
+    <p id="werelden-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="twee"><div><label for="partijen">Aantal partijen <output id="o-partijen" for="partijen"></output></label><input type="range" id="partijen" min="2" max="50" value="2"></div><div><label for="woord">Kans dat één partij woord houdt <output id="o-woord" for="woord"></output></label><input type="range" id="woord" min="50" max="100" value="95"></div></div>
+  </figure>
+  <div class="praat onder">
+    <h3>Kernwapens: van twee naar meer</h3>
+    <p>In de Koude Oorlog hadden twee landen bijna alle kernwapens. Zij konden met twee handtekeningen afspraken maken en bij elkaar controleren. Begin 2026 waren er wereldwijd naar schatting 12.187 kernkoppen, waarvan Rusland en de Verenigde Staten nog steeds ruim 80% van de voorraad hebben.</p>
+    <p>Het laatste verdrag dat hun grote wapens begrensde, liep in februari 2026 af. China breidt intussen het snelst uit. Een nieuwe afspraak heeft dus meer handtekeningen nodig dan de vorige.</p>
+  </div>
+  <figure class="foto"><img src="foto/inf.jpg" width="1100" height="678" loading="lazy" alt="Twee mannen in donker pak zitten naast elkaar aan een tafel en tekenen elk een dik boek, met een Amerikaanse en een Sovjetvlag achter hen."><figcaption>Michail Gorbatsjov en Ronald Reagan tekenen op 8 december 1987 het INF-verdrag over raketten voor de middellange afstand. Twee pennen waren genoeg. Foto: <a href="https://commons.wikimedia.org/wiki/File:Reagan_and_Gorbachev_signing.jpg">White House Photographic Office</a>, publiek domein, verkleind.</figcaption></figure>
+  <div class="praat onder breed">
+    <h3>AI: ‘als wij stoppen, doet een ander het’</h3>
+    <p>AI-bedrijven zeggen het hardop. Anthropic herschreef in 2026 zijn veiligheidsbeleid en noemde een collectief probleem als reden. Als één ontwikkelaar pauzeert en de rest niet, dan bepalen ‘the developers with the weakest protections’ het tempo. Volgens de AI Safety Index hebben ook OpenAI en Google DeepMind eerdere beloften om uit zichzelf te stoppen afgezwakt.</p>
+    <p>Dat kan een eerlijke beschrijving van de val zijn, en tegelijk een handig excuus. Van buiten zie je het verschil moeilijk. Een goede vraag is of zo’n bedrijf ook meewerkt aan regels die voor iedereen gelden. <span class="bij">(Deze pagina is gemaakt met Claude, een model van Anthropic.)</span></p>
+  </div>
+  <div class="diepen">
+    <details class="diep"><summary>De som achter de honderd werelden, en wat zij weglaat</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>P</mi><mo>(</mo><mtext>iedereen houdt woord</mtext><mo>)</mo><mo>=</mo><msup><mi>p</mi><mi>n</mi></msup></mrow></math><p>Met p = 0,95 en n = 20 is dat 0,36. Met n = 50 nog 0,08.</p></div>
+      <p>Dit gaat ervan uit dat partijen los van elkaar beslissen. In werkelijkheid hangt het samen, in beide richtingen. Breekt er één, dan volgen er sneller meer. Zien partijen dat de rest zich eraan houdt, dan blijven ze juist trouw. Ook is niet elke afspraak kapot bij één overtreder. Bij visserij kan een groep wat uitval dragen, bij een gevaarlijk virus dat uit één laboratorium ontsnapt niet.</p>
+    </div></details>
+    <details class="diep"><summary>De veiligheidsspiraal: een wapenwedloop zonder kwade wil</summary><div class="diep-in">
+      <p>John Herz beschreef in 1950 het <b>veiligheidsdilemma</b>. Land A bewapent zich uit angst. Land B ziet wapens en geen bedoelingen, en doet hetzelfde. A voelt zich bevestigd. Beide willen alleen veiligheid en krijgen er minder van.</p>
+      <p>Robert Jervis legde in 1978 uit dat dit vaak geen prisoner’s dilemma is maar een hertenjacht. Beide landen hebben het liefst dat niemand bewapent, maar durven er niet op te vertrouwen. Dan helpt het om bedoelingen zichtbaar te maken: verdediging die duidelijk geen aanval is, inspecties, openheid. Gaat het om een echte prisoner’s dilemma, dan is geruststellen niet genoeg, want dan blijft de verleiding. Meer over hoe oorlogen beginnen staat op de pagina over <a href="../oorlog/">oorlog</a>.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section id="welke" class="lucht"><div class="kolom">
+  <div class="praat breed">
+    <h2>Waarin verschillen ze?</h2>
+    <p>De vorm is gelijk, maar elke naam legt de nadruk ergens anders. Er horen nog twee namen bij de familie. <b>Meeliften</b> is profiteren van iets waar je niet aan meebetaalt. De <b>hertenjacht</b> is het neefje zonder verleiding, waar alleen vertrouwen ontbreekt.</p>
+  </div>
+  <div class="schuifbaar" tabindex="0" role="region" aria-label="Tabel met de verschillen"><table class="tabel vergelijk"><thead><tr><th>Naam</th><th>Hoeveel spelers</th><th>Wat gaat er verloren</th><th>Wat helpt het eerst</th></tr></thead><tbody>
+    <tr><th>Prisoner’s dilemma</th><td>Twee</td><td>De winst van samenwerken</td><td>Elkaar vaker zien</td></tr>
+    <tr><th>Tragedie van de meent</th><td>Een groep rond iets gedeelds</td><td>De bron zelf: gras, vis, water</td><td>Eigen regels en toezicht</td></tr>
+    <tr><th>Meeliften</th><td>Een groep</td><td>Iets wat er nooit komt</td><td>Verplicht of zichtbaar bijdragen</td></tr>
+    <tr><th>Race to the bottom</th><td>Enkele of vele, om de beurt</td><td>Een norm die stap voor stap zakt</td><td>Een bodem voor iedereen</td></tr>
+    <tr><th>Multipolar trap</th><td>Veel, en wie achterblijft valt af</td><td>Alles wat geen voorsprong geeft</td><td>Een afspraak waar niemand buiten valt</td></tr>
+    <tr><th>Hertenjacht</th><td>Twee of meer</td><td>Een kans, door wantrouwen</td><td>Laten zien dat je komt</td></tr>
+  </tbody></table></div>
+  <div class="praat onder">
+    <h3>Herken de val</h3>
+    <p>Zeven gevallen. Soms past er meer dan één naam.</p>
+  </div>
+  <figure class="proef">
+    <p class="bij" id="q-nr"></p><p class="geval" id="q-wat"></p>
+    <div class="knoppen" id="q-knoppen" role="group" aria-label="Kies een naam"></div>
+    <p id="q-tekst" class="uitkomst" aria-live="polite"></p>
+    <button type="button" class="vol" id="q-verder" hidden>Volgend geval</button>
+  </figure>
+</div></section>
+
+<section id="uitweg"><div class="kolom">
+  <div class="praat">
+    <h2>Eruit komen: verander het spel</h2>
+    <p>Een oproep om aardiger te zijn helpt weinig zolang de lijnen blijven liggen. Wat wel helpt, is de lijnen verleggen.</p>
+    <p>Tien mensen krijgen elke ronde 10 euro. Leg je die in de pot, dan wordt het geld verdrievoudigd en over alle tien verdeeld. Leggen allen in, dan heeft ieder 30. Maar wie als enige zijn tientje houdt, heeft 37.</p>
+    <p>Zet eerst alles op nul en kijk hoe het afloopt. Draai dan aan de regels en probeer iedereen aan het inleggen te krijgen, met zo min mogelijk.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-regels" role="img" aria-labelledby="regel-tekst"></svg>
+    <p id="regel-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="twee">
+      <div><label for="weer">Kans dat je elkaar weer ziet <output id="o-weer" for="weer"></output></label><input type="range" id="weer" min="0" max="95" step="5" value="0"></div>
+      <div><label for="boete">Boete die je kunt verwachten <output id="o-boete" for="boete"></output></label><input type="range" id="boete" min="0" max="24" value="0"></div>
+      <div><label for="eer">Wat meedoen je waard is <output id="o-eer" for="eer"></output></label><input type="range" id="eer" min="0" max="24" value="0"></div>
+      <div><label for="begin">Zoveel leggen er bij de start in <output id="o-begin" for="begin"></output></label><input type="range" id="begin" min="0" max="10" value="4"></div>
+    </div>
+    <button type="button" class="vol" id="regel-start">Speel tien rondes</button>
+  </figure>
+  <div class="praat onder">
+    <h3>Twee soorten uitweg</h3>
+    <p>Een <b>boete</b>, een belasting of een sterk geweten schuift een hele lijn op. Is dat genoeg, dan verdwijnt de val, ook als niemand een ander vertrouwt. Wel moet iemand het toezicht betalen.</p>
+    <p><b>Elkaar terugzien</b> laat de lijnen kruisen. De val verandert in een hertenjacht. Dan wordt vertrouwen ineens nuttig: komen er genoeg mensen over het kantelpunt, dan houdt het zichzelf in stand. Blijven er te weinig, dan zakt het alsnog in.</p>
+  </div>
+  <div class="praat onder">
+    <h3>Het lukte met de ozonlaag</h3>
+    <p>In 1987 spraken landen in Montreal af te stoppen met gassen die de ozonlaag aantasten. Landen die niet tekenden, mochten zulke stoffen niet meer verhandelen met landen die dat wel deden. Daarmee werd buiten blijven duurder naarmate er meer meededen. Arme landen kregen geld en extra tijd.</p>
+    <p>Inmiddels doen 198 partijen mee en is ruim 99% van die stoffen uitgefaseerd. Rond 2040 is de ozonlaag boven het grootste deel van de wereld naar verwachting terug op het niveau van 1980. Er waren ook goede vervangers, en dat hielp. Bij CO₂ is stoppen veel moeilijker, zoals je ziet op de pagina over het <a href="../klimaat/#doen">klimaat</a>.</p>
+  </div>
+  <div class="diepen">
+    <details class="diep"><summary>Wat de drie schuiven in de formules doen</summary><div class="diep-in">
+      <p>Er zijn <i>n</i> = 10 spelers en de pot gaat keer 3. Leggen <i>k</i> anderen in, dan krijg je per ronde:</p>
+      <div class="formule"><math display="block"><mrow><mtext>inleggen:&nbsp;&nbsp;</mtext><mn>3</mn><mo>(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>+</mo><mi>g</mi></mrow></math><math display="block"><mrow><mtext>houden:&nbsp;&nbsp;</mtext><mn>10</mn><mo>+</mo><mn>3</mn><mi>k</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>f</mi></mrow></math><p>g is wat meedoen je waard is, f de verwachte boete, dus pakkans maal bedrag. h is de kans op een volgende ronde.</p></div>
+      <p>Van je eigen tientje komt maar 3 euro bij jou terug. Houden levert dus altijd 7 euro meer op, en alles boven 7 euro boete of beloning lost het op. Het deel (1 − h) komt van de aanname dat de anderen na jouw verraad stoppen met inleggen: je profiteert dan nog één ronde. Het kantelpunt ligt bij <i>k</i> &gt; 7 / (3<i>h</i>). Onder een kans van ongeveer 26% is er geen kantelpunt.</p>
+      <p>In het echt zijn die anderen niet zo precies. Ze moeten kunnen zien wie er niet meedeed, en in een grote groep is dat moeilijk.</p>
+    </div></details>
+    <details class="diep"><summary>Hetzelfde spel met echte mensen: wat straffen doet</summary><div class="diep-in">
+      <p>Ernst Fehr en Simon Gächter lieten groepen van vier dit spel tien rondes spelen, met 20 munten per ronde. In de helft van de rondes mocht je daarna anderen straffen, op eigen kosten. Dit was de gemiddelde inleg in de laatste ronde:</p>
+      <table class="tabel"><thead><tr><th>Groep</th><th>Zonder straf</th><th>Met straf</th></tr></thead><tbody><tr><td>Steeds dezelfde mensen</td><td>3,2 van 20</td><td>18,2 van 20</td></tr><tr><td>Steeds andere mensen</td><td>1,9 van 20</td><td>12,3 van 20</td></tr></tbody></table>
+      <p>Straffen kost de straffer geld en levert hem zelf niets op als hij de ander nooit meer ziet. Toch deden mensen het, vaak uit boosheid. De theorie van de rekenende eenling mist dus twee dingen: mensen beginnen socialer dan verwacht, en ze straffen harder dan verwacht.</p>
+    </div></details>
+    <details class="diep"><summary>Waarom de handelsregel van Montreal werkte zonder dat hij is gebruikt</summary><div class="diep-in">
+      <p>Volgens econoom Scott Barrett is het handelsverbod tegen buitenstaanders nooit echt toegepast. De dreiging was genoeg, omdat ze geloofwaardig was: zonder verbod zou de productie naar buitenstaanders verhuizen, dus de deelnemers hadden er zelf belang bij. Zodra genoeg landen meededen, was buiten blijven niet meer aantrekkelijk. Dat is het kantelpunt uit de proef hierboven.</p>
+      <p>Een verdrag moet zichzelf dus overeind houden. Boven landen staat niemand die boetes kan innen.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section id="goed" class="zon"><div class="kolom">
+  <div class="praat">
+    <h2>Soms is de val juist de bedoeling</h2>
+    <p>Twee bakkers die elkaars prijs onderbieden, zitten in een prisoner’s dilemma. Zij zouden er graag uit. Spreken ze samen een hoge prijs af, dan heet dat een kartel, en dat is verboden. Voor klanten is hun val gunstig.</p>
+    <p>Ook in het verhaal van de verdachten zit de politie te hopen dat ze elkaar verraden. Samenwerken is niet vanzelf goed. Het hangt ervan af wie de rekening krijgt.</p>
+  </div>
+  <div class="praat">
+    <h3>Vier vragen voor de volgende keer</h3>
+    <ol class="vragenlijst">
+      <li>Zou jij in hun plaats iets anders doen? Zo niet, zoek dan geen schurk maar een regel.</li>
+      <li>Kruisen de lijnen? Als genoeg anderen meedoen, wil jij dan ook? Dan is praten en laten zien al genoeg.</li>
+      <li>Blijft de verleiding bestaan? Dan is er toezicht, een prijs of een volgende keer nodig.</li>
+      <li>Voor wie is dit een val, en wie heeft er baat bij dat hij blijft?</li>
+    </ol>
+    <p>In de concertzaal is de oplossing trouwens oud. Er staan stoelen, en iemand achter je zegt: ‘Zitten!’</p>
+  </div>
+</div></section>
+
+<section id="lezen"><div class="kolom">
+  <div class="praat breed">
+    <h2>Verder lezen en bronnen</h2>
+    <p>Cijfers gecontroleerd in december 2026. De tariefbodem, de kernwapens en het beleid van AI-bedrijven veranderen het snelst. Verwant op deze site: <a href="../gedragseconomie/">gedragseconomie</a>, <a href="../evolutie/">evolutie</a>, <a href="../filosofie/">AI en filosofie</a>, <a href="../bosnetwerk/">het netwerk onder het bos</a> en <a href="../bestuur/">het bestuur van Nederland</a>.</p>
+  </div>
+  <ul class="bronnen">
+    <li><b>Het begrip.</b> Robyn Dawes, <a href="https://www.cmu.edu/dietrich/sds/docs/dawes/social-dilemmas.pdf">Social Dilemmas</a> (1980): de definitie die hier wordt gebruikt. Thomas Schelling, <a href="https://econpapers.repec.org/RePEc:sae:jocore:v:17:y:1973:i:3:p:381-428">Hockey Helmets, Concealed Weapons, and Daylight Saving</a> (1973): de tekening met twee lijnen. <a href="https://en.wikipedia.org/wiki/Hockey_helmet">Helmplicht in de NHL</a>.</li>
+    <li><b>Prisoner’s dilemma.</b> <a href="https://plato.stanford.edu/entries/prisoner-dilemma/">Stanford Encyclopedia of Philosophy</a>: grondig en gratis. <a href="https://cs.stanford.edu/people/eroberts/courses/soco/projects/1998-99/game-theory/flood.html">Het experiment uit 1950</a>. <a href="https://arxiv.org/abs/2510.15438">Axelrods toernooi opnieuw uitgevoerd</a> (2025). Nowak en Sigmund, <a href="https://www.nature.com/articles/355250a0">Tit for tat in heterogeneous populations</a> (1992). Dal Bó en Fréchette, <a href="https://www.brown.edu/Departments/Economics/Faculty/Pedro_Dal_Bo/coopsurvey.pdf">overzicht van herhaalde spellen</a> (2018).</li>
+    <li><b>Echte mensen.</b> <a href="https://repub.eur.nl/pub/31292/SplitorSteal_2012.pdf">Split or Steal?</a> (2012) over Golden Balls. Khadjavi en Lange, Prisoners and their dilemma (2013), via <a href="https://www.smithsonianmag.com/smart-news/what-happens-when-you-test-the-prisoners-dilemma-on-prisoners-18221040/">Smithsonian</a> en <a href="https://www.npr.org/sections/13.7/2013/07/29/206513599/the-prisoner-s-dilemma-goes-to-jail-and-some-science-reporting-should-follow">NPR</a>. Fehr en Gächter, <a href="https://bpb-us-w2.wpmucdn.com/u.osu.edu/dist/8/36875/files/2020/06/Fehr-Gachter-2000-AER.pdf">Cooperation and Punishment</a> (2000).</li>
+    <li><b>De meent.</b> <a href="https://en.wikipedia.org/wiki/Tragedy_of_the_commons">Lloyd, Hardin en de kritiek</a>. Elinor Ostrom, Governing the Commons (1990): het beste boek om mee te beginnen. <a href="https://eclass.uoa.gr/modules/document/file.php/ECON284/10.%20Environmental%20and%20resource%20issues/HBAE%20Chapter%2024%20Common%20Pool%20resources%20Olstrom.pdf">Overzicht van haar proeven en van Nepal</a>. Törbel: <a href="https://www.csub.edu/~craupp/psyc332/CHPT6.pdf">de regel van 1517</a>. <a href="https://doaj.org/article/4d0e363695e147a98796da286efd6a0a">De acht principes getoetst</a> (2010). Erfgooiers: <a href="https://historischekringbussum.nl/images/BHT40/bht40_3b.pdf">Historische Kring Bussum</a>. Visbestanden: FAO 2026, via <a href="https://news.mongabay.com/2026/06/aquatic-animal-and-terrestrial-meat-trades-now-almost-on-par-fao-report-finds/">Mongabay</a> en <a href="https://www.msc.org/media-centre/news-opinion/news/2026/06/19/five-takeaways-from-the-fao-sofia-report-2026">MSC</a>.</li>
+    <li><b>De race.</b> OESO-cijfers over winstbelasting, via het <a href="https://taxpolicycenter.org/taxvox/three-facts-corporate-taxation-latest-oecd-report">Tax Policy Center</a> (2026). <a href="https://taxatlas.world/pillar-two/">Stand van de minimumbelasting</a>. <a href="https://en.wikipedia.org/wiki/Race_to_the_bottom">Voor- en tegenbewijs</a>. <a href="https://udspace.udel.edu/server/api/core/bitstreams/6c2d56cc-cf65-43af-ae63-b0c65c63c12e/content">Delaware in cijfers</a> (2026).</li>
+    <li><b>Veel spelers.</b> Scott Alexander, <a href="https://www.lesswrong.com/posts/TxcRbCYHaeL59aY7E/meditations-on-moloch">Meditations on Moloch</a> (2014): lang, somber en meeslepend. <a href="https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now">SIPRI over kernwapens</a> (2026). <a href="https://assets.claude.com/64cb0ac5eb0f8030187131f490827323e3d53308.pdf">Veiligheidsbeleid van Anthropic</a> (2026) en de <a href="https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf">AI Safety Index</a> (winter 2026). Robert Jervis, <a href="https://sfu.ca/%7Ekawasaki/Jervis%20Cooperation.pdf">Cooperation Under the Security Dilemma</a> (1978).</li>
+    <li><b>De ozonlaag.</b> <a href="https://wmo.int/news/media-centre/wmo-bulletin-shows-successful-recovery-of-ozone-layer-driven-science">WMO</a> (2025), <a href="https://www.iisd.org/articles/healing-ozone-layer">IISD</a> en Scott Barrett over <a href="https://ycsg.yale.edu/sites/default/files/files/barrett_OxREP.pdf">klimaatverdragen en Montreal</a> (2008).</li>
+  </ul>
+</div></section>
+</main>
+<footer class="kolom"><p>De concertzaal, de tekening met vier namen, de koe en de belastingrace zijn vereenvoudigde modellen met verzonnen getallen. De laboratoriumcijfers en de cijfers over echte landen zijn dat niet.</p></footer>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="zaal.js?v=1"></script>
+<script src="lijnen.js?v=1"></script>
+<script src="duel.js?v=1"></script>
+<script src="vallen.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
