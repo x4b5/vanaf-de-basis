@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,600..900&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
-<link rel="stylesheet" href="../stijl/helder.css?v=9">
-<link rel="stylesheet" href="zwarte-gaten.css?v=1">
+<link rel="stylesheet" href="../stijl/helder.css?v=17">
+<link rel="stylesheet" href="zwarte-gaten.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -20,7 +20,7 @@
     <h1 aria-label="Vallen in een zwart gat"><span aria-hidden="true"><i>Vallen</i> <i>in</i> <i>een</i> <i>zwart</i> <i>gat</i></span></h1>
     <div class="intro">
       <p class="lede">Een zwart gat is geen gat en ook geen stofzuiger. Het is een plek waar ruimte en tijd zo sterk gekromd zijn dat elke weg naar buiten ophoudt te bestaan. Op deze pagina ga je er stap voor stap naartoe.</p>
-      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De natuurkunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De natuurkunde staat ingeklapt. Links naar andere sites openen in een nieuw venster.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
     </div>
   </div>
 </header>
@@ -35,6 +35,7 @@
 <main>
 <section class="venster" id="venster">
   <div class="kolom"><p id="gat-tekst" class="gat-tekst" aria-live="polite"></p></div>
+  <div class="kolom"><p class="eerst"><b>Dit zie je als je er vlakbij hangt.</b> Het zwarte rondje is de schaduw. De schijf ligt plat, maar je ziet haar achterkant toch boven het gat uitsteken: dat licht is eroverheen gebogen. Sleep om rond te kijken.</p></div>
   <div class="ruit"><canvas id="kijk" role="img" aria-label="Uitzicht op het zwarte gat met een gloeiende gasschijf. Het licht van de achterkant buigt over het gat heen."></canvas><img id="kijk-nood" src="foto/venster.jpg" alt="Uitzicht op een zwart gat met een gloeiende gasschijf." loading="lazy"></div>
   <div class="kolom bediening">
     <div>
@@ -51,20 +52,35 @@
   <div class="kolom"><details class="diep"><summary>Hoe dit beeld is berekend, en wat eraan ontbreekt</summary><div class="diep-in">
     <p>Voor elk beeldpunt volgt je videokaart een lichtstraal terug, van jouw oog naar waar het licht vandaan kwam. Eindigt die straal bij de horizon, dan is het punt zwart. De gebruikte vergelijking volgt exact uit de theorie van Einstein voor een gat dat niet draait:</p>
     <div class="formule"><math display="block"><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>&#x1D431;</mi></mrow><mrow><mi>d</mi><msup><mi>&#x003BB;</mi><mn>2</mn></msup></mrow></mfrac><mo>&#x0003D;</mo><mo>&#x02212;</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><msub><mi>r</mi><mi>s</mi></msub><msup><mi>h</mi><mn>2</mn></msup><mfrac><mrow><mi>&#x1D431;</mi></mrow><mrow><msup><mi>r</mi><mn>5</mn></msup></mrow></mfrac></mrow></math><p>x is de plek van het licht, r de afstand tot het midden, r<sub>s</sub> de horizonstraal en h het impulsmoment. λ telt de stappen langs de straal.</p></div>
-    <p>De ene kant van de schijf is feller. Daar komt het gas op je af met een flink deel van de lichtsnelheid, en dat maakt het licht blauwer en sterker. Jean-Pierre Luminet rekende dit in 1979 als eerste uit en tekende het resultaat met de hand, punt voor punt.</p>
+    <p>De ene kant van de schijf is feller. Daar komt het gas op je af met een flink deel van de lichtsnelheid, en dat maakt het licht blauwer en sterker. Jean-Pierre Luminet rekende dit in 1979 als eerste uit, met ponskaarten. Een printer die dit kon tekenen had hij niet, dus zette hij het resultaat met inkt op papier, <a href="https://arxiv.org/pdf/1804.03909" target="_blank" rel="noopener">punt voor punt</a>.</p>
     <p>Vereenvoudigd zijn de kleur en de dikte van de schijf. Ook laat het beeld de kleurverschuiving van de sterren weg. Heel dicht bij de horizon zou hun licht voor jou sterk naar blauw en verder verschuiven.</p>
   </div></details></div>
 </section>
 
 <div class="kolom stukken">
+<section class="stuk" id="schaal">
+  <div class="praat">
+    <h2>Eerst: hoe groot is zo'n ding?</h2>
+    <p>De drie gaten bovenaan zijn echt. Het lichtste past op een kaart van Nederland. Het zwaarste is groter dan het zonnestelsel.</p>
+    <p>De maat groeit recht evenredig met de massa: twee keer zo zwaar is twee keer zo breed. Daardoor wordt een zwaar gat ook ijler. Verdeel je de massa van M87* over de ruimte binnen zijn horizon, dan kom je uit op minder dan de lucht om je heen.</p>
+    <div class="knoppen" id="schaal-kies"><button type="button" data-gat="klein">Gaia BH1</button><button type="button" data-gat="midden">Sgr A*</button><button type="button" data-gat="groot">M87*</button></div>
+  </div>
+  <figure class="proef">
+    <p class="eerst"><b>Het zwarte vlak is het gat, op schaal getekend</b> naast iets wat je kent. Let op de maatbalk linksonder: die betekent bij elk gat iets heel anders.</p>
+    <svg id="p-schaal" role="img" aria-label="Het gekozen zwarte gat op schaal, naast een kaart van Nederland, de baan van Mercurius of het zonnestelsel."></svg>
+    <p id="schaal-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+</section>
+
 <section class="stuk" id="baan">
   <div class="praat">
     <p class="diepte" data-r="20"></p>
     <h2>Van ver merk je er niets van</h2>
-    <p>Vervang de zon door een zwart gat met dezelfde massa, en de aarde draait gewoon door. Het wordt donker en koud, maar er wordt niets naar binnen gezogen. Zwaartekracht hangt op afstand alleen af van de massa.</p>
+    <p>Vervang de zon door een zwart gat met dezelfde massa, en de aarde draait gewoon door. Het wordt donker en koud, maar er wordt niets naar binnen gezogen. Zwaartekracht hangt op afstand alleen af van de massa. Gaia BH1 heeft zo’n ster, die er al miljarden jaren rustig omheen draait: <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_a_new_family_of_black_holes" target="_blank" rel="noopener">zo is het gat gevonden</a>.</p>
     <p>Pas dichtbij wijkt het af. Laat een schip los en kijk of het rond blijft gaan.</p>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>Je kijkt van boven</b> op de baan van een schip. De roze lijn is de echte baan. De blauwe stippellijn is wat Newton zou voorspellen. Kijk waar de twee uit elkaar gaan lopen.</p>
     <canvas id="p-baan" role="img" aria-label="De baan van een schip rond het zwarte gat."></canvas>
     <p class="legenda"><span><i class="l roze"></i>volgens Einstein</span><span><i class="l blauw"></i>volgens Newton</span><span><i class="l groen"></i>hierbinnen is geen stabiele baan</span></p>
     <label for="baan-r">Afstand bij het begin <output id="o-baan-r" for="baan-r"></output></label>
@@ -78,6 +94,7 @@
   <details class="diep"><summary>Waarom er binnen drie horizonstralen geen stabiele baan is</summary><div class="diep-in">
     <p>Bij Newton houdt draaien je altijd uit het midden: hoe dichterbij, hoe harder de middelpuntvliedende werking wint. Bij Einstein komt er een term bij die vlak bij het gat juist naar binnen trekt.</p>
     <div class="formule"><math display="block"><mrow><msubsup><mi>V</mi><mrow><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></mrow><mn>2</mn></msubsup><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>De energie die een draaiend voorwerp op afstand r minstens nodig heeft, als deel van zijn rustenergie. h is het impulsmoment per kilo.</p></div>
+    <p class="eerst"><b>Zie de roze lijn als een landschap</b> en het schip als een knikker. In het dal kan hij blijven rollen. Komt hij over de top links, dan valt hij erin. Verlaag de draaiing en kijk wanneer het dal verdwijnt.</p>
     <svg id="p-berg" role="img" aria-label="Grafiek van de effectieve potentiaal met een berg en een dal."></svg>
     <p class="legenda"><span><i class="l roze"></i>Einstein</span><span><i class="l blauw"></i>Newton</span></p>
     <label for="berg-h">Impulsmoment, in horizonstraal maal lichtsnelheid <output id="o-berg-h" for="berg-h"></output></label>
@@ -100,6 +117,7 @@
     <p>Voor de zon is dat een straal van drie kilometer. Voor de aarde bijna negen millimeter.</p>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>Het raster is de ruimte, de bol de massa.</b> Je perst dezelfde massa steeds kleiner. Let op hoe diep het raster zakt, want de hoeveelheid massa verandert niet.</p>
     <div class="knoppen" id="pers-ding" role="group" aria-label="Wat pers je samen?"></div>
     <canvas id="p-pers" role="img" aria-label="Een raster dat onder een bol wegzakt. Hoe kleiner de bol, hoe dieper de put."></canvas>
     <label for="pers">Straal na het persen <output id="o-pers" for="pers"></output></label>
@@ -109,11 +127,10 @@
   </figure>
   <div class="diepen">
   <details class="diep"><summary>De formule van Schwarzschild</summary><div class="diep-in">
-    <p>Einstein publiceerde zijn vergelijkingen eind november 1915. Een paar weken later stuurde Karl Schwarzschild, die als artillerieofficier aan het front diende, hem de eerste exacte oplossing. Hij overleed in mei 1916.</p>
+    <p>Einstein publiceerde zijn vergelijkingen eind november 1915. Een paar weken later stuurde Karl Schwarzschild hem de eerste exacte oplossing. Hoe dat ging, staat verderop <a href="#idee">in het verhaal</a>.</p>
     <div class="formule"><math display="block"><mrow><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mfrac><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msup><mi>c</mi><mn>2</mn></msup><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mfrac><mrow><mi>d</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>r</mi><mi>s</mi></msub><mo>&#x0002F;</mo><mi>r</mi></mrow></mfrac><mo>&#x0002B;</mo><msup><mi>r</mi><mn>2</mn></msup><mi>d</mi><msup><mi>&#x003A9;</mi><mn>2</mn></msup></mrow></math><p>Een meetlat voor ruimtetijd: ds is de afstand tussen twee gebeurtenissen vlak bij elkaar. De eerste term gaat over tijd, de tweede over afstand naar het midden, de derde over de hoek.</p></div>
     <div class="formule"><math display="block"><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>2</mn><mi>G</mi><mi>M</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math><p>De horizonstraal of schwarzschildstraal. Per zonsmassa is dat 2,95 kilometer.</p></div>
     <p>De formule geldt buiten elke ronde, niet draaiende massa, dus ook rond de aarde. Bij r = r<sub>s</sub> lijkt ze te ontsporen. Pas rond 1960 was algemeen duidelijk dat dat aan de gekozen coördinaten ligt en niet aan de ruimte zelf, net zoals er op de noordpool niets mis is met de grond.</p>
-    <figure class="foto smal"><img src="foto/schwarzschild.jpg" width="500" height="588" alt="Portret van Karl Schwarzschild met snor en pak." loading="lazy"><figcaption>Karl Schwarzschild. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Schwarzschild.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
   </div></details>
   <details class="diep"><summary>Wat het trechterplaatje wel en niet laat zien</summary><div class="diep-in">
     <p>De vorm in het proefje is berekend. Buiten de bol is het de paraboloïde van Flamm, binnen de oplossing voor een bol met overal gelijke dichtheid:</p>
@@ -127,10 +144,11 @@
 <section class="stuk" id="tijd">
   <div class="praat">
     <h2>Beneden loopt de tijd langzamer</h2>
-    <p>Een klok op de grond loopt achter bij een klok op zolder. Het verschil is klein, maar gemeten: in 2022 zagen Amerikaanse onderzoekers het al over één millimeter hoogte.</p>
+    <p>Een klok op de grond loopt achter bij een klok op zolder. Het verschil is klein, maar gemeten: in 2022 zagen Amerikaanse onderzoekers het al <a href="https://www.eurekalert.org/news-releases/943127" target="_blank" rel="noopener">over één millimeter hoogte</a>.</p>
     <p>Bij een zwart gat wordt het verschil enorm. Hang stil boven de horizon en vergelijk je klok met die van thuis.</p>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>Links hangt jouw klok, rechts die van thuis.</b> Ze zijn gelijk gestart. Zak langzaam en kijk hoe ver ze uit elkaar gaan lopen.</p>
     <svg id="p-klok" role="img" aria-label="Twee klokken die verschillend snel lopen."></svg>
     <label for="klok-r">Hoogte boven de horizon <output id="o-klok-r" for="klok-r"></output></label>
     <input type="range" id="klok-r" min="0" max="1000" value="150">
@@ -157,13 +175,16 @@
     <h2>Een ster maakt er een als haar brandstof op is</h2>
     <p>Een ster houdt zichzelf overeind met de hitte van <a href="../kernfusie/">kernfusie</a>. In een zware ster gaat dat in steeds snellere stappen, tot er ijzer in het midden zit. IJzer levert niets meer op.</p>
     <p>Dan stort de kern in. Wat er overblijft, hangt vooral af van de massa waarmee de ster begon.</p>
+    <figure class="foto"><img src="foto/krab.jpg" width="1280" height="960" alt="Een ovale wolk van oranje draden met een blauwige gloed in het midden." loading="lazy"><figcaption>De Krabnevel: een ster waarvan de ontploffing in 1054 op aarde is gezien. In het midden bleef een neutronenster over. Bij een nog zwaardere ster had er een zwart gat kunnen zitten. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg" target="_blank" rel="noopener">NASA, ESA, J. Hester en A. Loll</a>, publiek domein, bijgesneden en verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>Een zware ster, vlak voor haar einde,</b> opengesneden als een ui. Elke schil verbrandt wat de schil erboven overliet. Tik een schil aan om te zien hoelang die stap duurt.</p>
     <svg id="p-ster" role="img" aria-label="Opengesneden zware ster met schillen van waterstof tot ijzer. De schillen zijn niet op schaal."></svg>
     <div class="cijferlijst" id="ster-lijst" role="group" aria-label="Kies een schil"></div>
     <p id="ster-tekst" class="uitkomst hoog" aria-live="polite"></p>
     <label for="ster-m">Massa van de ster bij haar geboorte <output id="o-ster-m" for="ster-m"></output></label>
     <input type="range" id="ster-m" min="1" max="60" value="25">
+    <p class="eerst"><b>De balk loopt van lichte naar zware sterren.</b> Het roze pijltje is jouw ster. Schuif en lees af wat er van haar overblijft.</p>
     <svg id="p-rest" role="img" aria-label="Balk met wat er van een ster overblijft: witte dwerg, neutronenster of zwart gat."></svg>
     <p id="rest-tekst" class="uitkomst hoog" aria-live="polite"></p>
   </figure>
@@ -174,7 +195,7 @@
     <p>Voor neutronensterren bestaat een vergelijkbare grens, die van Tolman, Oppenheimer en Volkoff. Die is onzekerder, omdat niemand precies weet hoe materie zich gedraagt die dichter is dan een atoomkern. Schattingen liggen rond 2,2 tot 2,5 zonnen. De zwaarste bekende neutronenster, PSR J0952−0607, weegt ongeveer 2,35 zonnen.</p>
   </div></details>
   <details class="diep"><summary>Zonder knal, en de superzware gaten</summary><div class="diep-in">
-    <p>Niet elke instorting geeft een supernova. In de Andromedanevel doofde de ster M31-2014-DS1 na 2016 vrijwel uit. Een artikel in Science van februari 2026 leest dat als een ster die rechtstreeks een zwart gat werd. Een andere groep vindt een samensmelting van twee sterren, verborgen achter stof, minstens zo waarschijnlijk. Waarnemingen in de komende jaren moeten dat uitwijzen.</p>
+    <p>Niet elke instorting geeft een supernova. In de Andromedanevel doofde de ster M31-2014-DS1 na 2016 vrijwel uit. Een <a href="https://ui.adsabs.harvard.edu/abs/2026Sci...391..689D/abstract" target="_blank" rel="noopener">artikel in Science</a> van februari 2026 leest dat als een ster die rechtstreeks een zwart gat werd. Een <a href="https://arxiv.org/html/2601.05317v1" target="_blank" rel="noopener">andere groep</a> vindt een samensmelting van twee sterren, verborgen achter stof, minstens zo waarschijnlijk. Waarnemingen in de komende jaren moeten dat uitwijzen.</p>
     <p>Hoe de superzware gaten van miljoenen tot miljarden zonnen ontstonden, is niet bekend. Zie verderop bij de open vragen.</p>
   </div></details>
   </div>
@@ -186,8 +207,10 @@
     <h2>Hier draait licht in een kring</h2>
     <p>Licht heeft geen massa, maar volgt wel de gekromde ruimtetijd. Ver van een zwart gat buigt het een beetje af. Dichterbij wordt de bocht steeds scherper.</p>
     <p>Er is een afstand waarop licht rondjes kan draaien. Richt de lamp en zoek de grens tussen net wel en net niet ontsnappen.</p>
+    <figure class="foto"><img src="foto/ring.jpg" width="960" height="634" alt="Een oranje sterrenstelsel met daaromheen een bijna gesloten blauwe hoefijzervormige boog." loading="lazy"><figcaption>Buiging in het groot. De blauwe boog is één sterrenstelsel, dat ver achter het oranje stelsel ligt. De massa daarvan buigt het licht er aan alle kanten omheen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:A_Horseshoe_Einstein_Ring_from_Hubble.JPG" target="_blank" rel="noopener">ESA/Hubble en NASA</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>Het licht komt van links, de zwarte stip is het gat.</b> Je verandert alleen hoe ver naast het midden je mikt. Zoek de stand waarin het licht een rondje draait voor het wegkomt.</p>
     <svg id="p-licht" role="img" aria-label="Een lichtstraal die van links langs het zwarte gat gaat en afbuigt."></svg>
     <label for="licht-b">Mik naast het midden <output id="o-licht-b" for="licht-b"></output></label>
     <input type="range" id="licht-b" min="0" max="8" step="0.005" value="3.4">
@@ -200,6 +223,7 @@
     <div class="formule"><math display="block"><mrow><msub><mi>b</mi><mrow><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mn>3</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><msub><mi>r</mi><mi>s</mi></msub><mo>&#x02248;</mo><mn>2,6</mn><mspace width="0.167em" /><msub><mi>r</mi><mi>s</mi></msub></mrow></math><p>Licht dat op een kleinere afstand langs het midden mikt, wordt gevangen.</p></div>
     <div class="formule"><math display="block"><mrow><mi>&#x003B1;</mi><mo>&#x02248;</mo><mfrac><mrow><mn>4</mn><mi>G</mi><mi>M</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup><mi>b</mi></mrow></mfrac></mrow></math><p>De afbuiging voor licht dat er ver langs gaat, in radialen.</p></div>
     <p>Voor licht dat langs de rand van de zon scheert, is dat 1,75 boogseconde. Britse expedities maten het in 1919 tijdens een zonsverduistering. Het maakte Einstein in één klap wereldberoemd. Tegenwoordig gebruiken astronomen hele sterrenstelsels als lens.</p>
+    <figure class="foto smal"><img src="foto/eclips.jpg" width="330" height="359" alt="De verduisterde zon: een zwarte schijf met een witte stralenkrans." loading="lazy"><figcaption>Een van de platen uit het verslag van 1919. Rechtsboven wijzen dunne streepjes een paar sterren aan. Die stonden een fractie verschoven. Beeld: <a href="https://commons.wikimedia.org/wiki/File:1919_eclipse_positive.jpg" target="_blank" rel="noopener">Dyson, Eddington en Davidson</a>, publiek domein, verkleind.</figcaption></figure>
     <label for="boog-e">Hoe ver boven de kritieke afstand? <output id="o-boog-e" for="boog-e"></output></label>
     <input type="range" id="boog-e" min="-4" max="1.5" step="0.05" value="-1">
     <p id="boog-tekst" class="uitkomst" aria-live="polite"></p>
@@ -211,7 +235,7 @@
 
 <section class="snee" id="doorsnede"><div class="kolom">
   <h2>Een zwart gat, opengesneden</h2>
-  <p class="bij-snee">Het gat zelf geeft geen licht. Wat telescopen zien, is het gas eromheen. Tik op een cijfer. De maten horen bij het gat dat je hebt gekozen.</p>
+  <p class="bij-snee eerst"><b>Je kijkt van opzij, dwars door het midden gesneden.</b> De blauwe opening bovenin laat de binnenkant zien. Van buiten naar binnen: gasschijf, laatste veilige baan, lichtring, horizon. Het gat zelf geeft geen licht, dus telescopen zien alleen het gas eromheen. Tik op een cijfer voor de maat bij jouw gat.</p>
   <figure class="plaat"><svg id="p-snee" role="img" aria-label="Doorsnede van een zwart gat met horizon, singulariteit, lichtring, laatste stabiele baan, gasschijf en gasstralen."></svg>
   <figcaption>Horizon, lichtring en laatste stabiele baan zijn op schaal. De schijf loopt in werkelijkheid veel verder door. In de blauwe opening liggen de blauwe bogen steeds later in de tijd: binnen de horizon is het midden geen plek maar een moment.</figcaption></figure>
   <div class="twee"><div>
@@ -221,6 +245,7 @@
       <p>Echte zwarte gaten draaien, want de sterren en het gas waaruit ze ontstonden draaiden ook. Roy Kerr vond in 1963 de oplossing daarvoor. Een zwart gat ligt helemaal vast met drie getallen: massa, draaiing en elektrische lading. Die laatste is in de praktijk bijna nul.</p>
       <label for="kerr">Draaiing, van 0 tot bijna het maximum 1 <output id="o-kerr" for="kerr"></output></label>
       <input type="range" id="kerr" min="0" max="0.998" step="0.002" value="0.7">
+      <p class="eerst"><b>Je ziet het gat van opzij, met de draaias recht omhoog.</b> Draai je het sneller rond, dan krimpt de horizon en groeit het paarse gebied, waar niets meer stil kan staan.</p>
       <svg id="p-kerr" role="img" aria-label="Doorsnede van een draaiend gat: horizon, meesleepgebied en laatste stabiele baan."></svg>
       <p class="legenda"><span><i style="background:#0d1036"></i>horizon</span><span><i style="background:#c9b8ff"></i>meesleepgebied</span><span><i style="background:#ffe3b0"></i>laatste stabiele baan</span></p>
       <p id="kerr-tekst" class="uitkomst" aria-live="polite"></p>
@@ -228,7 +253,7 @@
       <p>De doorsnede van het meesleepgebied is schematisch.</p>
     </div></details>
     </div>
-    <figure class="foto"><img src="foto/m87-straal.jpg" width="960" height="1002" alt="Een heldere vlek met een lange blauwwitte straal die er schuin uit schiet." loading="lazy"><figcaption>De straal van M87*, gezien door ruimtetelescoop Hubble. Het zwarte gat zelf is op deze foto veel te klein om te zien. Beeld: <a href="https://commons.wikimedia.org/wiki/File:M87_jet.jpg">NASA, ESA en STScI</a>, publiek domein, verkleind.</figcaption></figure>
+    <figure class="foto"><img src="foto/m87-straal.jpg" width="960" height="1002" alt="Een heldere vlek met een lange blauwwitte straal die er schuin uit schiet." loading="lazy"><figcaption>De straal van M87*, gezien door ruimtetelescoop Hubble. Het zwarte gat zelf is op deze foto veel te klein om te zien. Beeld: <a href="https://commons.wikimedia.org/wiki/File:M87_jet.jpg" target="_blank" rel="noopener">NASA, ESA en STScI</a>, publiek domein, verkleind.</figcaption></figure>
   </div>
 </div></section>
 
@@ -241,6 +266,7 @@
     <p>Zo kun je de ruimte bij een zwart gat ook beschrijven. Ze stroomt naar binnen, en bij de horizon gaat dat precies met de lichtsnelheid. Zelfs een lichtflits recht naar buiten komt daar niet meer vooruit.</p>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>De lamp geeft één flits, die zich als een kring uitbreidt.</b> De blauwe streepjes zijn de ruimte, die naar binnen stroomt en de kring meesleept. Zet de lamp buiten, op en binnen de horizon en kijk of de rechterrand nog wegkomt.</p>
     <canvas id="p-flits" role="img" aria-label="Een lamp bij de horizon en de lichtkring die zich ervandaan verspreidt."></canvas>
     <label for="flits-r">Plek van de lamp <output id="o-flits-r" for="flits-r"></output></label>
     <input type="range" id="flits-r" min="0.4" max="4" step="0.05" value="1.6">
@@ -252,6 +278,7 @@
     <p>De vergelijking met een rivier is geen beeldspraak alleen. In de coördinaten van Gullstrand en Painlevé (1921) staat ze er letterlijk:</p>
     <div class="formule"><math display="block"><mrow><mi>d</mi><msup><mi>s</mi><mn>2</mn></msup><mo>&#x0003D;</mo><mo>&#x02212;</mo><msup><mi>c</mi><mn>2</mn></msup><mi>d</mi><msup><mi>T</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mi>d</mi><mi>r</mi><mo>&#x0002B;</mo><mi>c</mi><msqrt><mrow><mfrac><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow><mrow><mi>r</mi></mrow></mfrac></mrow></msqrt><mspace width="0.167em" /><mi>d</mi><mi>T</mi><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mn>2</mn></msup><mo>&#x0002B;</mo><msup><mi>r</mi><mn>2</mn></msup><mi>d</mi><msup><mi>&#x003A9;</mi><mn>2</mn></msup></mrow></math><p>T is de tijd op het horloge van wie vrij naar binnen valt. De wortel is de stroomsnelheid. Bij r = r<sub>s</sub> gebeurt er niets bijzonders.</p></div>
     <p>Water is wel iets, stromende ruimte niet. De stroomsnelheid hangt af van de coördinaten die je kiest, dus je kunt haar niet los meten. Welk licht ontsnapt, hangt daar niet van af.</p>
+    <p class="eerst"><b>Elke kegel is alles wat je vanaf die plek nog kunt bereiken.</b> Tijd loopt omhoog, het gat ligt links. Vergelijk de rechterrand van de kegels: die staat bij de horizon rechtop.</p>
     <svg id="p-kegel" role="img" aria-label="Lichtkegels op vijf afstanden. Hoe dichter bij het gat, hoe verder ze naar binnen kantelen."></svg>
     <p>Elke kegel bevat alle wegen die vanaf dat punt nog openstaan. De tijd loopt omhoog. Bij de horizon staat de buitenste rand rechtop, daarbinnen wijst elke weg naar het midden. Daarom ontwijk je de singulariteit niet, net zomin als je morgen kunt ontwijken.</p>
   </div></details>
@@ -265,7 +292,7 @@
 
 <section class="val" id="val-deel"><div class="kolom">
   <h2>De val: één gebeurtenis, twee verhalen</h2>
-  <p class="bij-snee">Jij laat je vallen. Iemand anders blijft op veilige afstand en kijkt. Schuif je val vooruit, en wissel ook eens van zwart gat bovenaan het scherm. Een klein gat is veel gevaarlijker dan een groot.</p>
+  <p class="bij-snee eerst">Jij laat je vallen. Iemand anders blijft op veilige afstand en kijkt. Schuif je val vooruit, en wissel ook eens van zwart gat bovenaan het scherm. Een klein gat is veel gevaarlijker dan een groot. <b>Links zie je wat er met jou gebeurt, rechts wat er van jou te zien blijft.</b></p>
   <label for="val">Afstand tot het midden <output id="o-val" for="val"></output></label>
   <input type="range" id="val" min="0" max="1000" value="180">
   <div class="tweeluik">
@@ -289,18 +316,32 @@
   </div>
 </div></section>
 
+<section class="idee" id="idee"><div class="kolom">
+  <h2>Een idee waar bijna niemand aan wilde</h2>
+  <p class="bij-snee">Dat het bestaat, is nu wel duidelijk. Maar bijna twee eeuwen lang vonden de besten in het vak het te gek voor woorden. Steeds rekende iemand het uit, en steeds zei een ander dat de natuur zoiets niet zou toelaten.</p>
+  <ol class="scenes">
+<li class="zonder"><div class="jaartal">1783</div><div class="scene"><h3>Een dominee weegt het licht</h3><p>John Michell is predikant in een Engels dorp en een van de scherpste natuurkundigen van zijn tijd. In een brief aan Henry Cavendish bedenkt hij een ster met de dichtheid van de zon, maar vijfhonderd keer zo breed. Haar licht zou terugvallen, zoals een steen die je omhooggooit.</p><p>Hij ziet ook meteen hoe je haar zou vinden: kijk of er een gewone ster omheen draait. Precies zo is Sagittarius A* gewogen, ruim tweehonderd jaar later. <a href="https://arxiv.org/pdf/1912.07674" target="_blank" rel="noopener">Over de brief van Michell</a></p></div></li>
+<li><div class="jaartal">1915</div><div class="scene"><h3>Een oplossing uit de loopgraven</h3><p>Einstein denkt dat zijn vergelijkingen te lastig zijn voor een exact antwoord. Een maand later krijgt hij er een, van een artillerieofficier aan het front. De oorlog is hem gunstig gezind, schrijft Karl Schwarzschild, ondanks het hevige vuur op een beslist aardse afstand. Een half jaar later is hij dood, door een huidziekte.</p><p>In zijn formule gaat bij één afstand iets mis. Ongeveer vijftig jaar lang denken de meesten dat dat een foutje in de wiskunde is waar je niet bij kunt komen.</p></div><figure class="foto"><img src="foto/schwarzschild.jpg" width="500" height="588" alt="Portret van Karl Schwarzschild met snor en pak." loading="lazy"><figcaption>Karl Schwarzschild. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Schwarzschild.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure></li>
+<li><div class="jaartal">1935</div><div class="scene"><h3>Uitgelachen in Londen</h3><p>Subrahmanyan Chandrasekhar is 24 en heeft uitgerekend dat een zware uitgebrande ster zich niet staande kan houden. Op 11 januari vertelt hij dat aan de Britse sterrenkundigen. Direct na hem staat Arthur Eddington op, de beroemdste van allemaal en iemand die hij als vriend ziet.</p><blockquote>I think there should be a law of Nature to prevent a star from behaving in this absurd way!<p>Er zou een natuurwet moeten zijn die een ster zo’n absurd gedrag verbiedt. Eddington, <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Chandrasekhar_Eddington/" target="_blank" rel="noopener">11 januari 1935</a></p></blockquote><p>De zaal lacht. In 1983 krijgt Chandrasekhar de Nobelprijs.</p></div><figure class="foto"><img src="foto/eddington.jpg" width="500" height="639" alt="Portret van Arthur Eddington met een klein brilletje." loading="lazy"><figcaption>Arthur Eddington. Hij toonde in 1919 aan dat Einstein gelijk had, en weigerde de gevolgen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Arthur_Stanley_Eddington.jpg" target="_blank" rel="noopener">George Grantham Bain Collection</a>, publiek domein, verkleind.</figcaption></figure></li>
+<li><div class="jaartal">1939</div><div class="scene"><h3>Einstein bewijst dat het niet kan</h3><p>In oktober verschijnt een artikel van Einstein. De conclusie: zulke gaten bestaan niet, ‘omdat materie niet willekeurig ver samen te persen is’. Hij rekent met deeltjes die netjes rondjes draaien, en die kunnen inderdaad niet dicht genoeg bij elkaar komen.</p><p>Een maand eerder heeft Robert Oppenheimer met zijn student Hartland Snyder juist uitgerekend wat er gebeurt als niets de val tegenhoudt. De ster sluit zich af van de rest van het heelal. Hun artikel is gedateerd op 1 september 1939, de dag waarop Duitsland Polen binnenvalt. Bijna niemand leest het. <a href="https://sites.pitt.edu/~jdnorton/teaching/HPS_0410/chapters/black_holes_Einstein/index.html" target="_blank" rel="noopener">Waarom Einstein ernaast zat</a></p></div><figure class="foto"><img src="foto/oppenheimer.jpg" width="500" height="688" alt="Portret van Robert Oppenheimer in pak, rond 1944." loading="lazy"><figcaption>Robert Oppenheimer rond 1944. Hij ging de atoombom maken en kwam nooit op zwarte gaten terug. Beeld: <a href="https://commons.wikimedia.org/wiki/File:JROppenheimer-LosAlamos.jpg" target="_blank" rel="noopener">US Department of Energy</a>, vrij te gebruiken met naamsvermelding, verkleind.</figcaption></figure></li>
+<li class="zonder"><div class="jaartal">1964</div><div class="scene"><h3>Het krijgt een naam</h3><p>Tot dan heet het een ‘bevroren ster’ of een ‘ineengestort object’. Journalist Ann Ewing schrijft op 18 januari 1964 als eerste ‘black hole’ in druk, na een congres. Wie het zei, weet niemand zeker. Robert Dicke vergeleek het al rond 1960 met het Zwarte Gat van Calcutta, een beruchte cel. John Wheeler maakt de naam vanaf 1967 bekend. <a href="https://arxiv.org/pdf/1811.06587" target="_blank" rel="noopener">De zoektocht naar de naam</a></p></div></li>
+<li><div class="jaartal">1971</div><div class="scene"><h3>De eerste verdachte</h3><p>Een raket met een röntgenmeter vindt in 1964 een felle bron in het sterrenbeeld Zwaan: Cygnus X-1. Zeven jaar later wijzen radiotelescopen de plek precies aan. Daar staat een blauwe ster die in 5,6 dagen rond iets onzichtbaars draait. Wat dat ook is, het is te zwaar voor een neutronenster. <a href="https://www.nature.com/articles/235037a0.pdf" target="_blank" rel="noopener">Het artikel uit 1972</a></p><p>Stephen Hawking wedt eind 1974 met Kip Thorne dat het <em>geen</em> zwart gat is. Dat was een verzekering, zei hij later: had hij jaren voor niets gewerkt, dan won hij tenminste de weddenschap. In 1990 geeft hij toe, met een duimafdruk onder het contract.</p></div><figure class="foto"><img src="foto/cygnus.jpg" width="1280" height="800" alt="Tekening van een grote blauwe ster waarvan gas in een draaiende schijf stroomt." loading="lazy"><figcaption>Zo stelt een tekenaar zich Cygnus X-1 voor. Links een ster, rechts het gas dat naar het gat stroomt. Dit is dus geen foto. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Cygnus_X-1.png" target="_blank" rel="noopener">ESA, Hubble</a>, publiek domein, verkleind.</figcaption></figure></li>
+  </ol>
+</div></section>
+
 <section class="bewijs" id="bewijs"><div class="kolom">
   <h2>Hoe weten we dat dit bestaat?</h2>
-  <p class="bij-snee">Einstein zelf dacht niet dat zwarte gaten echt konden bestaan. Drie heel verschillende metingen komen nu op hetzelfde uit.</p>
+  <p class="bij-snee">Aan Cygnus X-1 kon je nog twijfelen. Aan wat er daarna kwam steeds minder. Drie heel verschillende metingen komen op hetzelfde uit.</p>
 
   <div class="stuk" id="s2-deel">
     <div class="praat">
       <h3>Een ster die om niets draait</h3>
       <p>In het midden van de Melkweg draait de ster S2 in zestien jaar een ronde. Op het dichtste punt haalt ze 7700 kilometer per seconde. In het brandpunt van haar baan is geen ster te zien.</p>
       <p>De zwarte stippen staan een jaar uit elkaar. Welke massa in het midden hoort daarbij?</p>
-      <figure class="foto"><img src="foto/laser.jpg" width="1280" height="1000" alt="Een laserstraal schiet vanuit een telescoop recht het heldere midden van de Melkweg in." loading="lazy"><figcaption>De Very Large Telescope in Chili richt een laser op het midden van de Melkweg, om de trilling van de lucht te meten en weg te rekenen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Laser_Towards_Milky_Ways_Centre.jpg">ESO, Yuri Beletsky</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, bijgesneden en verkleind.</figcaption></figure>
+      <figure class="foto"><img src="foto/laser.jpg" width="1280" height="1000" alt="Een laserstraal schiet vanuit een telescoop recht het heldere midden van de Melkweg in." loading="lazy"><figcaption>De Very Large Telescope in Chili richt een laser op het midden van de Melkweg, om de trilling van de lucht te meten en weg te rekenen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Laser_Towards_Milky_Ways_Centre.jpg" target="_blank" rel="noopener">ESO, Yuri Beletsky</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>, bijgesneden en verkleind.</figcaption></figure>
     </div>
     <figure class="proef">
+      <p class="eerst"><b>De zwarte stippen zijn de ster S2, elk jaar één.</b> De roze rondjes horen bij de massa die jij kiest, en een streepje verbindt hetzelfde jaar. Schuif tot roze op zwart ligt. Dan heb je het gat gewogen.</p>
       <svg id="p-s2" role="img" aria-label="De ellipsbaan van S2 met gemeten plekken en de plekken bij jouw massa."></svg>
       <p class="legenda"><span><i style="background:#0d1036"></i>baan van S2, per jaar</span><span><i style="background:#fff;border-color:#e5127d"></i>met jouw massa</span></p>
       <label for="s2">Massa in het midden <output id="o-s2" for="s2"></output></label>
@@ -318,10 +359,11 @@
     <div class="praat">
       <h3>Een trilling in de ruimte zelf</h3>
       <p>Als twee zwarte gaten om elkaar draaien, sturen ze golven door de ruimtetijd. Daardoor verliezen ze energie, komen ze dichter bij elkaar en draaien ze steeds sneller, tot ze versmelten.</p>
-      <p>Op 14 september 2015 werd dat voor het eerst gemeten, door twee detectoren met armen van vier kilometer. De lengte van die armen veranderde met maar een paar duizendsten van de breedte van een proton. Eind 2026 staan er 490 signalen in de lijst.</p>
-      <figure class="foto"><img src="foto/ligo.jpg" width="1280" height="853" alt="Luchtfoto van een dorre vlakte met een gebouw en twee kaarsrechte buizen die er haaks op elkaar uit vertrekken." loading="lazy"><figcaption>De detector LIGO in Hanford, Verenigde Staten. Beeld: <a href="https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg">LIGO Laboratory</a>, publiek domein, verkleind.</figcaption></figure>
+      <p>Op 14 september 2015 werd dat voor het eerst gemeten, door twee detectoren met armen van vier kilometer. De lengte van die armen veranderde met maar een paar duizendsten van de breedte van een proton. Eind 2026 staan er <a href="https://www.ligo.caltech.edu/LA/news/ligo20261216" target="_blank" rel="noopener">490 signalen in de lijst</a>.</p>
+      <figure class="foto"><img src="foto/ligo.jpg" width="1280" height="853" alt="Luchtfoto van een dorre vlakte met een gebouw en twee kaarsrechte buizen die er haaks op elkaar uit vertrekken." loading="lazy"><figcaption>De detector LIGO in Hanford, Verenigde Staten. Beeld: <a href="https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg" target="_blank" rel="noopener">LIGO Laboratory</a>, publiek domein, verkleind.</figcaption></figure>
     </div>
     <figure class="proef">
+      <p class="eerst"><b>De lijn is de uitrekking van de ruimte, van links naar rechts in de tijd.</b> Dichter op elkaar betekent sneller rondjes draaien. De hoogste piek is de botsing, daarna wordt het stil.</p>
       <svg id="p-gw" role="img" aria-label="De golf van een botsing: steeds snellere en hogere pieken, daarna stilte."></svg>
       <label for="gw-1">Eerste gat <output id="o-gw-1" for="gw-1"></output></label><input type="range" id="gw-1" min="5" max="100" value="20">
       <label for="gw-2">Tweede gat <output id="o-gw-2" for="gw-2"></output></label><input type="range" id="gw-2" min="5" max="100" value="12">
@@ -346,10 +388,12 @@
       <div class="knoppen" id="schaduwen"><button type="button" data-m="6.5e9" data-d="5.5e7">M87*</button><button type="button" data-m="4.297e6" data-d="27000">Sgr A*</button><button type="button" data-m="9.62" data-d="1560">Gaia BH1</button></div>
     </div>
     <figure class="proef">
+      <p class="eerst"><b>De donkere vlek is de schaduw, de ring is gloeiend gas.</b> De onderkant van de linkerring is feller, omdat het gas daar naar ons toe beweegt.</p>
       <div class="paar"><figure class="foto"><img src="foto/m87.jpg" width="640" height="640" alt="Een onscherpe oranje ring met een donker midden, onderaan het felst." loading="lazy"><figcaption>M87*, 2019</figcaption></figure><figure class="foto"><img src="foto/sgr-a.jpg" width="640" height="640" alt="Een onscherpe oranje ring met drie felle vlekken en een donker midden." loading="lazy"><figcaption>Sagittarius A*, 2022</figcaption></figure></div>
-      <p class="bij">Beeld: <a href="https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg">Event Horizon Telescope via ESO</a> en <a href="https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif">EHT Collaboration via ESO</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, bijgesneden en verkleind. De kleur is gekozen: het gaat om radiostraling.</p>
+      <p class="bij">Beeld: <a href="https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg" target="_blank" rel="noopener">Event Horizon Telescope via ESO</a> en <a href="https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif" target="_blank" rel="noopener">EHT Collaboration via ESO</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl" target="_blank" rel="noopener">CC BY 4.0</a>, bijgesneden en verkleind. De kleur is gekozen: het gaat om radiostraling.</p>
       <label for="sch-m">Massa <output id="o-sch-m" for="sch-m"></output></label><input type="range" id="sch-m" min="0.5" max="10.5" step="0.01" value="9.813">
       <label for="sch-d">Afstand <output id="o-sch-d" for="sch-d"></output></label><input type="range" id="sch-d" min="3" max="9" step="0.01" value="7.74">
+      <p class="eerst"><b>Zo groot staat de schaduw aan de hemel,</b> naast een roze kring: het kleinste detail dat de telescoop kan zien. Is de schaduw kleiner dan dat, dan zie je alleen een vlek.</p>
       <svg id="p-sch" role="img" aria-label="De schaduw zoals wij die aan de hemel zouden zien, vergeleken met het kleinste zichtbare detail."></svg>
       <p id="sch-tekst" class="uitkomst hoog" aria-live="polite"></p>
       <details class="diep"><summary>Van ring naar massa, en wat er sindsdien bij kwam</summary><div class="diep-in">
@@ -367,8 +411,10 @@
     <h2>Uiteindelijk verdampt ook een zwart gat</h2>
     <p>In 1974 combineerde Stephen Hawking de horizon met de <a href="../quantumcomputer/">quantummechanica</a>. Zijn uitkomst: een zwart gat straalt een heel klein beetje, alsof het een temperatuur heeft. Zo verliest het massa.</p>
     <p>Hoe lichter het gat, hoe heter. Een zwaar gat doet er onvoorstelbaar lang over, een heel licht gat eindigt in een flits. Gezien is dit nog nooit.</p>
+    <figure class="foto"><img src="foto/hawking.jpg" width="1280" height="853" alt="Stephen Hawking zweeft lachend in een vliegtuig, omringd door begeleiders." loading="lazy"><figcaption>Hawking in 2007, gewichtloos aan boord van een vliegtuig in vrije val. Zo voelt vallen ook bij een groot zwart gat: je merkt niets. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Physicist_Stephen_Hawking_in_Zero_Gravity_NASA.jpg" target="_blank" rel="noopener">Jim Campbell, Aero-News Network</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl" target="_blank" rel="noopener">CC BY 3.0</a>, verkleind.</figcaption></figure>
   </div>
   <figure class="proef">
+    <p class="eerst"><b>De lijn loopt van een fractie van een seconde tot onvoorstelbaar lang.</b> Het zwarte streepje is de leeftijd van het heelal, de roze stip is jouw gat. Ligt de stip links van het streepje, dan zou het gat nu al verdampt zijn.</p>
     <svg id="p-haw" role="img" aria-label="Tijdlijn van de levensduur van het gat, vergeleken met de leeftijd van het heelal."></svg>
     <label for="haw">Massa van het gat <output id="o-haw" for="haw"></output></label>
     <input type="range" id="haw" min="3" max="40.2" step="0.05" value="12">
@@ -393,9 +439,22 @@
   <h2>Wat nog niemand weet</h2>
   <ul class="weten">
     <li><b>Wat er in het midden zit.</b> De theorie van Einstein geeft oneindig als antwoord. Daarvoor is een theorie nodig die zwaartekracht en quantummechanica verenigt, en die is er niet.</li>
-    <li><b>Hoe de zwaarste gaten zo snel groot werden.</b> Webb ziet al superzware gaten in de eerste miljard jaar van het heelal. In die tijd vond de telescoop ook honderden <b>kleine rode stippen</b>, mogelijk jonge zwarte gaten in een dikke gaswolk. Een simulatie in Nature uit september 2026 laat zien hoe een begin van een miljoen zonnen kan ontstaan. Bewezen is dat niet.</li>
+    <li><b>Hoe de zwaarste gaten zo snel groot werden.</b> Webb ziet al superzware gaten in de eerste miljard jaar van het heelal. In die tijd vond de telescoop ook honderden <a href="https://aasnova.org/2026/03/25/starring-in-the-early-universe-black-hole-stars-and-little-red-dots/" target="_blank" rel="noopener"><b>kleine rode stippen</b></a>, mogelijk jonge zwarte gaten in een dikke gaswolk. Een simulatie in Nature uit september 2026 laat zien hoe een begin van een miljoen zonnen kan ontstaan. Bewezen is dat niet.</li>
     <li><b>Of er kleine zwarte gaten uit de oerknal bestaan.</b> Ze zouden donkere materie kunnen zijn. Voor de meeste massa’s is inmiddels uitgesloten dat ze die in hun eentje verklaren.</li>
-    <li><b>Hoe botsende superzware gaten klinken.</b> Hun golven zijn te traag voor detectoren op aarde. De Europese missie LISA, drie satellieten op 2,5 miljoen kilometer van elkaar, moet ze vanaf ongeveer 2035 opvangen.</li>
+    <li><b>Hoe botsende superzware gaten klinken.</b> Hun golven zijn te traag voor detectoren op aarde. De Europese missie <a href="https://www.lisamission.org/mission/" target="_blank" rel="noopener">LISA</a>, drie satellieten op 2,5 miljoen kilometer van elkaar, moet ze vanaf ongeveer 2035 opvangen.</li>
+  </ul>
+  <figure class="foto breedfoto"><img src="foto/lisa.jpg" width="960" height="540" alt="Tekening van drie satellieten rond de zon met laserstralen ertussen en golven in de ruimte." loading="lazy"><figcaption>Een tekening van LISA: drie satellieten, verbonden door laserlicht, wachten op golven van botsende reuzen. De maten kloppen niet, de driehoek wel. Beeld: <a href="https://commons.wikimedia.org/wiki/File:LISA-waves.jpg" target="_blank" rel="noopener">NASA</a>, publiek domein, bijgesneden en verkleind.</figcaption></figure>
+</section>
+
+<section class="open verwant" id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../tijd/"><img src="../foto/tijd.jpg" alt="" loading="lazy"><b>Tijd</b><span>Waarom een klok op zolder voorloopt, en wat tijd dan eigenlijk is.</span></a></li>
+    <li><a href="../oerknal/"><img src="../foto/oerknal.jpg" alt="" loading="lazy"><b>De oerknal</b><span>Dezelfde vergelijkingen, andersom gelezen: een heelal dat uitdijt in plaats van instort.</span></a></li>
+    <li><a href="../kernfusie/"><img src="../foto/fusie.jpg" alt="" loading="lazy"><b>Kernfusie</b><span>Wat een ster overeind houdt tot haar brandstof op is.</span></a></li>
+    <li><a href="../quantumcomputer/"><img src="../foto/quantum.jpg" alt="" loading="lazy"><b>Quantummechanica</b><span>De andere helft van Hawkings som. Hier kun je er zelf mee rekenen.</span></a></li>
+    <li><a href="../oneindigheid/"><img src="../foto/oneindigheid.jpg" alt="" loading="lazy"><b>Oneindigheid</b><span>Wat het betekent als een formule ‘oneindig’ antwoordt.</span></a></li>
+    <li><a href="../buitenaards-leven/"><img src="../foto/buitenaards-leven.jpg" alt="" loading="lazy"><b>Leven buiten de aarde</b><span>Hoe je een planeet vindt die je niet ziet. Dezelfde truc als bij S2.</span></a></li>
   </ul>
 </section>
 
@@ -403,29 +462,31 @@
   <h2>Verder lezen</h2>
   <p>In het Nederlands: Heino Falcke, <i>Licht in de duisternis</i>, over het maken van de eerste foto. Kip Thorne, <i>Black Holes and Time Warps</i>, vertelt de geschiedenis van binnenuit. Wie wil leren rekenen, begint met James Hartle, <i>Gravity</i>, en gaat verder met Sean Carroll, <i>Spacetime and Geometry</i>.</p>
   <details class="diep"><summary>De oorspronkelijke artikelen</summary><div class="diep-in"><ol class="literatuur">
-    <li>K. Schwarzschild, <a href="https://arxiv.org/abs/physics/9905030">On the gravitational field of a mass point according to Einstein's theory</a> (1916, Engelse vertaling). De eerste exacte oplossing, in een paar bladzijden.</li>
-    <li>J.R. Oppenheimer en H. Snyder, <a href="https://doi.org/10.1103/PhysRev.56.455">On continued gravitational contraction</a> (1939). De instorting, gezien van binnen en van buiten.</li>
-    <li>R. Penrose, <a href="https://doi.org/10.1103/PhysRevLett.14.57">Gravitational collapse and space-time singularities</a> (1965). Drie bladzijden die het vak veranderden.</li>
-    <li>S.W. Hawking, <a href="https://doi.org/10.1007/BF02345020">Particle creation by black holes</a> (1975). De volledige afleiding van de straling, met de waarschuwing over het deeltjesbeeld.</li>
-    <li>A.J.S. Hamilton en J.P. Lisle, <a href="https://arxiv.org/abs/gr-qc/0411060">The river model of black holes</a> (2008). De stromende ruimte uit het proefje met de lamp, ook voor draaiende gaten.</li>
-    <li>O. James, E. von Tunzelmann, P. Franklin en K.S. Thorne, <a href="https://arxiv.org/abs/1502.03808">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a> (2015). Hoe je zo'n beeld berekent.</li>
-    <li>LIGO en Virgo, <a href="https://arxiv.org/abs/1602.03837">Observation of gravitational waves from a binary black hole merger</a> (2016). De eerste meting, goed leesbaar.</li>
-    <li>LIGO, Virgo en KAGRA, <a href="https://arxiv.org/abs/2509.08054">GW250114: Testing Hawking's area law and the Kerr nature of black holes</a> (2025).</li>
-    <li>Event Horizon Telescope, <a href="https://arxiv.org/abs/1906.11243">First M87 results VI: the shadow and mass of the central black hole</a> (2019). Hoe je van een ring naar een massa komt.</li>
-    <li>GRAVITY, <a href="https://arxiv.org/abs/2004.07187">Detection of the Schwarzschild precession in the orbit of S2</a> (2020), met een <a href="https://arxiv.org/abs/2112.07478">vervolg over de massa</a> (2022).</li>
-    <li>D.N. Page, <a href="https://thesis.caltech.edu/7179/1/Page_dn_1976.pdf">Particle emission rates from a black hole</a> (1976). Waarom de eenvoudige levensduur niet klopt voor lichte gaten.</li>
-    <li>A. Almheiri e.a., <a href="https://arxiv.org/abs/2006.06872">The entropy of Hawking radiation</a> (2020). Overzicht van de stand van de informatieparadox.</li>
+    <li>K. Schwarzschild, <a href="https://arxiv.org/abs/physics/9905030" target="_blank" rel="noopener">On the gravitational field of a mass point according to Einstein's theory</a> (1916, Engelse vertaling). De eerste exacte oplossing, in een paar bladzijden.</li>
+    <li>J.R. Oppenheimer en H. Snyder, <a href="https://doi.org/10.1103/PhysRev.56.455" target="_blank" rel="noopener">On continued gravitational contraction</a> (1939). De instorting, gezien van binnen en van buiten.</li>
+    <li>R. Penrose, <a href="https://doi.org/10.1103/PhysRevLett.14.57" target="_blank" rel="noopener">Gravitational collapse and space-time singularities</a> (1965). Drie bladzijden die het vak veranderden.</li>
+    <li>S.W. Hawking, <a href="https://doi.org/10.1007/BF02345020" target="_blank" rel="noopener">Particle creation by black holes</a> (1975). De volledige afleiding van de straling, met de waarschuwing over het deeltjesbeeld.</li>
+    <li>A.J.S. Hamilton en J.P. Lisle, <a href="https://arxiv.org/abs/gr-qc/0411060" target="_blank" rel="noopener">The river model of black holes</a> (2008). De stromende ruimte uit het proefje met de lamp, ook voor draaiende gaten.</li>
+    <li>O. James, E. von Tunzelmann, P. Franklin en K.S. Thorne, <a href="https://arxiv.org/abs/1502.03808" target="_blank" rel="noopener">Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar</a> (2015). Hoe je zo'n beeld berekent.</li>
+    <li>LIGO en Virgo, <a href="https://arxiv.org/abs/1602.03837" target="_blank" rel="noopener">Observation of gravitational waves from a binary black hole merger</a> (2016). De eerste meting, goed leesbaar.</li>
+    <li>LIGO, Virgo en KAGRA, <a href="https://arxiv.org/abs/2509.08054" target="_blank" rel="noopener">GW250114: Testing Hawking's area law and the Kerr nature of black holes</a> (2025).</li>
+    <li>Event Horizon Telescope, <a href="https://arxiv.org/abs/1906.11243" target="_blank" rel="noopener">First M87 results VI: the shadow and mass of the central black hole</a> (2019). Hoe je van een ring naar een massa komt.</li>
+    <li>GRAVITY, <a href="https://arxiv.org/abs/2004.07187" target="_blank" rel="noopener">Detection of the Schwarzschild precession in the orbit of S2</a> (2020), met een <a href="https://arxiv.org/abs/2112.07478" target="_blank" rel="noopener">vervolg over de massa</a> (2022).</li>
+    <li>D.N. Page, <a href="https://thesis.caltech.edu/7179/1/Page_dn_1976.pdf" target="_blank" rel="noopener">Particle emission rates from a black hole</a> (1976). Waarom de eenvoudige levensduur niet klopt voor lichte gaten.</li>
+    <li>A. Almheiri e.a., <a href="https://arxiv.org/abs/2006.06872" target="_blank" rel="noopener">The entropy of Hawking radiation</a> (2020). Overzicht van de stand van de informatieparadox.</li>
   </ol></div></details>
 </section>
 </div>
 </main>
 
 <footer class="kolom">
-  <p>Geschreven in december 2026. Massa en baan bij Sagittarius A*: <a href="https://arxiv.org/abs/2112.07478">GRAVITY, 2022</a>. M87*: <a href="https://arxiv.org/abs/1906.11243">Event Horizon Telescope</a>, het omkeren van de magneetvelden <a href="https://bhi.fas.harvard.edu/news-articles/new-eht-images-reveal-unexpected-polarization-flips-at-m87/">Black Hole Initiative</a>, de metingen van 2026 <a href="https://iram-institute.org/newsroom/general/from-years-to-months-a-new-era-for-black-hole-imaging/">IRAM</a>. Gaia BH1: <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_a_new_family_of_black_holes">ESA</a>. Het aantal gemeten zwaartekrachtgolven: <a href="https://www.ligo.caltech.edu/LA/news/ligo20261216">LIGO, 16 december 2026</a>. GW231123: <a href="https://arxiv.org/abs/2507.08219">arXiv</a>. De uitgedoofde ster: <a href="https://ui.adsabs.harvard.edu/abs/2026Sci...391..689D/abstract">Science</a> en de <a href="https://arxiv.org/html/2601.05317v1">twijfel daarover</a>. De zwaarste neutronenster: <a href="https://arxiv.org/abs/2207.05124">arXiv</a>. Klokken over een millimeter: <a href="https://www.eurekalert.org/news-releases/943127">NIST en JILA</a>. Kleine rode stippen: <a href="https://www.mpa-garching.mpg.de/1154783/news20260917">Max-Planck-Institut für Astrophysik</a> en <a href="https://aasnova.org/2026/03/25/starring-in-the-early-universe-black-hole-stars-and-little-red-dots/">AAS Nova</a>. LISA: <a href="https://www.lisamission.org/mission/">LISA Mission</a>.</p>
+  <p>Geschreven in december 2026. Massa en baan bij Sagittarius A*: <a href="https://arxiv.org/abs/2112.07478" target="_blank" rel="noopener">GRAVITY, 2022</a>. M87*: <a href="https://arxiv.org/abs/1906.11243" target="_blank" rel="noopener">Event Horizon Telescope</a>, het omkeren van de magneetvelden <a href="https://bhi.fas.harvard.edu/news-articles/new-eht-images-reveal-unexpected-polarization-flips-at-m87/" target="_blank" rel="noopener">Black Hole Initiative</a>, de metingen van 2026 <a href="https://iram-institute.org/newsroom/general/from-years-to-months-a-new-era-for-black-hole-imaging/" target="_blank" rel="noopener">IRAM</a>. Gaia BH1: <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_discovers_a_new_family_of_black_holes" target="_blank" rel="noopener">ESA</a>. Het aantal gemeten zwaartekrachtgolven: <a href="https://www.ligo.caltech.edu/LA/news/ligo20261216" target="_blank" rel="noopener">LIGO, 16 december 2026</a>. GW231123: <a href="https://arxiv.org/abs/2507.08219" target="_blank" rel="noopener">arXiv</a>. De uitgedoofde ster: <a href="https://ui.adsabs.harvard.edu/abs/2026Sci...391..689D/abstract" target="_blank" rel="noopener">Science</a> en de <a href="https://arxiv.org/html/2601.05317v1" target="_blank" rel="noopener">twijfel daarover</a>. De zwaarste neutronenster: <a href="https://arxiv.org/abs/2207.05124" target="_blank" rel="noopener">arXiv</a>. Klokken over een millimeter: <a href="https://www.eurekalert.org/news-releases/943127" target="_blank" rel="noopener">NIST en JILA</a>. Kleine rode stippen: <a href="https://www.mpa-garching.mpg.de/1154783/news20260917" target="_blank" rel="noopener">Max-Planck-Institut für Astrophysik</a> en <a href="https://aasnova.org/2026/03/25/starring-in-the-early-universe-black-hole-stars-and-little-red-dots/" target="_blank" rel="noopener">AAS Nova</a>. LISA: <a href="https://www.lisamission.org/mission/" target="_blank" rel="noopener">LISA Mission</a>.</p>
+  <p>De geschiedenis: <a href="https://arxiv.org/pdf/1912.07674" target="_blank" rel="noopener">Michell</a>, <a href="https://en.wikipedia.org/wiki/Karl_Schwarzschild" target="_blank" rel="noopener">Schwarzschild</a>, <a href="https://en.wikipedia.org/wiki/Chandrasekhar%E2%80%93Eddington_dispute" target="_blank" rel="noopener">Chandrasekhar en Eddington</a>, <a href="https://arxiv.org/pdf/1703.04234" target="_blank" rel="noopener">Oppenheimer en Snyder</a>, <a href="https://en.wikipedia.org/wiki/Cygnus_X-1" target="_blank" rel="noopener">Cygnus X-1</a> en <a href="https://www.nationalacademies.org/read/10375/chapter/10" target="_blank" rel="noopener">de weddenschap</a>. De landsgrens op de kaart: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Voyager 1: <a href="https://earthsky.org/space/voyager-1-1-light-day-from-earth-november-17-18-2026/" target="_blank" rel="noopener">EarthSky</a>.</p>
   <p>De proefjes rekenen met de formules uit de verdieping. Ze gaan over gaten die niet draaien, behalve het blok over de oplossing van Kerr en de uitdempende trilling na een botsing.</p>
 </footer>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="gat.js?v=1"></script>
+<script src="schaal.js?v=1"></script>
 <script src="kijk.js?v=1"></script>
 <script src="banen.js?v=1"></script>
 <script src="pers.js?v=1"></script>

@@ -32,6 +32,12 @@ De tekenstijl zelf staat in de map van het thema, niet hier.
 AI en Economie staan in een eigen repo: zet daar een kopie van `plaat.css`, `helder.css` en `helder.js` neer en verander die niet.
 Wijzigingen gebeuren hier.
 
+## Links
+
+Een link naar een andere site opent in een nieuw venster: `<a href="https://…" target="_blank" rel="noopener">`. `helder.css` (vanaf `?v=17`)
+zet er een pijltje achter en vertelt het aan schermlezers. Links binnen de pagina en naar andere onderwerpen blijven in hetzelfde venster.
+Zet links op de plek waar de lezer meer wil weten, liefst naar de bron zelf of naar een Nederlandse uitleg. Eén keer per begrip is genoeg.
+
 ## De thema's
 
 Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspunt voor de tekeningen; werk het uit in de eigen map.
