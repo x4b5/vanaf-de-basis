@@ -7,7 +7,7 @@
   /* de kleur zegt waar de muziek vandaan komt */
   const TECH = { v: ['Wat eraan voorafging', KLEUR.grijs], b: ['Bristol en omgeving', KLEUR.kick], e: ['Elders in Engeland', KLEUR.bas], w: ['De rest van de wereld', KLEUR.stem] };
   const wanneer = s => s.label || String(s.jaar), alles = T.flatMap((t, v) => t.stappen.map((s, i) => ({ ...s, v, i }))).filter(s => s.b).map(s => ({ ...s, op: s.bj || s.jaar })).sort((a, b) => a.op - b.op), BEELD = Object.fromEntries(Object.entries(FOTO).map(([k, f]) => [k, f]));
-  const fotoHtml = (k, f) => { const [l, u] = LIC[f.lic]; return `<img src="${f.pad || `foto/${k}.jpg`}" width="${f.b}" height="${f.h}" alt="${f.alt}" loading="lazy"><figcaption>${f.bij} Foto: <a href="${f.bron}">${f.maker}</a>, ${u ? `<a href="${u}">${l}</a>` : l}, ${f.snede ? 'bijgesneden en ' : ''}verkleind.</figcaption>`; };
+  const fotoHtml = (k, f) => { const [l, u] = LIC[f.lic]; return `<img src="${f.pad || `foto/${k}.jpg`}" width="${f.b}" height="${f.h}" alt="${f.alt}" loading="lazy"><figcaption>${f.bij} Foto: <a href="${f.bron}" target="_blank" rel="noopener">${f.maker}</a>, ${u ? `<a href="${u}" target="_blank" rel="noopener">${l}</a>` : l}, ${f.snede ? 'bijgesneden en ' : ''}verkleind.</figcaption>`; };
   document.querySelectorAll('[data-foto]').forEach(e => { const f = FOTO[e.dataset.foto]; if (f) e.innerHTML = fotoHtml(e.dataset.foto, f); else e.remove(); });
 
   /* een tijdvak */
