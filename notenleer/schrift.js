@@ -74,8 +74,12 @@
     x = 1; for (const m of wit) { if (m + 1 <= tot && zwart(m + 1)) s += toets(m + 1, x + w * 0.69, w * 0.62, h * 0.6, INKT); x += w; }
     el.innerHTML = s; if (kies) el.onclick = e => { const g = e.target.closest('[data-m]'); if (g) kies(+g.dataset.m); }; return plek;
   }
+  // akkoorden als hele noten boven elkaar, met tekst eronder
+  function stapel(el, groepen, { kruisen = 0, onder = [], sleutel = 'g', sp = 13 } = {}) { // hele noten boven elkaar
+    const alle = groepen.flat(), b = svg(el, 10), on = SLEUTEL[sleutel].onder, top = Math.max(on + 8, ...alle.map(n => n.s)), laag = Math.min(on, ...alle.map(n => n.s)), y = (1.3 + (top - on - 8) / 2) * sp, h = y + 4 * sp + ((on - laag) / 2 + 1) * sp + 30; svg(el, h); const [k, x0] = begin(0, y, sp, { sleutel, kruisen }), w = (b - x0) / groepen.length; let s = lijnen(0, b, y, sp) + k;
+    groepen.forEach((g, i) => { const x = x0 + w * (groepen.length > 1 ? i + 0.5 : 0.35); s += `<g class="noot" data-i="${i}">`; let vorig = -9, opzij = false, al = 0; [...g].sort((a, c) => a.s - c.s).forEach(n => { const kl = N.KLEUR[N.letter(n.s)], yy = hoog(n.s, sleutel, y, sp); opzij = n.s - vorig === 1 && !opzij; vorig = n.s; const nx = x + (opzij ? 1.6 * sp : 0); s += hulp(nx, n.s, sleutel, y, sp) + teken('heel', nx - 0.84 * sp, yy, sp, kl); if (n.alt) s += teken(n.alt > 0 ? 'kruis' : 'mol', x - (2.2 + (al++ % 2) * 1.1) * sp, yy, sp, kl); }); if (onder[i]) s += zeg(onder[i], x, h - 8, 16, 'class="vet"'); s += '</g>'; }); el.innerHTML = s; }
   const getal = (n, d = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
   function keuze(el, namen, kies, begin) { el.innerHTML = Object.entries(namen).map(([k, n]) => `<button type="button" data-k="${k}">${n}</button>`).join(''); const zet = (k, stil) => { [...el.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k === String(k))); if (!stil) kies(k); }; el.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) zet(b.dataset.k); }); if (begin !== undefined) zet(begin, true); return zet; }
   const opnieuw = fn => { addEventListener('resize', fn); fn(); };
-  window.Schrift = { $, INKT, SLEUTEL, svg, teken, streep, zeg, lijnen, hoog, hulp, begin, schrijf, licht, klavier, getal, keuze, opnieuw, f };
+  window.Schrift = { $, INKT, SLEUTEL, svg, teken, streep, zeg, lijnen, hoog, hulp, begin, schrijf, stapel, licht, klavier, getal, keuze, opnieuw, f };
 })();
