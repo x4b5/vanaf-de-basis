@@ -46,6 +46,6 @@
   const rol = loop(teken, aan);
   $('wissel').addEventListener('pointerdown', e => { e.preventDefault(); zelf = false; $('platen-zelf').setAttribute('aria-pressed', 'false'); wissel(false); }); $('wissel').addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); zelf = false; wissel(false); } });
   document.querySelectorAll('[data-stand]').forEach(k => k.addEventListener('click', () => { stand = k.dataset.stand; document.querySelectorAll('[data-stand]').forEach(q => q.setAttribute('aria-pressed', q === k)); if (deck && aan()) klaar(deck[1 - zij]); teken(); }));
-  $('platen-zelf').addEventListener('click', () => { zelf = !zelf; $('platen-zelf').setAttribute('aria-pressed', zelf); if (zelf) { if (aan()) plan(); else { $('platen-hoor').click(); } } else clearTimeout(klok); });
+  $('platen-zelf').addEventListener('click', () => { zelf = !zelf; $('platen-zelf').setAttribute('aria-pressed', zelf); if (zelf) { if (aan()) { if (deck) plan(); } else { $('platen-hoor').click(); } } else clearTimeout(klok); });
   $('wissel').disabled = true; addEventListener('resize', teken); teken();
 })();
