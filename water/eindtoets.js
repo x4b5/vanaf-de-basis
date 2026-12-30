@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'water', vragen: [
+  { vraag: 'Rond het jaar 1000 lag het westen van Nederland nog boven de zee. Waarom ligt het er nu onder?', naar: 'veen',
+    goed: ['Mensen maakten het veen droog, en daardoor zakte het', 'Droog veen klinkt in en verteert aan de lucht. Dan wordt het land weer nat, moet de sloot dieper en zakt het verder.'],
+    fout: [['De zee steeg met een paar meter', 'De zee steeg ook wat, maar de hoofdoorzaak ligt bij het land zelf. Dat zakte gemiddeld bijna twee meter.'], ['Stormvloeden spoelden de bovenste laag van het land weg', 'Er ging land verloren bij stormen, maar de grote daling kwam door sloten graven en veen afsteken.']] },
+  { vraag: 'Boeren willen het water in de sloot laag houden, zodat hun land droog is. Wat is daar op lange termijn het nadeel van?', naar: 'veen',
+    goed: ['Het land zakt sneller, en er komt CO₂ vrij', 'Een lage sloot kost over honderd jaar ongeveer een meter land. Een hoge sloot spaart de bodem, maar is te nat voor zware machines.'],
+    fout: [['De sloten groeien dan dicht en moeten vaker schoon', 'Dat is klein werk naast wat er met de bodem gebeurt.'], ['Er is na een paar jaar geen water meer om weg te pompen', 'Het land komt juist steeds lager te liggen, dus er moet altijd gepompt worden.']] },
+  { vraag: 'In een polder valt de pomp uit in een nat seizoen. Waarom staat het land niet meteen blank?', naar: 'polder',
+    goed: ['De sloten vangen het water eerst op', 'Ze lopen langzaam vol. Pas daarna komt het land onder te staan. Na een wolkbreuk kan dat al binnen een dag zijn.'],
+    fout: [['Het water loopt vanzelf terug naar het kanaal', 'Dat kanaal ligt hoger dan het land. Daarom is de pomp juist nodig.'], ['Een dijk houdt ook de regen tegen', 'Regen valt aan de binnenkant van de dijk. Die moet er dus uit gepompt worden.']] },
+  { vraag: 'Bij de watersnood van 1953 stond het water extreem hoog. Welke twee dingen vielen samen?', naar: 'storm',
+    goed: ['Hoog getij en een lange, zware storm', 'De wind stuwde het water op naar de kust terwijl het springtij was. Los van elkaar was het veel minder erg geweest.'],
+    fout: [['Een storm op zee en hoogwater in de grote rivieren', 'De rivieren speelden hier geen grote rol. Het water kwam van zee.'], ['Een zeebeving en een storm', 'Er was geen zeebeving. Wind en getij waren genoeg.']] },
+  { vraag: 'Je wilt een dijk sterker maken, maar hebt weinig grond. Waarom is alleen hoger maken niet altijd de beste keuze?', naar: 'dijk',
+    goed: ['Een dijk breekt vaak doordat water de achterkant wegspoelt', 'Een flauwe helling en stevig gras helpen dan veel. Een beetje water eroverheen is niet erg als de achterkant het houdt.'],
+    fout: [['Een hogere dijk maakt de golven op zee groter', 'De golven worden er niet groter van. De vraag is wat ze met de dijk doen.'], ['Hoogte maakt voor een dijk geen verschil', 'Hoogte helpt wel degelijk. Het is alleen niet het enige wat telt.']] },
+  { vraag: 'Een dijk mag volgens de wet eens in de 300 jaar bezwijken. Je woont er tachtig jaar achter. Hoe groot is de kans dat je dat meemaakt?', naar: 'genoeg',
+    goed: ['Ongeveer een op de vier', 'Elk jaar is er opnieuw een kleine kans, en tachtig van die kansen tellen op.'],
+    fout: [['Bijna nul, want het duurt nog eeuwen', 'Eens in de 300 jaar is een gemiddelde en geen afspraak. Het kan ook volgend jaar gebeuren.'], ['Precies 1 op 300', 'Dat is de kans in één jaar. Jij woont er tachtig jaar.']] },
+  { vraag: 'De zeearm Oosterschelde zou helemaal dicht gaan. Het werd een kering met schuiven die meestal openstaan. Waarom?', naar: 'oosterschelde',
+    goed: ['Zo blijven eb en vloed bestaan, en is het bij storm toch veilig', 'Vissers en natuurbeschermers hadden actie gevoerd. Ook deze oplossing kost iets: er verdwijnen langzaam zandplaten.'],
+    fout: [['Een dichte dam was technisch niet te bouwen', 'Dat kon wel, en de bouw was al begonnen. Bij andere zeearmen is het ook gebeurd.'], ['Een kering met schuiven was veel goedkoper dan een dam', 'De reden was de natuur en de visserij. Goedkoop was het zeker niet.']] },
+  { vraag: 'Bij Nijmegen werd de dijk langs de Waal 350 meter naar achteren gelegd. Wat levert dat op?', naar: 'rivier',
+    goed: ['De rivier krijgt meer ruimte, dus het water komt minder hoog', 'Vroeger maakte men de dijk steeds hoger. Na het hoge water van 1995 ging men de rivier juist ruimte geven.'],
+    fout: [['Het water stroomt sneller en slijt de bodem dieper uit', 'Het doel is een lagere waterstand. Daar zorgt de extra breedte voor.'], ['Er is meer grond om huizen op te bouwen', 'Er moesten juist ongeveer vijftig huizen weg.']] }
+] };
