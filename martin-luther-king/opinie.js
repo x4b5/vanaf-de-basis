@@ -4,11 +4,11 @@
   'use strict';
   const { GEEL, ROOD, BLEEK, INKT, WIT, tekst, rond, vak, zet, $ } = T;
   const P = {
-    1963: [41, 37, 'Het jaar van Birmingham en de toespraak in Washington. Van elke honderd Amerikanen oordelen er 41 gunstig en 37 ongunstig.'],
+    1963: [41, 37, 'Dit jaar houdt King zijn toespraak ‘I have a dream’. Van elke honderd Amerikanen oordelen er 41 gunstig over hem en 37 ongunstig. De bleke stippen hebben geen mening.'],
     1964: [43, 39, 'Hij krijgt de Nobelprijs voor de Vrede, en de wet tegen rassenscheiding wordt aangenomen. Zijn eigen land blijft verdeeld.'],
-    1965: [45, 45, 'Het jaar van Selma en het stemrecht. Precies evenveel mensen zijn voor als tegen.'],
-    1966: [32, 63, 'Hij trekt naar het noorden en begint over huur, werk en Vietnam. Nu is bijna twee derde tegen hem. Twee jaar later is hij dood.'],
-    2011: [94, 0, 'In Washington wordt een standbeeld van ruim negen meter onthuld. 94 van de 100 Amerikanen oordelen gunstig. De man is niet meer veranderd. Wat is er dan wel veranderd?']
+    1965: [45, 45, 'King voert in Selma actie voor het stemrecht, en er komt een kieswet. Precies evenveel mensen oordelen gunstig als ongunstig.'],
+    1966: [32, 63, 'Hij voert nu ook actie in het noorden, tegen slechte huizen en armoede. Zijn eisen raken voortaan het hele land, en niet alleen het Zuiden. Bijna twee derde oordeelt ongunstig. Twee jaar later wordt hij vermoord.'],
+    2011: [94, 0, 'In Washington wordt een standbeeld van ruim negen meter onthuld. 94 van de 100 Amerikanen oordelen gunstig. Wat King zei, is niet meer veranderd. Wel wat het land ervan onthield: vooral de droom, en veel minder zijn strijd tegen armoede en oorlog. Daarover gaat deze pagina ook.']
   };
   let jaar = null; const s = $('gok');
   const teken = zet('opinieplaat', b => {
@@ -16,7 +16,7 @@
     let u = ''; const g = jaar ? P[jaar][0] : 0, t = jaar ? P[jaar][1] : +s.value;
     // tegen staat vooraan, voor achteraan
     for (let i = 0; i < 100; i++) { const kl = i < t ? ROOD : i >= 100 - g ? GEEL : jaar ? BLEEK : WIT; u += rond(m + (i % k + 0.5) * stap, top + (Math.floor(i / k) + 0.5) * sy, r, kl, INKT, 1.6); }
-    u += tekst(m, 31, jaar ? `${jaar}: ${t ? t + ' tegen' : ''}${t ? ', ' : ''}${g} voor` : `Jouw gok voor 1966: ${t} van de 100 tegen`, { vet: 1, maat: smal ? 16 : 18 });
+    u += tekst(m, 31, jaar ? `${jaar}: ${t ? t + ' ongunstig' : ''}${t ? ', ' : ''}${g} gunstig` : `Jouw gok voor 1966: ${t} van de 100 ongunstig`, { vet: 1, maat: smal ? 16 : 18 });
     return { h, s: u };
   });
   const jaren = $('opinie-jaren');
