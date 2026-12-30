@@ -144,6 +144,9 @@ en schuiven die erbij horen. De stijl staat in `helder.css`.
 - Verklap de uitkomst niet als de lezer die zelf kan ontdekken.
 - Doet de alinea erboven dit al, geef die dan de class in plaats van het nog eens te zeggen.
 - Een `figcaption` onder de tekening is voor bron, maker en kleine lettertjes.
+- Zet hem vlak boven de tekening, in dezelfde kolom. Staat er tekst tussen, dan raakt de uitleg op een telefoon los van het beeld.
+- Zegt de tekst links en rechts, en komen die vakken op een telefoon onder elkaar, gebruik dan `class="kijkwijzer stapelt"`:
+  er komt vanzelf een zin bij. Bij stappen: schrijf "op volgorde" in plaats van "van links naar rechts".
 - Maakt JavaScript de tekening, zet de uitleg dan mee in het sjabloon. Foto's en versiering hebben geen kijkwijzer nodig.
 
 ## Genummerde labels

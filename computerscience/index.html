@@ -47,10 +47,9 @@
 <p class="uitkomst" id="b-som" aria-live="polite"></p>
 <div class="rij"><button class="knop" id="b-herstel">Zet mijn bericht terug</button></div>
 </div>
-<p class="kijkwijzer">De roze lijn is de spanning op de draad: hoog is een 1, laag is een 0. Op elk zwart puntje meet de ontvanger. Voeg ruis toe en kijk wanneer een puntje aan de verkeerde kant van de stippellijn komt.</p>
 <div class="naast gelijk"><div><p>Elke positie is twee keer zoveel waard als die rechts ervan: 1, 2, 4, 8, tot en met 128. De som is het getal. Dat 97 voor de letter a staat, is een internationale afspraak en geen natuurwet.</p>
 <p>Eén verkeerde bit levert een ander teken op. Verander je hier iets, dan reist die fout mee.</p><h3>Waarom twee niveaus en geen tien?</h3><p>Spanning schommelt altijd een beetje. Bij twee niveaus ligt de grens ver van beide waarden. Bij tien niveaus liggen de grenzen dicht op elkaar, en dan is een kleine storing al genoeg voor een fout.</p></div>
-<div class="proef"><svg id="sig-teken" viewBox="0 0 480 230" role="img" aria-label="Spanning per bit van de gekozen letter, met ruis en de grens tussen 0 en 1"></svg>
+<div class="proef"><p class="kijkwijzer">De roze lijn is de spanning op de draad: hoog is een 1, laag is een 0. Op elk zwart puntje meet de ontvanger. Voeg ruis toe en kijk wanneer een puntje aan de verkeerde kant van de stippellijn komt.</p><svg id="sig-teken" viewBox="0 0 480 230" role="img" aria-label="Spanning per bit van de gekozen letter, met ruis en de grens tussen 0 en 1"></svg>
 <div><label class="schuif" for="sig">Ruis op de lijn <output id="o-sig" for="sig"></output></label><input type="range" id="sig" min="0" max="100" step="5" value="25"></div>
 <p class="uitkomst" id="sig-tekst" aria-live="polite"></p></div></div>
 <figure class="foto strook"><img src="foto/ponskaart.jpg" width="1280" height="573" loading="lazy" alt="Een langwerpige kartonnen kaart met rijen cijfers en rechthoekige gaatjes."><figcaption>Een ponskaart met 80 kolommen. Elke positie is wel of niet geponst: ook dat is een bit. Foto: <a href="https://commons.wikimedia.org/wiki/File:Punch_card_80_columns_%282%29.jpg">Harke</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
@@ -170,7 +169,7 @@
 <article class="halte wit" id="programma" data-naam="Een programma schrijven"><div class="kolom">
 <h2>Van bedoeling naar opdrachten</h2>
 <p class="groot">Iemand moet de opdrachten voor de processor bedenken. Dat gebeurt in een <b>programmeertaal</b>: precies genoeg voor een machine, leesbaar genoeg voor een mens. Dit programma bestuurt een pen die steeds een lijn trekt en dan draait.</p>
-<p class="kijkwijzer">Links tekent een pen wat rechts in het programma staat. Verander de getallen en kijk of de pen weer bij het begin uitkomt.</p>
+<p class="kijkwijzer stapelt">Links tekent een pen wat rechts in het programma staat. Verander de getallen en kijk of de pen weer bij het begin uitkomt.</p>
 <div class="proef schrift">
 <canvas id="tekening" role="img" aria-label="De tekening die het programma maakt"></canvas>
 <div class="stuk">
@@ -227,7 +226,7 @@ keuze     → "als" test ":" blok "anders:" blok</pre>
 <h2>Zoeken werkt alleen op een geordende lijst</h2>
 <div class="naast vijf-drie"><div><p class="groot">Liggen de namen door elkaar, dan zegt de middelste niets over de rest. Er moet dus eerst gesorteerd worden. Twee methoden die allebei altijd kloppen, kunnen enorm verschillen in de hoeveelheid werk.</p></div>
 <figure class="foto"><img src="foto/telefoonboek.jpg" width="800" height="513" loading="lazy" alt="Een opengeslagen telefoonboek met kolommen vol namen en nummers."><figcaption>Een telefoonboek is gesorteerd op naam. Zoeken op nummer kan er alleen door alles na te lopen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Telefonbog_ubt-1.JPG">Tomasz Sienicki</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>.</figcaption></figure></div>
-<p class="kijkwijzer">Twee keer dezelfde rij staven, die van klein naar groot moet. Links en rechts gebruiken een andere manier. Start ze samen en kijk naar het aantal vergelijkingen.</p>
+<p class="kijkwijzer">Twee keer dezelfde rij staven, die van klein naar groot moet. Ze gebruiken elk een andere manier. Start ze samen en kijk naar het aantal vergelijkingen.</p>
 <div class="proef">
 <div class="twee">
 <div><h3>Buren ruilen</h3><p>Loop de rij langs en verwissel buren die verkeerd staan. Herhaal tot er niets meer verandert.</p><canvas class="staven" id="r-a" role="img" aria-label="Staven die gesorteerd worden door buren te ruilen"></canvas><p id="r-ta"></p></div>
