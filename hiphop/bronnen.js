@@ -88,7 +88,7 @@
     "newwave": "New Wave Drank en Drugs",
     "india": "Divine Naezy Mere Gully Mein"
   };
-  const LEES = {"herc": "DJ_Kool_Herc", "flash": "Grandmaster_Flash", "bambaataa": "Afrika_Bambaataa", "vrede": "Hoe_Avenue_peace_meeting", "taki": "TAKI_183", "break": "Amen_break", "delight": "Rapper%27s_Delight", "blow": "The_Breaks_(song)", "rock": "Planet_Rock_(song)", "sucker": "Sucker_M.C.%27s"};
+  const LEES = {"herc": "DJ_Kool_Herc", "flash": "Grandmaster_Flash", "bambaataa": "Afrika_Bambaataa", "vrede": "Hoe_Avenue_peace_meeting", "taki": "TAKI_183", "break": "Amen_break", "delight": "Rapper%27s_Delight", "blow": "The_Breaks_(song)", "rock": "Planet_Rock_(song)"};
   const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   window.hoorBij = s => [ZOEK[s.id] && link('https://www.youtube.com/results?search_query=' + encodeURIComponent(ZOEK[s.id]), 'Zoek de echte opname op YouTube'), LEES[s.id] && link('https://en.wikipedia.org/wiki/' + LEES[s.id], 'Lees verder op Wikipedia')].filter(Boolean).join(' &nbsp; ');
 })();
