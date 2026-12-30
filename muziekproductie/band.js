@@ -82,6 +82,14 @@
   const bron = (c, k, lus) => { const b = c.createBufferSource(); b.buffer = naarBuffer(c, ...(Array.isArray(k) ? k : [k])); b.loop = !!lus; return b; };
   // knop die een fragment uit een rij getallen laat horen; maakRij wordt bij elke klik opnieuw gevraagd
   const fragment = (knop, maakRij, lus) => knop.addEventListener('click', () => { let n = 0; los(knop, (c, g) => { const x = maakRij(), b = bron(c, x, lus); n = (Array.isArray(x) ? x[0] : x).length; b.connect(g); if (!lus) b.onended = () => { if (bezig && bezig.knop === knop) stop(); }; return [b]; }); });
+  // een lus die je tijdens het spelen kunt veranderen: roep na een verandering ververs() aan, dan loopt hij op dezelfde plek door
+  function lus(knop, maakRij) {
+    let g = null, b = null, begin = 0; const zet = () => { const n = bron(ctx, maakRij(), true), v = ctx.createGain(), nu = ctx.currentTime + 0.04, d = n.buffer.duration; v.gain.setValueAtTime(0, nu); v.gain.linearRampToValueAtTime(1, nu + 0.02); n.connect(v).connect(g); n.start(nu, (((nu - begin) % d) + d) % d); if (b) { b.v.gain.setTargetAtTime(0, nu, 0.008); b.n.stop(nu + 0.1); } b = { n, v, d }; };
+    const speelt = () => !!b && !!bezig && bezig.knop === knop;
+    luister.push(() => { if (b && !speelt()) { b.n.stop(ctx.currentTime + 0.2); b = null; } });
+    knop.addEventListener('click', () => los(knop, (c, uit) => { g = uit; begin = c.currentTime + 0.04; zet(); return []; }));
+    return { speelt, ververs: () => { if (speelt()) zet(); }, plek: () => speelt() ? Math.max(0, ctx.currentTime - begin) % b.d / b.d : -1 };
+  }
   const plek = () => ctx && bezig && groep && bezig.soort === 'lied' && !bezig.laadt ? (((ctx.currentTime - t0) % DUUR) + DUUR) % DUUR / DUUR : -1;
 
   /* alles met data-stand is een knop die het nummer in die stand laat horen; data-wie=jij gebruikt altijd de eigen versie */
@@ -97,6 +105,6 @@
     apparaat(a) { apparaat = a; if (ctx) luidspreker(); meld('apparaat'); }, gelijk(v) { gelijk = v; if (bezig && bezig.soort === 'lied') speel(bezig.st, bezig.wie, bezig.knop); },
     eigen(x) { eigen = x; eigenNr++; meld('eigen'); if (bezig && bezig.soort === 'lied') speel(bezig.st, bezig.wie, bezig.knop); },
   };
-  window.Band = { NAMEN, VOORBEELD, RUW, HOOG, APPARAAT, DUUR, jij, geraakt, kaleMix, persKnop, zaal, start, stop, speel, los, bron, fragment, plek, raak, bijwerken, reken, master, gemeten, spoor, gepers, naarBuffer, knoop, luister, stuur,
+  window.Band = { NAMEN, VOORBEELD, RUW, HOOG, APPARAAT, DUUR, jij, geraakt, kaleMix, persKnop, zaal, start, stop, speel, los, bron, fragment, lus, plek, raak, bijwerken, reken, master, gemeten, spoor, gepers, naarBuffer, knoop, luister, stuur,
     get stand() { return stand; }, get bezig() { return bezig; }, get ctx() { return ctx; }, get uitgang() { return uitgang; }, get meter() { return meter; }, get groep() { return groep; }, get eigen() { return eigen; }, get t0() { return t0; }, get apparaat() { return apparaat; }, wat };
 })();

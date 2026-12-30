@@ -21,7 +21,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Kernfusie: je klimt langs een thermometer naar 150 miljoen graden en weer terug, staat in deze repo in `kernfusie/`
 - Multiple sclerose: je volgt Noor en zoekt telkens waar de plek zit, staat in deze repo in `multiple-sclerose/`
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
-- Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, en speelt met clips zoals in Ableton Live, staat in deze repo in `muziekproductie/`
+- Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, speelt met clips zoals in Ableton Live, en leest hoe Live werkt en hoe je het met Claude bedient, staat in deze repo in `muziekproductie/`
 - AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
@@ -138,7 +138,8 @@ omlaag. De stand van zaken is van december 2026: verschuift er iets, pas dan de 
 
 In `muziekproductie/` zit geen enkel geluidsbestand. `klank.js` berekent de vijf sporen, de bewerkingen (filters, compressor, limiter, tijd rekken) en de meters, zonder browser, dus ook in Node na te rekenen.
 `band.js` is de speler: ruw, geëdit, gemixt en gemasterd, met de voorbeeldinstellingen in `VOORBEELD`. `opnemen.js`, `editen.js`, `mixen.js`, `masteren.js` en `ableton.js` horen elk bij hun deel van de pagina,
-`balk.js` bij de speler onderaan en `diep.js` bij de verdieping. De drie takes en hun fouten staan in `TAKES` in `klank.js`. Snel verouderen de versies en prijzen van Ableton Live (Live 13 was in december 2026 in bèta),
+`venster.js` tekent het venster van Live en rekent het spoor met apparaten uit, `claude.js` doet de wegen van Claude naar Live, de nagespeelde opdrachten, de tips en de sneltoetsen,
+`balk.js` hoort bij de speler onderaan en `diep.js` bij de verdieping. De drie takes en hun fouten staan in `TAKES` in `klank.js`. Snel verouderen de versies en prijzen van Ableton Live (Live 13 was in december 2026 in bèta), de bruggen tussen Claude en Live en wat Claude via de browser kan,
 de streefwaarden van de streamingdiensten, de gratis programma's en de cijfers over AI-muziek. De foto's in `muziekproductie/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `ai-en-milieu/` is alles een vierkant op schaal: het oppervlak is de uitstoot. Alle cijfers en rekenregels staan in `cijfers.js`, ook na te rekenen in Node, en de meeste staan ook in de tekst van `index.html`. `teken.js` is het
