@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="jazz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jazz vanaf de basis</title>
+<meta name="description" content="Eén blues van twaalf maten in twintig stijlen, van 1860 tot nu. Je hoort wat swing is, improviseert zelf met een band die op je reageert, speelt om de beurt vier maten met de computer en volgt de hele geschiedenis van de jazz.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="jazz.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Jazz</h1>
+    <p class="lede">Een jazzband spreekt weinig af: een liedje, een rijtje akkoorden, een tempo. De rest ontstaat terwijl ze spelen. Hieronder staat steeds hetzelfde liedje van twaalf maten. Schuif door de tijd en hoor wat elke generatie ermee deed.</p>
+    <div class="proef vast kopproef">
+      <div class="stijlkop"><span id="stijl-jaar"></span><div><h2 id="stijl-naam"></h2><p id="stijl-waar"></p></div></div>
+      <div id="podium" role="group" aria-label="De band. Klik op een instrument om het stil te zetten."></div>
+      <div class="stijlschuif"><button type="button" id="vorige" aria-label="Vorige stijl">←</button><input type="range" id="stijl" min="0" max="19" step="1" aria-label="Kies een stijl, van vroeg naar laat"><button type="button" id="volgende" aria-label="Volgende stijl">→</button></div>
+      <div class="rij"><button type="button" class="hoor" id="hoor-stijl">Speel</button><span class="bij">Klik op een instrument en het zwijgt.</span></div>
+      <p id="stijl-hoor" aria-live="polite"></p>
+      <canvas id="p-rol" role="img" aria-label="Wat de band speelt: twaalf maten op drie regels, met voor elke rol een eigen kleur."></canvas>
+      <div class="sporen"><span style="--k:#f0532d">melodie</span><span style="--k:#b2479b">tegenstem</span><span style="--k:#f2a900">akkoorden</span><span style="--k:#2f62d9">bas</span><span style="--k:#1c9a78">ritme</span></div>
+    </div>
+    <p class="bij">Alle klanken worden in je browser berekend. Het zijn schetsen van een stijl, geen opnames. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat.</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De theorie staat ingeklapt. Meteen spelen? Ga naar <a href="#improviseren">improviseer mee</a>. Of begin bij <a href="#geschiedenis">de hele geschiedenis</a>.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="swing">
+  <h2>Swing zit tussen de tellen</h2>
+  <p>Tik met je voet een gelijke maat. Tussen twee tikken past nog een noot, de ‘en’ van een-en-twee-en. In een mars ligt die precies in het midden. In jazz komt hij later. De eerste helft van de tel wordt lang, de tweede kort.</p>
+  <p>Hoe laat, dat bepaal je hier zelf. Het liedje, de noten en het tempo blijven gelijk.</p>
+  <figure class="proef vast">
+    <canvas id="p-swing" role="img" aria-label="Vier tellen, elk verdeeld in een lang en een kort deel."></canvas>
+    <div class="twee"><div><label for="sw">Lang tegen kort <output id="o-sw" for="sw"></output></label><input type="range" id="sw" min="50" max="80" value="50"></div><div><label for="tempo">Tempo <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="60" max="300" step="2" value="132"></div></div>
+    <div class="rij"><button type="button" class="hoor" id="hoor-swing">Speel</button><button type="button" id="als-drummer">Zet hem waar drummers hem leggen</button></div>
+    <p id="swing-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Zet het tempo hoog en kijk naar de driehoekjes. Hoe sneller het gaat, hoe rechter drummers spelen. Een korte noot heeft tijd nodig om een noot te blijven. Er is dus niet één juiste swing.</p>
+  <h3>Meet je eigen swing</h3>
+  <p>De bas en het bekken geven de tel. Jij tikt de noot ertussenin, zoals het jou goed voelt.</p>
+  <figure class="proef vast">
+    <canvas id="p-tik" role="img" aria-label="Een lijn van tel tot tel, met een stip voor elke tik van jou."></canvas>
+    <div class="rij"><button type="button" class="hoor" id="hoor-tik">Start de maat</button><button type="button" id="tik-hier" disabled>Tik hier de ‘en’</button></div>
+    <p id="tik-tekst" class="uitkomst" aria-live="polite">Start de maat en tik mee. Na zes tikken zie je jouw verhouding.</p>
+  </figure>
+  <details class="diep"><summary>Waar die driehoekjes vandaan komen: de korte noot van een tiende seconde</summary><div class="diep-in"><p>Anders Friberg en Andreas Sundström maten in 2002 het bekkenspel van vier drummers, onder wie Tony Williams en Jack DeJohnette. Bij lage tempo’s liep de verhouding op tot bijna 3,5 tegen 1. Bij hoge tempo’s zakte ze naar 1 tegen 1. Bij gewone en hoge tempo’s duurde de korte noot steeds ongeveer honderd milliseconden. Daar volgt een vuistregel uit:</p><div class="formule"><math display="block"><mrow><mi>r</mi><mo>≈</mo><mfrac><mrow><mi>T</mi><mo>−</mo><mn>100</mn></mrow><mn>100</mn></mfrac><mo>,</mo><mspace width="0.8em"/><mi>T</mi><mo>=</mo><mfrac><mn>60000</mn><mtext>tempo</mtext></mfrac></mrow></math></div><p>Hier is <i>r</i> de verhouding en <i>T</i> de duur van een tel in milliseconden. Bij 300 tellen per minuut duurt een tel 200 milliseconden en blijft er precies 1 tegen 1 over. De regel is een vereenvoudiging van deze pagina. Onder de 130 tellen per minuut loopt hij te hoog op, en daarom is hij afgekapt op 3,5. Losse drummers wijken er flink van af.</p></div><canvas id="p-verhouding" role="img" aria-label="Grafiek van de swingverhouding tegen het tempo."></canvas><p id="verh-tekst" class="uitkomst" aria-live="polite"></p></details>
+  <details class="diep"><summary>De solist komt expres te laat, maar alleen op de tel</summary><div class="diep-in"><p>Een band die volmaakt gelijk speelt, klinkt stijf. Lang dachten onderzoekers dat willekeurige kleine foutjes het geheim waren. Corentin Nelias en Theo Geisel van het Max Planck-instituut in Göttingen onderzochten dat in 2022 met 456 solo’s. Solisten bleken op de tel gemiddeld zo’n 30 milliseconden na de ritmesectie te komen. Op de tussentel, de ‘en’, zijn ze weer gelijk.</p><p>Toen ze die vertraging in een opname aanbrachten, noemden jazzmusici het ruim zeven keer zo vaak swingend (odds ratio 7,5, met een onzekerheid van 3,2 tot 17,5). Bijna niemand kon zeggen wat er veranderd was. Hieronder kun je de vertraging overdrijven. Rond 30 valt hij nauwelijks op, bij 80 hoor je een solist die er niet bij is.</p></div><label for="laat">Vertraging van de solist op de tel <output id="o-laat" for="laat">30 ms</output></label><input type="range" id="laat" min="0" max="90" step="5" value="30"><button type="button" class="hoor" id="hoor-laat">Speel met vertraging</button></details>
+</section>
+
+<section id="blues">
+  <h2>Twaalf maten waarin niemand verdwaalt</h2>
+  <p>Hoe kun je samen improviseren zonder dat het uit elkaar valt? Door een route af te spreken die iedereen uit het hoofd kent. De bekendste is de <b>twaalfmaatsblues</b>: drie regels van vier maten. Je zegt iets, je zegt het nog eens boven een ander akkoord, en je antwoordt. Na maat twaalf begin je opnieuw. Eén zo’n rondje heet een <b>chorus</b>.</p>
+  <p>De route bleef een eeuw lang dezelfde. De bestrating niet. Kies een tijd en luister wat er tussen de vaste punten komt te liggen, of klik op een maat om alleen dat akkoord te horen.</p>
+  <figure class="proef vast">
+    <div class="rij" id="schema-keus" role="group" aria-label="Kies een versie van het schema"></div>
+    <div id="schema" role="group" aria-label="De twaalf maten met hun akkoorden"></div>
+    <canvas id="p-toetsen" role="img" aria-label="Pianotoetsen met de tonen van het akkoord gekleurd, de grondtoon in blauw."></canvas>
+    <button type="button" class="hoor" id="hoor-schema">Speel het rondje</button>
+    <p id="schema-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Wat zo’n akkoordnaam betekent en waarom G7 naar C wil, lees je bij <a href="../notenleer/harmonie/">notenleer, deel 2</a>. Voor hier is genoeg dat een akkoord een groepje tonen is, en dat F thuis is.</p>
+  <h3>De toon die niet op de piano staat</h3>
+  <p>Zangers in de blues raken een toon die tussen twee toetsen in ligt, ergens tussen de sombere kleine terts en de opgeruimde grote. Dat is een <b>blue note</b>. Een blazer buigt ernaartoe met lippen en adem. Een pianist kan dat niet en slaat daarom vaak allebei de toetsen kort na elkaar aan.</p>
+  <figure class="proef vast">
+    <canvas id="p-blauw" role="img" aria-label="Het gebied tussen de toetsen A mol en A, met een stip op de gekozen hoogte."></canvas>
+    <label for="blauw">Hoogte van de toon <output id="o-blauw" for="blauw"></output></label><input type="range" id="blauw" min="-20" max="120" step="2" value="0">
+    <div class="rij"><button type="button" class="hoor" id="hoor-blauw">Zing hem</button><button type="button" id="glij">Glijd van laag naar hoog</button></div>
+    <p id="blauw-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Is de blue note Afrikaans, zuiver of gewoon beweeglijk?</summary><div class="diep-in"><p>Een halve toon is 100 <b>cent</b>. De kleine terts op de piano is 300 cent, de grote 400. In de boventonen van een natuurlijke klank zitten tertsen van 316 cent (verhouding 6 : 5) en 386 cent (5 : 4), en een zevende toon die 31 cent lager ligt dan de toets. Sommige onderzoekers horen daarin de herkomst: West-Afrikaanse zangers en strijkers zouden zulke zuivere tonen mee hebben gebracht.</p><p>Gerhard Kubik, die in Afrika en in het zuiden van de Verenigde Staten veldwerk deed, wijst op streken in de savanne waar één lange grondtoon met beweeglijke tonen erboven gewoon is. Anderen vinden dat je helemaal geen vaste plek moet zoeken. In metingen aan oude opnames glijdt de terts voortdurend, en staat hij vooral laag als de melodie daalt. Een blue note is dan geen punt op een ladder, maar een beweging.</p></div></details>
+</section>
+
+<section id="improviseren">
+  <h2>Improviseer mee</h2>
+  <p>Improviseren is praten, geen toveren. Je kent woorden, je kent de grammatica, en de zin bedenk je ter plekke. Begin met vijf tonen die altijd passen. Tik op de vakken, of gebruik de letters op je toetsenbord.</p>
+  <p>De band luistert. Speel je veel, dan gaan piano en drums harder werken. Laat je ruimte, dan doen zij dat ook.</p>
+  <figure class="proef vast">
+    <div class="rij" id="hoe" role="group" aria-label="Alleen spelen of om de beurt"></div>
+    <div id="manier-vak" class="groep" hidden><span>Wat doet de computer met jouw zin?</span><div class="rij" id="manier" role="group" aria-label="Manier van antwoorden"></div></div>
+    <div class="speelbalk"><button type="button" class="hoor" id="hoor-speel">Start de band</button><span id="beurt" hidden></span><span class="akkoordnu">Akkoord nu:<b id="akk-nu"></b></span><span class="luistert">Hoe hard de band werkt <i id="druk"></i></span></div>
+    <div id="pads" role="group" aria-label="Speelvakken, van laag naar hoog"></div>
+    <p id="veld-tekst"></p>
+    <canvas id="p-speel" role="img" aria-label="Wat jij speelt in rood, en het antwoord van de computer in paars, op twaalf maten."></canvas>
+    <p id="speel-tekst" class="uitkomst" aria-live="polite">Probeer eerst een paar vakken zonder band.</p>
+    <div id="terugkijk" hidden><button type="button" class="hoor" id="hoor-terug">Luister je solo terug</button></div>
+    <div class="keuzes"><div class="groep"><span>Tonen</span><div class="rij" id="veld" role="group" aria-label="Kies je tonen"></div></div><div class="groep"><span>Instrument</span><div class="rij" id="wie" role="group" aria-label="Kies je instrument"></div></div><div class="groep"><span>Tempo</span><div class="rij" id="snel" role="group" aria-label="Kies het tempo"></div></div></div>
+  </figure>
+  <p>Drie dingen om te proberen, in deze volgorde:</p>
+  <ol><li>Speel één toon, en maak er alleen met ritme iets van.</li><li>Verzin een figuur van drie noten. Speel hem, wacht even, speel hem weer, en verander de laatste noot.</li><li>Zet ‘Akkoorden volgen’ aan. Eindig elke zin op een vol gekleurd vak.</li></ol>
+  <h3>Vier om vier</h3>
+  <p>Kies bovenaan ‘Om de beurt’. Jij speelt vier maten, de computer antwoordt met vier maten die uit jouw noten zijn gemaakt. Jazzmusici doen dit aan het eind van een nummer, vaak met de drummer, en noemen het <b>trading fours</b>. Omdat vier niet gelijk opgaat met jullie tweeën in twaalf maten, begin je elk rondje op een andere plek van het schema.</p>
+  <p>Je merkt snel wat een goed gesprek is. Speel je een eindeloze stroom, dan valt er weinig te beantwoorden. Een korte, duidelijke zin geeft de ander iets om mee te werken.</p>
+  <details class="diep"><summary>Wat er in je hoofd gebeurt, en wat we daar echt over weten</summary><div class="diep-in"><p>Bij 200 tellen per minuut komen er bijna zeven noten per seconde langs. Zo snel kan niemand elke noot apart kiezen. Philip Johnson-Laird stelde in 2002 dat musici daarom twee dingen scheiden. Het schema van akkoorden leer je vooraf en het kost geheugen. De melodie erboven maak je met simpele regels die alleen naar de vorige noot en het akkoord kijken. De solo’s in de volgende proef werken precies zo.</p><p>Anderen leggen de nadruk op bouwstenen. Thomas Owens vond in 1974 in ongeveer 250 solo’s van Charlie Parker een voorraad van rond de honderd figuren die steeds terugkeren, telkens anders aan elkaar gezet. Beide kan waar zijn.</p><p>In 2008 legden Charles Limb en Allen Braun zes jazzpianisten met een klein klavier in een hersenscanner. Tijdens het improviseren werd een zijdelings deel van de voorhoofdskwab minder actief, en een deel in het midden juist meer. Zij lazen dat als: minder controle, meer eigen verhaal. Zes mensen is weinig, en later onderzoek vond soms het omgekeerde, afhankelijk van ervaring en opdracht. ‘Je zet je hersenen uit’ is dus geen vaststaand feit.</p></div></details>
+</section>
+
+<section id="solo">
+  <h2>Vijf manieren om hetzelfde rondje te vullen</h2>
+  <p>Een solist kiest niet elke noot apart, maar een werkwijze. De computer maakt hieronder solo’s met een paar regels. Het is geen imitatie van beroemde spelers, wel van wat zij belangrijk vonden. Vraag om een nieuwe solo en je hoort: andere noten, zelfde houding.</p>
+  <figure class="proef vast">
+    <div class="rij" id="wijze" role="group" aria-label="Kies een werkwijze"></div>
+    <canvas id="p-solo" role="img" aria-label="De solo op twaalf maten. De kleur laat zien waar elke noot vandaan komt."></canvas>
+    <div class="sporen"><span style="--k:#f2a900">uit het liedje</span><span style="--k:#2f62d9">uit het akkoord</span><span style="--k:#1c9a78">uit de ladder</span><span style="--k:#f0532d">ernaast, een halve toon opzij</span></div>
+    <div class="rij"><button type="button" class="hoor" id="hoor-solo">Luister</button><button type="button" id="nieuw-solo">Nieuwe solo</button></div>
+    <p id="solo-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Ze staan in de volgorde waarin ze bedacht zijn, maar ze vervingen elkaar niet. Een speler van nu wisselt ze af binnen één solo.</p>
+  <details class="diep"><summary>De vier getallen achter zo’n solo</summary><div class="diep-in"><p>Het programma loopt noot voor noot vooruit. Op de tel kiest het met een vaste kans een akkoordtoon in de buurt. Ertussen neemt het de volgende toon van de ladder, of het gaat een halve toon naast zijn volgende doel staan, zodat dat doel als oplossing klinkt. Af en toe neemt het de vorm van de vorige zin over. Dit is een <b>stochastisch model</b>: alleen de kansen liggen vast, niet de noten.</p></div><div class="twee diep-schuif"><div><label for="so-volgt">Akkoordtoon op de tel <output id="o-volgt"></output></label><input type="range" id="so-volgt" min="0" max="100"></div><div><label for="so-schuif">Halve toon naar het doel <output id="o-schuif"></output></label><input type="range" id="so-schuif" min="0" max="100"></div><div><label for="so-herhaal">Vorige zin overnemen <output id="o-herhaal"></output></label><input type="range" id="so-herhaal" min="0" max="100"></div><div><label for="so-ruimte">Stilte <output id="o-ruimte"></output></label><input type="range" id="so-ruimte" min="0" max="100"></div></div><p id="solo-cijfers" class="uitkomst" aria-live="polite"></p><button type="button" class="hoor" id="hoor-solo2">Luister</button><div class="diep-in"><p>Zet alles op nul en je hoort een ladder die nergens heen gaat. Alleen akkoordtonen klinkt als een oefening. Wat het model mist, is een plan. Het weet niet dat maat twaalf nadert, het bouwt niets op en het hoort de drummer niet. Een luisteraar merkt dat meestal binnen twee rondjes.</p></div></details>
+  <details class="diep"><summary>De omweg van Coltrane: het octaaf in drie gelijke stukken</summary><div class="diep-in"><p>De gewone weg naar C is Dm7, G7, C. In ‘Countdown’ en ‘Giant Steps’ uit 1959 zette John Coltrane twee tussenstations in dezelfde vier maten: A♭ en E. Samen met C verdelen die de twaalf tonen in drie gelijke stukken, telkens een grote terts verder. Elk station krijgt zijn eigen dominant ervoor.</p></div><div class="tweeluik"><svg id="p-driehoek" viewBox="0 0 300 300" role="img" aria-label="Twaalf tonen in een kring, met de driehoek C, A mol en E."></svg><div><div class="rij" id="pad" role="group" aria-label="Kies de weg"></div><div id="pad-rij" class="padrij"></div><button type="button" class="hoor" id="hoor-pad">Luister</button></div></div><div class="diep-in"><p>Die drie toonsoorten hebben weinig tonen gemeen. Een solist kan dus niet blijven hangen op één ladder en moet elke twee tellen omschakelen. Bij het tempo van ‘Giant Steps’ is dat bijna vijf keer per twee seconden. Coltrane nam vaak vier vaste noten per akkoord, zoals 1-2-3-5, en schakelde die aan elkaar. Meer over tertsverwantschap staat bij <a href="../notenleer/harmonie/">notenleer, deel 2</a>.</p></div></details>
+</section>
+
+<section id="geschiedenis">
+  <h2>De hele geschiedenis</h2>
+  <p>Jazz is geen ladder waarop elke stijl de vorige aflost. Hij lijkt meer op een delta. Stromen splitsen, lopen naast elkaar en komen verderop weer samen. Klik op een stroom om hem te horen en te zien waar hij vandaan komt.</p>
+  <figure class="proef vast stamboom">
+    <svg id="p-stam" role="group" aria-label="Stamboom van twintig stijlen op een tijdlijn."></svg>
+    <p id="stam-tekst" class="uitkomst" aria-live="polite">De jaren zijn bij benadering. Waar een balk ophoudt, stopte de stijl niet, maar was hij niet langer nieuws.</p>
+  </figure>
+  <p>Hieronder loop je er in twaalf tijdvakken doorheen, met ruim tachtig momenten. De opnames zelf zijn beschermd en staan daarom niet op deze pagina. Bij bijna elk moment staat er wel een die je op een muziekdienst kunt opzoeken.</p>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+  <div id="tijdvakken"></div>
+</section>
+
+<section id="grens">
+  <h2>Wat is jazz dan?</h2>
+  <p>Na honderd jaar bestaat er geen definitie waar iedereen het over eens is. Probeer er zelf een te maken. Vink aan wat jij noodzakelijk vindt, en kijk wat er afvalt.</p>
+  <div class="proef vast">
+    <div><label class="vink"><input type="checkbox" id="eis-swing" checked>Het moet swingen</label><label class="vink"><input type="checkbox" id="eis-improv" checked>Er moet geïmproviseerd worden</label><label class="vink"><input type="checkbox" id="eis-blues">De blues moet erin zitten</label></div>
+    <ul class="grens" id="grens-lijst"></ul>
+    <p id="grens-tekst" class="uitkomst" aria-live="polite"></p>
+    <p class="bij">Wat wel en niet swingt, is hier een oordeel van deze pagina. Je kunt er bij bijna elke regel over twisten.</p>
+  </div>
+  <p>Elke eis gooit iets weg wat musici zelf jazz noemen. Daarom kijken veel onderzoekers liever naar een familie: stukken die telkens een paar trekken delen, zonder dat er één trek is die ze allemaal hebben.</p>
+  <p>Ook de naam is omstreden. Duke Ellington had het liever niet over jazz. Trompettist Nicholas Payton schreef in 2011 dat het woord van buitenaf is opgeplakt en stelde <i>Black American Music</i> voor. De vraag erachter is dezelfde als in 1843: wie maakt deze muziek, wie geeft haar een naam, en wie verdient eraan?</p>
+  <details class="diep"><summary>Waarom de geschiedenis hierboven ook maar één verhaal is</summary><div class="diep-in"><p>De rij New Orleans, swing, bebop, cool, free, fusion staat in bijna elk boek. Scott DeVeaux liet in 1991 zien dat die rij zelf een geschiedenis heeft. Critici stelden haar samen om te bewijzen dat jazz een volwaardige kunst was, met een organische groei van stijl naar stijl. Wat niet paste, viel weg: dansorkesten, zangeressen, instrumentalistes, regionale scènes, rhythm-and-blues, en bijna alles buiten de Verenigde Staten.</p><p>Daar komt een technisch vertekend beeld bij. Wat we horen, is wat iemand wilde opnemen. Van Bolden bestaat niets, van de eerste jaren van de bebop bijna niets. Tot 1948 duurde een stuk op plaat ruim drie minuten, terwijl het op een dansavond een kwartier kon duren. Ook deze pagina kiest. Twintig stijlen met een jaartal ervoor zijn handig om te onthouden, en netter dan het geweest is.</p></div></details>
+</section>
+
+<section id="bronnen">
+  <h2>Verder lezen en luisteren</h2>
+  <p>Begin met luisteren: neem uit elk tijdvak één opname en draai die drie keer. Volg de eerste keer de melodie, dan de bas, dan de drummer.</p>
+  <ul class="literatuur">
+    <li>Paul Berliner, <i>Thinking in Jazz</i> (1994). Hoe musici leren improviseren, uit honderden gesprekken met hen.</li>
+    <li>Ingrid Monson, <i>Saying Something</i> (1996). Over de ritmesectie, en waarom een solo eigenlijk een gesprek is.</li>
+    <li>Scott DeVeaux, <i>The Birth of Bebop</i> (1997), en zijn artikel <i>Constructing the Jazz Tradition</i> (1991). Over geld, werk en beeldvorming achter een stijl.</li>
+    <li>Gunther Schuller, <i>Early Jazz</i> (1968) en <i>The Swing Era</i> (1989). Muzikale analyse, maat voor maat.</li>
+    <li>Gerhard Kubik, <i>Africa and the Blues</i> (1999). Wat er wel en niet te zeggen valt over de Afrikaanse wortels.</li>
+    <li>George Lewis, <i>A Power Stronger Than Itself</i> (2008). De geschiedenis van de AACM, door een lid.</li>
+    <li>Kevin Whitehead, <i>New Dutch Swing</i> (1998). Over Mengelberg, Bennink, Breuker en de Nederlandse aanpak.</li>
+    <li>Philip Johnson-Laird, <i>How Jazz Musicians Improvise</i>, Music Perception 19 (2002). Improviseren als rekenprobleem.</li>
+  </ul>
+  <details class="diep"><summary>Bronnen en verantwoording</summary><div class="diep-in">
+    <p>Geschreven in december 2026. Het liedje en alle begeleidingen zijn voor deze pagina gemaakt. Ze volgen regels en doen geen bestaande opname na.</p>
+    <p>Swing: <a href="https://acoustics.org/pressroom/httpdocs/137th/friberg.html">Friberg en Sundström</a> en <a href="https://www.nature.com/articles/s42005-022-00995-z">Nelias en anderen, Communications Physics 2022</a>, met de <a href="https://www.ds.mpg.de/swing">toelichting van het Max Planck-instituut</a> en <a href="https://www.sciencenews.org/article/jazz-music-swing-rhythm-timing">Science News</a>. Hersenonderzoek: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2244806/">Limb en Braun 2008</a>.</p>
+    <p>Geschiedenis: jaartallen en opnamedata zijn nagelopen op Wikipedia, onder meer bij <a href="https://en.wikipedia.org/wiki/Jazz">Jazz</a>, <a href="https://en.wikipedia.org/wiki/Jazz_(word)">het woord jazz</a>, <a href="https://en.wikipedia.org/wiki/Congo_Square">Congo Square</a>, <a href="https://en.wikipedia.org/wiki/Buddy_Bolden">Buddy Bolden</a>, <a href="https://en.wikipedia.org/wiki/Freddie_Keppard">Freddie Keppard</a>, <a href="https://en.wikipedia.org/wiki/King_Oliver">King Oliver</a>, <a href="https://en.wikipedia.org/wiki/Bebop">bebop</a>, <a href="https://en.wikipedia.org/wiki/Kind_of_Blue">Kind of Blue</a>, <a href="https://en.wikipedia.org/wiki/Jazz_ambassadors">de jazzambassadeurs</a>, <a href="https://en.wikipedia.org/wiki/New_York_City_Cabaret_Card">de cabaretkaart</a> en <a href="https://en.wikipedia.org/wiki/Dutch_jazz">jazz in Nederland</a>. Verder: <a href="https://www.bimhuis.nl/en/about-us/history/">het Bimhuis</a>, <a href="https://en.wikipedia.org/wiki/North_Sea_Jazz_Festival">North Sea Jazz</a>, de Grammy’s van 2026 bij <a href="https://downbeat.com/news/detail/winners-of-the-68th-annual-grammys-in-jazz-blues-beyond">DownBeat</a>, en 2026 bij <a href="https://stereogum.com/2533137/the-10-best-jazz-albums-of-2026/lists/year-in-review/2026-in-review">Stereogum</a> en <a href="https://en.wikipedia.org/wiki/2026_in_jazz">Wikipedia</a>.</p>
+    <p>Algemene kennis, niet per stuk opgezocht: een deel van de anekdotes, de genoemde luistervoorbeelden, het werk van Owens, Kubik en DeVeaux, en de indeling van de stamboom. De kaart is gemaakt met gegevens van <a href="https://www.naturalearthdata.com/">Natural Earth</a>, publiek domein.</p></div></details>
+</section>
+<footer><p><a href="../">← Alle onderwerpen</a></p><p>Verwant: <a href="../notenleer/">notenleer</a>, <a href="../notenleer/harmonie/">harmonie</a>, <a href="../synthesizers/">synthesizers</a> en <a href="../muziekproductie/">muziekproductie</a>.</p></footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="leer.js?v=1"></script>
+<script src="stijlen.js?v=1"></script>
+<script src="klank.js?v=1"></script>
+<script src="instrumenten.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="podium.js?v=1"></script>
+<script src="swing.js?v=1"></script>
+<script src="blues.js?v=1"></script>
+<script src="speel.js?v=1"></script>
+<script src="solo.js?v=1"></script>
+<script src="tijdperken.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="grens.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
