@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'gezond-leven', vragen: [
+  { vraag: 'Londense buschauffeurs kregen vaker een hartziekte dan de conducteurs, die de hele dag trappen liepen. Waarom bewees dat nog niet dat het door de trap kwam?', naar: 'bus', kop: 'Toen kwamen de broeken',
+    goed: ['De twee groepen verschilden al vóór hun eerste rit', 'Chauffeurs hadden bij hun aanstelling al grotere uniformen. Een deel van het verschil kwam dus misschien door wie welk werk koos.'],
+    fout: [['Er deden veel te weinig mannen mee om iets te kunnen zeggen', 'Het waren er 31.000. Een grote groep lost een scheve vergelijking niet op.'], ['Conducteurs hadden hun ziekte vaker verzwegen voor de arts', 'Daar is geen aanwijzing voor. Het ging om een verschil dat al eerder bestond.']] },
+  { vraag: 'James Lind gaf in 1747 zes paar zieke matrozen elk een ander middel. Waarom gaf hij ze verder hetzelfde eten en dezelfde ruimte?', naar: 'lind', kop: 'Een eerlijke vergelijking, in 1747',
+    goed: ['Dan kan een verschil alleen door het middel komen', 'Zo zag hij dat sinaasappels en citroenen hielpen tegen scheurbuik. Je verandert één ding en houdt de rest gelijk.'],
+    fout: [['Dan werden alle twaalf mannen even snel beter', 'Dan had hij juist niets geleerd. Het ging hem om het verschil tussen de paren.'], ['Dan was er op het schip minder werk voor de kok', 'Dat kan, maar de reden was de vergelijking. Anders weet je niet of het eten of het middel hielp.']] },
+  { vraag: 'Iemand stopt op zijn zestigste met roken. Heeft dat nog zin?', naar: 'roken', kop: 'Stoppen helpt sneller dan je denkt',
+    goed: ['Ja, het scheelt gemiddeld nog jaren', 'Ongeveer de helft van de winst is er al binnen drie jaar. Hoe eerder je stopt, hoe groter hij is.'],
+    fout: [['Nee, want de schade is dan al gebeurd', 'Een deel blijft, zoals een hogere kans op longkanker. Maar het risico zakt ook dan nog flink.'], ['Alleen als je nooit veel hebt gerookt', 'Ook zware rokers winnen. Juist zij hebben veel te winnen.']] },
+  { vraag: 'Wie heeft het meeste aan duizend extra stappen per dag?', naar: 'bewegen',
+    goed: ['Iemand die er nu 2.000 zet', 'De eerste stappen tellen het meest. Tussen 7.000 en 10.000 verandert er nog maar weinig.'],
+    fout: [['Iemand die er nu 9.000 zet en bijna de 10.000 haalt', 'Die 10.000 komt van een Japanse stappenteller uit 1965 en is geen gezondheidsgrens.'], ['Voor iedereen is het precies evenveel', 'De winst wordt steeds kleiner naarmate je al meer loopt.']] },
+  { vraag: 'Jarenlang leken matige drinkers langer te leven dan mensen die niets drinken. Wat klopte er niet?', naar: 'alcohol',
+    goed: ['Onder de niet-drinkers zaten mensen die om hun gezondheid waren gestopt', 'Die groep leek daardoor ongezond. Zonder die vertekening bleef er geen aantoonbaar voordeel over.'],
+    fout: [['De onderzoekers hadden de sterfgevallen verkeerd geteld', 'De metingen klopten. Het ging mis bij wie er in welke groep zat.'], ['De voordelen golden alleen voor rode wijn en niet voor bier of sterke drank', 'Het voordeel zelf was schijn, wat je ook drinkt.']] },
+  { vraag: 'Wie veel groente eet, krijgt minder vaak longkanker. Rokers kregen daarom pillen met een stof uit groente, bètacaroteen. Wat gebeurde er?', naar: 'pil',
+    goed: ['Ze kregen juist vaker longkanker', 'Groente eten hing samen met minder kanker, maar dat kwam niet door dit ene stofje. Daarom moet je zoiets met een loting testen.'],
+    fout: [['Ze kregen minder vaak longkanker', 'Dat verwachtte iedereen. Iets wat logisch klinkt, kan toch verkeerd uitpakken.'], ['Het maakte geen enkel verschil', 'Dat geldt voor veel vitaminepillen, maar deze was bij rokers schadelijk.']] },
+  { vraag: 'Mensen met weinig contacten sterven gemiddeld eerder. Mag je zeggen dat eenzaamheid ziek maakt?', naar: 'rust',
+    goed: ['Het kan, maar ziekte kan ook eenzaam maken', 'Of iets derde doet allebei. De cijfers zien er in alle drie de gevallen hetzelfde uit.'],
+    fout: [['Ja, want het verband is in grote groepen gevonden', 'Een grote groep laat zien dát er een verband is, en niet welke kant het op werkt.'], ['Nee, want eenzaamheid is alleen een gevoel', 'Een gevoel kan best invloed hebben op je lichaam. Het is alleen nog niet bewezen hoeveel.']] },
+  { vraag: 'Iemand die nooit rookte en veel sportte, wordt toch ernstig ziek. Wat kun je daaruit opmaken?', naar: 'geld',
+    goed: ['Niets over wat die persoon fout deed', 'Genen, geld, werk, omgeving en gewoon pech doen ook mee. Gezond leven verandert de kans en geeft geen garantie.'],
+    fout: [['Dat gezond leven blijkbaar geen zin heeft', 'Eén persoon zegt daar niets over. In grote groepen zie je het verschil duidelijk.'], ['Dat die persoon toch iets ongezonds deed', 'Dat wordt vaak gedacht, maar ziekte is geen bewijs van een fout.']] }
+] };

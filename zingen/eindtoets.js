@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'zingen', vragen: [
+  { vraag: 'Je strottenhoofd kan zingen, maar waar is het in de eerste plaats voor?', naar: 'klep',
+    goed: ['Zorgen dat er geen eten in je longen komt', 'Het is een klep boven op je luchtpijp, die bij elke slik dichtgaat. Zingen is een bijbaan.'],
+    fout: [['Praten, en daar is zingen uit ontstaan', 'De klep is veel ouder dan taal. Ook dieren die niet praten hebben hem.'], ['De lucht opwarmen voor die in je longen komt', 'Dat gebeurt vooral in je neus.']] },
+  { vraag: 'Stemplooien klappen honderden keren per seconde tegen elkaar. Wie doet dat werk?', naar: 'trilling',
+    goed: ['De lucht uit je longen', 'Je spieren zetten de plooien alleen klaar. De luchtstroom houdt ze aan de gang, met elke slag een klein zetje.'],
+    fout: [['Een spier die heel snel samentrekt', 'Geen spier haalt 200 keer per seconde, laat staan de 1.000 van een sopraan.'], ['Je hersenen, met een seintje per slag', 'Dat dacht een onderzoeker rond 1950 ook. Een losse keel op een luchtslang trilt ook zonder zenuwen.']] },
+  { vraag: 'Je zingt een hogere toon. Wat gebeurt er met je stemplooien?', naar: 'hoogte',
+    goed: ['Ze worden langer en strakker', 'Een spiertje kantelt het kraakbeen, zodat de plooien uitrekken. Net als een elastiek waar je aan trekt.'],
+    fout: [['Ze worden korter, zoals bij een kortere snaar', 'Een korte snaar klinkt hoger, dus het is een logische gok. Maar hier wint de spanning het van de lengte.'], ['Ze blijven gelijk, je blaast alleen harder', 'Harder blazen maakt je vooral luider. Voor de hoogte moet je rekken.']] },
+  { vraag: 'Je zingt een glijtoon van laag naar hoog en ergens slaat je stem over. Wat is dat?', naar: 'register',
+    goed: ['Je stemplooien schakelen naar een andere manier van trillen', 'Laag beweegt de hele plooi, hoog alleen de rand. Jodelaars maken er muziek van.'],
+    fout: [['Je lucht raakt op, en daardoor valt de toon even weg', 'Het gebeurt ook met volle longen. De plooi zelf gaat anders bewegen.'], ['De toon verhuist van je borst naar je hoofd', 'Zo heten ze wel, borststem en kopstem, naar waar je het voelt. De klank wordt steeds in je keel gemaakt.']] },
+  { vraag: 'Waarom versta je een sopraan bijna niet op haar hoogste noten?', naar: 'mond',
+    goed: ['De klinkers gaan daar op elkaar lijken', 'De tonen in haar stem liggen zo ver uit elkaar dat mond en keel er bijna niets aan kunnen kleuren.'],
+    fout: [['Ze spreekt de woorden slordig uit', 'Het ligt niet aan haar uitspraak. Ook perfect gezongen klinkers zijn daar nauwelijks te onderscheiden.'], ['Het orkest speelt dan altijd te hard', 'Ook zonder orkest versta je haar slecht op die hoogte.']] },
+  { vraag: 'Een operazanger komt zonder microfoon boven een heel orkest uit. Hoe?', naar: 'zaal',
+    goed: ['Met extra kracht in een gebied waar het orkest zwak is', 'Rond 3.000 trillingen per seconde klinkt het orkest veel zachter, en je oor is daar gevoelig.'],
+    fout: [['Door harder te zingen dan alle instrumenten samen', 'Van tachtig mensen win je het niet op volume.'], ['Doordat het orkest stopt zodra er gezongen wordt', 'Het orkest speelt gewoon door. De zanger vindt een plek waar het stil is.']] },
+  { vraag: 'Veel mensen zeggen dat ze niet kunnen zingen omdat ze het verschil tussen tonen niet horen. Klopt dat?', naar: 'zuiver',
+    goed: ['Meestal niet, want hun oren werken prima', 'Het gaat mis bij het omzetten van horen naar zingen. En van de mensen die denken dat ze vals zingen, doen veel het best goed.'],
+    fout: [['Ja, wie vals zingt is meestal toondoof', 'De meeste valse zangers hoorden verschillen net zo goed als de rest.'], ['Ja, en daarom helpt oefenen ook niet', 'Oefenen helpt juist: je leert de toon te raden voor hij klinkt, en daarna bij te sturen.']] },
+  { vraag: 'Je bent al bijna drie weken hees, zonder andere klachten. Wat is verstandig?', naar: 'heel',
+    goed: ['Naar de huisarts gaan', 'Heesheid gaat meestal binnen een paar dagen over. Duurt het langer dan twee weken, laat er dan naar kijken.'],
+    fout: [['Vaak je keel schrapen', 'Daarmee sla je de stemplooien juist hard op elkaar. Een slok water is beter.'], ['Een tijdlang alles fluisteren', 'Bij de meeste mensen in een onderzoek kneep de keel dan harder dicht. En na twee weken hoort er iemand naar te kijken.']] }
+] };

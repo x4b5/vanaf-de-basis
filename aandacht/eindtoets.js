@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'aandacht', vragen: [
+  { vraag: 'Je telt hoe vaak witte letters de rand van een scherm raken. Midden door het beeld schuift een zwart kruis, en je merkt het niet. Waarom?', naar: 'missen',
+    goed: ['Je zocht iets anders', 'Je opdracht zet een filter aan. Wat lijkt op wat je zoekt, zie je veel eerder.'],
+    fout: [['Het kruis was te kort in beeld', 'Het was vijf seconden te zien, dwars door het midden.'], ['Je ogen waren op een andere plek gericht', 'Dat kan, maar het verklaart het niet. In een proef keken artsen recht naar een gorilla die op een longscan was gezet, en merkten hem niet op.']] },
+  { vraag: 'Je zoekt een zwarte koffer tussen allerlei andere zwarte spullen. Hoe maak je hem snel vindbaar?', naar: 'zoeken',
+    goed: ['Doe er één felgekleurde band om', 'Verschilt iets in één duidelijk kenmerk, dan springt het eruit. Hoeveel er omheen ligt, maakt dan bijna niet uit.'],
+    fout: [['Plak er een klein label met je naam op', 'Dan moet je elke koffer apart bekijken. Dat kost per koffer tijd.'], ['Onthoud de precieze combinatie van vorm, maat en kleur', 'Juist een combinatie zoeken is traag: elke extra koffer telt dan mee.']] },
+  { vraag: 'Een bagagecontroleur ziet bijna nooit een wapen. Wat doet dat met de controle?', naar: 'zoeken', kop: 'Wat bijna nooit voorkomt, mis je vaker',
+    goed: ['Die mist wapens vaker', 'Wie steeds niets vindt, stopt eerder met zoeken. In de proef steeg het missen van 7 naar 30 procent.'],
+    fout: [['Een wapen valt dan juist meer op', 'Zo voelt het misschien. In de proef misten mensen het zeldzame voorwerp juist vaker.'], ['Het maakt niet uit, als de beelden maar scherp zijn', 'Het voorwerp was in beide gevallen even goed te zien.']] },
+  { vraag: 'Handsfree bellen in de auto: is het probleem daarmee opgelost?', naar: 'tegelijk', kop: 'Bellen in de auto',
+    goed: ['Nee, want je hoofd is ook bezet', 'Ook met vrije handen reageer je trager en mis je meer. Intoetsen is nog erger, want dan zijn je ogen ook weg.'],
+    fout: [['Ja, want je hebt je handen vrij', 'Je handen waren niet het enige probleem. Praten vraagt denkwerk, en dan schakel je heen en weer.'], ['Ja, als je er veel ervaring mee hebt', 'Dat laat het onderzoek op deze pagina niet zien. Het nadeel bleef ook bij handsfree bestaan.']] },
+  { vraag: '"Na elke melding heb je 23 minuten nodig om je weer te concentreren." Wat klopt daar niet aan?', naar: 'tegelijk', kop: 'Gestoord worden kost meer dan de storing',
+    goed: ['In die tijd deden mensen gewoon ander werk', 'Gemeten is hoe lang een klus bleef liggen. Hoe lang je hoofd nodig heeft, is niet gemeten.'],
+    fout: [['Het is in werkelijkheid veel langer dan 23 minuten', 'Er is geen meting die dat zegt. Het getal gaat over iets anders.'], ['Onderbrekingen blijken helemaal geen gevolgen te hebben', 'Mensen haalden de tijd in, maar voelden meer stress, haast en frustratie.']] },
+  { vraag: 'Mensen wisselen sneller van scherm dan twintig jaar geleden. Kunnen ze zich dus slechter concentreren?', naar: 'korter',
+    goed: ['Dat volgt er niet uit, want gedrag is geen vermogen', 'Op een test met letters scoorden volwassenen door de jaren heen zelfs iets beter.'],
+    fout: [['Ja, onze aandacht is gekrompen tot acht seconden', 'Dat getal heeft geen meting als bron. Een vaste aandachtsspanne bestaat niet.'], ['Nee, want mensen wisselen in werkelijkheid niet sneller', 'Dat doen ze wel. Er zijn ook veel meer vensters om naartoe te gaan.']] },
+  { vraag: 'Je krijgt 24 meldingen per dag en wilt langere rustige stukken. Wat werkte in de proef het best?', naar: 'schermen', kop: 'Hak je eigen dag in stukken',
+    goed: ['Ze drie keer per dag gebundeld krijgen', 'Het gaat minder om hoeveel meldingen dan om wanneer. Het is wel maar één onderzoek.'],
+    fout: [['Alle meldingen helemaal uitzetten', 'Die groep werd juist onrustiger.'], ['Ze elk uur in een bundel krijgen', 'Dat hielp nauwelijks. De stukken ertussen blijven dan te kort.']] },
+  { vraag: 'Een vriendin zegt: "Ik slaap zo slecht de laatste tijd." Welk antwoord laat de aandacht bij haar?', naar: 'geven', kop: 'Wie heeft het licht?',
+    goed: ['"Waar lig je dan wakker van?"', 'Een vraag die verdergaat op wat ze zei, kun je alleen stellen als je het gehoord hebt.'],
+    fout: [['"O, ik ook! Vannacht lag ik weer tot drie uur te woelen."', 'Het is vaak troostend bedoeld, maar het gesprek gaat nu over jou.'], ['"Hm-hm. Vervelend zeg."', 'Dat trekt de aandacht niet weg, maar het is makkelijk na te doen zonder te luisteren.']] }
+] };

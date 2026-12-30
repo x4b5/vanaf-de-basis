@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'fotografie', vragen: [
+  { vraag: 'Je houdt een wit vel papier voor het raam. Er valt licht van de hele straat op, maar je ziet geen straat. Wat ontbreekt er?', naar: 'gaatje',
+    goed: ['Iets dat het licht per richting scheidt', 'Laat het licht door een klein gaatje in een donkere doos, en elk plekje achterin krijgt licht uit één richting. Dan is er een beeld.'],
+    fout: [['Meer licht, want het papier is te donker', 'Er is genoeg licht. Het loopt alleen allemaal door elkaar.'], ['Papier dat gevoelig is voor licht', 'Dat heb je nodig om het beeld te bewaren. Eerst moet er een beeld zijn.']] },
+  { vraag: 'Je wilt een portret met een vage achtergrond. Wat kies je op de camera?', naar: 'snee',
+    goed: ['Een groot gat, zoals f/2', 'Hoe breder de bundel licht, hoe vager alles wat niet op de scherpe afstand staat. Een klein getal is een groot gat.'],
+    fout: [['Een klein gat, zoals f/16', 'Dan wordt juist bijna alles scherp. Het getal is een deling, dus een groot getal is een klein gat.'], ['Een heel korte sluitertijd', 'Die bevriest beweging. Aan de scherpte van de achtergrond verandert hij niets.']] },
+  { vraag: 'Op een foto van een drukke Parijse straat uit 1838 is bijna niemand te zien. Waar zijn de mensen?', naar: 'tijd',
+    goed: ['Ze liepen te snel voor de lange belichting', 'De opname duurde minuten. Alleen iemand die stilstond, waarschijnlijk bij een schoenpoetser, kwam op de plaat.'],
+    fout: [['De fotograaf had de straat laten afzetten', 'Dat was niet nodig. Wat beweegt, verdwijnt bij zo’n lange opname vanzelf.'], ['Ze zijn er later uit gewerkt', 'De plaat is niet bewerkt. De camera zag ze gewoon te kort.']] },
+  { vraag: 'Je avondfoto zit vol korrel. Wat is de belangrijkste oorzaak?', naar: 'korrel',
+    goed: ['Er viel te weinig licht op de sensor', 'Bij weinig licht bepaalt het toeval hoe licht elk puntje wordt. De ISO-knop versterkt dat alleen mee.'],
+    fout: [['De ISO-knop voegt korrel toe', 'Die maakt de foto helderder, en daarmee ook de korrel die er al was.'], ['De camera stond niet stil', 'Dan krijg je strepen of een vaag beeld. Korrel is iets anders.']] },
+  { vraag: 'Je zet het gat van de lens één stap wijder open. Hoe houd je de foto even licht?', naar: 'ruilen',
+    goed: ['Met een half zo lange sluitertijd', 'Eén stap is steeds een verdubbeling of een halvering van het licht. Zo kun je ruilen, en krijg je wel een andere foto.'],
+    fout: [['Met een twee keer zo lange sluitertijd', 'Dan komt er vier keer zo veel licht binnen als eerst.'], ['Met een twee keer zo hoge ISO', 'Dan wordt de foto nog lichter. Je zou de ISO juist moeten halveren.']] },
+  { vraag: 'Op een portret van heel dichtbij lijkt iemands neus erg groot. Wat helpt het best?', naar: 'plek-stuk',
+    goed: ['Een paar stappen achteruit gaan', 'De neus is dan niet meer verhoudingsgewijs veel dichterbij dan de oren. Verhoudingen hangen af van waar je staat.'],
+    fout: [['Op dezelfde plek een andere lens gebruiken', 'Een lens snijdt alleen een groter of kleiner stuk uit. De verhoudingen blijven gelijk.'], ['Een kleiner gat kiezen, zodat alles scherp is', 'Dan is die grote neus scherp, maar nog even groot.']] },
+  { vraag: 'Hoe maakt een telefoon met een klein sensortje toch een goede foto in het donker?', naar: 'telefoon',
+    goed: ['Hij legt een reeks korte foto’s op elkaar', 'Het onderwerp is op elke foto hetzelfde en de korrel niet. Neem je het gemiddelde, dan dooft de korrel uit.'],
+    fout: [['Hij verlicht het hele tafereel met een onzichtbare flits', 'Er komt geen licht bij. De winst zit in rekenen.'], ['Hij maakt één foto en zet de helderheid daarna omhoog', 'Dan wordt de korrel ook helderder. Je hebt meer opnamen nodig.']] },
+  { vraag: 'Een foto heeft een digitale handtekening van de camera. Wat bewijst die?', naar: 'echt',
+    goed: ['Uit welk toestel het bestand komt', 'Of het tafereel eerlijk was, zegt hij niet. Plek, kader en moment blijven keuzes van de fotograaf.'],
+    fout: [['Dat er niets in scène is gezet', 'Ook een toneelstukje kun je met een echte camera vastleggen.'], ['Dat foto’s zonder handtekening nep zijn', 'De meeste camera’s zetten er geen. Dat hij ontbreekt, zegt niets.']] }
+] };
