@@ -155,6 +155,18 @@ en schuiven die erbij horen. De stijl staat in `helder.css`.
   er komt vanzelf een zin bij. Bij stappen: schrijf "op volgorde" in plaats van "van links naar rechts".
 - Maakt JavaScript de tekening, zet de uitleg dan mee in het sjabloon. Foto's en versiering hebben geen kijkwijzer nodig.
 
+## Op een telefoon: minder terugvegen
+
+Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=1">` na `helder.css`, en
+`<script src="../stijl/telefoon.js?v=1"></script>` als laatste script. Verder hoef je niets te doen. Op een breed scherm gebeurt er niets.
+
+- **Inhoud.** Rechtsonder staat een vaste knop met alle kopjes (`h2`, en ook `h3` als een onderdeel langer is dan zes schermen).
+  Na een sprong staat er een halve minuut een knop *Terug* naast. Pagina's korter dan vijf schermen, of met minder dan drie kopjes, krijgen de knop niet.
+- **Kijkraam.** Sleep je aan een `input type=range` terwijl de tekening die verandert buiten beeld staat, dan komt er een kleine kopie in beeld.
+  Dat werkt voor `svg` en `canvas` in hetzelfde onderdeel (`figure`, `.proef`, `section` of `article`).
+- Heeft de pagina zelf een balk onderin, geef die dan de klasse `.balk`, dan gaat de knop erboven staan.
+- De voorpagina doet niet mee: die heeft bovenin al een balk met groepen.
+
 ## Genummerde labels
 
 - `Helder.bordje({ x, y, n, naam, tekst, naar: [x, y], maat, aan, links })` tekent een cijfer met een naam, zo nodig een getal en een
