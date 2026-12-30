@@ -15,8 +15,8 @@
   });
   function stap() {
     teken(); const vast = waar === houder;
-    if (vast) { $('keten-tekst').textContent = `${D.slice(0, waar).join(' ')} Hier stopt het. ${waar === 0 ? 'De directeur' : waar === 2 ? 'Els' : 'De ' + M[waar]} houdt de klap bij zich, en ${waar === 5 ? 'had ook geen keus' : 'niemand daaronder merkt er iets van. Er komt geen applaus en geen vergoeding. Er blijft een leegte over, en die doet pijn'}.`; $('laat').disabled = false; return; }
-    $('keten-tekst').textContent = D[waar]; if (waar < 5) { waar++; klok = setTimeout(stap, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1600 : 1300); } else { $('keten-tekst').textContent = 'De klap is helemaal beneden aangekomen, bij wie zich het minst kan verweren. Niemand in de rij vond zichzelf gemeen. Ieder had pijn en zette die opzij, op de eerste plek die meegaf.'; $('laat').disabled = false; }
+    if (vast) { $('keten-tekst').textContent = `${D.slice(0, waar).join(' ')} Hier stopt het. ${waar === 0 ? 'De directeur' : waar === 2 ? 'Els' : waar === 4 ? 'Het zusje' : 'De ' + M[waar]} houdt de klap bij zich, en ${waar === 5 ? 'had ook geen keus' : 'niemand daaronder merkt er iets van. Er komt geen applaus en geen vergoeding. Er blijft een leegte over, en die doet pijn'}.`; $('laat').disabled = false; return; }
+    $('keten-tekst').textContent = D[waar]; if (waar < 5) { waar++; klok = setTimeout(stap, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1600 : 1300); } else { $('keten-tekst').textContent = 'De klap is helemaal beneden aangekomen, bij wie zich het minst kan verweren. Niemand in de rij vond zichzelf gemeen. Ieder was gekwetst en gaf dat door aan iemand die niet terug kon slaan.'; $('laat').disabled = false; }
   }
   $('laat').addEventListener('click', () => { clearTimeout(klok); waar = 0; $('laat').disabled = true; stap(); });
   klik('ketenplaat', 'p', v => { clearTimeout(klok); houder = houder === +v ? -1 : +v; waar = 0; $('laat').disabled = false; $('keten-tekst').textContent = houder < 0 ? 'Iedereen geeft de klap weer door.' : `${M[houder][0].toUpperCase() + M[houder].slice(1)} probeert de klap te houden. Laat hem nu vallen.`; teken(); });

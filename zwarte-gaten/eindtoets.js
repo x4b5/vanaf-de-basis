@@ -9,7 +9,7 @@ window.EINDTOETS = { pagina: 'zwarte-gaten', vragen: [
     fout: [['Door er massa bij te doen tot ze zo zwaar is als de zon.', 'De zon is zelf ook geen zwart gat. Het gaat erom hoe klein je de massa samenperst.'],
       ['Door haar te laten afkoelen, zoals een ster die uitdooft.', 'Een zware ster stort in als haar brandstof op is. De aarde wordt niet door kernfusie overeind gehouden en is daar veel te licht voor.']] },
   { vraag: 'Je hangt een tijd stil vlak boven de horizon en reist daarna terug. Wat vind je thuis?', naar: 'tijd',
-    goed: ['Thuis is meer tijd voorbijgegaan dan bij jou.', 'Diep in de put loopt de tijd langzamer. Aan je eigen klok merkte je niets, het verschil zie je pas bij thuiskomst.'],
+    goed: ['Thuis is meer tijd voorbijgegaan dan bij jou.', 'Hoe dichter bij zo veel massa, hoe langzamer de tijd gaat. Aan je eigen klok merkte je niets, het verschil zie je pas bij thuiskomst.'],
     fout: [['Thuis is minder tijd voorbijgegaan dan bij jou.', 'Het is andersom. Een klok beneden loopt langzamer dan een klok hoog erboven.'],
       ['Alles loopt weer gelijk, dus er is geen verschil.', 'De klokken tikken thuis weer even snel, maar wat je achterop raakte haal je niet meer in.']] },
   { vraag: 'Waarom komt een lichtflits van binnen de horizon er nooit meer uit?', naar: 'horizon',

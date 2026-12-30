@@ -3,7 +3,7 @@
   'use strict';
   const { ORANJE, PAARS, DIEP, INKT, IJS, WIT, pool, kust, route, naam, bol, raam, pad, lijn, zet, rij, $ } = T;
   const E = [-54.8, -61.1], D = { hoorn: [[-67.3, -56], 'Kaap Hoorn', 'Dichtbij, en recht tegen de wind in. Een kleine zeilboot kan daar niet tegenop kruisen. Valt af.'],
-    falkland: [[-58, -51.7], 'Falklandeilanden', '540 zeemijl, ongeveer 1.000 kilometer. Er is een haven met een telegraaf. De wind komt alleen uit het noordwesten, en met deze lekke, zware boot kom je daar niet tegenin.'],
+    falkland: [[-58, -51.7], 'Falklandeilanden', '540 zeemijl, ongeveer 1.000 kilometer. Er is een haven met een telegraaf. Maar de wind komt er meestal uit het noordwesten, precies van die kant, en met deze lekke, zware boot kom je daar niet tegenin.'],
     georgie: [[-37.3, -54.2], 'Zuid-Georgië', 'Ruim 800 zeemijl, bijna 1.500 kilometer, over de ruigste zee ter wereld. De wind staat wel mee, en er wonen walvisvaarders. Shackleton kiest het verste doel.'],
     wachten: [E, 'Elephant Island', 'Niemand weet dat jullie hier zijn, en er komt nooit een schip langs. Het pakijs sluit het eiland straks in voor de winter. Wachten zonder dat iemand hulp haalt, is wachten op niets.'] };
   let k = '';

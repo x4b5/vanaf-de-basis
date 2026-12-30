@@ -4,7 +4,7 @@
   const { ORANJE, HOUT, GEEL, ROOD, INKT, WIT, GRIJS, tekst, lijn, pad, rond, vak, zet, $, nl } = T;
   const D = [['goud', 'Handvol gouden munten', 200], ['horloge', 'Gouden horloge', 130], ['bijbel', 'Bijbel van de koningin', 1100], ['dagboek', 'Dagboek en potlood', 350], ['foto', 'Foto’s van thuis', 60], ['trui', 'Extra trui', 700], ['borstel', 'Tandenborstel', 20], ['roman', 'Boek', 450], ['tabak', 'Tabak en pijp', 180], ['banjo', 'Banjo', 5440]];
   const keus = new Set(), GRENS = 907;
-  $('pak-dingen').innerHTML = D.map(d => `<button type="button" data-d="${d[0]}" aria-pressed="false">${d[1]}<small>${d[0] === 'banjo' || d[0] === 'bijbel' ? '' : 'ongeveer '}${nl(d[2])} gram</small></button>`).join('');
+  $('pak-dingen').innerHTML = D.map(d => `<button type="button" data-d="${d[0]}" aria-pressed="false">${d[1]}<small>${d[0] === 'banjo' ? '' : 'ongeveer '}${nl(d[2])} gram</small></button>`).join('');
   const som = () => D.reduce((a, d) => a + (keus.has(d[0]) ? d[2] : 0), 0);
   const teken = zet('pakplaat', b => {
     const h = 128, w = som(), te = w > GRENS, max = 1500, x0 = 14, br = b - 28, x = g => x0 + Math.min(g, max) / max * br;
@@ -17,14 +17,14 @@
   $('pak-dingen').addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; const d = k.dataset.d; keus.has(d) ? keus.delete(d) : keus.add(d); k.setAttribute('aria-pressed', keus.has(d)); teken(); });
   $('pak-klaar').addEventListener('click', () => {
     const uit = [], h = d => keus.has(d);
-    if (!keus.size) uit.push('Je neemt niets mee. Dat scheelt gewicht, en vannacht wordt het 27 graden onder nul.');
+    if (!keus.size) uit.push('Je neemt niets mee. Dat scheelt gewicht bij het lopen. Maar je hebt ook niets om de lange maanden op het ijs mee door te komen.');
     else if (som() > GRENS && !h('banjo')) uit.push('Je bent te zwaar. Er moet iets in de sneeuw blijven.');
-    if (h('banjo')) uit.push('De banjo was zes keer te zwaar en ging toch mee. Shackleton gaf Leonard Hussey er zelf toestemming voor. Hij noemde muziek onmisbaar medicijn voor het hoofd.');
-    else uit.push('Je laat de banjo liggen. Dat ligt voor de hand, want hij is zes keer te zwaar. Shackleton maakte juist daarvoor een uitzondering.');
+    if (h('banjo')) uit.push('De banjo woog zes keer zoveel als was toegestaan en ging toch mee. Hij was van Leonard Hussey, de weerkundige. Shackleton gaf er zelf toestemming voor. Hij noemde muziek onmisbaar medicijn voor het hoofd.');
+    else uit.push('Je laat de banjo liggen. Dat ligt voor de hand, want hij weegt zes keer zoveel als mag. Shackleton maakte juist daarvoor een uitzondering.');
     if (h('goud') || h('horloge')) uit.push('Goud is op het ijs niets waard. Shackleton gooide zijn eigen gouden munten waar iedereen bij stond in de sneeuw.');
     if (h('bijbel')) uit.push('De bijbel was een geschenk van koningin Alexandra. Shackleton scheurde het blad met haar handschrift eruit en nog een paar bladzijden, en liet de rest achter.');
     if (h('foto')) uit.push('Foto’s van thuis mochten blijven.');
-    if (h('dagboek')) uit.push('Ook dagboeken mochten mee. Zonder die uitzondering kon jij dit verhaal nu niet lezen.');
+    if (h('dagboek')) uit.push('Dagboeken telden in het echt niet mee voor het gewicht, in deze proef wel. Zonder die uitzondering kon jij dit verhaal nu niet lezen.');
     $('pak-tekst').innerHTML = uit.join(' ');
   });
 })();

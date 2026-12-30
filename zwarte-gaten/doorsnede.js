@@ -3,7 +3,7 @@
   'use strict';
   const { $, nu, bij, INKT, LICHT, GEEL, ROZE, BLAUW, GROEN, RASTER, C, lengte, doek, pad, rond, tekst, opnieuw } = window.Gat, { bordje } = window.Helder, el = $('p-snee');
   const DEEL = [
-    ['Horizon', g => `De grens waarachter niets meer terugkomt. Er is daar geen oppervlak: het is een plek in de ruimte, geen ding. Doorsnede ${lengte(2 * g.rs)}.`],
+    ['Horizon', g => `De grens waarachter niets meer terugkomt. Er is daar geen oppervlak dat je kunt aanraken, alleen een grens. Doorsnede ${lengte(2 * g.rs)}.`],
     ['Singulariteit', () => 'Volgens de vergelijkingen eindigt alles hier, bij een oneindige kromming. De meeste natuurkundigen lezen dat als een teken dat de theorie hier ophoudt.'],
     ['Lichtring', g => `Hier, op ${lengte(1.5 * g.rs)} van het midden, kan licht een rondje draaien. Het evenwicht is wankel: na een paar rondes valt het naar binnen of ontsnapt het.`],
     ['Laatste stabiele baan', g => `Op ${lengte(3 * g.rs)} van het midden. Gas dat hier voorbij zakt, valt binnen één ronde naar binnen. Bij een draaiend gat ligt deze grens dichterbij.`],
