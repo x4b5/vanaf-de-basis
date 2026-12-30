@@ -23,7 +23,7 @@ main > .venster { padding-bottom: 12px; } .gat-tekst { max-width: 52rem; margin:
 .ruit { position: relative; background: #3346b8; } #kijk { display: block; width: 100%; height: min(68vh, 640px); cursor: grab; touch-action: pan-y; } #kijk:active { cursor: grabbing; } #kijk-nood { display: none; width: 100%; } .geen-gl #kijk { display: none; } .geen-gl #kijk-nood { display: block; }
 .bediening { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 64px; padding-block: 20px; } .bediening .uitkomst { margin-top: 14px; min-height: 6.2em; }
 
-.stukken { display: grid; gap: 104px; padding-block: 88px; } .stuk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 60px; align-items: start; }
+.stukken { display: grid; grid-template-columns: minmax(0, 1fr); gap: 104px; padding-block: 88px; } .stuk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 60px; align-items: start; }
 .stuk.om { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } .stuk.om > .praat { order: 2; } .stuk.om > .proef { order: 1; } .stuk > .diepen { grid-column: 1 / -1; order: 3; }
 .praat > * + * { margin-top: 14px; } .praat .foto { margin-top: 26px; } .diepte { font-weight: 600; font-size: .9375rem; line-height: 1.4; color: var(--al); } @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .diepte { color: var(--kleur); } } :root[data-theme=dark] .diepte { color: var(--kleur); }
 .proef { padding: 20px; border-radius: 6px; background: var(--papier-diep); min-width: 0; } .proef > * + * { margin-top: 12px; } .proef > svg, .proef > canvas { display: block; width: 100%; border-radius: 4px; background: #fff; }
@@ -64,3 +64,18 @@ math { font-family: "STIX Two Math", "Cambria Math", math; font-size: 1.08em; } 
   #kijk { height: 56vh; } #p-baan, #p-pers, #p-flits { height: 320px; } .formule { padding-inline: 14px; } .formule math { font-size: 1rem; } .diep-in { padding-inline: 14px; } .val .hoog { min-height: 12em; }
   main > .snee, main > .val { padding: 52px 0; }
 }
+
+/* uitleg boven elke tekening: wat zie je, waar let je op */
+.eerst { font-size: 1.0625rem; line-height: 1.5; max-width: 46rem; } .venster .eerst { margin-bottom: 18px; } .diep-in > .eerst { margin-top: 22px; }
+
+/* het verhaal: jaartal, tekst, portret */
+main > .idee { background: var(--ti); color: #fff; padding: 80px 0; } .idee .kolom > * + * { margin-top: 18px; } .idee a { color: #fff; text-decoration-color: var(--fel); } .idee figcaption { color: #c9d2ff; }
+.scenes { list-style: none; padding: 0; display: grid; gap: 64px; margin-top: 44px !important; } .scenes li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 20rem); gap: 16px 40px; align-items: start; }
+.jaartal { font: 900 3.25rem/.9 var(--titel); font-stretch: 60%; color: var(--fel); } .scene > * + * { margin-top: 12px; } .scene { max-width: 40rem; }
+.scenes blockquote { margin-block: 18px; margin-inline: 0; font: 700 1.375rem/1.3 var(--titel); font-stretch: 85%; color: var(--fel); } .scenes blockquote p { margin: 8px 0 0; font: 400 .9375rem/1.45 var(--tekst); color: #c9d2ff; }
+.breedfoto { margin-top: 36px; }
+
+/* andere onderwerpen */
+.verwanten { list-style: none; padding: 0; margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; } .verwanten a { display: grid; gap: 4px; text-decoration: none; } .verwanten img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; } .verwanten b { font: 800 1.25rem/1.2 var(--titel); } .verwanten a:hover b { text-decoration: underline; text-decoration-color: var(--al); } .verwanten span { font-size: 1rem; line-height: 1.45; }
+@media (max-width: 700px) { h2 { hyphens: auto; overflow-wrap: break-word; } }
+@media (max-width: 900px) { .scenes li { grid-template-columns: minmax(0, 1fr); } .scenes .foto { max-width: 20rem; } .scenes .foto:has(img[src*=cygnus]) { max-width: none; } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; } .verwanten span { font-size: .9375rem; } }
