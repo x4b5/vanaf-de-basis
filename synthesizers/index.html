@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="synthesizers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Synthesizers vanaf de basis</title>
+<meta name="description" content="Bouw een klank op uit een oscillator, een filter en een verloop, bespeel elf instrumenten uit de geschiedenis en maak zelf het acidgeluid van de TB-303. Met een klavier dat in je browser klinkt. Zonder voorkennis te volgen, de techniek klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=8">
+<link rel="stylesheet" href="synth.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Hoe een synthesizer klank maakt</h1>
+    <p class="lede">Een viool heeft een snaar, een fluit heeft lucht. In een synthesizer trilt niets. Hij begint met een kale elektrische golf en vormt die tot klank. Het bekende gillende acidgeluid is er het duidelijkste voorbeeld van. Hieronder hoor je het in vier stappen ontstaan.</p>
+    <div class="vast kopvak">
+      <div class="koprij" id="kop-stappen" role="group" aria-label="Hoor het acidgeluid in vier stappen ontstaan"></div>
+      <p id="kop-tekst" aria-live="polite"></p>
+      <div class="kopbeeld"><canvas id="p-kop" role="img" aria-label="Eén maat van zestien stappen als golfvorm. Rode stippen zijn accenten, paarse streepjes gebonden noten."></canvas><canvas id="p-lens" role="img" aria-label="De golf die nu klinkt, sterk uitvergroot."></canvas></div>
+      <p class="bij">De grote tekening is één maat, het gele vak de golf van dit moment onder een loep. Zet het volume eerst laag. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat. Al het geluid wordt in je browser berekend.</p>
+    </div>
+    <div class="leeswijzer"><p>Het klavier onderaan speelt altijd de klank die je op dat moment hebt gebouwd. De techniek staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="toets">
+  <h2>Zes klavieren, zes machines erachter</h2>
+  <p>Piano, orgel, keyboard en synthesizer hebben dezelfde witte en zwarte toetsen. Wat er gebeurt als je er een indrukt, verschilt totaal. Kies een klavier en sla de toets aan.</p>
+  <figure class="proef vast">
+    <div class="rij" id="soorten" role="group" aria-label="Kies een klavier"></div>
+    <svg id="p-toets" viewBox="0 0 760 300" role="img" aria-label="Doorsnede: van de toets naar het geluid, met genummerde onderdelen."></svg>
+    <div class="namen" id="toets-lijst"></div>
+    <div class="rij"><button type="button" class="hoor" id="sla">Sla de toets aan</button></div>
+    <p id="toets-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De synthesizer is de enige waarbij je de klank zelf samenstelt. Daar gaat de rest over. Welke noten je er het beste op speelt, is een ander verhaal: dat staat bij <a href="../notenleer/">Notenleer</a>.</p>
+</section>
+
+<section id="paneel">
+  <h2>Vijf onderdelen, meer is het niet</h2>
+  <p>Een echte synthesizer ziet er ingewikkeld uit, met tientallen knoppen. Toch hoort bijna elke knop bij een van vijf onderdelen. Bovenin loopt het geluid van links naar rechts. De onderste twee maken zelf geen geluid: het zijn handen die aan de knoppen draaien terwijl jij speelt.</p>
+  <figure class="paneel vast">
+    <a class="deel" href="#oscillator" style="--d:#ff8a1f"><b>Oscillator</b><canvas data-deel="osc" aria-hidden="true"></canvas><span>maakt de golf</span></a>
+    <a class="deel" href="#filter" style="--d:#2f86ff"><b>Filter</b><canvas data-deel="filter" aria-hidden="true"></canvas><span>haalt er iets af</span></a>
+    <a class="deel" href="#verloop" style="--d:#1fb872"><b>Versterker</b><canvas data-deel="versterker" aria-hidden="true"></canvas><span>hard of zacht</span></a>
+    <a class="deel hand" href="#verloop" style="--d:#ff4f9a"><b>Verloop</b><canvas data-deel="verloop" aria-hidden="true"></canvas><span>draait mee per noot</span></a>
+    <a class="deel hand" href="#lfo" style="--d:#8f5bff"><b>LFO</b><canvas data-deel="lfo" aria-hidden="true"></canvas><span>beweegt heen en weer</span></a>
+  </figure>
+  <p class="bij">Dit paneel toont de stand van jouw klank. Kom hier gerust terug: alles wat je verderop verandert, zie je ook hier. Klik op een onderdeel om ernaartoe te gaan.</p>
+</section>
+
+<section id="oscillator">
+  <h2>De oscillator: een emmer die steeds omkiept</h2>
+  <p>Een oscillator herhaalt één beweging, heel vaak. Denk aan een emmer onder een kraan. Hij loopt langzaam vol, kiept om, en begint opnieuw. In een klassieke synthesizer is de emmer een condensator, een onderdeel dat stroom opspaart. Het water is stroom, en een schakelaar laat hem in één klap leeglopen.</p>
+  <p>Zet het geluid aan en draai de kraan verder open. Er is een punt waarop tellen verandert in horen.</p>
+  <figure class="proef vast">
+    <canvas id="p-emmer" role="img" aria-label="Een emmer loopt vol en kiept. Ernaast de vulling in de tijd: een zaagtand."></canvas>
+    <label for="kraan">Kraan <output id="o-kraan" for="kraan"></output></label><input type="range" id="kraan" min="0" max="100" step="0.5" value="6">
+    <button type="button" class="hoor" id="hoor-emmer">Luister naar de emmer</button>
+    <p id="kraan-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De vergelijking houdt op bij de snelheid. Een condensator kiept makkelijk duizenden keren per seconde, en heeft geen last van gespetter.</p>
+
+  <h3>De vorm van de golf is de klank</h3>
+  <p>Hoe vaak de golf zich herhaalt, bepaalt de toonhoogte. Welke vorm hij heeft, bepaalt de klank. Een hoekige golf blijkt namelijk een stapel van veel tonen tegelijk te zijn: de grondtoon met <b>boventonen</b> erboven. Hoe scherper de hoeken, hoe meer boventonen.</p>
+  <figure class="proef vast">
+    <div class="rij" role="group" aria-label="Kies een golf"><button type="button" data-golf="zaag">Zaagtand</button><button type="button" data-golf="blok">Blok</button><button type="button" data-golf="driehoek">Driehoek</button><button type="button" data-golf="sinus">Sinus</button><button type="button" data-golf="tabel">Teken zelf</button></div>
+    <canvas id="p-golf" role="img" aria-label="Links de golfvorm, rechts hoe sterk elke boventoon is."></canvas>
+    <p class="bij" id="golf-hint"></p>
+    <div id="breed-vak"><label for="breedte">Breedte van de puls <output for="breedte"></output></label><input type="range" id="breedte" data-p="breedte"></div>
+    <div class="rij"><button type="button" class="hoor" id="hoor-toon">Houd één toon aan</button><button type="button" class="hoor" id="hoor-golf">Speel een loopje</button></div>
+    <p id="golf-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <h3>Twee zijn dikker dan één</h3>
+  <p>Zet er een tweede oscillator naast en stem die een klein beetje anders. Ze lopen dan steeds uit elkaar en komen weer samen. Dat levende geluid heet <b>zweving</b>. Daarom klinkt een groep violen anders dan één viool, ook als iedereen dezelfde noot speelt.</p>
+  <figure class="proef vast">
+    <div class="rij" role="group" aria-label="Aantal oscillatoren"><button type="button" data-aantal="1">Eén</button><button type="button" data-aantal="2">Twee</button><button type="button" data-aantal="7">Zeven</button></div>
+    <label for="ontstem">Ontstemmen <output for="ontstem"></output></label><input type="range" id="ontstem" data-p="ontstem">
+    <p class="bij">Een cent is een honderdste van een halve toon.</p>
+    <p id="ontstem-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Hoe je een zaagtand bouwt uit losse sinussen</summary><div class="diep-in">
+    <p>Elke golf die zich herhaalt, is een som van sinussen op hele veelvouden van de grondtoon. Dat liet Joseph Fourier begin negentiende eeuw zien. Voor de zaagtand is de lijst eenvoudig: de tweede sinus is half zo sterk, de derde een derde, enzovoort.</p>
+    <div class="formule"><math display="block"><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mn>2</mn><mi>π</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mfrac><mrow><mi>sin</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>k</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><mi>k</mi></mfrac></mrow></math><p>f is de toonhoogte, k het nummer van de boventoon en N het aantal dat je meetelt. Bij de blokgolf blijven alleen de oneven k over, bij de driehoek ook, maar dan gedeeld door k in het kwadraat.</p></div>
+    <canvas id="p-fourier" role="img" aria-label="De som van de sinussen over de ideale zaagtand."></canvas>
+    <label for="fourier">Aantal sinussen <output id="o-fourier" for="fourier"></output></label><input type="range" id="fourier" min="1" max="60" step="1" value="5">
+    <button type="button" class="hoor" id="hoor-fourier">Luister</button><p id="fourier-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>De uitschieter naast de sprong heet het verschijnsel van Gibbs. Hij nadert ongeveer 9 procent van de hoogte van de sprong. Omdat die sprong hier van −1 naar 1 gaat, komt de top op ongeveer 118 procent uit.</p>
+  </div></details>
+  <details class="diep"><summary>Eén volt per octaaf: waarom een synthesizer vals gaat</summary><div class="diep-in">
+    <p>Je oor hoort verhoudingen. Een octaaf hoger is twee keer zoveel trillingen, waar je ook begint. Moog liet de oscillator daarom exponentieel op spanning reageren.</p>
+    <div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><msub><mi>f</mi><mn>0</mn></msub><mo>·</mo><msup><mn>2</mn><mi>V</mi></msup><mo>,</mo><mspace width="0.8em"/><mtext>halve toon</mtext><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mspace width="0.2em"/><mtext>V</mtext><mo>≈</mo><mn>83,3</mn><mspace width="0.2em"/><mtext>mV</mtext></mrow></math><p>f₀ is de toon bij nul volt, V de spanning. Spanningen optellen betekent transponeren: klavier, toonwiel en LFO mogen gewoon bij elkaar.</p></div>
+    <canvas id="p-volt" role="img" aria-label="Toonhoogte tegen spanning: een steeds steilere kromme."></canvas>
+    <label for="volt">Spanning <output id="o-volt" for="volt"></output></label><input type="range" id="volt" min="0" max="5" step="0.0833" value="2">
+    <button type="button" class="hoor" id="hoor-volt">Luister</button><p id="volt-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>De exponentiële kromme komt gratis uit een transistor: de stroom verdubbelt bij elke 18 millivolt extra op de ingang. Alleen hangt die 18 millivolt af van de temperatuur, ongeveer 0,3 procent per graad. Wendy Carlos moest haar Moog daarom na een paar noten steeds opnieuw stemmen. Hoe de twaalf tonen van een octaaf zijn gekozen, staat bij <a href="../notenleer/#hoogte">Notenleer</a>.</p>
+  </div></details>
+  <details class="diep"><summary>Spiegeltonen: waarom een digitale zaagtand moeilijker is dan hij lijkt</summary><div class="diep-in">
+    <p>Een zaagtand programmeren lijkt één regel code. Maar zijn boventonen gaan eindeloos door, en een computer kan niets vastleggen boven de helft van het aantal metingen per seconde. Bij 44.100 metingen is dat 22.050 hertz. Wat daarboven ligt, verdwijnt niet, maar klapt terug.</p>
+    <div class="rij" id="spiegel-soort" role="group" aria-label="Kies de berekening"></div>
+    <canvas id="p-spiegel" role="img" aria-label="Spectrum met echte boventonen in oranje en spiegeltonen in rood."></canvas>
+    <label for="spiegel">Toonhoogte <output id="o-spiegel" for="spiegel"></output></label><input type="range" id="spiegel" min="0" max="100" step="0.5" value="62">
+    <button type="button" class="hoor" id="hoor-spiegel">Luister</button><p id="spiegel-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>De synthesizer op deze pagina rondt elke sprong af met een kort stukje parabool, een methode die PolyBLEP heet. Dat kost twee vermenigvuldigingen per sprong. Hetzelfde terugklappen bij een opname staat bij <a href="../muziekproductie/#opnemen">Muziekproductie</a>.</p>
+  </div></details>
+</section>
+
+<section id="filter">
+  <h2>Het filter: klank maken door weg te halen</h2>
+  <p>Een beeldhouwer begint met een blok steen en hakt weg wat hij niet nodig heeft. De meeste synthesizers werken ook zo. De oscillator levert te veel, het filter haalt eraf. Dat heet <b>subtractieve synthese</b>.</p>
+  <p>Pak de gele knop in de tekening vast. Naar links verdwijnt het hoog. Naar boven komt er een piek precies op het punt van afkappen. Die piek heet <b>resonantie</b>.</p>
+  <figure class="proef vast">
+    <button type="button" class="hoor" id="hoor-filter">Speel, en sleep</button>
+    <canvas id="p-filter" role="img" aria-label="Boventonen voor en na het filter, met de blauwe doorlaatkromme en een gele knop om te slepen."></canvas>
+    <p class="bij">Bleek is wat de oscillator maakt, oranje wat er na het filter over is. Blauw is het filter zelf.</p>
+    <div class="twee"><div><label for="cutoff">Afkappunt <output for="cutoff"></output></label><input type="range" id="cutoff" data-p="cutoff"></div><div><label for="res">Resonantie <output for="res"></output></label><input type="range" id="res" data-p="res"></div></div>
+    <p id="filter-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Je eigen mond doet hetzelfde. Zeg langzaam “oe-ie” op één toon. Je stembanden doen niets anders, maar je mond verschuift de pieken. Daarom lijkt een filter met resonantie soms te praten.</p>
+  <details class="diep"><summary>Twee ladders: Moog tegenover de TB-303</summary><div class="diep-in">
+    <p>Beide filters zijn een ladder van vier trappen. Elke trap haalt boven het afkappunt 6 decibel per octaaf weg, samen 24. Resonantie ontstaat door een deel k van de uitgang omgekeerd terug te voeren naar de ingang. Bij Moog staan de trappen los van elkaar:</p>
+    <div class="formule"><math display="block"><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mn>4</mn></msup><mo>+</mo><mi>k</mi></mrow></mfrac></mrow></math><p>s is de frequentie ten opzichte van het afkappunt, als imaginair getal. Bij k = 4 wordt de noemer nul op s = i. Het filter houdt dan zijn eigen trilling in stand en fluit.</p></div>
+    <p>Roland gebruikte diodes, waardoor elke trap de vorige belast, en maakte de eerste condensator half zo groot. Dat geeft een andere noemer:</p>
+    <div class="formule"><math display="block"><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>s</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>s</mi><mn>3</mn></msup><mo>+</mo><mn>10</mn><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>s</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>k</mi></mrow></mfrac></mrow></math><p>Vul s = i√2 in: de oneven termen vallen weg en er blijft k − 17 over. Dit filter fluit dus pas bij k = 17. De knop op de TB-303 komt daar net niet.</p></div>
+    <canvas id="p-ladder" role="img" aria-label="De doorlaatkrommen van beide filters over elkaar."></canvas>
+    <label for="ladder">Terugkoppeling <output id="o-ladder" for="ladder"></output></label><input type="range" id="ladder" min="0" max="99" step="1" value="30">
+    <div class="rij"><button type="button" class="hoor" id="hoor-ladder">Luister</button><span class="rij" id="ladder-soort" role="group" aria-label="Kies het filter"></span></div><p id="ladder-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Overal lees je dat de TB-303 een filter van 18 decibel met drie trappen heeft. Tim Stinchcombe rekende het schema na en noemt dat onjuist: het zijn er vier. Ze liggen alleen zo ver uit elkaar dat de kromme in het gebied waar je luistert minder steil is. Bovenstaande formules draaien ook in het geluid op deze pagina. Een nagemeten sinus komt er tot op een paar duizendsten nauwkeurig mee overeen.</p>
+  </div></details>
+</section>
+
+<section id="verloop">
+  <h2>Het verloop: wanneer een klank iets wordt</h2>
+  <p>Neem een piano op en knip de aanslag eraf. Wat overblijft, herken je nauwelijks. Hoe een toon begint en eindigt, vertelt je oor vaak meer dan de golf zelf. Een synthesizer regelt dat met vier standen, bekend als <b>ADSR</b>.</p>
+  <figure class="proef vast">
+    <div class="rij" id="vormen" role="group" aria-label="Kies een voorbeeld"></div>
+    <canvas id="p-verloop" role="img" aria-label="Het volume van één toon in de tijd: op, neer, aanhouden en loslaten."></canvas>
+    <div class="twee"><div><label for="a">Aanzet <output for="a"></output></label><input type="range" id="a" data-p="a"></div><div><label for="d">Uitsterven <output for="d"></output></label><input type="range" id="d" data-p="d"></div><div><label for="s">Aanhouden <output for="s"></output></label><input type="range" id="s" data-p="s"></div><div><label for="r">Loslaten <output for="r"></output></label><input type="range" id="r" data-p="r"></div></div>
+    <button type="button" class="hoor" id="hoor-verloop">Speel losse tonen</button>
+    <p id="verloop-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De echte vondst is dat dit verloop ook aan het filter mag draaien. De toon begint dan helder en wordt vanzelf doffer, precies zoals een aangeslagen snaar dat doet.</p>
+  <figure class="proef vast"><label for="env">Verloop draait mee aan het filter <output for="env"></output></label><input type="range" id="env" data-p="env"><p class="bij">Een octaaf (oct) verder open betekent een twee keer zo hoog afkappunt. Je hoort dit alleen als het filter niet al helemaal open staat.</p></figure>
+
+  <h3 id="lfo">De LFO: een oscillator die je niet hoort</h3>
+  <p>Laat een oscillator maar een paar keer per seconde rondgaan. Je hoort geen toon meer, maar je kunt hem wel aan een knop laten draaien. Zo’n trage golf heet een LFO, een <i>low frequency oscillator</i>.</p>
+  <figure class="proef vast">
+    <div class="rij" role="group" aria-label="Waaraan draait de LFO?"><button type="button" data-doel="toon">Toonhoogte</button><button type="button" data-doel="filter">Filter</button><button type="button" data-doel="volume">Volume</button><button type="button" data-doel="breedte">Pulsbreedte</button></div>
+    <div class="twee"><div><label for="l-snel">Snelheid <output for="l-snel"></output></label><input type="range" id="l-snel" data-p="lfo"></div><div><label for="l-diep">Diepte <output for="l-diep"></output></label><input type="range" id="l-diep" data-p="diepte"></div></div>
+    <button type="button" class="hoor" id="hoor-lfo">Speel lange tonen</button>
+    <p id="lfo-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <h3>Bouw het na</h3>
+  <p>Nu andersom. Je hoort een klank en zoekt zelf de knoppen. Zo leren de meeste mensen het. Luister naar het voorbeeld, luister naar jezelf, en verander één ding tegelijk.</p>
+  <figure class="proef vast">
+    <div class="rij" id="doelen" role="group" aria-label="Kies een voorbeeld om na te bouwen"></div>
+    <div class="rij"><button type="button" class="hoor" id="hoor-doel">Hoor het voorbeeld</button><button type="button" class="hoor" id="hoor-jij">Hoor jouw versie</button></div>
+    <div class="rij" role="group" aria-label="Golf"><button type="button" data-golf="zaag">Zaagtand</button><button type="button" data-golf="blok">Blok</button><button type="button" data-golf="driehoek">Driehoek</button></div>
+    <div class="twee"><div><label for="n-cutoff">Afkappunt <output for="n-cutoff"></output></label><input type="range" id="n-cutoff" data-p="cutoff"></div><div><label for="n-a">Aanzet <output for="n-a"></output></label><input type="range" id="n-a" data-p="a"></div><div><label for="n-d">Uitsterven <output for="n-d"></output></label><input type="range" id="n-d" data-p="d"></div><div><label for="n-s">Aanhouden <output for="n-s"></output></label><input type="range" id="n-s" data-p="s"></div></div>
+    <div class="meter" id="nabouw-meter" aria-hidden="true"><i></i></div>
+    <p id="nabouw-tekst" class="uitkomst" aria-live="polite">Begin met het voorbeeld.</p>
+  </figure>
+</section>
+
+<section id="geschiedenis">
+  <h2>Een eeuw problemen oplossen</h2>
+  <p>Elke synthesizer lost iets op wat er bij de vorige niet kon, en bijna elke oplossing brengt een nieuw probleem mee. Kies een jaar en luister. De klanken zijn nagemaakt met de synthesizer op deze pagina, het zijn geen opnames. Speel daarna zelf verder op het klavier.</p>
+  <div class="jaren" id="jaren" role="group" aria-label="Kies een instrument"></div>
+  <div class="tijdvak vast" id="tijd-paneel">
+    <div>
+      <h3 id="tijd-kop"></h3>
+      <p class="probleem"><b>Het probleem</b><span id="tijd-probleem"></span></p>
+      <p id="tijd-tekst" aria-live="polite"></p>
+      <div class="rij"><button type="button" class="hoor" id="tijd-hoor">Luister</button><a class="knop" id="tijd-acid" href="#acid" hidden>Naar de TB-303</a><button type="button" id="tijd-zet">Zet onder het klavier</button></div>
+      <p class="bij" id="tijd-noot"></p>
+    </div>
+    <figure class="foto" id="tijd-foto"></figure>
+  </div>
+  <p>Er zit een patroon in. Van dynamo naar elektronenbuis naar transistor naar chip naar programma werd alles kleiner, goedkoper en betrouwbaarder. En telkens als een geluid perfect werd, gingen mensen de gebreken van het vorige missen. Fabrikanten bouwen nu weer analoge synthesizers, mét knoppen.</p>
+  <details class="diep"><summary>FM: hoe twee sinussen een klok worden</summary><div class="diep-in">
+    <p>Laat een LFO aan de toonhoogte draaien en je hoort vibrato. Maak die LFO zo snel dat hij zelf een toon is, en er gebeurt iets anders: er verschijnen nieuwe tonen aan weerszijden van de eerste.</p>
+    <div class="formule"><math display="block"><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo stretchy="false">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>I</mi><mspace width="0.2em"/><mi>sin</mi><mspace width="0.2em"/><msub><mi>ω</mi><mi>m</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mo>−</mo><mi>∞</mi></mrow><mi>∞</mi></munderover><msub><mi>J</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo><mspace width="0.2em"/><mi>sin</mi><mo stretchy="false">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mo>+</mo><mi>n</mi><msub><mi>ω</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mi>t</mi></mrow></math><p>ω<sub>c</sub> is de hoofdtoon, ω<sub>m</sub> de toon die eraan draait en I hoe hard. Jₙ zijn besselfuncties: ze zeggen hoe sterk elke zijtoon wordt. Zijtonen onder nul komen gespiegeld terug.</p></div>
+    <canvas id="p-fm" role="img" aria-label="De tonen die ontstaan, met in zwart de hoofdtoon."></canvas>
+    <label for="fm-i">Sterkte I <output id="o-fm-i" for="fm-i"></output></label><input type="range" id="fm-i" min="0" max="80" step="1" value="20">
+    <label for="fm-v">Verhouding tot de hoofdtoon <output id="o-fm-v" for="fm-v"></output></label><input type="range" id="fm-v" min="1" max="14" step="1" value="2">
+    <button type="button" class="hoor" id="hoor-fm">Luister</button><p id="fm-tekst" class="uitkomst" aria-live="polite"></p>
+    <p>Met twee oscillatoren krijg je zo een klank waar je anders tientallen sinussen voor nodig hebt. Dat was in de tijd van dure rekenkracht precies de winst. Laat I per noot uitsterven en je hebt een klok of een elektrische piano. De DX7 schakelde zes van zulke oscillatoren in 32 vaste combinaties.</p>
+  </div></details>
+</section>
+
+<section id="acid">
+  <h2>Acid: het mislukte basgitaartje</h2>
+  <div class="met-foto"><div class="tekst">
+    <p>In 1981 bracht Roland de TB-303 uit, ontworpen door Tadao Kikumoto. TB staat voor <i>Transistor Bass</i>. Een zanger of gitarist kon er een baslijn in programmeren en erbij oefenen. Voor 395 dollar kreeg je iets wat niet op een basgitaar leek en lastig te programmeren was. Na ongeveer 10.000 stuks hield Roland ermee op.</p>
+    <p>De kastjes belandden voor weinig geld in tweedehandswinkels. Zo kwam er een bij drie jongens in Chicago terecht: DJ Pierre, Spanky en Herb J, samen <b>Phuture</b>. Volgens Pierre kostte hij 40 dollar, volgens Spanky 200. Ze kregen hem niet aan de praat als bas. Pierre ging aan de knoppen draaien terwijl het patroon doorliep. <i>Blijf dat doen</i>, zei Spanky.</p>
+  </div><figure class="foto" id="foto-303"></figure></div>
+  <p>Dat draaien ís het geluid. Druk op Speel en doe hetzelfde. Sleep een knop omhoog of omlaag.</p>
+  <figure class="machine vast">
+    <div class="rij"><button type="button" class="hoor" id="acid-speel">Speel</button><button type="button" id="acid-auto" aria-pressed="false">Laat Cutoff vanzelf draaien</button></div>
+    <div class="knoppen" id="acid-knoppen"></div>
+    <p id="acid-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="acid-raster" id="acid-stappen" role="group" aria-label="Zestien stappen. Klik op een hoogte voor een noot."></div>
+    <p class="bij">Klik in een kolom om een noot te zetten, klik erop om hem weg te halen. <b>A</b> is accent: harder, en het filter verder open. <b>G</b> laat de noot in de volgende overglijden.</p>
+    <div class="rij"><button type="button" id="acid-dobbel">Verras me</button><button type="button" id="acid-leeg">Wis alles</button><button type="button" id="acid-roland">Zoals Roland het bedoelde</button><button type="button" id="acid-phuture">Zoals Chicago het draaide</button></div>
+    <div class="acid-onder"><div class="rij" id="acid-golf" role="group" aria-label="Golfvorm"><button type="button" data-a="zaag">Zaagtand</button><button type="button" data-a="blok">Blok</button></div><div class="rij" role="group" aria-label="Drums erbij"><button type="button" id="d-kick" aria-pressed="false">Kick</button><button type="button" id="d-hat" aria-pressed="false">Hihat</button><button type="button" id="d-klap" aria-pressed="false">Klap</button></div><div class="tempo"><label for="tempo">Tempo <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="90" max="150" step="1" value="126"></div></div>
+  </figure>
+  <h3>Drie dingen maken het verschil</h3>
+  <ol>
+    <li><b>De resonantie is bijna te ver.</b> Het filter staat op het randje van fluiten, maar haalt het net niet. Elke boventoon die langs de piek schuift, licht even op.</li>
+    <li><b>Accenten stapelen.</b> Een accent geeft een extra duw aan het filter, en die ebt langzaam weg. Komt het volgende accent snel, dan telt de rest nog mee. Daardoor klinkt een herhaald patroon toch steeds anders.</li>
+    <li><b>Noten glijden.</b> Een gebonden noot krijgt geen nieuwe aanslag. De toon kruipt in ongeveer 60 duizendste seconde naar de volgende. Dat geeft het vloeibare.</li>
+  </ol>
+  <p>De knop “Verras me” heeft ook een voorbeeld in het echt. Haalde je de batterijen uit een TB-303, dan raakte het geheugen in de war en stonden er later willekeurige patronen in. Sommige mensen deden dat met opzet.</p>
+  <h3>Vier keer op één avond</h3>
+  <p>Phuture gaf een bandje van hun opname aan Ron Hardy, dj in de Music Box in Chicago. De eerste keer dat hij het draaide, liep de vloer leeg. Hij draaide het die nacht nog drie keer. Bij de vierde keer, rond vier uur, ging de zaal los. Bezoekers noemden het <i>Ron Hardy’s Acid Track</i>. Onder de naam <b>Acid Tracks</b> kwam het in 1987 uit bij Trax Records, twaalf minuten lang, door producer Marshall Jefferson vertraagd van ongeveer 130 naar 120 tellen per minuut.</p>
+  <p>Waar het woord acid vandaan komt, is niet zeker. Er bestaan minstens vier verklaringen, van de drug lsd tot een verwijzing naar acid rock van DJ Pierre zelf. In Engeland werd het in 1988 een jeugdbeweging, met de <i>Second Summer of Love</i>, feesten in loodsen en boze krantenkoppen. In 1990 ging de boete voor een feest zonder vergunning van 2.000 naar 20.000 pond.</p>
+  <p>Er is een voorloper die niemand kende. In 1982 speelde <b>Charanjit Singh</b> in Bombay Indiase raga’s op een TB-303 met een TR-808-drumcomputer erbij, op een plaat met de titel <i>Synthesizing: Ten Ragas to a Disco Beat</i>. Hij verkocht nauwelijks. Pas na de heruitgave in 2010 hoorde men hoe dicht het bij acid lag, vijf jaar vóór Acid Tracks.</p>
+  <details class="diep"><summary>Wat de machine met jouw patroon doet</summary><div class="diep-in">
+    <p>Dit is het patroon dat hierboven staat, uitgerekend door hetzelfde model dat je hoort. Boven de toonhoogte, onder het afkappunt van het filter. Verander een accent of een glijder en kijk opnieuw.</p>
+    <canvas id="p-spoor" role="img" aria-label="Toonhoogte en afkappunt over zestien stappen."></canvas>
+    <p>Glijden is een condensator die zich vult via een weerstand. De toonhoogte nadert de nieuwe noot daardoor steeds langzamer:</p>
+    <div class="formule"><math display="block"><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mspace width="0.2em"/><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mo>/</mo><mi>R</mi><mi>C</mi></mrow></msup><mo>,</mo><mspace width="0.6em"/><mi>R</mi><mi>C</mi><mo>=</mo><mn>100</mn><mspace width="0.2em"/><mtext>kΩ</mtext><mo>·</mo><mn>0,22</mn><mspace width="0.2em"/><mtext>µF</mtext><mo>=</mo><mn>22</mn><mspace width="0.2em"/><mtext>ms</mtext></mrow></math><p>Na 60 milliseconde is 93 procent van de afstand afgelegd. Dat hoor je als aangekomen.</p></div>
+    <p>Het verloop van het filter sterft uit in 0,2 tot 2 seconden, met de knop Decay. Bij een accent staat die tijd vast op 0,2 seconde, wat de knop ook zegt. De accentduw loopt via de knop Resonance naar een tweede condensator. Die loopt niet leeg tussen twee snelle accenten, vandaar het stapelen. Deze getallen komen uit de beschrijving van Robin Whittle, die tientallen jaren TB-303’s ombouwde.</p>
+    <p>Wat ons model weglaat: de blokgolf van het origineel is geen echt blok, de spanningen verlopen met de temperatuur, en de koppelcondensatoren in het echte circuit kleuren het laag. Het afkappunt per stand van de knop, het bereik van Env Mod en de sterkte van het accent zijn op gehoor geschat.</p>
+  </div></details>
+</section>
+
+<section id="zelf">
+  <h2>Zelf verder</h2>
+  <p>Je hoeft niets te kopen. Wat je hier hebt geleerd, werkt op bijna elke synthesizer, omdat ze dezelfde vijf onderdelen hebben.</p>
+  <ul>
+    <li><b>Gratis programma’s.</b> Vital laat elke golf zien terwijl je draait. Surge XT is vrij te gebruiken en heel uitgebreid. Dexed doet de DX7 na en leest de oude klanken.</li>
+    <li><b>Een eigen TB-303.</b> Een origineel is een verzamelstuk. De Behringer TD-3, een analoge kopie, kostte eind december 2026 bij Thomann 99 euro. Roland verkoopt zelf een programma en een kleine digitale versie.</li>
+    <li><b>Een klavier met knoppen.</b> Kies liever weinig functies en veel knoppen dan andersom. Draaien leert sneller dan menu’s lezen.</li>
+    <li><b>Er een nummer van maken.</b> Hoe je sporen opneemt en mixt, en hoe Ableton Live werkt, staat bij <a href="../muziekproductie/">Muziekproductie</a>.</li>
+  </ul>
+  <h3>Heb je een klavier met een USB- of MIDI-kabel?</h3>
+  <p>Sluit het aan en bespeel deze pagina ermee. Je ziet dan ook de drie getallen die het stuurt.</p>
+  <figure class="proef vast"><button type="button" id="midi">Verbind mijn klavier</button><p id="midi-tekst" class="uitkomst" aria-live="polite">Je browser vraagt eerst om toestemming.</p></figure>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>Met waarom je ze zou lezen. Alles is Engels.</p><ol class="literatuur">
+    <li>R.A. Moog, <i>Voltage-Controlled Electronic Music Modules</i> (Journal of the Audio Engineering Society, 1965). Het idee van spanning als gemeenschappelijke taal, door de bedenker zelf.</li>
+    <li>J.M. Chowning, <i>The Synthesis of Complex Audio Spectra by Means of Frequency Modulation</i> (Journal of the Audio Engineering Society, 1973). Een van de invloedrijkste artikelen over klank, en goed te volgen.</li>
+    <li>T. Stinchcombe, <a href="https://www.timstinchcombe.co.uk/synth/Moog_ladder_tf.pdf">Analysis of the Moog Transistor Ladder and Derivative Filters</a>. Leidt de formules voor beide ladders af uit het schema.</li>
+    <li>T. Stinchcombe, <a href="https://www.timstinchcombe.co.uk/index.php?pge=diode">Diode Ladder Filters</a>. Waarom 18 decibel niet klopt.</li>
+    <li>R. Whittle, <a href="https://www.firstpr.com.au/rwi/dfish/Devil-Fish-Manual.pdf">User Manual for the Devil Fish mods to the TB-303</a> (2019). De beste beschrijving van wat de TB-303 van binnen doet.</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. TB-303: <a href="https://www.roland.com/global/promos/303day/">Roland</a>, <a href="https://en.wikipedia.org/wiki/Roland_TB-303">Wikipedia</a> en <a href="https://djtechtools.com/2015/12/02/history-tb-303-rolands-accidental-legend">DJ TechTools</a>. De bronnen verschillen over het einde van de productie: Roland zegt minder dan twee jaar na de start, andere noemen 1984. Acid Tracks: <a href="https://en.wikipedia.org/wiki/Acid_Tracks">Wikipedia</a> en een <a href="https://daily.redbullmusicacademy.com/2012/12/dj-pierre-interview">interview met DJ Pierre</a>. Engeland: <a href="https://en.wikipedia.org/wiki/Acid_house">Acid house</a> en <a href="https://en.wikipedia.org/wiki/Second_Summer_of_Love">Second Summer of Love</a>. <a href="https://en.wikipedia.org/wiki/Synthesizing:_Ten_Ragas_to_a_Disco_Beat">Charanjit Singh</a>. Geschiedenis: <a href="https://en.wikipedia.org/wiki/Telharmonium">Telharmonium</a>, <a href="https://en.wikipedia.org/wiki/Theremin">theremin</a>, <a href="https://daily.bandcamp.com/features/tom-dissevelt-kid-baltan-fascinating-world-of-electronic-music-feature">NatLab</a>, <a href="https://en.wikipedia.org/wiki/Moog_synthesizer">Moog</a>, <a href="https://en.wikipedia.org/wiki/Switched-On_Bach">Switched-On Bach</a>, <a href="https://en.wikipedia.org/wiki/Minimoog">Minimoog</a>, <a href="https://en.wikipedia.org/wiki/Eminent_310_Unique">Eminent 310</a>, <a href="https://en.wikipedia.org/wiki/Prophet-5">Prophet-5</a>, <a href="https://en.wikipedia.org/wiki/Yamaha_DX7">DX7</a>, <a href="https://en.wikipedia.org/wiki/MIDI">MIDI</a>, <a href="https://en.wikipedia.org/wiki/Korg_M1">Korg M1</a> en <a href="https://en.wikipedia.org/wiki/Virtual_Studio_Technology">VST</a>. Gratis programma’s: <a href="https://en.audiofanzine.com/virtual-synth/editorial/articles/top/12-best-free-vst-synths-in-2026.html">Audiofanzine</a>. Prijs van de TD-3: <a href="https://www.thomann.nl/behringer_td_3_sr.htm">Thomann</a>, 30 december 2026.</p>
+  <p>Deze pagina hoort niet bij Roland of een andere fabrikant. De patronen en loopjes zijn voor deze pagina gemaakt, op het stukje Bach na.</p>
+</footer>
+
+<div class="balk" role="region" aria-label="Klavier">
+  <div class="balk-boven"><canvas id="kijker" aria-hidden="true"></canvas><p><span id="klank-naam">Zaagtand, filter open</span></p><button type="button" id="kaal">Begin opnieuw</button><div class="okt"><button type="button" id="lager" aria-label="Octaaf lager">−</button><span id="octaaf">C4</span><button type="button" id="hoger" aria-label="Octaaf hoger">+</button></div><button type="button" id="stil">Stop</button></div>
+  <div id="klavier" role="application" aria-label="Klavier. Speel met de letters A tot en met puntkomma, Z en X wisselen van octaaf."></div>
+</div>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="motor.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="speler.js?v=1"></script>
+<script src="toetsen.js?v=1"></script>
+<script src="golven.js?v=1"></script>
+<script src="filter.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="acid.js?v=1"></script>
+<script src="diep.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

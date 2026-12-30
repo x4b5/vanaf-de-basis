@@ -1,0 +1,53 @@
+/* Wat er achter een toets zit, in vijf soorten klavieren, en het frontpaneel met de vijf onderdelen van de synthesizer. */
+(function () {
+  'use strict';
+  const K = window.Klankmotor, S = window.Speler, { $, INKT, KLEUR, doek, lijn, vlak, keuze, teken, stil } = window.Teken, { bordje } = window.Helder;
+  /* klank: hoe we hem namaken. slag: noten die je hoort. */
+  const orgel = { golf: 'tabel', tab: { b: [1, 0.9, 0.55, 0.6, 0, 0.3, 0, 0.35], a: [] }, a: 0.008, d: 0.1, s: 1, r: 0.05 };
+  const SOORT = {
+    piano: { naam: 'Piano', klank: { golf: 'tabel', tab: { b: [1, 0.55, 0.32, 0.22, 0.13, 0.09, 0.06, 0.04, 0.03], a: [0, 0.2, 0.1] }, aantal: 3, ontstem: 5, cutoff: 700, env: 3, a: 0.002, d: 2.2, s: 0, r: 0.25 }, delen: [['Toets', [96, 218]], ['Hamer', [292, 172]], ['Snaar', [410, 112]], ['Zangbodem', [560, 214]]], tekst: 'Een hamer slaat tegen een snaar, en een houten plaat brengt die trilling over op de lucht. De klank ligt vast in hout en staal. Je bepaalt alleen hoe hard je slaat.' },
+    epiano: { naam: 'Elektrische piano', klank: { fm: 1.6, fmv: 1, fmd: 0.5, a: 0.002, d: 2, s: 0, r: 0.2 }, delen: [['Toets', [96, 218]], ['Hamer', [292, 172]], ['Metalen tong', [400, 112]], ['Spoel', [520, 112]], ['Versterker', [650, 170]]], tekst: 'De hamer slaat een stukje metaal aan. Een magneet met een spoel maakt daar een elektrisch signaal van, net als bij een elektrische gitaar. Het ontstaan is nog mechanisch, het geluid komt uit een luidspreker.' },
+    orgel: { naam: 'Elektrisch orgel', klank: orgel, delen: [['Toets als schakelaar', [96, 218]], ['Toonwiel', [380, 128]], ['Spoel', [500, 112]], ['Versterker', [650, 170]]], tekst: 'In een Hammondorgel draaien tientallen getande wielen langs spoelen, de hele tijd. De toets maakt alleen contact. Daarom klinkt een orgeltoon even hard door zolang je hem vasthoudt.' },
+    synth: { naam: 'Synthesizer', klank: { golf: 'zaag', aantal: 2, ontstem: 12, cutoff: 500, res: 0.35, env: 3, a: 0.01, d: 0.6, s: 0.4, r: 0.3 }, delen: [['Toets', [96, 218]], ['Oscillator', [318, 122]], ['Filter', [434, 122]], ['Versterker', [550, 122]]], tekst: 'Hier trilt niets. De toets kiest een elektrische spanning of een getal, en schakelingen maken daar een golf van. Elke stap heeft knoppen, dus de klank ligt niet vast. Dat is het verschil met alles hiernaast.' },
+    keyboard: { naam: 'Keyboard', klank: { golf: 'tabel', tab: { b: [1, 0.35, 0.5, 0.12, 0.22, 0.05, 0.1], a: [] }, aantal: 2, ontstem: 6, cutoff: 1800, env: 1.5, a: 0.004, d: 1.6, s: 0.12, r: 0.2 }, delen: [['Toets', [96, 218]], ['Chip met opnames', [386, 122]], ['Luidspreker', [630, 170]]], tekst: 'Wat in de winkel een keyboard heet, speelt meestal opnames van echte instrumenten af. Vaak zit er een meespelend orkest bij. Het is gemaakt om direct op te spelen, niet om zelf klanken te bouwen. In het Engels betekent keyboard gewoon klavier.' },
+    midi: { naam: 'MIDI-klavier', klank: null, delen: [['Toets met twee sensoren', [96, 218]], ['Chip', [330, 170]], ['Drie getallen', [480, 170]], ['Computer', [640, 150]]], tekst: 'Je hoort niets, en dat klopt. Een MIDI-klavier stuurt alleen berichten: welke toets, en hoe snel hij omlaag ging. Een ander apparaat of een computer maakt er geluid van.' }
+  };
+  let soort = 'piano', in_ = false, t0 = 0;
+  const L = (d, k = INKT, w = 4, v = 'none') => `<path d="${d}" fill="${v}" stroke="${k}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`, R = (x, y, b, h, v, r = 6, w = 3.5) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${r}" fill="${v}" stroke="${INKT}" stroke-width="${w}"/>`;
+  const luid = (x, y) => R(x, y, 84, 112, '#c9ced6') + `<circle cx="${x + 42}" cy="${y + 36}" r="13" fill="#fff" stroke="${INKT}" stroke-width="3.5"/><circle cx="${x + 42}" cy="${y + 78}" r="24" fill="#fff" stroke="${INKT}" stroke-width="3.5"/><circle class="${in_ ? 'bonk' : ''}" cx="${x + 42}" cy="${y + 78}" r="9" fill="${KLEUR.versterker}"/>`;
+  const klok = (x, y) => [0, 1, 2].map(i => `<path class="${in_ ? 'golfje' : ''}" style="animation-delay:${i * 0.12}s" d="M${x + i * 15} ${y - 20 - i * 9}q${12 + i * 4} ${20 + i * 9} 0 ${40 + i * 18}" fill="none" stroke="${INKT}" stroke-width="4" stroke-linecap="round" opacity="${in_ ? 1 : 0.18}"/>`).join('');
+  function plaat() {
+    const el = $('p-toets'), schaal = el.clientWidth / 760, maat = Math.max(16, 14.5 / (schaal || 1)), klein = schaal < 0.75, d = in_ ? 7 : 0, hamer = soort === 'piano' || soort === 'epiano', draad = soort === 'midi' || soort === 'keyboard';
+    let s = `<rect width="760" height="300" fill="#eef0f3"/><rect y="262" width="760" height="38" fill="#c98f5a"/>`;
+    s += `<g transform="rotate(${in_ ? -4 : 0} 220 240)">${R(20, 222, 210, 26, '#fff', 4)}${hamer ? L('M206 222V196', INKT, 6) : ''}</g>${R(212, 246, 16, 18, '#7b5230', 2)}`;
+    s += `<path d="M58 ${160 + d}q0 -14 14 -14t14 14v44q0 12 -14 12t-14 -12Z" fill="#f2b48c" stroke="${INKT}" stroke-width="3.5"/><path d="M64 ${206 + d}q8 6 16 0" fill="none" stroke="${INKT}" stroke-width="2.5"/>`;
+    if (hamer) s += `<g transform="rotate(${in_ ? -24 : 0} 218 190)">${L('M218 190H300', '#7b5230', 9)}${R(284, 160, 26, 40, '#fff', 8)}</g>`;
+    if (soort === 'piano') s += L(`M260 112Q${430} ${in_ ? 92 : 112} 600 112`, '#8d949f', 6) + (in_ ? L('M260 112Q430 132 600 112', '#c2c7cf', 4) : '') + R(250, 98, 14, 28, INKT, 3) + R(596, 98, 14, 90, '#7b5230', 3) + R(330, 206, 330, 16, '#d9a06a', 3) + L('M603 188V206', '#7b5230', 10) + klok(676, 190);
+    if (soort === 'epiano') s += R(330, 100, 16, 24, INKT, 3) + `<g transform="rotate(${in_ ? -3 : 0} 346 112)">${L('M346 112H474', '#8d949f', 8)}</g>` + R(492, 90, 50, 44, '#d9793a', 4) + [500, 509, 518, 527].map(x => L(`M${x} 92V132`, '#7a3a12', 3)).join('') + L('M542 112H580V170H608', KLEUR.rood, 5) + luid(608, 114) + klok(704, 170);
+    if (soort === 'orgel') s += `<g class="${stil ? '' : 'draait'}" style="transform-origin:380px 128px">${L(Array.from({ length: 24 }, (_, i) => { const a = i / 24 * 2 * Math.PI, r = i % 2 ? 58 : 46, b = a + Math.PI / 26; return `${i ? 'L' : 'M'}${380 + r * Math.cos(a)} ${128 + r * Math.sin(a)}L${380 + r * Math.cos(b)} ${128 + r * Math.sin(b)}`; }).join('') + 'Z', INKT, 3.5, '#b9c0ca')}<circle cx="380" cy="112" r="6" fill="${INKT}"/></g><circle cx="380" cy="128" r="9" fill="${INKT}"/>` + R(446, 106, 24, 44, '#e23a1c', 3) + R(470, 96, 54, 64, '#d9793a', 4) + [480, 491, 502, 513].map(x => L(`M${x} 98V158`, '#7a3a12', 3)).join('') + L('M524 128H560', KLEUR.rood, 5) + L(in_ ? 'M560 128L584 128' : 'M560 128L580 108', KLEUR.rood, 5) + L('M586 128V170H608', KLEUR.rood, 5) + `<circle cx="586" cy="128" r="5" fill="${INKT}"/>` + L('M150 214V88Q150 40 220 40H510Q572 40 572 92V104', '#8d949f', 3).replace('/>', ' stroke-dasharray="2 9"/>') + luid(608, 114) + klok(704, 170);
+    if (soort === 'synth') s += L('M150 214V122H270', KLEUR.stap, 7) + R(270, 84, 96, 76, KLEUR.osc) + L('M286 140L316 104V140L346 104V140', '#fff', 6) + L('M366 122H386', INKT, 5) + R(386, 84, 96, 76, KLEUR.filter) + L('M400 110H426Q444 110 452 142', '#fff', 6) + L('M482 122H502', INKT, 5) + R(502, 84, 96, 76, KLEUR.versterker) + L('M528 102V142L566 122Z', '#fff', 5, '#fff') + L('M598 122H650V114', INKT, 5) + luid(608, 114) + klok(704, 170);
+    if (soort === 'keyboard') s += L('M150 214V122H300', '#8d949f', 5) + R(300, 74, 172, 96, '#2c5f4a', 8) + [0, 1, 2, 3, 4, 5].map(i => L(`M${322 + i * 26} 74v-14M${322 + i * 26} 170v14`, '#8d949f', 5)).join('') + L('M318 122q8 -34 16 0t16 0q8 -52 16 0t16 0q8 -30 16 0t16 0q8 -18 16 0t16 0h8', '#fff', 4) + L('M472 122H560V170H608', KLEUR.rood, 5) + luid(608, 114) + klok(704, 170);
+    if (soort === 'midi') s += L('M150 214V170H290', '#8d949f', 5) + R(290, 138, 78, 64, INKT, 6) + L('M304 170h50', '#8d949f', 3) + L('M368 170H560', INKT, 9) + (in_ ? ['144', '60', '96'].map((g, i) => `<g class="pakje" style="animation-delay:${i * 0.18}s">${R(382 + i * 58, 152, 52, 36, KLEUR.stap, 6)}<text x="${408 + i * 58}" y="176" text-anchor="middle" style="font-size:19px;font-weight:600">${g}</text></g>`).join('') : '') + R(560, 98, 162, 104, '#fff', 8) + R(532, 206, 214, 20, '#c9ced6', 6) + L('M582 150h118', '#c9ced6', 5);
+    el.innerHTML = s + SOORT[soort].delen.map(([naam, naar], i) => { const hoog = i % 2 ? 64 : klein ? 34 : 26, x = Math.min(naar[0], klein ? 720 : 610); return bordje({ x: klein ? naar[0] + (i ? 0 : 22) : x, y: i ? hoog : 116, n: i + 1, naam: klein ? '' : naam, naar, maat }); }).join('');
+    $('toets-lijst').innerHTML = SOORT[soort].delen.map(([naam], i) => `<span><b>${i + 1}</b>${naam}</span>`).join('');
+  }
+  const kies = keuze($('soorten'), Object.fromEntries(Object.entries(SOORT).map(([k, v]) => [k, v.naam])), k => { soort = k; $('toets-tekst').textContent = SOORT[k].tekst; plaat(); sla(); }, 'piano');
+  let klok1 = 0;
+  async function sla() {
+    if (S.bezig) S.stop(); const k = SOORT[soort].klank; clearTimeout(klok1); in_ = true; plaat(); klok1 = setTimeout(() => { in_ = false; plaat(); }, 1300);
+    if (!k) S.stop(); else { await S.start(); S.even(k, SOORT[soort].naam); S.stuur('riff', { tempo: 60, lengte: 1e9, noten: [[0, 60, 4]] }); }
+  }
+  $('sla').addEventListener('click', sla); $('p-toets').addEventListener('click', sla); $('toets-tekst').textContent = SOORT.piano.tekst; teken(plaat);
+
+  /* het paneel: vijf onderdelen met hun stand van dit moment */
+  const vakken = [...document.querySelectorAll('.paneel canvas')];
+  const TEKEN = {
+    osc(c, b, h) { const p = S.patch, x = S.golf(p); lijn(c, x.map((v, i) => [6 + i * (b - 12) / (x.length - 1), h / 2 - v * (h / 2 - 8)]), '#fff', 4); },
+    filter(c, b, h) { const p = S.patch, n = 80, k = p.res * 4; lijn(c, Array.from({ length: n }, (_, i) => { const f = 40 * 450 ** (i / (n - 1)), d = p.cutoff > 17400 ? 0 : 20 * Math.log10(K.doorlaat.moog(f, p.cutoff, k) * (1 + 0.45 * k)); return [6 + i * (b - 12) / (n - 1), Math.min(h - 4, Math.max(5, h * 0.42 - d * h / 60))]; }), '#fff', 4); },
+    versterker(c, b, h) { vlak(c, [[b * 0.3, h * 0.18], [b * 0.3, h * 0.82], [b * 0.72, h * 0.5]], '#fff'); },
+    verloop(c, b, h) { lijn(c, S.vorm(S.patch).map(([x, y]) => [8 + x * (b - 16), h - 6 - y * (h - 14)]), '#fff', 4); },
+    lfo(c, b, h) { const d = S.patch.diepte, n = 60, q = Math.min(6, 1 + S.patch.lfo / 2); lijn(c, Array.from({ length: n }, (_, i) => [6 + i * (b - 12) / (n - 1), h / 2 - Math.sin(i / (n - 1) * 2 * Math.PI * q) * (3 + d * (h / 2 - 10))]), '#fff', 4); }
+  };
+  const paneel = () => vakken.forEach(v => { const { c, b, h } = doek(v); if (b) TEKEN[v.dataset.deel](c, b, h); });
+  S.luister.push(w => { if (w === 'klank') paneel(); }); S.paneel = paneel; window.Toets = { paneel };
+})();

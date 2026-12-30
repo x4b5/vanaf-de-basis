@@ -1,0 +1,43 @@
+/* De oscillator: een emmer die volloopt en kiept, de golfvormen met hun boventonen, zelf een golf tekenen, en ontstemmen. */
+(function () {
+  'use strict';
+  const K = window.Klankmotor, S = window.Speler, { $, INKT, KLEUR, doek, lijn, vlak, tekst, teken, loop, stil, spectrum, getal, hertz } = window.Teken;
+  const N = 200;
+  /* één periode van de gekozen golf, tussen -1 en 1 */
+  S.golf = p => {
+    if (p.fm) return Array.from({ length: N }, (_, i) => Math.sin(2 * Math.PI * i / N + p.fm * 0.6 * Math.sin(2 * Math.PI * p.fmv * i / N)));
+    if (p.golf === 'tabel' && p.tab) { const { b, a } = p.tab, x = Array.from({ length: N }, (_, i) => { let s = 0; for (let k = 0; k < b.length; k++) s += b[k] * Math.sin(2 * Math.PI * (k + 1) * i / N) + ((a && a[k]) || 0) * Math.cos(2 * Math.PI * (k + 1) * i / N); return s; }), t = Math.max(0.001, ...x.map(Math.abs)); return x.map(v => v / t); }
+    return Array.from({ length: N }, (_, i) => { const q = i / N; return p.golf === 'zaag' || p.golf === 'ruw' ? 2 * q - 1 : p.golf === 'blok' ? (q < p.breedte ? 1 : -1) : p.golf === 'driehoek' ? 1 - 4 * Math.abs(((q + 0.25) % 1) - 0.5) : Math.sin(2 * Math.PI * q); });
+  };
+
+  /* de emmer */
+  const kraan = $('kraan'), freq = () => 1.5 * (880 / 1.5) ** (+kraan.value / 100); let vul = 0.3, spoor = [], toen = 0, kiep = 0;
+  function emmer(t) {
+    const { c, b, h } = doek($('p-emmer')); if (!b) return; const dt = Math.min(0.05, (t - toen) / 1000 || 0), f = freq(), zicht = Math.min(f, stil ? 0.4 : 2.2); toen = t; vul += dt * zicht; kiep = Math.max(0, kiep - dt * 5); if (vul >= 1) { vul = 0; kiep = 1; } spoor.push(vul); const G = b < 560 ? 150 : 250, X = G + 20, W = b - X - 14, max = Math.round(W / 1.6); if (spoor.length > max) spoor.splice(0, spoor.length - max);
+    const e = b < 560 ? 86 : 104, x0 = (G - e) / 2, y1 = h - 44, eh = h - 124;
+    c.fillStyle = '#8d949f'; c.fillRect(0, 20, x0 + e / 2 + 9, 14); c.fillRect(x0 + e / 2 - 9, 20, 18, 26); c.fillStyle = KLEUR.rood; c.fillRect(x0 - 12, 8, 34, 8); c.fillRect(x0 + 1, 12, 8, 10);
+    c.fillStyle = '#5db7ff'; const dik = 3 + (+kraan.value / 100) * 12; c.fillRect(x0 + e / 2 - dik / 2, 46, dik, y1 - 46 - vul * eh);
+    c.save(); c.translate(x0 + e / 2, y1); c.rotate(-kiep * 0.5); c.beginPath(); c.moveTo(-e / 2, -eh - 8); c.lineTo(-e / 2 + 10, 0); c.lineTo(e / 2 - 10, 0); c.lineTo(e / 2, -eh - 8); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.save(); c.clip(); c.fillStyle = '#5db7ff'; c.fillRect(-e, -vul * eh, 2 * e, eh); c.restore(); c.strokeStyle = INKT; c.lineWidth = 4; c.beginPath(); c.moveTo(-e / 2, -eh - 8); c.lineTo(-e / 2 + 10, 0); c.lineTo(e / 2 - 10, 0); c.lineTo(e / 2, -eh - 8); c.stroke(); c.restore();
+    c.fillStyle = '#7b5230'; c.fillRect(x0 - 10, y1 + 4, e + 20, 9);
+    c.fillStyle = '#fff'; c.fillRect(X, 12, W, h - 48); lijn(c, spoor.map((v, i) => [X + W - (spoor.length - 1 - i) * 1.6, y1 - v * eh]), KLEUR.osc, 4); tekst(c, 'Hoe vol de emmer is', X + 10, 32, INKT, 'left', true); tekst(c, 'tijd', X + W - 8, h - 14, '#55555f', 'right');
+  }
+  function kraanTekst() { const f = freq(); $('o-kraan').textContent = f < 8 ? getal(f, 1) + ' keer per seconde' : getal(f) + ' keer per seconde'; $('kraan-tekst').textContent = f < 14 ? 'Je hoort losse tikken: elke keer dat de emmer kiept.' : f < 35 ? 'De tikken lopen in elkaar over. Rond twintig per seconde houdt je oor op met tellen en begint het een toon te horen.' : `Een toon van ${hertz(f)}. ${f < 110 ? 'Laag, met een duidelijke ratel.' : f < 400 ? 'Zo hoog als een zangstem.' : 'Hoog en scherp.'} De emmer in de tekening kiept langzamer dan je hoort.`; }
+  S.hoor('hoor-emmer', () => { S.even({ golf: 'zaag', a: 0.005, s: 1 }); S.houd(freq()); }); kraan.addEventListener('input', () => { kraanTekst(); if (S.bezig && S.bezig.knop.id === 'hoor-emmer') S.stuur('toon', freq()); }); kraanTekst(); loop($('p-emmer'), emmer); teken(() => emmer(toen));
+
+  /* golf en boventonen */
+  let eigen = Array.from({ length: 128 }, (_, i) => Math.sin(2 * Math.PI * i / 128) * 0.7 + 0.45 * Math.sin(6 * Math.PI * i / 128)); S.tab = K.boventonen(eigen);
+  const el = $('p-golf'), WAT = { zaag: 'Alle boventonen, elke volgende wat zwakker. Vol en scherp: de basis voor strijkers, koper en de meeste bassen.', blok: 'Bij een zuiver blok ontbreken de even boventonen. Dat klinkt hol, een beetje als een klarinet. Maak de puls smaller en de klank wordt nasaal.', driehoek: 'Ook alleen oneven boventonen, maar ze zakken heel snel weg. Zacht en rond, dicht bij een fluit.', sinus: 'Eén trilling, zonder boventonen. Zuiverder kan een klank niet zijn. Een filter kan hier niets meer uithalen.', tabel: 'Jouw golf. Elke knik en elke sprong die je tekent, komt terug als boventoon. Teken opnieuw om een andere klank te krijgen.' };
+  function golf() {
+    const p = S.patch, { c, b, h } = doek(el); if (!b) return; const smal = b < 620, W = smal ? b : b * 0.52, H = smal ? h * 0.5 : h, x = S.golf(p), g = [...x, ...x], m = H / 2, X = i => 14 + i * (W - 28) / (g.length - 1), Y = v => m - v * (H / 2 - 26);
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); lijn(c, [[14, m], [W - 14, m]], '#d5d8de', 2); lijn(c, g.map((v, i) => [X(i), Y(v)]), KLEUR.osc, 5); tekst(c, 'Twee trillingen', 12, 20, INKT, 'left', true); if (p.golf === 'tabel' && !p.fm) { c.setLineDash([4, 6]); lijn(c, [[W / 2, 30], [W / 2, H - 10]], '#8d949f', 2); c.setLineDash([]); }
+    const x0 = smal ? 0 : W + 14, y0 = smal ? H + 12 : 0, w = b - x0, hh = h - y0; c.fillStyle = '#fff'; c.fillRect(x0, y0, w, hh); tekst(c, 'Boventonen', x0 + 12, y0 + 20, INKT, 'left', true); const s = spectrum(x, 16), top = Math.max(...s), st = (w - 24) / 16; s.forEach((v, i) => { const db = Math.max(0, 1 + Math.log10(Math.max(1e-6, v / top)) / 1.8), bh = db * (hh - 66); c.fillStyle = i ? KLEUR.osc : INKT; c.fillRect(x0 + 12 + i * st + 2, y0 + hh - 24 - bh, st - 4, Math.max(2, bh)); if (i % 2 === 0) tekst(c, i + 1, x0 + 12 + (i + 0.5) * st, y0 + hh - 7, '#55555f', 'center'); });
+    $('golf-tekst').textContent = p.fm ? 'Deze klank is gemaakt met FM. Kies een golf om terug te gaan naar de oscillator.' : WAT[p.golf]; $('breed-vak').hidden = p.golf !== 'blok'; $('golf-hint').textContent = p.golf === 'tabel' ? 'Teken met je vinger of muis in het linkervak.' : 'De zwarte staaf is de grondtoon, de rest zijn boventonen op 2, 3, 4 keer die hoogte.'; el.style.touchAction = p.golf === 'tabel' ? 'none' : ''; el.style.cursor = p.golf === 'tabel' ? 'crosshair' : '';
+    const n = p.aantal, ct = p.ontstem; const zw = 220 * (2 ** (ct / 1200) - 1); $('ontstem').disabled = n < 2; $('ontstem-tekst').textContent = n < 2 ? 'Eén oscillator klinkt strak en dun.' : ct < 1 ? 'Precies gelijk gestemd: je hoort alleen dat het harder wordt.' : n === 2 ? `De twee lopen steeds in en uit de pas. Bij de noot A in het midden (220 Hz) zwelt het geluid ${getal(zw, 1)} keer per seconde aan.` : ct < 25 ? 'Zeven oscillatoren naast elkaar. Geen enkele valt nog op, samen klinken ze breed.' : 'Zeven oscillatoren ver uit elkaar: een muur van geluid, bekend uit trance.';
+  }
+  let pen = null; const punt = e => { const r = el.getBoundingClientRect(), b = r.width, smal = b < 620, W = smal ? b : b * 0.52, H = smal ? r.height * 0.5 : r.height, q = (((e.clientX - r.left - 14) / (W - 28)) * 2); return [Math.floor(Math.max(0, Math.min(0.9999, pen !== null || q < 1 ? q % 1 : q - 1)) * 128), Math.max(-1, Math.min(1, (H / 2 - (e.clientY - r.top)) / (H / 2 - 26))), q]; };
+  el.addEventListener('pointerdown', e => { if (S.patch.golf !== 'tabel' || S.patch.fm) return; const [i, v, q] = punt(e); if (q < 0 || q >= 2) return; el.setPointerCapture(e.pointerId); pen = [i, v]; eigen[i] = v; });
+  el.addEventListener('pointermove', e => { if (!pen) return; const [i, v] = punt(e); if (Math.abs(i - pen[0]) < 64) { const a = Math.min(i, pen[0]), z = Math.max(i, pen[0]); for (let k = a; k <= z; k++) eigen[k] = z === a ? v : pen[1] + (v - pen[1]) * (k - pen[0]) / (i - pen[0]); } pen = [i, v]; S.tab = K.boventonen(eigen); S.patch.tab = S.tab; golf(); S.paneel && S.paneel(); }); ['pointerup', 'pointercancel'].forEach(s => el.addEventListener(s, () => { if (pen) { pen = null; S.zet({ tab: K.boventonen(eigen) }); } }));
+  S.hoor('hoor-golf', () => S.riff('bas')); S.hoor('hoor-toon', () => S.houd(220));
+  document.querySelectorAll('[data-aantal]').forEach(k => k.addEventListener('click', () => S.zet({ aantal: +k.dataset.aantal, ontstem: S.patch.ontstem || (+k.dataset.aantal > 1 ? 10 : 0) })));
+  S.luister.push(w => { if (w === 'klank') { golf(); document.querySelectorAll('[data-aantal]').forEach(k => k.setAttribute('aria-pressed', +k.dataset.aantal === S.patch.aantal)); } }); addEventListener('resize', golf); S.tekenGolf = golf;
+})();
