@@ -23,7 +23,7 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
 - Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, speelt met clips zoals in Ableton Live, en leest hoe Live werkt en hoe je het met Claude bedient, staat in deze repo in `muziekproductie/`
 - AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
-- Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur, staat in deze repo in `notenleer/`
+- Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur; deel 2, `notenleer/harmonie/`, gaat van septiemakkoorden tot negatieve harmonie, staat in deze repo in `notenleer/`
 - Synthesizers: je bouwt een klank uit oscillator, filter en verloop, hoort de hele geschiedenis in ruim zeventig instrumenten, leert de Engelse termen en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
@@ -152,6 +152,9 @@ De foto's in `ai-en-milieu/foto/` komen van Wikimedia Commons, met maker en lice
 In `notenleer/` is één liedje de rode draad: Vader Jacob, als trappen van de ladder in `theorie.js`. Daar staan ook de toonnamen, ladders, akkoorden en het ruwheidsmodel, zonder browser, dus ook in Node na te rekenen.
 `schrift.js` tekent bladmuziek en klavieren als SVG, met tekens uit `tekens.js` (omgezet uit het lettertype Bravura, SIL Open Font License). `klank.js` maakt al het geluid; er zijn geen geluidsbestanden. Daarna een bestand per onderdeel: `kop.js`,
 `hoogte.js`, `ladder.js`, `balk.js`, `ritme.js`, `samen.js` (canon en akkoorden), `mineur.js` en `blad.js` (uitvoeringstekens en liedjes raden). Een liedje erbij om te raden: een regel in `LIEDJES` in `theorie.js`, plus toonsoort en hint in `blad.js`.
+`notenleer/harmonie/` is deel 2 en gebruikt `theorie.js`, `tekens.js`, `klank.js`, `schrift.js` en `notenleer.css` van deel 1: wijzig je die, verhoog dan `?v=` in beide `index.html`-bestanden. `leer.js` rekent zonder browser: akkoorden met spelling (`'G:7'`),
+stemvoering, spiegelen, het Tonnetz en de profielen van Krumhansl en Kessler. `beeld.js` tekent stemmen als banen, tonen in de tijd en de kring. Daarna `trappen.js` (de zeven akkoorden, stemvoering), `spanning.js` (dominanten, lenen, moduleren, Tristan),
+`driehoek.js` (Tonnetz, Coltrane), `negatief.js` (spiegelen, Vader Jacob in negatief, de luisterproef) en `werkbank.js` (de kop en het zelf harmoniseren).
 De foto's in `notenleer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `synthesizers/` zit geen enkel geluidsbestand. `motor.js` rekent al het geluid uit en draait op twee plekken: als AudioWorklet in de browser, en gewoon op de pagina (of in Node) voor de tekeningen en om na te rekenen. Daarin zitten het klavier met acht

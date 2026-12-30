@@ -1,7 +1,7 @@
 /* De canon, akkoorden bouwen, akkoorden onder de melodie, en vaste akkoordreeksen. */
 (function () {
   'use strict';
-  const N = window.Noten, S = window.Schrift, K = window.Klank, { $, f } = S, lied = N.zet(N.JACOB, { s: 28 }); let stemmen = 4;
+  const N = window.Noten, S = window.Schrift, K = window.Klank, { $, f, stapel } = S, lied = N.zet(N.JACOB, { s: 28 }); let stemmen = 4;
   const ST = [0, 0, -12, 0], bouw = () => N.canon(lied, stemmen, +$('wacht').value);
   function canon() {
     const c = bouw(), el = $('p-canon'), b = S.svg(el, 10), rh = b < 560 ? 40 : 52, h = stemmen * rh + 22, X = t => t / c.eind * b; S.svg(el, h); let s = '';
@@ -17,9 +17,6 @@
   let kies = new Set([60, 64, 67]); const DRIE = { C: [60, 64, 67], Dm: [62, 65, 69], Em: [64, 67, 71], F: [65, 69, 72], G: [67, 71, 74], Am: [69, 72, 76], Bdim: [71, 74, 77] };
   // zwarte toetsen als mol of kruis spellen, zoals het in het akkoord hoort
   function spel(ms) { const a = N.akkoord(ms), t = a ? a.grond : 0; return ms.map(m => { const k = N.rest(m, 12); if ([0, 2, 4, 5, 7, 9, 11].includes(k)) return { s: [0, , 1, , 2, 3, , 4, , 5, , 6][k] + 7 * (Math.floor(m / 12) - 1), alt: 0, m }; const af = N.rest(k - t, 12), mol = a ? [3, 6, 10].includes(af) || (af === 0 && [3, 10, 8, 1].includes(k)) : true; const laag = m - 1, l = [0, , 1, , 2, 3, , 4, , 5, , 6]; return mol ? { s: l[N.rest(m + 1, 12)] + 7 * (Math.floor((m + 1) / 12) - 1), alt: -1, m } : { s: l[N.rest(laag, 12)] + 7 * (Math.floor(laag / 12) - 1), alt: 1, m }; }); }
-  function stapel(el, groepen, { kruisen = 0, onder = [], sleutel = 'g' } = {}) { // hele noten boven elkaar
-    const alle = groepen.flat(), b = S.svg(el, 10), sp = 13, on = S.SLEUTEL[sleutel].onder, top = Math.max(on + 8, ...alle.map(n => n.s)), laag = Math.min(on, ...alle.map(n => n.s)), y = (1.3 + (top - on - 8) / 2) * sp, h = y + 4 * sp + ((on - laag) / 2 + 1) * sp + 30; S.svg(el, h); const [k, x0] = S.begin(0, y, sp, { sleutel, kruisen }), w = (b - x0) / groepen.length; let s = S.lijnen(0, b, y, sp) + k;
-    groepen.forEach((g, i) => { const x = x0 + w * (groepen.length > 1 ? i + 0.5 : 0.35); s += `<g class="noot" data-i="${i}">`; let vorig = -9, opzij = false, al = 0; [...g].sort((a, c) => a.s - c.s).forEach(n => { const kl = N.KLEUR[N.letter(n.s)], yy = S.hoog(n.s, sleutel, y, sp); opzij = n.s - vorig === 1 && !opzij; vorig = n.s; const nx = x + (opzij ? 1.6 * sp : 0); s += S.hulp(nx, n.s, sleutel, y, sp) + S.teken('heel', nx - 0.84 * sp, yy, sp, kl); if (n.alt) s += S.teken(n.alt > 0 ? 'kruis' : 'mol', x - (2.2 + (al++ % 2) * 1.1) * sp, yy, sp, kl); }); if (onder[i]) s += S.zeg(onder[i], x, h - 8, 16, 'class="vet"'); s += '</g>'; }); el.innerHTML = s; }
   function akkoord() {
     const ms = [...kies].sort((a, b) => a - b), n = spel(ms), a = ms.length > 2 && N.akkoord(ms); S.klavier($('p-akkoord'), { van: 60, tot: 79, aan: Object.fromEntries(n.map(q => [q.m, { kleur: N.KLEUR[N.letter(q.s)], tekst: N.naam(N.letter(q.s), q.alt) }])), h: 140, kies: m => { kies.has(m) ? kies.delete(m) : kies.size < 5 && kies.add(m); K.een(m, 0.6); akkoord(); } });
     stapel($('p-akkoordbalk'), [n]); $('hoor-akkoord').disabled = !ms.length; const gr = a && n.find(q => N.rest(q.m, 12) === a.grond), gn = gr && N.naam(N.letter(gr.s), gr.alt);
