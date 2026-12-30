@@ -67,3 +67,14 @@ math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding:
   .flitsvak { grid-template-columns: 1fr 104px; gap: 14px; } #flits-licht { height: 104px; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* een scene: verhaal met een foto ernaast */
+main > section > .scene { max-width: none; margin-top: 48px; } .scene { display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 20rem); gap: 20px 48px; align-items: start; justify-content: space-between; } .scene h3 { margin: 0; } .scene > div > * + * { margin-top: 14px; } .scene .foto { margin: 0; }
+.scene.alleen { grid-template-columns: minmax(0, 44rem); }
+main blockquote { margin: 22px 0 !important; padding-left: 20px; border-left: 6px solid var(--fel); } blockquote p { font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.35 var(--titel); } main blockquote footer { margin: 8px 0 0; padding: 0; border: 0; display: block; font: 400 .9375rem/1.5 var(--tekst); }
+/* verwante onderwerpen */
+main > section > .verwanten { max-width: none; } .verwanten { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; } main .verwanten a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .verwanten img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; } .verwanten b { font: 400 1.35rem/1.15 var(--titel); overflow-wrap: break-word; hyphens: auto; } .verwanten a:hover b { text-decoration: underline; } .verwanten span { font-size: 1rem; line-height: 1.45; }
+@media (max-width: 860px) { .scene { grid-template-columns: minmax(0, 1fr); } .scene .foto { max-width: 20rem; } .scene .foto.breed { max-width: none; } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.15rem; } .verwanten span { font-size: .9375rem; } }
+.scene a, .tijdland a { text-decoration-color: currentColor; } .blok > .kolom > .scene, .tijdland, #verwant h2, #verwant .verwanten { grid-column: 1 / -1; } .blok > .kolom > .scene { margin-top: 36px; } main blockquote { border-left-color: var(--ti); } #open blockquote, .scene blockquote p { font-size: clamp(1.2rem, 1.9vw, 1.45rem); font-weight: 700; } .verwanten b { font-weight: 800; }
+.tijdland { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 60px; align-items: start; margin-block: 44px; } #open .tijdland .proef { background: #eef2f9; } #p-zon { max-width: 520px; margin-inline: auto; } .tijdland .knoppen button[aria-pressed=false] { color: var(--ti); border-color: var(--ti); }
+@media (max-width: 900px) { .tijdland { grid-template-columns: minmax(0, 1fr); } }
