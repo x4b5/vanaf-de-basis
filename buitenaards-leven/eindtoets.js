@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'buitenaards-leven', vragen: [
+  { vraag: 'Op aarde begon het leven vroeg. Waarom bewijst dat niet dat leven overal makkelijk ontstaat?', naar: 'een-voorbeeld',
+    goed: ['Alleen na een vroeg begin kijkt er iemand terug', 'Daarna duurde het nog ruim vier miljard jaar tot er mensen waren. Een planeet met een laat begin krijgt nooit terugkijkers.'],
+    fout: [['We weten eigenlijk niet of het leven hier vroeg begon', 'Dat past goed bij de metingen: ongeveer 4,2 miljard jaar geleden. Het punt is wat je eruit mag afleiden.'], ['De aarde is de enige planeet met water', 'Er zijn meer plekken met water, zoals onder het ijs van manen.']] },
+  { vraag: 'Welke vondst in de lucht van een planeet is de sterkste aanwijzing voor leven?', naar: 'signalen',
+    goed: ['Zuurstof en methaan samen', 'Die twee ruimen elkaar op. Zijn ze er allebei, dan moet iets ze steeds aanvullen.'],
+    fout: [['Heel veel zuurstof, zonder iets anders', 'Zuurstof kan ook overblijven als fel sterlicht water splitst. Eén gas is veel zwakker bewijs.'], ['Methaan, want dat maken alleen levende wezens', 'Methaan komt ook uit vulkanen en uit water dat met gesteente reageert.']] },
+  { vraag: 'Een krant kopt: "Mogelijk leven op verre planeet." Wat vraag je als eerste?', naar: 'meetlat',
+    goed: ['Kan dit ook zonder leven ontstaan?', 'Daar strandden de meeste beweringen. Geen enkele kwam tot nu toe voorbij trede drie van de zeven.'],
+    fout: [['Hoe ver weg staat die planeet?', 'De afstand maakt meten lastig, maar zegt niets over wat het signaal betekent.'], ['Hoe beroemd is de onderzoeker?', 'Ook bekende groepen zaten ernaast. Het gaat om andere verklaringen en een tweede aanwijzing.']] },
+  { vraag: 'Europa en Enceladus staan ver van de zon. Hoe blijft het water onder hun ijs toch vloeibaar?', naar: 'werelden',
+    goed: ['Hun planeet kneedt ze warm', 'Hun baan is een beetje ovaal, dus de aantrekkingskracht verandert steeds. Dat werkt als een paperclip die je heen en weer buigt.'],
+    fout: [['Het ijs laat zonlicht door en houdt het vast', 'Zo ver weg is daar veel te weinig zonlicht voor.'], ['Er zit zoveel zout in dat het nooit bevriest', 'Zout helpt een beetje, maar zonder warmte van binnen bevriest zo’n zee alsnog.']] },
+  { vraag: 'Waarom willen onderzoekers op Mars twee meter diep boren, en niet zeven centimeter?', naar: 'boren',
+    goed: ['Dichter bij het oppervlak breekt straling de sporen af', 'Mars heeft geen dikke dampkring. Dieper in de grond blijven organische stoffen veel langer heel.'],
+    fout: [['Dieper zit vloeibaar water waarin nu dieren leven', 'Dat is nergens aangetoond. Ze zoeken vooral naar resten van vroeger.'], ['Bovenin ligt alleen stof dat van de aarde is meegekomen', 'De grond is van Mars zelf. Hij ligt daar alleen al heel lang in de straling.']] },
+  { vraag: 'Een telescoop bekijkt tientallen planeten zoals de aarde en vindt nergens leven. Wat heb je geleerd?', naar: 'niets',
+    goed: ['Dat leven niet op bijna elke planeet zit', 'Hoeveel het zegt, hangt af van hoe goed je leven had herkend als het er was.'],
+    fout: [['Niets, de zoektocht is mislukt', 'Ook niets vinden sluit iets uit. Leven op bijna elke planeet valt dan af.'], ['Dat we alleen zijn in de Melkweg', 'Daarvoor heb je veel te weinig bekeken. Zelfs als maar 10 procent van zulke planeten leven heeft, zijn het er nog miljarden.']] },
+  { vraag: 'Jocelyn Bell zag pieken met een vast ritme. Wat pleitte tegen een zender van buitenaardse wezens?', naar: 'luisteren', kop: 'Jocelyn Bell en de groene mannetjes',
+    goed: ['Er was er nog een, op een heel andere plek', 'Ook verschoof het ritme niet, wat wel zou gebeuren bij een planeet die rond een ster draait. Het was een pulsar.'],
+    fout: [['Het ritme was te onregelmatig voor een zender', 'Het was juist heel strak: steeds een seconde en een derde.'], ['Het signaal is daarna nooit meer teruggekomen', 'Dat geldt voor het Wow-signaal. Het signaal van Bell kwam steeds terug, en juist daardoor kon ze het uitzoeken.']] },
+  { vraag: 'Gemiddeld geeft de som van Drake miljoenen beschavingen. Toch vonden onderzoekers uit Oxford ruim 50 procent kans dat we alleen zijn. Hoe kan dat?', naar: 'schatten',
+    goed: ['Sommige stappen kennen we bijna niet', 'Een paar heel grote uitkomsten trekken het gemiddelde omhoog. Bij veel andere komt dezelfde som uit op niemand.'],
+    fout: [['Een van de twee sommen bevat een rekenfout', 'Het is dezelfde som. Het verschil zit in het eerlijk meenemen van wat je niet weet.'], ['Zij telden alleen beschavingen heel dichtbij', 'De kans ging over de hele Melkweg.']] }
+] };

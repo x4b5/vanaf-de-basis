@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'oneindigheid', vragen: [
+  { vraag: 'Het oneindige hotel is vol, en er staat één gast aan de balie. Welke opdracht roep je om?', naar: 'hotel',
+    goed: ['Iedereen één kamer verder', 'Iedereen heeft daarna een eigen kamer, want na elke kamer komt er nog een. Kamer 1 is vrij.'],
+    fout: [['De nieuwe gast neemt de laatste kamer', 'Er is geen laatste kamer. De nieuwe gast zou eeuwig blijven lopen.'], ['Dat kan niet, want vol is vol', 'Bij een gewoon hotel klopt dat. Hier houden de kamers niet op.']] },
+  { vraag: 'Er komt een bus met oneindig veel reizigers bij het volle hotel. Wat werkt?', naar: 'hotel', kop: 'Bedenk een betere omroep',
+    goed: ['Iedereen naar het dubbele van zijn kamernummer', 'De gasten zitten dan in de even kamers. Alle oneven kamers komen vrij, en dat zijn er oneindig veel.'],
+    fout: [['Iedereen verhuist precies duizend kamers verder', 'Dan komen er duizend kamers vrij. Dat is veel, maar niet oneindig veel.'], ['Iedereen oneindig veel kamers verder', 'Een gast moet naar een kamer met een nummer. "Oneindig" is geen kamernummer.']] },
+  { vraag: 'Zijn er meer gewone getallen dan even getallen?', naar: 'evenveel',
+    goed: ['Nee, ze passen precies in paren', '1 bij 2, 2 bij 4, 3 bij 6. Er blijft niets over, en dat betekent hier evenveel.'],
+    fout: [['Ja, precies twee keer zoveel', 'Dat klopt zolang je ergens stopt. Bij rijen zonder einde past er bij elk getal een even getal.'], ['Zoiets kun je bij oneindig nooit zeggen', 'Dat vond Galileo ook. Cantor koos één betekenis van evenveel, en daarmee kan het wel.']] },
+  { vraag: 'Tussen elke twee breuken liggen weer oneindig veel breuken. Passen ze allemaal op een lijst?', naar: 'bussen', kop: 'Dezelfde truc nummert alle breuken',
+    goed: ['Ja, als je de goede volgorde kiest', 'Loop schuin door het schema van tellers en noemers. Dan komt elke breuk een keer aan de beurt.'],
+    fout: [['Nee, want er zijn er te veel', 'Het lijken er meer, maar het zijn er evenveel als telgetallen.'], ['Ja, gewoon van klein naar groot', 'Zo lukt het juist niet. Na een breuk is er geen volgende, want er zit altijd nog iets tussen.']] },
+  { vraag: 'Iemand zegt een lijst te hebben met alle getallen tussen 0 en 1. Hoe laat Cantor zien dat er een ontbreekt?', naar: 'diagonaal',
+    goed: ['Hij maakt een getal dat van elke regel verschilt', 'Van regel 1 op de eerste plek, van regel 2 op de tweede, en zo verder. Het staat dus nergens.'],
+    fout: [['Hij zoekt de hele lijst na tot er een mist', 'Een oneindige lijst kun je niet helemaal nalopen. Zijn truc werkt voor elke lijst tegelijk.'], ['Hij laat zien dat de lijst nooit ophoudt', 'Dat is op zich geen probleem. De lijst met breuken houdt ook nooit op, en is toch compleet.']] },
+  { vraag: 'Je zet het ontbrekende getal alsnog op de lijst. Is die nu wel compleet?', naar: 'diagonaal',
+    goed: ['Nee, dezelfde truc levert een nieuw getal op', 'Elke lijst mist er minstens een, hoe vaak je hem ook aanvult.'],
+    fout: [['Ja, want er ontbrak maar één getal en dat staat er nu op', 'De truc wees er één aan. Doe hem opnieuw en er is weer een ander.'], ['Ja, als je dit oneindig vaak doet', 'Ook dan heb je weer een lijst, en ook op die lijst werkt de schuine lijn.']] },
+  { vraag: 'Heeft een lange lijn meer punten dan een korte?', naar: 'lijn',
+    goed: ['Nee, evenveel', 'Trek stralen vanuit één punt door beide lijnen. Bij elk punt op de ene hoort er precies een op de andere.'],
+    fout: [['Ja, want er past meer op', 'Lengte en aantal punten zijn twee verschillende dingen. Zelfs een vierkant heeft er niet meer.'], ['Ja, naar verhouding van de lengte', 'Dan zou een centimeter minder punten hebben dan een meter. Met de stralen zie je dat het gelijk opgaat.']] },
+  { vraag: 'Bestaat er een grootste oneindigheid?', naar: 'trap',
+    goed: ['Nee, er is altijd een grotere', 'Er zijn altijd meer clubs dan gasten. Van clubs kun je weer clubs maken, en die trap houdt niet op.'],
+    fout: [['Ja, alle punten op een lijn', 'Die zijn met meer dan de hotelkamers. Maar ook daarboven ligt weer iets groters.'], ['Ja, want oneindig is per definitie het grootste', 'Er zijn verschillende maten oneindig. Wat niet op een lijst past, is al groter dan wat er wel op past.']] }
+] };
