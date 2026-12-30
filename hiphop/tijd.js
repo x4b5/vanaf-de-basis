@@ -26,7 +26,7 @@
     }
     el.querySelector('.jaren').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) laat(+b.dataset.i); }); addEventListener('resize', teken); laat(0); return laat;
   });
-  $('vakken-lijst').innerHTML = T.map(t => `<a href="#vak-${t.id}"><b>${t.van.startsWith('V') ? t.van : t.begin || t.van.slice(0, 4)}</b>${t.kort}</a>`).join('');
+  $('vakken-lijst').innerHTML = T.map(t => `<a href="#vak-${t.id}"><b>${t.van.startsWith('V') ? t.van : t.van.slice(0, 4)}</b>${t.kort}</a>`).join('');
 
   /* het overzicht: opzij het jaar, omhoog het tempo van de beat op deze pagina. Alles van voor 1968 staat in een smalle strook links. */
   const el = $('p-eeuw'), vroeg = alles.filter(s => s.op < 1968); let wijs = -1, plek = [];
