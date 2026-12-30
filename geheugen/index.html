@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="geheugen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Het geheugen, vanaf de basis</title>
+<meta name="description" content="Hoe onthoud je, waarom vergeet je, en waarom herinner je je dingen die er nooit waren? Negen proeven op jezelf, met tien woordparen als rode draad. Zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sansita+Swashed:wght@600&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="geheugen.css?v=1">
+</head>
+<body>
+<header class="kop" id="begin">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Het geheugen</h1>
+    <p class="lede">Onthouden voelt als een opname terugkijken. Zo werkt het niet. Je brein bewaart losse stukken en knoopt ze elke keer opnieuw aan elkaar, met alle fouten van dien. Dat merk je het best aan jezelf, dus we beginnen met iets om te onthouden.</p>
+    <div class="proef vast kopproef">
+      <p id="paren-tekst" class="uitkomst" aria-live="polite"></p>
+      <div id="paren-doos"></div>
+      <svg id="p-paren" role="img" aria-label="Tien knopen links en tien rechts. Elk woordpaar is een draad ertussen: rood hangt nog, grijs en gerafeld is kwijt."></svg>
+      <div class="rij"><button type="button" class="doe" id="paren-start">Laat de tien paren zien</button></div>
+    </div>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De theorie en de bewijzen staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="nu">
+  <h2>In het nu past bijna niets</h2>
+  <p>Iemand noemt een telefoonnummer en jij zoekt een pen. Het stukje geheugen dat het nummer zolang vasthoudt, heet het <b>werkgeheugen</b>. Het is verrassend klein, en het loopt leeg zodra je aan iets anders denkt. Meet hoe lang jouw rij is.</p>
+  <figure class="proef vast">
+    <p class="scherm los" id="span-scherm"></p>
+    <form id="span-form" class="invoer"><input type="text" id="span-in" inputmode="numeric" autocomplete="off" aria-label="De cijfers die je zag" disabled><button type="submit" class="doe" id="span-knop">Begin met vier cijfers</button></form>
+    <p id="span-tekst" class="uitkomst" aria-live="polite">Je ziet ze één voor één. Na twee missers stopt de proef.</p>
+    <svg id="p-span" role="img" aria-label="Twaalf knopen op een rij. De rode draad loopt tot jouw langste rij."></svg>
+  </figure>
+  <p>In 1956 schreef George Miller over ‘het magische getal zeven, plus of min twee’. Dat getal bleef hangen, maar het is te rooskleurig. Je zegt de cijfers stiekem in jezelf op en je maakt groepjes. Haal je die hulp weg, dan blijven er drie tot vijf dingen over.</p>
+  <h3>Waarom een ding geen vaste maat heeft</h3>
+  <p>Vier dingen klinkt hopeloos weinig. Het wordt draaglijk doordat jij bepaalt wat één ding is. Je krijgt twee keer twaalf letters, telkens vier seconden.</p>
+  <figure class="proef vast">
+    <p class="scherm los" id="brok-scherm"></p>
+    <form id="brok-form" class="invoer"><input type="text" id="brok-in" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="De letters die je nog weet" disabled><button type="submit" class="doe" id="brok-knop">Eerste rij</button></form>
+    <p id="brok-tekst" class="uitkomst" aria-live="polite">Spaties hoef je niet te typen.</p>
+  </figure>
+  <p>Wat je al weet, maakt nieuwe dingen kleiner. Een schaker ziet geen twintig stukken maar een bekende opening. Een muzikant leest geen twaalf noten maar een loopje. Daarom leert een beginner zo traag: elk onderdeel telt nog apart. Wie iets uitlegt, kan daar rekening mee houden door niet meer dan drie of vier nieuwe dingen tegelijk te brengen.</p>
+  <details class="diep"><summary>Hoe je vier meet: veranderde er een knoop?</summary><div class="diep-in">
+    <p>Cijfers kun je in jezelf opzeggen, kleuren op een scherm die maar een derde seconde te zien zijn niet. Steven Luck en Edward Vogel gebruikten dat in 1997. Je ziet gekleurde rondjes, even niets, en dan weer rondjes. Is er een van kleur veranderd? Hieronder doe je twintig rondes, met vier of acht rondjes.</p></div>
+    <svg id="p-kleur" role="img" aria-label="Gekleurde rondjes die kort te zien zijn."></svg>
+    <div class="rij"><button type="button" class="doe" id="kleur-knop">Begin</button><button type="button" id="kleur-ja" disabled>Er veranderde een</button><button type="button" id="kleur-nee" disabled>Alles is gelijk</button></div>
+    <p id="kleur-tekst" class="uitkomst" aria-live="polite">Kies na elke ronde. Gokken mag, de formule houdt daar rekening mee.</p>
+    <div class="formule"><math display="block"><mrow><mi>K</mi><mo>=</mo><mi>N</mi><mo>·</mo><mo stretchy="false">(</mo><mi>H</mi><mo>−</mo><mi>F</mi><mo stretchy="false">)</mo></mrow></math></div>
+    <div class="diep-in"><p><i>N</i> is het aantal rondjes, <i>H</i> het deel van de veranderingen dat je zag, en <i>F</i> het deel van de gelijke rondes waarin je ten onrechte ‘veranderd’ zei. Wie alles gokt, heeft <i>H</i> gelijk aan <i>F</i>, en dan is <i>K</i> nul. Zo haalt de formule van Nelson Cowan het gokken eruit. De formule hoort eigenlijk bij een versie waarin maar één rondje terugkomt. Hier kom je er iets te laag mee uit, omdat je alle rondjes moet nalopen.</p>
+    <p>Of het werkgeheugen echt uit losse vakjes bestaat, is niet beslist. Een andere uitleg is dat je één voorraad aandacht verdeelt: bij meer dingen onthoud je alles, maar vager.</p></div></details>
+</section>
+
+<section id="aandacht">
+  <h2>Je hebt duizenden fietsen gezien</h2>
+  <p>Je zou denken dat iets er vanzelf in slijt als je het maar vaak genoeg ziet. Test het. Bouw een fiets zoals je hem kent, zonder uit het raam te kijken.</p>
+  <figure class="proef vast">
+    <svg id="p-fiets" role="img" aria-label="Een fiets die verandert met jouw keuzes voor frame, trappers en ketting."></svg>
+    <div class="naast"><div><p><b>Welk frame?</b></p><div class="rij" id="fiets-0" role="group" aria-label="Frame"></div><p><b>Waar zitten de trappers?</b></p><div class="rij" id="fiets-1" role="group" aria-label="Trappers"></div></div><div><p><b>Waar loopt de ketting vanaf de trappers?</b></p><div class="rij" id="fiets-2" role="group" aria-label="Ketting"></div><button type="button" class="doe" id="fiets-knop">Kijk hem na</button></div></div>
+    <p id="fiets-tekst" class="uitkomst" aria-live="polite">Kies alle drie de onderdelen.</p>
+  </figure>
+  <p>De Britse psycholoog Rebecca Lawson liet mensen zo’n fiets kiezen en tekenen. Van de mensen die zelden fietsten, koos ruim een derde een onmogelijke ketting, en een derde een frame waarmee je niet kunt sturen. Fietsers deden het veel beter, met fouten bij minder dan een op de tien. Wie elke dag fietst, heeft hier dus een voorsprong.</p>
+  <p>Zien is niet genoeg. Je bewaart vooral waar je iets mee moest. Voor het herkennen van een fiets hoef je de ketting nooit te bekijken, dus deed je dat niet. Hetzelfde geldt voor de sleutels die je ‘zomaar ergens’ neerlegde: ze zijn niet vergeten, ze zijn nooit opgeslagen.</p>
+</section>
+
+<section id="hoofd">
+  <h2>De man die elke dag opnieuw begon</h2>
+  <p>In 1953 werd Henry Molaison geopereerd omdat hij zware epilepsie had. Hij was 27. De chirurg haalde aan beide kanten een stuk weg uit het midden van zijn hersenen, met daarin een groot deel van de <b>hippocampus</b>. De aanvallen namen af. Maar nieuwe gebeurtenissen bleven niet meer hangen. Artsen die hij jarenlang zag, moesten zich telkens weer voorstellen.</p>
+  <p>Toch was zijn geheugen niet weg. Hij kon een gesprek voeren, een rijtje cijfers vasthouden en over zijn jeugd vertellen. Zo bleek dat ‘het geheugen’ uit verschillende delen bestaat. Klik ze aan.</p>
+  <figure class="proef vast">
+    <div class="naast"><svg id="p-hoofd" role="group" aria-label="Doorsnede van het hoofd met zes genummerde onderdelen."></svg><div><p id="hoofd-tekst" class="uitkomst" aria-live="polite"></p><div class="cijferlijst" id="hoofd-lijst"></div></div></div>
+  </figure>
+  <div class="met-foto"><div class="tekst"><p>De hippocampus dankt zijn naam aan zijn vorm. Het is het oude woord voor zeepaardje, en wie hem voorzichtig losmaakt, snapt waarom. Hij is ongeveer zo lang als je pink.</p></div><figure class="foto"><img src="foto/zeepaardje.jpg" width="798" height="511" alt="Links een uitgeprepareerde menselijke hippocampus met een gebogen staart, rechts een zeepaardje met dezelfde vorm." loading="lazy"><figcaption>Een menselijke hippocampus met zijn uitloper naast een zeepaardje. Preparaat en foto: <a href="https://commons.wikimedia.org/wiki/File:Hippocampus_and_seahorse_cropped.JPG">László Seress, bijgesneden door Anthonyhcole</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure></div>
+  <h3>Proef: leren zonder het te merken</h3>
+  <p>Brenda Milner liet Molaison een ster natrekken terwijl hij alleen een spiegel zag. Dat gaat eerst belabberd. Drie dagen later ging het veel beter, en elke keer zei hij dat hij dit nog nooit had gedaan. Zijn hand herinnerde zich wat hij zelf niet wist.</p>
+  <p>Sleep over het gele vlak. De pen in de ster volgt je, maar <b>omhoog en omlaag zijn omgedraaid</b>. Blijf in de witte baan en ga één keer rond. Loslaten mag, je gaat verder waar je was.</p>
+  <figure class="proef vast">
+    <div class="spiegels"><svg id="p-spiegel" role="img" aria-label="Een ster met een witte baan en de pen."></svg><div id="spiegel-vlak" tabindex="0" role="application" aria-label="Sleepvlak. Met de pijltjestoetsen kan het ook.">Sleep hier met je vinger of muis</div></div>
+    <p id="spiegel-tekst" class="uitkomst" aria-live="polite">De klok loopt zodra je beweegt. Pijltjestoetsen werken ook.</p>
+    <div class="rij"><button type="button" class="doe" id="spiegel-weer">Zet de ster opnieuw klaar</button></div>
+    <svg id="p-ronden" role="img" aria-label="Tijd en fouten per ronde." hidden></svg>
+  </figure>
+  <p>Kennis die je kunt vertellen en vaardigheden die je alleen kunt doen, worden dus apart bewaard. Daarom verleer je fietsen niet, en daarom helpt het zo weinig om alleen te lezen hoe je moet zwemmen.</p>
+  <details class="diep"><summary>De indeling, en waar ze piept</summary><div class="diep-in">
+    <p>De gebruikelijke indeling heeft twee takken. <b>Declaratief</b> geheugen kun je onder woorden brengen: gebeurtenissen die je meemaakte (episodisch) en feiten (semantisch). <b>Niet-declaratief</b> geheugen toon je door het te doen: vaardigheden, gewoontes, een schrikreactie die is aangeleerd, en sneller herkennen wat je net zag.</p>
+    <p>Bij Molaison was de scheiding niet zo schoon als het leerboek zegt. In 1966 tekende hij uit zijn hoofd een kloppende plattegrond van het huis waar hij sinds 1958 woonde, dus van na de operatie. Jaren van elke dag erdoorheen lopen hadden toch iets achtergelaten. Een scan liet later zien dat achterin een stuk van zijn hippocampus nog zat, al was het gekrompen. Ook waren de amygdala en omliggende schors weggehaald. Wat hij kwijt was, kwam dus niet alleen door de hippocampus.</p>
+    <p>Een tweede discussie gaat over tijd. Volgens de klassieke uitleg heb je de hippocampus na verloop van tijd niet meer nodig, omdat de schors het overneemt. Een andere uitleg zegt dat hij nodig blijft voor levendige herinneringen aan één moment, en dat alleen de kale feiten losraken. Molaisons oudste herinneringen waren opvallend feitelijk, wat bij die tweede uitleg past.</p>
+    <p>In de tekening zijn de onderdelen in één vlak gelegd. In het echt liggen hippocampus, amygdala en striatum niet precies in het midden en heb je ze dubbel.</p></div></details>
+</section>
+
+<section id="ophalen">
+  <h2>Hoe zat het met het anker?</h2>
+  <p>Je hebt intussen cijfers, letters, een fiets en een ster in je hoofd gehad. Tijd om terug te gaan naar de tien paren.</p>
+  <figure class="proef vast">
+    <p id="mid-tekst" class="uitkomst" aria-live="polite"></p>
+    <div id="mid-doos"></div>
+  </figure>
+  <p>Zelf ophalen kost moeite en herlezen gaat vanzelf. Toch is het de moeite die helpt. Henry Roediger en Jeffrey Karpicke lieten studenten een tekst leren. De ene groep las hem daarna nog eens, de andere schreef op wat ze nog wist. Kies wanneer de toets kwam.</p>
+  <figure class="proef vast">
+    <div class="rij" id="ophaal-keus" role="group" aria-label="Wanneer was de toets"></div>
+    <svg id="p-ophaal" role="img" aria-label="Balken met het deel van de tekst dat beide groepen nog wisten."></svg>
+    <p id="ophaal-tekst" class="uitkomst" aria-live="polite"></p>
+    <figcaption>Deel van de tekst dat ze nog wisten. Bron: Roediger en Karpicke (2006), 120 studenten.</figcaption>
+  </figure>
+  <p>Een herinnering ophalen is dus geen neutrale handeling, zoals een boek uit de kast pakken. Elke keer dat je hem vindt, wordt de weg ernaartoe beter begaanbaar. Boek dicht en zelf vertellen wat erin stond is daarom een betere manier van leren dan met een markeerstift herlezen.</p>
+</section>
+
+<section id="cel">
+  <h2>Wat er verandert als je iets leert</h2>
+  <p>In je hersenen zitten zo’n 86 miljard zenuwcellen. Ze raken elkaar net niet. Op de plek waar twee cellen elkaar bijna raken, de <b>synaps</b>, steekt een stofje de spleet over. Komt het aan de overkant terecht in een ontvanger, dan krijgt de volgende cel een zetje. Hoeveel ontvangers daar zitten, ligt niet vast. Verander het zelf.</p>
+  <figure class="proef vast">
+    <svg id="p-cel" role="img" aria-label="Doorsnede van een synaps: zender met blaasjes, spleet, en een doorn met rode ontvangers en een blauw slot."></svg>
+    <p class="onder">1 zender, 2 blaasjes met boodschapperstof, 3 spleet, 4 ontvangers, 5 slot met dop, 6 doorn van de volgende cel</p>
+    <div class="rij"><button type="button" class="doe" id="cel-een">Eén signaal</button><button type="button" id="cel-samen">Laat ze samen vuren</button><button type="button" id="cel-weinig">Lang en traag prikkelen</button><button type="button" id="cel-weer">Begin opnieuw</button></div>
+    <p id="cel-tekst" class="uitkomst" aria-live="polite">Geef eerst één signaal en kijk naar het antwoord.</p>
+    <svg id="p-antwoord" role="img" aria-label="Staafjes met het antwoord van de volgende cel op elk signaal."></svg>
+  </figure>
+  <p>Het blauwe slot is het slimme deel. Er zit een dop in die pas loslaat als de zender een stofje stuurt én de ontvanger op dat moment zelf al actief is. Zo merkt de verbinding dat twee dingen samen gebeurden: het gezicht en de naam, de geur en de keuken van je oma. Alleen dan komen er ontvangers bij.</p>
+  <div class="met-foto"><div class="tekst"><p>Een herinnering zit dus niet in één cel. Ze zit in het patroon van sterkere verbindingen tussen heel veel cellen. Dezelfde cel doet mee aan een heleboel herinneringen. Het lijkt op een kleed, waarin je ook geen draad kunt aanwijzen als ‘de bloem’.</p>
+    <p>Hoe dat weefsel loopt, zag Santiago Ramón y Cajal al door zijn microscoop. Hij kleurde een paar cellen tegelijk en tekende ze na. De pijltjes geven aan welke kant de signalen volgens hem op gingen. Dat klopte.</p></div>
+  <figure class="foto"><img class="heel" src="foto/cajal.jpg" width="687" height="1280" alt="Pentekening van vertakte zenuwcellen in een gekrulde band, met letters en pijltjes." loading="lazy"><figcaption>De hippocampus van een knaagdier, getekend door Santiago Ramón y Cajal, uit een boek van 1911. Beeld: <a href="https://commons.wikimedia.org/wiki/File:CajalHippocampus.jpeg">Wikimedia Commons</a>, publiek domein, gecomprimeerd.</figcaption></figure></div>
+  <details class="diep"><summary>Wie vuurt eerst? Twintig milliseconden beslissen</summary><div class="diep-in">
+    <p>‘Samen’ blijkt heel nauw te luisteren. Guo-qiang Bi en Mu-ming Poo lieten in 1998 twee cellen uit een rattenhippocampus zestig keer na elkaar vuren, met steeds hetzelfde tijdsverschil. Vuurde de zender binnen zo’n 20 milliseconden vóór de ontvanger, dan werd de verbinding sterker. Kwam hij er vlak na, dan werd ze zwakker.</p></div>
+    <svg id="p-volgorde" role="img" aria-label="Grafiek van de verandering van de verbinding tegen het tijdsverschil."></svg>
+    <label for="dt">Ontvanger vuurt na de zender <output id="o-dt" for="dt"></output></label><input type="range" id="dt" min="-100" max="100" value="10">
+    <p id="volgorde-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="formule"><math display="block"><mrow><mi>Δ</mi><mi>w</mi><mo>=</mo><mi>A</mi><mo>·</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">|</mo><mi>Δ</mi><mi>t</mi><mo stretchy="false">|</mo><mo>/</mo><mi>τ</mi></mrow></msup></mrow></math></div>
+    <div class="diep-in"><p>Δ<i>w</i> is de verandering van de sterkte, Δ<i>t</i> het tijdsverschil. Voor versterken is <i>A</i> 0,78 en <i>τ</i> 17 milliseconden, voor verzwakken −0,27 en 34 milliseconden. Zo leert een verbinding iets dat op oorzaak en gevolg lijkt. In levend weefsel hangt de regel ook af van hoe snel er wordt gevuurd en van stoffen als dopamine. Zie hem als een van de regels.</p>
+    <p>Het sterker worden zelf heet <b>langetermijnpotentiatie</b>, LTP. Tim Bliss en Terje Lømo beschreven het in 1973 bij konijnen: na korte salvo’s van prikkels bleef het antwoord urenlang groter. De rode ontvangers heten AMPA-receptoren, het blauwe slot is de NMDA-receptor en de dop is een magnesiumion. Bij langer leren groeien er ook nieuwe doorns. Kunstmatige netwerken leren op een verwante manier, met getallen die sterker of zwakker worden. Dat zie je gebeuren bij <a href="../hoe-ai-leert/">hoe AI leert</a>.</p></div></details>
+  <details class="diep"><summary>Een herinnering aanzetten met een lampje</summary><div class="diep-in">
+    <p>Is zo’n patroon cellen nu echt de herinnering, of alleen iets wat ermee samengaat? In de groep van Susumu Tonegawa in Boston maakten onderzoekers de cellen die bij muizen actief waren in een bepaalde kooi gevoelig voor licht. Zo’n groep cellen heet een <b>engram</b>. Schenen ze er later licht op, dan verstijfden de muizen van angst om iets dat in een andere kooi was gebeurd.</p>
+    <p>In 2013 gingen Steve Ramirez en Xu Liu een stap verder. Ze merkten de cellen voor kooi A, waar niets ergs gebeurde. Daarna zetten ze die cellen aan met licht terwijl de muis in kooi B een schok kreeg. Terug in kooi A verstijfde de muis, hoewel daar nooit een schok was geweest. In een nieuwe kooi deed ze dat niet. De onderzoekers hadden een valse herinnering gemaakt. Zulke proeven kunnen niet bij mensen, dus wat dit voor ons betekent, blijft een afgeleide.</p></div></details>
+</section>
+
+<section id="vergeten">
+  <h2>Vergeten gaat snel, en dan langzaam</h2>
+  <div class="met-foto"><div class="tekst">
+    <p>Hermann Ebbinghaus wilde vergeten meten zoals je een temperatuur meet. Hij had één proefpersoon, zichzelf. Rond 1880 leerde hij honderden lijsten met onzinlettergrepen, zoals ZOF en DAX, wachtte een tijd en leerde ze opnieuw. Ging dat de tweede keer sneller, dan was er kennelijk iets blijven hangen.</p>
+    <p>Stel dat de tweede keer leren na een dag nog een kwart minder tijd kostte. Dan had hij 25 procent bespaard. Wat denk je dat het was?</p>
+  </div><figure class="foto"><img src="foto/ebbinghaus.jpg" width="500" height="661" alt="Portret van een man met een grote baard en een brilletje." loading="lazy"><figcaption>Hermann Ebbinghaus (1850–1909), onderzoeker en enige proefpersoon. Foto: <a href="https://commons.wikimedia.org/wiki/File:Ebbinghaus2.jpg">maker onbekend</a>, publiek domein.</figcaption></figure></div>
+  <figure class="proef vast">
+    <svg id="p-kromme" role="img" aria-label="Grafiek van de bespaarde leertijd over 31 dagen."></svg>
+    <label for="gok">Bespaard na één dag <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="100" value="70">
+    <div class="rij"><button type="button" class="doe" id="gok-knop">Laat de kromme zien</button></div>
+    <p id="gok-tekst" class="uitkomst" aria-live="polite">Zet de gele stip waar jij denkt.</p>
+  </figure>
+  <p>In 2012 deed Joeri Dros aan de Universiteit van Amsterdam het over. Hij stopte er zo’n zeventig uur in en vond bijna dezelfde kromme, met alleen na een maand een lagere waarde. Het gaat wel om onzinwoorden. Iets wat betekenis heeft, waar je al veel van weet of wat je raakt, vervaagt veel trager.</p>
+  <h3>Plan het zelf: vier keer leren, wanneer?</h3>
+  <p>Je hebt een toets en tijd voor vier korte leermomenten. Zet ze op de strook. Elke knoop in de grafiek is een leermoment. Let op hoe steil de lijn daarna daalt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="plan-voor"></div>
+    <div id="plan-strook" role="group" aria-label="Dertig dagen. Klik om een leermoment te plaatsen of weg te halen."></div>
+    <label for="toets">Toets <output id="o-toets" for="toets"></output></label><input type="range" id="toets" min="7" max="90" value="30">
+    <svg id="p-plan" role="img" aria-label="Grafiek van de kans dat je een woord nog weet, vanaf het eerste leermoment tot de toets."></svg>
+    <p id="plan-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Vier keer achter elkaar voelt goed, want je kent alles. Juist daardoor voegt de vierde keer weinig toe. Wacht je tot het begint weg te zakken, dan kost ophalen moeite en blijft het langer. Dat heet <b>gespreid leren</b>. Hoe verder weg de toets, hoe groter de tussenpozen mogen zijn.</p>
+  <h3>Vannacht gaat het verder</h3>
+  <p>Een deel van het werk doe je slapend. In diepe slaap spelen de hippocampus en de schors de dag nog eens af. Björn Rasch en Jan Born lieten mensen de plekken van kaartjes leren in een rozengeur. Kregen ze die geur ’s nachts tijdens de diepe slaap weer, dan wisten ze de volgende dag 97 procent van de plekken, tegen 86 procent zonder geur. Een nacht doorhalen voor een toets kost je dus twee keer: je leert slechter en je bewaart slechter. Hoe zo’n nacht is opgebouwd, stel je in bij <a href="../slaap/#stadia">slaap</a>.</p>
+  <p>En waarom blijft een liedje van twintig jaar geleden wel hangen? Maat, rijm en melodie perken in wat er kan volgen, zodat elk stuk het volgende oproept. Daar gaat <a href="../muziek-in-je-brein/#oorwurm">muziek in je brein</a> over.</p>
+  <details class="diep"><summary>Het model achter de planner</summary><div class="diep-in">
+    <p>De planner gebruikt een model van Philip Pavlik en John Anderson uit 2005, met de waarden die zij vonden bij veertig mensen die Japanse woordjes leerden. Elke herhaling laat een spoor na dat vervaagt met een macht van de tijd. De sterkte <i>m</i> is de som van alle sporen:</p>
+    <div class="formule"><math display="block"><mrow><mi>m</mi><mo>=</mo><mi>ln</mi><mspace width="0.2em"/><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>t</mi><mi>i</mi><mrow><mo>−</mo><msub><mi>d</mi><mi>i</mi></msub></mrow></msubsup></mrow></math></div>
+    <div class="formule"><math display="block"><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo>+</mo><mi>c</mi><mspace width="0.15em"/><msup><mi>e</mi><msub><mi>m</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></msup></mrow></math></div>
+    <p>Hier is <i>t<sub>i</sub></i> de tijd sinds herhaling <i>i</i> in seconden, en <i>d<sub>i</sub></i> de snelheid waarmee dat spoor vervaagt. Daarin zit de clou. Is de herinnering op het moment van herhalen nog sterk, dan is <i>m</i> hoog en vervaagt het nieuwe spoor snel. Daarom levert stampen weinig op. De kans dat je het woord vindt, is</p>
+    <div class="formule"><math display="block"><mrow><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo stretchy="false">(</mo><mi>τ</mi><mo>−</mo><mi>m</mi><mo stretchy="false">)</mo><mo>/</mo><mi>s</mi></mrow></msup></mrow></mfrac></mrow></math></div>
+    <p>met <i>a</i> = 0,167, <i>c</i> = 0,232, <i>s</i> = 0,252 en <i>τ</i> = −0,669. Na het eerste uur telt de tijd maar voor 3,1 procent mee, omdat er buiten de les minder is dat stoort. Eén leermoment is hier drie keer langs hetzelfde woord.</p>
+    <p>De waarden zijn gemeten tot een week. Alles daarna is doorgetrokken, dus neem de procenten met een korrel zout en kijk naar het verschil tussen de plannen. Dat verschil is wel gemeten. Nicholas Cepeda en collega’s lieten 1.350 mensen feitjes leren, met een herhaling na een tussenpoos en een toets tot een jaar later:</p></div>
+    <div class="diep-in"><ul><li>Toets na 7 dagen: beste tussenpoos 1 dag, 10 procent meer onthouden dan zonder tussenpoos.</li><li>Na 35 dagen: 11 dagen, 59 procent meer.</li><li>Na 70 dagen: 21 dagen, 111 procent meer.</li><li>Na 350 dagen: 21 dagen, 77 procent meer.</li></ul>
+    <p>Het model hierboven kiest bij lange termijnen een langere tussenpoos dan deze mensen nodig hadden. Een herhaling die je te laat doet, kan ook mislukken, en dat zit er niet in.</p></div></details>
+  <details class="diep"><summary>Waarom vergeten geen mankement is</summary><div class="diep-in">
+    <p>Er zijn minstens drie redenen waarom iets weg kan zijn. De verbinding is verzwakt. Een andere herinnering lijkt er te veel op en zit in de weg, zoals je oude wachtwoord bij je nieuwe. Of de aanwijzing ontbreekt: in je oude school schieten je namen te binnen die je thuis niet kon vinden.</p>
+    <p>Dat laatste betekent dat ‘kwijt’ vaak ‘onvindbaar’ is. Ebbinghaus’ maat vangt dat mooi, want ook een lijst waarvan hij niets meer kon opzeggen, leerde hij sneller terug. In 2026 beschreven onderzoekers sporen van vergeten combinaties van gezichten en voorwerpen in de hippocampus van veertig mensen, die nog doorwerkten in hun gokken. Beoordelaars noemden het bewijs nog onvolledig.</p>
+    <p>Een geheugen dat alles bewaart, zou slecht zijn in wat je ermee wilt: het gemiddelde zien, oude informatie laten vallen en een nieuwe situatie herkennen die nét anders is.</p>
+    <p>De kromme van Ebbinghaus zelf is</p>
+    <div class="formule"><math display="block"><mrow><mi>Q</mi><mo>=</mo><mfrac><mn>1,84</mn><mrow><msup><mrow><mo stretchy="false">(</mo><msub><mi>log</mi><mn>10</mn></msub><mspace width="0.15em"/><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>1,25</mn></msup><mo>+</mo><mn>1,84</mn></mrow></mfrac></mrow></math></div>
+    <p>met <i>t</i> in minuten en <i>Q</i> het bespaarde deel. De herhaling uit Amsterdam merkte op dat de meetpunten vanaf één dag vaak iets boven een vloeiende lijn liggen. Dat zou het werk van de slaap kunnen zijn, maar deze proef kan dat niet aantonen.</p></div></details>
+</section>
+
+<section id="vals">
+  <h2>Je herinnert je dingen die er niet waren</h2>
+  <p>Hieronder komen twee lijsten van twaalf woorden voorbij. Daarna krijg je losse woorden en zeg je of ze in de lijst stonden.</p>
+  <figure class="proef vast">
+    <p class="scherm" id="vals-scherm"></p>
+    <div class="rij"><button type="button" class="doe" id="vals-knop">Laat de lijsten zien</button><button type="button" id="vals-ja" disabled>Stond erbij</button><button type="button" id="vals-nee" disabled>Stond er niet bij</button></div>
+    <p id="vals-tekst" class="uitkomst" aria-live="polite">Het duurt een minuut.</p>
+    <svg id="p-vals" role="img" aria-label="Per woord of je zei dat het erbij stond. Rood is terecht herkend, blauw gestreept is door je brein ingevuld, grijs is niet herkend." hidden></svg>
+  </figure>
+  <p>Elke lijst draait om één woord dat ontbreekt. Je brein bewaart niet alleen de woorden, het bewaart ook waar het over ging, en vult het gat bij het ophalen vanzelf. In het bekendste onderzoek herkenden studenten het ontbrekende woord bijna even vaak als de woorden die er echt stonden: 84 tegen 86 procent. Vaak wisten ze het ook nog zeker.</p>
+  <h3>Een film die niemand heeft gemaakt</h3>
+  <div class="met-foto"><div class="tekst">
+    <p>Op 4 oktober 1992 boorde een vrachtvliegtuig van El Al zich in twee flats in de Bijlmer. Tien maanden later vroegen Hans Crombag, Willem Albert Wagenaar en Peter van Koppen aan 193 mensen of ze de televisiebeelden hadden gezien van het moment waarop het vliegtuig de flat raakte. <b>107 van hen, 55 procent, zeiden ja.</b> In een tweede groep, met rechtenstudenten, was het 66 procent. Velen wisten ook nog hoe het vliegtuig vloog en wanneer de brand begon.</p>
+    <p>Die beelden bestaan niet. Niemand heeft de inslag gefilmd. Mensen hadden de nasleep gezien, erover gepraat en zich voorgesteld hoe het gegaan moest zijn. Daarna waren ze kwijt welke stukken uit welke bron kwamen.</p>
+  </div><figure class="foto"><img src="foto/monument.jpg" width="960" height="720" alt="Lange betonnen wand met regels tekst van bewoners, met mozaïektegels op de grond ervoor." loading="lazy"><figcaption>Het monument voor de Bijlmerramp, met zinnen van bewoners. Foto: <a href="https://commons.wikimedia.org/wiki/File:Monument_Bijlmerramp.jpg">Tasja</a>, publiek domein, verkleind.</figcaption></figure></div>
+  <h3>Eén woord in de vraag</h3>
+  <p>Ook een vraag kan een herinnering kleuren. Elizabeth Loftus en John Palmer lieten in 1974 filmpjes zien van een botsing. Iedereen kreeg dezelfde vraag over de snelheid, op één werkwoord na. Kies het werkwoord.</p>
+  <figure class="proef vast">
+    <div class="rij" id="auto-keus" role="group" aria-label="Kies het werkwoord"></div>
+    <svg id="p-auto" role="img" aria-label="Twee auto’s en een schaal met de geschatte snelheid."></svg>
+    <p id="auto-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Een week later werd gevraagd of er gebroken glas lag. Dat lag er niet. Van de mensen met de felste vraag zag 32 procent toch glas, van de mensen met de neutralere vraag 14 procent. Daarom moet een politieverhoor open vragen stellen, en daarom is zekerheid geen bewijs. Iemand die zich vergist, liegt meestal niet.</p>
+  <details class="diep"><summary>Verandert een herinnering elke keer dat je haar ophaalt?</summary><div class="diep-in">
+    <p>In 2000 leerden ratten in het lab van Joseph LeDoux een toon te vrezen. Haalde Karim Nader die herinnering een dag later weer op en blokkeerde hij vlak daarna de aanmaak van eiwitten in de amygdala, dan was de angst verdwenen. Zonder ophalen gebeurde er niets. Het idee werd dat een opgehaalde herinnering even los komt te liggen en opnieuw vastgezet moet worden: <b>reconsolidatie</b>.</p>
+    <p>Je leest vaak dat dit ook bij mensen is bewezen en dat elke herinnering een kopie van een kopie is. Dat gaat te ver. Een overzicht uit 2023 van Natalie Schroyens, Tom Beckers en Laura Luyten in Leuven laat zien dat proeven bij mensen geregeld niet te herhalen zijn en dat bijna geen enkele aan alle voorwaarden voldoet. Dat herinneringen veranderen staat vast. Of dat via dit mechanisme gaat, niet.</p>
+    <p>De proef met de woordenlijsten heet DRM, naar James Deese, Henry Roediger en Kathleen McDermott. Een verklaring is dat elk woord het thema een beetje meeactiveert, tot het net zo bekend aanvoelt als de rest. In de tweede proef uit 1995 zeiden deelnemers bij het merendeel van die herkenningen dat ze zich het verschijnen van het woord echt herinnerden. De Nederlandse lijsten hier zijn voor deze pagina gemaakt en niet geijkt.</p></div></details>
+</section>
+
+<section id="huis">
+  <h2>Leg het neer in een huis</h2>
+  <p>Losse woorden zijn lastig, plekken niet. Je weet zonder moeite waar thuis de kapstok hangt en wat er rechts van de deur staat. Redenaars in de oudheid maakten daar al gebruik van: ze legden in gedachten elk onderdeel van hun toespraak op een plek in een gebouw en liepen er tijdens het spreken langs. Het heet een <b>geheugenpaleis</b>. Probeer het met acht boodschappen.</p>
+  <figure class="proef vast">
+    <svg id="p-huis" role="img" aria-label="Opengewerkt huis met acht genummerde plekken: deurmat, kapstok, bank, fornuis, trap, bad, bed en zolder."></svg>
+    <p id="huis-tekst" class="uitkomst" aria-live="polite">Je loopt langs acht plekken en legt overal iets neer. Neem de tijd voor het plaatje. Hoe gekker, hoe beter.</p>
+    <form id="huis-form" class="invoer"><input type="text" id="huis-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wat ligt er op deze plek"><button type="submit" class="doe">Verder</button></form>
+    <button type="button" class="doe" id="huis-knop">Open de voordeur</button>
+  </figure>
+  <p>Drie dingen helpen tegelijk. Je maakt van een saai woord een beeld waar je aandacht aan geeft. Je hangt het aan iets wat er al zit. En de route vertelt je bij het ophalen waar je moet zoeken, zodat je niet in het wilde weg rondtast.</p>
+  <p>Geheugenkampioenen doen precies dit. Een groep onderzoekers, onder wie Martin Dresler uit Nijmegen, legde hun 72 woorden voor. De kampioenen wisten er na twintig minuten gemiddeld 71, gewone mensen 40. Daarna oefenden 51 beginners zes weken: een derde met een geheugenpaleis, een derde met een ander geheugenspel en een derde niet. De paleisgroep ging sterk vooruit en wist vier maanden later nog steeds ruim 22 woorden meer dan bij het begin. Hun brein was niet bijzonder. Hun methode wel.</p>
+  <p>Het blijft een techniek voor lijstjes. Je onthoudt er niet beter door waar je bril ligt, en begrijpen doet het niet voor je.</p>
+</section>
+
+<section id="ouder">
+  <h2>Wanneer vergeten bij het leven hoort</h2>
+  <p>Je geheugen gaat niet op één dag achteruit. In een internetonderzoek met bijna 50.000 deelnemers lag de top voor cijferrijtjes rond je dertigste. De woordenschat groeide door tot na je zestigste. Wat trager wordt, is vooral het zoeken: een naam op het puntje van je tong die een uur later vanzelf komt, hoort daarbij.</p>
+  <p>Volgens de Hersenstichting is iets vergeten of je sleutels kwijt zijn heel normaal. Dementie ziet er anders uit. Iemand vergeet dan vooral nieuwe dingen, zoals wat er die ochtend gebeurde, en krijgt ook moeite met andere zaken, zoals koken, praten of de weg vinden. De klachten worden steeds erger, en vaak merkt de omgeving het eerder dan de persoon zelf.</p>
+  <p>Herken je dat bij jezelf of iemand anders, ga dan naar de <b>huisarts</b>. Ook een depressie, een burn-out, een verstoorde schildklier of medicijnen kunnen je geheugen dwarszitten, en daar is vaak iets aan te doen. De proeven op deze pagina zeggen niets over dementie. Alzheimer Nederland schatte het aantal mensen met dementie voor 2025 op 320.000 en verwacht er in 2050 610.000, vooral doordat er meer ouderen komen.</p>
+</section>
+
+<section id="uitkomst">
+  <h2>Nog één keer de tien paren</h2>
+  <p>Sinds het begin is er van alles overheen gekomen. Wat hangt er nog?</p>
+  <figure class="proef vast">
+    <p id="eind-tekst" class="uitkomst" aria-live="polite"></p>
+    <div id="eind-doos"></div>
+    <svg id="p-eind" role="img" aria-label="De tien woordparen als draden. Rood weet je nog, grijs en gerafeld is kwijt." hidden></svg>
+  </figure>
+  <h3>Wat je hieraan hebt</h3>
+  <ul>
+    <li><b>Doe het boek dicht</b> en vertel wat erin stond. Ophalen is leren.</li>
+    <li><b>Spreid.</b> Vier keer een kwartier over twee weken verslaat één avond van een uur.</li>
+    <li><b>Hang het ergens aan.</b> Een plek, een beeld of iets wat je al weet.</li>
+    <li><b>Slaap erop.</b></li>
+    <li><b>Schrijf op wat ertoe doet</b>, meteen. Dat iets levendig en zeker voelt, bewijst niet dat het klopt.</li>
+  </ul>
+  <h3>Wat je over jezelf hebt gemeten</h3>
+  <ul class="uitslag" id="uitslag"></ul>
+  <button type="button" id="wis">Wis mijn uitslagen</button>
+  <p class="bij">Dit blijft in je eigen browser. Het zijn proeven om iets te merken, geen medische of psychologische tests.</p>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>De oorspronkelijke bronnen, met waarom je ze zou lezen. Bijna alles is Engels.</p><ol class="literatuur">
+    <li>N. Cowan, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034">The magical mystery four</a> (2010). Leesbaar overzicht van waarom het er drie tot vijf zijn. Het <a href="https://pubmed.ncbi.nlm.nih.gov/11515286/">grote artikel</a> is van 2001.</li>
+    <li>R. Lawson, <a href="https://liverpool.ac.uk/~rlawson/Cycology.htm">The science of cycology</a> (2006). De fietsen, met de tekeningen van deelnemers.</li>
+    <li>S. Corkin, <a href="https://mechanism.ucsd.edu/bill/teaching/f10/phil149/corkin.whatnewwithHM.2002.pdf">What’s new with the amnesic patient H.M.?</a> (2002). Door de onderzoeker die hem tientallen jaren volgde.</li>
+    <li>H. Roediger en J. Karpicke, <a href="https://www.gwern.net/docs/spaced-repetition/2006-roediger.pdf">Test-enhanced learning</a> (2006). Ophalen tegen herlezen.</li>
+    <li>G. Bi en M. Poo, <a href="https://www.cnbc.cmu.edu/~tai/nc19journalclubs/Bi_Poo_STDP_10464.full.pdf">Synaptic modifications in cultured hippocampal neurons</a> (1998). Wie vuurt eerst.</li>
+    <li>S. Ramirez e.a., <a href="https://www.science.org/doi/abs/10.1126/science.1239073">Creating a false memory in the hippocampus</a> (2013). De muizen en het licht.</li>
+    <li>J. Murre en J. Dros, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928">Replication and analysis of Ebbinghaus’ forgetting curve</a> (2015). Alle meetpunten van toen en nu.</li>
+    <li>P. Pavlik en J. Anderson, <a href="https://www.gwern.net/docs/www/act-r.psy.cmu.edu/f4b85d71f1bd93309c094119607097a071bb09e3.pdf">Practice and forgetting effects on vocabulary memory</a> (2005). Het model achter de planner.</li>
+    <li>N. Cepeda e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">Spacing effects in learning: a temporal ridgeline of optimal retention</a> (2008). Hoe lang je moet wachten.</li>
+    <li>B. Rasch, J. Born e.a. (2007), <a href="https://www.nature.com/news/2007/070305/full/news070305-10.html">samengevat door Nature</a>. Rozengeur in de diepe slaap.</li>
+    <li>H. Roediger en K. McDermott, <a href="https://personality-project.org/revelle/syllabi/classreadings/rm95/rm95.html">Creating false memories</a> (1995). De woordenlijsten.</li>
+    <li>H. Crombag, W.A. Wagenaar en P. van Koppen, <a href="https://petervankoppen.nl/ewExternalFiles/1996%20Crashing%20memories.pdf">Crashing memories and the problem of ‘source monitoring’</a> (1996). De film van de Bijlmerramp die er niet is.</li>
+    <li>E. Loftus en J. Palmer, <a href="https://gwern.net/doc/psychology/cognitive-bias/1974-loftus.pdf">Reconstruction of automobile destruction</a> (1974).</li>
+    <li>N. Schroyens, T. Beckers en L. Luyten, <a href="https://link.springer.com/content/pdf/10.3758/s13423-022-02173-2.pdf">Appraising reconsolidation theory and its empirical validation</a> (2023). Waarom voorzichtigheid past.</li>
+    <li>M. Dresler e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5439266">Mnemonic training reshapes brain networks to support superior memory</a> (2017), met het <a href="https://www.eurekalert.org/news-releases/750131">persbericht</a>.</li>
+    <li>J. Hartshorne en L. Germine, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4441622/">When does cognitive functioning peak?</a> (2015). Mensen van verschillende leeftijd op één moment, dus ook verschillen tussen generaties tellen mee.</li>
+    <li><a href="https://elifesciences.org/reviewed-preprints/109530">Neural traces of forgotten memories persist in humans</a> (2026), met de kanttekeningen van de beoordelaars.</li>
+    <li>Over dementie: <a href="https://www.hersenstichting.nl/hersenaandoeningen/dementie/">Hersenstichting</a> en de <a href="https://www.alzheimer-nederland.nl/regios/nieuwe-prognosecijfers-mensen-met-dementie">prognose van Alzheimer Nederland</a>.</li>
+  </ol><p>Niet per stuk opgezocht maar algemene leerstof zijn de 86 miljard zenuwcellen, het artikel van Miller, de proef van Luck en Vogel, LTP bij het konijn, de proef van Nader, de tijdconstanten van de vuurvolgorde (Bi en Wang, 2002), de oorsprong van het geheugenpaleis en de rol van schildklier en medicijnen.</p></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven op 30 december 2026. De tekeningen zijn vereenvoudigd en niet op schaal.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="paren.js?v=1"></script>
+<script src="nu.js?v=1"></script>
+<script src="fiets.js?v=1"></script>
+<script src="hoofd.js?v=1"></script>
+<script src="cel.js?v=1"></script>
+<script src="vergeten.js?v=1"></script>
+<script src="vals.js?v=1"></script>
+<script src="huis.js?v=1"></script>
+<script src="uitslag.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
