@@ -12,6 +12,8 @@ Voorbeelden: `thuisbatterij/` en `git/`. Leg ze naast elkaar en je ziet hoe ver 
 | `plaat.css` | Bladspiegel, knoppen, schuiven, `.kolom`, `.opening`, `.breed`, `.cijferlijst`, `.foto` |
 | `helder.css` | Per thema vier kleuren en een titelletter, plus labels, foto's in kleur en de donkere stand |
 | `helder.js` | `window.Helder`: `bordje` (label), `wijd` (breedte van een tekst), `reeks` en `f1` |
+| `telefoon.css`, `telefoon.js` | Knop Inhoud en kijkraam op een telefoon |
+| `toets.css`, `toets.js` | De toets onder aan een pagina |
 | `plaat.js`, `huisraad.js` | Van de oude, gearceerde stijl. Alleen nog voor pagina's die niet zijn omgezet. Verdwijnt daarna |
 
 De tekenstijl zelf staat in de map van het thema, niet hier.
@@ -166,6 +168,40 @@ Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=1">` na
   Dat werkt voor `svg` en `canvas` in hetzelfde onderdeel (`figure`, `.proef`, `section` of `article`).
 - Heeft de pagina zelf een balk onderin, geef die dan de klasse `.balk`, dan gaat de knop erboven staan.
 - De voorpagina doet niet mee: die heeft bovenin al een balk met groepen.
+
+## De toets aan het eind
+
+Elke pagina eindigt met een korte meerkeuzetoets, vlak voor *Hier raakt dit aan iets anders*, of anders als laatste onderdeel voor de
+bronnen. De voorpagina krijgt er geen. Het onderdeel is overal hetzelfde, de vragen staan in `toets.js` in de map van het onderwerp.
+
+```html
+<link rel="stylesheet" href="../stijl/toets.css?v=1">          <!-- na telefoon.css -->
+
+<section class="toets" id="toets">
+  <h2>Wat weet je nog?</h2>
+</section>
+
+<script src="toets.js?v=1"></script>                            <!-- de vragen -->
+<script src="../stijl/toets.js?v=1"></script>                   <!-- daarna het onderdeel, en telefoon.js als laatste -->
+```
+
+```js
+window.TOETS = { pagina: 'klimaat', vragen: [
+  { vraag: '…', naar: 'planeet',
+    goed: ['het antwoord', 'waarom het klopt'],
+    fout: [['een misverstand', 'waarom het niet klopt'], ['nog een', 'waarom niet']] }
+] };
+```
+
+- `pagina` is de naam van de map. `naar` is de `id` van het onderdeel waar het antwoord staat; de titel wordt daar vanzelf opgehaald.
+- Vijf tot acht vragen. Vraag of iemand het begrijpt en kan toepassen, niet naar jaartallen of namen.
+- Een fout antwoord is een misverstand dat echt voorkomt. De uitleg gaat in op dat misverstand.
+- Het goede antwoord is niet steeds het langste. De volgorde van de antwoorden wisselt vanzelf.
+- Alles klopt met de tekst van de pagina en staat in de hoofdlijn, niet alleen in een uitklapblok. Vraag geen mening als kennis.
+- Verandert de tekst of een `id`, kijk dan of de toets nog klopt.
+
+Wat fout ging, komt aan het eind van de ronde terug. De uitslag blijft in de browser bewaard onder `toetsen-vanaf-de-basis-v1`, met een
+datum om te herhalen: na 2 dagen, en bij minstens 80 procent goed daarna na 7, 21 en 60 dagen.
 
 ## Genummerde labels
 
