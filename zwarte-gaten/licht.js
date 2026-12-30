@@ -5,7 +5,7 @@
   function straal(b, ver = 400, fijn = 0.5) {
     // begint ver weg op de rechte lijn; daar is de afbuiging nog verwaarloosbaar
     let x = -ver, y = b, vx = 1, vy = 0, hoek = 0; const h2 = b * b, p = [[x, y]]; let vast = false;
-    for (let i = 0; i < 60000; i++) {
+    for (let i = 0; i < 200000; i++) {
       const r = Math.hypot(x, y), dt = Math.min(1, 0.02 * r) * (r < 4 ? fijn : 1), a = -1.5 * h2 / r ** 5, hx = vx + a * x * dt / 2, hy = vy + a * y * dt / 2, nx = x + hx * dt, ny = y + hy * dt, q = Math.hypot(nx, ny), a2 = -1.5 * h2 / q ** 5; const wx = hx + a2 * nx * dt / 2, wy = hy + a2 * ny * dt / 2;
       hoek += Math.atan2(vx * wy - vy * wx, vx * wx + vy * wy); x = nx; y = ny; vx = wx; vy = wy; p.push([x, y]); if (q < 1) { vast = true; break; } if (q > ver * 1.01 && x * vx + y * vy > 0) break;
     }
@@ -25,7 +25,7 @@
 
   /* verdieping: afbuiging tegen mikafstand, exact en met de benadering van Einstein */
   function boog() {
-    const e = 10 ** +$('boog-e').value, b = KRITIEK * (1 + e), a = straal(b, 400, 0.04).hoek * 180 / Math.PI, zwak = 2 / b * 180 / Math.PI, streng = (-Math.log(b / KRITIEK - 1) + Math.log(216 * (7 - 4 * Math.sqrt(3))) - Math.PI) * 180 / Math.PI;
+    const e = 10 ** +$('boog-e').value, b = KRITIEK * (1 + e), a = straal(b, 400, 0.02).hoek * 180 / Math.PI, zwak = 2 / b * 180 / Math.PI, streng = (-Math.log(b / KRITIEK - 1) + Math.log(216 * (7 - 4 * Math.sqrt(3))) - Math.PI) * 180 / Math.PI;
     $('o-boog-e').textContent = `${rondaf(e * 100, 2)} procent`; $('boog-tekst').textContent = `Mikafstand ${rondaf(b, 5)} horizonstralen. Doorgerekend: ${rondaf(a, 3)} graden. De benadering voor ver weg geeft ${rondaf(zwak, 3)}. ${e < 1 ? `Die voor vlakbij geeft ${rondaf(streng, 3)}.` : 'Die voor vlakbij geldt hier niet.'}`;
   }
   $('boog-e').addEventListener('input', boog); boog();

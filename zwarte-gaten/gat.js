@@ -41,7 +41,7 @@
   /* roept f(dt) op zolang el in beeld is */
   function loop(el, f) {
     let zicht = false, bezig = false, vorig = 0;
-    const stap = t => { if (!zicht) { bezig = false; return; } const dt = Math.min(0.05, (t - vorig) / 1000); vorig = t; if (el.clientWidth) f(dt); requestAnimationFrame(stap); };
+    const stap = t => { if (!zicht) { bezig = false; return; } const dt = Math.max(0, Math.min(0.05, (t - vorig) / 1000)); vorig = t; if (el.clientWidth) f(dt); requestAnimationFrame(stap); };
     new IntersectionObserver(([e]) => { zicht = e.isIntersecting; if (zicht && !bezig) { bezig = true; vorig = performance.now(); requestAnimationFrame(stap); } }).observe(el);
   }
   function keuze(el, namen, f, begin) {
