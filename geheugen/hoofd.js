@@ -43,7 +43,7 @@
   const begin = () => { pen = [...baan[0]]; ver = 0; sporen = [[...pen]]; fouten = 0; buiten = false; t0 = 0; bezig = true; vorig = null; };
   function tekenS() {
     S.setAttribute('viewBox', `0 0 ${W} ${H}`); S.style.aspectRatio = `${W} / ${H}`; const d = T.kromme(baan) + 'Z';
-    S.innerHTML = T.balk(0, 0, W, H, '#edf6f3', 12) + T.lijn(d, T.INK, RUIM * 2 + 5) + T.lijn(d, '#fff', RUIM * 2) + (ver ? T.lijn(T.kromme(baan.slice(0, ver + 1)), '#ffe39a', RUIM * 2 - 4) : '') + T.lijn(T.kromme(sporen), buiten ? T.BLAUW : T.ROOD, 3.5) + T.knoop(...baan[0], 8) + T.stip(...pen, 7, T.GEEL, T.INK, 2.5) + (ver === 0 && !t0 ? T.zeg('begin bij de stip,', C[0], 172, { anker: 'middle', maat: 13 }) + T.zeg('ga naar rechts', C[0], 190, { anker: 'middle', maat: 13 }) : '');
+    S.innerHTML = T.balk(0, 0, W, H, '#edf6f3', 12) + T.lijn(d, T.INK, RUIM * 2 + 5) + T.lijn(d, '#fff', RUIM * 2) + (ver ? T.lijn(T.kromme(baan.slice(0, ver + 1)), '#ffe39a', RUIM * 2 - 4) : '') + T.lijn(T.kromme(sporen), buiten ? T.BLAUW : T.ROOD, 3.5) + T.knoop(...baan[0], 8) + T.stip(...pen, 7, T.GEEL, T.INK, 2.5) + (ver === 0 && !t0 ? T.zeg('begin bij', C[0], 164, { anker: 'middle', maat: 13 }) + T.zeg('de stip, ga', C[0], 180, { anker: 'middle', maat: 13 }) + T.zeg('rechtsom', C[0], 196, { anker: 'middle', maat: 13 }) : '');
   }
   function schuif(dx, dy) {
     if (!bezig) return; if (!t0) t0 = performance.now();
