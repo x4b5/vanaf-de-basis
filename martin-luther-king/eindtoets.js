@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'martin-luther-king', vragen: [
+  { vraag: 'Tien mensen boycotten de bus, en er gebeurt niets. Bijna iedereen doet mee, en het bedrijf komt in nood. Waar ging daarom het meeste werk in zitten?', naar: 'bus',
+    goed: ['Vervoer regelen voor wie thuisbleef', 'Zo’n driehonderd auto’s, ophaalpunten en een rooster. Een boycot werkt pas als mensen hem kunnen volhouden.'],
+    fout: [['Toespraken houden om mensen moed te geven', 'Die hielpen, maar moed brengt je niet naar je werk. Zonder lift stap je na een week weer in.'], ['Het busbedrijf overtuigen dat het onrecht was', 'Praten had weinig opgeleverd. De lege bussen kostten het bedrijf zijn inkomsten.']] },
+  { vraag: 'Rosa Parks bleef zitten, King hield een toespraak, en het was klaar. Wat ontbreekt er in die versie?', naar: 'mensen-deel',
+    goed: ['De vele anderen die het al hadden opgezet', 'King kwam er vaak bij toen anderen waren begonnen. Jo Ann Robinson draaide dezelfde nacht al de pamfletten.'],
+    fout: [['Dat King alles vooraf had gepland', 'Dat maakt het verhaal nog schever. Hij was zelden degene die begon.'], ['Dat Parks per ongeluk bleef zitten', 'Ze koos ervoor. Ze zei rustig tegen de chauffeur dat hij de politie mocht bellen.']] },
+  { vraag: 'Wat bedoelde King met geweldloze actie?', naar: 'druk',
+    goed: ['Zoveel spanning maken dat de ander moet onderhandelen', 'Je maakt doorgaan zoals het was onmogelijk, en je laat het hele land zien wat de ander dan doet.'],
+    fout: [['Geduldig wachten tot de ander inziet dat hij fout zit', 'Hij schreef juist dat vrijheid nooit vrijwillig wordt gegeven. Je moet haar opeisen.'], ['Alleen brieven schrijven en naar de rechter stappen', 'Dat hoorde erbij, maar hij had het over directe actie op straat, in winkels en in de cel.']] },
+  { vraag: 'In Albany gingen honderden mensen de cel in, en het leverde weinig op. In Birmingham wel. Wat was het verschil?', naar: 'druk',
+    goed: ['In Birmingham richtten ze zich op de winkeliers', 'Die konden zelf een bordje weghalen. In Albany was het doel de hele stad tegelijk, en de politie bleef kalm.'],
+    fout: [['In Albany waren de mensen minder moedig', 'De moed was even groot. De druk lekte weg, omdat er geen duidelijk doel en weinig beeld was.'], ['In Birmingham was de politie vriendelijker', 'Andersom. Honden en brandslangen lieten het land kijken. In Albany zag het er op beeld uit als orde.']] },
+  { vraag: 'De wet van 1964 haalde de bordjes weg. Waarom was er daarna nog een kieswet nodig?', naar: 'stemmen',
+    goed: ['Zonder stem bleef de macht bij dezelfde mensen', 'In Selma stond maar 2 procent ingeschreven. Leestoetsen en dreiging hielden de rest tegen.'],
+    fout: [['Zwarte Amerikanen hadden tot dan toe nooit gestemd', 'Na de slavernij stemden zwarte mannen wel, en zaten ze in het Congres. Dat is hun daarna afgenomen.'], ['De wet van 1964 werd weer ingetrokken', 'Die bleef gelden. Hij ging alleen over deuren en banken, niet over wie er kon beslissen.']] },
+  { vraag: 'Waarom liep het in Chicago vast, waar het in Birmingham was gelukt?', naar: 'late-jaren',
+    goed: ['Er was geen bordje om weg te halen', 'De scheiding zat in huurcontracten, bij banken en makelaars. Er was geen eis die iedereen meteen snapte.'],
+    fout: [['In het noorden was er geen tegenstand', 'Duizenden mensen stonden klaar met stenen en flessen. De tegenstand was er dus wel.'], ['King had het geweldloze verzet losgelaten', 'Dat deed hij nooit. Dezelfde aanpak vond hier alleen minder houvast.']] },
+  { vraag: 'In een dossier van de FBI staat een ernstige beschuldiging tegen King. Hoe ga je daarmee om?', naar: 'fbi',
+    goed: ['Vragen waar het op rust en wie er belang bij had', 'De FBI wilde hem kapotmaken. Dat maakt niet alles onwaar, en ook niet alles waar.'],
+    fout: [['Geloven, want het is een officieel stuk', 'De schrijvers wilden hem breken. Een stempel zegt niet of het klopt.'], ['Negeren, want de FBI was tegen hem', 'Sommige dingen zijn ook langs andere weg bevestigd. Je moet elke bewering apart bekijken.']] },
+  { vraag: 'Je wilt met je school iets veranderen en volgt Kings vier stappen. Waar begin je?', naar: 'gebruiken',
+    goed: ['Uitzoeken wat er precies aan de hand is', 'Eerst de feiten, dan onderhandelen, dan voorbereiden. Pas daarna kom je in actie.'],
+    fout: [['Meteen actie voeren, dan word je gehoord', 'Wie het onderhandelen overslaat, verliest de mensen die nog twijfelen.'], ['Zoveel mogelijk eisen verzamelen', 'Kies liever een eis waar iemand ja op kan zeggen. In Albany was alles tegelijk juist het probleem.']] }
+] };
