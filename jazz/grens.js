@@ -7,7 +7,7 @@
   function laat() {
     const e = eis.map(x => x.checked), in_ = m => e.every((v, i) => !v || m[i + 1]), n = M.filter(in_), mist = M.filter(m => !in_(m) && m[4]), teveel = n.filter(m => !m[4]);
     $('grens-lijst').innerHTML = M.map(m => `<li class="${in_(m) ? 'in' : 'uit'}"><b>${in_(m) ? 'Binnen' : 'Buiten'}</b><span>${m[0]}</span></li>`).join('');
-    $('grens-tekst').textContent = !e.some(Boolean) ? 'Zonder eisen valt alles binnen, ook een raga.' : `Je sluit ${mist.length ? mist.length + (mist.length === 1 ? ' stuk' : ' stukken') + ' uit die de meeste platenwinkels wel bij de jazz zetten' : 'niets uit wat gewoonlijk jazz heet'}${teveel.length ? `, en je laat ${teveel.length} binnen waar veel mensen over twijfelen` : ''}.`;
+    $('grens-tekst').textContent = !e.some(Boolean) ? 'Zonder eisen valt alles binnen, ook een raga.' : `Je sluit ${mist.length ? mist.length + (mist.length === 1 ? ' stuk' : ' stukken') + (mist.length === 1 ? ' uit dat' : ' uit die') + ' de meeste platenwinkels wel bij de jazz zetten' : 'niets uit wat gewoonlijk jazz heet'}${teveel.length ? `, en je laat ${teveel.length} ${teveel.length === 1 ? 'stuk binnen dat gewoonlijk geen jazz heet' : 'stukken binnen die gewoonlijk geen jazz heten'}` : ''}.`;
   }
   eis.forEach(x => x.addEventListener('change', laat)); laat();
 })();

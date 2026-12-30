@@ -23,7 +23,7 @@
     if (nr < 0 || toont) return; toont = true; k.setAttribute('aria-pressed', 'true'); knoppen.forEach(b => { b.disabled = true; }); volg.disabled = false; min.disabled = true;
     const w = lijst[nr].waar, l = k.dataset.lees, a = M.verschil(data.bewegen), b = M.verschil(data.plek), ok = l === w || (l === 'geen' && (w === 'stil' || w === 'weg')); if (ok) goed++;
     tekst.textContent = (w === 'ja' || w === 'nee' ? (ok ? `Goed gelezen: deze patiënt dacht “${w}”.` : l === 'geen' ? `Deze patiënt antwoordde “${w}”, maar jij zag het niet. Met meer minuten steekt het signaal beter boven de ruis uit.` : `Mis: deze patiënt dacht “${w}”. Je las een antwoord in de ruis.`)
-      : (ok ? 'Er was inderdaad geen antwoord. ' : 'Je las een antwoord in de ruis: er was er geen. ') + (w === 'stil' ? 'Deze patiënt was wel bij bewustzijn, maar sliep tijdens de scan. Dat kun je hier niet zien.' : 'Deze patiënt maakte niets mee. Dat kun je hier niet zien, want slapen geeft hetzelfde plaatje.')) + ` (Meetwaarde: tennis ${getal(a, 1)}, huis ${getal(b, 1)}; boven de 3 is het geen toeval meer.)`;
+      : (ok ? 'Er was inderdaad geen antwoord. ' : 'Je las een antwoord in de ruis: er was er geen. ') + (w === 'stil' ? 'Deze patiënt is op andere momenten wel bij bewustzijn, maar sliep tijdens de scan. Dat kun je hier niet zien.' : 'Deze patiënt maakte niets mee. Dat kun je hier niet zien, want slapen geeft hetzelfde plaatje.')) + ` (Meetwaarde: tennis ${getal(a, 1)}, huis ${getal(b, 1)}; boven de 3 is toeval onwaarschijnlijk.)`;
     if (nr === 5) { tekst.textContent += ` Je las er ${goed} van de 6 goed.`; volg.textContent = 'Zes nieuwe patiënten'; window.Bewaar.zet('tennis', goed); } else volg.textContent = 'Volgende patiënt';
   }));
   opnieuw(plaat);

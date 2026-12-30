@@ -4,15 +4,15 @@
   const { $, INK, VOL, GEEL, BLEEK, svg, zeg, lijn, vlak, stip, hol, balk, opnieuw, getal, keuze, klik } = window.Teken, M = window.Model;
   // [naam, wakker 0..1, beleving 0..1, uitleg, labelkant]
   const S = [
-    ['Klaarwakker', .93, .93, 'Je ogen zijn open, je reageert, en je maakt van alles mee. Beide schuiven staan hoog. Dat lijkt vanzelfsprekend, tot je ziet hoe vaak ze uit elkaar lopen.', 'l'],
+    ['Klaarwakker', .93, .93, 'Je ogen zijn open, je reageert, en je maakt van alles mee. Op beide assen sta je hoog. Dat lijkt vanzelfsprekend, tot je ziet hoe vaak ze uit elkaar lopen.', 'l'],
     ['Droomslaap', .2, .76, 'Je reageert nauwelijks en je spieren liggen stil, maar je beleeft een hele wereld. Wie uit deze slaap wordt gewekt, vertelt meestal een droom. Hoe dat werkt, staat op de pagina over slaap.', 'r'],
     ['Diepe slaap', .13, .16, 'Weinig wakker en meestal weinig beleving. Maar niet nul: ook uit deze slaap gewekte mensen melden soms een beeld of een gedachte.', 'r'],
     ['Narcose', .05, .05, 'Bij een gewone narcose met bijvoorbeeld propofol verdwijnt na de eerste minuten meestal elke beleving. Mensen zeggen achteraf dat er geen tijd voorbijging.', 'r'],
     ['Ketamine', .1, .62, 'Ook een narcosemiddel: je reageert niet meer. Toch vertellen veel mensen achteraf over levendige, droomachtige ervaringen.', 'r'],
-    ['Coma', .05, .27, 'De ogen blijven dicht, ook bij pijn. Een coma duurt meestal hooguit enkele weken. Daarna volgt herstel, overlijden, of een van de toestanden rechts op de kaart.', 'r'],
-    ['Niet-responsief', .72, .07, 'De ogen gaan open en dicht, er is een ritme van slapen en waken, maar geen teken dat iemand iets begrijpt. Vroeger heette dit de vegetatieve toestand, nu het niet-responsief waaksyndroom. Waar deze stip hoort, is precies de vraag: van buiten zie je alleen de horizontale as.', 'l'],
-    ['Minimaal bewust', .73, .36, 'Af en toe is er een duidelijk teken: iemand volgt met de ogen, of knijpt soms op verzoek. Het verschil met de vorige toestand is klein en wordt aan het bed geregeld gemist.', 'l'],
-    ['Locked-in', .92, .74, 'Door schade in de hersenstam kan iemand bijna niets meer bewegen, vaak alleen de ogen. De beleving is er gewoon nog. Wie dat niet weet, ziet iemand die er niet is.', 'l'],
+    ['Coma', .05, .27, 'De ogen blijven dicht, ook bij pijn. Hoeveel iemand in coma beleeft, is meestal niet na te gaan. De hoogte van deze stip is dus onzeker. Een coma duurt meestal hooguit enkele weken. Daarna volgt herstel, overlijden, of een van de toestanden rechts op de kaart.', 'r'],
+    ['Niet-responsief', .72, .07, 'De ogen gaan open en dicht, er is een ritme van slapen en waken, maar geen teken dat iemand iets begrijpt. Vroeger heette dit de vegetatieve toestand, nu het niet-responsief waaksyndroom. Hoe hoog deze stip hoort, is onzeker: van buiten zie je dat de ogen open zijn, maar niet of iemand iets beleeft.', 'l'],
+    ['Minimaal bewust', .73, .36, 'Af en toe is er een duidelijk teken: iemand volgt met de ogen, of knijpt soms op verzoek. Het verschil met iemand die niet-responsief is, dus nooit zo’n teken geeft, is klein en wordt aan het bed geregeld gemist.', 'l'],
+    ['Locked-in', .92, .74, 'Door schade in de hersenstam kan iemand bijna niets meer bewegen, vaak alleen de ogen. De beleving is er gewoon nog. Wie dat niet weet, kan ten onrechte denken dat de patiënt buiten bewustzijn is.', 'l'],
     ['Slaapwandelen', .56, .22, 'Iemand loopt, opent deuren en ontwijkt meubels, en weet er de volgende dag meestal niets van. Sommigen herinneren zich wel een flard. Over hoeveel ze op dat moment beleven, is geen zekerheid.', 'l']
   ];
   let kies = 0;
@@ -34,7 +34,7 @@
     el.innerHTML = vlak(`M${cx - 18} ${cy - R - 4}L${cx} ${cy - R - 24}L${cx + 18} ${cy - R - 4}Z`, '#fff', INK, 2.5) + stip(cx, cy, R + 8, '#fff', INK, 2.5) + g.punt.map((p, i) => g.buren[i].map(j => `M${(cx + p[0] * R * .92).toFixed(0)} ${(cy + p[1] * R * .92).toFixed(0)}L${(cx + g.punt[j][0] * R * .92).toFixed(0)} ${(cy + g.punt[j][1] * R * .92).toFixed(0)}`).join('')).map(d => lijn(d, '#e4dcc4', .5 + sam.value / 45)).join('') + g.punt.map((p, i) => t && nu[i] ? stip(cx + p[0] * R * .92, cy + p[1] * R * .92, 8, VOL) : stip(cx + p[0] * R * .92, cy + p[1] * R * .92, 6, '#fff', INK, 1.8, 'stroke-dasharray="3 3"')).join('');
   }
   function strook() {
-    const el = $('p-strook'), h = 262, B = svg(el, h), l = 4, vb = (B - l) / 50, vh = 3.6; let s = zeg('elk rijtje is een gebied, van links naar rechts loopt de tijd', l, 14, { maat: 14 });
+    const el = $('p-strook'), h = 262, B = svg(el, h), l = 4, vb = (B - l) / 50, vh = 3.6; let s = zeg('elk rijtje is een gebied, de tijd loopt naar rechts', l, 14, { maat: 14 });
     s += balk(l, 24, B - l, 60 * vh, '#fff'); for (let i = 0; i < 60; i++) { let d = ''; for (let k = 0; k < Math.min(t, 50); k++) if (film[k][i]) d += `M${(l + k * vb).toFixed(1)} ${(24 + i * vh).toFixed(1)}h${(vb + .3).toFixed(1)}v${vh}h-${(vb + .3).toFixed(1)}z`; if (d) s += vlak(d, VOL); }
     el.innerHTML = s;
   }
@@ -43,7 +43,7 @@
     cancelAnimationFrame(loop); reken(); t = matchMedia('(prefers-reduced-motion: reduce)').matches ? 49 : 0; let v = 0;
     const st = n => { if (n - v > 45) { v = n; t++; hoofd(); strook(); } if (t < 50) loop = requestAnimationFrame(st); else {
       const s = +sam.value, e = +eig.value, p = Math.round(waarde * 100);
-      $('echo-tekst').textContent = `Rijkdom van de echo: ${p} op een schaal van 0 tot 100. ` + (waarde > .5 ? 'De tik reist ver en elk gebied antwoordt op zijn eigen manier. Dit patroon valt niet kort samen te vatten.' : s < 35 ? 'De tik dooft vlak bij de plek waar je hem gaf. De gebieden praten nauwelijks met elkaar.' : e < 45 ? 'De tik gaat overal heen, maar iedereen doet hetzelfde. Eén regel beschrijft het hele beeld.' : 'Een beetje van allebei: de echo reist, maar herhaalt zich snel.');
+      $('echo-tekst').textContent = `Rijkdom van de echo: ${p} op een schaal van 0 tot 100. ` + (waarde > .5 ? 'De echo is grillig: dit patroon valt niet kort samen te vatten.' : s < 35 ? 'De tik dooft vlak bij de plek waar je hem gaf. De gebieden praten nauwelijks met elkaar.' : e < 45 ? 'De tik gaat overal heen, maar iedereen doet hetzelfde. Eén regel beschrijft het hele beeld.' : 'Een beetje van allebei: de echo reist, maar herhaalt zich snel.');
     } }; loop = requestAnimationFrame(st);
   }
   const uitv = () => { $('o-samen').textContent = sam.value; $('o-eigen').textContent = eig.value; };

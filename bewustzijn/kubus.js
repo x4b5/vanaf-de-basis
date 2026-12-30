@@ -10,7 +10,7 @@
   keuze($('kubus-hulp'), ['Geen hulp', 'Kleur het vlak linksonder', 'Kleur het vlak rechtsboven'], i => { hulp = i; dispatchEvent(new Event('resize')); }, 0);
   function balken() {
     const el = $('p-tijden'), h = 96, B = svg(el, h); let t = 0;
-    el.innerHTML = zeg('Jouw minuut: elke kleur is een van de twee kubussen', 0, 16) + balk(1, 30, B - 2, 40, '#fff', 0, `stroke="${INK}" stroke-width="2" stroke-dasharray="5 5"`) + tijden.map((d, i) => { const s = balk(t / 60 * B, 30, d / 60 * B, 40, i % 2 ? GEEL : VOL, 0, `stroke="${INK}" stroke-width="2"`); t += d; return s; }).join('') + zeg('0', 0, 90) + zeg('60 seconden', B, 90, { anker: 'end' });
+    el.innerHTML = zeg('Elke kleur is een van de twee kubussen', 0, 16) + balk(1, 30, B - 2, 40, '#fff', 0, `stroke="${INK}" stroke-width="2" stroke-dasharray="5 5"`) + tijden.map((d, i) => { const s = balk(t / 60 * B, 30, d / 60 * B, 40, i % 2 ? GEEL : VOL, 0, `stroke="${INK}" stroke-width="2"`); t += d; return s; }).join('') + zeg('0', 0, 90) + zeg('60 seconden', B, 90, { anker: 'end' });
   }
   opnieuw(balken);
   const knop = $('kubus-om'), tekst = $('kubus-tekst');
