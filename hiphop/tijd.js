@@ -15,13 +15,13 @@
     el.innerHTML = `<h2 id="kop-${t.id}"><span>${t.van}</span>${t.titel}</h2>
     <div class="vak-in"><p>${t.intro}</p><figure class="tijdplaat"><figcaption>${kop}</figcaption><div class="namen">${namen.map((n, i) => `<span><b>${i + 1}</b>${n}</span>`).join('')}</div><svg viewBox="0 0 640 230" role="img" aria-label="${kop}: ${namen.join(', ')}.">${svg}</svg></figure></div>
     <div class="jaren" role="group" aria-label="Gebeurtenissen, ${t.van}">${t.stappen.map((s, i) => `<button type="button" data-i="${i}" style="--k:${TECH[s.w][1]}"><b class="${s.label ? 'lang' : ''}">${wanneer(s)}</b>${s.naam}</button>`).join('')}</div>
-    <div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p><div class="hoorvak"><canvas aria-hidden="true"></canvas><div><button type="button" class="hoor">Luister</button><p class="bij"></p></div></div></div><figure class="foto"></figure></div>
+    <div class="tijdvak vast"><div class="woord"><h3></h3><p class="maker"></p><p class="verhaal"></p><p class="opzoek"></p><div class="hoorvak"><canvas aria-hidden="true"></canvas><div><button type="button" class="hoor">Luister</button><p class="bij"></p></div></div></div><figure class="foto"></figure></div>
     <p class="slot">${t.slot}</p>`;
     const p = el.querySelector('.tijdvak'), q = s => p.querySelector(s), knoppen = [...el.querySelectorAll('.jaren button')], doekje = q('canvas'); let nu = 0, R = null;
     const teken = () => { if (!R) return; const { c, b, h } = doek(doekje); if (b) plaat(c, b / 2, h / 2 + 3, Math.min(b, h) / 2 - 7, R, speelt() && !stil ? S.fase() : 0); };
     const speelt = S.hoor(q('.hoor'), () => `${t.stappen[nu].naam}, ${t.stappen[nu].jaar}`, () => { S.lus(K.lus(t.stappen[nu].b)); rol(); }), rol = loop(teken, speelt);
     function laat(i) {
-      nu = i; const s = t.stappen[i], f = BEELD[s.id]; knoppen.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); q('h3').textContent = s.naam; q('.maker').textContent = `${wanneer(s)}. ${s.door}`; q('.verhaal').innerHTML = s.tekst; q('.hoorvak').hidden = !s.b; q('.foto').hidden = !f; q('.foto').innerHTML = f ? fotoHtml(s.id, f) : ''; p.classList.toggle('zonder', !f); R = s.b ? ringen(s.b) : null; q('.bij').textContent = s.hoor || '';
+      nu = i; const s = t.stappen[i], f = BEELD[s.id]; knoppen.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); q('h3').textContent = s.naam; q('.maker').textContent = `${wanneer(s)}. ${s.door}`; q('.verhaal').innerHTML = s.tekst; q('.opzoek').innerHTML = window.hoorBij(s); q('.hoorvak').hidden = !s.b; q('.foto').hidden = !f; q('.foto').innerHTML = f ? fotoHtml(s.id, f) : ''; p.classList.toggle('zonder', !f); R = s.b ? ringen(s.b) : null; q('.bij').textContent = s.hoor || '';
       if (speelt()) { if (s.b) { S.nieuw(); S.lus(K.lus(s.b)); S.meld(`${s.naam}, ${s.jaar}`); } else S.stop(); } teken();
     }
     el.querySelector('.jaren').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) laat(+b.dataset.i); }); addEventListener('resize', teken); laat(0); return laat;
