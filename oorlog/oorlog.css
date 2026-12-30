@@ -1,0 +1,54 @@
+/* Oorlog, als stafkaart. Blauw en oranje zijn altijd twee partijen, zonder dat een van de twee de goede is.
+   Rood is geweld, groen is een akkoord of vrede, paars is honger en ziekte, geel is wat je koos.
+   De vier themakleuren horen eigenlijk in stijl/helder.css; staan ze daar, dan kan deze regel weg. */
+[data-onderwerp=oorlog] { --kleur: #dccf9a; --ti: #1f2b33; --fel: #ffd23f; --al: #a12a20; --titel: "Rokkitt", Rockwell, Georgia, serif; }
+.plaat svg text.wit { fill: #fff; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 800; } h2 { font-weight: 800; } h3 { font-weight: 800; font-size: 1.25rem; }
+button { border: 2px solid var(--inkt); border-radius: 8px; }
+.plaat svg { background: #f7f4e6; border-radius: 14px; } main > .breed > .plaat { margin-top: 20px; }
+main > .breed > p { max-width: 46rem; } main > .breed > .kaal { max-width: none; }
+.uitkomst { font-size: 1.125rem; min-height: 4.8em; } .keuzekop { font-weight: 600; margin-bottom: 8px; }
+.keuzerij { display: flex; flex-wrap: wrap; gap: 8px; } .keuzerij [aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); }
+.getal { font: 800 clamp(2rem, 4vw, 3rem)/1.05 var(--titel); font-variant-numeric: tabular-nums; }
+.naast { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 44px; align-items: start; margin-top: 20px; } .stapel { display: grid; gap: 18px; align-content: start; }
+.schuiven { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; }
+
+.lijngrafiek { height: 380px !important; border-radius: 14px; background: #fff !important; } .grafiek, .lijngrafiek { display: block; width: 100%; } .grafiek { height: 290px; border-radius: 12px; background: #fff; }
+.grafiek text, .lijngrafiek text { fill: var(--ti); font: 400 15px var(--tekst); } svg .vet { font-weight: 600; } .grafiek .vet, .lijngrafiek .vet { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.as { fill: none; stroke: var(--ti); stroke-width: 1.5; } .rooster { stroke: #e6e2d0; } .lijn { fill: none; stroke-width: 4; stroke-linejoin: round; } .punt { stroke: var(--ti); stroke-width: 2.5; }
+
+/* tegenwerpingen */
+.tegen details { border-top: 2px solid var(--lijn); } main .tegen { margin-top: 40px !important; } .tegen h3 { margin-bottom: 12px; } main > .tegen { max-width: 46rem; } .tegen summary { font-size: 1.0625rem; font-weight: 600; min-height: 32px; }
+
+/* de verdieping: dicht tot je haar opent */
+main > .breed > .diep, .diep { max-width: none; margin-top: 18px !important; } details.diep { border: 0; padding: 0; border-radius: 12px; background: color-mix(in srgb, var(--kleur) 30%, var(--papier)); }
+.diep > summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 16px; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; } .diep > summary::-webkit-details-marker { display: none; }
+.diep > summary::before { content: '+'; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ti); color: #fff; font: 700 1.125rem/25px var(--tekst); text-align: center; } .diep[open] > summary::before { content: '−'; }
+.diep-in { padding: 4px 16px 20px 54px; } .diep-in > * + * { margin-top: 14px; } .diep-in > p, .diep-in > ul { max-width: 46rem; } .diep-in > * + p { margin-top: 14px; }
+.gevolg { padding: 12px 16px; border-radius: 10px; background: var(--papier); font-variant-numeric: tabular-nums; } .proef { display: grid; gap: 14px; }
+.formule { max-width: 46rem; padding: 14px 18px; border-radius: 12px; background: #fff; color: var(--ti); box-shadow: inset 0 0 0 2px var(--kleur); overflow-x: auto; } .formule p { font-size: .9375rem; line-height: 1.5; margin: 0; }
+math { font-family: "STIX Two Math", "Cambria Math", math; } .formule math { display: block math; font-size: 1.22rem; margin: 2px 0 12px; }
+.tabelvak { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.45; } th, td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--lijn); text-align: left; vertical-align: top; }
+.leeswijzer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; } .leeswijzer p { flex: 1 1 14em; font-size: .9375rem; line-height: 1.45; } .leeswijzer button { background: var(--papier); }
+footer h2 { font-size: 1.5rem; } footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; } footer a, .diep a { overflow-wrap: anywhere; }
+
+@media (max-width: 860px) { .naast, .schuiven, .kop-onder { grid-template-columns: minmax(0, 1fr); } .tweeluik { grid-template-columns: minmax(0, 1fr); } .lijngrafiek { height: 320px !important; } }
+@media (max-width: 700px) { .diep-in { padding-left: 16px; } main .plaat svg { border-radius: 0; } .formule { padding: 12px; } .formule math { font-size: 1.05rem; } }
+@media (max-width: 380px) { .formule math { font-size: .9375rem; } }
+
+/* de kop: elk hokje een conflict */
+.telling svg { background: #fff; border-radius: 14px; cursor: crosshair; touch-action: pan-y; } .telling svg text { fill: var(--ti); } output { font-variant-ligatures: none; } .telling { display: grid; gap: 12px; }
+.kop-onder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 6px 44px; align-items: start; }
+.kop .keuzerij button { background: var(--papier); } .kop .keuzerij [aria-pressed=true] { background: var(--fel); }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9375rem; } .legenda span { display: inline-flex; align-items: center; gap: 8px; } .legenda i { flex: none; width: 15px; height: 15px; border-radius: 3px; background: var(--k); } .legenda i.open { background: none; border: 2.5px solid var(--k); }
+canvas { display: block; width: 100%; background: #f7f4e6; border-radius: 14px; }
+.tweeluik { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 44px; max-width: none !important; margin-top: 28px !important; } .tweeluik h3 { margin-bottom: 6px; } .tweeluik p + p { margin-top: 10px; }
+.stap { display: flex; gap: 10px; align-items: center; } .stap output { flex: 1; text-align: center; white-space: normal; }
+.kader { padding: 16px 18px; border-radius: 12px; background: var(--papier-diep); } .kader h3 { margin-bottom: 6px; } .kader p + p { margin-top: 10px; }
+/* mag dit in een oorlog? */
+.gevallen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: none !important; } .geval { display: grid; align-content: start; gap: 12px; padding: 16px 18px; border-radius: 12px; background: var(--papier-diep); } .geval button { background: var(--papier); } .geval [aria-pressed=true] { background: var(--fel); color: var(--ti); border-color: var(--ti); } .geval .keuzerij { align-self: end; }
+.nu { display: grid; gap: 8px; align-content: start; padding-top: 14px; border-top: 5px solid var(--lijn); } .nu b { font-weight: 600; }
+.foto.laag img { aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 860px) { .kop-onder, .tweeluik, .gevallen { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { main .plaat canvas { border-radius: 0; } }
