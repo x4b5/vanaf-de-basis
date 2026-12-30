@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="bosnetwerk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het netwerk onder het bos, vanaf de basis</title>
+<meta name="description" content="Schimmels verbinden bomen onder de grond. Bouw zelf zo'n netwerk, kijk wie er wint, en zoek uit wat echt gemeten is en wat een mooi verhaal is.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="bosnetwerk.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Het netwerk onder het bos</h1>
+      <div><p class="lede">Schimmels groeien van boomwortel naar boomwortel en ruilen voeding tegen suiker. Verbind hieronder zelf de bomen en kijk wie er harder gaat groeien. Zet de schimmel daarna op een andere stand: dan wint er iemand anders. Over welke stand klopt, ruziën wetenschappers.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="bos">
+      <div class="bosknoppen"><div class="keuzerij" id="bos-regels" role="group" aria-label="Wat doet de schimmel?"></div><div class="keuzerij"><button type="button" id="bos-alles">Verbind alles</button><button type="button" id="bos-weg">Begin opnieuw</button></div></div>
+      <figure class="plaat"><svg id="bos-svg" role="group" aria-label="Een bos met zeven bomen in doorsnede. Tik twee knopen bij de wortels aan om ze met schimmeldraden te verbinden."></svg></figure>
+      <div class="bosonder"><p class="uitkomst" id="bos-tekst" aria-live="polite"></p>
+        <div class="stapel"><p id="bos-regel"></p><div class="sleutel"><span><i style="--k:#ffc21f"></i>suiker</span><span><i style="--k:#2b7de0"></i>voeding uit de bodem</span><span><i style="--k:#7a3bd0"></i>schimmel</span><span><i style="--k:#12a08f"></i>andere groep schimmels</span></div><p class="bij">Het getal is de groei vergeleken met hetzelfde bos zonder verbindingen. Dit is een rekenmodel, geen meting. De zaailingen zijn veel te groot getekend.</p></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="ruil">
+    <h2>De ruil in een worteltopje</h2>
+    <p>Een boom maakt suiker uit licht, lucht en water, maar kan niet groeien zonder stikstof en fosfor uit de bodem. Een schimmel heeft geen bladgroen en kan geen suiker maken, maar is heel goed in zoeken. Aan de topjes van de fijnste wortels komen die twee bij elkaar. Zo'n samenwerking heet <b>mycorrhiza</b>, Grieks voor schimmelwortel.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="wortel-svg" role="img" aria-label="Doorsnede van een worteltopje: vaten in het midden, wortelcellen eromheen, een net van schimmel tussen de buitenste cellen, een mantel van schimmel en draden de bodem in."></svg><figcaption>Een worteltopje, dwars doorgesneden. Gele korrels zijn suiker, blauwe zijn voeding. De mantel is dikker getekend dan in het echt.</figcaption></figure>
+      <div class="stapel"><div class="cijferlijst" id="wortel-lijst"></div><p class="uitkomst" id="wortel-tekst" aria-live="polite"></p>
+        <figure class="foto"><img src="foto/worteltop.jpg" width="600" height="446" alt="Vertakte, dikke, lichtbruine worteltopjes met fijne draden eraan, sterk vergroot." loading="lazy"><figcaption>Echte worteltopjes met de schimmel van een amaniet eromheen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Mycorrhizal_root_tips_(amanita).jpg">Ellen Larsson</a>, <a href="https://creativecommons.org/licenses/by/2.5/deed.nl">CC BY 2.5</a>.</figcaption></figure></div>
+    </div>
+    <p>De boom staat er een flink deel van zijn suiker voor af. Schattingen lopen uiteen, maar 10 tot 20 procent is gebruikelijk. Dat doet hij niet uit vriendelijkheid. Zelf zoeken is duurder, en dat komt door de dikte van een wortel.</p>
+    <h3>Waarom een draad beter zoekt dan een wortel</h3>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="draad-svg" role="img" aria-label="Een draad die langer en dunner wordt als je de schuif verzet"></svg><figcaption>Dikte en aantal lussen zijn niet op schaal.</figcaption></figure>
+      <div class="stapel"><p>Neem één kubieke centimeter materiaal, zo groot als een dobbelsteen, en rek die uit.</p>
+        <div><label for="dikte">Dikte <output id="o-dikte" for="dikte"></output></label><input type="range" id="dikte" min="0" max="100" step="1" value="100"></div>
+        <div aria-live="polite"><p class="getal" id="draad-getal"></p><p class="uitkomst" id="draad-tekst"></p></div></div>
+    </div>
+  </section>
+
+  <section class="breed" id="handel">
+    <h2>Wie betaalt, krijgt</h2>
+    <p>Hoeveel suiker moet een boom afstaan? In laboratoriumproeven bleken beide kanten op hun geld te letten. Schimmels brachten meer fosfor naar wortels die meer suiker gaven, en planten gaven meer suiker aan schimmels die meer leverden. Het lijkt op een markt, zonder dat iemand hoeft na te denken.</p>
+    <p>Jij bent een boom tussen negen buren op hetzelfde netwerk. Zoek de betaling waarbij je het hardst groeit. Probeer het daarna met buren die je nadoen.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="handel-svg" role="img" aria-label="Lijn van je groei bij elke betaling, met daaronder hoeveel voeding de schimmel houdt en levert"></svg></figure>
+      <div class="stapel"><div><p class="keuzekop">De grond</p><div class="keuzerij" id="handel-bodem"></div></div><div><p class="keuzekop">De buren</p><div class="keuzerij" id="handel-buren"></div></div>
+        <div><label for="betaal">Jij betaalt <output id="o-betaal" for="betaal"></output></label><input type="range" id="betaal" min="0" max="50" step="1" value="5"></div><p class="uitkomst" id="handel-tekst" aria-live="polite"></p></div>
+    </div>
+    <p>In arme grond loopt het spaak. De schimmel heeft zelf ook stikstof nodig om te groeien. Hoe meer suiker hij krijgt, hoe groter hij wordt en hoe meer hij zelf houdt. In een Zweeds dennenbos volgden onderzoekers gemerkte stikstof: weinig ervan bereikte de kronen, het meeste bleef in de schimmels en ander bodemleven steken. Pas na bemesting ging er meer naar de bomen.</p>
+    <details class="diep"><summary>Het marktmodel en de valkuil van samen betalen</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>C</mi><mi>i</mi></msub><mrow><mo>∑</mo><mi>C</mi></mrow></mfrac><mspace width="0.2em"/><mo>(</mo><mi>U</mi><mo>(</mo><mo>∑</mo><mi>C</mi><mo>)</mo><mo>−</mo><mi>q</mi><mo>∑</mo><mi>C</mi><mo>)</mo></mrow></math><p><i>C<sub>i</sub></i> is de suiker van boom <i>i</i>. <i>U</i> is alle stikstof die de schimmel vindt; die vlakt af als de bodem leeg raakt. <i>q</i> is de stikstof die de schimmel per eenheid suiker in zijn eigen lichaam vastlegt. Tussen haakjes staat dus wat er te verdelen overblijft.</p></div>
+      <p>Wie alleen kijkt naar zijn eigen deel, betaalt meer dan voor de groep het beste is. Dat is een tragedie van de meent: iedereen handelt verstandig en samen gaan ze achteruit. Dit is een sterk vereenvoudigde vorm van het model van Franklin en anderen (2014), die lieten zien dat zo'n markt een bos in stikstofgebrek kan houden. De getallen op de assen van het proefje zijn verzonnen, het gedrag niet.</p>
+      <p>De proef met wederzijdse beloning (Kiers en anderen, 2011) gebruikte een andere groep schimmels, de arbusculaire, met klaver als plant. Of schimmels van bosbomen net zo streng verdelen, is minder goed onderzocht.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="stofzaad">
+    <h2>De plant die alles verraadt</h2>
+    <p>Kan suiker van een boom via een schimmel in een andere plant komen? Ja, en het bewijs groeit ook in Nederland. Stofzaad is geelwit, heeft geen bladgroen en maakt dus zelf geen suiker. Zijn wortels raken geen boom. Haal een schakel weg en kijk wie er doodgaat.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="stof-svg" role="img" aria-label="Een grove den, een ridderzwam onder de grond en de bleke plant Stofzaad, verbonden door schimmeldraden"></svg></figure>
+      <div class="stapel"><div class="keuzerij" id="stof-knoppen"></div><p class="uitkomst" id="stof-tekst" aria-live="polite"></p>
+        <figure class="foto"><img src="foto/stofzaad.jpg" width="960" height="720" alt="Een bosje geelwitte, knikkende stengels zonder groene bladeren, tussen dennennaalden." loading="lazy"><figcaption>Stofzaad in een dennenbos in Letland. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Hypopitys_monotropa_01.JPG">Sanja565658</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure></div>
+    </div>
+    <p>De Poolse botanicus Franciszek Kamieński zag al in 1881 dat de wortels van deze plant helemaal in schimmel zijn ingepakt. In 1960 volgde de Zweed Erik Björkman het met radioactieve stof: die reisde van de bomen naar Stofzaad, via de schimmel. De weg bestaat dus. De vraag is of groene bomen er onderling ook iets aan hebben.</p>
+  </section>
+
+  <section class="breed" id="gaas">
+    <h2>Hoe betrap je een draad?</h2>
+    <p>In 1997 deed Suzanne Simard in Canada een proef die het netwerk beroemd maakte. Ze stopte jonge berken en douglassparren in het bos in plastic zakken en gaf ze lucht met gemerkte koolstof, voor elke soort een ander merk. Negen dagen later zat het merk van de berk in de spar, en andersom. De spar kwam gemiddeld uit op een winst van 6 procent van wat hij zelf uit de lucht haalde.</p>
+    <p>Koolstof was dus overgestoken. Maar langs welke weg? Er zijn er minstens vier. Gaas met gaatjes van 35 duizendste millimeter houdt wortels tegen en laat draden door. Gaatjes van een halve duizendste houden ook de draden tegen. Kies twee potten die samen laten zien wat alleen de draden doen.</p>
+    <div class="twee kaal" style="margin-top:20px"><label for="gaas-a">Eerste pot <select id="gaas-a"></select></label><label for="gaas-b">Tweede pot <select id="gaas-b"></select></label></div>
+    <figure class="plaat"><svg id="gaas-svg" role="img" aria-label="Twee potten met elk een berk en een zaailing. Gekleurde lijnen zijn de wegen waarlangs koolstof kan reizen."></svg><figcaption>Blauwgrijs is lucht, bruin wortels, paars schimmeldraden, blauw bodemwater. Een kruisje is een weg die het gaas afsluit.</figcaption></figure>
+    <p class="uitkomst" id="gaas-tekst" aria-live="polite"></p>
+    <h3>Wat er in het echt uitkwam</h3>
+    <ul class="proeven kaal">
+      <li><b>1997<small>Canada, jonge bomen in het bos</small></b><p>Koolstof ging heen en weer tussen berk en spar, met winst voor de spar. Hoeveel, hing af van de schaduw op de spar.</p><p>Een ceder, die niet op dit netwerk past, kreeg ook koolstof: ongeveer 18 procent van wat de spar kreeg. En in een aparte proef werd de overdracht niet aantoonbaar kleiner als de draden werden doorgesneden. Een deel ging dus langs een andere weg.</p></li>
+      <li><b>2011<small>Alaska, dwergberken</small></b><p>De ontvanger kreeg 1,4 procent via de bodem, 4,1 procent als draden mee konden doen en 5,2 procent als ook wortels vrij waren.</p><p>De volgorde klopt met het idee. De verschillen waren te klein om toeval uit te sluiten.</p></li>
+      <li><b>2015<small>Potten, douglasspar en den</small></b><p>Van een kaalgeplukte spar ging koolstof naar een den, alleen bij het gaas dat draden doorliet. De den maakte ook afweerstoffen aan.</p><p>Zonder gaas, dus zoals in een bos, was de overdracht niet meer te meten. Bij spar met echte rupsen ook niet.</p></li>
+      <li><b>2016<small>Zwitserland, bomen van 40 meter</small></b><p>Met een kraan en dunne slangen kregen hoge sparren gemerkte lucht. Het merk dook op in wortels van buren van andere soorten. Ongeveer 40 procent van de koolstof in hun fijne wortels zou van een ander komen.</p><p>Er was geen vergelijking zonder netwerk. Andere studies vinden tien tot twintig keer zo weinig. Het merk kan ook in de schimmel om de wortel hebben gezeten, en niet in de boom.</p></li>
+    </ul>
+    <details class="diep"><summary>Rekenen met gemerkte koolstof, en waarom 40 procent ook 4 kan zijn</summary><div class="diep-in">
+      <p>Koolstof komt voor als ¹²C en, voor ruim 1 procent, als ¹³C. Geef je een boom lucht met een andere verhouding, dan krijgt zijn suiker een herkenbaar stempel. De verhouding wordt geschreven als δ¹³C, in promille ten opzichte van een standaard. Het deel dat van een ander komt, volgt uit een mengsel van twee bronnen:</p>
+      <div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><msub><mi>δ</mi><mtext>ontvanger</mtext></msub><mo>−</mo><msub><mi>δ</mi><mtext>eigen</mtext></msub></mrow><mrow><msub><mi>δ</mi><mtext>gever</mtext></msub><mo>−</mo><msub><mi>δ</mi><mtext>eigen</mtext></msub></mrow></mfrac></mrow></math><p>δ<sub>eigen</sub> is de waarde die de ontvanger zonder buurman zou hebben. Die kun je niet meten in een boom die een buurman heeft, dus je moet haar schatten.</p></div>
+      <p>Een monster van een fijne wortel bevat ook de schimmelmantel. Zit het merk daarin, dan telt deze som schimmel mee als boom. Daarom vragen critici om metingen in hout en bladeren, ver van de schimmel. Klein en anderen (2016) schatten de overdracht op 280 kilo koolstof per hectare per jaar. Henriksson en anderen (2023) wijzen er ook op dat de gevers vijf jaar lang extra CO₂ hadden gekregen en de ontvangers niet, zodat er een ongewoon groot overschot kan zijn ontstaan.</p>
+      <p>De koolstof reist waarschijnlijk niet als losse suiker. Schimmels zetten haar om in eigen stoffen, en een deel kan de boom ingaan als aminozuur, samen met stikstof. In dat geval is koolstof geen gift, maar de verpakking.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="zaailingen">
+    <h2>Helpt het een jong boompje?</h2>
+    <p>Stel dat er suiker oversteekt. Dan is de volgende vraag of een zaailing er beter van groeit. Drie onderzoekers, Justine Karst, Melanie Jones en Jason Hoeksema, zochten in 2023 de veldproeven bij elkaar. Dertien studies, samen goed voor 28 proeven, lieten ook de wortels van grote bomen toe, zoals in een echt bos. In hoeveel van die 28 hielp het netwerk de zaailing duidelijk vooruit?</p>
+    <label for="gok" style="max-width:none">Jouw schatting <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="28" step="1" value="14">
+    <figure class="plaat"><svg id="gok-svg" role="img" aria-label="28 vakjes met een zaailing"></svg></figure>
+    <div class="keuzerij" style="margin-top:16px"><button type="button" id="gok-open">Laat de uitkomst zien</button></div>
+    <p class="uitkomst" id="gok-tekst" aria-live="polite"></p>
+    <p>Dat past bij wat boswachters zien. Onder grote bomen groeien jonge boompjes vaak slechter, omdat ze water en voeding verliezen aan de wortels van de oude boom. In een Zweeds bos bleven ze binnen vijf meter van een grote boom 24 procent achter. Graaf je een sleuf om de wortels af te snijden, dan groeien ze meestal beter.</p>
+  </section>
+
+  <section class="breed" id="web">
+    <h2>Hoe heel is het web?</h2>
+    <p>De bekendste kaart van een echt netwerk komt uit een stukje Canadees bos van 30 bij 30 meter met 67 bomen. Met DNA zochten onderzoekers uit welke wortels dezelfde schimmel droegen. Bijna elke boom was verbonden, en één boom van 94 jaar met 47 andere.</p>
+    <p>DNA laat alleen zien dat het dezelfde schimmel is. Of alle draden ertussen nog heel zijn, weet je niet: dieren vreten eraan en droogte breekt ze. Hieronder zie je een bedacht bosje dat op de gemeten aantallen is afgesteld. Trek draden stuk en vel bomen. Tik een boom aan om te zien met wie die verbonden is.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="plot-svg" role="img" aria-label="Plattegrond van 67 bomen met schimmeldraden ertussen"></svg><figcaption>Van boven gezien. Paars is het grootste netwerk, grijs staat daar los van.</figcaption></figure>
+      <div class="stapel"><div><label for="heel">Aansluitingen die nog werken <output id="o-heel" for="heel"></output></label><input type="range" id="heel" min="5" max="100" step="5" value="100"></div>
+        <div class="keuzerij"><button type="button" id="plot-vel">Vel de gele boom</button><button type="button" id="plot-terug">Zet alles terug</button></div><p class="uitkomst" id="plot-tekst" aria-live="polite"></p>
+        <p>Daarna wordt de volgende boom met de meeste verbindingen geel. Vel er een paar op rij: het web houdt lang stand, omdat er veel omwegen zijn. Zo'n boom met veel verbindingen kreeg later de naam moederboom. In deze kaart is verbinding gemeten, zorg niet.</p></div>
+    </div>
+    <details class="diep"><summary>Wat er precies gemeten is in het Canadese proefvlak</summary><div class="diep-in">
+      <p>Beiler en anderen (2010) bekeken twee soorten, <i>Rhizopogon vesiculosus</i> en <i>R. vinicolor</i>. Elke soort vormde 13 tot 14 genetische individuen, die elk hooguit 19 bomen bezetten. Het grootste was ruim 20 meter breed. De grootste afstand tussen twee verbonden bomen was 43 meter, in twee stappen. In een bos als dit leven tot 65 soorten mycorrhizaschimmels, dus het echte aantal verbindingen kan hoger zijn.</p>
+      <p>De auteurs noemen zelf de grens: een genetisch individu kan in losse stukken zijn gebroken. Fijnmazig bodemonderzoek ondersteunt samenhang over ongeveer 2 meter. Zulke kaarten van echte bossen zijn er maar vijf, voor twee boomsoorten en drie schimmels.</p>
+      <p>Het proefje is een percolatiemodel. Elke aansluiting blijft met kans <i>p</i> bestaan. Boven een drempel hangt bijna alles samen, eronder vallen er snel eilandjes uit. In dit nagemaakte vlak ligt de omslag rond 30 procent. Welke <i>p</i> in een echt bos geldt, heeft niemand gemeten.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="ruzie">
+    <h2>Gemeten, onzeker of een mooi verhaal?</h2>
+    <p>Boeken, films en lezingen maakten van het netwerk een bos dat praat en zorgt. Karst en collega's telden hoe wetenschappers elkaar aanhaalden. Bij ongeveer een kwart van de verwijzingen over de vorm van zulke netwerken, en bijna de helft over hun werking, stond er meer dan het aangehaalde onderzoek liet zien. Een deel van die artikelen hadden ze zelf mee geschreven. Beoordeel zelf acht zinnen.</p>
+    <div class="zinnen kaal" id="zinnen"></div>
+    <p id="zin-stand" aria-live="polite" style="font-weight:600"></p>
+    <div class="kampen kaal">
+      <div><h3>De critici</h3><p>Karst, en los daarvan de Zweed Nils Henriksson, ontkennen de schimmels of de ruil niet. Zij zeggen dat andere wegen dan de draden te weinig zijn uitgesloten, en dat voordeel voor de ontvanger niet is aangetoond. Wie bossen beheert op basis van een te mooi verhaal, maakt verkeerde keuzes.</p></div>
+      <div><h3>Het antwoord van Simard</h3><p>In 2025 reageerde Simard met twee collega's. Volgens hen liet Karst relevante studies weg en ging de toets over uitspraken uit de media in plaats van uit de wetenschap. Dat koolstof ook door bodem en wortels gaat, sluit de draden niet uit. "Moederboom" was bedoeld als beeld voor het publiek.</p></div>
+    </div>
+    <p>Over de metingen zelf zijn ze het vaker eens dan het lijkt. Het verschil zit in de vraag wie wat moet bewijzen. Bij het schrijven van deze pagina, eind 2026, was er geen veldproef te vinden die de knoop heeft doorgehakt.</p>
+  </section>
+
+  <section class="breed" id="kaart">
+    <h2>Draai aan de ruzie</h2>
+    <p>Bovenaan koos je tussen delen en handelen. In werkelijkheid zijn het twee knoppen die allebei ergens in het midden kunnen staan. Elk vakje is een andere combinatie. Groen betekent dat de gekozen boom beter af is met het netwerk, rood slechter. Tik een vakje aan of gebruik de schuiven.</p>
+    <div class="keuzerij" id="kaart-wie" style="margin-top:18px"></div>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="kaart-svg" role="img" aria-label="Kaart van groei bij elke combinatie van delen en handelen"></svg><figcaption id="kaart-net"></figcaption></figure>
+      <div class="stapel"><div><label for="deel">Suiker die de schimmel doorgeeft <output id="o-deel" for="deel"></output></label><input type="range" id="deel" min="0" max="5" step="0.1" value="0.5"></div>
+        <div><label for="loon">Voeding verdelen <output id="o-loon" for="loon"></output></label><input type="range" id="loon" min="0" max="100" step="5" value="50"></div>
+        <p class="uitkomst" id="kaart-tekst" aria-live="polite" style="font-weight:600"></p>
+        <p>Voor de zaailing in de schaduw ligt de grens tussen rood en groen heel dicht bij nul. Een zaailing is klein, dus een fractie van de suiker is voor hem al een vermogen. Daarom is het zo moeilijk om de ruzie te beslechten: je moet een heel klein lek meten, en juist dat lek maakt het verschil.</p></div>
+    </div>
+    <details class="diep"><summary>Het model achter het bos</summary><div class="diep-in">
+      <p>Elke boom <i>i</i> heeft een bladmaat <i>M</i>, een hoeveelheid licht <i>L</i> en een voorraad voeding rond zijn wortels. Hij geeft 15 procent van zijn suiker aan de schimmel. Verbonden bomen delen één schimmel, die 30 procent van de voeding zelf houdt en de rest verdeelt:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>N</mi><mi>i</mi></msub><mo>∝</mo><msub><mi>M</mi><mi>i</mi></msub><msup><mrow><mo>(</mo><mfrac><msub><mi>L</mi><mi>i</mi></msub><mover><mi>L</mi><mo>¯</mo></mover></mfrac><mo>)</mo></mrow><mrow><mn>2</mn><mi>z</mi></mrow></msup></mrow></math><math display="block"><mrow><msub><mi>G</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>S</mi><mi>i</mi></msub><msub><mi>N</mi><mi>i</mi></msub></mrow><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>+</mo><msub><mi>N</mi><mi>i</mi></msub></mrow></mfrac></mrow></math><p><i>z</i> is de knop voor handelen, van 0 tot 1. <i>S</i> is de suiker die per blad overblijft na betaling, eigen verbruik en een eventuele gift. De groei <i>G</i> is het harmonisch gemiddelde, zodat een tekort aan het ene niet met het andere is op te lossen.</p></div>
+      <p>De gift gaat naar bomen die minder licht hebben dan het gemiddelde van het netwerk, naar verhouding van hun tekort. De bovenkant van de schaal is 5 procent van de suiker die de schimmel krijgt, dus nog geen 1 procent van alle suiker in het bos. Het model kent geen water, geen wortelconcurrentie en geen tijd. Het is bedoeld om te laten zien hoe de uitkomst van de aanname afhangt, niet om een bos te voorspellen.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="nederland">
+    <h2>Wat je ervan ziet</h2>
+    <p>Eén keer per jaar komt het netwerk boven de grond. Veel bekende bospaddenstoelen zijn de vruchten van schimmels die op boomwortels leven. Kies een boom.</p>
+    <div class="keuzerij" id="boom-knoppen" style="margin-top:16px"></div>
+    <figure class="plaat"><svg id="boom-svg" role="img" aria-label="Een boom met de paddenstoelen die erbij horen"></svg><figcaption>Kleuren en vormen zijn vereenvoudigd. Gebruik dit niet om te bepalen wat je kunt eten.</figcaption></figure>
+    <p class="uitkomst" id="boom-tekst" aria-live="polite" style="min-height:3.2em"></p>
+    <div class="naast kaal"><figure class="foto"><img src="foto/amethistzwam.jpg" width="1280" height="853" alt="Vier foto's: de voet van een beuk en drie keer kleine paarse paddenstoelen tussen beukenblad." loading="lazy"><figcaption>Amethistzwammen onder een beuk, oktober 2014. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Laccaria_amethistea_(Amethistzwam_of_Rodekoolzwam),_also_in_the_second_wave_(after_begin_September_the_first_one)_under_beechtrees_-_panoramio.jpg">Henk Monster</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind.</figcaption></figure>
+    <figure class="foto"><img src="foto/diorama.jpg" width="960" height="820" alt="Een kijkdoos met een opengesneden bosbodem: satansboleten met rode steel, daaronder een web van witte draden naar de wortels van een jonge beuk." loading="lazy"><figcaption>Zo ziet het geheel eruit in een kijkdoos: satansboleten, hun draden en een beuk. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Boletus_satanas_habitat_diorama_with_mycorrhiza_and_beech_tree_by_Sebastian_Brandt_(Reco-Brandt).jpg">Sebastian Brandt</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind en bijgesneden.</figcaption></figure></div>
+    <h3>Mest uit de lucht</h3>
+    <p>Als er veel stikstof op een bos valt, heeft een boom zijn schimmel minder nodig. Dat is terug te zien. Vrijwilligers tellen al sinds 1994 paddenstoelen in Nederlandse bossen op zandgrond.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="cbs-svg" role="img" aria-label="Verspreiding van bospaddenstoelen die met bomen samenwerken, van 1994 tot 2024"></svg><figcaption>Verspreiding van soorten die met bomen samenwerken, 1994 is 100. Bron: CBS en NEM.</figcaption></figure>
+      <div class="stapel"><div><label for="jaar">Jaar <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="1994" max="2024" step="1" value="2024"></div><p class="uitkomst" id="cbs-tekst" aria-live="polite"></p></div>
+    </div>
+    <p>Het netwerk heeft dus geen sprekende bomen nodig om belangrijk te zijn. Ongeveer 60 procent van alle boomstammen hoort bij een soort die met dit type schimmel samenwerkt. Naar schatting gaat er elk jaar koolstof naar deze schimmels die gelijkstaat aan 9 miljard ton CO₂. Hoeveel daarvan in de bodem blijft, is niet bekend.</p>
+    <details class="diep"><summary>Het andere netwerk, onder gras en akkers</summary><div class="diep-in">
+      <p>De schimmels op deze pagina zijn ectomycorrhiza: ze blijven buiten de wortelcellen. Ongeveer 70 procent van de plantensoorten werkt met de arbusculaire groep, die de cellen wel binnengaat en daar vertakte boompjes vormt. Tarwe, gras, esdoorn en es horen daarbij. Een schatting uit 2026, op basis van ruim 16.000 bodemmonsters en modellen, komt op 110 biljard kilometer draad in de bovenste laag van de aarde. In akkers zou de dichtheid ongeveer de helft lager zijn.</p>
+      <p>In 2025 volgde een robot ruim een half miljoen knooppunten van zo'n netwerk terwijl het groeide. In dezelfde draad stroomt materiaal tegelijk naar de top en naar de wortel. Verreweg de meeste stromen waren langzaam, met uitschieters tot 120 duizendste millimeter per seconde. In een eerdere proef verplaatste de schimmel fosfor binnen zijn netwerk van een rijke naar een arme plek, waar hij er meer koolstof voor terugkreeg.</p>
+      <p>Bij deze groep is ook de bekendste waarschuwingsproef gedaan. Tuinbonen die door draden verbonden waren met een plant vol bladluizen, gingen geurstoffen maken die luizen afstoten (Babikova en anderen, 2013). Dat gebeurde in potten.</p>
+    </div></details>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. De getallen in het bos, de handel en de kaart komen uit eigen rekenmodellen. De plattegrond is nagemaakt en volgt alleen in aantallen het echte proefvlak.</p>
+    <ul>
+      <li><b>De ruzie:</b> <a href="https://olemiss.edu/hoeksemalab/docs/Karst%20et%20al.%202023.%20Positive%20citation%20bias%20and%20overinterpreted%20results%20lead%20to%20misinformation%20on%20common%20mycorrhizal%20networks%20in%20forests-1.pdf">Karst, Jones en Hoeksema (2023)</a> en <a href="https://www.ualberta.ca/en/folio/2023/02/do-trees-really-talk-to-each-other-through-underground-fungal-networks.html">een toelichting</a> (Universiteit van Alberta), <a href="https://pub.epsilon.slu.se/id/document/20417533">Henriksson en anderen (2023)</a>, <a href="https://www.frontiersin.org/journals/forests-and-global-change/articles/10.3389/ffgc.2024.1512518/full">het antwoord van Simard, Ryan en Perry (2025)</a>.</li>
+      <li><b>De proeven:</b> <a href="https://www.nature.com/articles/41557">Simard en anderen (1997)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4329569">Song en anderen (2015)</a>, <a href="https://edoc.unibas.ch/52777/">Klein, Siegwolf en Körner (2016)</a>, <a href="https://www.unibas.ch/en/News-Events/News/Uni-Research/Forest-Discovery-Trees-Trade-Carbon-Among-Each-Other.html">de kraan bij Bazel</a>. De cijfers over de dwergberken (Deslippe en Simard, 2011), de aparte proef uit 1997 en de Zweedse zaailingen staan in Henriksson en anderen, het cijfer over de ceder in Simard en anderen (2025).</li>
+      <li><b>De kaart van het netwerk:</b> <a href="https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_733987738">Beiler en anderen (2010)</a>.</li>
+      <li><b>De handel:</b> <a href="https://research-portal.uu.nl/en/publications/reciprocal-rewards-stabilize-cooperation-in-the-mycorrhizal-symbi/">Kiers en anderen (2011)</a>, <a href="https://lup.lub.lu.se/record/4643869">Näsholm en anderen (2013)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4199275">Franklin en anderen (2014)</a>.</li>
+      <li><b>De wortel:</b> <a href="https://davidmoore.org.uk/21st_Century_Guidebook_to_Fungi_PLATINUM/Ch13_15.htm">21st Century Guidebook to Fungi</a>.</li>
+      <li><b>Stofzaad:</b> <a href="https://natuurtijdschriften.nl/pub/1033198/COOLIA2012055004002.pdf">Coolia (2012)</a> over de partners in Nederland, <a href="https://www.mykoweb.com/articles/Myco-Heterotrophs.html">MykoWeb</a> over Kamieński en Björkman.</li>
+      <li><b>Nederland:</b> <a href="https://www.cbs.nl/nl-nl/nieuws/2026/12/bospaddenstoelen-afgelopen-15-jaar-met-een-vijfde-afgenomen">CBS, Bospaddenstoelen (2026)</a>.</li>
+      <li><b>De wereld:</b> <a href="https://www.osti.gov/biblio/1524787">Steidinger en anderen (2019)</a> over 60 procent van de stammen, <a href="https://eprints.whiterose.ac.uk/199952">Hawkins en anderen (2023)</a> over koolstof, <a href="https://www.sciencedaily.com/releases/2026/06/260614011845.htm">Stewart en anderen (2026)</a> via ScienceDaily, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11882455/">Oyarte Galvez en anderen (2025)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6584331">Whiteside en anderen (2019)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/23656527/">Babikova en anderen (2013)</a>.</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="bos.js?v=1"></script>
+<script src="wortel.js?v=1"></script>
+<script src="proeven.js?v=1"></script>
+<script src="plot.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
