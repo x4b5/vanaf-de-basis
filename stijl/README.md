@@ -66,6 +66,14 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Morphine | oud messing met nachtblauw | Dela Gothic One | Clubposter: vlakke figuren onder een spot. Blauw is de bas, messing de sax, rood de drums, paars de stem, grijs de gitaar die er niet is |
 | Hardrock en metal | spijkerblauw met geel en rood | Grenze Gotisch | Spijkerjack: geborduurde patches op denim, met een lichte rand en stiksel. Elke stijl heeft één vaste patch |
 | Elektronische muziek | vermiljoen met neonblauw | Big Shoulders | Ritmeringen: elke stijl een ronde hoes die uit zijn eigen maat is berekend. Rood is de bastrom, blauw de snare, geel de hihat, groen percussie, paars bas, oranje akkoorden, roze melodie |
+| Zwarte gaten | ultramarijn met gloeiend oranje | Anybody | Ruitjespapier dat krom trekt: blauw is ruimte, oranje licht, roze wat valt, en alleen het gat is bijna zwart |
+| Het klimaat | ijsblauw met hitterood | Epilogue | Warmtekaart: kleur is altijd temperatuur, van donkerblauw naar donkerrood. Geel is zonlicht, rode golven zijn warmtestraling |
+| Slaap | nachtblauw met lampgeel | Fraunces | Doorsnede bij nachtlicht: kamer en lichaam bleek, alleen de stoffen vol van kleur. Paars is slaapdruk, geel licht, blauw melatonine, oranje cafeïne, groen de klok |
+| Kansen en statistiek | lichtgroen laken met dobbelrood | Alfa Slab One | Speeltafel: fiches en dobbelstenen. Rood is echt raak, wit niet raak, geel is toeval dat ergens op lijkt, blauw is jouw gok |
+| Muziek in je brein | salie met donkerpaars en zalm | Yeseva One | Regenboog: toonhoogte heeft overal dezelfde kleur. Wat klinkt is een harde vorm, wat je hoort een zachte vlek met een stippelrand |
+| Jazz | mosterd met inktblauw | Anton | Platenhoes: geknipte vormen zonder omtrek. Elke rol in de band houdt overal dezelfde kleur: melodie rood, tegenstem paars, akkoorden geel, bas blauw, ritme groen |
+| Hiphop | spuitbusoranje met nachtblauw | Dela Gothic One | Platenhoes: donkerblauw vinyl. Elke klank heeft een vaste kleur: bastrommel oranje, klap blauw, hihat geel, bas groen, sample roze, stem paars, scratch lichtblauw |
+| Radiohead en The Smile | ijsblauw met oranje | Anton | Geluidsband: elk instrument is een spoor met blokjes. Een kleur is altijd dezelfde muzikant, op het podium en op de band |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
