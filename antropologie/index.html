@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="antropologie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat doen die mensen daar? Antropologie vanaf de basis</title>
+<meta name="description" content="Hoe mensen samenleven, en hoe je dat onderzoekt. Bekijk een verjaardag als vreemdeling, herbenoem je familie, vaar mee in de kula-ring, richt een museum in en volg de koloniale geschiedenis van het vak.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="antropologie.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Wat doen die mensen daar?</h1>
+      <p class="lede">In een laaggelegen land aan zee komt een groep mensen eens per jaar bijeen voor een van haar leden. Ze zitten uren in een cirkel. Tik een cijfer aan en lees wat een vreemdeling opschrijft. Wissel daarna van blik.</p>
+    </div>
+    <figure class="plaat"><svg id="kring" role="group" aria-label="Een kamer van boven gezien. Acht stoelen in een kring rond een tafel met taart, een jarige met kroon, een gast met een cadeau en een toilet met een kalender."></svg></figure>
+    <div class="cijferlijst" id="kring-lijst"></div>
+    <div class="kies" id="kring-wijze" role="group" aria-label="Kies wie er beschrijft"></div>
+    <div class="notitie" id="kring-tekst" aria-live="polite"></div>
+    <div class="leeswijzer"><p>Antropologie maakt het vreemde gewoon en het gewone vreemd. Op deze pagina is een driehoek een man, een rondje een vrouw en een ruit iemand van wie dat niet uitmaakt. Rode draden zijn familie, turkoois is wat gegeven wordt, geel ben jij. De hoofdlijn leest zonder voorkennis; de uitklapblokken gaan tot universitair niveau.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+<main class="kolom">
+  <article id="veldwerk">
+    <h2>Blijf lang genoeg om saai te worden</h2>
+    <p>De beschrijving van de kring hierboven is verzonnen, in de geest van een echte grap. In 1956 schreef Horace Miner in een vakblad over de Nacirema, een Noord-Amerikaans volk dat elke dag voor een kastje boven een waterbekken een mondritueel uitvoert. Lees de naam achterstevoren en je weet over wiens badkamer het gaat.</p>
+    <p>Miners grap raakt een echt probleem. Wie op bezoek is, ziet vooral wat opvalt. Lange tijd vonden geleerden dat genoeg: zij lazen thuis reisverslagen en trokken conclusies over de hele mensheid. Hoe kom je verder dan verbazing?</p>
+    <div class="naast">
+      <div>
+        <h3>De tent tussen de hutten</h3>
+        <p>Bronisław Malinowski zette in de Eerste Wereldoorlog zijn tent in een dorp op de Trobriand-eilanden, bij Nieuw-Guinea. Hij leerde de taal en bleef, met onderbrekingen, zo’n twee jaar. Na een tijd keek niemand meer op als hij langsliep. Pas toen zag hij ruzies, kookpotten en grappen in plaats van een voorstelling voor een gast.</p>
+        <p>Dit heet <b>participerende observatie</b>: meedoen, kijken en elke avond opschrijven. Het is nog altijd het belangrijkste gereedschap van het vak.</p>
+      </div>
+      <figure class="foto"><img src="foto/malinowski.jpg" width="960" height="576" loading="lazy" alt="Vijf mannen op een boomstam. In het midden een man in witte kleren met een bril, naast hem vier Trobrianders. Allen houden een kalebas vast."><figcaption>Malinowski op de Trobriand-eilanden, 1918, met kalebassen voor betelkalk. Foto waarschijnlijk van Billy Hancock, <a href="https://commons.wikimedia.org/wiki/File:Wmalinowski_trobriand_isles_1918.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
+    </div>
+    <h3>Hoe lang moet je blijven?</h3>
+    <p>Ook Nederland is zo onderzocht. Rond 1951 trokken de Amerikanen John en Dorothy Keur naar Anderen, een Drents dorp met 280 inwoners. Ze bleven een jaar. Stel dat jij daar op een willekeurige dag aankomt. Wat maak je mee?</p>
+    <figure class="plaat"><svg id="blijfplaat" role="img" aria-labelledby="blijf-tekst"></svg></figure>
+    <div class="schuif"><label for="blijf">Je blijft <output id="o-blijf" for="blijf"></output></label><input type="range" id="blijf" min="0" max="7" value="2"></div>
+    <p class="zeg" id="blijf-tekst" aria-live="polite"></p>
+    <h3>Je kunt het toch ook vragen?</h3>
+    <p>Vanaf 1973 deed de archeoloog William Rathje in Tucson iets eenvoudigs. Zijn team vroeg huishoudens wat zij aten en dronken, en doorzocht het vuilnis van dezelfde buurten. Wat denk jij: lag er meer of minder in de bak dan mensen zeiden?</p>
+    <div class="keuzes" id="zegdoe"></div>
+    <p class="zeg" id="zegdoe-tekst" aria-live="polite">Kies bij elk product.</p>
+    <h3>En dan nog: wat betekent het?</h3>
+    <p>Stel dat je alles hebt gezien. Dan heb je bewegingen, en nog geen betekenis. De antropoloog Clifford Geertz gebruikte daarvoor een voorbeeld van de filosoof Gilbert Ryle. Een oog gaat dicht. Wat zie je?</p>
+    <figure class="plaat"><svg id="oogplaat" role="img" aria-label="Twee ogen. Na een keuze gaat het rechteroog kort dicht. De beweging is bij elke keuze precies gelijk."></svg></figure>
+    <div class="kies" id="oog-kies" role="group" aria-label="Kies wat er gebeurt"></div>
+    <p class="zeg" id="oog-tekst" aria-live="polite">De beweging is vier keer hetzelfde. Kies en let op wat er verandert.</p>
+    <p>Een camera legt vier keer hetzelfde vast. Geertz noemde dat een dunne beschrijving. Een <b>dikke beschrijving</b> vertelt ook wie het voor wie doet, en volgens welke afspraak. Cultuur is in die opvatting het geheel van afspraken waardoor een dicht oog iets kan zeggen.</p>
+<details class="diep"><summary>Hoe de kansen zijn berekend, en wat het model weglaat</summary><div class="diep-in">
+<p>Sterfgevallen en geboorten vallen op willekeurige momenten. De kans dat je er in een periode <i>t</i> minstens één meemaakt, volgt uit de Poissonverdeling:</p>
+<p class="formule"><math display="block"><mi>P</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>t</mi></mrow></msup></math></p>
+<p>Hier is λ het gemiddelde aantal per jaar. In 2025 overleden in Nederland ruim 173.300 van de 18,13 miljoen mensen en werden er bijna 165.900 geboren. Voor een dorp van 280 inwoners geeft dat λ = 2,7 begrafenissen en λ = 2,6 geboorten per jaar. Sinterklaas komt juist op een vaste dag, dus daar is de kans gelijk aan het deel van het jaar dat je blijft.</p>
+<p>Het model gebruikt cijfers van nu voor een dorp van toen, en neemt aan dat je overal bij mag zijn. Dat laatste is in werkelijkheid het grootste probleem. Toegang krijg je van mensen, en die kunnen nee zeggen.</p>
+</div></details>
+<details class="diep"><summary>Als de onderzoeker het mis heeft: drie beroemde gevallen</summary><div class="diep-in">
+<p><b>Wat Malinowski niet zag.</b> In de jaren zeventig ging Annette Weiner naar dezelfde eilanden. Zij zag dat vrouwen bij rouwplechtigheden grote hoeveelheden bundels bananenblad en rokken verdelen, en dat die rijkdom de band tussen families in stand houdt. Bij Malinowski is dat hooguit een voetnoot. Hij had vooral met mannen gesproken over wat mannen belangrijk vonden.</p>
+<p><b>Het dagboek.</b> In 1967, na zijn dood, verscheen Malinowski’s privédagboek. De man van het invoelen bleek zich te ergeren aan zijn gastheren en gebruikte racistische woorden voor hen. Het vak moest erkennen dat goede waarneming en sympathie twee verschillende dingen zijn, en dat de waarnemer zelf in het verslag thuishoort. Dat heet reflexiviteit.</p>
+<p><b>Mead en Freeman.</b> Margaret Mead beschreef in 1928 een onbezorgde jeugd op Samoa. Derek Freeman stelde in 1983 dat zij het helemaal mis had, en later dat twee jonge vrouwen haar voor de gek hadden gehouden. Paul Shankman las na Freemans dood diens archief en liet in 2009 zien dat de latere verklaringen van de belangrijkste getuige elkaar tegenspraken, en dat Freeman dat wist. Meads boek bevat wel fouten en overdrijvingen.</p>
+<p>Veldwerk is moeilijk te herhalen: het dorp verandert, en een andere onderzoeker hoort andere dingen. De controle komt van herbezoek, van vergelijking van bronnen (wat zegt men, wat doet men, wat staat er op papier) en van lezers uit de gemeenschap zelf.</p>
+</div></details>
+  </article>
+  <article id="familie">
+    <h2>Wie is je tante?</h2>
+    <p>Een van de eerste dingen die een antropoloog opschrijft, is wie hoe heet. Het Nederlands lijkt daarin vanzelfsprekend: een vader, een moeder, ooms, tantes, neven en nichten. Kies hieronder een ander stelsel en tik een persoon aan. Iedereen met hetzelfde woord krijgt dezelfde kleur en een dikke rand. We vertalen de woorden zo letterlijk als het gaat.</p>
+    <div class="kies" id="stelsels" role="group" aria-label="Kies een stelsel van familiewoorden"></div>
+    <figure class="plaat"><svg id="naamplaat" role="group" aria-label="Stamboom met jou, je ouders, hun broers en zussen, en al hun kinderen."></svg><figcaption>Driehoek is man, rondje is vrouw. Een dubbele lijn is een huwelijk, rode lijnen zijn afstamming. De partners van ooms en tantes zijn weggelaten.</figcaption></figure>
+    <p class="zeg" id="naam-tekst" aria-live="polite"></p>
+    <div class="notitie" id="naam-uitleg"></div>
+    <p>Het Nederlandse stelsel voelt als de natuur zelf, en is wereldwijd een kleine minderheid. De tellingen komen uit de <i>Ethnographic Atlas</i>, een tabel met 1.291 samenlevingen, meest beschreven tussen 1850 en 1960. Nederland staat er ook in, vertegenwoordigd door het dorp Anderen.</p>
+    <h3>Wie hoort er bij je groep?</h3>
+    <p>Waarom zou iemand de broer van zijn moeder anders noemen dan de broer van zijn vader? Omdat het woord een vraag beantwoordt die in het dagelijks leven telt: van wie erf ik, wie verdedigt mij, met wie mag ik niet trouwen? In veel samenlevingen hoor je bij een groep met een gezamenlijke voorouder. Bepaal zelf hoe het lidmaatschap doorgaat.</p>
+    <div class="kies" id="groepen" role="group" aria-label="Kies hoe afkomst telt"></div>
+    <figure class="plaat"><svg id="groepplaat" role="img" aria-labelledby="groep-tekst"></svg></figure>
+    <div class="kies"><button type="button" id="kruis" aria-pressed="false">Wijs de kruisneven en kruisnichten aan</button></div>
+    <div class="notitie" id="groep-tekst" aria-live="polite"></div>
+    <p>Kinderen van een broer en een zus heten bij antropologen <b>kruisneven</b>. Ze vallen altijd buiten je eigen groep, of je nu via vaders telt of via moeders. Op veel plaatsen mag je daarom wel met een kruisnicht trouwen en niet met de dochter van je vaders broer, hoewel zij genetisch even verwant zijn. Trouwen is hier een verdrag: je geeft een draad aan een andere groep, zodat je daar vrienden hebt als het oorlog of misoogst wordt.</p>
+<details class="diep"><summary>Uitruil of afkomst: waar bestaat verwantschap eigenlijk uit?</summary><div class="diep-in">
+<p>De Britse school rond Radcliffe-Brown en Evans-Pritchard zag verwantschap vooral als <b>afkomst</b>: groepen die land, naam en rechtspraak doorgeven waar geen staat is. Claude Lévi-Strauss zette daar in 1949 de <b>alliantie</b> tegenover. Het verbod op incest dwingt elke groep haar kinderen buiten zichzelf te laten trouwen. Zo wordt de uitwisseling tussen groepen het begin van de samenleving. In Leiden dacht J.P.B. de Josselin de Jong in dezelfde jaren langs vergelijkbare lijnen, op basis van gegevens uit Indonesië.</p>
+<p>In de tabel van 1.291 samenlevingen is voor 1.042 bekend of je met een volle neef of nicht mag trouwen. In 636 daarvan mag dat met geen van de vier soorten. In 255 mag het alleen met een kruisnicht of kruisneef. Dat aantal is te groot om toeval te zijn en past bij de gedachte van alliantie. (Eigen telling uit variabele EA023.)</p>
+<p>In 1984 trok David Schneider het tapijt weg. Volgens hem hadden onderzoekers een westers idee over bloed aan de hele wereld opgelegd. Sindsdien kijkt men ook naar verwantschap die ontstaat door samen eten, zorgen en wonen. Janet Carsten beschreef dat voor Langkawi in Maleisië. Adoptie, donorzaad en pleegzorg laten zien dat het hier net zo werkt.</p>
+</div></details>
+<details class="diep"><summary>Hoe betrouwbaar is een tabel van alle culturen?</summary><div class="diep-in">
+<p>George Peter Murdock publiceerde de atlas vanaf 1962. De percentages op deze pagina zijn onze telling uit de versie van D-PLACE. Voor familiewoorden zijn 955 samenlevingen ingedeeld, voor afkomst 1.274. Achttien samenlevingen met een gemengd woordenstelsel tellen wel mee in het totaal en hebben hier geen knop. Van de groep ‘Soedanees’ zijn er 81 in de bron ‘beschrijvend’ genoemd en 15 Soedanees.</p>
+<p>Lees de cijfers als aantallen <i>beschreven samenlevingen</i>, niet als aantallen mensen. Een volk van tweehonderd telt even zwaar als een land van miljoenen. Buurvolken lijken bovendien op elkaar omdat ze van elkaar leenden of een voorouder delen, dus het zijn geen losse waarnemingen. Dat bezwaar maakte Francis Galton al in 1889, en het heet nog steeds het probleem van Galton. Moderne studies vangen het op met stambomen van talen.</p>
+<p>Ook de codes zelf vereenvoudigen. De hele Nederlandse samenleving is in de tabel één Drents dorp omstreeks 1950. Zo grof is het voor de andere 1.290 ook.</p>
+</div></details>
+  </article>
+  <article id="geven">
+    <h2>Waarom je een cadeau niet kunt houden</h2>
+    <p>Families zijn te verbinden door te trouwen. Hoe doe je dat met vreemden op een ander eiland, zonder koning, politie of geld? Rond de Trobriand-eilanden varen mannen gevaarlijke tochten over open zee om halskettingen van rode schelp te ruilen tegen armbanden van witte schelp. Niemand gebruikt ze, en bijna niemand draagt ze. Vaar een paar reizen mee.</p>
+    <figure class="plaat"><svg id="kulaplaat" role="img" aria-label="Kaart van negen eilanden in een ring. Rode halskettingen gaan met de klok mee, witte armbanden tegen de klok in. Jij bent op Kiriwina."></svg><figcaption>De kula-ring, vereenvoudigd tot negen haltes. De ligging klopt bij benadering, de eilanden zijn groter getekend. In het echt doen achttien gemeenschappen mee.</figcaption></figure>
+    <div class="kies"><button type="button" class="hoofd" id="vaar">Volgende reis</button><button type="button" id="houd" aria-pressed="false">Houd wat je krijgt</button></div>
+    <p class="zeg" id="kula-tekst" aria-live="polite">Er zijn twee kettingen en twee armbanden onderweg. Op Kiriwina is nog niets aangekomen.</p>
+    <div class="naast">
+      <div>
+        <h3>Wat levert het op?</h3>
+        <p>Voor wie alleen naar de voorwerpen kijkt, is dit verspilde moeite. Malinowski keek naar de mensen eromheen. Een kula-partner heb je voor het leven. Op zijn eiland ben je veilig, krijg je eten en word je beschermd. En terwijl de mooie stukken plechtig van hand tot hand gaan, wordt er op het strand gewoon gehandeld in potten, hout en voedsel.</p>
+        <p>Marcel Mauss zag in 1925 een patroon dat op veel plaatsen terugkeert. Een gift brengt drie plichten mee: geven, aannemen en teruggeven. Wie weigert, wijst de band af. Wie meteen precies hetzelfde teruggeeft, ook: dan staan jullie quitte. De tijd ertussen houdt de draad gespannen.</p>
+        <p>Je kent dat. Een vriend die na een etentje direct zijn deel overmaakt, heeft betaald. Een vriend die zegt ‘de volgende keer ik’, blijft een vriend.</p>
+      </div>
+      <figure class="foto"><img src="foto/kula.jpg" width="960" height="729" loading="lazy" alt="Een halvemaanvormige armband van schelp, omzoomd met rode schijfjes en gekleurde kralen. In de schelp zijn namen gekrast."><figcaption>Een kula-armband van het eiland Nabwageta, omstreeks 2000. De namen van eerdere bezitters staan in de schelp gekrast. Foto: <a href="https://commons.wikimedia.org/wiki/File:Kula_bracelet.jpg">Brocken Inaglory</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <h3>Delen met een onbekende</h3>
+    <p>Economen dachten lang dat zulke gevoelens ruis zijn boven op een algemeen menselijk eigenbelang. Dat kun je testen. Je krijgt €&nbsp;100 en doet één bod aan een onbekende. Neemt die het aan, dan krijgt ieder zijn deel. Weigert die, dan krijgen jullie allebei niets. Wie puur rekent, neemt elk bod boven nul aan. Wat bied jij?</p>
+    <div class="schuif"><label for="bod">Jouw bod <output id="o-bod" for="bod"></output></label><input type="range" id="bod" min="0" max="100" step="5" value="50"></div>
+    <div class="kies"><button type="button" class="hoofd" id="bied">Leg vast en vergelijk</button></div>
+    <div id="bod-na" hidden>
+      <figure class="plaat"><svg id="bodplaat" role="group" aria-label="Gemiddeld bod in vijftien samenlevingen, van 25 tot 57 procent."></svg></figure>
+      <p class="zeg" id="bod-tekst" aria-live="polite"></p>
+    </div>
+    <p>Joseph Henrich en collega’s speelden dit spel in vijftien kleine samenlevingen, met bedragen die er veel waard waren. Nergens gedroeg men zich als de rekenaar uit het leerboek. De verschillen waren ook veel groter dan bij studenten in rijke landen. Mensen herkenden in het spel iets uit hun eigen leven: een walvis verdelen, geld inzamelen voor een school, of een cadeau dat te groot is om aan te nemen.</p>
+<details class="diep"><summary>Wat verklaart de verschillen, en is ‘de mens’ wel onderzocht?</summary><div class="diep-in">
+<p>Leeftijd, geslacht en rijkdom van de spelers voorspelden het bod nauwelijks. Twee eigenschappen van de samenleving deden dat wel: hoeveel men op een markt handelt met onbekenden, en hoeveel samenwerking het dagelijks werk oplevert. Samen verklaarden die ongeveer 47% van het verschil tussen de groepen. Met vijftien groepen is dat een aanwijzing, geen wet.</p>
+<p>In 2010 trok hetzelfde team een bredere conclusie. Bijna alle proeven over ‘de mens’ zijn gedaan met mensen uit landen die westers, geschoold, industrieel, rijk en democratisch zijn, in het Engels afgekort tot <b>WEIRD</b>, raar. Juist die groep zit bij veel metingen aan de rand van de verdeling.</p>
+<p>Voorzichtigheid blijft nodig. Een beroemd voorbeeld is de illusie van Müller-Lyer, twee even lange lijnen met pijlpunten naar binnen of naar buiten. In een studie uit 1966 zagen San uit de Kalahari het verschil nauwelijks en Amerikanen sterk, naar men dacht door het opgroeien tussen rechte muren. Dorsa Amir en Chaz Firestone betoogden in 2025 dat dit niet klopt: de illusie treedt ook op bij dieren, op de tast, en bij blind geboren kinderen vlak na een oogoperatie. Een cultuurverschil in een oude meting is nog geen cultuurverschil in het oog.</p>
+</div></details>
+<details class="diep"><summary>De os die te mager was: hoe je gelijkheid bewaakt</summary><div class="diep-in">
+<p>Richard Lee woonde bij de !Kung in de Kalahari. Voor Kerstmis kocht hij als dank een enorme os van zo’n 540 kilo. Dagenlang kreeg hij te horen dat het een zak botten was en dat iedereen hongerig naar bed zou gaan. Bij het slachten bleek het dier dik van het vet, en iedereen lag dubbel van het lachen.</p>
+<p>Later legde Tomazo hem uit dat elke goede jager dit te horen krijgt. Wie veel vlees brengt, gaat zich een leider voelen en de rest als dienaren zien. ‘We weigeren iemand die opschept,’ zei hij. Door zijn vlees waardeloos te noemen, ‘koelen we zijn hart’. Lee begreep dat zijn gulle gift precies zo’n vertoon was geweest.</p>
+<p>Het verhaal laat ook zien hoe veldwerk leert. De onderzoeker maakt een fout, en de correctie is het gegeven. Antropologen noemen spot als dit een nivelleringsmechanisme. ‘Doe maar gewoon’ is een Nederlandse neef.</p>
+</div></details>
+  </article>
+  <article id="grenzen">
+    <h2>Vies is een plek</h2>
+    <p>Veel regels voel je sterker dan je ze kunt uitleggen. Neem vuil. Dat lijkt een eigenschap van dingen, met bacteriën als reden. Test dat bij jezelf.</p>
+    <table class="rooster" id="vies"></table>
+    <p class="zeg" id="vies-tekst" aria-live="polite">Er zijn zestien vakjes en geen goede antwoorden.</p>
+    <p>Speeksel is in je mond geen probleem. Spuug in een schoon glas, en je wilt het niet meer opdrinken. Er is dan niets bijgekomen. Het is alleen een grens over gegaan. Mary Douglas maakte er in 1966 een beroemde stelling van: vuil is <b>materie op de verkeerde plaats</b>. Waar vuil is, is dus een orde. Wil je weten hoe een samenleving de wereld indeelt, kijk dan waar zij van griezelt.</p>
+    <h3>Mensen op de drempel</h3>
+    <p>Met mensen gaat het net zo. Wie van de ene plek in de samenleving naar de andere gaat, is even nergens. Dat maakt ongemakkelijk, en daarom begeleiden we het. Arnold van Gennep, kind van een Nederlandse moeder, vergeleek in 1909 rituelen van over de hele wereld en vond steeds dezelfde drie kamers. Kies een overgang en loop erdoorheen.</p>
+    <div class="kies" id="rites" role="group" aria-label="Kies een ritueel"></div>
+    <figure class="plaat"><svg id="riteplaat" role="img" aria-labelledby="rite-tekst"></svg></figure>
+    <p class="zeg" id="rite-tekst" aria-live="polite"></p>
+    <div class="kies" style="margin-top:6px"><button type="button" class="hoofd" id="rite-stap">Volgende stap</button></div>
+    <p>De middelste kamer is de vreemdste. Gewone regels gelden er niet, rang valt weg, en wie er samen doorheen gaat, blijft vaak verbonden. Victor Turner noemde dat <i>communitas</i>. Reizen, een lockdown en de week tussen Kerst en Nieuwjaar hebben er iets van.</p>
+<details class="diep"><summary>Wat Douglas later terugnam, en waar de drie fasen ophouden</summary><div class="diep-in">
+<p>Douglas paste haar idee toe op de spijswetten in Leviticus. Een varken heeft gespleten hoeven en herkauwt niet, past dus in geen vak, en zou daarom verboden zijn. In een voorwoord uit 2002 noemde ze die uitleg een grote vergissing. Haar eigen boek bevatte al een lastig geval: bij de Lele in Congo wordt het schubdier, dat ook in geen vak past, juist vereerd. Niet passen kan dus vies zijn en ook heilig.</p>
+<p>Ook hygiëne verdwijnt niet. Walging beschermt tegen ziekte, en daar is evolutionair onderzoek naar gedaan. Beide verklaringen kunnen kloppen. Dat mensen kunnen walgen is gedeeld. Waarvoor precies, leren ze.</p>
+<p>De drie fasen van Van Gennep zijn zo ruim dat ze bijna overal passen. Dat is tegelijk de kracht en het bezwaar: een schema dat nooit faalt, voorspelt weinig. Nuttiger is de vraag welke fase wordt uitgerekt. Bij een uitvaart is dat vaak het losmaken, bij een huwelijk het samenvoegen, bij een inwijding de drempel. Een kritische lezer let ook op wie er buiten blijft. Wie nooit door de laatste deur mag, zoals een asielzoeker die jaren wacht, leeft op de drempel zonder dat het ritueel afloopt.</p>
+</div></details>
+  </article>
+  <article id="ladder">
+    <h2>De ladder die niet bestond</h2>
+    <p>Tot nu toe stonden culturen op deze pagina naast elkaar. In de negentiende eeuw zette het vak ze onder elkaar. In 1887 kregen twee onderzoekers daar ruzie over in het tijdschrift <i>Science</i>, en het ging om een museumkast. Richt hem twee keer in, met dezelfde negen voorwerpen. De drie volken zijn verzonnen.</p>
+    <div class="kies" id="orde" role="group" aria-label="Kies de indeling van de kast"></div>
+    <figure class="plaat"><svg id="kast" role="group" aria-label="Museumkast met drie rammelaars, drie boten en drie manden."></svg><figcaption>Elke kleur is een volk. Tik een voorwerp aan voor het kaartje.</figcaption></figure>
+    <div class="notitie" id="kast-tekst" aria-live="polite"></div>
+    <div class="naast">
+      <div>
+        <p>Otis Mason ordende de verzameling in Washington op soort, van simpel naar knap. Zo zag je hoe de mens steeds verder kwam. Franz Boas had een winter bij de Inuit op Baffineiland gewoond en vond dat de kast loog. Twee rammelaars kunnen op elkaar lijken en niets met elkaar te maken hebben: de ene roept geesten, de andere vermaakt een kind. Een voorwerp begrijp je tussen de andere dingen van dezelfde mensen.</p>
+        <p>Verzamelingen moesten volgens Boas laten zien dat beschaving ‘niet iets absoluuts is, maar iets betrekkelijks’. Uit die gedachte groeide het <b>cultuurrelativisme</b>: begrijp een gebruik eerst vanuit de wereld waarin het zin heeft, voor je het met de jouwe vergelijkt.</p>
+      </div>
+      <figure class="foto hoog"><img src="foto/boas.jpg" width="800" height="944" loading="lazy" alt="Oude foto van een man met snor, gehurkt met gespreide armen in een hoepel, met opengesperde mond."><figcaption>Boas doet voor hoe een Hamat’sa-danser uit de geheime kamer komt, zodat de maker van een museumpop het kan nabootsen, 1895 of eerder. Foto: maker onbekend, <a href="https://commons.wikimedia.org/wiki/File:Franz_Boas_-_posing_for_figure_in_USNM_exhibit_entitled_-_Hamats%27a_coming_out_of_secret_room_-_1895_or_before.jpg">National Anthropological Archives</a>, publiek domein, verkleind.</figcaption></figure>
+    </div>
+    <h3>Wie betaalde de ladder?</h3>
+    <p>Het vak groeide op in koloniale tijden, en vaak in koloniale dienst. Bestuurders wilden weten wie de grond bezat, wie de leiders waren en waar verzet zat. De antropoloog kon komen omdat er een leger was geweest. Loop de jaren langs.</p>
+    <div class="jaren" id="jaren" role="group" aria-label="Kies een jaar"></div>
+    <div class="notitie" id="jaar-tekst" aria-live="polite"></div>
+    <div class="naast">
+      <figure class="foto"><img src="foto/trinil.jpg" width="960" height="638" loading="lazy" alt="Oude foto van tientallen Javaanse mannen met gereedschap en strohoeden op een open plek naast een afdak."><figcaption>Dwangarbeiders bij de opgraving van Eugène Dubois in Trinil op Java, waar in 1891 de Javamens werd gevonden. Foto: maker onbekend, <a href="https://commons.wikimedia.org/wiki/File:Dubois_Koelies.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
+      <figure class="foto"><img src="foto/umista.jpg" width="960" height="636" loading="lazy" alt="Houten gevel met een geschilderde vogelkop met grote snavel en rijen gezichten in zwart, wit en grijs."><figcaption>Het U’mista-centrum in Alert Bay, Canada. Het opende in 1980 om de in 1921 afgenomen maskers weer thuis te tonen. Foto: <a href="https://commons.wikimedia.org/wiki/File:U%27mista_Cultural_Centre,_Alert_Bay,_BC_(4667178478).jpg">A. Davey</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+    </div>
+    <h3>De ladder zat ook in het bloed</h3>
+    <p>Schedels meten hoorde bij hetzelfde beeld: rassen zouden vaste, geordende soorten zijn. Boas liet in New York 17.821 immigranten en hun kinderen meten en vond in 1911 dat de schedelvorm van kinderen die in Amerika waren geboren, iets verschoof. Zo vast was die maat dus niet. Later werd het mogelijk om de genen zelf te vergelijken. Richard Lewontin deed dat in 1972. Van alle verschillen tussen mensen zat 85% binnen één bevolking, en 6,3% tussen wat men toen rassen noemde. Zo ziet dat eruit voor twee groepen:</p>
+    <figure class="plaat"><svg id="bultplaat" role="img" aria-labelledby="bult-tekst"></svg></figure>
+    <div class="schuif"><label for="deel">Deel van het verschil dat tussen de groepen zit <output id="o-deel" for="deel"></output></label><input type="range" id="deel" min="0" max="800" value="63"></div>
+    <p class="zeg" id="bult-tekst" aria-live="polite"></p>
+    <p>Mensen verschillen dus wel, en ook naar herkomst. Die verschillen lopen geleidelijk over in elkaar en overlappen voor het grootste deel. Voor de indeling in een paar rassen, laat staan voor een rangorde, geven ze geen grond. Racisme bestaat intussen wel degelijk. Ook dat is een indeling die mensen maken, met grote gevolgen. Hoe de mens uit eerdere soorten ontstond, lees je bij <a href="../evolutie/">evolutie</a>.</p>
+<details class="diep"><summary>Van 6,3% naar twee bulten, en wat Lewontins cijfer niet zegt</summary><div class="diep-in">
+<p>Neem twee even grote groepen met een normale verdeling en spreiding 1, waarvan de gemiddelden <i>d</i> uit elkaar liggen. Het deel van de totale variantie dat tussen de groepen zit, is dan</p>
+<p class="formule"><math display="block"><mi>a</mi><mo>=</mo><mfrac><msup><mrow><mo>(</mo><mi>d</mi><mo>/</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo>(</mo><mi>d</mi><mo>/</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></math></p>
+<p>Bij <i>a</i> = 6,3% hoort <i>d</i> = 0,52. De beste gok op grond van één eigenschap is dan in 60% van de gevallen goed. Lewontins percentages waren 85,4 binnen bevolkingen, 8,3 tussen bevolkingen binnen een ‘ras’ en 6,3 tussen ‘rassen’. Noah Rosenberg vond in 2002 met veel meer DNA-kenmerken 93 tot 95% binnen bevolkingen.</p>
+<p>In 2003 wees A.W.F. Edwards op een valkuil. Uit een klein verschil per kenmerk volgt niet dat herkomst onzichtbaar is. Bij <i>k</i> onafhankelijke kenmerken stapelen de kleine aanwijzingen op:</p>
+<p class="formule"><math display="block"><msub><mi>P</mi><mtext>goed</mtext></msub><mo>=</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mi>d</mi><msqrt><mi>k</mi></msqrt></mrow><mn>2</mn></mfrac><mo>)</mo></math></p>
+<p>Φ is het deel van een normale verdeling links van een grens. Deze berekening gebruikt de stand van de schuif hierboven.</p>
+<div class="schuif"><label for="ken">Aantal kenmerken samen <output id="o-ken" for="ken"></output></label><input type="range" id="ken" min="0" max="5" value="0"></div>
+<p class="zeg" id="ken-tekst" aria-live="polite"></p>
+<p>Daarom kan een DNA-test iets zeggen over waar je voorouders woonden, terwijl twee willekeurige mensen uit één dorp genetisch bijna evenveel verschillen als twee mensen van verschillende continenten. Dat je groepen kúnt onderscheiden, zegt niet welke groepen er ‘echt’ zijn. Met genoeg kenmerken onderscheid je ook Groningers en Limburgers.</p>
+<p>Over Boas’ schedels is lang getwist. Corey Sparks en Richard Jantz vonden in 2002 vooral erfelijkheid. Clarence Gravlee en collega’s herrekenden in 2003 dezelfde gegevens en concludeerden dat Boas in grote lijnen gelijk had. De verschuiving was matig en ging niet bij elke groep dezelfde kant op.</p>
+</div></details>
+  </article>
+  <article id="oordeel">
+    <h2>Begrijpen is nog geen goedkeuren</h2>
+    <p>Als elk gebruik zin heeft in zijn eigen wereld, mag je dan nergens meer iets van vinden? In 1947 waarschuwde de Amerikaanse vereniging van antropologen de Verenigde Naties dat een verklaring van mensenrechten te westers kon uitvallen. In 1999 koos dezelfde vereniging voor een andere lijn: respect voor verschil geldt, zolang het de mogelijkheden van anderen niet aantast.</p>
+    <p>Relativisme is dus vooral een werkwijze. Stel je oordeel uit tot je weet wat er gebeurt. Wat dat uitstel waard is, bleek in 2014 in West-Afrika. Ebola verspreidde zich onder meer bij begrafenissen, waar familie het lichaam waste en aanraakte. De WHO schreef minstens 20% van de nieuwe besmettingen daaraan toe. De eerste aanpak was simpel: mannen in witte pakken haalden de dode weg. Families gingen hun doden verbergen.</p>
+    <h3>Wat kan blijven?</h3>
+    <p>Antropologen, geestelijken en artsen haalden het ritueel uit elkaar. Doe het zelf: welk deel is te gevaarlijk, en welk deel kan blijven?</p>
+    <div class="keuzes" id="ritueel"></div>
+    <p class="zeg" id="ritueel-tekst" aria-live="polite">Kies bij elk onderdeel.</p>
+    <p>In november 2014 verscheen het nieuwe protocol voor een veilige én waardige begrafenis. Het woord ‘waardig’ was geen beleefdheid. Een ploeg die niet welkom is, voorkomt geen enkele besmetting. Schuif zelf met het aantal families dat haar binnenlaat.</p>
+    <figure class="plaat"><svg id="grafplaat" role="img" aria-labelledby="veilig-tekst"></svg><figcaption>Elke rode ruit is een nieuwe besmetting na honderd begrafenissen van ebolaslachtoffers.</figcaption></figure>
+    <div class="schuif"><label for="veilig">Families die de ploeg binnenlaten <output id="o-veilig" for="veilig"></output></label><input type="range" id="veilig" min="0" max="100" step="5" value="20"></div>
+    <p class="zeg" id="veilig-tekst" aria-live="polite"></p>
+<details class="diep"><summary>Waar de 2,58 vandaan komt, en hoe zeker het is</summary><div class="diep-in">
+<p>Amanda Tiffany en collega’s volgden 45 onveilige begrafenissen in 42 gemeenschappen in Guinee, Liberia en Sierra Leone. Daar volgden gemiddeld 2,58 nieuwe gevallen op, met een spreiding van 0 tot 20. De tekening rekent rechtstreeks: aantal onveilige begrafenissen maal 2,58. Ze laat de volgende generaties besmettingen weg, en neemt aan dat een veilige begrafenis nooit iemand besmet.</p>
+<p>Het Rode Kruis verzorgde 47.505 begrafenissen, waarvan 2.205 van mensen met vastgestelde ebola. De onderzoekers schatten dat dit 1.411 tot 10.452 besmettingen voorkwam, 4,9 tot 36,5% van de epidemie. Die marge is breed, omdat niemand weet hoeveel van die begrafenissen anders onveilig waren geweest.</p>
+<p>Hoeveel de inbreng van antropologen precies uitmaakte, is niet apart gemeten. De antropoloog Paul Richards legde de nadruk elders: dorpen in Sierra Leone pasten zich voor een belangrijk deel zelf aan, vaak sneller dan de hulporganisaties.</p>
+</div></details>
+<details class="diep"><summary>Hetzelfde gereedschap in een kantoor</summary><div class="diep-in">
+<p>Antropologen werken allang ook in ziekenhuizen, banken en techbedrijven. Begin jaren tachtig filmde Lucy Suchman bij Xerox hoe mensen worstelden met een nieuw, ‘slim’ kopieerapparaat. Volgens een hardnekkig verhaal dankt de kopieermachine daaraan haar grote groene knop. Die zat er al op. Haar echte vondst ging dieper. De machine was ontworpen voor gebruikers die een plan uitvoeren, terwijl mensen al doende bedenken wat ze nu weer moeten doen. Het apparaat kon de situatie niet zien waarin de gebruiker zat.</p>
+<p>Haar boek <i>Plans and Situated Actions</i> uit 1987 wordt nu opnieuw gelezen, omdat computers die je bedoeling moeten raden overal zijn. Zie <a href="../ai-en-werk/">AI en werk</a>.</p>
+</div></details>
+  </article>
+
+  <article id="opdracht-zelf">
+    <h2>Nu jij</h2>
+    <p>Je hebt geen eiland nodig. Kies een plek waar je alles denkt te begrijpen, en kijk alsof je er morgen verslag van moet doen aan iemand die er nooit was. Eerst wat je ziet. Dan wat mensen erover zeggen. Dan pas wat jij ervan denkt.</p>
+    <div class="kies"><button type="button" class="hoofd" id="opdracht">Geef me een veldopdracht</button></div>
+    <p class="zeg" id="opdracht-tekst" aria-live="polite">Schrijf zonder namen, en vraag toestemming als je mensen uitgebreid volgt. Dat doen antropologen ook.</p>
+<details class="diep"><summary>Literatuur, met per titel waarom</summary><div class="diep-in">
+<ol class="literatuur">
+<li>H. Miner, <a href="https://courses.lumenlearning.com/suny-readinganthology/chapter/body-ritual-among-the-nacirema-by-horace-miner/">Body Ritual among the Nacirema</a>, <i>American Anthropologist</i>, 1956. Vijf bladzijden, en je tandarts wordt nooit meer gewoon.</li>
+<li>B. Malinowski, <a href="https://biblioteca.scriptorium.ro/malinowski/argonauts_of_the_western_pacific/the_essentials_of_the_kula/i">Argonauts of the Western Pacific</a>, 1922. De inleiding is het startschot van modern veldwerk.</li>
+<li>M. Mauss, <i>Essai sur le don</i>, 1925. Het dunne boek waar elke theorie over geven mee begint.</li>
+<li>C. Geertz, <a href="https://is.muni.cz/el/fss/podzim2017/SOC603/um/Geertz_Thick_Description.pdf">Thick Description</a>, 1973. Over knipogen, schapen en wat een beschrijving is.</li>
+<li>M. Douglas, <i>Purity and Danger</i>, 1966. Lees de uitgave met het voorwoord van 2002, waarin zij zichzelf tegenspreekt.</li>
+<li>A. Weiner, <i>Women of Value, Men of Renown</i>, 1976. Hetzelfde eiland als Malinowski, een andere helft van de wereld.</li>
+<li>R. Lee, <a href="https://www.nhmag.com/htmlsite/editors_pick/1969_12_pick.html">Eating Christmas in the Kalahari</a>, 1969. Het best vertelde misverstand van het vak.</li>
+<li>T. Asad (red.), <i>Anthropology and the Colonial Encounter</i>, 1973. Het vak in de spiegel.</li>
+<li>J. Henrich e.a., <a href="https://henrich.fas.harvard.edu/sites/scholar.harvard.edu/files/henrich/files/henrich_et_al_2004.pdf">Foundations of Human Sociality, hoofdstuk 2</a>, 2004. Alle cijfers van het bod, met de verhalen erachter.</li>
+<li>P. Richards, <i>Ebola: How a People’s Science Helped End an Epidemic</i>, 2016. Dorpelingen als onderzoekers.</li>
+</ol>
+</div></details>
+  </article>
+
+  <footer>
+    <p>Geschreven op 30 december 2026. De verjaardagskring en de vier overgangen zijn eigen beschrijvingen, geen onderzoek. Je antwoorden worden niet bewaard of verstuurd.</p>
+    <p>Cijfers: <a href="https://github.com/D-PLACE/dplace-data">Ethnographic Atlas (D-PLACE)</a>, eigen telling; <a href="https://www.cbs.nl/nl-nl/nieuws/2026/06/bevolking-groeit-voor-derde-jaar-op-rij-minder-snel">bevolking in 2025 (CBS)</a>; <a href="https://en.wikipedia.org/wiki/Dorothy_Keur">Dorothy Keur (Wikipedia)</a> en <a href="https://www.vpro.nl/ovt/artikelen/de-lange-arm-van-de-cia-in-drenthe">Anderen (VPRO)</a>; <a href="https://jan.ucc.nau.edu/lsn/OnlineFacilitator/models/Podolefsky_-_From_Tikal_to_Tucson_PDF.pdf">afvalonderzoek in Tucson</a> en <a href="https://www.phoenixnewtimes.com/?p=40513920">een portret van Rathje</a>; <a href="https://en.wikipedia.org/wiki/Kula_ring">kula-ring (Wikipedia)</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5480832/">besmettingen na begrafenissen (Tiffany e.a.)</a> en <a href="https://www.who.int/news/item/07-11-2014-new-who-safe-and-dignified-burial-protocol---key-to-reducing-ebola-transmission">het protocol van de WHO</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9014183">vijftig jaar Lewontin</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/12493913/">Rosenberg e.a.</a> en <a href="https://www.unl.edu/rhames/courses/current/gravlee.pdf">Gravlee e.a. over Boas</a>; <a href="https://perception.jhu.edu/files/PDFs/25_MullerLyer/AmirFirestone_MullerLyer_2025_PsychReview.pdf">Amir en Firestone over de illusie</a>.</p>
+    <p>Geschiedenis: <a href="https://lup.nl/wp-content/uploads/intro-88.pdf">Nederlandse antropologie (Leiden University Press)</a>, <a href="https://muse.jhu.edu/books/9780299145538/9780299145538-7.pdf">Boas in 1887</a>, <a href="https://en.wikipedia.org/wiki/Christiaan_Snouck_Hurgronje">Snouck Hurgronje (Wikipedia)</a>, <a href="https://umista.ca/pages/collection-history">de potlatch-verzameling (U’mista)</a>, <a href="https://thetedkarchive.com/library/e-e-evans-pritchard-the-nuer">voorwoord van The Nuer</a>, <a href="https://www.colorado.edu/asmagazine-archive/node/353">Mead en Freeman</a>, <a href="https://press-files.anu.edu.au/downloads/press/n2571/html/ch02.xhtml">bananenblad als rijkdom</a>, <a href="https://en.wikipedia.org/wiki/Purity_and_Danger">Douglas’ herziening (Wikipedia)</a>, <a href="https://americananthro.org/about/policies/declaration-on-anthropology-and-human-rights">de verklaring van 1999</a>, <a href="https://uxmag.com/?p=410">de groene knop</a>. Teruggaven: <a href="https://www.aljazeera.com/news/2025/6/21/the-netherlands-returns-119-stolen-sculptures-to-nigeria">Benin-bronzen</a>, <a href="https://www.rijksoverheid.nl/actueel/nieuws/2025/12/17/topstukken-dubois-collectie-overhandigd-in-indonesie">Dubois-collectie</a> en <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/10/09/collectiestukken-uit-rijksmuseum-en-wereldmuseum-terug-naar-indonesie">oktober 2026 (Rijksoverheid)</a>.</p>
+    <p>Verder denken: <a href="../filosofie/">AI en filosofie</a> gaat over wat het is om iemand te zijn, <a href="../kansen/">kansen en statistiek</a> over wat je uit een kleine groep mag afleiden.</p>
+  </footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="kring.js?v=1"></script>
+<script src="veld.js?v=1"></script>
+<script src="familie.js?v=1"></script>
+<script src="geven.js?v=1"></script>
+<script src="grenzen.js?v=1"></script>
+<script src="ladder.js?v=1"></script>
+<script src="slot.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

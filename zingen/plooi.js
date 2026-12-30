@@ -1,0 +1,27 @@
+/* De trilling zelf, uitgerekend met het twee-massamodel: druk en kier in de hoofdlijn, ongelijke spanning in de verdieping. */
+(function () {
+  'use strict';
+  const T = window.Teken, R = window.Reken, K = window.Klank, { $, C } = T;
+  const MS = 420, SR = 44100;
+  function proef({ svg, grafiek, lees, schuiven, tekst, hoor, traag = 1.7 }) {
+    let g, m, pos = 0, vorige = 0, zicht = false, raf = 0;
+    const reken = () => { const o = lees(); g = R.plooien({ ...o, ms: MS, sr: SR }); m = R.meetPlooien(g); pos = Math.floor(g.opening.length * 0.55); tekst(o, m); teken(); graf(); };
+    const venster = () => m.trilt ? SR / m.f0 * 4 : SR * 0.03, start = () => Math.floor(g.opening.length * 0.6);
+    function teken() { const i = Math.floor(pos), s = 170, half = 210 * 0 + g.a0 / g.l * s; const x = [g.X[0][i], g.X[1][i], g.X[2][i], g.X[3][i]].map(v => Math.max(-2, half + v * s)); // links en rechts mogen elkaar raken, niet overlappen
+      const dl = Math.min(0, (x[0] + x[2]) / 2), db = Math.min(0, (x[1] + x[3]) / 2); $(svg).setAttribute('viewBox', '0 30 420 370'); $(svg).innerHTML = window.Keel.vanvoren({ x: [x[0] - dl, x[1] - db, x[2] - dl, x[3] - db], lucht: Math.min(1, g.opening[i] * 7) }); }
+    function graf() { const el = $(grafiek), b = T.svg(el, 150), van = start(), n = venster(), max = 0.42, p = []; for (let x = 0; x <= b; x += 2) { const v = g.opening[Math.min(g.opening.length - 1, Math.floor(van + x / b * n))]; p.push([x, 118 - Math.min(1, v / max) * 88]); }
+      const q = (pos - van) / n * b; el.innerHTML = T.vlak(T.kromme(p) + `L${b} 118L0 118Z`, '#cfe0fb') + T.lijn(T.kromme(p), C.lucht, 3) + T.lijn(`M0 118H${b}`, C.ink, 1.5) + (q >= 0 && q <= b ? T.lijn(`M${T.f(q)} 24V118`, C.ink, 2) : '') + T.zeg('opening tussen de plooien', 0, 14, { vet: 1 }) + T.zeg(`${T.getal(n / SR * 1000, 0)} milliseconden`, b, 140, { anker: 'end' }); }
+    function lus(nu) { if (!zicht) { raf = 0; return; } const d = Math.min(50, nu - (vorige || nu)); vorige = nu; if (m.trilt) { pos += d / 1000 * SR / m.f0 / traag; const van = start(); while (pos > van + venster()) pos -= venster(); if (pos < van) pos = van; teken(); graf(); } raf = requestAnimationFrame(lus); }
+    schuiven.forEach(id => $(id).addEventListener('input', () => { reken(); if ($(hoor).classList.contains('klinkt')) herstart(); }));
+    let uit = null; const golf = () => { const n = SR * 1.4, o = lees(), h = R.plooien({ ...o, ms: 1700, sr: SR }), x = new Float32Array(n), v = Math.floor(SR * 0.25); for (let i = 0; i < n; i++) x[i] = (h.stroom[v + i] - h.stroom[v + i - 1]) / 260 * (0.8 + 0.2 * Math.random()) + (Math.random() * 2 - 1) * Math.min(1, h.opening[v + i] * 8) * 0.012; let top = 0; for (const v of x) top = Math.max(top, Math.abs(v)); const maal = Math.min(12, 0.16 / top); for (let i = 0; i < n; i++) x[i] *= maal; const zoom = 900; for (let i = 0; i < zoom; i++) { x[i] *= i / zoom; x[n - 1 - i] *= i / zoom; } return x; };
+    let wacht; const herstart = () => { clearTimeout(wacht); wacht = setTimeout(() => { if (!uit) return; const oud = uit; uit = { ...oud, s: K.speel(oud.bus, golf(), SR, { t: K.nu() + 0.02, F: K.vorm('aa'), herhaal: true, v: 0.5 }) }; try { oud.s.stop(); } catch {} }, 180); };
+    K.knop($(hoor), () => ({ zet(nul, bus) { uit = { bus, s: K.speel(bus, golf(), SR, { t: nul, F: K.vorm('aa'), herhaal: true, v: 0.5 }) }; }, weg() { try { uit?.s.stop(K.nu() + 0.2); } catch {} uit = null; } }));
+    new IntersectionObserver(e => { zicht = e[0].isIntersecting; vorige = 0; if (zicht && !raf && !T.stil) raf = requestAnimationFrame(lus); }).observe($(svg)); T.opnieuw(reken);
+  }
+  proef({ svg: 'p-plooi', grafiek: 'p-opening', schuiven: ['druk', 'kier'], hoor: 'hoor-plooi', lees: () => ({ druk: +$('druk').value, kier: $('kier').value / 100 }), tekst(o, m) {
+    $('o-druk').textContent = `${T.getal(o.druk, 1)} hectopascal`; $('o-kier').textContent = o.kier < 0.04 ? 'bijna dicht' : o.kier < 0.09 ? 'los tegen elkaar' : o.kier < 0.16 ? 'een kier' : 'ver uit elkaar';
+    $('plooi-tekst').textContent = !m.trilt ? (o.druk < 3 ? 'Er stroomt lucht, maar te weinig om iets in beweging te krijgen. Blaas harder of breng de plooien dichter bij elkaar.' : 'De lucht waait erdoorheen zonder toon. De plooien staan te ver uit elkaar voor deze druk.') : !m.sluit ? `Ze trillen, ongeveer ${T.getal(m.f0)} keer per seconde, maar raken elkaar niet. Er lekt steeds lucht: een hese, zachte klank.` : m.open < 0.6 ? `Ze klappen ${T.getal(m.f0)} keer per seconde dicht en blijven lang gesloten. Dat geeft een felle, geperste klank.` : `Ze slaan ${T.getal(m.f0)} keer per seconde open en dicht. Tijdens ${T.getal(m.open * 100)} procent van elke slag staan ze open.`; } });
+  proef({ svg: 'p-scheef', grafiek: 'p-scheefopen', schuiven: ['scheef', 'scheefdruk'], hoor: 'hoor-scheef', lees: () => ({ druk: +$('scheefdruk').value, kier: 0.05, q: $('scheef').value / 100 }), tekst(o, m) {
+    $('o-scheef').textContent = `${T.getal(o.q * 100)} procent`; $('o-scheefdruk').textContent = `${T.getal(o.druk)} hectopascal`;
+    $('scheef-tekst').textContent = o.q > 0.97 ? 'Gelijke plooien: elke slag is een kopie van de vorige.' : !m.trilt ? 'Geen trilling.' : m.ongelijk > 0.03 ? 'De slagen zijn niet meer gelijk. De ene plooi raakt uit de pas met de andere, en je hoort een rauwe of dubbele toon.' : `De slappe plooi houdt de strakke vast. Ze blijven samen lopen, op ${T.getal(m.f0)} hertz, maar slaan niet meer tegelijk door het midden.`; } });
+})();

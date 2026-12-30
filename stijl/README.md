@@ -84,6 +84,20 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Bestuur van Nederland | zeegroen met potloodrood | Bitter | Stembiljet: elke zetel is een rondje. Rood potlood is voor of doet mee, leeg is niet. Partijen krijgen nergens een eigen kleur |
 | Reggae en dub | grasgroen met goudgeel en rood | Lilita One | Sound system: beschilderde houten kasten en banen met blokjes. Elke rol heeft een vaste kleur: hihat lichtblauw, gitaar geel, orgel oranje, melodie roze, drum blauw, bas rood. De gele strook is altijd tel 1, turkoois is echo |
 | Soul en funk | paars met goud | Shrikhand | Weefsel: elke speler is een draad met een vaste kleur. Drums groen, bas paars, gitaar oranje, toetsen blauw, blazers rood, stem roze. Dik waar hij klinkt, dun waar hij zwijgt |
+| Blues | helder blauw met geel | Londrina Solid | Handgeschilderd uithangbord: vlakke verf op planken met spijkers. Elke speler heeft een vaste kleur. Stem rood, mondharmonica groen, gitaar geel, toetsen paars, blazers roze, bas blauw, slagwerk bruin |
+| Oorlog | kaartzand met klaproosrood | Rokkitt | Stafkaart met hoogtelijnen. Blauw en oranje zijn altijd twee partijen, zonder goede of slechte kant. Rood is geweld, groen een akkoord of vrede, paars honger en ziekte |
+| Psychologie | pistache met petrol en wijnrood | Gloock | Hoofden van opzij, uitgeknipt, met binnenin wat je van buiten niet ziet. Blauw ben jij, petrol zijn de anderen, paars is wat de onderzoeker verandert. Groen bleef overeind, geel deels, rood niet |
+| Gezond leven | botergeel met busrood | Jost | Beeldstatistiek: rijen gelijke poppetjes, zoals Neurath en Arntz ze maakten. Meer is een langere rij, nooit een groter poppetje. Grijs is roken, groen bewegen, oranje eten, paars alcohol, blauw rust, rood bloeddruk, bruin geld |
+| Het netwerk onder het bos | amethist met dennengroen | Bagel Fat One | Bosbodem in doorsnede: geel is suiker, blauw voeding, paars schimmel, turkoois de andere groep schimmels, groen boom |
+| Tijd | klokwit met zwart en seconderood | Archivo | Stationsklok: witte wijzerplaten, dikke zwarte balken, platte vlakken. Rood is jouw klok, blauw de andere, geel licht en nu, groen deeltjes, paars tijd in je hoofd |
+| Zingen | keelroze met wijnrood | Bagel Fat One | Anatomische doorsnede met dezelfde kleuren als de keel bij metal: rood is de echte stemplooi, oranje de valse, blauwgrijs kraakbeen, blauw lucht, geel de ruimte die meeklinkt, roze de tong |
+| Geschiedenis van China | lakrood met jadegroen | Gloock | Atlasblad: bleek land en lichte zee. Wie regeert staat in één volle kleur: rood zegt China te regeren, blauw ook maar met een top uit de steppe of het noorden, geel is een ander, paars een land van overzee |
+| Gamification en serious games | violet met goud | Bowlby One | Spaarkaart: zegels met tandjes. Goud is de beloning, blauw wat je echt doet of leert, rood wat het kost, bleek de rest |
+| Antropologie | oudroze met nachtblauw | Bree Serif | Verwantschapsschema: driehoek is man, rondje is vrouw, ruit maakt niet uit. Rode draad is familie, turkoois is een gift, geel ben jij |
+| Bewustzijn | roomgeel met nachtblauw | Gloock | Vol en hol: vol oranjerood is wat iemand meemaakt, hol met een stippelrand is wat het brein doet zonder dat iemand het merkt |
+| Aphex Twin | zand met amber en framboos | Chakra Petch | Klankfoto: tijd naar rechts, toonhoogte omhoog, donkerder is harder. Alles wat klinkt, is ook zo te zien |
+| Triphop | rookroze met petrol | Saira Stencil One | Spuitsjabloon op een muur: effen vormen met een waas verf eromheen. Elke rol heeft een vaste kleur: kick oranje, snare rood, hihat geel, bas petrol, oude plaat roze, stem paars. In de tijdlijn is oranje altijd Bristol |
+| Humor | bananengeel met inktblauw | Chango | Tekenfilm: vlakke figuren. Blauw is wat je verwacht of wat in orde is, rood de draai of wat mis is, geel waar gelachen wordt |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="oorlog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oorlog vanaf de basis</title>
+<meta name="description" content="Waarom oorlogen beginnen als vechten iedereen iets kost, hoe ze door de eeuwen veranderden, wie eraan sterft en hoe ze ophouden.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&family=Rokkitt:wght@800&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=7">
+<link rel="stylesheet" href="oorlog.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Waarom beginnen mensen een oorlog?</h1>
+      <div><p class="lede">Bijna iedereen verliest erbij, en toch telden onderzoekers er in 2025 meer dan in enig jaar sinds 1946. Deze pagina zoekt uit hoe een oorlog begint, wat hij met mensen doet en waardoor hij ophoudt.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+    </div>
+    <div class="telling">
+      <div class="keuzerij" id="telling-soort" role="group" aria-label="Wat wil je tellen?"></div>
+      <svg id="telling-svg" role="img" aria-label="Voor elk jaar van 1989 tot en met 2025 een stapel hokjes, een per conflict. In 2025 is de stapel het hoogst."></svg>
+      <div class="kop-onder"><div><label for="jaar">Kies een jaar <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="1989" max="2025" step="1" value="2025"></div><p id="jaar-tekst" aria-live="polite"></p></div>
+      <div class="legenda" id="telling-legenda"></div>
+    </div>
+  </div>
+</header>
+
+<main class="kolom">
+  <section class="breed" id="telt">
+    <h2>Wanneer noem je iets een oorlog?</h2>
+    <p>De grafiek hierboven komt van de universiteit van Uppsala. Die telt een <b>gewapend conflict</b> mee als er een staat bij betrokken is, het om de macht of om een gebied gaat, en er in een jaar minstens 25 mensen door gevechten sterven. Vanaf 1.000 doden in een jaar heet het een oorlog. In 2025 waren dat er dertien.</p>
+    <p>De meeste oorlogen spelen zich af binnen één land. Toch groeide in 2025 vooral het geweld tussen landen: acht conflicten, twee keer zoveel als een jaar eerder. Doden door honger en ziekte staan hier niet bij, en ook moord op ongewapende burgers wordt apart geteld. In 2025 waren dat ongeveer 76.500 mensen, het hoogste aantal sinds 1994.</p>
+  </section>
+
+  <section class="breed" id="raadsel">
+    <h2>Het raadsel: een akkoord is goedkoper</h2>
+    <p>Twee landen maken ruzie over een strook van honderd kilometer. Vechten levert een grens op, en ook doden, puin en schulden. Hadden ze diezelfde grens vooraf afgesproken, dan waren ze allebei beter af geweest. Waarom lukt dat dan soms niet?</p>
+    <p>Draai aan de knoppen. Groen is het stuk waar een grens kan liggen die voor beide kanten beter is dan vechten. Kies daarna een van de vier manieren waarop dat stuk verdwijnt.</p>
+    <div class="keuzerij" id="akkoord-soort" role="group" aria-label="Kies een situatie" style="max-width:none"></div>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="akkoord-svg" role="img" aria-label="Een strook land. Links Blauw, rechts Oranje, daartussen het gebied waar een akkoord mogelijk is."></svg><figcaption>Blauw en Oranje zijn twee partijen. Geen van de twee is de goede of de slechte.</figcaption></figure>
+      <div class="stapel">
+        <div aria-live="polite"><p class="getal" id="akkoord-getal"></p><p class="uitkomst" id="akkoord-tekst" style="margin-top:8px"></p></div>
+        <div><label for="kracht">Kracht van Blauw <output id="o-kracht" for="kracht"></output></label><input type="range" id="kracht" min="10" max="90" step="1" value="55"></div>
+        <div><label for="kosten">Wat vechten kost <output id="o-kosten" for="kosten"></output></label><input type="range" id="kosten" min="0" max="35" step="1" value="15"></div>
+        <div id="extra-vak" hidden><label for="extra"><span id="extra-naam"></span> <output id="o-extra" for="extra"></output></label><input type="range" id="extra" min="0" max="40" step="1" value="20"></div>
+      </div>
+    </div>
+    <p id="akkoord-geval" aria-live="polite" class="uitkomst"></p>
+    <p>Het model verklaart niet welke kant gelijk heeft. Het laat wel zien waar je op moet letten: niet alleen op de ruzie, maar op wat een afspraak onmogelijk maakt. Dat keert terug bij de vraag hoe oorlogen eindigen.</p>
+    <div class="tweeluik">
+      <div><h3>Waar gaat het om?</h3><p>Ruzies over grondgebied lopen vaker uit op oorlog dan ruzies over beleid. Dat vonden onderzoekers in conflicten tussen landen van 1816 tot 1992. Grond is tastbaar, en vaak hangt er een verhaal aan over wie er thuishoort.</p></div>
+      <div><h3>Waar begint een burgeroorlog?</h3><p>Vooral in arme landen met een zwakke staat, veel inwoners en politieke onrust. Een bekende studie van James Fearon en David Laitin vond dat veel volken of religies in één land het risico op zichzelf niet groter maakt. Leiders kunnen zulke verschillen wel gebruiken om mensen op te hitsen.</p></div>
+    </div>
+    <details class="diep"><summary>De akkoordruimte in formules</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>p</mi><mo>−</mo><msub><mi>c</mi><mi>B</mi></msub><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>p</mi><mo>+</mo><msub><mi>c</mi><mi>O</mi></msub></mrow></math><p><i>x</i> is de afgesproken grens, <i>p</i> de verwachte uitkomst van vechten, en <i>c</i> wat vechten elke partij kost. De ruimte is dus altijd <i>c</i><sub>B</sub> + <i>c</i><sub>O</sub> breed, hoe ongelijk de partijen ook zijn.</p></div>
+      <p>Overschatten beide partijen hun kans met <i>e</i>, dan blijft <i>c</i><sub>B</sub> + <i>c</i><sub>O</sub> − 2<i>e</i> over. Verschuift de macht later met Δ naar Oranje, dan kan Oranje niets bindends beloven boven <i>p</i> − Δ + <i>c</i><sub>O</sub>. Er is geen akkoord meer als Δ groter is dan de kosten samen. Hierbij telt alleen de toekomst en niet het korte heden.</p>
+      <p>James Fearon beschreef dit in 1995. Hij noemde drie oorzaken: verborgen informatie met een reden om te bluffen, beloften die niet te binden zijn, en ondeelbaarheid. Die laatste vond hij het zwakst, omdat je bijna altijd iets anders kunt bijleggen. Robert Powell liet in 2006 zien dat ondeelbaarheid eigenlijk een vorm van het tweede probleem is.</p>
+      <p>Het model behandelt een land als één denkend wezen. Critici wijzen op wat er dan ontbreekt: eer, haat, ideologie, wraak, groepsdruk en pure vergissing. De leider die zelf de kosten niet draagt, is een eerste stap om het land open te breken.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="juli">
+    <h2>Hoe het uit de hand loopt: de zomer van 1914</h2>
+    <p>Een moord in Sarajevo werd in vijf weken een wereldoorlog. Loop de dagen langs. Een stippellijn verbindt landen met een verdrag of een belofte, een rode pijl is een oorlogsverklaring of inval. Bij elke dag staat ook een afslag die niet werd genomen.</p>
+    <div class="naast kaal">
+      <figure class="plaat"><svg id="juli-svg" role="img" aria-label="Schema van negen Europese landen. Steeds meer landen kleuren geel (mobilisatie) en rood (oorlog)."></svg><figcaption>Schema, geen kaart op schaal. Geel met uitroepteken: het leger wordt opgeroepen. Rood met kruis: in oorlog.</figcaption></figure>
+      <div class="stapel">
+        <div class="stap"><button type="button" id="juli-terug" aria-label="Vorige dag">←</button><output id="juli-dag"></output><button type="button" id="juli-verder" aria-label="Volgende dag">→</button></div>
+        <input type="range" id="juli-schuif" min="0" max="8" step="1" value="0" aria-label="Dag in de zomer van 1914">
+        <div aria-live="polite"><h3 id="juli-kop"></h3><p id="juli-tekst" style="margin-top:6px"></p></div>
+        <div class="kader"><h3>Een andere afslag</h3><p id="juli-afslag"></p></div>
+      </div>
+    </div>
+    <p>Wie was schuldig? In 1919 legden de winnaars de schuld bij Duitsland en zijn bondgenoten. Sindsdien is er ruzie over. Christopher Clark verdeelt de verantwoordelijkheid over alle hoofdsteden. Annika Mombauer stelt dat Wenen en Berlijn de crisis bewust maakten en de anderen vooral reageerden. Weinig historici zeggen nog dat het vanzelf ging.</p>
+    <p>Eén patroon is breder bruikbaar. Wat het ene land doet om zich te beschermen, lijkt voor het andere op een aanval. Dat heet een <b>veiligheidsdilemma</b>. Beide kanten kunnen vrede willen en elkaar toch de oorlog in jagen.</p>
+    <details class="diep"><summary>Een wapenwedloop in twee vergelijkingen</summary><div class="diep-in">
+      <p>Lewis Fry Richardson, weerkundige en in de Eerste Wereldoorlog ambulancechauffeur, schreef de wedloop op als een rekenmodel. Elk land bouwt bij naar wat de ander heeft, en remt af door de eigen kosten.</p>
+      <div class="formule"><math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>x</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>y</mi><mo>−</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>g</mi></mrow></math><math display="block"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>k</mi><mi>x</mi><mo>−</mo><mi>a</mi><mi>y</mi><mo>+</mo><mi>g</mi></mrow></math><p><i>x</i> en <i>y</i> zijn de bewapening van beide landen, <i>k</i> is de angst voor de ander, <i>a</i> de rem en <i>g</i> de wrok die er altijd is (hier 0,1). Alleen als <i>a</i> groter is dan <i>k</i> komt de wedloop tot rust.</p></div>
+      <div class="proef"><div class="schuiven"><div><label for="angst">Angst voor de ander <output id="o-angst"></output></label><input type="range" id="angst" min="0" max="35" step="1" value="12"></div><div><label for="rem">Rem door kosten <output id="o-rem"></output></label><input type="range" id="rem" min="5" max="35" step="1" value="20"></div></div>
+      <svg class="grafiek" id="wedloop-svg" style="height:260px" role="img" aria-label="Bewapening van twee landen in dertig jaar"></svg><p class="gevolg" id="wedloop-tekst" aria-live="polite"></p></div>
+      <p>De getallen zijn bedacht. Als voorspeller werkt het model matig: niet elke wedloop eindigt in oorlog, en die van de Koude Oorlog deed dat niet.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="slagveld">
+    <h2>Het slagveld loopt leeg</h2>
+    <p>Wapens raakten steeds verder en vaker. Daardoor gebeurde er iets wat je op schilderijen niet ziet: de soldaten verspreidden zich. Elke stip is één mens.</p>
+    <div class="keuzerij" id="veld-soort" role="group" aria-label="Kies een tijd" style="max-width:none"></div>
+    <figure class="plaat"><canvas id="veld" role="img" aria-label="Een stuk slagveld van boven, met een stip voor elke soldaat"></canvas><figcaption>Gemiddelden over het hele gebied dat een leger bezet hield. De stippen zijn willekeurig verdeeld. In het echt stonden mensen in groepen en rijen.</figcaption></figure>
+    <p class="uitkomst" id="veld-tekst" aria-live="polite"></p>
+    <p>Een leeg slagveld is geen klein slagveld. Het front werd langer en dieper, en achter elke soldaat kwamen steeds meer mensen te staan die rijden, repareren, koken en rekenen.</p>
+    <h3>Dertienduizend jaar in twaalf stappen</h3>
+    <label for="tijd">Schuif door de tijd <output id="o-tijd" for="tijd"></output></label><input type="range" id="tijd" min="0" max="11" step="1" value="0">
+    <figure class="plaat" style="margin-top:8px"><svg id="reik-svg" role="img" aria-label="Liniaal met de afstand waarop een wapen kan doden, van tien meter tot tienduizend kilometer"></svg><figcaption>Elke streep is tien keer zo ver als de vorige. Het zijn ordes van grootte voor een kenmerkend wapen, geen records.</figcaption></figure>
+    <div aria-live="polite" class="uitkomst" style="max-width:46rem;min-height:12em"><h3 id="tijd-kop"></h3><p id="tijd-tekst" style="margin-top:6px"></p><p id="tijd-nieuw" style="margin-top:8px;font-weight:600"></p></div>
+    <div class="tweeluik"><figure class="foto laag"><img src="foto/loopgraaf.jpg" width="960" height="733" alt="Een loopgraaf met slapende soldaten. Een van hen houdt over de rand de wacht." loading="lazy"><figcaption>Britse soldaten in een veroverde Duitse loopgraaf aan de Somme, juli 1916. Eén waakt, de rest slaapt. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg">John Warwick Brooke</a>, publiek domein, verkleind.</figcaption></figure><figure class="foto laag"><img src="foto/drone.jpg" width="960" height="526" alt="Twee geknielde soldaten op een zandpad. De een houdt een kleine drone vast, de ander draagt een videobril." loading="lazy"><figcaption>Oekraïense soldaten maken een kleine drone klaar, juli 2023. De bril toont wat de drone ziet. Beeld: <a href="https://commons.wikimedia.org/wiki/File:UA_FPV_strike_drones_01.jpg">ArmyInform</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure></div>
+    <details class="diep"><summary>Waarom aantallen zwaarder tellen dan kwaliteit</summary><div class="diep-in">
+      <p>Frederick Lanchester rekende in 1916 uit wat er gebeurt als iedereen op iedereen kan schieten. Wie twee keer zoveel schutters heeft, deelt twee keer zoveel treffers uit, en verdeelt de treffers van de ander over twee keer zoveel mensen. Dat voordeel telt dus dubbel.</p>
+      <div class="formule"><math display="block"><mrow><mi>α</mi><msup><mi>A</mi><mn>2</mn></msup><mo>−</mo><mi>β</mi><msup><mi>B</mi><mn>2</mn></msup><mo>=</mo><mtext>constant</mtext></mrow></math><p><i>A</i> en <i>B</i> zijn de aantallen, α en β hoe goed één schutter raakt. Aantallen staan in het kwadraat, kwaliteit niet.</p></div>
+      <div class="proef"><div class="schuiven"><div><label for="leger-a">Schutters van Blauw <output id="o-leger-a"></output></label><input type="range" id="leger-a" min="20" max="200" step="5" value="50"></div><div><label for="kwal">Blauw raakt zo vaak als Oranje <output id="o-kwal"></output></label><input type="range" id="kwal" min="50" max="600" step="10" value="300"></div></div><p class="gevolg" id="lan-uit" aria-live="polite"></p></div>
+      <p>Oranje heeft altijd 100 schutters. Half zoveel mensen maak je pas goed als elk van hen vier keer zo goed raakt. Echte veldslagen volgen deze wet slecht. Terrein, dekking, verrassing en moed ontbreken, en legers vechten zelden door tot de laatste.</p>
+      <p>De dichtheden hierboven komen uit een Amerikaanse legerstudie, die teruggaat op werk van Trevor Dupuy. Zijn getallen zijn schattingen op basis van gekozen veldslagen. Voor Oekraïne kwam het naar hem genoemde instituut in 2024 op ruwweg 640 soldaten per kilometer front, tegen ongeveer 2.000 aan het westfront in de Tweede Wereldoorlog.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="mensen">
+    <h2>Wie sterft er, en waaraan?</h2>
+    <p>Bij oorlog denk je aan soldaten en kogels. Vaak is dat het kleinste deel. Hieronder staat elk hokje voor één van elke honderd doden.</p>
+    <div class="keuzerij" id="doden-soort" role="group" aria-label="Kies een oorlog" style="max-width:none"></div>
+    <figure class="plaat"><svg id="doden-svg" role="img"></svg></figure>
+    <div class="legenda" id="doden-legenda" style="max-width:none"></div>
+    <p class="uitkomst" id="doden-tekst" aria-live="polite"></p>
+    <p>Hoe armer een land aan het begin is, hoe meer mensen er sterven door wat de oorlog kapotmaakt. In conflicten sinds de jaren negentig waren er per dode door geweld drie tot vijftien doden door honger en ziekte. Dan kunnen voedsel, schoon water en vaccins meer levens redden dan bescherming tegen kogels.</p>
+    <div class="tweeluik"><figure class="foto laag"><img src="foto/callot.jpg" width="902" height="367" alt="Oude prent van een dorp waar soldaten huizen in brand steken, vee wegvoeren en mensen aanvallen." loading="lazy"><figcaption>Soldaten plunderen een dorp, uit een reeks prenten die Jacques Callot in 1633 maakte. Hij tekende geen helden, maar wat er met burgers gebeurde. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Les_mis%C3%A8res_et_les_malheurs_de_la_guerre_-_07_-_Pillage_et_incendie_d%27un_village.png">Jacques Callot</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure><figure class="foto laag"><img src="foto/rotterdam.jpg" width="960" height="726" alt="Een leeggeruimde binnenstad met alleen nog funderingen en de verbrande ruïne van een kerk." loading="lazy"><figcaption>Rotterdam na het Duitse bombardement van 14 mei 1940. Het puin is al geruimd. De Laurenskerk staat er nog. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Rotterdam,_Laurenskerk,_na_bombardement_van_mei_1940.jpg">maker onbekend, National Archives (VS)</a>, publiek domein, verkleind.</figcaption></figure><figure class="foto laag"><img src="foto/namen.jpg" width="960" height="640" alt="Bezoekers tussen hoge muren van baksteen. In elke steen staat een naam." loading="lazy"><figcaption>Het Holocaust Namenmonument in Amsterdam: voor elk vermoord mens een steen met een naam. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Holocaust_Namenmonument_(Amsterdam).jpg">Christian Michelides</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind en bijgesneden.</figcaption></figure><figure class="foto laag"><img src="foto/zaatari.jpg" width="960" height="588" alt="Luchtfoto van een eindeloos veld met tenten en hutten in de woestijn, met een rechte straat erdoor." loading="lazy"><figcaption>Vluchtelingenkamp Zaatari in Jordanië, juli 2013, een jaar na de opening. De rechte lijn is een winkelstraat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:An_Aerial_View_of_the_Za%27atri_Refugee_Camp.jpg">U.S. Department of State</a>, publiek domein, verkleind.</figcaption></figure></div>
+    <h3>Wie blijft leven</h3>
+    <p>Eind 2025 waren 117,8 miljoen mensen op de vlucht voor oorlog, geweld of vervolging. Dat is één op de zeventig mensen op aarde. Ruim de helft bleef in eigen land. Van wie de grens overging, woont 65 procent in een buurland. Het totaal daalde in 2025 voor het eerst in tien jaar, vooral doordat mensen terugkeerden naar Afghanistan, Syrië en Soedan. Niet iedereen ging uit vrije wil of naar een veilige plek.</p>
+    <p>Ook wie niets lichamelijks mankeert, draagt iets mee. In gebieden waar kort geleden oorlog was, heeft naar schatting 22 procent van de mensen een psychische aandoening, zoals depressie, angst of een posttraumatische stressstoornis. Bij ongeveer 9 procent is die matig tot ernstig. Dat betekent ook dat de meesten geen stoornis krijgen.</p>
+    <h3>Oorlog en genocide</h3>
+    <p>Genocide is het plegen van bepaalde misdaden, zoals doden, met de bedoeling om een volk of een etnische, raciale of religieuze groep geheel of deels te vernietigen. Dat is iets anders dan een oorlog met veel burgerdoden. De twee gaan vaak samen, omdat oorlog afschermt wat er gebeurt en mensen leert om anderen als vijand te zien.</p>
+    <details class="diep"><summary>Hoe je doden telt, en waarom getallen zo verschillen</summary><div class="diep-in">
+      <p>Er zijn twee manieren. Bij <b>tellen</b> verzamel je namen of berichten over losse sterfgevallen. Dat geeft een ondergrens. Bij <b>oversterfte</b> vraag je huishoudens wie er stierf, en vergelijk je dat met het normale aantal. Dan tellen honger en ziekte mee, maar alles hangt af van wat je normaal noemt.</p>
+      <p>Het bekendste voorbeeld is Congo. Onderzoek kwam voor 1998 tot 2002 uit op 3,3 miljoen extra doden, van wie ruim 90 procent door ziekte en honger. Critici vonden de gekozen normale sterfte te laag. Met een andere aanname valt het getal veel lager uit.</p>
+      <p>Voor Oekraïne telt Uppsala ongeveer 370.000 doden van 2022 tot en met 2025, aan beide kanten samen. De denktank CSIS schat tot en met juni 2026 400.000 tot 450.000 Russische en 125.000 tot 150.000 Oekraïense gesneuvelden. De periode is anders en de methode ook. Partijen in een oorlog hebben bovendien belang bij een hoog of juist laag getal.</p>
+      <p>Bij Nederland loopt de schatting uiteen van 210.000 (CBS) tot ongeveer 250.000 (NIOD). Het verschil zit vooral in de vraag welke extra sterfte je aan de oorlog toeschrijft. De hokjes zijn afgeronde middens van de NIOD-cijfers.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="regels">
+    <h2>Er zijn regels, ook in oorlog</h2>
+    <p>Het klinkt vreemd: afspraken over hoe je elkaar mag doden. Ze ontstonden omdat beide kanten er iets aan hebben. Wie gevangenen spaart, mag hopen dat de ander dat ook doet. Alle 196 staten hebben de Verdragen van Genève aangenomen. Wat denk jij dat er mag?</p>
+    <div class="gevallen" id="gevallen"></div>
+    <p>Bijna alle antwoorden rusten op drie gedachten. Maak <b>onderscheid</b> tussen strijders en burgers. Houd de schade voor burgers in <b>verhouding</b> tot wat je ermee bereikt. En neem <b>voorzorg</b>, bijvoorbeeld door te waarschuwen.</p>
+    <p>Of een oorlog zelf mag, is een andere vraag. Het Handvest van de Verenigde Naties verbiedt geweld tussen landen, met twee uitzonderingen: zelfverdediging na een aanval, en toestemming van de Veiligheidsraad. Ook wie zich terecht verdedigt, moet zich aan de regels voor het vechten houden.</p>
+    <p>De regels worden vaak gebroken en zelden snel bestraft. Het Internationaal Strafhof in Den Haag vaardigde arrestatiebevelen uit tegen onder anderen de Russische president Poetin (2023) en Benjamin Netanyahu, toen premier van Israël (2024). Het hof heeft geen eigen politie. Rusland, Israël en de Verenigde Staten erkennen het gezag van het hof niet.</p>
+  </section>
+
+  <section class="breed" id="einde">
+    <h2>Hoe houdt een oorlog op?</h2>
+    <p>In films wint er iemand. In werkelijkheid is dat minder dan de helft van de keren zo. Hier staan honderd oorlogen, verdeeld over hoe ze eindigden. Elk hokje is er één.</p>
+    <div class="keuzerij" id="einde-soort" role="group" aria-label="Welke oorlogen?"></div>
+    <figure class="plaat"><svg id="einde-svg" role="img" aria-label="Honderd hokjes, verdeeld over winst, vredesakkoord, wapenstilstand en uitdoven"></svg></figure>
+    <div class="legenda" id="einde-legenda" style="max-width:none"></div>
+    <div class="keuzerij" style="margin-top:14px"><button type="button" id="macht" aria-pressed="false"></button></div>
+    <p class="uitkomst" id="einde-tekst" aria-live="polite"></p>
+    <p>Waarom is stoppen zo moeilijk? Kijk terug naar de strook van honderd kilometer. Vechten laat zien wie zich vergiste, en dat brengt een akkoord dichterbij. Maar het vertrouwen is dan weg. Wie na een burgeroorlog zijn wapens inlevert, staat weerloos tegenover de vijand van gisteren. Daarom helpt een derde partij die toekijkt.</p>
+    <p>Hoe langer het duurt, hoe taaier het wordt. Van de oorlogen tussen landen sinds 1946 was ongeveer een kwart binnen een maand voorbij, en nog een kwart binnen een jaar. Wat dan nog doorliep, sleepte gemiddeld meer dan tien jaar voort, vaak met pauzes.</p>
+    <div class="tweeluik"><figure class="foto laag"><img src="foto/kerst.jpg" width="960" height="600" alt="Soldaten van twee legers staan bij elkaar op een kaal veld." loading="lazy"><figcaption>Kerst 1914: Britse en Duitse soldaten ontmoeten elkaar tussen de loopgraven. Zij wilden even niet vechten. De oorlog duurde nog bijna vier jaar. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Christmas_Truce_1914_IWM_Q_50719.jpg">Harold Burge Robson, IWM Q 50719</a>, publiek domein, verkleind.</figcaption></figure><figure class="foto laag"><img src="foto/munster.jpg" width="960" height="733" alt="Schilderij van een volle zaal waar mannen rond een tafel de hand opsteken om een verdrag te bezweren." loading="lazy"><figcaption>Münster, 15 mei 1648. Spanje en de Republiek bezweren de vrede, na tachtig jaar oorlog met een bestand ertussen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:The_Ratification_of_the_Treaty_of_Munster,_Gerard_Ter_Borch_(1648).jpg">naar Gerard ter Borch, Rijksmuseum</a>, publiek domein, verkleind.</figcaption></figure><figure class="foto laag"><img src="foto/kadesh.jpg" width="920" height="690" alt="Een gebroken kleitablet vol spijkerschrift." loading="lazy"><figcaption>Het vredesverdrag tussen Egypte en de Hettieten, rond 1259 v.Chr. Er staat ook in wat te doen met vluchtelingen: terugsturen. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Treaty_of_Kadesh.jpg">Iocanus</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, verkleind en bijgesneden.</figcaption></figure><div><h3>Twee manieren om te stoppen</h3><p>Soldaten kunnen even ophouden, zoals met Kerst 1914. Duurzaam wordt het pas als er iets op papier staat waar beide kanten belang bij houden. Verdragen zijn daarom zelden mooi. Ze regelen grenzen, gevangenen, geld en wie er toekijkt.</p><p>Bijna 3.300 jaar geleden stonden zulke dingen al in klei.</p></div></div>
+    <details class="diep"><summary>De cijfers over terugval, en wat vredestroepen doen</summary><div class="diep-in">
+      <div class="tabelvak"><table><thead><tr><th>Einde, 1946 – 2012</th><th>Aantal burgeroorlogen</th><th>Tien jaar vrede</th></tr></thead><tbody><tr><td>Militaire overwinning</td><td>124</td><td>61 %</td></tr><tr><td>Vredesakkoord</td><td>42</td><td>48 %</td></tr><tr><td>Wapenstilstand</td><td>45</td><td>47 %</td></tr><tr><td>Geen duidelijk einde</td><td>146</td><td>31 %</td></tr></tbody></table></div>
+      <p>Voor alle eindes samen noemt de bron 43 procent. De hokjes komen op 46 uit door afronding en doordat niet elke oorlog al tien jaar gevolgd kon worden. Dit is een verband en geen recept. Overwinningen vallen vooral in korte oorlogen, gemiddeld een half jaar, en die verschillen van de lange. Een studie van vredesakkoorden tussen 1975 en 2018 vond dat 37 procent brak, meestal binnen twee jaar.</p>
+      <p>Virginia Page Fortna onderzocht wat vredestroepen uitmaken. Ze gaan juist naar de moeilijkste plekken, dus een kale vergelijking onderschat hen. Na correctie daalde het risico op een nieuwe oorlog met ruim 55 procent. De knop hierboven rekent dat door:</p>
+      <div class="formule"><math display="block"><mrow><msub><mi>S</mi><mtext>met</mtext></msub><mo>=</mo><msup><mi>S</mi><mrow><mn>1</mn><mo>−</mo><mn>0,55</mn></mrow></msup></mrow></math><p><i>S</i> is de kans op tien jaar vrede. Het risico per jaar wordt met 0,45 vermenigvuldigd, en dat werkt door als macht. Zo wordt 48 procent bijvoorbeeld 72.</p></div>
+      <p>Dat vredestroepen helpen, is een van de best onderbouwde uitkomsten in dit vak, al hebben ze ook gefaald, zoals in Srebrenica in 1995. In 2025 waren er wereldwijd ongeveer 78.600 mensen op vredesmissie, en het aantal missies zakte voor het eerst sinds 2016 onder de zestig.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="lange-vrede">
+    <h2>Werd de wereld vreedzamer, of hadden we geluk?</h2>
+    <p>Na 1945 hebben de grootste machten elkaar niet meer op grote schaal rechtstreeks bevochten. Sommigen zien daarin vooruitgang. Maar oorlogen zijn grillig: de meeste blijven vrij klein en een paar zijn enorm. Dan kan een lange rust ook toeval zijn.</p>
+    <p>Hieronder dobbelt de computer een wereld waarin <b>niets verandert</b>. Elk jaar is de kans op een grote oorlog tussen landen precies even groot, zoals gemiddeld van 1823 tot 2003. Groot betekent meer dan ongeveer 27.000 gesneuvelden. Een rood streepje is zo'n begin. Het vak is het rustigste stuk van 64 jaar. Groen betekent: minstens zo rustig als 1940 tot en met 2003 in het echt was, met vijf grote oorlogen.</p>
+    <div class="keuzerij" style="margin-top:18px"><button type="button" id="speel">Speel 181 jaar</button><button type="button" id="speel-veel">Speel het 500 keer</button></div>
+    <figure class="plaat"><svg id="vrede-svg" role="img" aria-label="Vijf bedachte geschiedenissen van 181 jaar met streepjes voor grote oorlogen"></svg></figure>
+    <p class="uitkomst" id="vrede-tekst" aria-live="polite"></p>
+    <p>In meer dan de helft van zulke werelden komt er ergens een lange vrede voorbij, zonder dat er iets beter is geworden. Aaron Clauset, die dit in 2018 uitrekende, kwam op 57 tot 68 procent. De rust zou nog ruwweg een eeuw moeten duren voor je toeval kunt uitsluiten. Dat bewijst niet dat het toeval is. Het betekent dat deze telling de vraag niet kan beslissen.</p>
+    <div class="tweeluik">
+      <div><h3>Wat voor vooruitgang pleit</h3><p>Democratieën vechten zelden tegen elkaar. Landen die veel handel drijven, hebben meer te verliezen. Een heel land veroveren en houden is na 1945 zeldzaam geworden. Steven Pinker wijst er ook op dat het aantal doden per inwoner sterk daalde.</p></div>
+      <div><h3>Wat voor voorzichtigheid pleit</h3><p>Kleine stukken grond worden nog even vaak gepakt als vroeger. Er zijn nog ongeveer 12.200 kernkoppen. In 1983 meldde een Russisch alarmsysteem een Amerikaanse aanval. Officier Stanislav Petrov hield het voor een storing, en had gelijk. Afschrikking kan werken en toch één keer misgaan.</p></div>
+    </div>
+    <details class="diep"><summary>Oorlogen volgen een machtswet</summary><div class="diep-in">
+      <p>Richardson ontdekte ook dit: hoe groter een oorlog, hoe zeldzamer, en wel volgens een vaste verhouding.</p>
+      <div class="formule"><math display="block"><mrow><mi>P</mi><mo>(</mo><mi>X</mi><mo>≥</mo><mi>x</mi><mo>)</mo><mo>∝</mo><msup><mi>x</mi><mrow><mo>−</mo><mo>(</mo><mi>α</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></msup></mrow></math><p>Met α = 1,53 daalt de kans op een oorlog van minstens tien keer zoveel doden met een factor 3,4. Dat is weinig. Bij zo'n verdeling bestaat er geen zinvol gemiddelde: één uitschieter bepaalt het totaal.</p></div>
+      <p>Clauset gebruikte 95 oorlogen tussen landen van 1823 tot en met 2003, met gemiddeld 1,91 jaar tussen twee beginjaren. De machtswet past op de 51 grootste, vanaf 7.061 gesneuvelden. Een kwart telt als groot, vanaf 26.625. Van 1823 tot en met 1939 begonnen er 19, daarna 5.</p>
+      <p>Het proefje volgt zijn derde model in vereenvoudigde vorm, met een vaste kans van 24 op 95 dat een oorlog groot is. Bij 200.000 herhalingen vonden wij 61 procent. Zijn drie modellen gaven 62, 57 en 68 procent. Burgeroorlogen en burgerdoden zitten er niet in, en het model neemt aan dat oorlogen los van elkaar beginnen.</p>
+      <p>Bear Braumoeller kwam in 2019 met andere gegevens tot een verwante slotsom: de neiging van oorlogen om uit te groeien is niet aantoonbaar kleiner geworden.</p>
+    </div></details>
+  </section>
+
+  <section class="breed" id="nu">
+    <h2>Vier oorlogen van nu</h2>
+    <p>Dit is de stand van 30 december 2026. Getallen uit een lopende oorlog zijn voorlopig, en vaak komen ze van een van de partijen. Daarom staat erbij wie ze noemt en wat omstreden is.</p>
+    <div class="tweeluik">
+      <article class="nu"><h3>Oekraïne</h3><p>Rusland bezet sinds 2014 de Krim en viel op 24 februari 2022 het hele land binnen. De Algemene Vergadering van de VN veroordeelde dat als agressie. Het is de dodelijkste oorlog tussen landen in de telling van Uppsala, die in 1989 begint. Rond Kerst en Nieuwjaar zijn er korte bestanden, met Amerikaanse bemiddeling. Zicht op een blijvend akkoord is er niet.</p><p><b>Omstreden:</b> Rusland noemt uitbreiding van de NAVO als reden en eist gebied. Oekraïne en de meeste westerse landen zien een veroveringsoorlog. Zij betwisten dat een bondgenootschap een inval rechtvaardigt.</p></article>
+      <article class="nu"><h3>Gaza</h3><p>Op 7 oktober 2023 doodde Hamas met andere groepen ongeveer 1.200 mensen in Israël en ontvoerde er 251. Israël begon daarop een oorlog in Gaza. Het ministerie van Gezondheid daar, dat onder Hamas valt, meldt ongeveer 75.000 doden. Het maakt geen onderscheid tussen burgers en strijders. Sinds 10 oktober 2025 geldt een bestand. Daarna kwamen volgens hetzelfde ministerie nog ruim 1.800 mensen om. Ongeveer 1,6 miljoen mensen leven in noodkampen.</p><p><b>Omstreden:</b> een onderzoekscommissie van de VN concludeerde in september 2025 dat Israël genocide pleegt. Israël verwerpt dat en spreekt van zelfverdediging tegen Hamas. Het Internationaal Gerechtshof heeft over die vraag nog geen eindoordeel gegeven.</p></article>
+      <article class="nu"><h3>Soedan</h3><p>Sinds april 2023 vechten het leger en de militie RSF om de macht. Ruim 11,5 miljoen mensen zijn ontheemd of gevlucht. Eind oktober 2025 nam de RSF El Fasher in en vermoordde er burgers op grote schaal. Uppsala telt ongeveer 60.000 doden. Een VN-kantoor legde ruim 6.000 moorden in drie dagen vast, en noemt het echte aantal veel hoger. Een bestand is er niet.</p><p><b>Omstreden:</b> VN-onderzoekers zien kenmerken van genocide. De RSF erkent misstanden en ontkent dat ze stelselmatig waren. De Verenigde Arabische Emiraten ontkennen dat zij de RSF bewapenen. Ook het leger wordt van oorlogsmisdaden beschuldigd.</p></article>
+      <article class="nu"><h3>Iran</h3><p>Op 28 februari 2026 vielen de Verenigde Staten en Israël Iran aan. Ze doodden onder anderen de hoogste leider, Ali Khamenei. Iran schoot terug op Israël en op Amerikaanse bases, en blokkeerde de Straat van Hormuz. Een bestand uit april werd in juni een voorlopig akkoord en stortte in juli in. Een definitief akkoord ontbreekt, en aanvallen op schepen gaan door. Schattingen van het aantal doden in Iran lopen van 3.400 (VN-kantoor OCHA) tot 6.000 (het Israëlische leger).</p><p><b>Omstreden:</b> Washington wilde naar eigen zeggen een Iraans kernwapen voorkomen. Critici, onder wie veel landen en juristen, noemen de aanval in strijd met het VN-Handvest, omdat Iran niet eerst had aangevallen.</p></article>
+    </div>
+    <p>Deze vier halen het nieuws. In 2025 telden onderzoekers ook oorlogen in onder meer Myanmar, Congo, Nigeria, Somalië, Ethiopië, Mali, Burkina Faso, Pakistan en Haïti.</p>
+  </section>
+
+  <section class="breed" id="verder">
+    <h2>Wat neem je mee?</h2>
+    <p>Een oorlog is geen natuurramp. Er zitten keuzes in, en meestal momenten waarop het nog anders kon. Hij begint waar een afspraak niet meer lukt: door verkeerde inschatting, wantrouwen, of leiders die de prijs niet zelf betalen. Hij doodt vaker met honger en ziekte dan met kogels. En hij stopt zelden met een duidelijke winnaar.</p>
+    <p>Er bestaat dus ook iets als vakmanschap in vrede: elkaar kunnen bellen, wapens laten tellen door een ander, beloften controleren, en na afloop blijven. Dat haalt het nieuws minder vaak.</p>
+    <p>Hoe je je weert tegen digitale aanvallen, lees je bij <a href="../digitale-veiligheid/">Digitale veiligheid</a>. Hoe toeval ons voor de gek houdt, zie je bij <a href="../kansen/">Kansen en statistiek</a>.</p>
+    <details class="diep"><summary>Vakliteratuur om verder te lezen</summary><div class="diep-in"><ul>
+      <li><a href="https://www.cambridge.org/core/journals/international-organization/article/abs/rationalist-explanations-for-war/E3B716A4034C11ECF8CE8732BC2F80DD">Rationalist Explanations for War</a> (James Fearon, 1995). Het raadsel van deze pagina, helder opgeschreven.</li>
+      <li><a href="https://pages.ucsd.edu/~bslantchev/courses/pdf/powell-io2006.pdf">War as a Commitment Problem</a> (Robert Powell, 2006). Waarom beloften de kern zijn, ook bij ondeelbare zaken.</li>
+      <li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003055403000534">Ethnicity, Insurgency, and Civil War</a> (Fearon en Laitin, 2003). Over de voorwaarden voor burgeroorlog.</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5834001">Trends and fluctuations in the severity of interstate wars</a> (Aaron Clauset, 2018). De dobbelproef, met alle controles.</li>
+      <li><a href="https://encyclopedia.1914-1918-online.net/article/july_crisis_1914">July Crisis 1914</a> (Annika Mombauer). De vijf weken per dag, met het debat over schuld.</li>
+      <li><a href="https://www.cambridge.org/core/journals/international-organization/article/abs/evolution-of-territorial-conquest-after-1945-and-the-limits-of-the-territorial-integrity-norm/E81D1E3F2C34CB00D8501BFDB363A1AD">The Evolution of Territorial Conquest After 1945</a> (Dan Altman, 2020). Waarom veroveren kleiner werd, maar niet verdween.</li>
+      <li><a href="https://ideas.repec.org/a/cup/bjposi/v51y2021i4p1705-1722_20.html">The Extraordinary Relationship between Peacekeeping and Peace</a> (Walter, Howard en Fortna, 2021). Overzicht van het onderzoek naar vredestroepen.</li>
+      <li>Voor een lang verhaal: <i>The Better Angels of Our Nature</i> (Steven Pinker, 2011) en als tegenstem <i>Only the Dead</i> (Bear Braumoeller, 2019).</li>
+    </ul></div></details>
+  </section>
+
+  <footer>
+    <h2>Bronnen</h2>
+    <p>Geschreven op 30 december 2026. De telling per jaar gaat over conflicten met een staat als partij, en de doden zijn de beste schatting van directe doden. De afstanden per wapen, enkele jaartallen uit de oudere geschiedenis en de voorbeelden bij het raadsel zijn algemene kennis en niet per stuk opgezocht.</p>
+    <ul>
+      <li><b>Conflicten en doden per jaar:</b> <a href="https://www.transcend.org/tms/2026/06/conflict-trends-a-global-overview-1946-2025/">Conflict Trends 1946 – 2025</a> (PRIO, met gegevens van UCDP in Uppsala), <a href="https://ourworldindata.org/grapher/number-of-armed-conflicts">aantallen</a> en <a href="https://ourworldindata.org/grapher/deaths-in-armed-conflicts-by-type">doden per jaar</a> (Our World in Data, UCDP).</li>
+      <li><b>Oorzaken:</b> <a href="https://www.prio.org/Publications/Publication/?x=1876">grondgebied en oorlog, 1816 – 1992</a> (Vasquez en Henehan, 2001). 1914: <a href="https://encyclopedia.1914-1918-online.net/article/july_crisis_1914">1914-1918 Online</a> en <a href="https://www.open.edu/openlearn/history-the-arts/history/world-history/the-july-crisis-chronology">tijdlijn van de Open University</a>.</li>
+      <li><b>Geschiedenis:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8159958">Jebel Sahaba</a> (Crevecoeur en anderen, 2021), <a href="https://www.cam.ac.uk/research/news/evidence-of-a-prehistoric-massacre-extends-the-history-of-warfare">Nataruk</a> (Universiteit van Cambridge), <a href="https://en.wikipedia.org/wiki/Egyptian%E2%80%93Hittite_peace_treaty">verdrag na Kadesh</a>, <a href="https://en.wikipedia.org/wiki/Thirty_Years%27_War">Dertigjarige Oorlog</a>, <a href="https://en.wikipedia.org/wiki/Java_War">Java-oorlog</a> en <a href="https://en.wikipedia.org/wiki/Lev%C3%A9e_en_masse">oproep van 1793</a> (Wikipedia), <a href="https://www.iwm.org.uk/history/what-was-the-battle-of-the-somme">de Somme</a> (Imperial War Museums), <a href="https://www.nationalww2museum.org/node/1125">doden in de Tweede Wereldoorlog</a> (National WWII Museum), <a href="https://thebulletin.org/2020/08/counting-the-dead-at-hiroshima-and-nagasaki/">Hiroshima en Nagasaki</a> (Bulletin of the Atomic Scientists).</li>
+      <li><b>Slagveld:</b> <a href="https://apps.dtic.mil/sti/pdfs/ADA264420.pdf">Battlefield Dispersion</a> (studie voor het Amerikaanse leger), <a href="https://www.napoleon-series.org/research/abstract/military/army/miscellaneous/c_density.html">cijfer voor de oudheid</a> (naar Glenn, RAND), <a href="https://dupuyinstitute.org/2024/07/02/density-of-deployment-in-ukraine-2/">dichtheid in Oekraïne</a> (Dupuy Institute), <a href="https://defenseautonomyreview.com/articles/thirty-kilometers-of-kill-zone/">breedte van de droneszone</a>, <a href="https://www.csis.org/analysis/russian-blood-and-treasure-ballooning-costs-putins-war">tempo en verliezen in Oekraïne</a> (CSIS, 2026).</li>
+      <li><b>Slachtoffers:</b> <a href="https://www.niod.nl/en/questions/the-loss-of-dutch-lives-in-numbers/">Nederlandse doden</a> (NIOD) en <a href="https://www.cbs.nl/nl-nl/achtergrond/2008/02/210-duizend-oorlogsslachtoffers">de schatting van het CBS</a>, <a href="https://openresearch-repository.anu.edu.au/items/ba1cae8b-4356-4e01-b42e-ad35c67f2f7a">hongersnood op Java</a> (Van der Eng), <a href="https://hrdag.org/wp-content/uploads/2013/02/rdn5.pdf">Bosnië</a> (HRDAG), <a href="https://ageoftransformation.org/content/files/2019/08/gbav08-ch2.pdf">indirecte doden, ook Sierra Leone en Congo</a> (Geneva Declaration, 2008), <a href="https://www.smallarmssurvey.org/sites/default/files/resources/SAS-BP4-Beyond-battlefield.pdf">kritiek op zulke schattingen</a> (Small Arms Survey, 2017), <a href="https://www.unhcr.org/sites/default/files/2026-06/global-trends-report-2025.pdf">vluchtelingen eind 2025</a> (UNHCR), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6657025">psychische gevolgen</a> (Charlson en anderen, 2019).</li>
+      <li><b>Regels:</b> <a href="https://www.icrc.org/en/document/ihl-rules-of-war-FAQ-Geneva-Conventions">vragen over het oorlogsrecht</a> (Internationale Rode Kruis), arrestatiebevelen van <a href="https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and?lang=English">2023</a> en <a href="https://www.icc-cpi.int/news/situation-state-palestine-icc-pre-trial-chamber-i-rejects-state-israels-challenges?embed=true">2024</a> (Internationaal Strafhof).</li>
+      <li><b>Einde:</b> <a href="https://www.idos-research.de/uploads/media/BP_17.2015.pdf">burgeroorlogen 1946 – 2012</a> (DIE/IDOS, 2015), <a href="https://hcss.nl/wp-content/uploads/2022/05/How-Wars-End-HCSS-2022.pdf">oorlogen tussen landen</a> (HCSS, 2022, naar Kreutz), <a href="https://www.csis.org/analysis/how-does-it-end-what-past-wars-tell-us-about-how-save-ukraine">duur van oorlogen</a> (CSIS), <a href="https://gsdrc.org/document-library/does-peacekeeping-keep-peace-international-intervention-and-the-duration-of-peace-after-civil-war/">vredestroepen</a> (Fortna, samengevat door GSDRC), <a href="https://www.sipri.org/sites/default/files/2026-06/yb26_summary_en_1.pdf">kernwapens en vredesmissies</a> (SIPRI-jaarboek 2026).</li>
+      <li><b>Oorlogen van nu:</b> Oekraïne via <a href="https://www.euronews.com/2026/12/30/explosions-rock-ukraines-capital-as-russia-fires-missiles-ahead-of-new-year-truce">Euronews, 30 december 2026</a>. Gaza via <a href="https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026">OCHA, 10 december 2026</a>, <a href="https://www.nextcenturyfoundation.org/gaza-information-index-29-december-2026/">Next Century Foundation, 29 december 2026</a> en <a href="https://www.un.org/unispal/document/israel-has-committed-genocide-in-the-gaza-strip-un-commission-finds-16sep25/">de VN-commissie</a>. Soedan via <a href="https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027">Al Jazeera, 28 december 2026</a>, <a href="https://www.ohchr.org/en/press-releases/2026/02/sudan-evidence-el-fasher-reveals-genocidal-campaign-targeting-non-arab">VN-onderzoekers</a> en <a href="https://en.wikipedia.org/wiki/El_Fasher_massacre">schattingen voor El Fasher</a>. Iran via <a href="https://www.cfr.org/global-conflict-tracker/conflict/confrontation-between-united-states-and-iran">Council on Foreign Relations</a>, <a href="https://en.wikipedia.org/wiki/2026_Iran_war">verloop</a> en <a href="https://en.wikipedia.org/wiki/Casualties_of_the_2026_Iran_war">slachtoffers</a> (Wikipedia).</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="telling.js?v=1"></script>
+<script src="akkoord.js?v=1"></script>
+<script src="juli.js?v=1"></script>
+<script src="slagveld.js?v=1"></script>
+<script src="doden.js?v=1"></script>
+<script src="regels.js?v=1"></script>
+<script src="einde.js?v=1"></script>
+<script src="vrede.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

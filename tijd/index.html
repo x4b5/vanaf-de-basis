@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="tijd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tijd vanaf de basis</title>
+<meta name="description" content="Waarom klokken op verschillende plekken uit elkaar lopen, waarom er geen nu is dat overal geldt, waarom de tijd maar één kant op gaat en hoe goed je eigen tijdgevoel is. Met proeven, zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600..900&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="tijd.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <div class="begin">
+    <div class="begin-tekst">
+      <h1>Hoe laat is het?</h1>
+      <p class="lede">Je kijkt op de klok en je weet het. Alleen loopt een klok op zolder sneller dan een in de kelder, heeft ‘nu’ aan de andere kant van de Melkweg geen vaste betekenis, en houdt je hoofd er een eigen tijd op na. Op deze pagina zoek je uit wat er van de klok overeind blijft.</p>
+      <p class="lichaam"><span>Sta je rechtop, dan is je hoofd sinds het openen van deze pagina zoveel ouder geworden dan je voeten:</span> <b id="hoofd-voeten">0</b> <span>miljoenste van een miljardste seconde</span></p>
+      <div class="leeswijzer"><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button><p>De hoofdlijn leest zonder voorkennis. De natuurkunde en de cijfers staan ingeklapt.</p></div>
+    </div>
+    <svg id="stationsklok" viewBox="0 0 400 400" role="img" aria-label="Een stationsklok die de tijd op jouw apparaat aanwijst."></svg>
+  </div>
+</div></header>
+
+<main>
+<section class="blok" id="klok"><div class="kolom">
+  <div class="praat">
+    <h2>Een klok telt iets dat zich herhaalt</h2>
+    <p>Tijd zelf kun je niet zien. Een klok laat iets zien dat telkens op dezelfde manier terugkomt, en telt hoe vaak. Vandaar dat elke klok uit drie delen bestaat: iets dat trilt, iets dat telt en iets dat het aanwijst.</p>
+    <p>Hoe sneller en gelijkmatiger de trilling, hoe beter de klok. In nog geen vier eeuwen ging het van een zwaaiend gewicht naar een atoom.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="klok-keus" role="group" aria-label="Kies een klok"></div>
+    <svg id="p-klok" role="img" aria-label="De drie delen van de gekozen klok: de trilling, de teller en de wijzer."></svg>
+    <div class="cijferlijst" id="klok-lijst"></div>
+    <p id="klok-tekst" class="uitkomst hoog" aria-live="polite"></p>
+    <h3>Hoe lang duurt het tot hij een seconde fout staat?</h3>
+    <svg id="p-fout" role="img" aria-label="Een schaal van een uur tot honderden miljarden jaren, met de gekozen klok erop."></svg>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Stel zelf een slinger af</h3>
+    <p>Christiaan Huygens bouwde in 1656 de eerste slingerklok. Eerdere klokken liepen zo’n kwartier per dag verkeerd, de zijne vijftien seconden. Dat werkt omdat een slinger zich vrijwel niets aantrekt van hoe ver hij uitzwaait. Alleen de lengte telt, en de plek.</p>
+    <p>Probeer de lengte te vinden waarbij één zwaai precies een seconde duurt. Neem je klok daarna mee op reis.</p>
+    <figure class="foto"><img src="foto/huygens.jpg" width="960" height="1156" alt="Een houten kastklok met open deur. Achter de wijzerplaat zit een koperen raderwerk, en onderaan steekt de slinger uit." loading="lazy"><figcaption>Een klok naar ontwerp van Huygens, gemaakt door Salomon Coster. Onder de wijzerplaat hangt de korte slinger. Rijksmuseum, foto: <a href="https://commons.wikimedia.org/wiki/File:Christiaan_Huygens_-_Clock_-_Rijksmuseum,_Amsterdam_-_2.JPG">Hansmuller</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <svg id="p-slinger" role="img" aria-label="Een zwaaiende slinger."></svg>
+    <label for="lengte">Lengte van de slinger <output id="o-lengte" for="lengte"></output></label>
+    <input type="range" id="lengte" min="60" max="130" step="0.1" value="80">
+    <div class="knoppen" id="slinger-plek" role="group" aria-label="Waar hangt de slinger?"></div>
+    <p id="slinger-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Wat een seconde is, en waarom de definitie gaat veranderen</summary><div class="diep-in">
+      <p>Tot 1967 was een seconde een deel van een dag of een jaar. De aarde draait daar te onregelmatig voor. Sindsdien is een seconde 9.192.631.770 trillingen van de straling die hoort bij één bepaalde overgang in een cesiumatoom.</p>
+      <p>Nieuwere klokken gebruiken zichtbaar licht, dat tienduizenden keren sneller trilt. De beste daarvan is nauwkeuriger dan de definitie zelf. In oktober 2026 vroeg de internationale conferentie voor maten en gewichten daarom om een voorstel voor een nieuwe seconde, <a href="https://www.bipm.org/en/cgpm-2026/resolution-4">te bespreken in 2030</a>. Het record staat sinds september 2026 op naam van een klok met één lutetiumion in Singapore, met een onzekerheid van 1 op 10 miljard keer een miljard (<a href="https://www.cqt.sg/highlight/2026-09-most-accurate-atomic-clock/">CQT, 2026</a>).</p>
+      <p>De volgende stap is een klok die niet de elektronen rond een atoom gebruikt, maar de kern zelf. In juni 2026 lieten twee groepen de eerste werkende kernklokken met thorium zien (<a href="https://arxiv.org/abs/2606.04997">Toscani De Col e.a.</a> en <a href="https://arxiv.org/abs/2606.08870">Huang e.a.</a>). Ze zijn nog veel minder nauwkeurig dan de beste atoomklokken.</p>
+    </div></details>
+    <details class="diep"><summary>De schrikkelseconde verdwijnt op 20 mei 2027</summary><div class="diep-in">
+      <p>Atoomklokken lopen gelijkmatig, de draaiing van de aarde niet. Sinds 1972 werd er daarom af en toe een seconde ingevoegd, zodat de klok hooguit 0,9 seconde van de stand van de aarde afweek. Computersystemen gingen daar regelmatig de mist mee in. En omdat de aarde de laatste jaren iets sneller draait, dreigde er voor het eerst een seconde te moeten worden overgeslagen. Een <a href="https://iopscience.iop.org/article/10.1088/1681-7575/ae449f">berekening uit 2026</a> schatte de kans daarop vóór 2035 op een kwart.</p>
+      <p>In oktober 2026 is besloten dat het verschil voortaan tot een uur mag oplopen. Vanaf <a href="https://lte.observatoiredeparis.psl.eu/A-look-back-at-the-General-Conference-on-Weights-and-Measures-which-marked-the">20 mei 2027</a> loopt de wereldtijd zonder sprongen door. Naar verwachting is er pas over duizenden jaren weer iets nodig.</p>
+      <p>Waarom de zon toch een kwartier kan afwijken van je horloge, staat bij <a href="../kortste-dag/">de kortste dag</a>.</p>
+    </div></details>
+    <details class="diep"><summary>De slinger als formule, en de reis naar Cayenne</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mi>t</mi><mo>=</mo><mi>π</mi><msqrt><mfrac><mi>L</mi><mi>g</mi></mfrac></msqrt></mrow></math><p>t is de duur van één zwaai, L de lengte en g de versnelling door de zwaartekracht op die plek. De formule geldt voor kleine uitslagen: bij 10 graden is de fout 0,2 procent.</p></div>
+      <p>Jean Richer nam in 1672 een slingerklok mee van Parijs naar Cayenne in Zuid-Amerika. De klok liep daar ruim twee minuten per dag achter. Newton zag er een bewijs in dat de aarde aan de evenaar uitpuilt. De slinger was dus de eerste klok die iets over zijn plek vertelde.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok blauw" id="plek"><div class="kolom">
+  <div class="praat">
+    <h2>Hogerop loopt elke klok sneller</h2>
+    <p>Een slinger loopt op een berg anders omdat hij aan de zwaartekracht hangt. Een atoomklok doet dat niet, en toch gaat hij op die berg sneller. Er is niets mis met de klok. Er gaat daar echt meer tijd voorbij, ook voor een appel, een baard en een herinnering.</p>
+    <p>Einstein leidde het af in 1907. Massa vertraagt de tijd, en hoe dichter je erbij zit, hoe sterker. Zet twee klokken neer en laat ze een tijd staan. De hoogtes in de tekening zijn niet op schaal.</p>
+  </div>
+  <figure class="proef breed-proef">
+    <div class="knoppen" role="group" aria-label="Welke klok zet je neer?"><button type="button" class="k-rood" data-zet="0" aria-pressed="true">Zet de rode klok</button><button type="button" class="k-blauw" data-zet="1" aria-pressed="false">Zet de blauwe klok</button></div>
+    <svg id="p-plek" role="group" aria-label="Een landschap met negen plekken, van de Dode Zee tot de maan. Kies een plek om er een klok neer te zetten."></svg>
+    <div class="knoppen" id="plek-duur" role="group" aria-label="Hoe lang laat je ze staan?"><button type="button" data-duur="86400" aria-pressed="false">Een dag</button><button type="button" data-duur="31557600" aria-pressed="true">Een jaar</button><button type="button" data-duur="2524608000" aria-pressed="false">80 jaar</button></div>
+    <p id="plek-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Wie onderweg is, wordt minder snel oud</h3>
+    <p>Bij het ruimtestation klopt de regel niet: dat hangt hoog en loopt toch achter. Dat komt door een tweede effect, dat Einstein al in 1905 vond. Van twee klokken die elkaar later weer ontmoeten, heeft de klok die onderweg was de minste tijd geteld.</p>
+    <p>In 1971 namen Joseph Hafele en Richard Keating vier atoomklokken mee op lijnvluchten rond de wereld, eerst naar het oosten, daarna naar het westen. Doe het na.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-vlucht" role="img" aria-label="De aarde van boven, met een vliegtuig dat een rondje vliegt."></svg>
+    <div class="knoppen" id="vlucht-kant" role="group" aria-label="Vliegrichting"><button type="button" data-oost="1" aria-pressed="true">Naar het oosten</button><button type="button" data-oost="-1" aria-pressed="false">Naar het westen</button></div>
+    <label for="v-hoog">Vlieghoogte <output id="o-v-hoog" for="v-hoog"></output></label>
+    <input type="range" id="v-hoog" min="0" max="20" step="0.5" value="10">
+    <label for="v-snel">Snelheid over de grond <output id="o-v-snel" for="v-snel"></output></label>
+    <input type="range" id="v-snel" min="300" max="2500" step="50" value="900">
+    <p id="vlucht-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Zo reis je naar de toekomst</h3>
+    <p>Bij een vliegtuig gaat het om miljardsten van een seconde. Kom je in de buurt van de lichtsnelheid, dan loopt het op tot jaren. Dat is de enige tijdreis waarvan vaststaat dat ze kan. Terug kan niet.</p>
+    <p>Rood is de reiziger, blauw de tweelingzus die thuisblijft.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-reis" role="img" aria-label="Twee stroken: de tijd die voor de reiziger verstrijkt en de tijd die thuis verstrijkt."></svg>
+    <div class="knoppen" id="reis-doel" role="group" aria-label="Bestemming"></div>
+    <label for="reis-v">Snelheid <output id="o-reis-v" for="reis-v"></output></label>
+    <input type="range" id="reis-v" min="0" max="1000" value="350">
+    <p id="reis-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>De twee formules</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow><mi>t</mi></mfrac><mo>≈</mo><mfrac><mrow><mi>g</mi><mi>h</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mspace width="0.4em"/><mo>−</mo><mspace width="0.4em"/><mfrac><msup><mi>v</mi><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac></mrow></math><p>Het verschil per seconde tussen twee klokken. h is het hoogteverschil, v de snelheid, c de lichtsnelheid. De eerste term is de hoogte, de tweede de beweging. Dit geldt zolang v veel kleiner is dan c en h veel kleiner dan de straal van de aarde.</p></div>
+      <div class="formule"><math display="block"><mrow><mi>τ</mi><mo>=</mo><mi>t</mi><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></msqrt></mrow></math><p>De tijd τ van de reiziger bij een vaste snelheid v, tegenover de tijd t thuis. Deze formule geldt tot aan de lichtsnelheid. De proef laat optrekken en remmen weg.</p></div>
+      <p>Bij het vliegtuig telt de draaiing van de aarde mee. Wie naar het oosten vliegt, telt zijn snelheid bij die draaiing op. Wie naar het westen vliegt, gaat gezien vanuit het midden van de aarde juist langzamer dan de grond. Zijn klok loopt daardoor voor.</p>
+      <p>Gaat iemand op de evenaar dan ook langzamer in de tijd dan iemand op de pool? Hij beweegt sneller, maar zit ook hoger, omdat de aarde uitpuilt. Op zeeniveau heffen die twee elkaar precies op. Daarom rekent de proef met hoogte boven zeeniveau en niet met breedtegraad.</p>
+    </div></details>
+    <details class="diep"><summary>Hoe weten we dat dit klopt?</summary><div class="diep-in">
+      <table class="tabel"><thead><tr><th>Proef</th><th>Voorspeld</th><th>Gemeten</th></tr></thead><tbody>
+        <tr><td>Naar het oosten, 1971</td><td>−40 ± 23 ns</td><td>−59 ± 10 ns</td></tr>
+        <tr><td>Naar het westen, 1971</td><td>+275 ± 21 ns</td><td>+273 ± 7 ns</td></tr>
+        <tr><td>Rond de wereld, 2010</td><td>+246 ± 3 ns</td><td>+230 ± 20 ns</td></tr>
+        <tr><td>Eén millimeter hoger, 2022</td><td>1,09 × 10⁻¹⁹</td><td>0,98 ± 0,23 × 10⁻¹⁹</td></tr>
+        <tr><td>Muonen in een ring</td><td>29,3 keer langer</td><td>klopt op 0,1 procent</td></tr>
+      </tbody></table>
+      <p>ns is een nanoseconde, een miljardste seconde. Bronnen: <a href="https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment">overzicht van de vluchten</a>, <a href="https://arxiv.org/abs/2109.12238">Bothwell e.a.</a> en <a href="https://arxiv.org/abs/1508.02339">een overzicht over muonen</a>. Een muon is een zwaar broertje van het elektron dat na gemiddeld 2,2 microseconde uit elkaar valt. Rondvliegend met 99,94 procent van de lichtsnelheid haalt het 64 microseconde.</p>
+      <p>Jouw rondje in de proef wijkt iets af van de vluchten uit 1971. Die hadden tussenlandingen en vlogen niet recht naar het oosten of westen.</p>
+    </div></details>
+    <details class="diep"><summary>Een klok als hoogtemeter</summary><div class="diep-in">
+      <p>Is een klok nauwkeurig genoeg, dan kun je er hoogte mee meten. Vergelijk hem met een klok elders, en het verschil vertelt hoeveel hoger hij staat. Zo kunnen landen hun zeeniveaus op elkaar afstemmen, of kun je volgen hoe de grond onder een vulkaan omhoogkomt.</p>
+      <label for="hoogte-n">Onzekerheid van de klok <output id="o-hoogte-n" for="hoogte-n"></output></label>
+      <input type="range" id="hoogte-n" min="13" max="19" step="0.1" value="16">
+      <p id="hoogte-tekst" class="uitkomst" aria-live="polite"></p>
+      <p>In 2020 zetten onderzoekers een klok onder aan de Tokyo Skytree en een op 450 meter hoogte. De bovenste liep 4,9 honderdduizendste van een miljardste deel sneller, zoals voorspeld (<a href="https://www.nature.com/articles/s41566-020-0619-8">Takamoto e.a.</a>).</p>
+      <p>Hoe het bij extreme zwaartekracht gaat, en waarom navigatie hiermee rekent, staat bij <a href="../zwarte-gaten/#tijd">zwarte gaten</a>.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok geel" id="nu"><div class="kolom">
+  <div class="praat">
+    <h2>Er is geen nu dat overal geldt</h2>
+    <p>Twee lampen flitsen, ver uit elkaar. Welke was eerst? Je zou denken dat daar één goed antwoord op is. Je hoeft alleen te corrigeren voor de tijd die het licht nodig had om bij je te komen.</p>
+    <p>Dat klopt zolang iedereen stilstaat. Wie beweegt en even netjes corrigeert, komt op een andere volgorde uit, en geen van beiden maakt een fout. De gele lijn is ‘nu’ voor degene die reist. Alles op die lijn gebeurt voor die reiziger tegelijk.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-nu" role="img" aria-label="Een kaart van ruimte en tijd met twee flitsen, een bericht en een schuivende lijn die nu aangeeft."></svg>
+    <label for="nu-v">Jouw snelheid <output id="o-nu-v" for="nu-v"></output></label>
+    <input type="range" id="nu-v" min="-80" max="80" step="5" value="0">
+    <div class="knoppen"><button type="button" id="nu-loop">Laat de tijd nog eens lopen</button></div>
+    <p id="nu-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Een paar stappen, vier dagen verschil</h3>
+    <p>Bij gewone snelheden is het effect alleen te merken op enorme afstanden. De Andromedanevel staat op 2,5 miljoen lichtjaar. Loop ernaartoe, en jouw ‘nu’ daar verschuift met dagen. Twee mensen die elkaar op straat passeren, zijn het dus oneens over wat er daar op dit moment gebeurt.</p>
+    <p>Merken doen ze er niets van. Het nieuws van vandaag komt pas over 2,5 miljoen jaar aan.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-andromeda" role="img" aria-label="Een wandelaar op aarde en een kalender bij de Andromedanevel."></svg>
+    <label for="loop-v">Je loopt <output id="o-loop-v" for="loop-v"></output></label>
+    <input type="range" id="loop-v" min="-30" max="30" step="1" value="5">
+    <p id="loop-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <figure class="foto"><img src="foto/andromeda.jpg" width="1280" height="841" alt="De Andromedanevel: een schuin liggende spiraal van sterren en stof tegen een donkere hemel." loading="lazy"><figcaption>De Andromedanevel zoals hij er 2,5 miljoen jaar geleden uitzag. Zo lang was het licht op deze foto onderweg. Foto: <a href="https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg">Adam Evans</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>, verkleind.</figcaption></figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Waarom oorzaak en gevolg nooit omdraaien</summary><div class="diep-in">
+      <p>In de kaart is licht een lijn van 45 graden. De nu-lijn van een reiziger ligt altijd vlakker dan dat, omdat niemand het licht inhaalt. Twee gebeurtenissen die door een signaal verbonden kunnen zijn, liggen juist steiler boven elkaar. Geen enkele nu-lijn kan ze omdraaien. Alleen als geen signaal op tijd van de ene naar de andere kan komen, hangt de volgorde van de reiziger af.</p>
+      <div class="formule"><math display="block"><mrow><msup><mi>t</mi><mo>′</mo></msup><mo>=</mo><mi>γ</mi><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>v</mi><mi>x</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>)</mo></mrow></mrow></math><p>t en x zijn tijd en plaats volgens wie stilstaat, t′ is de tijd volgens wie met snelheid v beweegt. γ is 1/√(1 − v²/c²). De term vx/c² is het hele effect: hij groeit met de afstand.</p></div>
+    </div></details>
+    <details class="diep"><summary>Bestaat de toekomst dan al?</summary><div class="diep-in">
+      <p>Cornelis Rietdijk (1966) en Hilary Putnam (1967) redeneerden zo: als iets voor de een al gebeurd is en voor de ander nog moet komen, dan moeten verleden, heden en toekomst even echt zijn. Dat heet het blokheelal. Tijd stroomt dan niet, maar ligt er, zoals een landschap. Roger Penrose maakte het voorbeeld met Andromeda in 1989 bekend.</p>
+      <p>Howard Stein en anderen wezen het argument af. Wat op dit moment bij Andromeda gebeurt, kan jou nog niet beïnvloeden en jij kunt het niet weten. Volgens hen volgt er uit de afspraak welke gebeurtenissen we ‘tegelijk’ noemen niets over wat bestaat. De natuurkunde beslist dit niet. Het is een vraag uit de filosofie waar de natuurkunde wel eisen aan stelt.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok groen" id="richting"><div class="kolom">
+  <div class="praat">
+    <h2>Geen natuurwet wijst vooruit</h2>
+    <p>Links, rechts, omhoog en omlaag kun je kiezen. In de tijd kun je alleen vooruit. Je zou dus verwachten dat ergens in de natuurwetten staat welke kant vooruit is.</p>
+    <p>Dat staat er niet. Film twee botsende balletjes, speel het achteruit af, en ook die film klopt met alle regels. Kijk of je het verschil ziet.</p>
+  </div>
+  <figure class="proef">
+    <canvas id="p-film" role="img" aria-label="Een film van bewegende deeltjes die vooruit of achteruit wordt afgespeeld."></canvas>
+    <div class="knoppen"><button type="button" data-gok="1">Deze loopt vooruit</button><button type="button" data-gok="-1">Deze loopt achteruit</button><button type="button" id="film-weer">Speel nog eens af</button><button type="button" id="film-volgende" class="vol" hidden>Volgende film</button></div>
+    <p id="film-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Het verschil zit in het aantal</h3>
+    <p>Bij een paar balletjes is het raden. Bij honderd zie je het meteen, terwijl elke botsing afzonderlijk net zo goed achteruit had gekund.</p>
+    <p>Hieronder zit een gas links in een doos. Laat het los, en laat het daarna precies de weg terug gaan. Doe het dan nog eens, maar verschuif één deeltje een miljoenste van de breedte van de doos.</p>
+  </div>
+  <figure class="proef">
+    <canvas id="p-gas" role="img" aria-label="Een doos met deeltjes die zich verspreiden."></canvas>
+    <svg id="p-gas-lijn" role="img" aria-label="Grafiek van het deel van de deeltjes in de linkerhelft."></svg>
+    <div class="knoppen"><button type="button" id="gas-los" class="vol">Haal het schot weg</button><button type="button" id="gas-terug">Keer elke beweging om</button><button type="button" id="gas-duw">Keer om, met één deeltje verschoven</button></div>
+    <label for="gas-n">Aantal deeltjes <output id="o-gas-n" for="gas-n"></output></label>
+    <input type="range" id="gas-n" min="4" max="140" step="4" value="120">
+    <p id="gas-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Vooruit is de kant van de meeste mogelijkheden</h3>
+    <p>De weg terug bestaat dus, maar hij is zo smal dat de kleinste verstoring je eraf duwt. Alles links is één bijzondere toestand. ‘Door elkaar’ zijn er onvoorstelbaar veel. Een gas dat blind van toestand wisselt, komt daardoor vrijwel zeker bij door elkaar uit. Melk mengt met koffie, een glas breekt, warmte lekt weg. De maat voor het aantal mogelijkheden heet entropie.</p>
+    <p>Daarmee is nog niet alles verklaard. Want dezelfde redenering geldt ook naar het verleden toe: ook gisteren zou het dan rommeliger moeten zijn geweest. Dat dit niet zo is, komt doordat het heelal bij <a href="../oerknal/">de oerknal</a> uitzonderlijk geordend begon. Elk gebroken glas teert op dat begin. Waarom het zo begon, weet niemand.</p>
+    <p>Ook herinneren hangt hieraan. Een spoor achterlaten, in zand of in je hersenen, gaat altijd samen met wat extra wanorde elders. Volgens de gangbare uitleg heb je daarom herinneringen aan gisteren en niet aan morgen.</p>
+  </div>
+  <figure class="proef">
+    <h3>Op hoeveel manieren kan het?</h3>
+    <svg id="p-manier" role="img" aria-label="Staafjes: het aantal manieren om de deeltjes te verdelen, van niemand links tot iedereen links."></svg>
+    <label for="manier-n">Aantal deeltjes <output id="o-manier-n" for="manier-n"></output></label>
+    <input type="range" id="manier-n" min="2" max="100" step="2" value="4">
+    <p id="manier-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Hoe lang wachten tot alles vanzelf weer links zit?</summary><div class="diep-in">
+      <label for="kans-n">Aantal deeltjes <output id="o-kans-n" for="kans-n"></output></label>
+      <input type="range" id="kans-n" min="2" max="200" value="10">
+      <p id="kans-tekst" class="uitkomst hoog" aria-live="polite"></p>
+      <p>Elk deeltje zit met kans ½ links. Voor n deeltjes samen is de kans (½)ⁿ. De wachttijd gaat ervan uit dat het gas duizend keer per seconde een nieuwe verdeling heeft. Dat is een ruwe aanname, maar bij grote aantallen maakt een factor duizend meer of minder geen verschil. In een vingerhoed lucht zitten er zo’n 10¹⁹.</p>
+      <div class="formule"><math display="block"><mrow><mi>S</mi><mo>=</mo><mi>k</mi><mspace width="0.2em"/><mi>ln</mi><mspace width="0.2em"/><mi>W</mi></mrow></math><p>De entropie S volgens Ludwig Boltzmann. W is het aantal manieren waarop de deeltjes kunnen liggen zonder dat je van buiten verschil ziet, k is een vast getal.</p></div>
+      <figure class="foto smal"><img src="foto/boltzmann.jpg" width="720" height="960" alt="Het grafmonument van Ludwig Boltzmann met zijn borstbeeld. Bovenaan staat de formule S = k log W." loading="lazy"><figcaption>Het graf van Boltzmann in Wenen, met zijn formule erboven. Foto: <a href="https://commons.wikimedia.org/wiki/File:Zentralfriedhof_Vienna_-_Boltzmann.JPG">Daderot</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
+    </div></details>
+    <details class="diep"><summary>Het bezwaar van Loschmidt, en hoe deze proef precies terug kan</summary><div class="diep-in">
+      <p>Johann Loschmidt legde Boltzmann in 1876 voor wat jij net deed: keer alle snelheden om, en de entropie daalt. Boltzmanns antwoord was dat het kan, maar dat er zo weinig van zulke begintoestanden zijn dat je ze nooit tegenkomt.</p>
+      <p>Een computer maakt afrondfouten, en die werken net als dat ene verschoven deeltje. Deze proef gebruikt daarom een rekenregel van <a href="https://link.springer.com/article/10.1007/BF01048022">Levesque en Verlet (1993)</a> met hele getallen, die exact omkeerbaar is. Het gas komt terug tot op het laatste cijfer van de begintoestand.</p>
+    </div></details>
+    <details class="diep"><summary>Eén uitzondering in de natuurwetten</summary><div class="diep-in">
+      <p>Helemaal gelijk zijn de twee richtingen niet. Bij de zwakke kernkracht verlopen sommige overgangen vooruit iets vaker dan achteruit. Het BaBar-experiment <a href="https://arxiv.org/abs/1207.5832">mat dat in 2012 rechtstreeks</a> bij B-mesonen. Het effect is klein en speelt bij zeldzame deeltjes. Met brekende glazen en ouder worden heeft het niets te maken.</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok paars" id="hoofd"><div class="kolom">
+  <div class="praat">
+    <h2>In je hoofd loopt een klok die niemand kan vinden</h2>
+    <p>Voor licht heb je ogen, voor geluid oren. Voor tijd heb je geen zintuig, en toch weet je ongeveer hoe lang iets duurde. Test het eerst op deze pagina. Niet op een klok kijken.</p>
+  </div>
+  <figure class="proef" id="proef-hier">
+    <p class="vraag">Hoe lang ben je hier nu al?</p>
+    <label for="hier">Jouw schatting <output id="o-hier" for="hier"></output></label>
+    <input type="range" id="hier" min="0" max="60" step="1" value="10">
+    <div class="knoppen"><button type="button" id="hier-klaar" class="vol">Laat zien hoe lang het was</button></div>
+    <svg id="p-hier" role="img" aria-label="Je schatting naast de echte tijd." hidden></svg>
+    <p id="hier-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Wacht zonder te tellen</h3>
+    <p>Druk op de knop en druk nog eens als je denkt dat de tijd om is. Doe elke duur een paar keer. De meeste mensen zitten er bij lange tijden evenveel procent naast als bij korte.</p>
+    <p>Zet daarna de afleiding aan. Uit een overzicht van 117 experimenten blijkt dat mensen die op de duur letten en intussen iets anders moeten doen, minder tijd voelen verstrijken. De kans is groot dat je dan later drukt.</p>
+  </div>
+  <figure class="proef">
+    <div class="knoppen" id="wacht-duur" role="group" aria-label="Hoe lang wachten?"><button type="button" data-s="3" aria-pressed="false">3 seconden</button><button type="button" data-s="10" aria-pressed="true">10 seconden</button><button type="button" data-s="30" aria-pressed="false">30 seconden</button><button type="button" id="wacht-afleiding" aria-pressed="false">Afleiding</button></div>
+    <button type="button" id="wacht" class="grote-knop">Start</button>
+    <svg id="p-wacht" role="img" aria-label="Al je pogingen, als percentage te vroeg of te laat."></svg>
+    <p id="wacht-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Ook ‘eerst’ en ‘daarna’ worden gemaakt</h3>
+    <p>Licht, geluid en aanraking komen op verschillende momenten in je hersenen aan. Die schuiven ze zo dat het klopt. Dat kun je foppen. Druk rustig achter elkaar op de knop. Steeds volgt er een flits, iets later dan je zou verwachten. Na een tijdje vraag ik je iets.</p>
+  </div>
+  <figure class="proef">
+    <div class="flitsvak"><button type="button" id="flits" class="grote-knop">Druk</button><i id="flits-licht" aria-hidden="true"></i></div>
+    <div class="knoppen" id="flits-keus" hidden><button type="button" data-flits="voor">De flits was er vóór mijn druk</button><button type="button" data-flits="na">De flits kwam erna</button></div>
+    <p id="flits-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Vliegen de jaren echt sneller als je ouder wordt?</h3>
+    <p>Het bekendste antwoord is een rekensom uit de negentiende eeuw. Voor een kind van vijf is een jaar een vijfde van het leven, voor iemand van vijftig maar een vijftigste. Schuif naar je leeftijd en kijk wanneer je volgens die som op de helft was.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-leven" role="img" aria-label="Een strook met alle levensjaren, die volgens de rekensom steeds smaller worden."></svg>
+    <label for="leeftijd">Leeftijd <output id="o-leeftijd" for="leeftijd"></output></label>
+    <input type="range" id="leeftijd" min="10" max="95" value="40">
+    <p id="leven-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+
+  <div class="praat onder">
+    <h3>Wat mensen er zelf over zeggen</h3>
+    <p>De som is mooi, maar de metingen geven haar weinig steun. Vraag je mensen hoe snel de afgelopen week, maand of het afgelopen jaar ging, dan antwoorden jong en oud vrijwel hetzelfde. Alleen over de laatste tien jaar zeggen ouderen vaker dat die omvlogen, en dan nog verklaart leeftijd maar 4 procent van de verschillen. Of iemand het druk heeft, zegt meer.</p>
+    <p>Vaak hoor je ook dat nieuwe ervaringen de tijd oprekken, omdat je er meer herinneringen aan overhoudt. Dat klinkt aannemelijk en past bij hoe een vakantie voelt. Toch vond een studie uit 2021 geen verband tussen hoeveel mensen zich van vijf jaar herinnerden en hoe snel die jaren voor hen gingen. Waarom de jaren vliegen, is dus nog steeds niet goed verklaard.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-honderd" role="img" aria-label="Honderd vakjes: vier voor leeftijd, tien voor haast en drukte."></svg>
+    <p class="legenda"><span><i style="background:#7b3fe4"></i>leeftijd: 4 van de 100</span><span><i style="background:#ffb020"></i>drukte en haast: 10 van de 100</span><span><i style="background:#e3dcf3"></i>de rest</span></p>
+    <p class="uitkomst">Alle honderd vakjes samen zijn de verschillen tussen mensen in hoe snel de tijd voor hen gaat.</p>
+  </figure>
+
+  <div class="diepen">
+    <details class="diep"><summary>Gaat de tijd langzamer als je schrikt?</summary><div class="diep-in">
+      <p>Chess Stetson, Matthew Fiesta en David Eagleman lieten in 2007 twintig mensen 31 meter naar beneden vallen in een net. De val duurde 2,5 seconde. Achteraf schatten ze hun eigen val 36 procent langer dan die van een ander. Onderweg droegen ze een schermpje met cijfers die net te snel knipperden om te lezen. Als de tijd in hun hoofd echt trager liep, hadden ze die moeten kunnen lezen. Dat lukte niet beter dan op de grond (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2110887/">Stetson e.a.</a>).</p>
+      <p>Schrik rekt dus de herinnering op, niet het moment zelf. Hoe lang iets duurt en hoe lang het geduurd heeft, zijn twee verschillende vragen voor je hersenen. Dat zie je ook bij afleiding: vooraf gewaarschuwd vind je een druk kwartier kort, achteraf gevraagd juist iets langer (<a href="https://www.montana.edu/rblock/documents/papers/BlockHancockZakay2010.pdf">Block e.a., 2010</a>).</p>
+    </div></details>
+    <details class="diep"><summary>Waar zit die klok dan?</summary><div class="diep-in">
+      <p>Voor de dag heb je wel een vaste klok: een kern boven de oogzenuwen, zie <a href="../slaap/">slaap</a>. Voor seconden en minuten is er geen duidelijke plek gevonden.</p>
+      <p>Lang werkten onderzoekers met een model waarin een gangmaker tikt en een teller meetelt. Aandacht laat meer of minder tikken door. Dat model voorspelt veel goed, maar niemand heeft de gangmaker aangewezen. Een andere gedachte is dat elk netwerk van hersencellen vanzelf de tijd bijhoudt, doordat zijn activiteit voortdurend verandert. In de hippocampus zijn cellen gevonden die elk op een eigen moment na een begin vuren.</p>
+      <p>Dat je bij lange tijden evenveel procent naast het doel zit, heet de schaalregel. De spreiding gedeeld door de duur is dan een vast getal. Heel precies klopt dat niet: bij proeven van 68 milliseconden tot 17 minuten <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2685820/">daalde dat getal langzaam</a>.</p>
+    </div></details>
+    <details class="diep"><summary>De proef met de flits, en de lockdown</summary><div class="diep-in">
+      <p>In het oorspronkelijke experiment kwam de flits in de gewenfase 135 milliseconden na de druk, net als hier. Daarna verschoof het punt waarop druk en flits tegelijk leken met gemiddeld 44 milliseconden, bij 24 van de 25 deelnemers in dezelfde richting (<a href="https://bme.vt.edu/content/dam/fbri_vtc_vt_edu/publications/montague-publications/1-s2.0-S0896627306006271-main.pdf">Stetson e.a., 2006</a>). Op een gewoon scherm komt er nog wat vertraging bij, dus bij jou kan het mislukken.</p>
+      <p>Hoe sterk omstandigheden het tijdgevoel bepalen, bleek in de lockdown van 2020. Van 604 ondervraagde Britten zei ruim 80 procent dat de dagen anders verliepen dan normaal, ongeveer evenveel sneller als langzamer. Langzaam ging het vooral voor wie ouder was, stress had, weinig te doen had of contact miste (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7337311/">Ogden, 2020</a>).</p>
+    </div></details>
+  </div>
+</div></section>
+
+<section class="blok open" id="open"><div class="kolom">
+  <h2>Dus hoe laat is het?</h2>
+  <p class="slot">Op jouw plek, bij jouw snelheid, is het precies zo laat als je klok zegt. Dat antwoord is van jou alleen. Een ander die elders staat of anders beweegt, heeft een eigen antwoord dat net zo goed is. In het dagelijks leven zijn de verschillen zo klein dat we kunnen doen alsof er één tijd is, en dat is een afspraak waar treinen op rijden.</p>
+  <h3>Wat nog niemand weet</h3>
+  <ul class="weten">
+    <li><b>Waarom het heelal zo geordend begon.</b> Daar hangt de hele richting van de tijd aan.</li>
+    <li><b>Of tijd echt stroomt.</b> In de vergelijkingen staat geen bewegend ‘nu’. Of dat aan de vergelijkingen ligt of aan ons, is open.</li>
+    <li><b>Of tijd wel iets basaals is.</b> In sommige pogingen om zwaartekracht en kwantummechanica te verenigen komt tijd in de basisvergelijking niet voor. Ze zou dan pas ontstaan bij veel deeltjes samen, zoals temperatuur.</li>
+    <li><b>Hoe je hersenen seconden meten.</b> Er zijn goede modellen, maar er is geen aangewezen klok.</li>
+  </ul>
+  <div class="diepen">
+    <details class="diep"><summary>Literatuur: waar je verder leest</summary><div class="diep-in"><ol class="literatuur">
+      <li>J.C. Hafele en R.E. Keating, <a href="https://doi.org/10.1126/science.177.4044.168">Around-the-World Atomic Clocks: Observed Relativistic Time Gains</a> (1972). Drie bladzijden, goed te volgen.</li>
+      <li>T. Bothwell e.a., <a href="https://arxiv.org/abs/2109.12238">Resolving the gravitational redshift within a millimeter atomic sample</a> (2022). Tijdverschil binnen één wolkje atomen.</li>
+      <li>N. Ashby en B.R. Patla, <a href="https://arxiv.org/abs/2402.11150">A Relativistic Framework to Estimate Clock Rates on the Moon</a> (2024). Waarom de maan een eigen tijd nodig heeft.</li>
+      <li>D. Levesque en L. Verlet, <a href="https://link.springer.com/article/10.1007/BF01048022">Molecular dynamics and time reversibility</a> (1993). De rekenregel achter het gas.</li>
+      <li>W.J. Friedman en S.M.J. Janssen, <a href="https://pubmed.ncbi.nlm.nih.gov/20163781/">Aging and the speed of time</a> (2010), met een <a href="https://bps.org.uk/research-digest/doubt-cast-maxim-time-goes-faster-you-get-older">samenvatting</a>. Ongeveer tweeduizend deelnemers.</li>
+      <li>F. Kosak en S. Hilbert, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8551580/">The Passage of Years: Not a Matter of Covert Retrieval of Autobiographical Memories</a> (2021). Waarom de verklaring met herinneringen wankelt.</li>
+      <li>R.A. Block, P.A. Hancock en D. Zakay, <a href="https://www.montana.edu/rblock/documents/papers/BlockHancockZakay2010.pdf">How cognitive load affects duration judgments</a> (2010). Overzicht van 117 experimenten.</li>
+    </ol></div></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. Afwijking van de slingerklok: <a href="https://aps.org/publications/apsnews/201706/history.cfm">American Physical Society</a>. Maan: <a href="https://arxiv.org/abs/2402.11150">Ashby en Patla</a>. Schrikkelseconde: <a href="https://lte.observatoiredeparis.psl.eu/A-look-back-at-the-General-Conference-on-Weights-and-Measures-which-marked-the">Observatoire de Paris</a>. De proeven rekenen met de formules uit de verdieping. Wat je zelf invult of drukt, blijft in je browser en verdwijnt als je de pagina sluit.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="klokken.js?v=1"></script>
+<script src="plekken.js?v=1"></script>
+<script src="nu.js?v=1"></script>
+<script src="richting.js?v=1"></script>
+<script src="hoofd.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

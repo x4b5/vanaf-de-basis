@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="psychologie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proefpersoon: jij. Psychologie vanaf de basis</title>
+<meta name="description" content="Hoe onderzoek je iets wat niemand kan zien? Doe zelf mee aan de proeven van de psychologie, en zoek uit welke beroemde onderzoeken bij herhaling overeind bleven.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="psychologie.css?v=1">
+</head>
+<body>
+<header class="kop" id="begin">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <div>
+        <h1>Proefpersoon: jij</h1>
+        <p class="lede">Een gedachte heeft geen gewicht en geen kleur. Toch meet de psychologie eraan. Begin met een kaart in een hoofd: kies de kleur van de inkt en trek je niets aan van het woord. Het duurt een minuut.</p>
+        <p class="zeg" id="stroop-tekst" aria-live="polite">Op de voorbeeldkaart staat ‘groen’ in rode inkt. Het goede antwoord is rood.</p>
+        <div class="kies"><button type="button" class="hoofd" id="stroop-start">Start met 24 kaarten</button></div>
+      </div>
+      <div>
+        <figure class="plaat"><svg id="stroopkaart" role="img" aria-label="Een hoofd van opzij met daarin een kaart waarop een kleurwoord in gekleurde inkt staat."></svg></figure>
+        <div class="inktknoppen"><button type="button" data-inkt="rood" disabled>Rood<i style="background:#d02f2f"></i></button><button type="button" data-inkt="blauw" disabled>Blauw<i style="background:#2458d8"></i></button><button type="button" data-inkt="groen" disabled>Groen<i style="background:#1c8a45"></i></button><button type="button" data-inkt="geel" disabled>Geel<i style="background:#d79a00"></i></button></div>
+      </div>
+    </div>
+    <div id="stroop-uit" hidden><figure class="plaat"><svg id="stroop-plaat" role="img" aria-label="Al je reactietijden als stippen, boven de kaarten waar woord en inkt gelijk waren, onder de kaarten waar ze botsten. De streep is de middelste tijd."></svg></figure></div>
+    <div class="leeswijzer"><p>Zeven keer ben je op deze pagina proefpersoon. Je uitslagen komen onderaan in een dossier en gaan nergens heen. De hoofdlijn leest zonder voorkennis; de uitklapblokken gaan tot universitair niveau.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+  <article id="duur">
+    <h2>Een gedachte duurt even</h2>
+    <p>Bij de kaarten merkte je dat lezen vanzelf gaat. Je kunt het niet even uitzetten, en dat kost tijd. John Ridley Stroop liet in 1935 mensen de kleuren van honderd botsende woorden opnoemen. Dat duurde 47 seconden langer dan bij honderd gekleurde vierkantjes.</p>
+    <p>Die extra tijd is het hele idee. Wat iemand denkt kun je niet zien. Hoe lang het duurt kun je wel meten. De Utrechtse arts Franciscus Donders bedacht rond 1865 hoe je daarmee losse denkstappen uit elkaar trekt. Zijn proef past op een telefoon.</p>
+    <h3>Meet je eigen denkstappen</h3>
+    <div class="kies" role="group" aria-label="Kies een taak"><button type="button" class="taak" data-taak="a" aria-pressed="false">Taak 1: merken</button><button type="button" class="taak" data-taak="c" aria-pressed="false">Taak 2: ook herkennen</button><button type="button" class="taak" data-taak="b" aria-pressed="false">Taak 3: ook kiezen</button></div>
+    <figure class="plaat"><svg id="lampen" role="img" aria-label="Twee lampen naast elkaar."></svg></figure>
+    <div class="kies druk"><button type="button" data-druk="1" disabled>Links</button><button type="button" data-druk="2" disabled>Rechts</button></div>
+    <p class="zeg" id="reactie-tekst" aria-live="polite">Kies taak 1. Je krijgt per taak acht metingen. De pijltjestoetsen werken ook.</p>
+    <figure class="plaat"><svg id="stapels" role="img" aria-labelledby="reactie-tekst"></svg><figcaption>Blauw is merken en drukken, groen het herkennen, paars het kiezen.</figcaption></figure>
+    <div class="naast smal"><div><p>Trek taak 1 van taak 2 af, en over blijft het herkennen. Trek taak 2 van taak 3 af, en over blijft het kiezen. Donders kwam voor zulke stappen uit op enkele tientallen milliseconden. Het was de eerste keer dat iemand een getal gaf voor de duur van een gedachte.</p></div><figure class="foto"><img src="foto/donders.jpg" width="500" height="825" loading="lazy" alt="Franciscus Donders zit in een fauteuil, met baard en een lange jas, hoed op schoot."><figcaption>Franciscus Donders (1818–1889). Foto: <a href="https://commons.wikimedia.org/wiki/File:Portrait_of_Franciscus_Cornelis_Donders_(1818-1889),_Medical_Scientist_(2550754665).jpg">Alexander Seitz, Smithsonian Institution</a>, geen bekende beperkingen, verkleind.</figcaption></figure></div>
+    <details class="diep"><summary>Mag je gedachten wel van elkaar aftrekken?</summary><div class="diep-in">
+      <p>De aftrekmethode neemt aan dat een extra stap erbij komt zonder de andere stappen te veranderen:</p>
+      <p class="formule"><math display="block"><msub><mi>T</mi><mtext>kiezen</mtext></msub><mo>=</mo><msub><mi>T</mi><mn>3</mn></msub><mo>−</mo><msub><mi>T</mi><mn>2</mn></msub></math></p>
+      <p>Dat heet zuivere invoeging, en het klopt lang niet altijd. Wie weet dat hij moet kiezen, bereidt zich anders voor. Saul Sternberg draaide het in 1969 daarom om: verander twee dingen tegelijk en kijk of hun effecten optellen. Tellen ze op, dan werken ze waarschijnlijk op verschillende stappen. Beïnvloeden ze elkaar, dan delen ze er minstens een. Hersenscans gebruiken de aftrekking van Donders nog steeds, met hetzelfde voorbehoud: het plaatje toont het verschil tussen twee taken, niet de plek van een gedachte.</p>
+      <p>Hier staat de mediaan, de middelste meting. Reactietijden zijn scheef verdeeld. Sneller dan ongeveer 150 milliseconden kan een mens niet, trager kan altijd, dus één moment van afleiding trekt een gemiddelde omhoog. Je scherm en je aanraakglas voegen samen nog enkele tientallen milliseconden toe. Dat stoort bij de losse tijden en valt in de verschillen grotendeels weg.</p>
+    </div></details>
+    <details class="diep"><summary>Een ijzersterk effect kan een slechte test zijn</summary><div class="diep-in">
+      <p>Bijna iedereen heeft een Stroop-effect. Daardoor lijkt het geschikt om te meten wie zich beter kan beheersen. Craig Hedge en collega’s lieten in 2018 tientallen mensen de taak twee keer doen, met 240 kaarten per soort. De uitslag van de eerste keer voorspelde die van de tweede matig: de betrouwbaarheid was 0,60 en 0,66, en één uitslag had een meetfout van ruim 20 milliseconden.</p>
+      <p class="formule"><math display="block"><mtext>betrouwbaarheid</mtext><mo>=</mo><mfrac><msubsup><mi>σ</mi><mtext>tussen mensen</mtext><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mtext>tussen mensen</mtext><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mtext>meetfout</mtext><mn>2</mn></msubsup></mrow></mfrac></math></p>
+      <p>Een effect is juist makkelijk aan te tonen als mensen weinig verschillen. Dan is de teller klein, en is er weinig om mensen op te rangschikken. Wat bij groepen altijd lukt, zegt dus nog niets over jou. Dat geldt ook voor je uitslag hierboven: die rust op twaalf kaarten per soort.</p>
+    </div></details>
+  </article>
+
+  <article id="verslag">
+    <h2>Vraag het de proefpersoon, en je krijgt een verhaal</h2>
+    <div class="naast"><div><p>Waarom meten, als je het ook kunt vragen? Zo begon het vak. Wilhelm Wundt opende in 1879 in Leipzig een laboratorium waar geoefende deelnemers beschreven wat ze bij een prikkel ervoeren. Het probleem: ons verslag van ons eigen hoofd is minder goed dan het voelt. Je denkt bijvoorbeeld dat je een kamer in één blik ziet.</p></div><figure class="foto"><img src="foto/wundt.jpg" width="900" height="653" loading="lazy" alt="Wilhelm Wundt zit aan een tafel met meetapparaten, vijf mannen staan om hem heen."><figcaption>Wilhelm Wundt, zittend, met medewerkers en meetapparatuur in Leipzig. Foto: <a href="https://commons.wikimedia.org/wiki/File:Wundt-research-group.jpg">maker onbekend</a>, publiek domein. Commons noemt circa 1880; aan zijn leeftijd te zien is de foto later.</figcaption></figure></div>
+    <h3>Wat verandert er in deze kamer?</h3>
+    <div class="kamer">
+      <figure class="plaat"><svg id="kamerplaat" role="img" aria-label="Een kamer met raam, schilderij, boekenkast, stoel en plant. Twee versies wisselen elkaar af; op één plek verschillen ze."></svg><figcaption>Dit beeld knippert twee keer per seconde zodra je begint.</figcaption></figure>
+      <div class="kies"><button type="button" class="hoofd" id="kamer-start">Begin met zoeken</button><button type="button" id="kamer-geef" hidden>Ik zie het niet, wijs het aan</button><button type="button" id="kamer-tussen" aria-pressed="false">Haal het grijze beeld ertussen weg</button></div>
+      <p class="zeg" id="kamer-tekst" aria-live="polite">Er wisselen twee tekeningen, met steeds even een grijs beeld ertussen. Eén ding is anders.</p>
+    </div>
+    <p>Ronald Rensink en collega’s deden dit in 1997 met foto’s. Zonder grijs beeld vonden mensen het verschil gemiddeld binnen een seconde. Met een flits ertussen moest de aandacht precies op de goede plek liggen, en dat duurde veel langer. Je ziet niet de hele kamer. Je ziet waar je op let, en je weet dat je de rest kunt opzoeken.</p>
+    <h3>We verzinnen redenen zonder het te merken</h3>
+    <p>In een winkel lagen vier paar kousen op een rij. Mensen kozen het paar rechts bijna vier keer zo vaak als het paar links. Gevraagd waarom, begonnen ze niet over de plek; toen onderzoekers ernaar vroegen, ontkende vrijwel iedereen dat die iets had uitgemaakt. De vier paren waren gelijk. Richard Nisbett en Timothy Wilson beschreven de proef in 1977.</p>
+    <p>In Zweden kozen 120 mensen steeds het aantrekkelijkste van twee gezichten op foto’s. Soms gaf de onderzoeker met een goocheltruc de foto van de ánder terug en vroeg: waarom deze? Meteen betrapt werd de wissel maar in 13% van de gevallen. De rest legde uit waarom ze het gezicht hadden gekozen dat ze net hadden afgewezen.</p>
+    <p>Dat maakt een vragenlijst niet waardeloos. Alleen jij weet of je pijn hebt. Maar een antwoord op ‘waarom deed je dat?’ is een theorie over jezelf, en die kan fout zijn. Hetzelfde geldt voor wat je je herinnert, zie <a href="../geheugen/#vals">de pagina over het geheugen</a>.</p>
+    <details class="diep"><summary>Wat de kousen wel en niet bewijzen</summary><div class="diep-in">
+      <p>De kousen worden vaak aangehaald als bewijs dat we geen toegang hebben tot onze eigen geest. Dat gaat verder dan de proef. Nisbett en Wilson maken onderscheid tussen inhoud (wat denk ik, wat voel ik) en proces (hoe kwam dat tot stand). Over de inhoud kunnen mensen vaak goed verslag doen. Over de oorzaak redeneren ze zoals een buitenstaander dat zou doen, met alledaagse theorieën over waarom iemand iets kiest.</p>
+      <p>Over de kousen zelf wordt ook getwist. Er deden 52 voorbijgangers mee, en de plek hangt samen met de volgorde waarin mensen keken. Wie de paren van links naar rechts bekijkt en de laatste kiest omdat er geen verschil is, kan naar waarheid zeggen dat de plek hem niet beviel. In het tijdschrift <i>Philosophy</i> betoogde een filosoof in 2025 nog dat de proef het verkeerde doelwit van zelfonderzoek toetst.</p>
+      <p>De Zweedse gegevens lossen een deel op, omdat daar vaststaat wat iemand koos. Tel je iedereen mee die achteraf iets vermoedde, dan bleef de wissel nog altijd in ongeveer driekwart van de gevallen onopgemerkt. De verslagen over de verwisselde foto’s waren even lang, even zeker en even gedetailleerd als de echte.</p>
+    </div></details>
+  </article>
+
+  <article id="loten">
+    <h2>Met alleen jou weet ik niets</h2>
+    <p>Sommige effecten merk je zelf, zoals bij de kaarten. Andere kun je bij één mens niet zien. Beantwoord eerst deze vraag.</p>
+    <div class="vel">
+      <p class="vraag">Worden er in Nederland per dag meer of minder dan <span id="anker-getal">…</span> baby’s geboren?</p>
+      <div class="kies"><button type="button" data-anker="meer" aria-pressed="false">Meer</button><button type="button" data-anker="minder" aria-pressed="false">Minder</button></div>
+      <form id="anker-form"><span id="anker-in" hidden><label for="anker-schat">Hoeveel denk je precies? <input type="text" inputmode="numeric" id="anker-schat" autocomplete="off"></label> <button type="submit" class="hoofd">Dit is mijn schatting</button></span></form>
+      <p class="zeg" id="anker-tekst" aria-live="polite"></p>
+    </div>
+    <div class="na" id="anker-na" hidden>
+      <p>Zo’n getal vooraf heet een anker. Het trekt schattingen naar zich toe, ook als mensen weten dat het willekeurig is. Het is een van de stevigste effecten in het vak. Of het jóú heeft meegetrokken, kan niemand zeggen, want we weten niet wat jij zonder dat getal had gezegd. Daarvoor is een tweede jij nodig, en die is er niet.</p>
+      <p>De oplossing is een groep. Laat het lot bepalen wie welk getal krijgt. De twee groepen zijn dan vooraf gemiddeld gelijk, dus een verschil achteraf komt van het getal.</p>
+    </div>
+    <h3>Waarom het lot, en niet de keuze</h3>
+    <p>Stel dat een cursus belooft dat je gelukkiger wordt. Hieronder doen nagebootste mensen mee. Jij weet hoeveel de cursus echt doet, want je stelt het zelf in. Kijk of de onderzoeker erachter komt.</p>
+    <div class="kies" role="group" aria-label="Wie doet mee?"><button type="button" data-loten="nee" aria-pressed="true">Wie wil, doet mee</button><button type="button" data-loten="ja" aria-pressed="false">Een munt beslist</button></div>
+    <figure class="plaat"><svg id="cursusplaat" role="img" aria-labelledby="cursus-tekst"></svg></figure>
+    <div class="knoppen"><div><label for="c-e">Echt effect van de cursus <output id="o-c-e" for="c-e"></output></label><input type="range" id="c-e" min="0" max="2" step="0.5" value="0"></div><div><label for="c-n">In het onderzoek <output id="o-c-n" for="c-n"></output></label><input type="range" id="c-n" min="20" max="400" step="20" value="100"></div></div>
+    <figure class="plaat"><svg id="eerderplaat" role="img" aria-labelledby="cursus-tekst"></svg></figure>
+    <div class="kies"><button type="button" class="hoofd" id="c-weer">Meet opnieuw</button><button type="button" id="c-veel">Meet 50 keer</button></div>
+    <p class="zeg" id="cursus-tekst" aria-live="polite"></p>
+    <p>Een cursus die niets doet, lijkt te werken als vrolijke mensen zich eerder aanmelden. Meer deelnemers maken die fout niet kleiner, alleen overtuigender. Loten haalt haar weg. Hoe groot de groep daarna moet zijn, is een vraag voor <a href="../kansen/#peiling">kansen en statistiek</a>.</p>
+    <details class="diep"><summary>De som achter het loten</summary><div class="diep-in">
+      <p>Geef ieder mens twee mogelijke uitkomsten: <i>Y</i><sub>1</sub> met de cursus en <i>Y</i><sub>0</sub> zonder. Je ziet er altijd maar één. Het verschil dat je tussen twee groepen meet, valt uiteen in twee delen:</p>
+      <p class="formule"><math display="block"><mtext>gemeten</mtext><mo>=</mo><mi>E</mi><mo>[</mo><msub><mi>Y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>|</mo><mtext>wel</mtext><mo>]</mo><mo>+</mo><mi>S</mi></math></p>
+      <p class="formule"><math display="block"><mi>S</mi><mo>=</mo><mi>E</mi><mo>[</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>|</mo><mtext>wel</mtext><mo>]</mo><mo>−</mo><mi>E</mi><mo>[</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>|</mo><mtext>niet</mtext><mo>]</mo></math></p>
+      <p>De eerste term is het effect bij de deelnemers. <i>S</i> is het verschil dat er zonder cursus ook was geweest. Loten maakt <i>S</i> gemiddeld nul, ook voor eigenschappen waar niemand aan heeft gedacht. In één onderzoek kan <i>S</i> toevallig afwijken; die fout krimpt met de wortel van het aantal mensen. In het model hierboven maakt een beginstand van één standaardafwijking hoger de verhouding tussen wel en niet aanmelden ruim drie keer zo groot.</p>
+      <p>Loten kan niet altijd. Je kunt mensen niet aan een scheiding of een jeugd in armoede toewijzen. Onderzoekers zoeken dan naar situaties waarin het toeval het al deed, of ze volgen dezelfde mensen jarenlang. De conclusie wordt daarmee nooit zo stevig als na een loting.</p>
+      <p>Het anker is in het project Many Labs getest bij 6.344 mensen in 36 groepen. Bij vier vragen was het verschil tussen een hoog en een laag anker 1,2 tot 2,4 standaardafwijkingen, tegen 0,93 in het oorspronkelijke onderzoek. De meeste effecten in de psychologie zijn eerder 0,2 tot 0,5.</p>
+    </div></details>
+  </article>
+
+  <article id="gedrag">
+    <h2>Kijk alleen naar wat iemand doet</h2>
+    <div class="naast"><div><p>Als verslagen onbetrouwbaar zijn, gooi ze dan weg. Dat vonden de behavioristen, die het vak in de eerste helft van de twintigste eeuw een groot deel van de tijd beheersten. Hun held was geen psycholoog. Ivan Pavlov onderzocht de spijsvertering van honden en merkte dat het speeksel al kwam vóór het eten. De hond had iets geleerd, en je kon het in druppels tellen.</p></div><figure class="foto"><img src="foto/pavlov.jpg" width="900" height="600" loading="lazy" alt="Een opgezette bruinzwarte hond met een glazen buisje aan de wang."><figcaption>Een van de honden van Pavlov, opgezet, in het Pavlovmuseum in Rjazan. In het buisje aan de wang werd het speeksel opgevangen. Foto: <a href="https://commons.wikimedia.org/wiki/File:One_of_Pavlov%27s_dogs.jpg">Rklawton</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>.</figcaption></figure></div>
+    <h3>Leer een hond iets, en leer het hem af</h3>
+    <figure class="plaat"><svg id="hondplaat" role="img" aria-labelledby="hond-tekst"></svg><figcaption>Paarse stip: de bel ging. Bruine stip: er kwam eten. De blauwe lijn is de reactie op de bel. Witte strook: een week rust.</figcaption></figure>
+    <div class="kies"><button type="button" class="hoofd" data-hond="samen">Bel, dan eten</button><button type="button" data-hond="samen" data-keer="5">Vijf keer</button><button type="button" class="hoofd" data-hond="bel">Alleen de bel</button><button type="button" data-hond="bel" data-keer="5">Vijf keer</button><button type="button" data-hond="wacht">Wacht een week</button><button type="button" class="stil" id="hond-weg">Nieuwe hond</button></div>
+    <p class="zeg" id="hond-tekst" aria-live="polite">Laat eerst een paar keer bel en eten samengaan.</p>
+    <p>De lijn stijgt eerst snel en dan steeds trager. Leren gaat over verrassing: wat je al verwacht, leert je niets meer. En afleren wist het oude spoor niet. Er komt een tweede spoor overheen, dat zegt: nu even niet. Dat tweede spoor is brozer. Daarom kan angst na een geslaagde behandeling terugkomen op een andere plek of na een tijdje rust, en laten therapeuten mensen op verschillende plekken oefenen.</p>
+    <h3>De baby die niet zo bang werd als het verhaal</h3>
+    <p>John Watson en Rosalie Rayner lieten in 1920 een baby, ‘Little Albert’, schrikken van een harde klap zodra hij een witte rat aanraakte. In veel leerboeken hield hij er een levenslange angst aan over voor alles wat harig is. In het oorspronkelijke artikel staat dat hij soms huilde en soms toch naar de dieren reikte. Wat er later van hem werd, is nooit vastgesteld. Zo’n proef zou nu geen ethische commissie meer passeren. Als bewijs was één kind sowieso te weinig.</p>
+    <details class="diep"><summary>Verrassing als formule, en een beroemd effect dat vijftien keer niet kwam</summary><div class="diep-in">
+      <p>Robert Rescorla en Allan Wagner vatten leren in 1972 samen in één regel. <i>V</i> is hoe sterk een signaal de uitkomst voorspelt:</p>
+      <p class="formule"><math display="block"><mi>Δ</mi><mi>V</mi><mo>=</mo><mi>α</mi><mi>β</mi><mo>(</mo><mi>λ</mi><mo>−</mo><mo>∑</mo><mi>V</mi><mo>)</mo></math></p>
+      <p>λ is wat er werkelijk gebeurt, ΣV wat alle aanwezige signalen samen al voorspelden, en αβ het leertempo (hierboven 0,25). Het verschil tussen haakjes is de verrassing. Dezelfde term duikt op in computers die leren door te proberen, en in de activiteit van dopaminecellen.</p>
+      <p>De formule voorspelt iets vreemds. Leer eerst dat de bel eten voorspelt en zet er daarna een lamp bij. De lamp gaat steeds samen met eten, maar er is geen verrassing meer, dus over de lamp wordt weinig geleerd. Dat heet blokkeren.</p>
+      <figure class="plaat"><svg id="blokplaat" role="img" aria-labelledby="blok-tekst"></svg></figure>
+      <label for="voorsprong">Bel alleen met eten, vooraf <output id="o-voorsprong" for="voorsprong"></output></label><input type="range" id="voorsprong" min="0" max="20" value="12">
+      <p class="zeg" id="blok-tekst" aria-live="polite"></p>
+      <p>Leon Kamin vond dit eind jaren zestig bij ratten en het staat in elk leerboek. In 2016 meldden Elisa Maes, Tom Beckers en collega’s vijftien proeven waarin het uitbleef. Anderen antwoordden dat blokkeren nooit in alle omstandigheden werd verwacht. Voorlopige stand: het effect bestaat, en het hangt sterker af van de opzet dan de leerboeken zeggen.</p>
+      <p>De regel zelf heeft ook gaten. Ze kan niet verklaren dat de reactie na een week rust terugkomt, want in de formule is uitdoven hetzelfde als wissen. Het model op deze pagina houdt daarom twee sporen bij, aanleren en onderdrukken, en laat het tweede in een week halveren. Dat halveren is een keuze voor de tekening, geen meting.</p>
+    </div></details>
+  </article>
+
+  <article id="voelen">
+    <h2>Een gevoel heeft geen vaste meter</h2>
+    <p>Gedrag tellen lost niet alles op. Wie wil weten hoe iemand zich voelt, heeft drie ingangen: wat iemand zegt, wat het lichaam doet en wat er op het gezicht te zien is. Lastig is dat die drie vaak niet hetzelfde aanwijzen. Neem het gezicht, dat voor het gevoel zo duidelijk lijkt.</p>
+    <h3>Eén gezicht, vier verhalen</h3>
+    <div class="kies" role="group" aria-label="Kies een situatie"><button type="button" data-waar="geen" aria-pressed="false">Zonder situatie</button><button type="button" data-waar="rij" aria-pressed="false">In de rij</button><button type="button" data-waar="zon" aria-pressed="false">In de zon</button><button type="button" data-waar="puzzel" aria-pressed="false">Bij een puzzel</button><button type="button" data-waar="finish" aria-pressed="false">Na de finish</button></div>
+    <figure class="plaat"><svg id="gezichtplaat" role="img" aria-labelledby="gezicht-tekst"></svg></figure>
+    <div class="knoppen drie"><div><label for="g-w">Wenkbrauwen <output id="o-g-w" for="g-w"></output></label><input type="range" id="g-w" min="0" max="100" value="8"></div><div><label for="g-m">Mondhoeken <output id="o-g-m" for="g-m"></output></label><input type="range" id="g-m" min="0" max="100" value="38"></div><div><label for="g-o">Ogen <output id="o-g-o" for="g-o"></output></label><input type="range" id="g-o" min="0" max="100" value="28"></div></div>
+    <p class="zeg" id="gezicht-tekst" aria-live="polite">Hoe voelt deze persoon zich? Bedenk een woord en kies dan een situatie.</p>
+    <div class="naast smal"><div><p>Vijf onderzoekers, die het onderling lang niet over alles eens waren, legden in 2019 samen het bewijs naast elkaar. Mensen fronsen wel vaker als ze boos zijn dan je op toeval zou verwachten. Maar ze doen het lang niet altijd, en ze fronsen ook om heel andere redenen. Een gezicht aflezen is dus gokken met hulp van de situatie. Software die zegt boosheid te herkennen, herkent hooguit een frons.</p></div><figure class="foto"><img src="foto/duchenne.jpg" width="640" height="811" loading="lazy" alt="Ovale zwart-witfoto van een oudere man die recht in de camera kijkt, met gefronst voorhoofd."><figcaption>De Franse arts Duchenne prikkelde rond 1860 gezichtsspieren met stroom. Hij noemde deze uitdrukking ‘nadenken’. Foto: <a href="https://commons.wikimedia.org/wiki/File:Experiments_in_physiology._Facial_expressions;_Reflexion_Wellcome_L0040052.jpg">Duchenne de Boulogne, Wellcome Collection</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, verkleind.</figcaption></figure></div>
+    <details class="diep"><summary>Word je vrolijk van een glimlach? De pen in de mond, opnieuw</summary><div class="diep-in">
+      <p>In 1988 hielden mensen een pen tussen hun tanden, waardoor de lachspieren aanspanden zonder dat ze aan lachen dachten. Ze vonden cartoons grappiger. In 2016 deden zeventien laboratoria dat na, en het verschil verdween.</p>
+      <p>Daarna gebeurde er iets zeldzaams. Voor- en tegenstanders ontwierpen samen een proef die beiden vooraf eerlijk vonden. Er deden 3.878 mensen in 19 landen mee. Op een schaal van 1 tot 7 was wie een lachend gezicht nadeed 0,49 punt vrolijker dan wie neutraal keek, met een betrouwbaarheidsinterval van 0,36 tot 0,61. Bij de pen was het 0,04, van −0,07 tot 0,15.</p>
+      <p>Het gezicht geeft dus waarschijnlijk iets terug aan het gevoel. Het is een klein effect, en juist de beroemdste proef liet het niet zien. Wie een lachend gezicht nadoet, kan bovendien vermoeden wat de bedoeling is. Dat bezwaar is niet helemaal weg.</p>
+    </div></details>
+  </article>
+
+  <article id="karakter">
+    <h2>Een test die klopt, en een test die goed voelt</h2>
+    <p>Mensen verschillen, en die verschillen zijn te meten. Vul tien uitspraken in. Daarna krijg je een kort verslag en geef je aan hoe goed het bij je past.</p>
+    <div class="vel">
+      <p class="uitleg-vijf"><span>1 is helemaal niet</span><span>5 is helemaal wel</span></p>
+      <div id="zinnen"></div>
+      <div class="kies"><button type="button" class="hoofd" id="verslag-knop" disabled>Toon mijn verslag</button><span class="bij" id="zinnen-tel" aria-live="polite">0 van de 10 ingevuld</span></div>
+      <div class="vel" id="mijn-verslag" hidden>
+        <h4 tabindex="-1">Jouw verslag</h4>
+        <p>Je hebt behoefte aan waardering van anderen, en je bent kritisch op jezelf. Je hebt mogelijkheden die je nog niet hebt benut. Je hebt wel zwakke kanten, maar die weet je meestal op te vangen. Van buiten kom je beheerst over; van binnen maak je je soms zorgen. Af en toe twijfel je of je het juiste hebt gedaan.</p>
+        <p>Je houdt van enige afwisseling en voelt je opgesloten als er te veel regels zijn. Je denkt zelfstandig na en neemt niet zomaar iets aan. Je hebt gemerkt dat het niet verstandig is om te veel van jezelf te laten zien. Soms ben je open en sociaal, op andere momenten terughoudend.</p>
+        <label for="forer">Past dit bij jou? <output id="o-forer" for="forer"></output></label><input type="range" id="forer" min="0" max="5" value="3">
+        <button type="button" class="hoofd" id="forer-knop">Dit is mijn cijfer</button>
+      </div>
+    </div>
+    <div class="na" id="karakter-na" hidden>
+      <p class="zeg" id="forer-tekst" tabindex="-1"></p>
+      <p>Excuses voor het bedrog. Bertram Forer deed dit in 1948 met zijn studenten. Van de 39 gaven er 34 een vier of een vijf. De zinnen kwamen deels uit een sterrenwichelboek. Ze passen op bijna iedereen, spreken zichzelf een beetje tegen en zijn vriendelijk van toon. Dat een testuitslag goed voelt, zegt dus niets over de test. Net als in een echt onderzoek hoor je achteraf wat er aan de hand was: dat heet debriefing, en het is verplicht als je mensen misleidt.</p>
+      <h3>Dit zijn je echte antwoorden</h3>
+      <p>De tien uitspraken komen uit een bestaande lijst voor de vijf grote karaktertrekken. Twee vragen per trek is te weinig voor een oordeel over jou, en de vertaling is van ons. Het gaat om de vorm. Bekijk je uitslag als schaal en als type.</p>
+      <div class="kies" role="group" aria-label="Weergave"><button type="button" data-schaal="schaal" aria-pressed="true">Als schaal</button><button type="button" data-schaal="twee" aria-pressed="false">Als type, in het midden geknipt</button></div>
+      <figure class="plaat"><svg id="vijfplaat" role="img" aria-label="Je score op vijf karaktertrekken, van 1 tot 5."></svg></figure>
+      <p class="zeg" id="vijf-tekst" aria-live="polite">Op een schaal blijft zichtbaar hoeveel je ergens van hebt.</p>
+    </div>
+    <p>Bekende kleuren- en lettertests, zoals de MBTI met zijn vier letters, delen mensen in types in. De meeste mensen zitten op zo’n schaal dicht bij het midden, dus een kleine verschuiving geeft een ander type. Na ongeveer vijf weken kreeg in verschillende onderzoeken 39 tot 76% een andere uitslag. Bij de vijf grote trekken blijf je op de schaal ongeveer waar je was. Die trekken hangen ook samen met hoe het later gaat, op het werk, in relaties en met gezondheid. Zulke verbanden zijn klein: ze zeggen iets over groepen en weinig over één sollicitant.</p>
+    <details class="diep"><summary>Waar de vijf vandaan komen, en wat knippen kapotmaakt</summary><div class="diep-in">
+      <p>Niemand heeft de vijf bedacht op grond van een theorie. Onderzoekers verzamelden woorden waarmee mensen elkaar beschrijven, lieten grote groepen zichzelf en anderen beoordelen, en keken welke antwoorden samen op en neer gaan. Factoranalyse vat zo’n tabel met samenhangen samen in zo min mogelijk assen. In veel talen kom je dan op ongeveer vijf uit. In sommige kleine samenlevingen niet, en een zesde as, eerlijkheid en bescheidenheid, heeft ook verdedigers. De vijf zijn dus een goede samenvatting van verschillen tussen mensen, geen vijf onderdelen in je hoofd.</p>
+      <p>Christopher Soto herhaalde in 2019 van 78 gepubliceerde verbanden tussen karakter en levensloop de metingen, meestal met ongeveer 1.500 mensen. Daarvan hield 87% stand, met een sterkte van rond 77% van het origineel. Vergeleken met de rest van het vak is dat hoog.</p>
+      <p>Knippen gooit informatie weg. Hieronder doen 400 mensen dezelfde schaal twee keer. Rood zijn mensen die de tweede keer aan de andere kant van het midden belanden.</p>
+      <figure class="plaat"><svg id="knipplaat" role="img" aria-labelledby="knip-tekst"></svg></figure>
+      <label for="trouw">Samenhang tussen de twee keren <output id="o-trouw" for="trouw"></output></label><input type="range" id="trouw" min="50" max="99" value="90">
+      <p class="zeg" id="knip-tekst" aria-live="polite"></p>
+      <p class="formule"><math display="block"><mi>P</mi><mo>(</mo><mtext>ander type</mtext><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>arccos</mi><mo>⁡</mo><mspace width=".15em"/><mi>r</mi></mrow><mi>π</mi></mfrac><mo>)</mo></mrow><mn>4</mn></msup></math></p>
+      <p>Een samenhang van <i>r</i> = 0,90 geldt als uitstekend, en toch krijgt bijna de helft een ander type. De formule neemt normaal verdeelde schalen aan die los van elkaar staan, met het knippunt precies in het midden. De test is dan niet onbetrouwbaar. De indeling in types is het probleem.</p>
+    </div></details>
+  </article>
+
+  <article id="bevel">
+    <h2>De situatie doet meer dan je denkt</h2>
+    <div class="naast smal"><div><p>Karakter verklaart een deel van wat mensen doen. Hoeveel de situatie kan doen, werd in 1961 pijnlijk duidelijk. Stanley Milgram zette een advertentie in de krant van New Haven voor een onderzoek naar het geheugen. Deelnemers moesten een man in de kamer ernaast bij elke fout een schok geven, en elke keer een zwaardere. De man was een acteur en de schokken waren nep. Dat wisten ze niet. Wie wilde stoppen, hoorde dat het experiment vereiste dat hij doorging.</p></div><figure class="foto"><img src="foto/advertentie.png" width="633" height="989" loading="lazy" alt="Engelstalige krantenadvertentie: wij betalen u 4 dollar voor een uur van uw tijd, deelnemers gezocht voor een onderzoek naar het geheugen."><figcaption>De advertentie uit de New Haven Register van 18 juni 1961: ‘Deelnemers gezocht voor een onderzoek naar het geheugen.’ Beeld: <a href="https://commons.wikimedia.org/wiki/File:Milgram_Experiment_advertising.png">Wikimedia Commons</a>, publiek domein.</figcaption></figure></div>
+    <div class="vel" id="m-in"><p class="vraag">Veertig gewone mannen deden mee. Hoeveel van hen gingen door tot de laatste schakelaar, 450 volt?</p>
+      <label for="m-gok">Jouw gok <output id="o-m-gok" for="m-gok"></output></label><input type="range" id="m-gok" min="0" max="40" value="8">
+      <div class="kies"><button type="button" class="hoofd" id="m-vast">Leg mijn gok vast</button><button type="button" class="stil" id="m-zonder">Toon het zonder te gokken</button></div></div>
+    <div class="na" id="m-na">
+      <p class="zeg" id="m-gokt" tabindex="-1"></p>
+      <h3>Draai de spanning op</h3>
+      <figure class="plaat"><svg id="veertig" role="img" aria-labelledby="volt-tekst"></svg><figcaption>Donker: geeft deze schok. Wit: eerder gestopt.</figcaption></figure>
+      <label for="volt">Schok <output id="o-volt" for="volt"></output></label><input type="range" id="volt" min="15" max="450" step="15" value="15">
+      <p class="zeg" id="volt-tekst" aria-live="polite"></p>
+      <h3>Verander één ding</h3>
+      <p>Interessanter dan die 26 is wat er daarna kwam. Milgram veranderde steeds één onderdeel van de situatie. De mensen kwamen steeds uit dezelfde streek, en de uitslag liep van bijna iedereen tot bijna niemand.</p>
+      <figure class="plaat"><svg id="varplaat" role="img" aria-label="Deel dat doorging tot 450 volt: een ander haalt de hendel over 92,5%, man onzichtbaar in een andere kamer 65%, vervallen kantoor 47,5%, hand op de plaat duwen 30%, onderzoeker belt 20,5%, gewone man geeft de opdracht 20%, twee anderen weigeren eerst 10%."></svg><figcaption>Deel dat doorging tot 450 volt. Donker is de proef hierboven.</figcaption></figure>
+      <p>Het sterkste middel tegen gehoorzaamheid was iemand anders die weigert. Over alle varianten samen ging nog geen helft door tot het eind.</p>
+    </div>
+    <div class="naast">
+      <div><h3>De groep als maatstaf</h3><p>Solomon Asch vroeg in de jaren vijftig welke van drie lijnen even lang was als een vierde. Alleen lukt dat vrijwel altijd. Zaten er acteurs bij die samen iets fouts zeiden, dan ging ruim een derde van de antwoorden mee. Ongeveer een kwart van de mensen gaf nooit toe. In Zwitserland kwam een herhaling in 2023 op 33% uit.</p></div>
+      <div><h3>De omstander die wél helpt</h3><p>Lang gold: hoe meer omstanders, hoe kleiner de kans dat er iemand helpt. Een internationaal team bekeek 219 echte ruzies op straatcamera’s in Amsterdam, Lancaster en Kaapstad. In negen van de tien greep minstens één omstander in. Met meer mensen erbij werd die kans groter.</p></div>
+    </div>
+    <h3>De gevangenis die geen experiment was</h3>
+    <p>In 1971 verdeelde Philip Zimbardo studenten in bewakers en gevangenen, in een kelder van Stanford. Na zes dagen brak hij de proef af. Zijn conclusie, dat gewone mensen vanzelf wreed worden als je ze een uniform geeft, staat in talloze boeken. In 2019 legde Thibault Le Texier het archief open. De bewakers hadden vooraf te horen gekregen dat ze angst en machteloosheid moesten oproepen, en met welke middelen. Ze dachten dat ze meehielpen als assistent. Twee derde van hen deed niets sadistisch. Als bewijs is het onbruikbaar. Als verhaal over een onderzoeker die de uitkomst al wist, is het leerzaam.</p>
+    <details class="diep"><summary>Geloofden Milgrams deelnemers het wel?</summary><div class="diep-in">
+      <p>Milgram vroeg het ze later per brief. In een nooit gepubliceerde analyse uit zijn eigen archief geloofde 56% van 656 deelnemers volledig dat de schokken echt waren. Gina Perry en collega’s rekenden die gegevens in 2020 na. Van wie het zeker geloofde ging 38% door tot het eind, van de kleine groep met de meeste twijfel 69%.</p>
+      <p>Dat kan betekenen dat veel gehoorzaamheid gespeeld was. Het kan ook dat mensen die doorgingen zich achteraf vrijpleitten met ‘ik geloofde het toch niet’. De vragen kwamen maanden later, dus uitsluiten kun je geen van beide. Ook in de groep die het zeker geloofde, ging ruim een op de drie tot het eind.</p>
+      <p>Over de verklaring bestaat evenmin overeenstemming. Milgram dacht aan een toestand waarin mensen zich een werktuig van een ander voelen. Alexander Haslam en Stephen Reicher wijzen op iets anders: deelnemers deden mee aan wat ze als goede wetenschap zagen, en het bevel ‘u hebt geen keus’ werkte juist het slechtst. In hun lezing volgen mensen geen orders maar een doel waarin ze geloven.</p>
+      <p>De volledige proef mag niet meer. In Polen stopten onderzoekers bij de tiende schakelaar; 90% van 80 deelnemers kwam zover. In Milgrams vergelijkbare versie lag dat ongeveer even hoog, dus veel verandering in vijftig jaar laat dit niet zien.</p>
+    </div></details>
+  </article>
+
+  <article id="herhalen">
+    <h2>Doe het nog eens</h2>
+    <p>Een vondst telt pas als iemand anders haar ook vindt. Dat klinkt vanzelfsprekend, maar tot ongeveer 2011 gebeurde het zelden. Toen het wel gebeurde, vielen er beroemde namen om. Zeg bij elk van deze tien of ze overeind bleven.</p>
+    <ol class="vondsten" id="vondsten"></ol>
+    <p class="zeg" id="vondst-tekst" aria-live="polite">Kies op gevoel.</p>
+    <div class="kies"><button type="button" class="stil" id="vondst-open">Toon alle uitslagen</button></div>
+    <p>Je gevoel is hier trouwens iets waard. Toen 233 mensen zonder opleiding in de psychologie korte beschrijvingen van 27 onderzoeken lazen, voorspelden ze in 59% van de gevallen goed wat er bij herhaling uitkwam.</p>
+
+    <h3>Hoe kon dit zo lang goed gaan?</h3>
+    <p>Meestal zonder bedrog. Tijdschriften plaatsten liever een vondst dan ‘we vonden niets’. Stel dat zestig groepen hetzelfde effect onderzoeken. Wie iets duidelijks vindt, publiceert. De rest belandt in een la.</p>
+    <figure class="plaat"><svg id="laplaat" role="img" aria-labelledby="la-tekst"></svg><figcaption>Elke stip is een onderzoek. Groen haalt het tijdschrift, wit gaat in de la.</figcaption></figure>
+    <div class="knoppen"><div><label for="la-d">Echt effect <output id="o-la-d" for="la-d"></output></label><input type="range" id="la-d" min="0" max="80" step="5" value="20"></div><div><label for="la-n">Deelnemers <output id="o-la-n" for="la-n"></output></label><input type="range" id="la-n" min="10" max="300" step="10" value="30"></div></div>
+    <div class="kies"><button type="button" class="hoofd" id="la-alleen" aria-pressed="false">Toon alleen wat je leest</button><button type="button" id="la-weer">Zestig nieuwe onderzoeken</button></div>
+    <p class="zeg" id="la-tekst" aria-live="polite"></p>
+    <p>Met kleine groepen haalt alleen een toevallig grote uitslag de grens. De eerste publicatie overschat het effect dus bijna altijd. Dat past bij wat herhalingen laten zien: vaak is er wel iets, maar veel minder. Hoe onderzoekers zonder het te merken naar een vondst toe kunnen rekenen, staat bij <a href="../kansen/#zoeken">kansen en statistiek</a>.</p>
+    <p>Soms was het wel bedrog. De Tilburgse hoogleraar Diederik Stapel verzon jarenlang zijn gegevens. Commissies stelden in 2012 fraude vast in 55 publicaties. Tien promovendi hadden hun proefschrift gebouwd op cijfers die nooit waren gemeten. De commissies verweten ook het vak iets: niemand had doorgevraagd bij uitkomsten die te mooi waren.</p>
+    <h3>Wat er sindsdien veranderde</h3>
+    <p>Steeds meer onderzoekers leggen vooraf vast wat ze gaan doen, en sommige tijdschriften beloven publicatie voordat de uitslag bekend is. Het verschil is groot. In gewone psychologie-artikelen kwam in 96% de verwachting uit, bij die vooraf beoordeelde onderzoeken in 44%. Blijkbaar hebben psychologen minder vaak gelijk dan hun tijdschriften jarenlang lieten zien.</p>
+    <p>In 2026 verscheen in <i>Nature</i> een grote nieuwe steekproef, uit alle sociale wetenschappen. Van de herhaalde psychologie-artikelen hield 49% stand. Andere vakken deden het niet duidelijk beter. De psychologie was vooral vroeg met controleren.</p>
+    <details class="diep"><summary>Drie grote herhaalprojecten naast elkaar, en waarom ‘mislukt’ niet ‘onwaar’ is</summary><div class="diep-in">
+      <div class="schuif-x"><table class="tabel breed-tabel"><thead><tr><th>Project</th><th>Herhaald</th><th>Overeind</th><th>Sterkte, eerst en daarna</th></tr></thead><tbody>
+        <tr><th scope="row">Open Science Collaboration, 2015</th><td>100 psychologische studies</td><td>36%</td><td><i>r</i> 0,40 en 0,20</td></tr>
+        <tr><th scope="row">Many Labs 2, 2018</th><td>28 vondsten, 15.305 mensen</td><td>54%</td><td><i>d</i> 0,60 en 0,15</td></tr>
+        <tr><th scope="row">Tyner e.a., 2026</th><td>164 artikelen, zes vakgebieden</td><td>49%</td><td><i>r</i> 0,25 en 0,10</td></tr>
+      </tbody></table></div>
+      <p>In 2015 hield de cognitieve psychologie (aandacht, geheugen, waarneming) in 50% van de gevallen stand en de sociale psychologie in 25%. Binnen Many Labs 2 maakte het weinig uit in welk land of laboratorium een proef werd gedaan. Een effect was er bijna overal, of bijna nergens. ‘Bij ons werkt het wel’ is dus zelden een goede verklaring.</p>
+      <p>‘Overeind’ hangt af van je maatstaf. Het project uit 2026 vergeleek er dertien, en het deel dat standhield liep van 29 tot 75%. Een herhaling kan ook zelf mislukken: door toeval, een slechte vertaling of een proef die in een andere tijd iets anders betekent.</p>
+      <p>De la hierboven volgt een eenvoudige som. De uitkomst van een onderzoek met <i>n</i> mensen per groep schommelt rond het echte effect <i>d</i> met een standaardfout van:</p>
+      <p class="formule"><math display="block"><mi>SE</mi><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>n</mi></mfrac></msqrt></math></p>
+      <p>Zichtbaar is alleen wat boven 1,96 keer die fout uitkomt.</p>
+      <p class="zeg" id="kracht-tekst" aria-live="polite"></p>
+      <p>Zet het effect op 0,20 en zoek hoeveel mensen er nodig zijn om de overschatting te laten verdwijnen. Bij driehonderd per groep is er nog steeds een vijfde te veel. Veel klassieke proeven hadden er enkele tientallen.</p>
+    </div></details>
+    <details class="diep"><summary>Over wie gaat het eigenlijk?</summary><div class="diep-in">
+      <p>Een overzicht van toptijdschriften uit 2008 vond dat 96% van de proefpersonen uit westerse, geïndustrialiseerde landen kwam. Daar woont 12% van de wereldbevolking. Vaak waren het ook nog studenten die voor studiepunten meededen. Joseph Henrich, Steven Heine en Ara Norenzayan noemden die groep in 2010 WEIRD: western, educated, industrialized, rich, democratic. Op allerlei metingen, van eerlijk delen tot het waarnemen van lijnen, zijn dit juist de mensen die het verst van de rest afliggen.</p>
+      <p>Er zit een nuance aan. In Many Labs 2 waren de verschillen tussen WEIRD-landen en andere landen klein. Dat kan komen doordat ook daar vooral studenten en internetgebruikers meededen. Een effect dat standhoudt in 36 laboratoria is nog niet getest bij wie nooit in een laboratorium komt.</p>
+    </div></details>
+  </article>
+
+  <article id="praten">
+    <h2>En heeft iemand er iets aan?</h2>
+    <p>Alles van hierboven komt samen in één vraag die er echt toe doet: helpt praten? Ongeveer een op de tien volwassenen in Nederland had in een jaar tijd een stemmingsstoornis, meestal een depressie. Veel mensen kennen iemand die in therapie is. Losse verhalen zeggen weinig, want een depressie gaat ook vaak vanzelf over, en wie zich na therapie beter voelt weet niet hoe het zonder was gegaan.</p>
+    <p>Dus is er geloot. Een groep rond de Amsterdamse hoogleraar Pim Cuijpers legde 228 van zulke onderzoeken bij elkaar.</p>
+    <div class="kies" role="group" aria-label="Kies een groep"><button type="button" data-zorg="therapie" aria-pressed="true">Gesprekstherapie</button><button type="button" data-zorg="zorg" aria-pressed="false">Gebruikelijke zorg</button><button type="button" data-zorg="lijst" aria-pressed="false">Wachtlijst</button></div>
+    <figure class="plaat"><svg id="honderd" role="img" aria-labelledby="zorg-tekst"></svg><figcaption>Honderd mensen met een depressie. Groen knapt duidelijk op; lichtgroen was dat op de wachtlijst waarschijnlijk ook gedaan.</figcaption></figure>
+    <p class="zeg" id="zorg-tekst" aria-live="polite">Met gesprekstherapie knappen er 41 van de 100 duidelijk op.</p>
+    <p>Therapie helpt dus, maar niet iedereen. Meer dan de helft knapt van een eerste behandeling niet duidelijk op. Dan is het zinvol om iets anders te proberen of te combineren, bijvoorbeeld met medicijnen.</p>
+    <p class="hulp">Gaat het om jezelf of iemand die je kent? Begin bij de huisarts. Denk je aan zelfdoding, dan kun je dag en nacht gratis en anoniem bellen met 113 of 0800-0113, of chatten op <a href="https://www.113.nl">113.nl</a>.</p>
+    <details class="diep"><summary>Wat telt als opknappen, en waarmee vergelijk je?</summary><div class="diep-in">
+      <p>‘Duidelijk opgeknapt’ betekent hier dat de score op een vragenlijst voor depressie minstens halveerde. Geheel klachtenvrij was ongeveer een derde na therapie, tegen 7 tot 13% in de controlegroepen. Uit het verschil in opknappen volgt hoeveel mensen je moet behandelen om er één extra te helpen:</p>
+      <p class="formule"><math display="block"><mfrac><mn>1</mn><mrow><mn>0,41</mn><mo>−</mo><mn>0,17</mn></mrow></mfrac><mo>≈</mo><mn>4</mn></math></p>
+      <p>De keuze van de controlegroep doet veel. Mensen op een wachtlijst wachten soms ook met opknappen, omdat de behandeling nog komt. Dat maakt therapie op papier mooier. Blind onderzoek, waarbij niemand weet wat hij krijgt, kan hier niet: je merkt of je met een therapeut praat. Vaak zijn de onderzoekers ook nog aanhanger van de methode die ze testen.</p>
+      <p>Verschillende serieuze vormen van therapie lijken bij depressie ongeveer even goed te werken. Of dat komt door wat ze delen, zoals een goede band en een geloofwaardig plan, of doordat onderzoeken te klein zijn om verschil te zien, is een open vraag.</p>
+    </div></details>
+  </article>
+
+  <article id="dossier-deel">
+    <h2>Jouw dossier</h2>
+    <p>Dit heb je op deze pagina over jezelf verzameld. Rechts staat wat je er wel en niet uit mag halen.</p>
+    <p class="zeg" id="dossier-tekst" aria-live="polite"></p>
+    <table class="tabel"><thead><tr><th>Proef</th><th>Jouw uitslag</th><th>Wat het zegt</th></tr></thead><tbody id="dossier"></tbody></table>
+    <p>Psychologie is een vak vol omwegen, want haar onderwerp praat terug, verzint redenen, wil aardig gevonden worden en verandert als je kijkt. Lees je morgen dat onderzoek heeft aangetoond hoe mensen in elkaar zitten, stel dan drie vragen. Is er geloot? Hoeveel mensen deden er mee? En heeft iemand het nog eens gedaan?</p>
+    <p>Verder op deze site: <a href="../geheugen/">het geheugen</a>, <a href="../slaap/">slaap</a>, <a href="../muziek-in-je-brein/">muziek in je brein</a>, <a href="../kleur/">kleur en licht</a>, <a href="../kansen/">kansen en statistiek</a>.</p>
+  </article>
+
+  <article id="lezen">
+    <h2>Verder lezen</h2>
+    <p>Begin met Le Texier over de gevangenis van Stanford. Het leest als een detective.</p>
+    <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in">
+      <ol class="literatuur">
+        <li>F.C. Donders, <a href="https://vlp.mpiwg-berlin.mpg.de/references?id=exp42">Die Schnelligkeit psychischer Processe</a>, 1868. De eerste stopwatch op een gedachte.</li>
+        <li>C. Hedge, G. Powell en P. Sumner, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5990556">The reliability paradox</a>, 2018. Waarom sterke effecten slechte tests zijn.</li>
+        <li>R. Nisbett en T. Wilson, <a href="https://deepblue.lib.umich.edu/handle/2027.42/92167?show=full">Telling more than we can know</a>, <i>Psychological Review</i>, 1977. Met de kousen.</li>
+        <li>R. Rensink, J.K. O’Regan en J. Clark, <a href="https://philarchive.org/archive/RENTSO">To See or Not to See</a>, <i>Psychological Science</i>, 1997. De wisselende beelden.</li>
+        <li>P. Johansson e.a., <a href="https://philarchive.org/archive/JOHFTD">Failure to Detect Mismatches Between Intention and Outcome</a>, <i>Science</i>, 2005. Drie bladzijden goochelwerk.</li>
+        <li>B. Harris, <a href="https://www.appstate.edu/~steelekm/classes/psy5150/Documents/Harris2011.pdf">Letting go of Little Albert</a>, 2011. Hoe een leerboekverhaal groeit.</li>
+        <li>E. Maes e.a., <a href="https://dare.uva.nl/id/f31aa343-aad8-4b28-816f-89c66656fdcf">The Elusive Nature of the Blocking Effect</a>, 2016. Vijftien keer niets, netjes opgeschreven.</li>
+        <li>L. Feldman Barrett e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6640856">Emotional Expressions Reconsidered</a>, 2019. Vijf onderzoekers die het moesten eens worden.</li>
+        <li>N. Coles e.a., <a href="https://munin.uit.no/handle/10037/28709">A multi-lab test of the facial feedback hypothesis</a>, <i>Nature Human Behaviour</i>, 2022. Tegenstanders die samen een proef ontwerpen.</li>
+        <li>B. Forer, <a href="https://raggeduniversity.co.uk/wp-content/uploads/2025/01/10.1037_h0059240.pdf">The fallacy of personal validation</a>, 1949. Zes bladzijden, met alle zinnen.</li>
+        <li>C. Soto, <a href="https://www.psychologicalscience.org/journals/psychological-science/0956797619831612/">How Replicable Are Links Between Personality Traits and Consequential Life Outcomes?</a>, 2019. Ook goed nieuws hoort erbij.</li>
+        <li>S. Milgram, <a href="https://www.psy.miami.edu/_assets/pdf/rpo-articles/milgram-1963.pdf">Behavioral Study of Obedience</a>, 1963. Lees de beschrijving van de deelnemers.</li>
+        <li>G. Perry e.a., <a href="https://journals.sagepub.com/doi/10.1177/0190272519861952">Credibility and Incredulity in Milgram’s Obedience Experiments</a>, 2020. De vraag die Milgram zelf in de la legde.</li>
+        <li>S.A. Haslam, S. Loughnan en G. Perry, <a href="https://doi.org/10.1371/journal.pone.0093927">Meta-Milgram</a>, 2014. Alle varianten samen.</li>
+        <li>T. Le Texier, <a href="https://www.gwern.net/doc/psychology/2019-letexier.pdf">Debunking the Stanford Prison Experiment</a>, <i>American Psychologist</i>, 2019.</li>
+        <li>A. Franzen en S. Mader, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10686423/">The power of social influence</a>, 2023. Asch, zeventig jaar later.</li>
+        <li>R. Philpot e.a., <a href="https://ore.exeter.ac.uk/repository/handle/10871/37604">Would I be helped?</a>, <i>American Psychologist</i>, 2020. Straatcamera’s tegen een leerboekregel.</li>
+        <li>Open Science Collaboration, <a href="https://discovery.dundee.ac.uk/ws/files/7385883/RPP_SCIENCE_2015.pdf">Estimating the reproducibility of psychological science</a>, <i>Science</i>, 2015.</li>
+        <li>R. Klein e.a., <a href="https://research.unipd.it/bitstream/11577/2688304/1/ManyLabs.2014.SP.fulltext.pdf">Investigating Variation in Replicability</a>, 2014, en <a href="https://journals.sagepub.com/doi/10.1177/2515245918810225">Many Labs 2</a>, 2018.</li>
+        <li>A. Tyner e.a., <a href="https://doi.org/10.1038/s41586-025-10078-y">Investigating the replicability of the social and behavioural sciences</a>, <i>Nature</i>, 2026.</li>
+        <li>A. Scheel, M. Schijen en D. Lakens, <a href="https://www.psychologicalscience.org/journals/ampps/25152459211007467/">An Excess of Positive Results</a>, 2021. Uit Eindhoven, over die 96%.</li>
+        <li>J. Henrich, S. Heine en A. Norenzayan, <a href="https://pubmed.ncbi.nlm.nih.gov/20550733/">The weirdest people in the world?</a>, 2010.</li>
+        <li>P. Cuijpers e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/34107050/">The effects of psychotherapies for depression on response, remission, reliable change, and deterioration</a>, 2021. Voor wie wil weten wat therapie doet.</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <footer>
+    <p>Geschreven op 30 december 2026. Alle nagebootste onderzoeken worden in je browser uitgerekend. Je antwoorden en reactietijden worden niet bewaard of verstuurd.</p>
+    <p>Overige cijfers: <a href="https://www.cbs.nl/nl-nl/cijfers/detail/37201">166.588 geboorten in 2025 (CBS)</a>, <a href="https://www.rivm.nl/mentale-gezondheid/monitor/algemene-bevolking/enige-stemmingsstoornis">stemmingsstoornissen in 2019/2022 (RIVM, Trimbos-instituut)</a>, <a href="https://www.rug.nl/news/2012/11/171-stapel?lang=nl">onderzoek naar Stapel (Rijksuniversiteit Groningen)</a>, <a href="https://courses.lumenlearning.com/suny-esc-introtocollegereadingandwriting/chapter/the-milgram-shock-experiment/">varianten van Milgram (McLeod)</a>, <a href="https://www.bps.org.uk/research-digest/new-milgram-replication-poland-finds-90-cent-participants-willing-deliver-highest">herhaling in Polen (BPS)</a>, <a href="https://en.wikipedia.org/wiki/Myers%E2%80%93Briggs_Type_Indicator">hertest van de MBTI</a>, <a href="https://en.wikipedia.org/wiki/Stroop_effect">Stroop</a> en <a href="https://en.wikipedia.org/wiki/Asch_conformity_experiments">Asch (Wikipedia)</a>, <a href="https://www.ru.nl/en/donders-institute/about-us/about-fc-donders">Donders (Donders Instituut)</a>.</p>
+    <p>Bij de tien vondsten: <a href="https://research-portal.uu.nl/en/publications/a-multilab-preregistered-replication-of-the-ego-depletion-effect/">wilskracht, 2016</a> en <a href="https://pubmed.ncbi.nlm.nih.gov/34520296/">2021</a>, <a href="https://www.zne.uzh.ch/dam/jcr:e5fc4c3c-d50e-4aa9-96ab-4389e426d20d/Psychological%20Science-2015-Ranehill-0956797614553946.pdf">machtshouding</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6050075">het snoepje</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3261136">langzaam lopen</a>, <a href="https://repository.upenn.edu/oid_papers/232">voorgevoel</a>, <a href="https://dare.uva.nl/id/8f065863-0d6e-45ca-8329-846058325ccc">leken die voorspellen</a>. De uitspraken over karakter zijn vrij vertaald uit de <a href="https://pubmed.ncbi.nlm.nih.gov/16768595/">Mini-IPIP</a> (publiek domein).</p>
+    <p>Uit algemene vakkennis, niet per stuk opgezocht: Sternberg 1969, de ondergrens van reactietijden, de geschiedenis van Wundt en het behaviorisme, de penproef van 1988, de herkomst van de vijf trekken en de gelijke werking van therapievormen. Deze pagina is niet door een psycholoog nagekeken.</p>
+  </footer>
+</main>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="stroop.js?v=1"></script>
+<script src="reactie.js?v=1"></script>
+<script src="verslag.js?v=1"></script>
+<script src="loten.js?v=1"></script>
+<script src="gedrag.js?v=1"></script>
+<script src="gezicht.js?v=1"></script>
+<script src="karakter.js?v=1"></script>
+<script src="bevel.js?v=1"></script>
+<script src="herhaal.js?v=1"></script>
+<script src="praten.js?v=1"></script>
+<script src="slot.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="humor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waarom is dat grappig? De theorie van humor vanaf de basis</title>
+<meta name="description" content="Zet woorden in een grap om en zie waar hij stukgaat. Over verwachting, onschuldige fouten, uitlachen en opluchting, en waarom we meestal lachen zonder dat er een grap is.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Inter:opsz,wght@14..32,400;14..32,600&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=12">
+<link rel="stylesheet" href="humor.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <div class="opening">
+      <h1>Waarom is dat grappig?</h1>
+      <p class="lede">Een grap uitleggen maakt hem stuk. Dat komt goed uit, want aan een kapotte grap kun je zien hoe hij werkt. Deze gaan we samen slopen.</p>
+    </div>
+    <div class="vertel"><p id="tank-a">Twee vissen zitten in een tank.</p><p id="tank-b">Zegt de een tegen de ander: ‘Weet jij hoe je dit ding bestuurt?’</p></div>
+    <div class="kies"><button type="button" class="hoofd" id="tank-verder" hidden>En toen?</button></div>
+    <figure class="plaat"><svg id="tankplaat" role="img" aria-label="Links wat je eerst voor je ziet, rechts wat je na het laatste woord ziet."></svg></figure>
+    <p class="zeg" id="tank-tekst" aria-live="polite"></p>
+    <div class="draai" id="tank-draai">
+      <div><p>Wie zitten erin?</p><div class="kies"><button type="button" data-wie="vissen" aria-pressed="true">vissen</button><button type="button" data-wie="soldaten" aria-pressed="false">soldaten</button></div></div>
+      <div><p>Waarin?</p><div class="kies"><button type="button" data-waar="tank" aria-pressed="true">tank</button><button type="button" data-waar="aquarium" aria-pressed="false">aquarium</button><button type="button" data-waar="legertank" aria-pressed="false">legertank</button></div></div>
+      <div><p>Laatste woord?</p><div class="kies"><button type="button" data-doet="bestuurt" aria-pressed="true">bestuurt</button><button type="button" data-doet="schoonmaakt" aria-pressed="false">schoonmaakt</button></div></div>
+    </div>
+    <div class="leeswijzer"><p>In de tekeningen is blauw wat je verwacht of wat in orde is, rood is de draai of wat er mis is, en geel is waar gelachen wordt. De hoofdlijn leest zonder voorkennis. De uitklapblokken gaan tot universitair niveau.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
+  </div>
+</header>
+
+<main class="kolom">
+  <article id="verwachting">
+    <h2>Je hoofd loopt vooruit, en stapt mis</h2>
+    <p>Van de twaalf versies die je hierboven kunt maken, is er één de grap. De andere elf hebben bijna dezelfde woorden. Wat die ene heeft, is een zin waar <b>twee verhalen</b> op passen. Je kiest zonder het te merken het eerste verhaal, en het laatste woord gooit je in het tweede.</p>
+    <p>Dat is de kern van de bekendste humortheorie. Je hoofd voorspelt steeds wat er komt. Humor ontstaat als die voorspelling botst met wat er gebeurt. Vakmensen noemen dat <b>incongruentie</b>: twee dingen die niet bij elkaar passen. Immanuel Kant schreef in 1790 al dat lachen ontstaat als een gespannen verwachting plotseling in niets verandert.</p>
+    <p>Een verwachting moet je wel eerst opbouwen. Kijk hoeveel gewone boodschappen je daarvoor nodig hebt.</p>
+    <figure class="plaat"><svg id="lijstplaat" role="img" aria-labelledby="lijst-tekst"></svg></figure>
+    <label for="aantal">Gewone boodschappen vooraf <output id="o-aantal" for="aantal"></output></label><input type="range" id="aantal" min="0" max="6" value="2">
+    <div class="kies"><button type="button" data-laatste="kaas" aria-pressed="false">kaas</button><button type="button" data-laatste="grit" aria-pressed="false">kattengrit</button><button type="button" data-laatste="alibi" aria-pressed="true">een alibi</button><button type="button" data-laatste="hoek" aria-pressed="false">tangens</button></div>
+    <p class="zeg" id="lijst-tekst" aria-live="polite"></p>
+    <p>Komieken kennen dit als de regel van drie: twee om het patroon te maken, één om het te breken. Het is een vuistregel uit de praktijk, geen natuurwet.</p>
+    <p>Let ook op het verschil tussen het alibi en de tangens. Allebei horen ze niet op het lijstje, maar bij het alibi zie je opeens een heel leven voor je. Veel onderzoekers zeggen daarom dat er twee stappen zijn: eerst botst het, dan <b>valt het op een andere manier weer op zijn plek</b>.</p>
+
+    <h3>Een grappig woord dat niets betekent</h3>
+    <p>Zelfs zonder verhaal kan iets grappig klinken. De Canadese psycholoog Chris Westbury liet mensen kiezen tussen verzonnen woorden. Het woord met de ongewoonste letters won meestal: <i>finglam</i> versloeg <i>clester</i>. Bij de proefpersoon die het best te voorspellen was, klopte dat in 92% van de gevallen. Verzin er zelf twee.</p>
+    <div class="velden"><label>Eerste woord<input type="text" id="woord-a" maxlength="16" value="kwibbelpuf" autocomplete="off" spellcheck="false"></label><label>Tweede woord<input type="text" id="woord-b" maxlength="16" value="rentade" autocomplete="off" spellcheck="false"></label></div>
+    <figure class="plaat"><svg id="woordplaat" role="img" aria-labelledby="woord-tekst"></svg></figure>
+    <p class="zeg" id="woord-tekst" aria-live="polite"></p>
+
+    <details class="diep"><summary>Een woordspeling uitgerekend: dubbelzinnig én verdeeld</summary><div class="diep-in">
+      <p>Justine Kao, Roger Levy en Noah Goodman maakten in 2016 een rekenmodel voor woordspelingen. Een lezer krijgt woorden <i>w</i> en schat welke betekenis <i>m</i> erbij hoort. De eerste maat is <b>dubbelzinnigheid</b>, de onzekerheid die dan overblijft:</p>
+      <p class="formule"><math display="block"><mi>D</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>m</mi></munder><mi>P</mi><mo>(</mo><mi>m</mi><mo>|</mo><mi>w</mi><mo>)</mo><msub><mi>log</mi><mn>2</mn></msub><mi>P</mi><mo>(</mo><mi>m</mi><mo>|</mo><mi>w</mi><mo>)</mo></math></p>
+      <p>Bij twee betekenissen is dat hooguit 1 bit, als ze even waarschijnlijk zijn. De tweede maat is de <b>afstand</b>: worden de betekenissen door verschillende woorden gesteund? Zet woorden aan en uit.</p>
+      <div class="kies"><button type="button" data-woord="vissen" aria-pressed="true">vissen</button><button type="button" data-woord="zwemmen" aria-pressed="false">zwemmen</button><button type="button" data-woord="besturen" aria-pressed="true">besturen</button><button type="button" data-woord="schieten" aria-pressed="false">schieten</button></div>
+      <figure class="plaat"><svg id="kaoplaat" role="img" aria-labelledby="kao-tekst"></svg></figure>
+      <p class="zeg" id="kao-tekst" aria-live="polite"></p>
+      <p>De gewichten per woord hebben wij gekozen. In het onderzoek kwamen ze uit oordelen van mensen, voor 435 zinnen. Beide maten waren hoger bij woordspelingen dan bij gewone zinnen. Maar hóe grappig een woordspeling was, hing alleen samen met de afstand, en dat verband was bescheiden (r = 0,28). Dubbelzinnigheid maakt iets tot een woordspeling. Grappig is een andere vraag.</p>
+    </div></details>
+    <details class="diep"><summary>Moet het wel kloppen? Oplossing tegenover nonsens</summary><div class="diep-in">
+      <p>Dat botsen alleen soms genoeg is, bleek in de jaren zeventig met gewichtjes. Lambert Deckers liet mensen voorwerpen optillen die veel zwaarder of lichter waren dan ze leken. Mensen glimlachten en lachten, en meer naarmate het verschil groter was. Er viel niets op te lossen en niemand om uit te lachen.</p>
+      <p>Willibald Ruch onderscheidt daarom twee smaken: grappen waarin alles op zijn plek valt, en <b>nonsens</b>, waarin dat maar half of helemaal niet gebeurt. In een onderzoek onder 509 volwassenen in Tsjechië hielden mensen met een open, nieuwsgierige persoonlijkheid wat meer van nonsens, en ordelijke mensen wat meer van grappen die kloppen. De verbanden waren zwak. Aan iemands lievelingsgrap lees je dus geen karakter af.</p>
+      <p>De zwakke plek van de theorie is dat ze te ruim is. Een gestolen fiets, een raadsel en een goocheltruc breken ook een verwachting. Dat wist James Beattie al in 1779, en hij zocht naar wat er nog bij moest komen.</p>
+      <p>Bij het verzonnen woord rekent deze pagina met het gemiddelde van −<i>p</i> log₂ <i>p</i> per letter, met <i>p</i> de letterfrequentie in het Nederlands. Westbury werkte met Engels en liet woorden die op iets schunnigs leken weg, want die wonnen altijd.</p>
+    </div></details>
+  </article>
+
+  <article id="volgorde">
+    <h2>Het goede woord achteraan</h2>
+    <p>Als humor een omslag is, maakt het uit wáár die valt. Hieronder staat drie keer dezelfde grap over dezelfde opa.</p>
+    <div class="kies"><button type="button" data-zin="a" aria-pressed="false">Versie 1</button><button type="button" data-zin="b" aria-pressed="false">Versie 2</button><button type="button" data-zin="c" aria-pressed="true">Versie 3</button></div>
+    <figure class="plaat"><svg id="zinplaat" role="img" aria-labelledby="zin-tekst"></svg></figure>
+    <p class="zeg" id="zin-tekst" aria-live="polite"></p>
+    <p>Dat het woord dat alles omgooit het liefst helemaal aan het eind staat, is het enige aan timing waar de meesten het over eens zijn. Een beroemde andere wijsheid sneuvelde toen taalkundigen gingen meten. Salvatore Attardo en Lucy Pickering namen twintig vertelde grappen op en zochten de veelbesproken stilte vlak vóór de clou. Ze vonden er geen bewijs voor. Ook gingen de vertellers daar niet duidelijk sneller of langzamer praten.</p>
+    <p>Muziek speelt een vergelijkbaar spel met wat je verwacht. Dat staat in <a href="../muziek-in-je-brein/">Muziek in je brein</a>.</p>
+  </article>
+
+  <article id="onschuldig">
+    <h2>Mis, maar niet erg</h2>
+    <p>Een botsing met wat je verwacht kan ook een ongeluk zijn. Wat maakt het verschil tussen een lach en een schrik? De Amerikanen Peter McGraw en Caleb Warren geven een kort antwoord. Er moet <b>iets mis</b> zijn, het moet <b>onschuldig</b> zijn, en je moet dat <b>tegelijk</b> zien. Laat iemand van de trap vallen.</p>
+    <figure class="plaat"><svg id="valplaat" role="img" aria-labelledby="val-tekst"></svg></figure>
+    <p class="zeg" id="val-tekst" aria-live="polite"></p>
+    <p class="groep">Wie valt er?</p><div class="kies"><button type="button" data-val="jij" aria-pressed="false">Jij</button><button type="button" data-val="vreemde" aria-pressed="true">Een vreemde</button><button type="button" data-val="baas" aria-pressed="false">Je baas</button><button type="button" data-val="oma" aria-pressed="false">Je oma</button></div>
+    <p class="groep">Hoe loopt het af?</p><div class="kies"><button type="button" data-afloop="heel" aria-pressed="false">Staat zo weer op</button><button type="button" data-afloop="plek" aria-pressed="true">Blauwe plek</button><button type="button" data-afloop="heup" aria-pressed="false">Gebroken heup</button></div>
+    <p class="groep">Wanneer was het?</p><div class="kies"><button type="button" data-toen="nu" aria-pressed="true">Net</button><button type="button" data-toen="week" aria-pressed="false">Vorige week</button><button type="button" data-toen="jaren" aria-pressed="false">Twintig jaar geleden</button></div>
+    <p>Waar de stip terechtkomt, volgt uit een vuistregel die wij hebben gemaakt. Dat afstand telt, is wel gemeten. ‘Mis’ hoeft trouwens geen pijn te zijn. Een taalregel, een beleefdheidsregel of iemands waardigheid kan ook sneuvelen.</p>
+
+    <h3>Te vroeg, te laat</h3>
+    <p>In 2012 trof orkaan Sandy de oostkust van Amerika. Iemand twitterde namens de orkaan grappen, zoals dat ze zojuist het dak van een restaurant had geblazen en dat er nu gratis broodstengels waren voor iedereen. Onderzoekers lieten die berichten op tien momenten beoordelen, telkens door zo’n honderd andere mensen. <b>Wanneer waren ze het grappigst?</b></p>
+    <div class="kies"><button type="button" data-sandy="0" aria-pressed="false">Vlak vóór de orkaan</button><button type="button" data-sandy="1" aria-pressed="false">8 dagen erna</button><button type="button" data-sandy="2" aria-pressed="false">15 dagen erna</button><button type="button" data-sandy="3" aria-pressed="false">36 dagen erna</button><button type="button" data-sandy="4" aria-pressed="false">99 dagen erna</button></div>
+    <figure class="plaat"><svg id="sandyplaat" role="img" aria-label="Grafiek van hoe grappig de berichten werden gevonden, van vlak voor tot 99 dagen na de orkaan."></svg></figure>
+    <p class="zeg" id="sandy-tekst" aria-live="polite">Kies een moment.</p>
+    <p>Vlak na de ramp is er te veel mis. Na een maand is er genoeg afstand. Na drie maanden kan het niemand meer schelen, en dan is er ook niets meer mis om over te lachen. ‘Tragedie plus tijd is komedie’ klopt dus half: er is ook een <b>te laat</b>. De verschillen zijn klein, minder dan één punt op een schaal van zeven.</p>
+
+    <details class="diep"><summary>De experimenten achter deze theorie, en de kritiek</summary><div class="diep-in">
+      <p>In 2010 legden McGraw en Warren mensen verhaaltjes voor waarin iets niet door de beugel kon. Bijvoorbeeld een kerk die een terreinwagen verloot om leden te werven. Van de mensen die weinig met de kerk hadden, vond 92% dat vermakelijk. Van de kerkgangers 62%. Bijna iedereen vond het even ongepast; wie er minder bij betrokken was, kon er makkelijker om lachen. Het ging om kleine groepen, hier 39 mensen.</p>
+      <p>In een ander proefje zei 44% van de mensen die iets tegelijk ‘fout’ en ‘niet fout’ vonden, dat het grappig was, tegen 13% van de mensen die maar één van beide vonden. Dat ‘tegelijk’ is het hart van de theorie.</p>
+      <p>De tweets zijn beoordeeld door 1.064 mensen. In de grafiek staan de vijf van de tien metingen die het artikel met een getal noemt; de stippellijn is alleen om het verloop te zien. De daling, de opleving en de laatste daling waren elk statistisch aantoonbaar.</p>
+      <p>De kritiek: ‘mis’ en ‘onschuldig’ zijn zo rekbaar dat je ze achteraf bijna altijd kunt aanwijzen. Een theorie die alles verklaart, voorspelt weinig. En een bewaker die je paspoort wat te lang bekijkt is ook mis en onschuldig, maar zelden leuk.</p>
+    </div></details>
+  </article>
+
+  <article id="uitlachen">
+    <h2>Lachen om, of lachen met</h2>
+    <p>De oudste theorie is de minst vriendelijke. Plato zag in lachen vooral leedvermaak. Thomas Hobbes noemde het in 1651 een ‘plotselinge glorie’: je voelt je ineens beter dan een ander, of beter dan je eigen vroegere ik.</p>
+    <p>Dat is te streng voor een woordgrap, maar er is een heel genre dat precies zo werkt. Kies een land en kijk over wie de domme grap gaat.</p>
+    <div class="kies"><button type="button" data-land="nl" aria-pressed="true">Nederland</button><button type="button" data-land="de" aria-pressed="false">Duitsland</button><button type="button" data-land="en" aria-pressed="false">Engeland</button><button type="button" data-land="ie" aria-pressed="false">Ierland</button><button type="button" data-land="es" aria-pressed="false">Spanje</button><button type="button" data-land="fi" aria-pressed="false">Finland</button><button type="button" data-land="ca" aria-pressed="false">Oost-Canada</button></div>
+    <figure class="plaat"><svg id="landplaat" role="img" aria-labelledby="land-tekst"></svg></figure>
+    <p class="zeg" id="land-tekst" aria-live="polite"></p>
+    <p>De socioloog Christie Davies verzamelde zulke grappen uit de hele wereld. De grap zegt niets over Belgen. Je kunt de naam vervangen en er verandert niets. Wat wel overal terugkomt, is de <b>plek</b> van het slachtoffer. Het is een groep aan de rand, die veel op de vertellers lijkt en net iets anders praat.</p>
+    <p>Of een grap als pesten voelt, hangt daarom sterk af van wie hem vertelt, over wie, en wie erbij staat. Een grap van beneden naar boven kan een machthebber even klein maken. Dezelfde zin van boven naar beneden houdt iemand op zijn plaats.</p>
+
+    <details class="diep"><summary>Klopt de theorie? En maken zulke grappen mensen vijandiger?</summary><div class="diep-in">
+      <p>Francis Hutcheson haalde de theorie in de achttiende eeuw al onderuit. Je lacht vaak zonder je boven iemand te voelen, en je voelt je vaak boven iets staan zonder te lachen. Niemand schatert om een oester. Moderne verdedigers zeggen daarom alleen nog dat superioriteit een grap <i>grappiger</i> kan maken.</p>
+      <p>Over het effect van kwetsende grappen lopen de uitkomsten uiteen. Thomas Ford en collega’s stelden dat ze vooroordelen niet maken, maar wel toestemming geven aan wie ze al heeft: de sfeer zegt dat het mag. Een bekende uitkomst in die lijn, over seksistische grappen en mannen met vijandige opvattingen over vrouwen, is later twee keer overgedaan met samen 530 mannen. Het effect kwam niet terug. De onderzoekers zeggen er zelf bij dat daarmee niet het hele idee van tafel is.</p>
+    </div></details>
+  </article>
+
+  <article id="opluchting">
+    <h2>Stoom afblazen</h2>
+    <p>Stel, je doet mee aan een proef. Er staat een kooi met een rat, en jij moet er bloed bij afnemen. Je steekt je hand naar binnen. Het is een speelgoedrat. <b>Wie vond dat in 1968 het grappigst?</b></p>
+    <div class="kies"><button type="button" data-rat="bloed" aria-pressed="false">Wie de engste opdracht had</button><button type="button" data-rat="licht" aria-pressed="false">Wie een makkelijke opdracht had</button><button type="button" data-rat="gelijk" aria-pressed="false">Het maakte niet uit</button></div>
+    <p class="zeg" id="rat-tekst" aria-live="polite">Kies een antwoord.</p>
+    <div class="na" id="rat-na">
+      <p>Zo’n uitkomst past bij de derde klassieker: lachen als <b>opluchting</b>. Herbert Spencer dacht aan zenuwenergie die een uitweg zoekt, zoals stoom uit een ketel. Sigmund Freud bouwde daar in 1905 op door. Een grap laat je even zeggen wat je normaal binnenhoudt, over seks of over je schoonmoeder, en de energie van dat binnenhouden komt vrij als lach.</p>
+      <p>Als natuurkunde klopt er niets van. Er loopt geen stoom door zenuwen. Als waarneming blijft hij overeind: spanning maakt de klap groter, en over wat taboe is worden overal grappen gemaakt.</p>
+      <p>Alleen kunnen de andere theorieën die rat net zo goed opeisen. Een speelgoedbeest was onverwacht. Het was mis, en het bleek onschuldig. Eén proef die bij drie theorieën past, beslist niets. Dat is in dit vak een bekend probleem.</p>
+    </div>
+  </article>
+
+  <article id="lachen">
+    <h2>Meestal is er geen grap</h2>
+    <p>De Amerikaan Robert Provine ging niet nadenken over grappen, maar luisteren naar mensen. Hij en zijn studenten noteerden op straat en in winkelcentra 1.200 keer wat er vlak vóór een lach werd gezegd. <b>Na welke van deze zinnen werd er gelachen?</b></p>
+    <div class="gezegd"><button type="button" data-gezegd aria-pressed="false">‘Ik moet ervandoor.’</button><button type="button" data-gezegd aria-pressed="false">‘Kijk, daar is André!’</button><button type="button" data-gezegd aria-pressed="false">‘Weet je het zeker?’</button><button type="button" data-gezegd aria-pressed="false">‘Je hoeft niet te drinken, als je ons maar drankjes koopt.’</button><button type="button" data-gezegd aria-pressed="false">‘Ik snap wat je bedoelt.’</button><button type="button" data-gezegd aria-pressed="false">‘Waar heb jij gezeten?’</button></div>
+    <div class="kies"><button type="button" class="hoofd" id="gezegd-af">Kijk het na</button></div>
+    <p class="zeg" id="gezegd-tekst" aria-live="polite">Tik aan wat je kiest.</p>
+    <div class="na" id="gezegd-na">
+      <p>Hooguit een op de vijf keer ging er iets aan vooraf dat ook maar een beetje op een grap leek. De spreker lachte gemiddeld bijna anderhalf keer zo vaak als de luisteraar. En in lachdagboeken van studenten kwam lachen in gezelschap dertig keer zo vaak voor als alleen.</p>
+      <p>Lachen is dus eerst een signaal tussen mensen: wij zitten goed, dit is niet vijandig bedoeld. Je hoort het ook. In 24 samenlevingen kregen mensen fragmenten van ongeveer één seconde te horen van twee mensen die samen lachen. Ze raadden in 61% van de gevallen goed of het vrienden waren of vreemden, waar je met gokken op 50% uitkomt.</p>
+    </div>
+
+    <h3>Bouw zelf een lach</h3>
+    <p>Een lach is een vreemde manier van ademen. Je lichaam hakt één uitademing in korte noten. Draai aan het tempo, zet je geluid aan en kijk wat er in het lijf gebeurt.</p>
+    <figure class="plaat"><svg id="lachplaat" role="img" aria-label="Doorsnede van hoofd en borst met zes genummerde onderdelen, en de lach als rijtje noten."></svg></figure>
+    <div class="cijferlijst" id="lach-lijst"></div>
+    <p class="smal" id="lach-deel" aria-live="polite"></p>
+    <label for="tempo">Elke zoveel seconden een nieuwe noot <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="80" max="600" step="10" value="210">
+    <div class="kies"><button type="button" class="hoofd" id="lach-speel">Lach</button><button type="button" data-adem="mens" aria-pressed="true">Zoals een mens</button><button type="button" data-adem="aap" aria-pressed="false">Zoals een chimpansee</button></div>
+    <p class="zeg" id="lach-tekst" aria-live="polite"></p>
+    <div class="naast">
+      <div>
+        <h3>Ouder dan wij</h3>
+        <p>Ook chimpansees, bonobo’s, gorilla’s en orang-oetans maken zulke geluiden als je ze kietelt. Onderzoekers vergeleken 21 jonge apen en drie baby’s en maakten uit de klanken een stamboom. Die leek op de stamboom uit het DNA. Lachen is dan minstens tien tot zestien miljoen jaar oud, veel ouder dan taal.</p>
+        <p>Waarschijnlijk begon het bij stoeien. Wie bijt en daarbij hijgt, zegt: dit is spel. Jonge ratten piepen als je ze kietelt, te hoog voor onze oren, en houden ermee op als je ze op een plek zet waar ze bang zijn. Daarmee zijn we terug bij ‘mis, maar niet erg’.</p>
+      </div>
+      <figure class="foto"><img src="foto/chimpansee.jpg" width="960" height="609" loading="lazy" alt="Twee chimpansees op een rots. De ene ligt achterover met open mond en ontblote tanden, de andere zit erbij en kijkt."><figcaption>Chimpansees in Taman Safari in Bogor, Indonesië. De fotograaf noemde de foto ‘Canda Simpanse’, chimpansees die gekheid maken. Foto: <a href="https://commons.wikimedia.org/wiki/File:Canda_Simpanse.jpg">Herusutimbul</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bijgesneden en verkleind.</figcaption></figure>
+    </div>
+    <div class="naast om">
+      <figure class="foto rond"><img src="foto/hals.jpg" width="760" height="768" loading="lazy" alt="Rond schilderij van een kind met warrig haar dat breed lacht en opzij kijkt."><figcaption>Frans Hals, Lachende jongen, rond 1625. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Laughing_Boy_-_1032_-_Mauritshuis.jpg">Mauritshuis</a>, publiek domein, verkleind.</figcaption></figure>
+      <div>
+        <h3>Echt of beleefd?</h3>
+        <p>De Franse arts Duchenne zette in de negentiende eeuw stroom op gezichten om te zien welke spier wat doet. De mond gehoorzaamt aan de wil, schreef hij, maar de spier om het oog doet alleen mee als je het meent.</p>
+        <p>Zo strikt is het niet gebleken. Veel mensen kunnen hun ogen best mee laten lachen als ze dat willen. Als vuistregel blijft het bruikbaar. Dek op het schilderij de mond af en kijk of de jongen nog lacht.</p>
+      </div>
+    </div>
+
+    <details class="diep"><summary>Waarom je jezelf niet kunt kietelen</summary><div class="diep-in">
+      <p>Sarah-Jayne Blakemore, Chris Frith en Daniel Wolpert lieten zestien mensen met een robotarm een stukje schuim over hun eigen handpalm bewegen. Deed de robot precies wat zij deden, dan kietelde het weinig. Liet de robot de beweging later aankomen, dan ging het meer kietelen. Bij een vertraging van 0,2 seconde was er geen aantoonbaar verschil meer met kietelen door een ander.</p>
+      <p>Je hersenen voorspellen het gevolg van je eigen beweging en trekken dat ervan af. Pas als de voorspelling mislukt, voel je de volle kriebel. Verwachting zit dus al in het simpelste lachen. Hoe onderzoek naar gedrag en brein werkt, lees je in <a href="../psychologie/">Psychologie</a>. Wat je daarvan zelf merkt, staat in <a href="../bewustzijn/">Bewustzijn</a>.</p>
+    </div></details>
+    <details class="diep"><summary>Word je vrolijk van glimlachen? En is lachen gezond?</summary><div class="diep-in">
+      <p>In 1988 vonden mensen met een pen tussen hun tanden cartoons grappiger dan mensen met een pen tussen hun lippen. De eerste houding lijkt op een glimlach. Het werd een klassieker, tot zeventien laboratoria de proef in 2016 herhaalden en gemiddeld vrijwel niets vonden.</p>
+      <p>In 2022 deden voor- en tegenstanders het samen over, met 3.878 mensen in 19 landen. Een glimlach nadoen of bewust maken gaf een klein beetje meer blijdschap, ongeveer 0,4 tot 0,5 punt op een schaal van 7. Voor de pen was er geen overtuigend bewijs.</p>
+      <p>Samen lachen lijkt pijn te dempen. In een Fins-Brits onderzoek konden mensen na een half uur comedy met vrienden een pijnlijke houding langer volhouden dan na een drama. Hersenscans van twaalf mannen wezen op het vrijkomen van lichaamseigen opioïden. Dat is weinig om grote beloften op te bouwen. ‘Lachen is het beste medicijn’ is een aardige zin en geen bewezen behandeling.</p>
+    </div></details>
+  </article>
+
+  <article id="oud">
+    <h2>Hoe oud is deze grap?</h2>
+    <p>Smaak verandert, de bouw veel minder. Schat bij elke grap wanneer hij voor het eerst is opgeschreven.</p>
+    <div class="kaart"><p class="bij" id="oud-nr"></p><p class="grap" id="oud-grap"></p></div>
+    <figure class="plaat"><svg id="jaarplaat" role="img" aria-label="Tijdlijn van 2000 voor Christus tot nu, met jouw gok en het antwoord."></svg></figure>
+    <label for="jaar">Jouw gok <output id="o-jaar" for="jaar"></output></label><input type="range" id="jaar" min="-2000" max="2000" step="50" value="1500">
+    <div class="kies"><button type="button" class="hoofd" id="oud-toon">Klopt dat?</button><button type="button" class="hoofd" id="oud-verder" hidden>Volgende grap</button></div>
+    <p class="zeg" id="oud-tekst" aria-live="polite"></p>
+    <p>Bij de meeste zie je de onderdelen van deze pagina zo zitten: twee betekenissen, een regel die sneuvelt, iemand die dommer is dan jij. Bij de laatste missen we iets. We kennen de woorden, maar niet meer de verwachting die ermee werd gebroken.</p>
+  </article>
+
+  <article id="theorieen">
+    <h2>Welke theorie heeft gelijk?</h2>
+    <p>Leg vier theorieën naast hetzelfde geval. Een goede theorie moet uitleggen waarom iets grappig is, en ook waarom iets anders dat níét is.</p>
+    <div class="kies"><button type="button" data-geval="vissen" aria-pressed="true">De twee vissen</button><button type="button" data-geval="vriend" aria-pressed="false">Een vriend glijdt uit</button><button type="button" data-geval="kietelen" aria-pressed="false">Kietelen</button><button type="button" data-geval="spot" aria-pressed="false">Een spotprent</button><button type="button" data-geval="zenuwen" aria-pressed="false">Lachen op een begrafenis</button><button type="button" data-geval="truc" aria-pressed="false">Een goocheltruc</button><button type="button" data-geval="dag" aria-pressed="false">‘Ik moet ervandoor’</button></div>
+    <p class="zeg" id="geval-wat" aria-live="polite"></p>
+    <ul class="oordeel" id="geval-uit"></ul>
+    <p>Geen enkele wint overal. Dat komt deels doordat ze niet hetzelfde proberen te verklaren. De eerste gaat over hoe een grap in elkaar zit, de tweede over wanneer iets leuk is in plaats van erg, de derde over de mensen eromheen, de vierde over wat je erbij voelt. Ze zitten elkaar minder in de weg dan hun bedenkers dachten.</p>
+    <p>De oordelen hierboven zijn van ons. Bij een ander geval, of een andere lezer, kan het anders uitvallen.</p>
+
+    <details class="diep"><summary>Kan een computer dan grappig zijn?</summary><div class="diep-in">
+      <p>Als er een sluitende theorie was, kon je haar programmeren. In 2023 vroegen Sophie Jentzsch en Kristian Kersting ChatGPT ruim duizend keer om een grap. Meer dan 90% bestond uit dezelfde 25 grappen. Een jaar later vergeleken Drew Gorenz en Norbert Schwarz datzelfde soort model, GPT-3.5, met gewone mensen die korte grappige opdrachten kregen. Het model scoorde beter dan 63 tot 87% van hen, afhankelijk van de opdracht. Met koppen in de stijl van <i>The Onion</i> haalde het vrijwel hetzelfde cijfer als de beroepsschrijvers: 2,37 tegen 2,49.</p>
+      <p>Dit zijn metingen aan een oud model, en de proefpersonen waren geen komieken. Nieuwere modellen worden getest op het <i>uitleggen</i> van cartoons, en daar worden ze steeds beter in. Uitleggen en grappig zijn zijn alleen twee verschillende dingen. Deze pagina is er het bewijs van.</p>
+    </div></details>
+    <details class="diep"><summary>Waarom er nog steeds geen eindtheorie is</summary><div class="diep-in">
+      <p>Caleb Warren, Adam Barsky en Peter McGraw zetten in 2021 de theorieën en het onderzoek op een rij. Een deel van de verwarring zit in wat je meet. Lachen, iets grappig vinden en plezier hebben vallen vaak uit elkaar. Je kunt lachen zonder grap en een grap waarderen zonder een spier te vertrekken. Hun eigen conclusie is dat verrassing en superioriteit noch nodig noch genoeg zijn, en dat ‘mis en tegelijk onschuldig’ het dichtst in de buurt komt. Twee van de drie bedachten die theorie wel zelf.</p>
+      <p>Een tweede probleem is dat grappen slecht tegen een laboratorium kunnen. Alleen, achter een scherm, met een cijfer van 1 tot 7: dat is bijna de omgekeerde situatie van een verjaardag. En een grap die in de ene groep werkt, doet het in de andere niet, omdat de verwachting en de regels daar anders zijn.</p>
+    </div></details>
+  </article>
+
+  <article id="dokter">
+    <h2>De grappendokter</h2>
+    <p>Vier grappen die het niet doen, elk met één kwaal. Kies een behandeling. Je hebt nu alles gezien wat je daarvoor nodig hebt.</p>
+    <ol class="patienten" id="patienten"></ol>
+    <p>Gebruik het zo ook bij je eigen verhaal dat op een verjaardag doodviel. Wisten ze genoeg om iets te verwachten? Stond de draai aan het eind? Was er echt iets mis, en was het voor iedereen aan tafel onschuldig? En als alles klopt en niemand lacht: vertel hem morgen aan iemand anders.</p>
+  </article>
+
+  <article id="lezen">
+    <h2>Verder lezen</h2>
+    <p>Begin met Provine. Het is het leukste onderzoek van allemaal, en je hoort de rest van de dag overal gelach.</p>
+    <details class="diep"><summary>Literatuur, met per titel waarom je die zou lezen</summary><div class="diep-in">
+      <ol class="literatuur">
+        <li>R. Provine, <a href="https://www.psychologytoday.com/us/articles/200011/the-science-of-laughter">The Science of Laughter</a>, 2000, en <a href="https://link.springer.com/10.3758/s13423-016-1089-3">Laughter as an approach to vocal evolution</a>, 2017. Afluisteren in winkelcentra, en de bouw van een lach.</li>
+        <li>J. Morreall, <a href="https://plato.stanford.edu/archives/spr2026/entries/humor/">Philosophy of Humor</a>, Stanford Encyclopedia of Philosophy. Van Plato tot nu, met alle bezwaren. Bron voor Kant, Hobbes, Beattie, Hutcheson, Spencer en Freud.</li>
+        <li>C. Warren, A. Barsky en P. McGraw, <a href="https://experts.arizona.edu/en/publications/what-makes-things-funny-an-integrative-review-of-the-antecedents-/">What Makes Things Funny?</a>, 2021. Het beste overzicht van het hele veld.</li>
+        <li>P. McGraw en C. Warren, <a href="https://leeds-faculty.colorado.edu/mcgrawp/pdf/mcgraw.warren.2010.pdf">Benign Violations</a>, 2010. De kerk met de terreinwagen.</li>
+        <li>P. McGraw, L. Williams en C. Warren, <a href="https://experts.arizona.edu/en/publications/the-rise-and-fall-of-humor-psychological-distance-modulates-humor/">The Rise and Fall of Humor</a>, 2014. Orkaan Sandy.</li>
+        <li>J. Kao, R. Levy en N. Goodman, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5042108">A Computational Model of Linguistic Humor in Puns</a>, 2016. Het rekenmodel voor woordspelingen.</li>
+        <li>C. Westbury e.a., <i>Telling the World’s Least Funny Jokes</i>, 2016, <a href="https://www.ualberta.ca/en/folio/2015/11/how-funny-is-this-word-the-snunkoople-effect.html">samengevat door zijn universiteit</a>. Over finglam en clester.</li>
+        <li>L. Deckers over gewichtjes, <a href="https://www.apa.org/monitor/jun06/formula">beschreven door de APA</a>. Lachen zonder grap en zonder slachtoffer.</li>
+        <li><a href="https://link.springer.com/article/10.1007/s12144-023-04610-4">Persoonlijkheid en de voorkeur voor nonsens</a>, 2023. Het Tsjechische onderzoek.</li>
+        <li>S. Attardo en L. Pickering, <a href="https://www.degruyterbrill.com/document/doi/10.1515/HUMR.2011.015/pdf?lang=en">Timing in the performance of jokes</a>, 2011. De stilte die er niet was.</li>
+        <li>C. Davies, <a href="https://people.math.aau.dk/~cornean/index.html/switching_jokes.pdf">European ethnic jokes and switching</a>, 2005. De tabel met wie over wie grapt.</li>
+        <li>S. McLatchie en M. Thomae, <a href="https://www.degruyterbrill.com/document/doi/10.1515/humor-2022-0134/html?lang=en">twee herhalingen over seksistische grappen</a>, 2023. Een bekend effect dat niet terugkwam.</li>
+        <li>A. Shurcliff, <a href="https://psycnet.apa.org/record/1968-08268-001">Judged humor, arousal, and the relief theory</a>, 1968. De rat in de kooi.</li>
+        <li>M. Davila Ross e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2889984">Reconstructing the Evolution of Laughter</a>, 2009. Apen kietelen voor de wetenschap.</li>
+        <li>G. Bryant e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4855576">Detecting affiliation in colaughter</a>, 2016. Vrienden herkennen aan één seconde lach.</li>
+        <li>S.-J. Blakemore e.a., <a href="https://gwern.net/doc/psychology/neuroscience/1999-blakemore.pdf">Spatio-temporal prediction modulates the perception of self-produced stimuli</a>, 1999. De kietelrobot.</li>
+        <li>S. Manninen e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6596504">Social Laughter Triggers Endogenous Opioid Release</a>, 2017. Lachen en pijn.</li>
+        <li>N. Coles e.a., <a href="https://iris.unive.it/retrieve/61e66975-5703-450a-89f2-ada0a2084087/nhb%202022.pdf">Many Smiles</a>, 2022, en E.-J. Wagenmakers e.a., <a href="https://pure.uva.nl/ws/files/14872420/Registered_Replication_Report.pdf">de herhaling van de penproef</a>, 2016.</li>
+        <li>S. Jentzsch en K. Kersting, <a href="https://arxiv.org/abs/2306.04563">ChatGPT is fun, but it is not funny!</a>, 2023, en D. Gorenz en N. Schwarz, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11221738/">How funny is ChatGPT?</a>, 2024.</li>
+      </ol>
+    </div></details>
+  </article>
+
+  <footer>
+    <p>Geschreven op 30 december 2026. De grappen op deze pagina zijn oude bekenden zonder vaste maker, of door ons gemaakt en stukgemaakt. Het oordeel ‘grappig’ is van ons; lachen mag je zelf bepalen.</p>
+    <p>Overige bronnen: <a href="https://www.deseret.com/1997/4/6/19305158/why-we-laugh/">zinnen uit het onderzoek van Provine</a>, <a href="https://en.wikipedia.org/wiki/Philogelos">Philogelos</a>, <a href="https://uk.news.yahoo.com/10-oldest-jokes-human-history-142331401.html">tien oude grappen</a> en <a href="https://wlv.ac.uk/news-and-events/latest-news/2008/august-2008/the-worlds-ten-oldest-jokes-revealed.php">de Universiteit van Wolverhampton</a> daarover, LaughLab bij <a href="https://www.cbsnews.com/news/the-worlds-funniest-joke">CBS</a> en <a href="https://en.wikipedia.org/wiki/LaughLab">Wikipedia</a>, <a href="https://www.nature.com/articles/nature.2016.20973">gekietelde ratten (Nature)</a>, <a href="https://arxiv.org/abs/2507.21476">HumorBench</a> en <a href="https://en.wikipedia.org/wiki/Letter_frequency">letterfrequenties</a>.</p>
+  </footer>
+</main>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="reken.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="tank.js?v=1"></script>
+<script src="lijstje.js?v=1"></script>
+<script src="val.js?v=1"></script>
+<script src="lach.js?v=1"></script>
+<script src="oud.js?v=1"></script>
+<script src="theorie.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>

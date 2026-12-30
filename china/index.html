@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="china">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De geschiedenis van China vanaf de basis</title>
+<meta name="description" content="De hele geschiedenis van China in 175 gebeurtenissen, van de eerste potten tot december 2026. Schuif de kaart door zevenduizend jaar, lees orakelbotten, druk papiergeld bij en zie waar historici en staten het oneens zijn. Zonder voorkennis te volgen.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap&text=%E6%97%A5%E6%9C%88%E5%B1%B1%E6%B0%B4%E6%9C%A8%E9%9B%A8%E9%96%80%E4%BA%BA%E6%98%8E%E4%BC%91%E6%9E%97%E9%96%93%E4%BB%8E%E4%BB%99%E6%B2%90%E5%87%BA%E6%9D%B2%E9%96%83%E6%A3%AE%E6%9D%B3%E9%97%A8%E4%B8%AD%E5%9B%BD" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="china.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>China is niet altijd even groot geweest, en niet altijd één</h1>
+    <p class="lede">Vaak hoor je dat China vijfduizend jaar oud is, alsof er al die tijd één land lag dat af en toe van keizer wisselde. Schuif de kaart door de eeuwen en je ziet iets anders: een gebied dat groeit, breekt, van eigenaar wisselt en steeds opnieuw wordt uitgevonden. Wat bij China hoort, is de vraag waar deze hele geschiedenis om draait. Er wordt nog steeds over gestreden.</p>
+    <div class="vast kopvak">
+      <figure class="kaartvak groot"><svg id="kop-kaart"></svg></figure>
+      <div class="koptekst">
+        <p id="kop-jaar"></p>
+        <h2 id="kop-kop"></h2>
+        <p id="kop-wie" aria-live="polite"></p>
+        <label for="kop-schuif" class="alleen-lezer">Kies een moment in de tijd</label>
+        <input type="range" id="kop-schuif" min="0" max="33" value="7">
+        <div class="rij"><button type="button" class="hoofd" id="kop-speel">Speel af</button><button type="button" id="kop-terug">Terug</button><button type="button" id="kop-verder">Verder</button></div>
+      </div>
+      <div class="legenda" id="kaart-uitleg"></div>
+    </div>
+    <p class="bij">De kaarten zijn schetsen. Grenzen waren vaak een strook en geen streep, en over veel ervan bestaat onenigheid. De blauwe lijnen zijn de Gele Rivier en de Yangtze.</p>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="overzicht">
+  <h2>Vijftien tijdvakken, van de eerste pot tot dit jaar</h2>
+  <p>Hieronder staat de hele geschiedenis op volgorde. Elk tijdvak heeft een rij gebeurtenissen. Klik er een aan en je ziet op de kaart waar het was, en wie er toen de baas was. Wil je één draad volgen, markeer dan een soort.</p>
+  <div class="rij soorten" id="soort-kies" role="group" aria-label="Markeer een soort gebeurtenis"></div>
+  <p id="soort-tekst" class="bij" aria-live="polite"></p>
+  <nav class="vakken" id="vakken-lijst" aria-label="Tijdvakken"></nav>
+  <div class="rij springen" role="group" aria-label="Meteen naar een proef"><b>Meteen zelf doen:</b><a href="#een">tel de eenheid</a><a href="#lezen">lees een bot</a><a href="#raadgeven">raad een vorst</a><a href="#tellen">zoek 36 miljoen mensen</a><a href="#examen">doe examen</a><a href="#geld">druk geld</a><a href="#schip">meet een schip</a><a href="#opium">keer het zilver om</a><a href="#honger">schat een ramp</a><a href="#aandeel">raad de economie</a><a href="#oneens">waar men het oneens is</a></div>
+  <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
+</section>
+
+<section id="een" class="vervolg">
+  <h2>Hoeveel van de tijd was China één land?</h2>
+  <p>‘Het rijk, lang verdeeld, moet zich verenigen. Lang verenigd, moet het zich verdelen.’ Zo begint de beroemdste roman over de Drie Rijken. Klopt dat? Dat hangt af van wat je meetelt. Vink aan wat voor jou ook één China is.</p>
+  <figure class="proef vast">
+    <svg id="een-strook" role="img" aria-label="Tijdbalk. Rood is de tijd waarin het gebied één staat was."></svg>
+    <div class="uitslag"><b id="een-uit"></b><p id="een-tekst" aria-live="polite"></p></div>
+    <div class="vinken"><label class="vink"><input type="checkbox" id="een-ver">Rijken van veroveraars: Yuan en Qing</label><label class="vink"><input type="checkbox" id="een-deel">Als een stuk van het noorden ontbreekt: de Song</label><label class="vink"><input type="checkbox" id="een-zwak">Als het hof de provincies nauwelijks bestuurt</label><label class="vink"><input type="checkbox" id="een-tw" checked>De Volksrepubliek, die Taiwan niet bestuurt</label></div>
+    <div class="rij" id="een-begin" role="group" aria-label="Waar begin je te tellen?"><button type="button" data-k="-221" aria-pressed="true">Begin bij de eerste keizer</button><button type="button" data-k="-2070" aria-pressed="false">Begin bij de Xia van de legende</button></div>
+  </figure>
+  <details class="diep"><summary>Waarom dit geen spelletje met cijfers is</summary><div class="diep-in">
+    <p>De lijst van dynastieën die je in elk schoolboek vindt, is een keuze. In China heet die keuze <i>zhengtong</i>, de rechte lijn. Elk hof liet de geschiedenis van zijn voorganger schrijven, en bepaalde daarmee wie erbij hoorde. Toen er in de tiende tot dertiende eeuw drie keizers tegelijk waren, twistten geleerden er lang over wiens jaartelling je moest gebruiken. De Mongoolse Yuan liet in 1343 uiteindelijk drie aparte geschiedenissen schrijven, voor Liao, Jin en Song, elk als een echte dynastie.</p>
+    <p>De jaren in deze proef zijn afgerond. Ik tel een periode als één wanneer één staat zowel het dal van de Gele Rivier als dat van de Yangtze bestuurde. Over begin en eind van de late Tang, de Yuan en de Qing kun je tientallen jaren van mening verschillen. De tien jaar rond 1930 en de tijd na 763 staan bij ‘nauwelijks bestuurt’, omdat gouverneurs of generaals toen hun eigen belasting hielden.</p>
+  </div></details>
+</section>
+<section id="vak-begin"></section>
+<section id="vak-brons"></section>
+<section id="lezen" class="vervolg">
+  <h2>Zelf doen: lees een orakelbot</h2>
+  <p>Het Chinese schrift is het oudste ter wereld dat nooit is opgehouden. Een paar tekens van drieduizend jaar geleden kun je zonder les lezen. Probeer het.</p>
+  <figure class="proef vast">
+    <div class="botten"><div id="bot-groot"></div><div><p id="bot-tekst" aria-live="polite"></p><div class="rij" id="bot-keus"></div></div></div>
+    <div id="bot-rij" class="botrij" role="group" aria-label="Acht tekens"></div>
+    <h3>Twee tekens samen</h3>
+    <p>Met plaatjes alleen kom je niet ver: hoe teken je ‘rusten’? Zet twee tekens bij elkaar.</p>
+    <div class="rij" id="bot-paar" role="group" aria-label="Kies twee tekens"></div>
+    <p id="bot-samen" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Is Chinees dan een plaatjesschrift?</summary><div class="diep-in">
+    <p>Nee. Ruim tachtig procent van de tekens bestaat uit een deel dat iets over de betekenis zegt en een deel dat iets over de klank zegt, zoals 沐 hierboven. Dat klankdeel klopt nu vaak niet meer, omdat de uitspraak in drieduizend jaar is veranderd. Lezen blijft dus voor een groot deel onthouden.</p>
+    <p>Het heeft ook een voordeel. Iemand uit Peking en iemand uit Kanton verstaan elkaar niet, maar ze schrijven hetzelfde. Koreaanse, Japanse en Vietnamese geleerden lazen eeuwenlang dezelfde boeken. Dat het schrift het land bij elkaar hield, wordt vaak gezegd. Bewijzen kun je het niet, want er is geen tweede China zonder schrift om mee te vergelijken.</p>
+    <p>Hoe we het lezen: de tekens op bot werden vergeleken met die op bronzen vaten en met een woordenboek uit het jaar 100. In 1917 toonde Wang Guowei aan dat de koningen op de botten bijna precies de lijst volgen die Sima Qian duizend jaar later opschreef. Dat is het sterkste argument om oude boeken serieus te nemen, en daarom wordt er zo gehoopt op tekst uit Erlitou.</p>
+  </div></details>
+</section>
+<section id="vak-zhou"></section>
+<section id="raadgeven" class="vervolg">
+  <h2>Zelf doen: jij bent vorst in 300 v.Chr.</h2>
+  <p>Zeven staten, elk jaar oorlog. Aan je hof melden zich geleerden die allemaal zeker weten hoe het moet. Kies steeds één raad. Van wie hij is, zie je daarna.</p>
+  <figure class="proef vast">
+    <div id="raad" aria-live="polite"></div>
+  </figure>
+  <details class="diep"><summary>Hoe echt zijn deze scholen?</summary><div class="diep-in">
+    <p>De indeling in scholen is van later. Sima Tan, de vader van Sima Qian, zette ze rond 110 v.Chr. op een rij. De denkers zelf reisden rond, lazen elkaar en namen dingen over. De raad hierboven is samengevat naar het <i>Boek van heer Shang</i>, <i>Han Feizi</i>, <i>Mencius</i>, de <i>Gesprekken</i> van Confucius en de <i>Daodejing</i>. Er waren er meer. De volgelingen van Mozi vonden dat je van ieder mens evenveel moet houden, en waren daarbij de beste vestingbouwers van hun tijd.</p>
+  </div></details>
+</section>
+<section id="vak-qinhan"></section>
+<section id="vak-verdeeld"></section>
+<section id="vak-tang"></section>
+<section id="tellen" class="vervolg">
+  <h2>Zelf doen: waar bleven 36 miljoen mensen?</h2>
+  <p>Vóór de opstand van An Lushan telt de Tang 52,9 miljoen mensen. In 764, een jaar na het einde, 16,9 miljoen. In lijsten van de bloedigste oorlogen staat daarom soms: 36 miljoen doden. Maar een telling meet twee dingen tegelijk: hoeveel mensen er zijn, en hoeveel de staat er kan vinden.</p>
+  <figure class="proef vast">
+    <div class="twee">
+    <div><label for="tel-dood">Gestorven of gevlucht<output id="tel-dood-uit"></output></label><input type="range" id="tel-dood" min="0" max="70" step="1" value="10"></div>
+    <div><label for="tel-bereik">Van wie er nog is, bereikt de ambtenaar<output id="tel-bereik-uit"></output></label><input type="range" id="tel-bereik" min="20" max="100" step="1" value="90"></div>
+    </div>
+    <svg id="tel-beeld" role="img" aria-label="Vier balken met aantallen mensen in miljoenen."></svg>
+    <p id="tel-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Alle tellingen sinds het jaar 1</summary><div class="diep-in">
+    <p>Het eerste getal is wat de ambtenaren opschreven, het tweede wat historici nu schatten. Zie hoe ver ze soms uit elkaar lopen. In 1500 telde de Ming 60 miljoen mensen, terwijl er waarschijnlijk 110 miljoen waren. Dorpen gaven steeds dezelfde aantallen op, want meer mensen betekende meer belasting.</p>
+    <div class="tabel"><table><thead><tr><th>Jaar</th><th>Onder</th><th>Geteld</th><th>Geschat</th></tr></thead><tbody><tr><td>2</td><td>Han</td><td>59,6 mln</td><td>65 mln</td></tr><tr><td>156</td><td>Han</td><td>50,1 mln</td><td>65 mln</td></tr><tr><td>280</td><td>Jin</td><td></td><td>38 mln</td></tr><tr><td>609</td><td>Sui</td><td>44,5 mln</td><td>46 mln</td></tr><tr><td>755</td><td>Tang</td><td>52,9 mln</td><td>90 mln</td></tr><tr><td>764</td><td>Tang</td><td>16,9 mln</td><td>niet bekend</td></tr><tr><td>1100</td><td>Song</td><td></td><td>111 mln</td></tr><tr><td>1290</td><td>Yuan</td><td>58,8 mln</td><td>75 mln</td></tr><tr><td>1393</td><td>Ming</td><td>58,3 mln</td><td>65 mln</td></tr><tr><td>1500</td><td>Ming</td><td>60,1 mln</td><td>110 mln</td></tr><tr><td>1700</td><td>Qing</td><td></td><td>160 mln</td></tr><tr><td>1850</td><td>Qing</td><td>430 mln</td><td>436 mln</td></tr><tr><td>1950</td><td>Volksrepubliek</td><td>547 mln</td><td>552 mln</td></tr><tr><td>2025</td><td>Volksrepubliek</td><td>1.405 mln</td><td></td></tr></tbody></table></div>
+    <p>De geschatte 90 miljoen voor 755 is omstreden; andere historici houden het op 60 tot 70 miljoen. De oorlog was wreed, vooral rond Luoyang, maar speelde in een paar provincies. In het noordoosten hielden gouverneurs daarna hun lijsten voor zichzelf. Die mensen waren er nog, alleen niet voor de keizer.</p>
+  </div></details>
+</section>
+<section id="vak-song"></section>
+<section id="examen" class="vervolg">
+  <h2>Zelf doen: haal het staatsexamen</h2>
+  <p>Dertien eeuwen lang kon een jongen in China opklimmen door te studeren. In theorie kon bijna elke man meedoen. Vrouwen niet, en in de praktijk had je een familie nodig die jaren zonder jouw loon kon. Van de honderd kandidaten bij het provinciale examen slaagde er onder de Ming en Qing ongeveer één.</p>
+  <figure class="proef vast">
+    <div class="rij" id="ex-huis" role="group" aria-label="Uit wat voor gezin kom je?"><button type="button" data-k="0.01" aria-pressed="true">Gewone kandidaat</button><button type="button" data-k="0.03" aria-pressed="false">Rijke familie met huisleraar</button></div>
+    <div id="ex-cellen" class="cellen" aria-hidden="true"></div>
+    <p id="ex-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="rij"><button type="button" class="hoofd" id="ex-doe">Doe examen</button><button type="button" id="ex-duizend">Laat duizend mensen het proberen</button></div>
+    <p id="ex-veel" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Kwam je er echt hogerop door?</summary><div class="diep-in">
+    <p>De kans van één op honderd is die van het provinciale examen in de Ming en Qing. Dat een rijke familie de kans verdrievoudigt, is mijn aanname voor deze proef. Zeker is dat het hielp.</p>
+    <p>Hoeveel het uitmaakte, is een oud debat. Edward Kracke (1947) en Ho Ping-ti (1962) zagen in de namenlijsten dat een groot deel van de geslaagden geen ambtenaar als vader, grootvader of overgrootvader had. Bij Ho was dat voor de Ming en Qing gemiddeld ruim dertig procent. Robert Hymes (1986) keek voor de Song ook naar ooms, neven en schoonfamilies, en vond bijna overal rijke netwerken. De twee beelden kunnen naast elkaar bestaan. Een boerenzoon maakte weinig kans, maar geen enkele familie kon zijn plek ook aan zijn kleinzoon garanderen.</p>
+    <p>Het examen had nog een gevolg. Alle ambitie van slimme mensen ging naar dezelfde boeken en dezelfde baas. Dat hield een enorm land bij elkaar met heel weinig ambtenaren. Sommige historici denken dat het ook verklaart waarom natuurkunde een hobby bleef.</p>
+  </div></details>
+</section>
+<section id="geld" class="vervolg">
+  <h2>Zelf doen: druk papiergeld bij</h2>
+  <p>Je bent de Song, de Yuan of de Ming, dat maakt hier niet uit. Je hebt een leger te betalen en een drukpers. Een briefje is duizend koperen munten waard, een lang snoer. Hoeveel druk je bij?</p>
+  <figure class="proef vast">
+    <div class="twee">
+    <div><label for="geld-druk">Zoveel geld komt erbij<output id="geld-druk-uit"></output></label><input type="range" id="geld-druk" min="0" max="60" step="1" value="12"></div>
+    <div><label for="geld-jaar">Zo lang ga je door<output id="geld-jaar-uit"></output></label><input type="range" id="geld-jaar" min="0" max="40" step="1" value="10"></div>
+    </div>
+    <svg id="geld-beeld" role="img" aria-label="Munten. De gekleurde kun je nog voor je briefje krijgen, elke munt staat voor vijf."></svg>
+    <p id="geld-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Hoe het echt afliep</summary><div class="diep-in">
+    <p>De proef rekent simpel: de economie groeit een procent per jaar, en alles wat er meer aan geld bijkomt, gaat in de prijzen zitten. In het echt gaat het eerst langzamer en dan opeens sneller, als mensen hun vertrouwen verliezen.</p>
+    <p>De Song hield lang een voorraad munten aan om briefjes in te wisselen, en liet biljetten na een paar jaar vervallen. Pas in de oorlogen van de twaalfde en dertiende eeuw ging het hard. De Yuan maakte papier tot het enige wettige geld en drukte er in de laatste decennia de legers van. De Ming gaf in 1375 biljetten uit die je niet kon inwisselen. In 1535 was een briefje van duizend munten nog 0,28 munt waard. Dat is gemiddeld maar ruim vijf procent per jaar, honderdzestig jaar lang. Daarna ging het land over op zilver, en vertrouwde het vier eeuwen lang geen staat meer met papier. In 1948 gebeurde het opnieuw.</p>
+  </div></details>
+</section>
+<section id="vak-yuan"></section>
+<section id="vak-ming"></section>
+<section id="schip" class="vervolg">
+  <h2>Zelf doen: hoe groot was het schip van Zheng He?</h2>
+  <p>Op tekeningen op internet ligt Columbus als een bootje naast een drijvende stad. Dat beeld komt uit één boek. Kies van wie je de maat gelooft.</p>
+  <figure class="proef vast">
+    <div class="rij" id="schip-kies" role="group" aria-label="Kies een schatting"><button type="button" data-k="ming" aria-pressed="true">Het boek uit 1739</button><button type="button" data-k="lev" aria-pressed="false">Levathes</button><button type="button" data-k="bark" aria-pressed="false">Scheepsbouwers</button><button type="button" data-k="slee" aria-pressed="false">Sleeswyk</button></div>
+    <svg id="schip-beeld" role="img" aria-label="Een Chinees schip op schaal, met daaronder de Santa María en de Batavia."></svg>
+    <p id="schip-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Waarom vond Europa Amerika, en China Europa niet?</summary><div class="diep-in">
+    <p>Deze vraag klinkt logisch en zit vol aannames. China had weinig te zoeken in het westen. De reizen van Zheng He gingen langs routes die al eeuwen vol handelsschepen lagen, met loodsen en landkaarten. Er viel niets te ontdekken, wel te laten zien wie de keizer was. Europa lag aan de verkeerde kant van alle rijkdom, en had haast om er te komen.</p>
+    <p>Dat China zich na 1433 afsloot, klopt voor de vloot van de staat, niet voor de kooplieden. Die voeren door, ook toen het verboden was. In de zeventiende eeuw woonden er in Manilla en Batavia meer Chinezen dan Europeanen.</p>
+  </div></details>
+</section>
+<section id="vak-qing"></section>
+<section id="vak-eeuw"></section>
+<section id="opium" class="vervolg">
+  <h2>Zelf doen: keer de stroom zilver om</h2>
+  <p>Een heel land raakt aan de thee, en de verkoper wil er alleen zilver voor. Dat is het probleem van de Britten rond 1780. Schuif aan de oplossing die ze vonden.</p>
+  <figure class="proef vast">
+    <label for="op-schuif">Waarde van de opium die naar China gaat<output id="op-uit"></output></label><input type="range" id="op-schuif" min="0" max="150" step="5" value="0">
+    <svg id="op-beeld" role="img" aria-label="Pijlen tussen China en de Britten: thee, wol, opium en zilver."></svg>
+    <p id="op-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>De echte aantallen, en waar historici over twisten</summary><div class="diep-in">
+    <p>De getallen in de proef zijn verhoudingen: 100 is wat China in een jaar verkoopt. In kisten van ruim 60 kilo ging het zo: 200 in 1729, ongeveer 4.500 in 1800, bijna 20.000 rond 1831, 40.000 in 1838 en 70.000 in 1858. De Oost-Indische Compagnie verbouwde en veilde het in Brits-Indië. Het smokkelen liet ze aan particulieren over, zodat ze er zelf niets mee te maken had.</p>
+    <p>Dat zilver uit China wegstroomde en dat het duurder werd ten opzichte van koper, staat vast. Hoeveel daarvan door opium kwam, niet. Lin Man-houng wijst erop dat in dezelfde jaren de zilvermijnen van Mexico en Peru stilvielen door de onafhankelijkheidsoorlogen, zodat er in de hele wereld minder zilver was. Frank Dikötter betoogt dat de meeste rokers matig gebruikten en dat de ellende van opium overdreven is. Andere historici vinden dat hij de verslaafden en de armen wegpoetst.</p>
+  </div></details>
+</section>
+<section id="vak-republiek"></section>
+<section id="vak-mao"></section>
+<section id="honger" class="vervolg">
+  <h2>Hoe weet je hoeveel mensen er stierven?</h2>
+  <p>Schattingen van de hongersnood van 1959 tot 1961 lopen van 4 tot 55 miljoen. Dat komt niet doordat iedereen maar wat roept. Je rekent zo: hoeveel mensen stierven er meer dan normaal? Daarvoor moet je twee dingen weten die niemand precies weet. Hoeveel doden werden er in gewone jaren niet gemeld, en hoeveel in de jaren van de honger, toen ook de ambtenaren ziek waren of bang?</p>
+  <figure class="proef vast">
+    <div class="uitslag"><b id="ho-uit"></b><p id="ho-tekst" aria-live="polite"></p></div>
+    <svg id="ho-beeld" role="img" aria-label="Sterfte per duizend inwoners, 1958 tot 1961."></svg>
+    <p class="bij">Doden per duizend inwoners. Zwart is het officiële cijfer, het gestippelde vak is wat het volgens jou werkelijk was. De blauwe lijn is een gewoon jaar. Rood is wat er te veel stierf.</p>
+    <div class="twee">
+    <div><label for="ho-gewoon">Niet gemeld in gewone jaren<output id="ho-gewoon-uit"></output></label><input type="range" id="ho-gewoon" min="0" max="45" step="1" value="0"></div>
+    <div><label for="ho-crisis">Niet gemeld in de hongerjaren<output id="ho-crisis-uit"></output></label><input type="range" id="ho-crisis" min="0" max="60" step="1" value="0"></div>
+    </div>
+  </figure>
+  <details class="diep"><summary>Wat onderzoekers vonden, en hoe</summary><div class="diep-in">
+    <svg id="ho-schat" role="img" aria-label="Schattingen per onderzoeker, in miljoenen doden."></svg>
+    <div class="legenda"><span><i style="background:#f1cf7a"></i>Alleen registers, na aftrek van verhuizingen</span><span><i style="background:#5b82e0"></i>Demografen: volkstellingen, geboorten en sterfte</span><span><i style="background:#e2584d"></i>Archieven en andere bronnen</span></div>
+    <p>De proef gebruikt de officiële sterfte per duizend inwoners: 10,8 in 1957, dan 12,0, 14,6, 25,4 en 14,2. Voor de bevolking neem ik 653 tot 667 miljoen. Zonder correctie kom je op 15 miljoen, en dat is ook wat onderzoekers vinden die de cijfers letterlijk nemen.</p>
+    <p>De lage schattingen, van Sun Jingxian en Yang Songlin, zeggen dat miljoenen mensen alleen op papier verdwenen omdat ze verhuisden zonder zich in te schrijven. Bijna geen demograaf daarbuiten volgt dat. De volkstelling van 1982 laat zien dat de jaargangen die het betrof echt kleiner zijn. Aan de andere kant krijgen Dikötter en Yu Xiguang de kritiek dat ze losse archiefstukken optellen of doortrekken. Cormac Ó Gráda vindt dat ze te weinig laten zien hoe betrouwbaar die stukken zijn.</p>
+    <p>Naast de doden zijn er tientallen miljoenen kinderen niet geboren. Wie die meetelt, moet dat erbij zeggen. En welk getal je ook kiest: het blijft de grootste hongersnood die we kennen.</p>
+  </div></details>
+</section>
+<section id="vak-open"></section>
+<section id="vak-nu"></section>
+<section id="aandeel" class="vervolg">
+  <h2>Raad: hoe groot was de Chinese economie?</h2>
+  <p>Van alles wat er op de wereld gemaakt en gedaan werd, welk deel kwam uit China? Zet vijf gokken en kijk dan pas.</p>
+  <figure class="proef vast">
+    <div id="aan-schuiven" class="vijf"></div>
+    <svg id="aan-beeld" role="img" aria-label="Jouw gokken als blauwe stippen, de schatting als rode balken, in procenten."></svg>
+    <div class="rij"><button type="button" class="hoofd" id="aan-toon">Laat de schatting zien</button></div>
+    <p id="aan-tekst" class="uitkomst" aria-live="polite">Zet eerst je vijf gokken.</p>
+  </figure>
+  <details class="diep"><summary>Hoe kun je dat van het jaar 1 weten?</summary><div class="diep-in">
+    <p>Eigenlijk niet. De cijfers tot 1950 komen van de econoom Angus Maddison. Voor de oudste tijd nam hij aan dat bijna iedereen rond het bestaansminimum leefde. Het aandeel in de economie is dan vrijwel gelijk aan het aandeel in de bevolking. Vanaf ongeveer 1500 zijn er lonen, prijzen en oogsten om mee te rekenen. Het cijfer voor 2026 is de raming van het IMF: 19,9 procent, tegen 14,6 procent voor de Verenigde Staten, gecorrigeerd voor wat je ergens voor je geld krijgt. Reken je in gewone dollars, dan is Amerika nog groter.</p>
+    <p>Hierachter zit een van de grote debatten van het vak: wanneer liep Europa uit? Kenneth Pomeranz schreef in 2000 dat het rijkste deel van China, bij Sjanghai, tot rond 1750 niet onderdeed voor Engeland, en dat Engeland geluk had met steenkool vlak bij de fabrieken en met land in Amerika. Later rekenden onder anderen Robert Allen en Stephen Broadberry lonen en opbrengsten na. Zij vinden het verschil al eerder, rond of voor 1700. Het gesprek gaat nu over welke regio je met welke vergelijkt.</p>
+  </div></details>
+</section>
+<section id="oneens">
+  <h2><span>De hele geschiedenis door</span>Waar het verhaal botst</h2>
+  <p>Op <b id="bots-aantal"></b> plekken op deze pagina lopen de verhalen uiteen. Soms tussen historici, die op nieuwe bronnen wachten. Soms tussen staten, voor wie het verleden een argument is over een grens van nu. Hier staan ze bij elkaar. Let op één patroon: wie zegt dat iets altijd al zo was, wil meestal dat het zo blijft of zo wordt.</p>
+  <div class="proef vast oneens"><div id="bots-lijst" role="group" aria-label="Kies een meningsverschil"></div><div id="bots-veld" aria-live="polite"></div></div>
+  <p>Niet elk standpunt weegt even zwaar. Dat er in Nanjing een bloedbad was, is geen mening. Over het aantal doden kun je wel serieus van gedachten wisselen. Een goede vraag is steeds: wie heeft de bronnen gezien, en wie mag er vrij over schrijven? In China zelf zijn veel archieven sinds ongeveer 2012 weer dichtgegaan, en sinds 2018 kan het beledigen van helden en martelaren strafbaar zijn. Goede Chinese historici werken dus met minder ruimte dan hun lezers soms weten.</p>
+  <details class="diep"><summary>Verder lezen</summary><div class="diep-in"><ul class="literatuur">
+    <li>Timothy Brook (red.), <i>History of Imperial China</i>, zes delen, 2007 tot 2013. Een deel per tijdvak, met de stand van het onderzoek.</li>
+    <li>Li Feng, <i>Early China</i>, 2013. Van de eerste boeren tot het eind van de Han, met de opgravingen erbij.</li>
+    <li>Peter Perdue, <i>China Marches West</i>, 2005. De verovering van Centraal-Azië door de Qing.</li>
+    <li>Jonathan Spence, <i>The Search for Modern China</i>, 1990 en later. Van de late Ming tot nu, geschreven als een roman.</li>
+    <li>Rana Mitter, <i>Forgotten Ally</i>, 2013. De oorlog met Japan, zonder partijbril.</li>
+    <li>Yang Jisheng, <i>Tombstone</i>, 2012. Een Chinese journalist gaat de honger na waaraan zijn eigen vader stierf. In China verboden.</li>
+    <li>Ge Zhaoguang, <i>What Is China?</i>, 2018. Een historicus uit Sjanghai over precies de vraag van deze pagina.</li>
+    <li>Bill Hayton, <i>The Invention of China</i>, 2020. Hoe rond 1900 een natie, een volk en een grens werden bedacht. Leg hem naast Ge.</li>
+  </ul></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Bijgewerkt op 30 december 2026. Snel verouderen de tijdvakken vanaf 2012, het bevolkingscijfer en het aandeel in de wereldeconomie.</p>
+  <p>Kaarten: kust, rivieren en het gebied van nu uit <a href="https://www.naturalearthdata.com/">Natural Earth</a>, publiek domein. De gebieden van vroeger zijn voor deze pagina met de hand geschetst en zijn geen bron voor grenzen.</p>
+  <p>Opgezocht voor deze pagina. Oudste tijd: <a href="https://en.wikipedia.org/wiki/History_of_China">overzicht en jaartallen</a>, <a href="https://en.wikipedia.org/wiki/Liangzhu_culture">Liangzhu</a>, <a href="https://en.wikipedia.org/wiki/Shimao">Shimao</a>, <a href="https://en.wikipedia.org/wiki/Sanxingdui">Sanxingdui</a>, <a href="https://en.wikipedia.org/wiki/Oracle_bone_script">orakelbotten</a> en <a href="https://sociostudies.org/journal/articles/1843103">het debat over Erlitou en de Xia</a>. Keizertijd: <a href="https://en.wikipedia.org/wiki/Population_history_of_China">bevolking</a>, <a href="https://en.wikipedia.org/wiki/An_Lushan_rebellion">An Lushan</a>, <a href="https://en.wikipedia.org/wiki/Imperial_examination">examen</a>, <a href="https://en.wikipedia.org/wiki/Paper_money_of_the_Ming_dynasty">papiergeld van de Ming</a>, <a href="https://en.wikipedia.org/wiki/Chinese_treasure_ship">schatschepen</a>, <a href="https://en.wikipedia.org/wiki/Dutch_Formosa">Nederlands Formosa</a>, <a href="https://en.wikipedia.org/wiki/Dzungar_genocide">Dzjoengaren</a>, <a href="https://en.wikipedia.org/wiki/New_Qing_History">het debat over de Qing</a>. Sinds 1839: <a href="https://en.wikipedia.org/wiki/History_of_opium_in_China">opium</a>, <a href="https://en.wikipedia.org/wiki/First_Opium_War">Eerste Opiumoorlog</a>, <a href="https://en.wikipedia.org/wiki/Taiping_Rebellion">Taiping</a>, <a href="https://en.wikipedia.org/wiki/Boxer_Protocol">Boksersprotocol</a>, <a href="https://en.wikipedia.org/wiki/Henk_Sneevliet">Henk Sneevliet</a>, <a href="https://en.wikipedia.org/wiki/Chinese_Civil_War">burgeroorlog</a>, <a href="https://en.wikipedia.org/wiki/Nanjing_Massacre">Nanjing</a>, <a href="https://en.wikipedia.org/wiki/Second_Sino-Japanese_War">oorlog met Japan</a>, <a href="https://en.wikipedia.org/wiki/1938_Yellow_River_flood">de doorgestoken dijk</a>, <a href="https://en.wikipedia.org/wiki/February_28_incident">28 februari</a>, <a href="https://en.wikipedia.org/wiki/Land_Reform_Movement">landhervorming</a>, <a href="https://en.wikipedia.org/wiki/Annexation_of_Tibet_by_the_People%27s_Republic_of_China">Tibet</a>, <a href="https://en.wikipedia.org/wiki/Great_Famine_(China)">de grote honger</a>, <a href="https://en.wikipedia.org/wiki/Cultural_Revolution">Culturele Revolutie</a>, <a href="https://en.wikipedia.org/wiki/Banqiao_Dam">Banqiao</a>, <a href="https://en.wikipedia.org/wiki/One-child_policy">eenkindpolitiek</a>, <a href="https://en.wikipedia.org/wiki/1989_Tiananmen_Square_protests_and_massacre">1989</a>, <a href="https://en.wikipedia.org/wiki/Persecution_of_Uyghurs_in_China">Xinjiang</a>, <a href="https://en.wikipedia.org/wiki/2019%E2%80%932020_Hong_Kong_protests">Hongkong</a>, <a href="https://en.wikipedia.org/wiki/Territorial_disputes_in_the_South_China_Sea">Zuid-Chinese Zee</a>, <a href="https://en.wikipedia.org/wiki/Political_status_of_Taiwan">status van Taiwan</a>, <a href="https://en.wikipedia.org/wiki/COVID-19_pandemic_in_mainland_China">covid</a>, <a href="https://en.wikipedia.org/wiki/2026_in_China">2026</a>.</p>
+  <p>Recente cijfers: bevolking 2025 via <a href="https://www.nbcnews.com/world/asia/chinas-population-falls-fourth-straight-year-rcna254757">NBC</a>, aandeel in de wereldeconomie uit de ramingen van het <a href="https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026">IMF</a> via <a href="https://statisticsoftheworld.com/ranking/share-of-world-gdp">Statistics of the World</a>, oudere jaren uit <a href="https://en.wikipedia.org/wiki/List_of_regions_by_past_GDP_(PPP)">Maddison</a>, sterfte na zero-covid via <a href="https://www.cidrap.umn.edu/covid-19/study-estimates-14-million-deaths-shortly-after-zero-covid-ended-china">CIDRAP</a> en <a href="https://www.nbcnews.com/news/world/china-excess-deaths-zero-covid-study-rcna101746">NBC</a>, het handelsbestand via de <a href="https://www.washingtonpost.com/politics/2026/12/23/trump-administration-extends-china-trade-truce/">Washington Post</a>, de generaals via <a href="https://www.aljazeera.com/news/2026/9/21/china-expels-two-top-disloyal-military-leaders-from-communist-party">Al Jazeera</a>, Jimmy Lai via <a href="https://www.npr.org/2026/02/09/nx-s1-5706515/china-media-tycoon-jimmy-lai-sentenced-20-years-hong-kong">NPR</a>, de motie van de Tweede Kamer via <a href="https://www.dutchnews.nl/news/2021/02/dutch-parliament-votes-to-recognise-treatment-of-uighurs-in-china-as-genocide/">DutchNews</a>.</p>
+  <p>Zwakkere plekken: de verhalen over personen van vóór ongeveer het jaar 1000 komen meestal uit één kroniek, vaak van de opvolger. Niet elk detail is voor deze pagina apart nagezocht; een deel is algemene handboekkennis, ook de titels hierboven. De oude tekens zijn vereenvoudigd nagetekend. Zie je een fout, dan is dat het melden waard.</p>
+</footer>
+
+<script src="../stijl/helder.js?v=1"></script>
+<script src="grond.js?v=1"></script>
+<script src="gebieden.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="fotos.js?v=1"></script>
+<script src="tijd-1.js?v=1"></script>
+<script src="tijd-2.js?v=1"></script>
+<script src="tijd-3.js?v=1"></script>
+<script src="tijd.js?v=1"></script>
+<script src="proeven.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
