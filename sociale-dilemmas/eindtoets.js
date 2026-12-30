@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'sociale-dilemmas', vragen: [
+  { vraag: 'In een concertzaal staat iedereen, en niemand ziet meer dan toen iedereen zat. Waarom gaat er niemand zitten?', naar: 'deler',
+    goed: ['Wie als enige gaat zitten, ziet niets meer', 'Alleen stoppen kost je iets en verandert niets. Dat maakt het een val.'],
+    fout: [['De mensen denken er niet goed over na', 'Ieder apart doet juist wat verstandig is. Je hoeft niet naar een domoor te zoeken.'], ['Staan is voor iedereen toch prettiger', 'Iedereen zou liever zitten met hetzelfde zicht. Alleen durft niemand als eerste.']] },
+  { vraag: 'Twee spelers kiezen steeds tegelijk: samenwerken of de ander verraden. Verraad levert per ronde het meest op. Waarom kan samenwerken toch lonen als je elkaar vaker ziet?', naar: 'twee',
+    goed: ['De ander kan volgende keer terugdoen wat jij doet', 'Zonder kans op een volgende keer is er niets om voor in te staan.'],
+    fout: [['Verraad levert in elke ronde minder punten op dan samenwerken', 'Per ronde blijft verraad het meest opleveren. Het verschil zit in wat er daarna gebeurt.'], ['Na een paar rondes gaat iedereen vanzelf aardig doen', 'Altijd verraden blijft ook mogelijk. Het hangt af van de gewoontes van de spelers.']] },
+  { vraag: 'Twee spelers doen allebei precies wat de ander de vorige keer deed. Eén keer pakt een zet per ongeluk verkeerd uit. Wat helpt?', naar: 'twee', kop: 'Laat de gewoontes tegen elkaar strijden',
+    goed: ['Af en toe een verraad laten passeren', 'Anders blijven ze om en om terugslaan. Een beetje vergeven breekt die reeks af.'],
+    fout: [['Extra hard terugslaan, zodat het niet weer gebeurt', 'Dan slaat de ander ook weer terug, en komt er geen eind aan.'], ['Niets, want dit komt vanzelf weer goed', 'Zonder vergeving echoot die ene vergissing eindeloos door.']] },
+  { vraag: 'Garrett Hardin dacht dat een gedeelde weide altijd kapot gaat. Wat vond Elinor Ostrom?', naar: 'meent', kop: 'Alleen liep het in Törbel anders',
+    goed: ['Groepen redden het soms eeuwen, met eigen regels', 'In Törbel mag je niet meer koeien op de alp zetten dan je zelf de winter door kunt voeren. Hardin beschreef een weide zonder regels.'],
+    fout: [['Het lukt alleen als de overheid streng straft', 'In haar voorbeelden maken de gebruikers zelf de regels en kiezen ze zelf wie toezicht houdt.'], ['Het lukt alleen als je de weide in stukken verkoopt', 'Dat was een van de twee oplossingen van Hardin. Törbel bleef de alp delen.']] },
+  { vraag: 'Landen verlagen om de beurt hun belasting om bedrijven te lokken. Wat stopt zo’n race het best?', naar: 'race',
+    goed: ['Een bodem die voor iedereen geldt', 'Als er één land buiten valt, begint het daar opnieuw. Dat is de zwakke plek van elke bodem.'],
+    fout: [['Eén land dat het goede voorbeeld geeft', 'Dat land raakt bedrijven kwijt, en de rest gaat gewoon door.'], ['Niets, want de tarieven zakken altijd naar nul', 'In het echt stopte de daling rond 2019. Bedrijven willen ook wegen en scholen.']] },
+  { vraag: 'Elke partij houdt met 95 procent kans haar woord. Is een afspraak met twintig partijen dan veilig?', naar: 'velen',
+    goed: ['Nee, de kans dat ze allemaal trouw blijven is ongeveer een derde', 'Je moet 0,95 twintig keer met zichzelf vermenigvuldigen. Met elke partij erbij wordt de afspraak kwetsbaarder.'],
+    fout: [['Ja, want 95 procent van de afspraken blijft dan gewoon heel', 'Dat geldt voor één partij. Hier moet geen enkele van de twintig afhaken.'], ['Ja, want met meer partijen houden ze elkaar beter in de gaten', 'Dat zou kunnen helpen, maar in de som geeft elke extra partij ook een extra kans op een breuk.']] },
+  { vraag: 'Samen kun je een hert vangen, maar alleen als iedereen komt. Dat wil ook iedereen, zolang de rest er maar is. Wat is hier genoeg om het te laten lukken?', naar: 'welke', kop: 'Waarin verschillen ze?',
+    goed: ['Laten zien dat je komt', 'Er is geen verleiding om de rest te bedriegen, alleen wantrouwen. Loont het wel om de rest te bedriegen, dan is praten niet genoeg.'],
+    fout: [['Een hoge boete voor wie wegblijft', 'Dat kan, maar het is niet nodig. Wie zeker weet dat de rest komt, komt zelf ook.'], ['Zorgen dat niemand weet wat de rest doet', 'Dan groeit het wantrouwen juist, en blijft iedereen thuis.']] },
+  { vraag: 'In 1987 spraken landen af te stoppen met gassen die de ozonlaag aantasten. Waarom bleven er steeds minder landen buiten die afspraak?', naar: 'uitweg', kop: 'Het lukte met de ozonlaag',
+    goed: ['Buiten blijven werd duurder naarmate meer landen meededen', 'Wie niet tekende, mocht die stoffen niet meer verhandelen met wie dat wel deed. Ook waren er goede vervangers.'],
+    fout: [['Alle landen beloofden om zich voortaan netjes te gedragen', 'Een oproep verandert het spel niet. De handelsregel deed dat wel.'], ['Een wereldregering deelde boetes uit aan landen die weigerden', 'Boven landen staat niemand die boetes int. Een verdrag moet zichzelf overeind houden.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'gedragseconomie', vragen: [
+  { vraag: 'Iedereen maakt weleens een fout bij het kiezen. Welke fouten zijn voor gedragseconomen het belangrijkst?', naar: 'rekenaar',
+    goed: ['Fouten die iedereen dezelfde kant op maakt', 'Losse vergissingen heffen elkaar op. Een gedeelde afwijking verandert huizenprijzen en pensioenen.'],
+    fout: [['Fouten waar de meeste euro’s mee gemoeid zijn', 'Een dure vergissing van één persoon zegt weinig over hoe mensen kiezen. Het gaat om het patroon.'], ['Fouten van mensen die niet kunnen rekenen', 'Ook mensen die prima kunnen rekenen, wijken af. En ze doen dat vaak op dezelfde manier.']] },
+  { vraag: 'Kop levert € 100 op, munt kost je € 60. Waarom slaan veel mensen dat af?', naar: 'verlies',
+    goed: ['Het verlies weegt zwaarder dan de winst', 'Dat heet verliesaversie. Hoeveel zwaarder is nog niet uitgemaakt: schattingen lopen van 1,3 tot 2 keer.'],
+    fout: [['Gemiddeld verlies je geld met dit spel', 'Gemiddeld win je juist. Na honderd keer heb je zo’n € 2.000 over.'], ['Ze denken dat munt vaker valt dan kop', 'De kans is voor iedereen duidelijk gelijk. Het verschil zit in hoe de bedragen voelen.']] },
+  { vraag: 'Kaartjes kostten € 40. Het regent en je bent moe. Welke vraag moet je jezelf stellen?', naar: 'bezit', kop: 'Het geld is al weg',
+    goed: ['Welke avond heb ik nu liever?', 'De € 40 ben je in beide gevallen kwijt. Dat bedrag hoort niet meer in de keuze.'],
+    fout: [['Hoe zorg ik dat die € 40 niet verspild is?', 'Zo voelt het, maar door te gaan krijg je het geld niet terug.'], ['Had ik de kaartjes ook voor € 20 gekocht?', 'Dat ging over de dag dat je ze kocht. Vanavond verandert het niets.']] },
+  { vraag: 'Een winkel zet een peperdure camera naast twee gewone. Bijna niemand koopt hem. Waarom staat hij er toch?', naar: 'anker',
+    goed: ['De middelste lijkt nu redelijk', 'Mensen weten vaak niet wat iets waard is en kijken wat ernaast staat. Het midden voelt dan veilig.'],
+    fout: [['Klanten kiezen dan sneller de goedkoopste', 'In de proef werd juist de middelste de favoriet.'], ['Klanten denken dat alles in de winkel duur is', 'Het gaat om vergelijken. Naast een hoge prijs lijkt een gewone prijs juist mee te vallen.']] },
+  { vraag: 'Op zondagavond wil je om zes uur opstaan om te sporten. Om zes uur blijf je liggen. Wat is er gebeurd?', naar: 'later',
+    goed: ['De kleine beloning kwam heel dichtbij', 'Vlak voor de wekker telt uitslapen ineens veel zwaarder. Daarom helpt het om vooraf iets vast te leggen, zoals een afspraak.'],
+    fout: [['Je wilde eigenlijk nooit echt gaan sporten', '’s Avonds wilde je dat wel. Je kiest op twee momenten met een andere volgorde.'], ['Je had de avond ervoor verkeerd gerekend', 'Er is geen rekenfout. De waarden veranderen doordat het moment dichterbij komt.']] },
+  { vraag: 'Je mag tien munten verdelen met een onbekende. Weigert die jouw bod, dan krijgen jullie allebei niets. Je biedt 1 munt, en de ander weigert. Wat laat dat zien?', naar: 'delen',
+    goed: ['Mensen betalen om oneerlijkheid te straffen', 'Wie alleen rekent, zou die ene munt aannemen, want iets is meer dan niets. Ongeveer de helft wijst een bod onder een vijfde af.'],
+    fout: [['De ander heeft het spel niet begrepen', 'Dit gebeurt in honderden proeven, ook bij mensen die de regels goed kennen.'], ['Mensen geven niets om kleine bedragen', 'Dan zou het niet uitmaken wie het krijgt. Ze weigeren omdat de verdeling oneerlijk is.']] },
+  { vraag: 'Sinds 2020 sta je in Nederland als donor geregistreerd als je niets invult. Waarom gaf dat nauwelijks extra toestemming?', naar: 'duwtjes', kop: 'Eén vraag, drie formulieren',
+    goed: ['Na het formulier beslist de familie vaak nog mee', 'Bij "geen bezwaar" weigert die in 59 procent van de gevallen. Een standaard verandert vooral wat er op papier staat.'],
+    fout: [['Bijna iedereen vulde alsnog zelf "nee" in', 'Er kwamen wel meer nee-stemmen, maar een groot deel van de mensen vulde niets in.'], ['Een standaard heeft geen invloed op wat mensen kiezen', 'Op het formulier zelf juist wel. Dat hield bij herhaling goed stand.']] },
+  { vraag: 'Een duwtje is een kleine verandering die je keuze stuurt, zoals een andere zin in een brief. In vakbladen werken duwtjes veel beter dan bij twee overheidsteams die ook hun mislukte proeven lieten zien. Hoe komt dat vooral?', naar: 'duwtjes', kop: 'Hoeveel levert een duwtje op?',
+    goed: ['Vakbladen drukken vooral geslaagde proeven af', 'Dat verklaart ongeveer 70 procent. Klein kan nog steeds nuttig zijn, want een zin in een brief kost niets.'],
+    fout: [['De duwteams van de overheid deden hun werk slordiger', 'Zij werkten juist open: alle proeven telden mee, ook de mislukte.'], ['Amerikanen zijn minder gevoelig voor duwtjes dan anderen', 'Daar gaat het verschil niet over. Het zit in welke uitkomsten je te zien krijgt.']] }
+] };
