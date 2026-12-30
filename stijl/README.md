@@ -103,6 +103,11 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | De slijmzwam | dooiergeel met aubergine | Modak | Petrischaal van boven: geel is slijmzwam, bruin voedsel, lila het slijmspoor, rood wat hij vies vindt, blauw ben jij. Dikte van een buis is hoeveel erdoor stroomt |
 | Aandacht | markeerstiftgroen met inktpaars | Calistoga | Potlood en markeerstift: alles is bleek, een groene haal is waar aandacht op ligt. Roze is wat haar wegtrekt of kost |
 | Simone Weil | grijslila met lichtgeel | Marcellus | Licht en lood: geel licht is aandacht, donkerpaars lood is zwaarte of macht, mensen zijn een hoofd en een romp zonder gezicht |
+| Oneindigheid | turkoois met tapijtrood en koper | Limelight | Hotel uit de jaren dertig: boogdeuren en gasten zonder gezicht. Rood is wie er al was, goud wie erbij komt, turkoois de kamers en de lijst, paars wat in geen enkele lijst past |
+| Geheimschrift | legergroen met inktblauw | Kode Mono | Strookjes papier met letters, als telegrammen. Blauw is leesbaar, oranje geheim, geel sleutel, groen gekraakt, rood kan niet |
+| Leven buiten de aarde | lichtgroen met paars | Tilt Warp | Zekerheid is smal, onzekerheid is breed. Groen is leven of een mogelijk spoor, oranje een verklaring zonder leven, blauw water, paars wat de lezer kiest |
+| Dromen | zeeschuim met pruim | Limelight | Kijkdoos van karton met decorstukken. Roze is wat het brein opvoert, blauw het slapende lichaam, geel weten dat je droomt, groen wakker, rood de rem |
+| Taal | klei met lapisblauw | Calistoga | Kleitegels: elke klank of elk teken is een tegel. Klei is onbekend, blauw is gelezen, groen leert een kind, rood is verdwenen |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

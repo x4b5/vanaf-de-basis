@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="buitenaards-leven">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leven buiten de aarde, vanaf de basis</title>
+<meta name="description" content="Waar we zoeken, wat we zouden kunnen vinden en waarom het zo stil is. Beoordeel signalen, boor op Mars, zoek lucht bij een verre planeet en schat zelf de kans dat we alleen zijn.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="buitenaards.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Leven buiten de aarde</h1>
+    <div class="intro">
+      <p class="lede">Er is nergens anders leven gevonden. Geen bacterie, geen fossiel, geen radiosignaal. Wel zijn er een paar vreemde vlekken, gassen en piepjes. Deze pagina laat zien waar we zoeken, hoe sterk elke aanwijzing is en waarom niemand weet of we alleen zijn.</p>
+      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De natuurkunde staat ingeklapt. Stand: 30 december 2026.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    </div>
+  </div>
+  <canvas id="hemel" role="img" aria-label="Zesduizend vierhonderdachtentachtig paarse stippen, voor elke bekende planeet bij een andere ster een, en één groene stip: de aarde."></canvas>
+  <p class="kolom onder-hemel">Elke paarse stip is een bekende planeet bij een andere ster: 6.488 in december 2026. Op één wereld is leven gevonden.</p>
+</header>
+<main>
+<section class="gok" id="gok-vooraf"><div class="kolom">
+  <div><h2>Eerst jouw gok</h2><p>Hoe groot is de kans dat er in onze hele Melkweg, op dit moment, niemand anders is die we zouden kunnen horen?</p></div>
+  <div><label for="gok"><span>Kans dat we alleen zijn</span> <output id="o-gok" for="gok"></output></label><input type="range" id="gok" min="0" max="100" step="1" value="50"><p id="gok-tekst" class="uitkomst" aria-live="polite"></p></div>
+</div></section>
+<div class="kolom stukken">
+<section id="zeker" class="smalle">
+  <h2>Hoe zeker is wat je leest?</h2>
+  <p>Over dit onderwerp staan veel stellige verhalen in de krant. Daarom staat hier bij elke bewering hoe sterk het bewijs is. Let op het streepje: hoe breder, hoe minder we weten.</p>
+  <div class="zeker"><p><span class="wis w1">gemeten</span><br>Meerdere metingen, en onderzoekers zijn het eens.</p><p><span class="wis w2">waarschijnlijk</span><br>Past bij de metingen, maar er is ook iets voor aangenomen.</p><p><span class="wis w3">omstreden</span><br>De ene groep ziet het wel, de andere niet.</p><p><span class="wis w4">gok</span><br>Er is niets om aan te meten.</p></div>
+</section>
+<section class="stuk" id="een-voorbeeld">
+  <div class="praat">
+    <h2>We hebben maar één voorbeeld</h2>
+    <p>Alles wat leeft op aarde stamt af van één voorouder. Die leefde ongeveer 4,2 miljard jaar geleden, kort nadat de aarde bruikbaar werd. <span class="wis w2">waarschijnlijk</span></p>
+    <p>Dat klinkt als goed nieuws: als het hier zo snel ging, zal leven wel makkelijk ontstaan. Maar er zit een addertje onder het gras. Na dat begin duurde het nog ruim vier miljard jaar voor er iemand was die kon terugkijken. Een planeet waar leven laat begint, krijgt nooit terugkijkers.</p>
+    <p>In het proefje zie je zestien planeten waar wél iemand terugkijkt. Maak leven steeds zeldzamer en let op het begin.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-terug" role="img" aria-label="Zestien tijdlijnen van planeten waar uiteindelijk iemand terugkijkt, met het moment waarop leven begon."></svg>
+    <p class="legenda"><span><i style="background:#0c8a4d"></i>er is leven</span><span><i style="background:#8a3ffc"></i>iemand kijkt terug</span></p>
+    <label for="wacht"><span>Gemiddeld wachten tot leven begint</span> <output id="o-wacht" for="wacht"></output></label>
+    <input type="range" id="wacht" min="-1.5" max="5" step="0.1" value="-1.5">
+    <dl class="meters"><div><dt>Leven ontstaat op</dt><dd id="terug-leven"></dd></div><div><dt>Terugkijkers die een heel vroeg begin zien</dt><dd id="terug-vroeg"></dd></div></dl>
+    <p id="terug-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>Hoeveel zegt ons vroege begin dan wel?</summary><div class="diep-in">
+    <p>Het zegt iets, maar niet alles. In dit model past een vroeg begin hooguit vijf keer zo goed bij ‘leven ontstaat vlot’ als bij ‘leven is zeldzaam’:</p>
+    <div class="formule"><math display="block"><mrow><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>vroeg</mtext><mo>|</mo><mtext>vlot</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>vroeg</mtext><mo>|</mo><mtext>zeldzaam</mtext><mo stretchy="false">)</mo></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>0,2</mn><mo>/</mo><mn>1,1</mn></mrow></mfrac><mo>=</mo><mn>5,5</mn></mrow></math><p>Als leven zeldzaam is, ligt het begin gelijk verdeeld over de 1,1 miljard jaar die er zijn: 5,3 miljard jaar bruikbare aarde min 4,2 miljard jaar wachten op terugkijkers. De eerste 0,2 miljard jaar is daar een vijfde van.</p></div>
+    <p>David Kipping (Columbia) rekende het in 2025 uitgebreider uit. Met een voorouder van 4,2 miljard jaar oud komt hij op 13 tegen 1 vóór een vlot begin, op planeten die op de aarde lijken. Gebruik je alleen de oudste onomstreden fossielen, van 3,7 miljard jaar, dan is het 3 tegen 1. Hoe vaak zulke planeten voorkomen, zegt dat niet.</p>
+    <p>Of de rest van de weg moeilijk was, daarover botsen de meningen. Snyder-Beattie en collega’s leiden uit de late komst van de mens af dat intelligent leven heel zeldzaam is. Mills en collega’s stelden in 2025 dat er geen onwaarschijnlijke stappen waren: de aarde moest eerst genoeg zuurstof hebben, en daarna ging het snel.</p>
+  </div></details></div>
+</section>
+<section class="stuk om" id="signalen">
+  <div class="praat">
+    <h2>Waar zie je aan dat iets leeft?</h2>
+    <p>Kleine groene mannetjes verwacht niemand meer. Wie zoekt, zoekt naar sporen: een gas, een mineraal, een vorm of een ritme waar leven achter kan zitten.</p>
+    <p>Het lastige is dat de natuur zonder leven ook veel kan. Deze zes signalen zijn echt gemeten. Wat denk jij: leven of niet?</p>
+    <figure class="foto"><img src="foto/alh.jpg" width="500" height="341" alt="Grijze opname van een elektronenmicroscoop met een langgerekte, geribbelde vorm die op een worm lijkt." loading="lazy"><figcaption>Dit zit in een steen van Mars en is honderden keren dunner dan een haar. Beeld: <a href="https://commons.wikimedia.org/wiki/File:ALH84001_structures.jpg">NASA</a>, publiek domein, verkleind.</figcaption></figure>
+  </div>
+  <figure class="proef">
+    <div class="boven"><span id="sig-nr"></span><span class="tel" id="sig-rij" aria-hidden="true"></span></div>
+    <p id="sig-vraag" class="vraag" aria-live="polite"></p>
+    <div class="knoppen"><button type="button" id="sig-ja">Leven</button><button type="button" id="sig-nee">Geen leven</button></div>
+    <p id="sig-uit" class="uitkomst" aria-live="polite"></p>
+    <button type="button" id="sig-verder">Volgend signaal</button>
+    <p id="sig-eind" class="uitkomst" aria-live="polite" hidden></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>Waarom zuurstof met methaan zo’n sterk spoor is</summary><div class="diep-in">
+    <p>Een levende planeet houdt haar lucht uit evenwicht. Methaan verdwijnt in onze zuurstofrijke lucht in ongeveer twaalf jaar. Dat er toch methaan is, betekent dat er elk jaar honderden miljoenen tonnen bij komen.</p>
+    <div class="formule"><math display="block"><mrow><msub><mtext>CH</mtext><mn>4</mn></msub><mo>+</mo><mn>2</mn><mspace width="0.167em"/><msub><mtext>O</mtext><mn>2</mn></msub><mo>→</mo><msub><mtext>CO</mtext><mn>2</mn></msub><mo>+</mo><mn>2</mn><mspace width="0.167em"/><msub><mtext>H</mtext><mn>2</mn></msub><mtext>O</mtext></mrow></math><p>Zonder aanvoer loopt deze reactie door tot een van beide gassen op is.</p></div>
+    <p>Eén gas is veel zwakker bewijs. Zuurstof kan ook overblijven als fel sterlicht waterdamp splitst en de lichte waterstof ontsnapt. Methaan komt ook uit vulkanen en uit water dat met gesteente reageert. James Lovelock bedacht deze toets in de jaren zestig, Carl Sagan en collega’s probeerden hem in 1993 uit op metingen van de aarde.</p>
+  </div></details></div>
+</section>
+</div>
+<section class="vol" id="meetlat"><div class="kolom">
+  <div class="kopstuk"><h2>Zeven beweringen langs de meetlat</h2>
+  <div><p>In 2021 stelde NASA een schaal met zeven treden voor. Op de eerste is er een signaal. Pas op de zevende mag je zeggen dat er leven is gevonden. <b>Geen enkele bewering is voorbij de derde trede.</b></p>
+  <p>Een smal bolletje betekent dat onderzoekers het ongeveer eens zijn, een brede balk dat ze dat niet zijn. Klik op een rij en vergelijk wat er is gezien met wat er tegen pleit.</p></div></div>
+  <figure class="proef">
+    <svg id="p-lat" role="img" aria-label="Zeven beweringen over buitenaards leven, elk geplaatst op een schaal van nul tot zeven."></svg>
+    <div class="knoppen" id="lat-knoppen"></div>
+    <div aria-live="polite"><p id="lat-naam"></p><p id="lat-trede" class="uitkomst" style="min-height:1.6em"></p></div>
+    <div class="dossier"><div><h4>Wat er is gezien</h4><p id="lat-zag"></p></div><div><h4>Zonder leven kan het ook, want</h4><p id="lat-tegen"></p></div><div><h4>Wat zou helpen</h4><p id="lat-nodig"></p></div></div>
+    <p class="bij">Alleen de vlekken in de Marssteen zijn door de onderzoekers zelf ingedeeld, op trede 3. De andere plaatsen zijn onze lezing van de vakliteratuur.</p>
+  </figure>
+  <ol class="treden"><li>Er is een signaal dat van leven kan komen.</li><li>Het is geen vervuiling of storing.</li><li>Leven zou het op die plek kunnen maken.</li><li>Zonder leven kan het daar niet ontstaan.</li><li>Er is een tweede, ander signaal.</li><li>Nieuwe tegenwerpingen zijn weerlegd.</li><li>Vervolgonderzoek ziet het leven zelf.</li></ol>
+  <div class="kopstuk"><figure class="foto"><img src="foto/cheyava.jpg" width="1240" height="920" alt="Roodbruine steen met witte aders en lichte vlekjes met een donkere rand. In het Engels is een ‘leopard spot’ aangewezen." loading="lazy"><figcaption>De steen Cheyava Falls op Mars, juli 2024. De ‘luipaardvlekken’ zijn een tot twee millimeter groot. Beeld: <a href="https://commons.wikimedia.org/wiki/File:1-PIA26368-Perseverance_Finds_a_Rock_with_Leopard_Spots-annotated.png">NASA/JPL-Caltech/MSSS</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure>
+  <figure class="foto"><img src="foto/viking.jpg" width="960" height="472" alt="Rood, stenig landschap op Mars met diepe groeven in het zand en de robotarm van de lander." loading="lazy"><figcaption>De groeven die Viking 1 in de grond trok voor de proefjes. Het is nog steeds de enige keer dat er rechtstreeks naar levende wezens op een andere planeet is gezocht. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Mars_Viking_11d128.png">NASA, bewerkt door Roel van der Hoorn</a>, publiek domein, verkleind.</figcaption></figure></div>
+  <details class="diep"><summary>Waarom bijna geen bewering ooit wordt opgelost</summary><div class="diep-in">
+    <p>Jacob Haqq-Misra legde in december 2026 elf beweringen uit de jaren 1906 tot 2024 naast elkaar. Geen enkele had verklaringen zonder leven uitgesloten of een onafhankelijke tweede aanwijzing. Drie zijn er weerlegd, steeds omdat het signaal zelf niet bleek te kloppen. Vijf zijn nog te toetsen. Voor drie bestaat nu geen beslissende proef.</p>
+    <p>Hoe groot de kans is dat een vreemd signaal leven betekent, hangt af van hoe waarschijnlijk je leven daar vooraf vond:</p>
+    <div class="formule"><math display="block"><mrow><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>leven</mtext><mo>|</mo><mtext>signaal</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>geen</mtext><mo>|</mo><mtext>signaal</mtext><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>signaal</mtext><mo>|</mo><mtext>leven</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>signaal</mtext><mo>|</mo><mtext>geen</mtext><mo stretchy="false">)</mo></mrow></mfrac><mo>×</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>leven</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>geen</mtext><mo stretchy="false">)</mo></mrow></mfrac></mrow></math><p>De regel van Bayes. De meting levert de eerste breuk aan de rechterkant. De tweede weet niemand, en juist die loopt voor buitenaards leven tientallen nullen uiteen. Meer over deze regel staat bij <a href="../kansen/">kansen en statistiek</a>.</p></div>
+    <p>Daarom telt vooral of de noemer klein is: hoe goed kennen we alles wat het signaal zónder leven kan maken? Op Mars en Venus is die scheikunde nog lang niet compleet.</p>
+  </div></details>
+</div></section>
+<div class="kolom stukken">
+<section id="werelden" class="smalle">
+  <div class="kopstuk"><h2>Vijf plekken dichtbij</h2><div><p>Leven zoals wij het kennen heeft drie dingen nodig: vloeibaar water, bouwstoffen met koolstof, en energie. In ons zonnestelsel zijn vijf werelden waar dat misschien samenkomt, of ooit samenkwam.</p><p>Het verrassende is dat de beste kandidaten geen planeten zijn, maar ijzige manen. Daar is het water niet weg, maar zit het onder het ijs. Kies een wereld en klik op de cijfers.</p></div></div>
+  <figure class="proef">
+    <div class="knoppen" id="wereld-knoppen" role="group" aria-label="Kies een wereld"></div>
+    <p id="wereld-kort"></p>
+    <svg id="p-wereld" role="img"></svg>
+    <div class="cijferlijst" id="wereld-lijst" role="group" aria-label="Onderdelen"></div>
+    <p id="wereld-tekst" aria-live="polite"></p>
+    <p class="bij">De lagen zijn niet op schaal getekend.</p>
+  </figure>
+  <div class="kopstuk"><figure class="foto"><img src="foto/enceladus.jpg" width="960" height="594" alt="Donkere maan met een dunne verlichte rand, waaruit vijf lichtende pluimen omlaag de ruimte in spuiten." loading="lazy"><figcaption>Vier of vijf fonteinen bij de zuidpool van Enceladus, met de zon erachter. De zee spuit hier de ruimte in. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Enceladus_geysers_June_2009.jpg">NASA/JPL/Space Science Institute</a>, publiek domein, verkleind.</figcaption></figure>
+  <figure class="foto smal"><img src="foto/europa.jpg" width="800" height="800" alt="Bol van wit en blauwig ijs, vol bruine vlekken en lange rechte barsten." loading="lazy"><figcaption>Europa, in ongeveer de echte kleuren. De bruine barsten kunnen stoffen uit de zee bevatten. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Europa-moon.jpg">NASA/JPL/DLR</a>, publiek domein, verkleind.</figcaption></figure></div>
+  <div class="diepen"><details class="diep"><summary>Hoe blijft een zee vloeibaar zo ver van de zon?</summary><div class="diep-in">
+    <p>De maan wordt gekneed. Enceladus en Europa draaien in een licht ovale baan, zodat de aantrekkingskracht van hun planeet steeds iets verandert. Het gesteente en ijs vervormen en worden warm, zoals een paperclip die je heen en weer buigt.</p>
+    <div class="formule"><math display="block"><mrow><mi>P</mi><mo>∝</mo><mfrac><mrow><msup><mi>R</mi><mn>5</mn></msup><msup><mi>n</mi><mn>5</mn></msup><msup><mi>e</mi><mn>2</mn></msup></mrow><mi>Q</mi></mfrac></mrow></math><p>P is de warmte, R de straal van de maan, n hoe snel ze rondgaat, e hoe ovaal de baan is. Q zegt hoe weinig het binnenste wrijft en is de grote onbekende.</p></div>
+    <p>In november 2025 bleek dat Enceladus ook bij de noordpool warmte verliest. Samen met de zuidpool is het ongeveer 54 gigawatt. Dat klopt goed met de 50 tot 55 gigawatt die het kneden moet leveren. <span class="wis w2">waarschijnlijk</span> Dan kan de zee er al heel lang zijn, en dat is nodig als leven tijd kost. Voor vergelijkbare bronnen op aarde kun je terecht bij <a href="../diepzee/">de diepzee</a>.</p>
+  </div></details></div>
+</section>
+<section class="stuk" id="boren">
+  <div class="praat">
+    <h2>Op Mars moet je de grond in</h2>
+    <p>Marsrovers boorden tot nu toe hooguit zo’n zeven centimeter diep. Dat is een probleem. Mars mist een dikke dampkring, dus straling uit de ruimte raakt de grond en breekt organische stoffen langzaam af. <span class="wis w1">gemeten</span></p>
+    <p>Kies hoe diep je boort en hoe lang de steen al zo ligt. Groen is wat er nog heel is.</p>
+    <p>De steen met de koolstofketens lag pas 80 miljoen jaar aan de oppervlakte. Daarvoor zat hij veilig onder andere lagen. Zoeken op Mars is dus vooral zoeken naar plekken die net zijn blootgewaaid.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-boor" role="img" aria-label="Doorsnede van de Marsbodem met een boor en zestig moleculen, waarvan een deel nog heel is."></svg>
+    <label for="boor-d"><span>Diepte van de boor</span> <output id="o-boor-d" for="boor-d"></output></label>
+    <input type="range" id="boor-d" min="0" max="3" step="0.05" value="0">
+    <label for="boor-t"><span>Zo lang ligt de steen zo diep</span> <output id="o-boor-t" for="boor-t"></output></label>
+    <input type="range" id="boor-t" min="1" max="3.6" step="0.05" value="3">
+    <p>Nog heel: <output id="boor-over"></output></p>
+    <p id="boor-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>De som achter de boor</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mfrac><mi>N</mi><msub><mi>N</mi><mn>0</mn></msub></mfrac><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>k</mi><mspace width="0.167em"/><mi>D</mi><mspace width="0.167em"/><mi>t</mi></mrow></msup></mrow></math><p>N/N₀ is het deel dat over is, D de dosis per jaar, t de tijd en k de gevoeligheid van het molecuul.</p></div>
+    <p>De Marswagen Curiosity mat aan het oppervlak 76 milligray per jaar. Met die meting berekenden Hassler en collega’s in 2014 de dosis dieper: 36,4 op één meter, 8,7 op twee en 1,8 op drie. Zij schatten dat van kleine moleculen vlak onder het oppervlak na 650 miljoen jaar nog een duizendste over is. Daaruit volgt k = 0,14 per miljoen gray, en daarmee rekent het proefje.</p>
+    <p>Wat het weglaat: sommige moleculen gaan veel sneller stuk, vooral naast bepaalde zouten. Net onder het oppervlak is de dosis bovendien iets hoger dan erop, en de tussenliggende dieptes zijn geschat.</p>
+  </div></details></div>
+</section>
+<section class="stuk om" id="lucht">
+  <div class="praat">
+    <h2>Een vleugje lucht op veertig lichtjaar</h2>
+    <p>Naar een planeet bij een andere ster kunnen we niet toe. Wel schuift zo’n planeet soms precies voor haar ster langs. Een beetje sterlicht gaat dan door haar lucht, en elk gas haalt daar zijn eigen kleuren uit.</p>
+    <p>Het gaat om heel weinig. Bij de beste kandidaat, TRAPPIST-1e, houdt lucht zoals de onze ongeveer 70 miljoenste deel van het licht tegen. De telescoop James Webb zit daarmee op zijn grens. Of er lucht is, weet na de eerste metingen nog niemand. <span class="wis w3">omstreden</span></p>
+    <p>Probeer het zelf. Je weet vooraf niet of deze planeet lucht heeft.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-lucht" role="img" aria-label="Zesendertig metingen met foutstreepjes over verschillende kleuren infrarood licht."></svg>
+    <label for="keer"><span>Zo vaak zie je haar voorbijkomen</span> <output id="o-keer" for="keer"></output></label>
+    <input type="range" id="keer" min="1" max="60" step="1" value="4">
+    <div class="knoppen"><button type="button" id="lucht-ja">Er is lucht</button><button type="button" id="lucht-nee">Kale rots</button><button type="button" id="lucht-nieuw" hidden>Nieuwe planeet</button><button type="button" id="vlekken" aria-pressed="false">Ster met vlekken</button></div>
+    <p id="lucht-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen">
+  <details class="diep"><summary>Waarom kleine rode sterren, en waarom die zo lastig zijn</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>δ</mi><mo>≈</mo><mfrac><mrow><mn>2</mn><msub><mi>R</mi><mi>p</mi></msub><mspace width="0.167em"/><mi>n</mi><mi>H</mi></mrow><msubsup><mi>R</mi><mo>*</mo><mn>2</mn></msubsup></mfrac></mrow></math><p>δ is het extra licht dat de lucht tegenhoudt, R<sub>p</sub> de straal van de planeet, R<sub>*</sub> die van de ster. H is de schaalhoogte: de hoogte waarover de lucht ongeveer drie keer zo dun wordt, bij ons 8,5 kilometer. n is het aantal schaalhoogten dat meedoet, hier 5.</p></div>
+    <p>Voor de aarde voor de zon geeft dit 1 miljoenste. TRAPPIST-1 is acht keer kleiner dan de zon, en dan is het 72 miljoenste. Daarom kijkt Webb naar kleine sterren.</p>
+    <p>Die sterren zijn alleen onrustig. Ze hebben donkere vlekken, die in het spectrum hun eigen bulten maken. Vaker kijken helpt dan niet, want de fout middelt niet uit. Vier waarnemingen van TRAPPIST-1e uit 2023 pasten bij stikstof met wat methaan, maar volgens een latere studie is het eerder de ster zelf. Een nieuw programma kijkt vijftien keer, telkens met de kale buurplaneet b erbij als ijkpunt.</p>
+    <p>De ruis van 160 miljoenste per waarneming in het proefje is een ronde aanname.</p>
+  </div></details>
+  <details class="diep"><summary>Het verhaal van K2-18b</summary><div class="diep-in">
+    <p>In april 2025 meldde een groep uit Cambridge dimethylsulfide bij de planeet K2-18b, op 124 lichtjaar, met een zekerheid van 3 sigma. Dat betekent: als er niets is, zie je dit door toeval ongeveer 3 op de 1000 keer. Voor een ontdekking is 5 sigma de gewoonte.</p>
+    <p>Andere groepen namen dezelfde metingen opnieuw door. Met meer soorten gassen in het model paste ook gewoon ethaan. Fernández-Rodríguez en collega’s testten in 2026 twaalf manieren om de gegevens te verwerken. Methaan bleef bijna altijd overeind, boven de 3 sigma. <span class="wis w1">gemeten</span> Dimethylsulfide verdween. <span class="wis w3">omstreden</span></p>
+    <p>De les gaat over keuzes: welke gassen je toelaat in het model, bepaalt mee wat je vindt.</p>
+  </div></details>
+  </div>
+</section>
+<section class="stuk" id="niets">
+  <div class="praat">
+    <h2>Ook niets vinden is een antwoord</h2>
+    <p>Stel dat een grote telescoop tientallen planeten bekijkt die op de aarde lijken, en nergens leven ziet. Is dat dan mislukt? Nee. Het zegt dat leven niet overal is.</p>
+    <p>Hoeveel het zegt, hangt af van hoe goed je leven zou herkennen als het er was.</p>
+    <p>De telescoop die dit moet doen, het Habitable Worlds Observatory van NASA, wil minstens 25 planeten bekijken. Hij gaat op zijn vroegst in de jaren veertig de lucht in, en zijn budget staat onder druk.</p>
+  </div>
+  <figure class="proef">
+    <svg id="p-niets" role="img" aria-label="Balk met het aandeel levende planeten dat nog mogelijk is."></svg>
+    <label for="aantal-pl"><span>Bekeken planeten, nergens leven</span> <output id="o-aantal-pl" for="aantal-pl"></output></label>
+    <input type="range" id="aantal-pl" min="1" max="100" step="1" value="25">
+    <label for="opmerk"><span>Kans dat je leven opmerkt als het er is</span> <output id="o-opmerk" for="opmerk"></output></label>
+    <input type="range" id="opmerk" min="5" max="100" step="5" value="50">
+    <p id="niets-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>De som, en waar hij ophoudt</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mi>f</mi><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>=</mo><mn>0,05</mn></mrow></math><p>f is het aandeel planeten met leven, q de kans dat je het opmerkt en n het aantal bekeken planeten. Bij een grotere f zou je in 95 van de 100 gevallen wel iets hebben gezien.</p></div>
+    <p>Daniel Angerhausen en collega’s kwamen in 2025 met een uitgebreidere berekening op 40 tot 80 planeten. Vind je daar niets, dan heeft minder dan 10 tot 20 procent leven. Hier krijg je dat met een opmerkkans van ongeveer 35 procent. Zelfs 10 procent zou in de Melkweg nog miljarden levende planeten betekenen.</p>
+  </div></details></div>
+</section>
+</div>
+<section class="vol" id="luisteren"><div class="kolom">
+  <div class="kopstuk"><h2>Luisteren, en niets horen</h2>
+  <div><p>Bacteriën zenden niet, maar misschien is er iemand die dat wel doet. In 1960 richtte Frank Drake als eerste een radiotelescoop op twee sterren. Sindsdien is er veel gezocht. In december 2026 verscheen de grootste zoektocht tot nu: de telescoop MeerKAT keek naar 18 groepen sterrenstelsels met samen 2 biljoen sterren. Van de 6,3 miljoen piepjes kwamen ze allemaal van onszelf. <span class="wis w1">gemeten</span></p>
+  <p>Dat klinkt als een duidelijk antwoord. Maar op die afstand hoor je alleen een zender die meer vermogen heeft dan de hele zon. Al het zoeken tot 2018 samen, over alle richtingen, golflengtes en sterktes, komt neer op dit:</p></div></div>
+  <p class="reuzengetal"><b>1 bubbelbad</b><span>water bekeken, uit alle oceanen van de aarde.<br>Wie daar geen vis in ziet, weet nog weinig over de zee.</span></p>
+  <div class="kopstuk">
+  <figure class="foto"><img src="foto/wow.jpg" width="960" height="542" alt="Computeruitdraai met rijen cijfers. De reeks 6EQUJ5 is rood omcirkeld, ernaast staat met pen: Wow!" loading="lazy"><figcaption>Op 15 augustus 1977 ving een telescoop in Ohio 72 seconden lang een sterk signaal op. Jerry Ehman schreef er ‘Wow!’ bij. Het kwam nooit terug. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Wow_signal.jpg">Big Ear Radio Observatory en NAAPO</a>, publiek domein.</figcaption></figure>
+  <div><h3>Het beroemdste piepje</h3><p>Het Wow-signaal had alles wat je van een zender verwacht: sterk, smal en op de golflengte van waterstof, het meest voorkomende element. Een nieuwe analyse uit 2025 maakt het zelfs vier keer sterker dan gedacht. De onderzoekers denken aan een wolk waterstof die kort oplichtte. <span class="wis w3">omstreden</span></p><p>Eén keer is geen keer. Zonder herhaling kan niemand het toetsen, en dus blijft het liggen.</p></div>
+  </div>
+  <details class="diep"><summary>Hoe je een zoektocht met een oceaan vergelijkt</summary><div class="diep-in">
+    <p>Een radiosignaal kan op veel manieren aan je voorbijgaan. Jason Wright en collega’s telden in 2018 acht: twee richtingen aan de hemel, de afstand, de sterkte, de frequentie, de bandbreedte, hoe vaak het zich herhaalt en hoe de golf trilt. Samen vormen die een ruimte met acht dimensies. Tel op welk deel van die ruimte alle zoektochten hebben bekeken, en je komt op 6 × 10⁻¹⁸.</p>
+    <p>Alle oceanen samen bevatten 1,3 × 10²¹ liter. Hetzelfde deel daarvan is 8.000 liter: een groot bubbelbad. Sindsdien is er flink meer gezocht, maar de verhouding verandert er niet wezenlijk door.</p>
+    <p>Andersom zijn wij ook niet zo hoorbaar. De krachtigste straal die we ooit uitzonden, de radar van Arecibo, zou met onze eigen techniek op 12.000 lichtjaar te horen zijn. Maar dat is een smalle bundel, en hij is pas enkele tientallen jaren onderweg.</p>
+  </div></details>
+</div></section>
+<div class="kolom stukken">
+<section class="stuk om" id="stil">
+  <div class="praat">
+    <h2>Waarom is het zo stil?</h2>
+    <p>De Melkweg is meer dan tien miljard jaar oud. Een beschaving die van ster naar ster trekt, zou haar in een paar miljoen jaar kunnen vullen. <span class="wis w4">gok</span> Dus waar is iedereen? Die vraag wordt toegeschreven aan Enrico Fermi, aan een lunchtafel in 1950.</p>
+    <p>Eén mogelijk antwoord is tijd. Misschien zijn er veel beschavingen geweest, maar nooit twee tegelijk in elkaars buurt. Draai aan de knoppen en zoek uit wanneer een gesprek mogelijk wordt.</p>
+  </div>
+  <figure class="proef">
+    <canvas id="p-melk" role="img" aria-label="De Melkweg van boven, met groene stippen voor beschavingen die nu zenden en een cirkel rond ons tot de waarschijnlijke naaste buur."></canvas>
+    <p class="legenda"><span><i style="background:#0c8a4d"></i>zendt nu</span><span><i style="background:#8a3ffc"></i>wij, met een cirkel tot de buren</span></p>
+    <label for="om"><span>Er komt een zender bij, elke</span> <output id="o-om" for="om"></output></label>
+    <input type="range" id="om" min="1" max="8" step="0.1" value="4">
+    <label for="zendt"><span>Elke zender blijft aan</span> <output id="o-zendt" for="zendt"></output></label>
+    <input type="range" id="zendt" min="2" max="8" step="0.1" value="3">
+    <dl class="meters"><div><dt>Nu aan het zenden</dt><dd id="melk-n"></dd></div><div><dt>Naaste buur, ongeveer</dt><dd id="melk-d"></dd></div></dl>
+    <p id="melk-tekst" class="uitkomst hoog" aria-live="polite"></p>
+  </figure>
+  <div class="diepen"><details class="diep"><summary>Andere verklaringen, en wat ervoor pleit</summary><div class="diep-in">
+    <p><b>Er is bijna niemand.</b> Eén of meer stappen op weg naar techniek zijn heel onwaarschijnlijk. Robin Hanson noemde dat in 1996 het grote filter. Ligt het achter ons, dan hebben we geluk gehad. Ligt het voor ons, dan niet. Een levende microbe op Mars, los van het leven op aarde ontstaan, zou daarom ook een beetje slecht nieuws zijn. <span class="wis w4">gok</span></p>
+    <p><b>Reizen loont niet.</b> Jonathan Carroll-Nellenback en collega’s rekenden in 2019 na dat sterren onderweg genoeg langs elkaar schuiven om een beschaving mee te dragen. Maar in hun model blijven ook dan vaak grote stukken leeg. <span class="wis w4">gok</span></p>
+    <p><b>We hebben nauwelijks gezocht.</b> Dit is de enige verklaring waarvan we zeker weten dat ze klopt. <span class="wis w1">gemeten</span> Of ze genoeg is, weten we niet.</p>
+    <p>Het proefje gebruikt N = duur / tijd tussen twee zenders, en verdeelt ze gelijkmatig over een schijf van 100.000 lichtjaar breed. De helft van de keren zit de dichtstbijzijnde dan binnen:</p>
+    <div class="formule"><math display="block"><mrow><mi>d</mi><mo>=</mo><mi>R</mi><mspace width="0.167em"/><msqrt><mfrac><mrow><mi>ln</mi><mspace width="0.167em"/><mn>2</mn></mrow><mi>N</mi></mfrac></msqrt></mrow></math><p>R is de straal van de schijf. Bij minder dan een paar honderd zenders is dit grof, want de rand en de drukte in het midden tellen dan mee.</p></div>
+  </div></details></div>
+</section>
+</div>
+<section class="vol" id="schatten"><div class="kolom">
+  <div class="kopstuk"><h2>Schat zelf de kans dat we alleen zijn</h2>
+  <div><p>Frank Drake zette in 1961 de stappen op een rij. Vermenigvuldig ze en je hebt het aantal beschavingen dat nu zendt. Twee stappen zijn intussen grotendeels gemeten: er ontstaan één tot drie sterren per jaar, en per ster is er gemiddeld 0,15 tot 1,5 rotsplaneet waar water vloeibaar kan zijn. <span class="wis w2">waarschijnlijk</span></p>
+  <p>De andere drie zijn aan jou. Elke stap heeft twee grepen: <b>minstens</b> en <b>hoogstens</b>. Weet je iets niet zeker, trek ze dan uit elkaar. De computer trekt 20.000 keer een lot tussen jouw grenzen.</p></div></div>
+  <div class="proef">
+    <div class="knoppen" role="group" aria-label="Begin met de aannames van iemand anders"><button type="button" data-keuze="een">Eén gok per stap</button><button type="button" data-keuze="drake">Drake, 1961</button><button type="button" data-keuze="vol">Zonnig</button><button type="button" data-keuze="leeg">Somber</button><button type="button" data-keuze="sandberg">Oxford, 2018</button></div>
+    <div class="schat">
+      <div><div id="stappen"></div></div>
+      <div>
+        <dl class="uitslag"><div><dt>Alleen in de Melkweg</dt><dd id="kans-melk"></dd></div><div><dt>Alleen in alles wat we kunnen zien</dt><dd id="kans-heel"></dd></div><div><dt>Jouw gok van het begin</dt><dd id="kans-gok"></dd></div></dl>
+        <svg id="p-kans" role="img" aria-label="Verdeling van de uitkomsten: het aantal beschavingen dat nu zendt."></svg>
+        <p id="kans-tekst" class="uitkomst hoog" aria-live="polite"></p>
+      </div>
+    </div>
+    <h3>Waar zit de onzekerheid?</h3>
+    <svg id="p-breed" role="img" aria-label="De vijf stappen als balken langs dezelfde liniaal. De gemeten stappen zijn heel smal."></svg>
+    <p id="breed-tekst" class="uitkomst" aria-live="polite"></p>
+    <p class="bij">Langs dezelfde liniaal: hoe breder de balk, hoe meer nullen de laagste en de hoogste waarde verschillen.</p>
+  </div>
+  <div class="kopstuk"><h3>Wat hier gebeurt</h3><div><p>Met één beste gok per stap krijg je altijd één getal, vaak een groot getal. Dat voelt als kennis. Laat je zien hoe weinig we weten, dan blijkt dezelfde som ook heel goed op nul uit te komen.</p>
+  <p>Drie onderzoekers uit Oxford deden dit in 2018, met voor elke stap de grenzen die zij verdedigbaar vonden. Hun gemiddelde kwam uit op 27 miljoen beschavingen. Toch was de kans dat we alleen in de Melkweg zijn <b>52 procent</b>, en in het hele zichtbare heelal <b>38 procent</b>. Trokken ze alleen lootjes uit getallen die eerder in vakbladen stonden, dan werd het 30 en 10 procent. <span class="wis w4">gok</span></p>
+  <p>De stilte is dan geen raadsel meer. Ze past gewoon bij wat we niet weten.</p></div></div>
+  <details class="diep"><summary>De vergelijking, en hoe wij haar narekenen</summary><div class="diep-in">
+    <div class="formule"><math display="block"><mrow><mi>N</mi><mo>=</mo><msub><mi>R</mi><mo>*</mo></msub><mo>·</mo><msub><mi>f</mi><mi>p</mi></msub><mo>·</mo><msub><mi>n</mi><mi>e</mi></msub><mo>·</mo><msub><mi>f</mi><mi>l</mi></msub><mo>·</mo><msub><mi>f</mi><mi>i</mi></msub><mo>·</mo><msub><mi>f</mi><mi>c</mi></msub><mo>·</mo><mi>L</mi></mrow></math><p>De vergelijking van Drake. R<sub>*</sub> is het aantal nieuwe sterren per jaar, f<sub>p</sub> · n<sub>e</sub> het aantal geschikte planeten per ster, f<sub>l</sub> het deel waar leven ontstaat, f<sub>i</sub> · f<sub>c</sub> het deel daarvan dat intelligent wordt en zendt, en L hoe lang dat duurt in jaren.</p></div>
+    <p>Tussen jouw grenzen is elke macht van tien even waarschijnlijk. ‘Alleen in de Melkweg’ betekent hier N kleiner dan 1, ‘alleen in alles wat we zien’ N kleiner dan 10⁻¹⁰, dezelfde grenzen als in het artikel van Sandberg, Drexler en Ord.</p>
+    <p>De knop ‘Oxford, 2018’ gebruikt hun tabel 1. Voor het ontstaan van leven nemen zij een toevalsproces met een onzekerheid van vijftig machten van tien. Onze berekening geeft 52 en 39 procent, hun artikel 52 en 38. De knop ‘Drake, 1961’ geeft als uitersten 20 en 50 miljoen, gelijk aan de overgeleverde schatting van die bijeenkomst.</p>
+    <p><b>Kritiek.</b> Vijftig machten van tien is zelf een keuze. Wie leven als een vrij vanzelfsprekend gevolg van scheikunde ziet, kiest een veel smallere balk en komt op gezelschap uit. En het aantal geschikte planeten is gemeten bij sterren zoals de zon; dat we het ook voor kleine rode sterren gebruiken, is een aanname.</p>
+  </div></details>
+</div></section>
+<div class="kolom stukken">
+<section id="experts" class="stuk">
+  <div class="praat"><h2>En wat denken onderzoekers?</h2>
+  <p>In 2024 kregen 521 astrobiologen de vraag of er waarschijnlijk ergens buiten de aarde eenvoudig leven is. Bijna 87 procent zei ja, minder dan 2 procent nee. Bij intelligent leven was 10 procent het oneens.</p>
+  <p>Dat is een mening, geen meting. Wie dit vak kiest, denkt er misschien vooraf al rooskleurig over. Al waren biologen en natuurkundigen van buiten het vak het voor eenvoudig leven even vaak eens: 88 procent.</p></div>
+  <figure class="foto"><img src="foto/stip.jpg" width="960" height="640" alt="Donkere ruimte met een lichtbaan waarin één piepklein wit puntje te zien is." loading="lazy"><figcaption>Het puntje in de lichtbaan is de aarde, in 1990 gefotografeerd door Voyager 1 op 6 miljard kilometer. Alle leven waarvan we zeker weten, past in dat ene puntje. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Pale_Blue_Dot_from_Voyager_1_-_PIA23645.png">NASA/JPL-Caltech</a>, publiek domein, verkleind en bijgesneden.</figcaption></figure>
+</section>
+<section id="straks" class="smalle">
+  <h2>Wat er onderweg is</h2>
+  <ul class="reis">
+    <li><b>eind 2027</b><span>NASA besluit op zijn vroegst hoe het verder moet met de monsters van Mars. Het Congres stopte het oorspronkelijke plan in 2026. De boorkern van Cheyava Falls zit nog in de rover.</span></li>
+    <li><b>2028 en 2031</b><span>De Chinese missie Tianwen-3 vertrekt naar Mars en moet als eerste Marsgrond terugbrengen, van twee meter diep. Ze landt niet bij Cheyava Falls.</span></li>
+    <li><b>april 2030</b><span>Europa Clipper komt aan bij Jupiter. Op 3 december 2026 kreeg hij zijn laatste zwieper van de aarde.</span></li>
+    <li><b>2030</b><span>De Europese rover Rosalind Franklin landt op Mars en boort tot twee meter. Vertrek: eind 2028.</span></li>
+    <li><b>juli 2031</b><span>De Europese sonde Juice komt aan bij Jupiter en onderzoekt drie ijsmanen, waaronder Europa.</span></li>
+    <li><b>2034</b><span>De drone Dragonfly landt op Titan. Vertrek: juli 2028.</span></li>
+    <li><b>jaren veertig</b><span>Het Habitable Worlds Observatory zoekt lucht en leven bij tientallen planeten. ESA werkt aan een missie die op Enceladus landt; een datum is er niet.</span></li>
+  </ul>
+  <p class="bij">Data van eind 2026. Ruimtemissies lopen vaak vertraging op.</p>
+</section>
+<section id="open" class="smalle">
+  <h2>Wat we weten en wat niet</h2>
+  <ul class="weten">
+    <li><h3>Dit staat vast</h3><p>Planeten zijn heel gewoon, ook kleine van rots. Organische stoffen zijn overal, tot in kometen. Er is vloeibaar water buiten de aarde.</p></li>
+    <li><h3>Dit staat open</h3><p>Hoe leven uit scheikunde ontstaat, en dus hoe vaak. Op die ene stap hangt bijna de hele schatting.</p></li>
+    <li><h3>Wat zou alles veranderen</h3><p>Een tweede voorbeeld. Vind je in één zonnestelsel twee keer leven dat los van elkaar begon, dan kan het geen zeldzaam toeval zijn.</p></li>
+    <li><h3>Lees verder</h3><p><a href="../oerknal/">De oerknal</a> over waar de atomen vandaan komen, <a href="../evolutie/">evolutie</a> over wat er na het begin gebeurt, en <a href="../diepzee/">de diepzee</a> over leven zonder zonlicht.</p></li>
+  </ul>
+</section>
+<section id="bronnen" class="smalle">
+  <h2>Bronnen</h2>
+  <ul class="literatuur">
+    <li><a href="https://arxiv.org/abs/1806.02404">Sandberg, Drexler en Ord, Dissolving the Fermi Paradox (2018)</a>. De schatting met onzekerheid.</li>
+    <li><a href="https://www.planetary.org/articles/a-biosignature-on-mars-unpacking-perseverances-cheyava-falls-find">Planetary Society, gesprek met Joel Hurowitz over Cheyava Falls (2025)</a>. Over het artikel in Nature van 10 september 2025 en de indeling op trede 3.</li>
+    <li><a href="https://earthsky.org/space/organics-on-mars-fatty-acids-curiosity-rover/">EarthSky over de koolstofketens op Mars (februari 2026)</a>. Samenvatting van het artikel in Astrobiology.</li>
+    <li><a href="https://www.aanda.org/articles/aa/full_html/2026/06/aa57718-25/aa57718-25.html">Fernández-Rodríguez e.a., K2-18b (2026)</a> en <a href="https://arxiv.org/abs/2504.12267">Madhusudhan e.a. (2025)</a>. De nieuwe analyse en de oorspronkelijke bewering.</li>
+    <li><a href="https://arxiv.org/html/2512.07695v1">Het programma voor TRAPPIST-1e en b (2025)</a>. Waarom de ster het zo lastig maakt.</li>
+    <li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/47DFDEF0AE844CE008597E991D4BA644/S1743921324001509a.pdf/venus-phosphine-updates-and-lessons-learned.pdf">Clements, Venus Phosphine</a>. Van een van de ontdekkers, dus van één kant bekeken.</li>
+    <li><a href="https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Cassini_proves_complex_chemistry_in_Enceladus_ocean">ESA (2025)</a>, <a href="https://www.jpl.nasa.gov/news/nasa-cassini-data-reveals-building-block-for-life-in-enceladus-ocean/">NASA (2023)</a> en <a href="https://www.physics.ox.ac.uk/news/saturns-icy-moon-may-host-stable-ocean-fit-life">Oxford (2025)</a> over Enceladus.</li>
+    <li><a href="https://www.jpl.nasa.gov/news/nasas-juno-measures-thickness-of-europas-ice-shell">NASA over het ijs van Europa (2026)</a> en <a href="https://www.scientificamerican.com/article/new-views-of-saturns-moon-titan-and-jupiters-moon-europa-complicate-ocean/">Scientific American over Titan en Europa</a>.</li>
+    <li><a href="https://astrobiology.com/2026/12/24/this-paper-applies-the-five-questions-of-the-standards-of-evidence-framework-developed-by-meadows-et-al/">Haqq-Misra, elf beweringen vergeleken (december 2026)</a> en <a href="https://www.nasa.gov/solar-system/are-we-alone-in-the-universe-nasa-calls-for-new-framework/">NASA over de schaal met zeven treden (2021)</a>.</li>
+    <li><a href="https://www.scienceintheclassroom.org/research-papers/curiosity-tells-all-about-mars-radiation-environment">Hassler e.a., straling op Mars (Science, 2014)</a>.</li>
+    <li><a href="https://arxiv.org/abs/1809.07252v3">Wright, Kanodia en Lubar, hoeveel is er gezocht? (2018)</a> en <a href="https://www.martincid.com/science/seti-galaxy-clusters-2-trillion-stars-meerkat-no-technosignatures/">een verslag van de zoektocht met MeerKAT (december 2026)</a>. Het artikel van Uno e.a. staat in The Astronomical Journal.</li>
+    <li><a href="https://arxiv.org/abs/2504.05993">Kipping (2025)</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7997718">Snyder-Beattie e.a. (2021)</a> en <a href="https://pure.psu.edu/en/publications/a-reassessment-of-the-hard-steps-model-for-the-evolution-of-intel/">Mills e.a. (2025)</a> over het vroege begin en de late mens.</li>
+    <li><a href="https://carnegiescience.edu/occurrence-rocky-habitable-zone-planets-around-solar-stars-kepler-data">Bryson e.a., hoeveel geschikte planeten? (2021)</a> en <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a>, 6.488 planeten op 17 december 2026.</li>
+    <li><a href="https://www.eurekalert.org/news-releases/1079559">Angerhausen e.a., wat als we niets vinden? (2025)</a>, <a href="https://www.eurekalert.org/news-releases/1072482">Sheikh e.a., hoe ver zijn wij te horen? (2025)</a> en <a href="https://earthsky.org/space/do-aliens-exist-we-studied-what-scientists-really-think/">Vickers e.a., wat denken onderzoekers? (2025)</a>.</li>
+    <li>Missies: <a href="https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/">Europa Clipper</a>, <a href="https://earthsky.org/space/esas-juice-mission-explore-jupiters-icy-moons-ganymede/">Juice</a>, <a href="https://en.wikipedia.org/wiki/Rosalind_Franklin_(rover)">Rosalind Franklin</a>, <a href="https://en.wikipedia.org/wiki/Dragonfly_(Titan_space_probe)">Dragonfly</a>, <a href="https://www.cp24.com/news/world/2026/10/12/nasa-may-already-have-proof-life-once-existed-on-another-planet-scientists-might-never-get-to-find-out/">Marsmonsters en Tianwen-3</a>, <a href="https://www.planetary.org/articles/a-late-push-for-a-nasa-authorization-and-why-it-matters-for-science">besluit van het Congres</a>, <a href="https://en.wikipedia.org/wiki/Habitable_Worlds_Observatory">Habitable Worlds Observatory</a>.</li>
+  </ul>
+</section>
+</div>
+</main>
+<footer class="kolom"><p>Nagekeken op 30 december 2026. De proefjes zijn vereenvoudigde rekenmodellen; wat ze weglaten staat in de verdieping. Bekende geschiedenis, zoals de pulsar van 1967 en de proefjes van Viking, komt deels uit algemene kennis.</p></footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="model.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="begin.js?v=1"></script>
+<script src="bewijs.js?v=1"></script>
+<script src="ver.js?v=1"></script>
+<script src="kans.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
