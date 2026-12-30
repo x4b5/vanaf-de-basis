@@ -23,6 +23,8 @@ De voordeur van een reeks Nederlandstalige leersites: **https://x4b5.github.io/v
 - Software engineering in 2027: je volgt één regel code van tekst tot processor en van test tot klant, en geeft hetzelfde werk daarna aan een agent, staat in deze repo in `software-engineering/`
 - Muziekproductie: je neemt op, edit, mixt en mastert één nummer in vijf sporen, speelt met clips zoals in Ableton Live, en leest hoe Live werkt en hoe je het met Claude bedient, staat in deze repo in `muziekproductie/`
 - AI en het milieu: je legt AI naast een douche, een hamburger en een vlucht, en rekent je eigen jaar uit, staat in deze repo in `ai-en-milieu/`
+- Notenleer: je volgt Vader Jacob van klank naar papier, verplaatst hem, tikt het ritme, zingt hem in canon en maakt hem mineur, staat in deze repo in `notenleer/`
+- Synthesizers: je bouwt een klank uit oscillator, filter en verloop, bespeelt elf instrumenten uit de geschiedenis en maakt het acidgeluid van de TB-303, staat in deze repo in `synthesizers/`
 
 Nieuw onderwerp: een deur in `index.html` (met `data-onderwerp`), een regel op dezelfde plek in `PLEKKEN` in `huis.js` en een
 kleur en letter in `stijl/helder.css`. De cijfers in het huis en bij de deuren volgen de volgorde.
@@ -146,6 +148,16 @@ In `ai-en-milieu/` is alles een vierkant op schaal: het oppervlak is de uitstoot
 gereedschap, `vergelijk.js` de schatting en de hokjes in de kop, `datacenter.js` de doorsnede en de taken, `jaar.js` de eigen rekenhulp en de veranderingen, `wereld.js` alle AI samen en het gat in de rekening, `diep.js` de verdieping.
 De cijfers zijn van 29 december 2026. Snel verouderen het verbruik per taak (`TAKEN`), het stroomverbruik van AI (`WERELD`), het aantal gebruikers en berichten van ChatGPT, de rechtszaak bij Memphis en de grafiek van het CBS (elk jaar in november).
 De foto's in `ai-en-milieu/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `notenleer/` is één liedje de rode draad: Vader Jacob, als trappen van de ladder in `theorie.js`. Daar staan ook de toonnamen, ladders, akkoorden en het ruwheidsmodel, zonder browser, dus ook in Node na te rekenen.
+`schrift.js` tekent bladmuziek en klavieren als SVG, met tekens uit `tekens.js` (omgezet uit het lettertype Bravura, SIL Open Font License). `klank.js` maakt al het geluid; er zijn geen geluidsbestanden. Daarna een bestand per onderdeel: `kop.js`,
+`hoogte.js`, `ladder.js`, `balk.js`, `ritme.js`, `samen.js` (canon en akkoorden), `mineur.js` en `blad.js` (uitvoeringstekens en liedjes raden). Een liedje erbij om te raden: een regel in `LIEDJES` in `theorie.js`, plus toonsoort en hint in `blad.js`.
+De foto's in `notenleer/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
+
+In `synthesizers/` zit geen enkel geluidsbestand. `motor.js` rekent al het geluid uit en draait op twee plekken: als AudioWorklet in de browser, en gewoon op de pagina (of in Node) voor de tekeningen en om na te rekenen. Daarin zitten het klavier met acht
+stemmen, de baslijnmachine en de twee filters, waarvan de formules ook in de verdieping staan. Verandert `motor.js`, verhoog dan `?v=` in `index.html` én in `speler.js`. `speler.js` houdt één klank bij voor de hele pagina (`S.patch`) en bedient het klavier onderaan;
+elke schuif met `data-p` verandert die klank. `toetsen.js` heeft de zes klavieren en het paneel, `golven.js` de oscillator, `filter.js` ook het verloop, de LFO en het nabouwen, `tijd.js` de geschiedenis met per instrument tekst, klank en loopje (de foto's staan in `fotos.js`),
+`acid.js` de TB-303 en `diep.js` de verdieping. Snel verouderen de gratis programma's en de prijs van de TD-3. De foto's in `synthesizers/foto/` komen van Wikimedia Commons, met maker en licentie in het onderschrift.
 
 In `software-engineering/` komt overal dezelfde regel terug: vanaf € 50 is verzending gratis, anders € 4,95. `code.js` draait de code van de lezer in een Web Worker en toetst
 testbedragen op zes foute versies. `vertaal.js` volgt de regel tot in de processor: de bytes komen uit gcc 13 (`-Og`, x86-64) en de tijden zijn gemeten, zie het commentaar bovenin.

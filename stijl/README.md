@@ -61,6 +61,8 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Software engineering | fluorgeel met grafiet | JetBrains Mono | Veiligheidshesje: dikke donkere omtrek en vlakke signaalkleuren. Groen is aantoonbaar goed, rood is fout, paars is van de agent |
 | Muziekproductie | metergroen met nachtblauw | Unbounded | Golfvormen en lampjes: elk spoor één vaste kleur, op lichte panelen als van een mengtafel. Groen, geel en rood is altijd niveau |
 | AI en het milieu | terracotta met dennengroen | Besley | Vierkanten op schaal: het oppervlak is de uitstoot. Blauw is AI, oranje de auto, rood eten, turkoois vliegen, geel het huis |
+| Notenleer | kersenrood met aubergine | Bodoni Moda | Muziekdruk: echte notentekens op ware verhouding. Elke toonnaam heeft een vaste kleur, op de balk, het klavier en in blokken |
+| Synthesizers | zilvergrijs met acidgeel | Righteous | Bedieningspaneel: zilver en hout. Oranje is de oscillator, blauw het filter, roze het verloop, paars de LFO, groen de versterker |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 

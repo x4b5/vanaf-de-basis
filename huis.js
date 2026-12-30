@@ -26,6 +26,8 @@
     { id: 'software-engineering', aan: 'schuur', bij: [66, 556], naar: [104, 474], kort: 'Software', naam: 'Het veiligheidshesje in de schuur', vraag: 'Hoe weet je dat code klopt, wie haar ook schreef?', onderwerp: 'software engineering', url: 'software-engineering/' },
     { id: 'muziekproductie', aan: 'huis', bij: [-34, 290], klein: [6, 290], naar: [66, 303], links: true, kort: 'Muziek', naam: 'De luidspreker op het bureau', vraag: 'Wat gebeurt er tussen de opname en het nummer dat je hoort?', onderwerp: 'muziekproductie', url: 'muziekproductie/' },
     { id: 'ai-en-milieu', aan: 'huis', bij: [-34, 440], klein: [4, 446], naar: [80, 481], links: true, kort: 'Milieu', naam: 'De weegschaal onder de keukentafel', vraag: 'Weegt een vraag aan AI meer of minder dan je denkt?', onderwerp: 'AI en het milieu', url: 'ai-en-milieu/' },
+    { id: 'notenleer', aan: 'huis', bij: [381, 584], klein: [351, 556], naar: [381, 452], kort: 'Notenleer', naam: 'De muziekstandaard in de woonkamer', vraag: 'Hoe zet je een liedje dat je al kent op papier?', onderwerp: 'notenleer', url: 'notenleer/' },
+    { id: 'synthesizers', aan: 'huis', bij: [566, 300], klein: [510, 338], naar: [484, 330], kort: 'Synthesizers', naam: 'Het klavier onder het slaapkamerraam', vraag: 'Hoe wordt een kale elektrische golf een klank?', onderwerp: 'synthesizers', url: 'synthesizers/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -73,6 +75,8 @@
     s += vak(280, 296, 8, 52, HOUT, 1.6, 2, STIL) + vak(286, 324, 124, 20, WIT, 1.6, 4, STIL) + vak(330, 316, 84, 26, '#cdbcec', 1.6, 7, STIL) + vak(291, 312, 34, 15, WIT, 1.6, 7, STIL);
     s += ding('computerscience', pad('M330 230v16', 'none', 3, T) + pad('M306 272q3 -27 24 -27t24 27Z', K, 3, T) + rond(330, 278, 9, '#ffe27a', 3, T));
     s += ding('kortste-dag', vak(418, 250, 68, 60, K, 3, 3, T) + '<clipPath id="h-ruit"><rect x="420" y="252" width="64" height="56"/></clipPath><g clip-path="url(#h-ruit)"><circle cx="452" cy="296" r="17" fill="#ff9d42"/><path d="M418 296q18 -12 36 -3t34 -4v24h-70Z" fill="var(--al)"/></g>' + pad('M452 250v60M418 280h68', 'none', 3, T) + pad('M412 311h80', 'none', 5, T));
+    // onder het raam: een synthesizer op een standaard
+    s += ding('synthesizers', pad('M436 334L484 352M484 334L436 352', 'none', 3.5, T) + vak(420, 319, 80, 18, K, 3, 3, T) + vak(425, 328, 70, 8, WIT, 2, 1, T) + pad('M435 328v8M445 328v8M455 328v8M465 328v8M475 328v8M485 328v8', 'none', 1.8, T) + rond(430, 323.5, 1.9, A, 0) + rond(438, 323.5, 1.9, A, 0) + rond(446, 323.5, 1.9, A, 0) + vak(478, 321.5, 15, 4, '#ffe100', 0, 0));
     s += ding('ai-en-werk', rond(388, 254, 3.5, T, 0) + pad('M376 276q0 -20 12 -20t12 20', 'none', 3, T) + vak(364, 274, 48, 34, K, 3, 6, T) + pad('M364 288h48', 'none', 2.6, T) + vak(383, 283, 10, 10, '#ffe14d', 2.4, 2, T));
 
     // keuken: de spaarpot en het briefje op de koelkast
@@ -89,6 +93,8 @@
     s += pad('M288 454q0 -16 14 -16h64q14 0 14 16v26h-92Z', '#f9c9b3', 1.6, STIL) + pad('M278 462q0 -8 8 -8t8 8v8h80v-8q0 -8 8 -8t8 8v24H278Z', '#fcdccd', 1.6, STIL);
     s += ding('vaccins', pad('M376 396v-6q0 -4 4 -4h12q4 0 4 4v6', 'none', 3, T) + vak(362, 396, 46, 34, K, 3, 5, T) + rond(385, 413, 11, WIT, 2, T) + pad('M385 407v12M379 413h12', 'none', 4.5, A));
     s += ding('filosofie', `<ellipse cx="312" cy="404" rx="21" ry="27" fill="${K}" stroke="${T}" stroke-width="3"/><ellipse cx="312" cy="404" rx="14" ry="20" fill="#fff3c4" stroke="${T}" stroke-width="2"/>` + pad('M302 418q0 -9 10 -9t10 9q-10 8 -20 0Z', A, 0) + rond(312, 401, 6, A, 0));
+    // voor de bank: een muziekstandaard met een blad vol noten
+    s += ding('notenleer', pad('M381 462v18M381 478l-13 14M381 478l13 14', 'none', 3.5, T) + pad('M359 434l22 4l22 -4v30l-22 4l-22 -4Z', WIT, 3, T) + pad('M381 438v30', 'none', 2.4, T) + pad('M364 442l12 2M364 455l12 2M386 444l12 -2M386 457l12 -2', 'none', 2, K) + pad('M371 455v-10M394 454v-10', 'none', 2.4, T) + rond(368.5, 455, 3, A, 1.4, T) + rond(391.5, 454, 3, A, 1.4, T) + pad('M357 466l24 5l24 -5', 'none', 4.5, K) + pad('M356 469l25 5l25 -5', 'none', 2, T));
     s += poten([420, 468, 24], [474, 468, 24]) + vak(408, 462, 78, 8, HOUT, 1.6, 2, STIL);
     s += ding('mcp', pad('M432 459v5q0 20 18 20h14q14 0 14 -14v-32', 'none', 4, A) + vak(416, 402, 32, 58, K, 3, 6, T) + vak(421, 409, 22, 40, WIT, 2, 2, T) + pad('M434 414l-8 15h7l-3 14l9 -17h-7Z', '#ffd84a', 2, T) + vak(468, 418, 20, 22, K, 3, 4, T) + pad('M473 418v-8M483 418v-8', 'none', 4, T));
 
