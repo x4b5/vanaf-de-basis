@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'geheimschrift', vragen: [
+  { vraag: 'Een letterruil heeft ruim 400 quadriljoen sleutels. Waarom is hij toch makkelijk te kraken?', naar: 'tellen',
+    goed: ['Vaak gebruikte letters blijven opvallen', 'De E krijgt een andere naam, maar komt nog even vaak voor. Wie telt, hoeft geen sleutels te proberen.'],
+    fout: [['Een snelle computer probeert ze gewoon allemaal', 'Met een miljard pogingen per seconde ben je nog miljarden jaren bezig.'], ['De meeste mensen kiezen een voorspelbare sleutel', 'Ook met een willekeurige sleutel lukt het. Het lek zit in de taal zelf.']] },
+  { vraag: 'Een trefwoord geeft dezelfde letter steeds een ander teken. Waar zit de zwakke plek?', naar: 'trefwoord',
+    goed: ['Het trefwoord wordt steeds herhaald', 'Weet je de lengte, dan heb je een paar gewone Caesarbrieven door elkaar. Die kun je los kraken.'],
+    fout: [['Het trefwoord staat verstopt in de brief zelf', 'Dat staat er niet in. Je leidt de lengte af door de brief langs zichzelf te schuiven.'], ['Het trefwoord is altijd een bestaand woord', 'Een willekeurige rij letters helpt niet als je die herhaalt.']] },
+  { vraag: 'Een bedrijf zegt: "Onze versleuteling is veilig, want niemand weet hoe ze werkt." Wat vindt Kerckhoffs daarvan?', naar: 'systeem',
+    goed: ['Een slecht teken: alleen de sleutel moet geheim zijn', 'Een methode lekt vroeg of laat uit. Een sleutel kun je vervangen.'],
+    fout: [['Een goed idee: hoe meer er geheim is, hoe beter', 'Zo voelt het. Maar een openbare methode is door duizenden mensen geprobeerd, en deze door bijna niemand.'], ['Het maakt niet uit, als de sleutel maar lang is', 'Een lange sleutel redt een slechte methode niet. Dat zag je bij de letterruil.']] },
+  { vraag: 'Een Enigma kan een letter nooit in zichzelf veranderen. Waarom hielp dat de brekers?', naar: 'gok',
+    goed: ['Ze zagen waar een geraden zin niet kon staan', 'Vallen er twee gelijke letters boven elkaar, dan is die plek fout. Zo bleef er weinig over om te proberen.'],
+    fout: [['Ze konden daardoor weer gewoon letters tellen', 'De Enigma maakte de letters vrijwel even vaak. Tellen werkte niet.'], ['Ze wisten daardoor meteen de dagsleutel', 'Daarvoor was nog een machine nodig, de bombe. Die gooide alle standen weg die zichzelf tegenspraken.']] },
+  { vraag: 'Een eenmalige sleutel is bewezen onkraakbaar. Waarom gebruikt bijna niemand hem?', naar: 'eenmalig',
+    goed: ['De sleutel is net zo lang als het bericht', 'Je moet hem vooraf veilig overbrengen, en nooit opnieuw gebruiken. Dan had je het bericht zelf ook kunnen brengen.'],
+    fout: [['Computers zijn te traag om ermee te rekenen', 'Het rekenen is heel eenvoudig. Het overbrengen van de sleutel is het probleem.'], ['Een quantumcomputer kan hem intussen kraken', 'Er valt niets uit te rekenen, ook niet door een quantumcomputer. Elk bericht van die lengte is mogelijk.']] },
+  { vraag: 'Anna en Bram spreken een sleutel af terwijl iedereen meeluistert. Waardoor kan de afluisteraar er niets mee?', naar: 'afspraak',
+    goed: ['Mengen is makkelijk, ontmengen heel moeilijk', 'Hij ziet alleen de mengsels. Computers gebruiken getallen waarvoor niemand een snelle terugweg kent.'],
+    fout: [['Anna stuurt haar geheime kleur in een dichte envelop', 'De geheime kleuren worden nooit verstuurd. Daar draait de truc om.'], ['Hij hoort de berichten, maar weet niet van wie ze zijn', 'Hij mag alles weten wat er langskomt, ook van wie. Dan nog mist hij een geheime kleur.']] },
+  { vraag: 'Je appt met eind-tot-eindversleuteling. Wat kan het bedrijf ertussen nog wel zien?', naar: 'berichten',
+    goed: ['Met wie je appt en wanneer', 'De tekst niet, maar de gegevens eromheen wel. Wie ’s nachts een hulplijn appt, vertelt daarmee al iets.'],
+    fout: [['Helemaal niets', 'Het bedrijf moet het bericht bezorgen. Daarvoor moet het weten waar het heen gaat.'], ['Alles, als het wil', 'Alleen de twee telefoons hebben de sleutel.']] },
+  { vraag: 'Enigma, de dubbel gedrukte sovjetsleutels, het bericht zonder L. Wat hebben die gemeen?', naar: 'gok', kop: 'Mavis Lever en het bericht zonder L',
+    goed: ['Mensen maakten het de brekers makkelijk', 'Haast, luiheid en voorspelbare berichten. De grootste fout zit vaak op een stoel.'],
+    fout: [['De methode had steeds te weinig sleutels', 'Aan sleutels was er geen gebrek. De Enigma had er 159 miljard maal een miljard.'], ['Een spion verraadde telkens de sleutel', 'Spionnen speelden soms mee, maar hier ging het om fouten in het gebruik.']] }
+] };

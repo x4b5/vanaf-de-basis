@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'humor', vragen: [
+  { vraag: 'Twee vissen zitten in een tank. Zegt de een: "Weet jij hoe je dit ding bestuurt?" Waarom werkt dat?', naar: 'verwachting',
+    goed: ['Er passen twee verhalen op dezelfde zin', 'Je kiest vanzelf het aquarium. Het laatste woord gooit je in de legertank.'],
+    fout: [['Pratende vissen zijn altijd grappig', 'Laat ze over schoonmaken praten en de grap is weg, terwijl de vissen nog steeds praten.'], ['Je voelt je slimmer dan de vissen', 'Dat verklaart andere grappen beter. Hier zit het in de omslag van de ene tank naar de andere.']] },
+  { vraag: 'Je wilt een lijstje eindigen met iets geks. Waarom zet je er eerst een paar gewone dingen boven?', naar: 'verwachting',
+    goed: ['Zonder verwachting valt er niets te breken', 'Twee gewone dingen maken al een patroon. Daarna kan het derde het breken.'],
+    fout: [['Zo krijgt je publiek tijd om wakker te worden', 'Het gaat niet om de tijd. De gewone dingen vertellen je publiek wat er straks hoort te komen.'], ['Hoe langer een grap duurt, hoe harder mensen lachen', 'Een te lange aanloop helpt juist niet. Twee of drie dingen zijn vaak genoeg.']] },
+  { vraag: 'Een grap valt dood. De zin was: "Hij bleek een legertank te bedoelen, zei de vis nog, terwijl ze rondzwommen in het water." Wat verander je als eerste?', naar: 'volgorde',
+    goed: ['Zet het woord dat alles omgooit achteraan', 'Alles wat erna komt, praat door de lach heen. Het is het enige aan timing waar de meesten het over eens zijn.'],
+    fout: [['Zwijg langer vlak voor de clou', 'Die beroemde stilte is gemeten, en onderzoekers vonden er geen bewijs voor.'], ['Leg vooraf uit dat een tank twee dingen kan zijn', 'Dan is de verwachting al weg voor de grap begint.']] },
+  { vraag: 'Je baas glijdt uit. Wanneer lach je het makkelijkst, volgens de theorie van McGraw en Warren?', naar: 'onschuldig',
+    goed: ['Als er iets misgaat en het niet erg blijkt', 'Allebei tegelijk is nodig. Alleen erg is een schrik, en alleen onschuldig is saai.'],
+    fout: [['Als het zo pijnlijk mogelijk is', 'Bij een gebroken heup vergaat het lachen je. Het moet ook onschuldig zijn.'], ['Als er helemaal niets misgaat', 'Een baas die gewoon doorloopt, is niet grappig. Er moet iets sneuvelen, al is het maar zijn waardigheid.']] },
+  { vraag: 'Grappen over een orkaan waren na ongeveer een maand leuker dan vlak erna. Hoe ging het na drie maanden?', naar: 'onschuldig', kop: 'Te vroeg, te laat',
+    goed: ['Ze werden weer minder grappig', 'Er is ook een te laat. Als het niemand meer raakt, is er niets meer mis om over te lachen.'],
+    fout: [['Ze werden steeds grappiger', 'Dat zou je verwachten bij "tragedie plus tijd is komedie". De meting laat zien dat dat half klopt.'], ['Er veranderde niets meer aan', 'De daling na de piek was klein, maar wel aantoonbaar.']] },
+  { vraag: 'Bijna elk land heeft grappen over een domme buur. Wat vertellen die over de buren?', naar: 'uitlachen',
+    goed: ['Niets', 'Vervang de naam en de grap blijft gelijk. Het slachtoffer is steeds een groep aan de rand die veel op de vertellers lijkt.'],
+    fout: [['Dat er een kern van waarheid in zit', 'Dan zouden de grappen per land moeten verschillen. Het zijn overal dezelfde, met een andere naam.'], ['Dat ze erg anders zijn dan de vertellers', 'Het is omgekeerd. Ze lijken juist veel op de vertellers en praten net iets anders.']] },
+  { vraag: 'Provine luisterde wat mensen zeiden vlak voor een lach. Wat vond hij?', naar: 'lachen',
+    goed: ['Meestal ging er geen grap aan vooraf', 'Hooguit een op de vijf keer leek het erop. Lachen is eerst een signaal tussen mensen: wij zitten goed.'],
+    fout: [['Vooral de luisteraar lacht, om wat de ander zegt', 'De spreker lachte juist vaker, bijna anderhalf keer zo vaak.'], ['Mensen lachen alleen even vaak als in gezelschap', 'In gezelschap kwam lachen dertig keer zo vaak voor.']] },
+  { vraag: 'Kun je met één theorie alle humor verklaren?', naar: 'theorieen',
+    goed: ['Nee, ze beantwoorden verschillende vragen', 'De ene gaat over de bouw van een grap, de andere over wanneer iets leuk is, over de groep of over het gevoel.'],
+    fout: [['Ja, elke lach komt van een gebroken verwachting', 'Een gestolen fiets breekt ook een verwachting. Die theorie is te ruim om alles alleen te doen.'], ['Nee, want humor is nooit te onderzoeken', 'Er is juist veel gemeten, van orkaangrappen tot kietelende robots. Alleen wint geen enkele theorie overal.']] }
+] };
