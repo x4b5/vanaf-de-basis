@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="muziek-in-je-brein">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muziek in je brein, vanaf de basis</title>
+<meta name="description" content="Waarom klinkt een akkoord droevig en waarom blijft een liedje hangen? Tien proeven op jezelf, van trommelvlies tot kippenvel. Zonder voorkennis te volgen, de wetenschap klap je uit.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=9">
+<link rel="stylesheet" href="brein.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../">← Alle onderwerpen</a>
+    <h1>Muziek in je brein</h1>
+    <p class="lede">Uit een luidspreker komt alleen trillende lucht. Daar zit geen melodie in, geen maat en geen verdriet. Die maakt je brein ervan, in minder dan een halve seconde. Hoe dat gaat, meet je op deze pagina bij jezelf.</p>
+    <div class="proef vast kopproef">
+      <p>Luister naar deze toon. Hij stijgt.</p>
+      <svg id="p-shepard" role="img" aria-label="Boven een lijn die blijft stijgen, onder negen tonen die onder een vaste heuvel naar rechts schuiven."></svg>
+      <div class="rij"><button type="button" class="hoor" id="hoor-shepard">Luister</button><button type="button" id="shepard-open" aria-pressed="false">Laat zien wat er klinkt</button></div>
+      <p id="shepard-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="bij">Gebruik liefst een koptelefoon en zet het geluid niet hard. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat. Alle klanken worden in je browser berekend.</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De theorie en de bewijzen staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="oor">
+  <h2>Je oor legt elke toon op zijn eigen plek</h2>
+  <p>Geluid is lucht die heen en weer beweegt. Dat kan 20 keer per seconde of 20.000 keer. Het aantal trillingen per seconde heet de <b>frequentie</b>, in hertz. Je brein kan niets met lucht. Eerst moet de trilling een elektrisch signaal worden, en dat gebeurt diep in je hoofd, in een buisje dat is opgerold als een slakkenhuis.</p>
+  <figure class="plaat">
+    <svg id="p-oor" role="group" aria-label="Doorsnede van het oor met zes genummerde onderdelen."></svg>
+    <div class="cijferlijst" id="oor-lijst"></div>
+    <figcaption id="oor-tekst" aria-live="polite"></figcaption>
+  </figure>
+  <h3>Schuif een toon door het slakkenhuis</h3>
+  <p>Midden door het slakkenhuis loopt een strookje weefsel van ruim drie centimeter. Bij de ingang is het smal en stijf, aan het eind breed en slap. Hoge tonen laten het begin bewegen, lage tonen het eind. Je oor sorteert dus op plek, zoals de toetsen van een piano. De kleuren hieronder betekenen op de hele pagina hetzelfde: rood is laag, paars is hoog.</p>
+  <figure class="proef vast">
+    <svg id="p-slak" role="img" aria-label="Het slakkenhuis opgerold en uitgerold. De plek die bij de toon hoort, is gemarkeerd."></svg>
+    <label for="toonhoogte">Toon <output id="o-toonhoogte" for="toonhoogte"></output></label><input type="range" id="toonhoogte" min="0" max="1000" value="400">
+    <div class="rij"><button type="button" class="hoor" id="hoor-slak">Laat de toon klinken</button></div>
+    <p id="slak-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <div class="met-foto"><div class="tekst">
+    <p>Op het strookje staan ongeveer 3.500 cellen die het geluid doorgeven, de binnenste <b>haarcellen</b>. Elke cel heeft een bosje haartjes. Buigt dat bosje, dan gaat er een signaal naar de gehoorzenuw. Bij mensen groeien haarcellen niet terug. Wat door hard geluid stukgaat, blijft stuk.</p>
+    <p>De cellen voor de hoogste tonen gaan meestal als eerste achteruit. Daarom horen kinderen piepjes die hun ouders niet meer horen.</p>
+  </div><!--FOTO:haarcel--></div>
+  <h3>Proef: tot hoe hoog hoor jij?</h3>
+  <p>Een zachte toon klimt van 6.000 naar 20.000 hertz. Druk zodra je niets meer hoort. Zet het geluid niet harder als hij verdwijnt.</p>
+  <figure class="proef vast">
+    <svg id="p-hoog" role="img" aria-label="Meetlat van 6.000 tot 20.000 hertz met de toon erop."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-hoog">Begin</button><button type="button" id="weg" class="groot" disabled>Nu is hij weg</button></div>
+    <p id="hoog-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>De formule achter de kaart, en waarom die logaritmisch is</summary><div class="diep-in">
+    <p>Donald Greenwood vatte de metingen in 1990 samen in één kromme, die ook onder de tekening hierboven zit:</p>
+    <div class="formule"><math display="block"><mrow><mi>f</mi><mo>=</mo><mn>165,4</mn><mo>·</mo><mrow><mo>(</mo><msup><mn>10</mn><mrow><mn>2,1</mn><mi>x</mi></mrow></msup><mo>−</mo><mn>0,88</mn><mo>)</mo></mrow></mrow></math></div>
+    <p>Hier is <i>f</i> de frequentie in hertz en <i>x</i> de plek op het strookje: 0 aan het eind, bij de top van het slakkenhuis, en 1 bij de ingang. Boven een paar honderd hertz schuift een octaaf, een verdubbeling van de frequentie, dus telkens ongeveer even ver op, bij een lengte van 33 millimeter bijna 5 millimeter. Dat past bij wat je hoort: van 500 naar 1.000 hertz klinkt als een even grote stap als van 1.000 naar 2.000.</p>
+    <p>De lengte verschilt per mens. In een onderzoek aan zeven slakkenhuizen liep zij van 30,5 tot 36,9 millimeter. De kaart is dus een gemiddelde. Dat doet ertoe bij een cochleair implantaat, dat met een rij elektroden de zenuw op de juiste plek moet prikkelen.</p>
+  </div></details>
+  <details class="diep"><summary>Twee tonen op één plek: waarom samenklanken kunnen schuren</summary><div class="diep-in">
+    <p>De kaart is niet oneindig scherp. Elke toon beweegt een heel stukje strook. Liggen twee tonen dicht bij elkaar, dan lopen de stukjes in elkaar over en houdt je oor ze niet meer uit elkaar. Schuif de tweede toon weg van de eerste en luister naar de overgang.</p></div>
+    <svg id="p-twee" role="img" aria-label="Twee heuvels op het slakkenhuis die uit elkaar schuiven."></svg>
+    <label for="verschil">Verschil <output id="o-verschil" for="verschil"></output></label><input type="range" id="verschil" min="0" max="250" value="4">
+    <button type="button" class="hoor" id="hoor-twee">Laat beide klinken</button><p id="twee-tekst" class="uitkomst" aria-live="polite"></p>
+    <div class="diep-in"><p>Bij een klein verschil hoor je één toon die harder en zachter wordt, een <b>zweving</b>. Daarna volgt een ruw gebied, en pas dan twee losse tonen. De breedte van het gebied waarin je oor optelt heet de <b>kritische band</b>. Bij 600 hertz is die volgens de formule van Glasberg en Moore, <i>B</i> = 24,7 · (4,37 <i>f</i>/1000 + 1), ongeveer 90 hertz breed.</p><p>Dit is de natuurkundige kant van een wringend akkoord. Hoe je er een grafiek van alle samenklanken mee berekent, staat bij <a href="../notenleer/#hoogte">notenleer</a>.</p></div></details>
+</section>
+
+<section id="grondtoon">
+  <h2>Je hoort een toon die er niet is</h2>
+  <p>Een snaar of een stem maakt nooit één frequentie. Bij een toon van 200 hertz klinken ook 400, 600, 800 en verder mee. De laagste heet de <b>grondtoon</b>, de rest zijn <b>boventonen</b>. Je hoort ze niet apart. Je brein maakt er één toon van, met een klankkleur.</p>
+  <p>Zet hieronder de grondtoon uit. Je zou verwachten dat de toon dan een octaaf omhoog springt, want 400 hertz is nu de laagste.</p>
+  <figure class="proef vast">
+    <div class="rij" id="boven-voor" role="group" aria-label="Kies een mengsel"></div>
+    <svg id="p-boven" role="group" aria-label="Tien boventonen als balken, die je aan en uit kunt zetten. Daaronder de toon die je hoort."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-boven">Laat de toon klinken</button><button type="button" class="hoor" id="hoor-boven-lied">Speel er Vader Jacob mee</button></div>
+    <p id="boven-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De toon blijft op zijn plek. Je brein vindt de grondtoon terug uit de afstanden tussen de rest. Dat gebeurt elke dag: een ouderwetse telefoonlijn liet alleen het gebied van 300 tot 3.400 hertz door. De grondtoon van een mannenstem ligt rond de 100 hertz en ging dus verloren. Toch klonk een man door de telefoon niet als een kind.</p>
+  <h3>Proef: gaat de tweede toon omhoog of omlaag?</h3>
+  <p>Je hoort telkens twee klanken na elkaar. Kies wat je het eerst denkt. Er is geen fout antwoord.</p>
+  <figure class="proef vast">
+    <svg id="p-paar" role="img" aria-label="Na afloop: de boventonen van beide klanken en de grondtoon die eruit volgt."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-paar">Luister naar paar 1</button><button type="button" id="paar-op" disabled>Omhoog</button><button type="button" id="paar-neer" disabled>Omlaag</button></div>
+    <p id="paar-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <!--FOTO:helmholtz-->
+  <details class="diep"><summary>Hoe vindt je brein de grondtoon: op plek of op tijd?</summary><div class="diep-in">
+    <p>Hierover wordt al sinds 1841 gestreden. August Seebeck maakte met een sirene tonen met een heel zwakke grondtoon en hoorde die toch duidelijk. Georg Ohm vond dat onmogelijk: het oor zou alleen horen wat er als losse trilling in zit. In 1940 bouwde Jan Schouten in Eindhoven een toon zonder enige grondtoon en gaf hij Seebeck gelijk.</p>
+    <p>De verklaring via <b>tijd</b>: alle boventonen van 200 hertz komen elke vijf milliseconden weer gelijk uit. De golf herhaalt zich dus 200 keer per seconde, ook zonder grondtoon. Zenuwcellen vuren in de maat van de trilling en kunnen dat ritme doorgeven. De grafiek schuift de golf over zichzelf en meet hoe goed hij past. Hij verandert mee met de balken hierboven.</p></div>
+    <svg id="p-zelf" role="img" aria-label="Grafiek van hoe goed de golf op zichzelf past bij elke verschuiving, met een piek bij vijf milliseconden."></svg>
+    <div class="formule"><math display="block"><mrow><mi>r</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>k</mi></munder><mi>cos</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>k</mi></msub><mi>τ</mi><mo stretchy="false">)</mo></mrow></math></div>
+    <div class="diep-in"><p>Hier is <i>τ</i> de verschuiving, zijn <i>f<sub>k</sub></i> de frequenties van de <i>N</i> boventonen die klinken, en is <i>r</i> 1 als de golf precies past.</p>
+    <p>De verklaring via <b>plek</b>: het slakkenhuis scheidt de laagste boventonen, tot ongeveer de tiende. Je brein herkent het patroon van plekken en zoekt de grondtoon die erbij past. Waarschijnlijk spelen beide mee. Lage, gescheiden boventonen geven een veel duidelijker toonhoogte dan hoge die in elkaar overlopen, en dat past beter bij plek. Welke hersencellen de som maken, is niet volledig opgehelderd.</p></div></details>
+  <details class="diep"><summary>Waarom twee mensen hetzelfde paar anders horen</summary><div class="diep-in">
+    <p>In de paren gaat de grondtoon de ene kant op en gaan alle boventonen de andere kant op. Wie op de grondtoon let, hoort dus het omgekeerde van wie op de boventonen let. Peter Schneider en collega’s deden in 2005 zo’n proef met 420 mensen, onder wie orkestmusici, en vonden beide soorten luisteraars. Bij 87 van hen bekeken ze ook de hersenen. Grondtoonluisteraars hadden gemiddeld meer grijze stof en activiteit in een windinkje van de linker gehoorschors, boventoonluisteraars rechts.</p>
+    <p>Dat is een samenhang. Of de hersenen de voorkeur maken of andersom, zegt het onderzoek niet. De proef hier heeft maar zes paren en je luidspreker telt mee: een telefoon geeft lage tonen slecht weer. Doe hem een andere dag nog eens en kijk of je hetzelfde kiest.</p>
+    <p>De stijgende toon bovenaan de pagina hoort in dezelfde familie. Roger Shepard beschreef die in 1964: als alle octaven tegelijk klinken, heeft een toon wel een naam, maar geen vaste hoogte.</p></div></details>
+</section>
+
+<section id="stromen">
+  <h2>Eén melodie of twee? Dat beslis jij</h2>
+  <p>Bij je oor komt alles door elkaar aan: de zangeres, de bas, de afwasmachine. Je brein moet uitzoeken wat bij elkaar hoort. Een van de regels: tonen die dicht bij elkaar liggen, horen bij elkaar. Hieronder klinken steeds twee tonen, in de volgorde laag, hoog, laag, rust.</p>
+  <figure class="proef vast">
+    <svg id="p-stroom" role="img" aria-label="Lage en hoge tonen als stippen die voorbijkomen."></svg>
+    <div class="tweeschuif"><div><label for="afstand">Afstand <output id="o-afstand" for="afstand"></output></label><input type="range" id="afstand" min="1" max="14" value="2"></div><div><label for="vlug">Tijd per toon <output id="o-vlug" for="vlug"></output></label><input type="range" id="vlug" min="80" max="320" step="10" value="130"></div></div>
+    <div class="rij"><button type="button" class="hoor" id="hoor-stroom">Luister</button><button type="button" id="een-rij">Ik hoor één galop</button><button type="button" id="twee-rij">Ik hoor twee rijen</button></div>
+    <p id="stroom-tekst" class="uitkomst" aria-live="polite"></p>
+    <svg id="p-kaart" role="img" aria-label="Kaart met jouw antwoorden, naar afstand en snelheid."></svg>
+  </figure>
+  <p>Bij een kleine afstand hoor je een galop: ta-ta-ta, ta-ta-ta. Maak je de afstand groter of het tempo hoger, dan valt hij uiteen in een snelle lage en een trage hoge rij, en is het ritme weg. Daartussen kun je zelf wisselen, zoals bij een tekening van een kubus die twee kanten op kan staan. Er verandert dan niets aan het geluid.</p>
+  <p>Componisten gebruiken dit. In de stukken van Bach voor één cello springt de speler zo snel tussen laag en hoog dat je twee stemmen hoort. En in <a href="../muziekproductie/#mixen">een goede mix</a> krijgt elk instrument een eigen gebied, zodat je ze uit elkaar kunt houden.</p>
+  <details class="diep"><summary>De kaart van Leon van Noorden</summary><div class="diep-in">
+    <p>Deze proef komt uit Nederland. Leon van Noorden bracht de grenzen in kaart in zijn proefschrift uit 1975, aan het Instituut voor Perceptie Onderzoek in Eindhoven. Hij vond er twee. Boven de bovenste, de grens van samenhang, lukt het niet meer om één rij te horen, hoe hard je ook je best doet. Onder de onderste, de splijtingsgrens, lukt het niet meer om er twee te horen. Ertussen beslist je aandacht.</p>
+    <p>De onderste grens lag in zijn metingen rond één halve toon en hing nauwelijks van het tempo af. Voor de bovenste gaf hij een benadering:</p>
+    <div class="formule"><math display="block"><mrow><mi>I</mi><mo>≈</mo><mn>0,15</mn><mo>·</mo><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>100</mn><mo stretchy="false">)</mo></mrow></math></div>
+    <p><i>I</i> is de afstand in halve tonen en <i>T</i> de tijd per toon in milliseconden. Bij 150 milliseconden kom je op 7,5 halve tonen. De formule geldt voor ongeveer 110 tot 400 milliseconden. Bij snellere tonen loopt de grens vlak, een klein stukje boven de onderste. Dat deel is in de kaart geschat. Van Noorden mat met een handvol geoefende luisteraars en vond verschillen tussen zijn eigen meetmethoden, dus zie de lijnen als richting.</p>
+    <p>Albert Bregman bouwde hierop voort met zijn boek <i>Auditory Scene Analysis</i> (1990). Zijn stelling: horen is het ontrafelen van een scène, en ‘een melodie’ is een voorwerp dat je brein samenstelt.</p></div></details>
+</section>
+
+<section id="verwacht">
+  <h2>Je brein zingt alvast vooruit</h2>
+  <p>Muziek speelt zich af in de tijd, en je brein wacht niet af. Na een paar akkoorden heeft het al een idee van wat er komt. Dat merk je pas als het misgaat.</p>
+  <figure class="proef vast">
+    <svg id="p-slot" role="img" aria-label="Vier akkoorden als blokken, met daarna het gekozen slot. Eronder een schets van de hersenreactie."></svg>
+    <div class="rij" id="slot-keus" role="group" aria-label="Kies een slot"></div>
+    <p id="slot-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Je hoeft daar geen noot voor te kunnen lezen. Onderzoekers in Leipzig lieten zulke rijtjes horen aan mensen zonder muzieklessen en maten de stroompjes op hun hoofdhuid. Bij een onverwacht akkoord kwam er binnen een vijfde seconde een extra uitslag, ook als ze met iets anders bezig waren. Jarenlang luisteren is genoeg geweest om de regels te leren.</p>
+  <h3>Proef: welke toon past?</h3>
+  <p>Je hoort drie akkoorden en dan één losse toon. Hoe goed past die toon bij wat je net hoorde? Geef een cijfer van 1, past slecht, tot 7, past heel goed. Er zijn twaalf rondes, samen ongeveer een minuut. Denk er niet lang over na.</p>
+  <figure class="proef vast">
+    <svg id="p-past" role="img" aria-label="Jouw cijfers voor twaalf tonen naast de gemiddelden uit het onderzoek."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-past">Begin</button><span class="cijfers" id="past-cijfers" role="group" aria-label="Geef een cijfer"></span></div>
+    <p id="past-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <!--FOTO:eeg-->
+  <details class="diep"><summary>Wat het profiel zegt over leren</summary><div class="diep-in">
+    <p>De stippen in de grafiek komen van Carol Krumhansl en Edward Kessler, die deze proef in 1982 publiceerden. Hun luisteraars hadden jarenlang muziekles gehad. De grondtoon scoort het hoogst, dan de kwint en de terts, dan de overige tonen van de ladder, en onderaan staan de vijf tonen erbuiten. De pagina vergelijkt jouw rijtje met het hunne door de correlatie te berekenen:</p>
+    <div class="formule"><math display="block"><mrow><mi>r</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo stretchy="false">)</mo></mrow><msqrt><mrow><mo>∑</mo><msup><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>·</mo><mo>∑</mo><msup><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></math></div>
+    <p>De <i>x</i> zijn jouw cijfers, de <i>y</i> die uit het onderzoek, en een streepje erboven betekent het gemiddelde. Een <i>r</i> van 1 betekent dezelfde vorm, 0 geen verband. Met twaalf losse antwoorden is de uitkomst wisselvallig.</p>
+    <p>Hetzelfde patroon zie je als je in westerse muziek telt hoe vaak elke toon voorkomt. Dat maakt het aannemelijk dat je de toonsoort leert door te turven, zonder dat je het merkt. Een deel kan ook uit de klank zelf komen, want kwint en terts delen boventonen met de grondtoon. Hoeveel elk bijdraagt, is een open vraag. Wat je met dit profiel in harmonie kunt, staat in <a href="../notenleer/harmonie/">notenleer, deel 2</a>.</p></div></details>
+  <details class="diep"><summary>Wanneer een verrassing prettig is</summary><div class="diep-in">
+    <p>Vincent Cheung en collega’s lieten in 2019 een computermodel 80.000 akkoorden uit 745 Amerikaanse hits leren. Het model kon daarna bij elk akkoord zeggen hoe onzeker het was over het vervolg, en hoe verrassend het akkoord bleek. Luisteraars gaven aan wat ze prettig vonden. Er waren twee recepten: je weet vrij zeker wat er komt en het loopt anders, of je hebt geen idee en het vervolg valt op zijn plek.</p>
+    <p>Verrassing <i>s</i> wordt in zulke modellen uitgedrukt in bits:</p>
+    <div class="formule"><math display="block"><mrow><mi>s</mi><mo>=</mo><mo>−</mo><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.2em"/><mi>p</mi></mrow></math></div>
+    <p>Een akkoord met een kans <i>p</i> van een half geeft 1 bit verrassing, een met een kans van 1 op 32 geeft er 5. Dezelfde maat gebruikt men voor taalmodellen, die ook steeds het volgende stukje voorspellen. Dat staat bij <a href="https://x4b5.github.io/ai-vanaf-de-basis/">AI vanaf de basis</a>.</p></div></details>
+</section>
+
+<section id="droevig">
+  <h2>Waarom klinkt een akkoord droevig?</h2>
+  <p>Hieronder staan twee akkoorden van drie tonen. Alleen de middelste verschilt, en maar één stapje op de piano. De meeste mensen die met westerse muziek zijn opgegroeid, noemen het eerste vrolijk en het tweede droevig. Het eerste heet <b>majeur</b>, het tweede <b>mineur</b>.</p>
+  <figure class="proef vast">
+    <svg id="p-terts" role="img" aria-label="Drie tonen als balken op hoogte. De middelste schuift een halve toon."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-majeur">Majeur</button><button type="button" class="hoor" id="hoor-mineur">Mineur</button></div>
+    <p id="terts-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <h3>Proef: waar luister jij naar?</h3>
+  <p>Een droevig lied heeft meestal niet alleen mineur, het is ook traag. Wat doet het werk? Je krijgt acht korte stukjes. Zet de schuif waar je gevoel hem zet. Daarna rekent de pagina uit wat bij jou zwaarder woog.</p>
+  <figure class="proef vast">
+    <div class="rij"><button type="button" class="hoor" id="hoor-stuk">Luister naar stukje 1</button></div>
+    <label for="stemming"><span>Droevig</span><span>Vrolijk</span></label><input type="range" id="stemming" min="-50" max="50" value="0" disabled aria-label="Van droevig naar vrolijk">
+    <div class="rij"><button type="button" id="stuk-op" disabled>Bewaar en ga door</button></div>
+    <svg id="p-stuk" role="img" aria-label="Jouw oordelen, gesplitst naar tempo en toonladder."></svg>
+    <p id="stuk-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Kinderen van vijf letten in zulk onderzoek vooral op het tempo. Tussen zes en acht gaat de toonladder meetellen, en bij volwassenen weegt die zwaarder. Dat wijst op leren.</p>
+  <h3>Drie verklaringen, en wat er tegen pleit</h3>
+  <div class="drieluik">
+    <div><b>Het zit in de klank</b><p>Een majeurakkoord past goed op één reeks boventonen, een mineurakkoord minder. Het klinkt dus iets minder eenduidig. Maar minder eenduidig is nog geen verdriet.</p></div>
+    <div><b>Het lijkt op een droevige stem</b><p>Wie verdrietig is, praat trager, zachter en met minder hoogteverschil. Muziek die dat ook doet, klinkt droevig. Of mensen ook echt in kleine tertsen treuren, is op weinig sprekers gebaseerd en omstreden.</p></div>
+    <div><b>Je hebt het geleerd</b><p>Je hoort van jongs af mineur bij trieste films en begrafenissen. Dan zou iemand zonder die ervaring geen verschil horen. Dat is onderzocht.</p></div>
+  </div>
+  <figure class="proef vast"><svg id="p-landen" role="img" aria-label="Gemiddeld oordeel over majeur en mineur in het Verenigd Koninkrijk en bij twee volken in Pakistan."></svg>
+    <figcaption class="onder">Hoe prettig klonk het? Verder naar rechts is prettiger. Dezelfde melodieën, met akkoorden in majeur en in mineur. Alleen het midden van de schaal is getekend. Bron: Athanasopoulos e.a. (2021), met 101 Britten, 34 Kho en 34 Kalash.</figcaption></figure>
+  <p>De Kho en de Kalash wonen in afgelegen dalen in het noordwesten van Pakistan. Zij hoorden wel verschil in energie, maar vonden majeur niet prettiger dan mineur. Een onderzoek in Papoea-Nieuw-Guinea kwam op hetzelfde uit: hoe minder westerse muziek iemand kende, hoe kleiner het verschil. Het korte antwoord is dus: het akkoord klinkt vooral droevig omdat je hebt geleerd dat het droevig is. Traag en zacht helpen mee, en die werken waarschijnlijk op veel meer plekken.</p>
+  <details class="diep"><summary>Hoe je twee oorzaken uit elkaar haalt</summary><div class="diep-in">
+    <p>De acht stukjes vormen een <b>factorieel ontwerp</b>: twee tempo’s maal twee toonladders, met twee melodieën. Elke melodie komt in alle vier de versies voor, in een volgorde die telkens wordt geschud. Zo kan een verschil niet aan de melodie liggen. Het <b>hoofdeffect</b> van tempo is:</p>
+    <div class="formule"><math display="block"><mrow><mi>E</mi><mo>=</mo><msub><mover><mi>y</mi><mo>¯</mo></mover><mtext>snel</mtext></msub><mo>−</mo><msub><mover><mi>y</mi><mo>¯</mo></mover><mtext>traag</mtext></msub></mrow></math></div>
+    <p>Dat is het gemiddelde oordeel over de vier snelle stukjes min dat over de vier trage. Voor de toonladder gaat het net zo. Tempo is hier 66 of 152 tellen per minuut. Een ander paar tempo’s geeft een ander effect, dus ‘tempo weegt zwaarder’ geldt alleen voor deze stukjes. Simone Dalla Bella en collega’s gebruikten zo’n opzet in 2001 bij kinderen en volwassenen.</p>
+    <p>Bij het onderzoek in Papoea-Nieuw-Guinea deden 170 mensen mee, tegen 79 in Sydney. In de groep met de minste westerse muziek was de uitkomst onbeslist. Dat is iets anders dan bewijs dat er geen verschil is.</p></div></details>
+  <details class="diep"><summary>Waarom droevige muziek fijn kan zijn</summary><div class="diep-in">
+    <p>Een mooi idee luidde dat je lichaam bij droevige muziek troosthormoon aanmaakt, prolactine, terwijl er niets ergs is gebeurd. Je zou dan de troost krijgen zonder het verlies. In 2021 is dat gemeten bij 62 vrouwen. Bij de deelnemers met veel inlevingsvermogen ging prolactine juist omlaag, net als oxytocine. Het idee klopt in die vorm dus niet.</p>
+    <p>Wat wel telkens terugkomt: mensen die van droevige muziek genieten, noemen zich geraakt, en dat zijn vaker mensen die zich makkelijk in anderen verplaatsen. Waarom dat prettig is, weet men nog niet goed.</p></div></details>
+</section>
+
+<section id="beat">
+  <h2>De tel die niemand speelt</h2>
+  <p>Je hoort zo dadelijk een rij tikken, twee per seconde. Luister tien seconden en let op of sommige tikken zwaarder klinken.</p>
+  <figure class="proef vast">
+    <svg id="p-tikken" role="img" aria-label="Een rij tikken. Na je antwoord zie je hoe hard ze waren."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-tikken">Luister</button><span class="rij" id="tikken-keus" role="group" aria-label="Wat hoorde je?"></span></div>
+    <p id="tikken-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Je brein zoekt een <b>maat</b>, een vaste afwisseling van zwaar en licht, en legt die desnoods zelf in het geluid. Bij luisteren doen ook hersengebieden mee die je bewegingen regelen, zelfs als je stil ligt in een scanner. Met een maat in je hoofd kun je de volgende klap voorspellen, en dus op tijd klappen.</p>
+  <p>Dat begint vroeg. Pasgeboren baby’s van twee of drie dagen kregen slapend een drumritme te horen. Viel de zware eerste tel weg, dan reageerde hun brein. Een lichte tel weglaten had dat effect niet.</p>
+  <h3>Proef: waar wil jij op bewegen?</h3>
+  <p>Vijf drumritmes, allemaal even snel en even hard. Geef elk een cijfer: 1 is ‘ik blijf zitten’, 5 is ‘ik kan niet stilzitten’.</p>
+  <figure class="proef vast">
+    <svg id="p-groove" role="img" aria-label="Het ritme als hokjes, en na afloop jouw cijfers per ritme."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-groove">Luister naar ritme 1</button><span class="cijfers" id="groove-cijfers" role="group" aria-label="Geef een cijfer"></span></div>
+    <p id="groove-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Syncope meten, en de omgekeerde U</summary><div class="diep-in">
+    <p>De ritmes verschillen in <b>syncope</b>: klappen op een lichte plek, gevolgd door stilte op een zware. Christopher Longuet-Higgins en Christopher Lee maakten daar in 1984 een getal van. Elke zestiende in de maat krijgt een gewicht: 0 voor de eerste tel, −1 voor de derde, −2 voor de tweede en vierde, −3 voor de achtsten ertussen en −4 voor de rest. Staat er een klap op gewicht <i>N</i> en daarna een stilte op een zwaardere plek <i>R</i>, dan telt <i>R</i> − <i>N</i> mee. De som staat onder elk ritme in de grafiek.</p>
+    <p>Maria Witek en collega’s lieten in 2014 zesenzestig mensen vijftig drumritmes beoordelen, met een maat die op deze is gebaseerd. Zin om te bewegen en plezier waren het grootst bij een gemiddelde hoeveelheid syncope. De kromme verklaarde ongeveer 35 procent van de verschillen in bewegingszin en 43 procent van die in plezier. De verklaring die daarbij hoort: zonder syncope valt er niets te voorspellen, met te veel raak je de maat kwijt, en ertussenin blijft je brein aan het werk. Met vijf ritmes en één luisteraar kan jouw grafiek er heel anders uitzien.</p>
+    <p>De proef met baby’s is van István Winkler, Henkjan Honing en anderen (2009), met 14 kinderen. In 2024 volgde een strengere versie met 27 baby’s, die uitsloot dat ze alleen de volgorde van geluiden leerden. In februari 2026 kwam daar een studie met 49 baby’s en pianomuziek van Bach bij: hun brein volgde het ritme, maar voor verwachtingen over de melodie vonden de onderzoekers geen bewijs. Maat lijkt er dus eerder te zijn dan toonsoort.</p></div></details>
+</section>
+
+<section id="oorwurm">
+  <h2>Waarom een liedje blijft hangen</h2>
+  <p>Bijna iedereen heeft er last van: in een Fins onderzoek onder ruim elfduizend mensen had negen op de tien minstens eens per week een <b>oorwurm</b>. Om te snappen waar die vandaan komt, moet je eerst merken hoe goed je brein muziek kan afspelen zonder geluid.</p>
+  <h3>Proef: zing door in stilte</h3>
+  <p>Vader Jacob begint, en dan valt het geluid weg. Zing in je hoofd verder: ‘alle klokken luiden, alle klokken luiden’. Druk precies op ‘<b>bim</b>’, de eerste tel van ‘bim bam bom’.</p>
+  <figure class="proef vast">
+    <svg id="p-stilte" role="img" aria-label="De melodie als blokken, met een stil stuk van acht tellen."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-stilte">Begin</button><button type="button" id="bim" class="groot" disabled>Bim!</button></div>
+    <p id="stilte-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>In een scanner is te zien wat er dan gebeurt. Knip je gaten in een bekend liedje, dan blijft de gehoorschors in die gaten actief. Bij een onbekend liedje veel minder. De luisteraars hadden geen opdracht gekregen om door te zingen, het ging vanzelf.</p>
+  <h3>Proef: het tempo in je hoofd</h3>
+  <p>Kies een nummer dat je goed kent. Zet het aan in je hoofd, wacht tot het loopt en tik dan mee.</p>
+  <figure class="proef vast">
+    <div class="rij" id="nummers" role="group" aria-label="Kies een nummer"></div>
+    <svg id="p-tempo" role="img" aria-label="Meetlat met het tempo van de opname en jouw tempo."></svg>
+    <button type="button" id="tempo-tik" class="groot">Tik mee, minstens acht keer</button>
+    <p id="tempo-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <h3>Wat maakt een liedje kleverig?</h3>
+  <p>Britse onderzoekers vroegen drieduizend mensen naar hun oorwurmen en vergeleken die met even populaire nummers die nooit werden genoemd. Drie dingen vielen op:</p>
+  <ul>
+    <li>Oorwurmen zijn <b>sneller</b> dan gemiddeld.</li>
+    <li>De grote lijn van de melodie is <b>gewoon</b>. Hij gaat omhoog en weer omlaag, zoals veel liedjes, dus je onthoudt hem na één keer.</li>
+    <li>In de details zit iets <b>ongewoons</b>: een onverwachte sprong, of vaker dezelfde toon dan je zou denken.</li>
+  </ul>
+  <p>En je moet het vaak en kort geleden hebben gehoord. Herhaling doet meer dan inslijten, zoals je hier kunt horen.</p>
+  <h3>Proef: maak muziek van willekeur</h3>
+  <p>De computer dobbelt acht tonen. Geef een cijfer voor hoe muzikaal dat klinkt. Daarna hoor je hetzelfde rijtje zes keer achter elkaar, en geef je nog een cijfer.</p>
+  <figure class="proef vast">
+    <svg id="p-dobbel" role="img" aria-label="Acht willekeurige tonen als blokken."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-dobbel">Gooi acht tonen</button><span class="cijfers" id="dobbel-cijfers" role="group" aria-label="Geef een cijfer"></span></div>
+    <p id="dobbel-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Wil je van een oorwurm af? Kauwgom hielp in een experiment: kauwen houdt de spieren bezig die je ook gebruikt als je inwendig zingt. Verder wordt vaak aangeraden om het hele nummer uit te luisteren, of iets anders op te zetten.</p>
+  <details class="diep"><summary>De bewijzen, en hoe sterk ze zijn</summary><div class="diep-in">
+    <p><b>Het innerlijke afspelen.</b> De scannerproef is van David Kraemer en collega’s (<i>Nature</i>, 2005). Bij nummers zonder tekst reikte de activiteit in de stilte verder terug, tot dicht bij het gebied waar geluid binnenkomt.</p>
+    <p><b>Het tempo.</b> Daniel Levitin en Perry Cook lieten in 1996 zesenveertig studenten een lievelingsnummer zingen uit hun hoofd. Van alle pogingen zat 72 procent binnen 8 procent van het tempo op de plaat. Ze kozen wel zelf een nummer dat ze door en door kenden. Je geheugen bewaart dus niet alleen de melodie, maar ook hoe snel de opname was.</p>
+    <p><b>De kenmerken van een oorwurm.</b> Kelly Jakubowski en collega’s publiceerden dit in 2017. Het gaat om Britse popmuziek uit 2010 tot 2013. De meest genoemde was ‘Bad Romance’ van Lady Gaga. Populariteit en hoe kort geleden een nummer in de hitlijst stond, voorspelden ook veel. Daarom werd daarvoor gecorrigeerd.</p>
+    <p><b>De herhaling.</b> Elizabeth Margulis en Rhimmon Simchy-Gross deden de proef met de willekeurige tonen in 2016. Herhaalde rijtjes kregen een hoger cijfer, of ze nu goed of slecht begonnen, maar het verschil was klein. Bij jou kan het dus ook uitblijven. Dat het werkt met spraak ontdekte Diana Deutsch: laat een gesproken zinnetje herhalen, en na een paar keer gaat het zingen.</p>
+    <p><b>De kauwgom.</b> Philip Beaman en collega’s deden in 2015 drie experimenten met 44, 18 en 36 studenten. Kauwen verminderde het aantal keren dat de melodie opkwam. Met de vingers tikken hielp minder, en dat pleit ervoor dat het om de mondspieren gaat en niet alleen om afleiding. Het waren steeds maar enkele minuten in een lab.</p></div></details>
+</section>
+
+<section id="kippenvel">
+  <h2>Eerst de spanning, dan de beloning</h2>
+  <p>Soms loopt er bij muziek een rilling over je rug. Dat moment is bruikbaar voor onderzoek, omdat je kunt aanwijzen wanneer het precies gebeurt. In Montreal zochten onderzoekers mensen die het altijd bij dezelfde passage kregen, en legden hen in een scanner. Hieronder zie je wat ze vonden. Schuif door de seconden, of laat het stukje spelen.</p>
+  <figure class="plaat">
+    <svg id="p-brein" role="group" aria-label="Doorsnede van het hoofd met zeven genummerde hersengebieden."></svg>
+    <div class="vast bediening"><label for="seconde">Tijd tot het kippenvel <output id="o-seconde" for="seconde"></output></label><input type="range" id="seconde" min="-150" max="50" value="-150">
+    <div class="rij"><button type="button" class="hoor" id="hoor-brein">Speel het stukje</button></div></div>
+    <div class="cijferlijst" id="brein-lijst"></div>
+    <figcaption id="brein-tekst" aria-live="polite"></figcaption>
+  </figure>
+  <div class="met-foto"><div class="tekst">
+    <p>In de seconden vóór de rilling werkte vooral de <b>nucleus caudatus</b>, die hoort bij verwachten en willen hebben. Op het moment zelf nam de <b>nucleus accumbens</b> het over, die hoort bij genieten. In beide kwam meer <b>dopamine</b> vrij, een stof die ook een rol speelt bij eten en seks. Muziek voedt je niet en toch gebruikt ze hetzelfde systeem.</p>
+    <p>Dat verklaart waarom spanning loont. Een lied dat het refrein nog even uitstelt, gebruikt precies de tijd waarin je zit te wachten.</p>
+    <p>Niet iedereen heeft dit. Er zijn gezonde mensen die prima horen en gewoon plezier hebben in eten of geld, maar bij muziek niets voelen. Hun hartslag verandert dan ook niet.</p>
+  </div><!--FOTO:kippenvel--></div>
+  <details class="diep"><summary>Hoe weet je dat het dopamine is?</summary><div class="diep-in">
+    <p>Een gewone fMRI-scan meet zuurstof in het bloed, geen dopamine. Valorie Salimpoor en collega’s gebruikten daarom ook een PET-scan. Deelnemers kregen een licht radioactieve stof, raclopride, die op dezelfde plek aanhaakt als dopamine. Komt er veel dopamine vrij, dan blijft er minder plek over en wordt het signaal zwakker. Dat gebeurde bij hun eigen kippenvelmuziek vergeleken met neutrale muziek. Van 217 mensen die zich meldden, bleven er acht over voor de analyse. Een PET-scan duurt te lang om seconden te volgen, dus de volgorde komt uit de fMRI.</p>
+    <p>Dit is een samenhang bij weinig mensen. Een sterker bewijs kwam in 2019. Laura Ferreri en collega’s gaven 27 mensen op verschillende dagen een middel dat dopamine verhoogt, een middel dat dopamine remt en een nepmiddel, zonder dat iemand wist welk. Met de verhoger rapporteerden ze langer kippenvel dan met de remmer en hadden ze meer geld over voor een nummer. Dopamine doet dus echt iets.</p>
+    <p>Of je kippenvel krijgt, zit deels in de familie. In een Nederlands onderzoek met ruim 35.000 deelnemers van Lifelines, uit februari 2026, hing hooguit 29 procent van de verschillen samen met verwantschap.</p>
+    <p>De getekende sterkte in de plaat is een schets. De volgorde klopt met het onderzoek, de precieze vorm van de krommen is niet gemeten.</p></div></details>
+  <details class="diep"><summary>Waarom muziek lang blijft bij dementie</summary><div class="diep-in">
+    <p>Mensen met alzheimer die hun kinderen niet meer herkennen, kunnen soms nog een heel lied meezingen. Jörn-Henrik Jacobsen en collega’s zochten in 2015 bij gezonde jonge mensen uit welke gebieden oplichten bij muziek die ze al lang kennen. Dat waren onder meer een deel van de voorste gordelwinding en van de schors die bewegingen voorbereidt. Daarna keken ze bij patiënten hoe het met die plekken ging. Ze bleken minder aangetast dan de rest van de hersenschors.</p>
+    <p>Voorzichtig blijven: het geheugen is bij de ene groep gemeten en de schade bij een andere. Dat muziek dementie afremt, volgt er niet uit.</p></div></details>
+</section>
+
+<section id="uitkomst">
+  <h2>Eén noot, een halve seconde</h2>
+  <p>Alles op deze pagina gebeurt bij elke noot opnieuw. Schuif met het geluid mee naar binnen. De tijden zijn ronde getallen voor een korte, duidelijke toon.</p>
+  <figure class="proef vast">
+    <svg id="p-halve" role="img" aria-label="Tijdlijn van trommelvlies tot oordeel, van nul tot vijfhonderd milliseconden."></svg>
+    <label for="ms">Na het geluid <output id="o-ms" for="ms"></output></label><input type="range" id="ms" min="0" max="100" value="0">
+    <p id="ms-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <h3>Wat je over jezelf hebt gemeten</h3>
+  <p id="uitslag-tel"></p>
+  <ul class="uitslag" id="uitslag"></ul>
+  <button type="button" id="wis" hidden>Wis mijn uitslagen</button>
+  <p class="bij">Dit blijft in je eigen browser. Het zijn proeven om iets te merken, geen medische of psychologische tests.</p>
+  <h3>Verder</h3>
+  <ul>
+    <li>Hoe een toonsoort en een akkoord in elkaar zitten, leer je met Vader Jacob bij <a href="../notenleer/">notenleer</a>.</li>
+    <li>Hoe je boventonen zelf mengt tot een klank, staat bij <a href="../synthesizers/">synthesizers</a>.</li>
+    <li>Hoe een producer spanning opbouwt en elk instrument hoorbaar houdt, staat bij <a href="../muziekproductie/">muziekproductie</a>.</li>
+  </ul>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>De oorspronkelijke bronnen, met waarom je ze zou lezen. Bijna alles is Engels.</p><ol class="literatuur">
+    <li>L. van Noorden, <a href="https://pure.tue.nl/ws/files/3389175/152538.pdf">Temporal coherence in the perception of tone sequences</a> (1975). Het Eindhovense proefschrift over één of twee rijen.</li>
+    <li>P. Schneider e.a., <a href="https://link.springer.com/article/10.1038/nn1530">Structural and functional asymmetry of lateral Heschl’s gyrus reflects pitch perception preference</a> (2005). Grondtoon- en boventoonluisteraars.</li>
+    <li>S. Koelsch e.a., <a href="https://home.uni-leipzig.de/biocog/archived-20210701/index.php@page=abstract&amp;signature=koelsch_s2000jcognneurosci12_520.html">Brain indices of music processing: ‘nonmusicians’ are musical</a> (2000). De reactie op een onverwacht akkoord.</li>
+    <li>C.L. Krumhansl en E.J. Kessler, <a href="https://static1.squarespace.com/static/61509123dbba3159acb3709f/t/615093380580ec0880020ca5/1380667475029/KrumhanslKessler1982TracingPerceviedTonalOrg-SpatialRep-Keys.pdf">Tracing the dynamic changes in perceived tonal organization</a> (1982). De proef met de losse toon.</li>
+    <li>V. Cheung e.a., <a href="https://www.cbs.mpg.de/music-pleasure-in-pop-songs">Uncertainty and surprise jointly predict musical pleasure</a> (2019). Samenvatting van het Max-Planck-instituut.</li>
+    <li>S. Dalla Bella e.a., <a href="https://pubmed.ncbi.nlm.nih.gov/11274986/">A developmental study of the affective value of tempo and mode in music</a> (2001). Kinderen, tempo en toonladder.</li>
+    <li>G. Athanasopoulos e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7806179">Harmonic organisation conveys both universal and culture-specific cues for emotional expression in music</a> (2021). Het onderzoek in Pakistan.</li>
+    <li>E.A. Smit e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9242494">Emotional responses in Papua New Guinea show negligible evidence for a universal effect of major versus minor music</a> (2022).</li>
+    <li>T. Eerola e.a., <a href="https://jyx.jyu.fi/jyx/Record/jyx_123456789_77189">Being moved by listening to unfamiliar sad music induces reward-related hormonal changes in empathic listeners</a> (2021). De test van het troosthormoon.</li>
+    <li>J. Grahn en J. Rowe, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2702750">Feeling the beat</a> (2009). Beweging in het brein van iemand die stilligt.</li>
+    <li>M. Witek e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3989225/">Syncopation, body-movement and pleasure in groove music</a> (2014).</li>
+    <li>I. Winkler e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2631079">Newborn infants detect the beat in music</a> (2009), met het <a href="https://www.uva.nl/nieuws/2023/pasgeboren-baby-heeft-natuurlijk-talent-voor-beat-in-muziek">vervolg van de Universiteit van Amsterdam</a> en <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12875487">de studie met Bach</a> (2026).</li>
+    <li>D. Kraemer e.a., <a href="https://www.nature.com/articles/434158a">Sound of silence activates auditory cortex</a> (2005).</li>
+    <li>D. Levitin en P. Cook, <a href="https://web-archive.southampton.ac.uk/cogprints.org/644/1/tempo.htm">Memory for musical tempo</a> (1996).</li>
+    <li>K. Jakubowski e.a., <a href="https://research.gold.ac.uk/19405">Dissecting an earworm</a> (2017). Welke liedjes blijven hangen.</li>
+    <li>L. Liikkanen, <a href="https://scispace.com/pdf/musical-activities-predispose-to-involuntary-musical-imagery-1j3u8lgjts.pdf">Musical activities predispose to involuntary musical imagery</a> (2012). Hoe vaak mensen een oorwurm hebben.</li>
+    <li>E. Margulis en R. Simchy-Gross, <a href="https://collaborate.princeton.edu/en/publications/repetition-enhances-the-musicality-of-randomly-generated-tone-seq/">Repetition enhances the musicality of randomly generated tone sequences</a> (2016).</li>
+    <li>C.P. Beaman e.a., <a href="https://core.ac.uk/download/42151264.pdf">Want to block earworms from conscious awareness? B(u)y gum!</a> (2015).</li>
+    <li>V. Salimpoor e.a., <a href="https://www.zlab.mcgill.ca/publications/docs/salimpoor_2011_nn.pdf">Anatomically distinct dopamine release during anticipation and experience of peak emotion to music</a> (2011).</li>
+    <li>L. Ferreri e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6397525/">Dopamine modulates the reward experiences elicited by music</a> (2019).</li>
+    <li>E. Mas-Herrero e.a., <a href="https://www.ub.edu/brainvitge/wp-content/uploads/2014/12/Mas_Current_Biology_2014.pdf">Dissociation between musical and monetary reward responses in specific musical anhedonia</a> (2014). Mensen die niets voelen bij muziek.</li>
+    <li>G. Bignardi e.a., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12915973">Genetic underpinnings of chills from art and music</a> (2026).</li>
+    <li>J.-H. Jacobsen e.a., <a href="https://academic.oup.com/brain/article/138/8/2122/330617">Why musical memory can be preserved in advanced Alzheimer’s disease</a> (2015), met <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4511859/">een kritisch commentaar</a>.</li>
+    <li>De maten van het slakkenhuis staan in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090">dit onderzoek</a> (2008), het aantal haarcellen bij <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100697">BioNumbers</a>.</li>
+  </ol><p>Niet per stuk opgezocht maar algemene leerstof zijn de tijden in de laatste tijdlijn, de ruzie tussen Seebeck en Ohm, de rol van amygdala en hippocampus en de formules van Greenwood, Glasberg en Moore, en Longuet-Higgins en Lee.</p></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven op 30 december 2026. Alle klanken worden in je browser berekend. De tekeningen zijn vereenvoudigd.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="meten.js?v=1"></script>
+<script src="klank.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="uitslag.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="oor.js?v=1"></script>
+<script src="grondtoon.js?v=1"></script>
+<script src="stromen.js?v=1"></script>
+<script src="verwacht.js?v=1"></script>
+<script src="droevig.js?v=1"></script>
+<script src="beat.js?v=1"></script>
+<script src="oorwurm.js?v=1"></script>
+<script src="brein.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+</body>
+</html>
