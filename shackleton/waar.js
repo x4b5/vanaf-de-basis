@@ -1,0 +1,19 @@
+/* Waar, half waar of legende? */
+(function () {
+  'use strict';
+  const { $ } = T, NAAM = { a: 'waar', b: 'half waar', c: 'een legende' };
+  const uit = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+  const Q = [['Shackleton zette een advertentie: ‘Mannen gezocht voor gevaarlijke reis. Laag loon, bittere kou, veilige terugkeer onzeker.’', 'c', `Niemand heeft de advertentie ooit gevonden, ook niet na jaren zoeken en met een beloning van 100 dollar. De oudste vermelding staat in een boek uit 1944. Hij had haar ook niet nodig: er kwamen naar verluidt meer dan 5.000 aanmeldingen. ${uit('https://www.smithsonianmag.com/smart-news/shackleton-probably-never-took-out-an-ad-seeking-men-for-a-hazardous-journey-5552379/', 'Smithsonian Magazine')}`],
+    ['Shackleton bracht iedereen levend thuis.', 'b', 'Van de 28 mannen van de Endurance stierf niemand. Van de tien aan de andere kant stierven er drie. Het was dezelfde expeditie, met dezelfde leider en een opdracht die van hem kwam. Shackleton droeg zijn boek op aan zijn kameraden die vielen, ook in ‘de witte oorlog van het zuiden’. De bekende zin laat hen weg.'],
+    ['De kat van de timmerman werd doodgeschoten.', 'a', `Mrs Chippy was een kater en kon niet mee over het ijs. Shackleton schreef op 29 oktober 1915 dat de zwakste pups en de kat werden doodgeschoten. Later gingen ook alle honden. Volgens de overlevering vergaf McNish het hem nooit. Sinds 2004 ligt er een bronzen kat op zijn graf. ${uit('https://en.wikipedia.org/wiki/Mrs_Chippy', 'Mrs Chippy op Wikipedia')}`],
+    ['Er bestaat een foto van de redding, met juichende mannen op het strand.', 'c', `De foto is echt, het moment niet. Je ziet mannen zwaaien naar de James Caird die vertrekt, op 24 april. Fotograaf Frank Hurley verkocht hem later als de redding, want daarvan had hij geen goed beeld. ${uit('https://www.rct.uk/collection/2580123/sir-ernest-shackleton-arriving-at-elephant-island', 'Royal Collection Trust')}`],
+    ['De Endurance was een van de sterkste schepen van haar tijd.', 'c', `Dat dachten velen, en het staat nog steeds in boeken. Shackleton wist beter. Uit Buenos Aires schreef hij zijn vrouw dat het schip minder sterk was dan zijn vorige. ${uit('https://www.cambridge.org/core/journals/polar-record/article/why-did-endurance-sink/6CC2C2D56087035A94DEB50930B81980', 'Tuhkuri in Polar Record, 2025')}`],
+    ['Alle drie voelden ze in de bergen dat er een vierde meeliep.', 'a', `Dat hebben ze gezegd. Shackleton schreef dat het hem vaak leek of ze met zijn vieren waren. Worsley en Crean bleken hetzelfde te hebben. Het gevoel van een onzichtbare metgezel komt vaker voor bij uitputting en kou. De dichter T.S. Eliot verwerkte het in The Waste Land. ${uit('https://hekint.org/2018/03/08/shackletons-angel/', 'Een arts over de vierde man')}`]];
+  let n = 0, goed = 0;
+  function toon() { $('waar-vraag').textContent = `${n + 1} van ${Q.length}. ${Q[n][0]}`; $('waar-uit').innerHTML = ''; $('waar-kies').querySelectorAll('button').forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', false); }); $('waar-door').hidden = true; }
+  $('waar-kies').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const ok = b.dataset.a === Q[n][1]; goed += ok;
+    b.setAttribute('aria-pressed', true); $('waar-kies').querySelectorAll('button').forEach(q => { q.disabled = true; });
+    $('waar-uit').innerHTML = `<b>${ok ? 'Klopt' : 'Nee'}: dit is ${NAAM[Q[n][1]]}.</b> ${Q[n][2]}${n === Q.length - 1 ? ` <br><b>Je had er ${goed} van de ${Q.length} goed.</b>` : ''}`;
+    $('waar-door').hidden = false; $('waar-door').textContent = n === Q.length - 1 ? 'Opnieuw' : 'Volgende'; });
+  $('waar-door').addEventListener('click', () => { if (n === Q.length - 1) { n = 0; goed = 0; } else n++; toon(); }); toon();
+})();

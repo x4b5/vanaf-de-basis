@@ -118,6 +118,8 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Gedragseconomie | ambergeel met zeeblauw | Changa One | Prijskaartjes en kassabon. Geel ben jij, blauw is de rekenaar, paars zijn andere mensen, groen is winst en rood is verlies |
 | Sociale dilemma's | weidegroen met aubergine | Rowdies | Pionnen op een bord. Blauw en rond houdt zich in, rood en spits pakt zijn kans, geel is de lezer, groen is wat je samen hebt |
 | Bruce Lee | trainingspakgeel met zwart | Passion One | Dikke ronde figuren van gewricht naar gewricht, zonder gezicht. Geel met een zwarte streep is Bruce Lee, grijs is de ander, blauw is water of zien, rood is raak |
+| Martin Luther King | busgroen met geel | League Gothic | Protestborden op een lat: geel doet mee, rood is dwang of tegenstand, blauw de wet en Washington, groen bereikt, grijs kijkt toe |
+| Shackleton | ijsgroen met inkt | Stardos Stencil | Poolkaarten en doorsneden in ijs, water en scheepshout. Oranje is Shackletons ploeg, paars de Rosszee-ploeg, bruin hout, geel de zon, rood gevaar |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
