@@ -28,6 +28,7 @@
     { id: 'ai-en-milieu', aan: 'huis', bij: [-34, 440], klein: [4, 446], naar: [80, 481], links: true, kort: 'Milieu', naam: 'De weegschaal onder de keukentafel', vraag: 'Weegt een vraag aan AI meer of minder dan je denkt?', onderwerp: 'AI en het milieu', url: 'ai-en-milieu/' },
     { id: 'notenleer', aan: 'huis', bij: [381, 584], klein: [351, 556], naar: [381, 452], kort: 'Notenleer', naam: 'De muziekstandaard in de woonkamer', vraag: 'Hoe zet je een liedje dat je al kent op papier?', onderwerp: 'notenleer', url: 'notenleer/' },
     { id: 'synthesizers', aan: 'huis', bij: [566, 300], klein: [510, 338], naar: [484, 330], kort: 'Synthesizers', naam: 'Het klavier onder het slaapkamerraam', vraag: 'Hoe wordt een kale elektrische golf een klank?', onderwerp: 'synthesizers', url: 'synthesizers/' },
+    { id: 'metal', aan: 'huis', bij: [66, 20], klein: [136, 30], naar: [192, 150], kort: 'Metal', naam: 'Het spijkerjack aan de balk op zolder', vraag: 'Hoe werd een kapotte versterker een heel genre?', onderwerp: 'hardrock en metal', url: 'metal/' },
   ];
 
   const { bordje, reeks, f1 } = window.Helder;
@@ -60,6 +61,9 @@
     // zolder: een schoolbord, en mappen en dozen met oude versies
     s += ding('hoe-ai-leert', pad('M112 208l-7 13M160 208l7 13', 'none', 4, T) + vak(106, 170, 60, 42, K, 3, 3, T) + pad('M127 188L138 178V204', 'none', 4.5, A));
     s += ding('git', vak(196, 172, 52, 46, K, 3, 5, T) + pad('M196 188h52', 'none', 3, T) + vak(210, 194, 24, 12, WIT, 2, 2, T) + vak(256, 172, 52, 46, K, 3, 5, T) + pad('M256 188h52', 'none', 3, T) + vak(270, 194, 24, 12, WIT, 2, 2, T) + pad('M222 136h20l6 7h34v28h-60Z', '#ffd23f', 3, T) + vak(316, 184, 40, 34, K, 3, 5, T) + pad('M316 197h40', 'none', 3, T));
+
+    // aan de balk: een spijkerjack zonder mouwen, met patches
+    s += ding('metal', pad('M192 128q0 -5 -4 -5M174 137L192 128L210 137', 'none', 2.6, T) + pad('M182 132l10 3l10 -3l9 5q-4 8 0 13v18h-38v-18q4 -5 0 -13Z', K, 2.6, T) + rond(184, 145, 4, A, 0) + pad('M196 141h9l-4.5 8Z', '#ffc93c', 0) + vak(179, 154, 9, 8, '#6b36c9', 0, 1) + pad('M200 152l5 5l-5 5l-5 -5Z', WIT, 0) + pad('M174 165h36', 'none', 1.2, '#ffc93c'));
 
     // werkkamer: de computer
     s += vak(196, 256, 48, 5, HOUT, 1.6, 0, STIL) + [[200, 24, '#bcd3ea'], [209, 28, '#f3cdb9'], [219, 21, '#c9e4cf'], [229, 26, '#dccdf0']].map(([a, h, k]) => vak(a, 256 - h, 9, h, k, 1.4, 1, STIL)).join('');
