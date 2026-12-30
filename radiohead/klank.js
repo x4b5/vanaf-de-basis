@@ -45,7 +45,7 @@
   let ctx, uit, galm, fel, bezig = null; const voorraad = {};
   function wakker() {
     if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)(); const pers = ctx.createDynamicsCompressor(), eind = ctx.createGain(); pers.threshold.value = -16; pers.ratio.value = 5; eind.gain.value = 0.68; pers.connect(eind).connect(ctx.destination); uit = pers; Klank.meet = eind;
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); const pers = ctx.createDynamicsCompressor(), eind = ctx.createGain(); pers.threshold.value = -16; pers.ratio.value = 5; eind.gain.value = 0.64; pers.connect(eind).connect(ctx.destination); uit = pers; Klank.meet = eind;
       const n = ctx.sampleRate * 1.8, ir = ctx.createBuffer(2, n, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let h = 0; for (let i = 0; i < n; i++) { h += 0.35 * (Math.random() * 2 - 1 - h); d[i] = h * Math.exp(-i / n * 5.5); } }
       const con = ctx.createConvolver(); con.buffer = ir; galm = ctx.createGain(); const terug = ctx.createGain(); terug.gain.value = 0.5; galm.connect(con).connect(terug).connect(uit);
       // vervorming: de golf wordt platgedrukt, daarna haalt een filter de scherpe rand eraf, zoals de luidspreker van een gitaarversterker
