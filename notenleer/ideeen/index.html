@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="notenleer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buiten de regels: zes ideeën uit de muziektheorie</title>
+<meta name="description" content="Zes ideeën die elk één gewone regel van de muziek loslaten: tonen tussen de pianotoetsen, lydisch volgens George Russell, de zes-verminderd-ladder van Barry Harris, de modi van Messiaen, het assenstelsel van Lendvai en Euclidische ritmes. Alles is te horen en te verschuiven.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../../stijl/helder.css?v=9">
+<link rel="stylesheet" href="../notenleer.css?v=1">
+<link rel="stylesheet" href="../harmonie/harmonie.css?v=1">
+<link rel="stylesheet" href="ideeen.css?v=1">
+</head>
+<body>
+<header class="kop">
+  <div class="kolom">
+    <a class="terug" href="../harmonie/">← Notenleer, deel 2</a>
+    <h1>Buiten de regels</h1>
+    <p class="lede">Negatieve harmonie laat zien wat er gebeurt als je muziek spiegelt. Er zijn meer van zulke ideeën. Elk ervan neemt één regel die vanzelf lijkt te spreken, en laat hem los. Hieronder hoor je Vader Jacob zes keer onder een andere regel.</p>
+    <div class="proef vast kopproef">
+      <div class="rij" id="kop-keus" role="group" aria-label="Kies een regel"></div>
+      <svg id="p-kop" role="img" aria-label="De melodie als blokjes met een donkere rand, met daaronder de begeleiding."></svg>
+      <div class="rij"><button type="button" class="hoor" id="hoor-kop">Luister</button></div>
+      <p id="kop-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="voorkennis">Handig om te kennen: <a href="../#ladder">ladders en halve tonen</a> uit deel 1, en <a href="../harmonie/#stemvoering">stemvoering</a> en <a href="../harmonie/#spanning">spanning</a> uit deel 2. De zes stukken staan los van elkaar, dus begin waar je wilt.</p>
+    <div class="leeswijzer"><p>De zwaardere theorie staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</header>
+
+<main class="kolom">
+<section id="zuiver">
+  <h2>Tussen de toetsen zit ook muziek</h2>
+  <p>Een piano is een compromis. Een zuivere grote terts, zoals een goed koor hem zingt, ligt 14 cent lager dan de terts op de piano. Een <b>cent</b> is een honderdste van een halve toon. Zangers hebben geen toetsen en kunnen dus elk akkoord zuiver zetten. Maar dan gebeurt er iets vreemds.</p>
+  <p>Zing het rondje C, Am, Dm, G en weer C. Houd bij elke overgang een gedeelde toon precies vast en stem de rest daar zuiver op af. Elk akkoord klopt, en toch kom je lager uit dan je begon. Het is een trap waarvan elke tree waterpas ligt, maar die toch zakt.</p>
+  <figure class="proef vast">
+    <div class="rij" id="pomp-hoe" role="group" aria-label="Manier van stemmen"></div>
+    <label for="rondes">Aantal rondes <output id="o-rondes" for="rondes"></output></label><input type="range" id="rondes" min="1" max="6" value="3">
+    <svg id="p-pomp" role="img" aria-label="Blokken voor elk akkoord. Hoe lager het blok, hoe verder de toonhoogte is gezakt. De bovenste lijn is de C van de piano, de onderste de B."></svg>
+    <button type="button" class="hoor" id="hoor-pomp">Luister</button>
+    <p id="pomp-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Bij ‘zuiver, tonen vasthouden’ hoor je aan het eind na een korte stilte het beginakkoord nog een keer. Zo merk je hoe ver je bent afgedreven. Een koor zonder begeleiding dat het lied een beetje lager eindigt, zingt dus niet per se slordig.</p>
+  <details class="diep"><summary>Waar het verschil van 21,5 cent vandaan komt</summary><div class="diep-in"><p>Zuivere samenklanken zijn eenvoudige verhoudingen tussen trillingen: een kwint is 3 : 2, een grote terts 5 : 4. Stapel je vier kwinten, dan kom je op dezelfde toetsnaam uit als met een grote terts plus twee octaven. Maar de getallen zijn niet gelijk:</p><div class="formule"><math display="block"><mrow><mfrac><msup><mrow><mo>(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>)</mo></mrow><mn>4</mn></msup><mrow><mfrac><mn>5</mn><mn>4</mn></mfrac><mo>·</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mn>81</mn><mn>80</mn></mfrac></mrow></math></div><p>Omgerekend naar cent:</p><div class="formule"><math display="block"><mrow><mn>1200</mn><mo>·</mo><msub><mi>log</mi><mn>2</mn></msub><mfrac><mn>81</mn><mn>80</mn></mfrac><mo>≈</mo><mn>21,5</mn></mrow></math></div><p>Dat gaatje heet de <b>syntonische komma</b>. Het rondje C–Am–Dm–G loopt er precies omheen, en verschuift daardoor elke ronde een komma. Giovanni Battista Benedetti beschreef dit al rond 1563. De piano smeert de komma uit: elke kwint is 2 cent te klein en elke grote terts 14 cent te groot.</p><p>Geen enkele stemming haalt alles. Je moet kiezen tussen zuivere akkoorden, tonen die blijven liggen en een vaste begintoon. Alle drie tegelijk kan niet in dit rondje. Dat zijn ook precies de drie knoppen hierboven.</p></div></details>
+  <h3>Van een fout een reis maken</h3>
+  <div class="met-foto"><div>
+  <p>Jacob Collier gebruikt dit afdrijven met opzet. In zijn bewerking van ‘In the Bleak Midwinter’ gaat het koor van E naar een toonsoort halverwege G en Gis. Vier tussenakkoorden liggen elk een beetje hoger dan de piano, en elk akkoord deelt één toon met het vorige. Geen enkele stap klinkt vals, maar de aankomst bestaat op geen enkele piano.</p>
+  <p>Dat kun je nabouwen. Elke knop brengt je naar een nieuw majeurakkoord met een gedeelde toon. Probeer in de gele strook te komen.</p></div>
+  <figure class="foto"><img src="../foto/collier.jpg" width="960" height="1278" alt="Een jonge muzikant met een ukelele achter een keyboard, in rood licht." loading="lazy"><figcaption>Jacob Collier in 2016 op het festival van Moers. Een jaar later legde hij negatieve harmonie uit in een interview, en zo raakte het begrip bekend. Foto: <a href="https://commons.wikimedia.org/wiki/File:Jacob_Collier_-1180632.jpg">Harald Krichel</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, verkleind.</figcaption></figure></div>
+  <figure class="proef vast">
+    <div class="rij" id="reis-stap" role="group" aria-label="Kies een stap"></div>
+    <svg id="p-reis" role="img" aria-label="Meetlat: hoe ver het akkoord van de pianotoets af ligt."></svg>
+    <p id="reis-pad" class="pad"></p>
+    <div class="rij"><button type="button" class="hoor" id="hoor-reis">Luister naar de reis</button><button type="button" id="reis-terug">Een stap terug</button><button type="button" id="reis-voor">Toon een oplossing</button></div>
+    <p id="reis-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Aan het eind van de reis klinkt, na een stilte, hetzelfde akkoord zoals de piano het speelt. Bij kleine tertsen omhoog win je telkens 15,6 cent, bij grote tertsen verlies je er 13,7. Kwinten doen bijna niets. Welke stappen je kiest, bepaalt dus waar je uitkomt. Welke akkoorden Collier precies gebruikt, staat in de literatuur onderaan. De voorbeeldroute hier is een eigen route.</p>
+</section>
+
+<section id="lydisch">
+  <h2>Misschien is de f de vreemde eend</h2>
+  <p>Iedereen leert dat de ladder van C uit de witte toetsen bestaat. Houd nu een C-akkoord aan en speel er een f boven. Die wringt. Speel een fis, en het akkoord blijft zweven in plaats van te botsen.</p>
+  <figure class="proef vast">
+    <div class="rij" id="rust-ak" role="group" aria-label="Akkoord eronder"></div>
+    <svg id="p-rust" role="img" aria-label="Staven: hoeveel ruwheid elke toon toevoegt boven het akkoord. Lager is rustiger."></svg>
+    <div class="rij"><button type="button" id="rust-f">Met een f</button><button type="button" id="rust-fis">Met een fis</button></div>
+    <p id="rust-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De staven tonen hoeveel <b>ruwheid</b> een toon toevoegt, volgens het rekenmodel uit <a href="../#samen">deel 1</a>. Klik op een staaf om hem te horen.</p>
+  <div class="met-foto"><div>
+  <p>George Russell lag in 1945 en 1946 zestien maanden in het ziekenhuis met tuberculose. Daar werkte hij een idee uit dat hij in 1953 zelf uitgaf. Zijn redenering: de kwint is na het octaaf de sterkste samenklank. Stapel dus kwinten en kijk welke zeven tonen je als eerste krijgt.</p>
+  <p>Schuif en zie wanneer de f aan de beurt is.</p></div>
+  <figure class="foto"><img src="../foto/russell.jpg" width="960" height="611" alt="Zwart-witfoto van George Russell." loading="lazy"><figcaption>George Russell, in een Fins tijdschrift uit 1967. Foto: maker onbekend, <a href="https://commons.wikimedia.org/wiki/File:George_Russell_the_jazz_musician.jpg">Suomen Kuvalehti 29/1967</a>, publiek domein in Finland, verkleind.</figcaption></figure></div>
+  <figure class="proef vast kringen">
+    <label for="kwinten">Aantal tonen <output id="o-kwinten" for="kwinten"></output></label><input type="range" id="kwinten" min="1" max="12" value="7">
+    <svg id="p-kwinten" role="img" aria-label="De kwintencirkel met de gestapelde tonen ingekleurd."></svg>
+    <button type="button" class="hoor" id="hoor-kwinten">Luister op volgorde</button>
+    <p id="kwinten-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>De eerste zeven vormen C <b>lydisch</b>: de majeurladder met een verhoogde vierde toon. Voor Russell is dát de ladder die bij een C-akkoord hoort. De gewone majeurladder is dan eerder een ladder die ergens naartoe wil, doordat de f naar de e trekt. Het gevolg voor een jazzmusicus is praktisch: zie een akkoord niet als stap in een rij, maar als een plek met een eigen ladder waar je even kunt wonen.</p>
+  <details class="diep"><summary>Wat het idee deed, en waar het rammelt</summary><div class="diep-in"><p>Russells boek, het <i>Lydian Chromatic Concept of Tonal Organization</i>, wordt vaak genoemd als eerste grote theorie die uit de jazz zelf komt. Het hielp de weg vrijmaken voor modale jazz. Miles Davis en Bill Evans kenden zijn ideeën, en ‘Kind of Blue’ uit 1959 is het bekendste voorbeeld van spelen over ladders in plaats van over snelle akkoordwisselingen.</p><p>Bij de onderbouwing horen kanttekeningen. De keuze om bij zeven tonen te stoppen volgt niet uit de kwinten zelf. En je kunt net zo goed één kwint onder C beginnen: dan krijg je wel de gewone majeurladder, van f tot en met b. Het argument laat zien dat lydisch een logische plek heeft, niet dat majeur fout is.</p></div></details>
+</section>
+
+<section id="harris">
+  <h2>Eén akkoord dat toch blijft bewegen</h2>
+  <p>In een nummer staat soms vier maten lang alleen C. Wat speel je dan? De Amerikaanse jazzpianist Barry Harris had er een ladder voor. Neem C groot en zet er één toon tussen, de as. Je hebt dan acht tonen, en acht is deelbaar door twee.</p>
+  <p>Neem nu telkens een toon en sla er een over. Op de ene plek krijg je altijd <b>C6</b>, met c, e, g en a. Op de plek ernaast altijd een <b>verminderd akkoord</b>, met b, d, f en as. Rust, spanning, rust, spanning, als lopen: je staat steeds op het andere been, maar je blijft in dezelfde kamer.</p>
+  <figure class="proef vast">
+    <div class="rij" id="harris-soort" role="group" aria-label="Soort akkoord"></div>
+    <label for="trede">Trede <output id="o-trede" for="trede"></output></label><input type="range" id="trede" min="0" max="8" value="0">
+    <svg id="p-harris" role="img" aria-label="Klavier met de tonen van deze trede."></svg>
+    <div class="rij" id="harris-achter" role="group" aria-label="Laat een stem vooruitlopen"></div>
+    <svg id="p-harrisrij" role="img" aria-label="De negen treden, met per stem een lijn."></svg>
+    <button type="button" class="hoor" id="hoor-harris">Loop omhoog en terug</button>
+    <p id="harris-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Laat daarna één stem een stap vooruitlopen. Er ontstaan akkoorden waar in een jazzboek ingewikkelde namen bij staan. Bij Harris hebben ze geen naam nodig. Het is C6 met een paar tonen geleend van de buren.</p>
+  <p>Harris werd in 1929 geboren in Detroit en overleed in december 2021. Tot een paar weken daarvoor gaf hij nog les, aan het eind via een videoverbinding.</p>
+  <details class="diep"><summary>Eén verminderd akkoord is de moeder van vier dominanten</summary><div class="diep-in"><p>Een verminderd septiemakkoord deelt het octaaf in vier gelijke stukken van drie halve tonen. Laat je één toon een halve toon zakken, welke dan ook, dan heb je een dominant septiemakkoord. Er zijn dus vier uitgangen, en die liggen elk een kleine terts uit elkaar.</p></div><div class="rij" id="vier" role="group" aria-label="Welke toon zakt"></div><svg id="p-vier" role="img" aria-label="Van verminderd akkoord naar dominant naar rust."></svg><button type="button" class="hoor" id="hoor-vier">Luister</button><p id="vier-tekst" class="uitkomst" aria-live="polite"></p><div class="diep-in"><p>Er bestaan maar drie verschillende verminderde septiemakkoorden. Samen leveren ze alle twaalf dominanten. De twaalf tonen zijn zo te verdelen in drie families van vier. Diezelfde verdeling komt hieronder terug bij Bartók.</p></div></details>
+</section>
+
+<section id="messiaen">
+  <h2>Ladders die in zichzelf vastlopen</h2>
+  <div class="met-foto"><div>
+  <p>Schuif C groot een halve toon op en je krijgt andere tonen, Des groot. Dat kan twaalf keer voordat je terug bent. Maar niet elke ladder werkt zo. Een ladder van alleen hele tonen past na twee stappen alweer op zichzelf. Hij heeft maar twee gedaanten.</p>
+  <p>De Franse componist Olivier Messiaen zocht zulke ladders uit en beschreef er zeven, in een boek uit 1944. Hij noemde het ‘de charme van onmogelijkheden’. Het zijn sneeuwvlokken: draai er een zesde slag aan en je ziet geen verschil.</p></div>
+  <figure class="foto"><img src="../foto/messiaen.jpg" width="960" height="720" alt="Olivier Messiaen en prins Bernhard bij de uitreiking van een prijs." loading="lazy"><figcaption>Olivier Messiaen krijgt op 25 juni 1971 in het Concertgebouw de Erasmusprijs van prins Bernhard. Foto: <a href="https://commons.wikimedia.org/wiki/File:Olivier_Messiaen_(1971).jpg">Rob Mieremet / Anefo, Nationaal Archief</a>, CC0, verkleind.</figcaption></figure></div>
+  <figure class="proef vast">
+    <div class="rij" id="modus" role="group" aria-label="Kies een ladder"></div>
+    <label for="schuif">Schuif omhoog <output id="o-schuif" for="schuif"></output></label><input type="range" id="schuif" min="0" max="11" value="0">
+    <div class="naast kringen"><div><svg id="p-messiaen" role="img" aria-label="Kring van twaalf tonen met de gekozen ladder als vorm. Klik op een toon om hem aan of uit te zetten."></svg></div><div><h4>Alle twaalf verschuivingen onder elkaar</h4><svg id="p-raster" role="img" aria-label="Raster: elke rij is de ladder een halve toon hoger. Gelijke rijen hebben dezelfde kleur."></svg></div></div>
+    <div class="rij"><button type="button" class="hoor" id="hoor-messiaen">De ladder</button><button type="button" class="hoor" id="hoor-kleuren">Akkoorden uit de ladder</button></div>
+    <p id="messiaen-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Klik in de kring om zelf een ladder te bouwen. Rijen met dezelfde kleur bevatten precies dezelfde tonen. Hoe minder kleuren, hoe symmetrischer de ladder.</p>
+  <p>Je hoort waarom dit zweeft. In een gewone ladder ligt elke toon op een eigen plek ten opzichte van de rest, en daaraan herken je thuis. In een symmetrische ladder zien meerdere tonen precies dezelfde omgeving. Geen ervan heeft meer recht om thuis te zijn. Messiaen verbond de gedaanten met kleuren die hij bij klank zag.</p>
+  <details class="diep"><summary>Tellen hoeveel van zulke ladders er kunnen zijn</summary><div class="diep-in"><p>Verschuiven is rekenen op een klok van twaalf. Voor elke groep tonen geldt:</p><div class="formule"><math display="block"><mrow><mi>g</mi><mo>·</mo><mi>s</mi><mo>=</mo><mn>12</mn></mrow></math></div><p>Hier is g het aantal gedaanten en s het aantal symmetrieën. Een symmetrie is een verschuiving die de groep gelijk laat, waarbij helemaal niet verschuiven ook meetelt. Modus 2 heeft er vier (0, 3, 6 en 9), dus drie gedaanten. Het aantal gedaanten is altijd een deler van twaalf.</p><p>Je kunt 4095 groepen van één of meer tonen maken. Daarvan hebben er 75 minder dan twaalf gedaanten, de volle groep van twaalf meegerekend. Dat is nog geen twee procent. Verschuivingen van elkaar tellen daarin apart mee. Dit aantal is voor deze pagina met de computer uitgeteld.</p><p>Messiaen was niet de eerste gebruiker. Debussy schreef al met modus 1, de hele-toonsladder, en modus 2 klinkt bij Stravinsky. In de jazz heet modus 2 de verminderde of octotonische ladder. Messiaens bijdrage was dat hij ze als één familie zag.</p><p>Dezelfde gedachte paste hij toe op ritme. Een ritme dat van voren naar achteren hetzelfde is als andersom, noemde hij niet-omkeerbaar. Een ladder die je niet verder kunt verschuiven en een ritme dat je niet kunt omdraaien, zijn volgens hem twee kanten van hetzelfde. In het ‘Quatuor pour la fin du temps’ gebruikt hij beide. Dat stuk ging in januari 1941 in première in een Duits krijgsgevangenkamp, Stalag VIII-A.</p></div></details>
+</section>
+
+<section id="assen">
+  <h2>Thuis op vier plekken tegelijk</h2>
+  <div class="met-foto"><div>
+  <p>In <a href="../harmonie/#spanning">deel 2</a> bleek dat G7 en Des7 elkaars werk kunnen doen. Ze liggen recht tegenover elkaar op de kwintencirkel. De Hongaarse theoreticus Ernő Lendvai trok dat verder door. Volgens hem horen telkens vier punten bij elkaar, als de poten van een tafel. Met drie zulke tafels heb je alle twaalf tonen gehad, en er zijn ook precies drie taken: thuis, weg en spanning.</p>
+  <p>Zo las hij de muziek van Béla Bartók. Een stuk kan bij hem in C beginnen en in Fis zijn tegenpool vinden, zonder dat het volgens Lendvai echt van huis is.</p></div>
+  <figure class="foto"><img src="../foto/bartok.jpg" width="960" height="733" alt="Een man bedient een fonograaf met grote hoorn, tussen dorpsbewoners in klederdracht." loading="lazy"><figcaption>Bartók neemt in 1908 volksliedjes op bij Slowaakse boeren. Foto: maker onbekend, via <a href="https://commons.wikimedia.org/wiki/File:Bartok_recording_folk_music.jpg">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure></div>
+  <figure class="proef vast">
+    <div class="naast kringen"><div><svg id="p-assen" role="img" aria-label="Kwintencirkel met drie vierkanten: thuis, weg en spanning."></svg></div><div><h4>Kies per akkoord een pool</h4><div class="assenkeus" id="assen-keus"></div><p class="legenda"><span style="--v:#d92b1f">thuis</span><span style="--v:#2f8f3a">weg</span><span style="--v:#3f52d9">spanning</span></p></div></div>
+    <svg id="p-assenrij" role="img" aria-label="Je vier akkoorden, met per stem een lijn."></svg>
+    <div class="rij"><button type="button" class="hoor" id="hoor-assen">Luister</button><button type="button" id="assen-gok">Gooi de dobbelsteen</button><button type="button" id="assen-nul">Gewone rij</button></div>
+    <p id="assen-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Er zijn 256 rijen te maken. Ze klinken lang niet allemaal even overtuigend, en dat is een nuttige uitkomst. Vervang eerst alleen het derde akkoord door Des7. Dat werkt bijna altijd. Vervang daarna het laatste. Voelt Fis nog als thuiskomen?</p>
+  <h3>Eén sleutel, vier deuren</h3>
+  <p>Er zit een hoorbare kern in het idee. Het verminderde akkoord uit het vorige stuk kan naar alle vier de poten van de thuistafel oplossen, telkens met even kleine stappen.</p>
+  <figure class="proef vast">
+    <div class="rij" id="deur" role="group" aria-label="Kies een deur"></div>
+    <svg id="p-deur" role="img" aria-label="Het verminderde akkoord en zijn oplossing."></svg>
+    <button type="button" class="hoor" id="hoor-deur">Luister</button>
+    <p id="deur-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <details class="diep"><summary>Klopt het ook bij Bartók?</summary><div class="diep-in"><p>Daar is veel discussie over. De musicoloog János Kárpáti vat de bezwaren samen. De drie taken zijn bedacht voor de zeven tonen van een gewone toonsoort, en het uitrekken naar twaalf noemt hij willekeurig. Bovendien schreef en sprak Bartók zelf over grondtonen op een manier die niet past bij toonsoorten die elkaar vrij kunnen vervangen. Ook Paul Wilson had in 1992 kritiek op het stelsel.</p><p>Lendvai zag in Bartóks stukken daarnaast de gulden snede en de getallen van Fibonacci. Ook dat vindt Kárpáti niet overtuigend. Met genoeg maten en genoeg plekken om te beginnen met tellen vind je zulke verhoudingen al snel.</p><p>Gebruik het assenstelsel daarom als een manier om akkoorden te vinden, niet als bewijs van wat Bartók dacht. Dat is dezelfde houding als bij negatieve harmonie.</p></div></details>
+</section>
+
+<section id="ritme">
+  <h2>Eerlijk delen geeft ritme</h2>
+  <p>Verdeel drie slagen zo eerlijk mogelijk over acht tellen. Precies gelijk gaat niet, want acht is niet deelbaar door drie. Het beste wat je kunt doen is 3, 3 en 2. En dat is de <b>tresillo</b>, een ritme dat je in heel veel muziek uit Cuba hoort.</p>
+  <p>De informaticus Godfried Toussaint liet in 2005 zien dat dit geen toeval is. Een groot aantal ritmes van over de hele wereld is precies zo’n eerlijke verdeling. De rekenmethode is familie van een recept van Euclides van meer dan tweeduizend jaar oud. Vandaar de naam: <b>Euclidische ritmes</b>.</p>
+  <figure class="proef vast">
+    <div class="rij" id="ritme-voor" role="group" aria-label="Kies een voorbeeld"></div>
+    <div class="tweeschuif"><div><label for="slagen">Slagen <output id="o-slagen" for="slagen"></output></label><input type="range" id="slagen" min="2" max="8" value="3"></div><div><label for="tellen">Tellen <output id="o-tellen" for="tellen"></output></label><input type="range" id="tellen" min="5" max="16" value="8"></div></div>
+    <label for="draai">Begin later in het patroon <output id="o-draai" for="draai"></output></label><input type="range" id="draai" min="0" max="7" value="0">
+    <div class="kringen"><svg id="p-ritme" role="img" aria-label="Het ritme als kring. Klik op een tel om er een slag te zetten of weg te halen."></svg></div>
+    <p id="ritme-rij" class="patroon"></p>
+    <button type="button" class="hoor" id="hoor-ritme">Luister</button>
+    <p id="ritme-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>Het ritme blijft lopen terwijl je schuift. Klik op een tel om er zelf een slag te zetten, en kijk wat dat met de eerlijkheid doet. Draai ook eens aan het begin. De kring blijft hetzelfde, maar het klinkt als een ander ritme, omdat de eerste tel verhuist.</p>
+  <p>Je vindt dit als knop op drumcomputers en modulaire synthesizers. Hoe je er een beat mee bouwt, past bij <a href="../../muziekproductie/">muziekproductie</a>.</p>
+  <details class="diep"><summary>Het recept, stap voor stap</summary><div class="diep-in"><p>Begin met alle slagen en alle rusten op een rij. Plak achter elke slag een rust. Blijven er losse groepjes over, plak die dan weer achter de voorste groepen, en ga door tot er hooguit één over is. Zo ziet dat eruit voor het aantal slagen en tellen van hierboven:</p></div><svg id="p-stappen" role="img" aria-label="De tussenstappen van het verdelen."></svg><div class="diep-in"><p>Dat is hetzelfde aftrekken met resten als waarmee Euclides de grootste gemene deler vond. Toussaint kende deze vorm van Eric Bjorklund, die er een heel ander probleem mee oploste: pulsen eerlijk in de tijd verdelen bij een neutronenbron.</p><p>Het percentage hierboven telt alle afstanden tussen de slagen op de kring bij elkaar op, en deelt dat door het hoogst haalbare:</p><div class="formule"><math display="block"><mrow><mi>E</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mi>sin</mi><mfrac><mrow><mi>π</mi><mo>(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mo>)</mo></mrow><mi>n</mi></mfrac></mrow></math></div><p>Hier zijn de tᵢ de tellen met een slag, en is n het aantal tellen. De maat is mild: een ritme dat hoorbaar hinkt, haalt al gauw 90 procent.</p><p>Waarom mensen zulke verdelingen mooi vinden, verklaart de wiskunde niet. En de ritmes komen uit levende tradities, waar accent, timing en samenspel minstens zo belangrijk zijn als de plaats van de slagen.</p></div></details>
+  <h3>En dan blijkt het ook een ladder</h3>
+  <p>Tijd was hier een kring van twaalf tellen. Toonhoogte is ook een kring van twaalf. Wat gebeurt er als je het ritme als ladder speelt?</p>
+  <figure class="proef vast">
+    <p id="ladder-hint">Zet het ritme op twaalf tellen, bijvoorbeeld met de knop ‘Belpatroon’, en deze kring verschijnt.</p>
+    <div id="ladder-uit" class="kringen"><svg id="p-ladderkring" role="img" aria-label="Hetzelfde patroon als toonladder in een kring van twaalf tonen."></svg><button type="button" class="hoor" id="hoor-ladder">Speel het ritme als ladder</button><p id="ladder-tekst" class="uitkomst" aria-live="polite"></p></div>
+    <div class="rij"><button type="button" id="ladder-zeven">Zeven in twaalf</button><button type="button" id="ladder-vijf">Vijf in twaalf</button><button type="button" id="ladder-zes">Zes in twaalf</button></div>
+  </figure>
+  <p>Zeven slagen eerlijk over twaalf tellen verdeeld geven het patroon van de witte toetsen. Vijf geven de zwarte. De ladder uit <a href="../#ladder">deel 1</a>, het eerste wat je van muziek leert, is dus zelf een eerlijke verdeling.</p>
+</section>
+
+<section id="kiezen">
+  <h2>Welke moet je onthouden?</h2>
+  <p>Ze zijn niet allemaal even waar, en niet allemaal even bruikbaar. Een indeling, met wat je er morgen mee kunt:</p>
+  <ul>
+    <li><b>Meten en rekenen.</b> De komma en de eerlijke ritmes zijn wiskunde. Daar valt niet over te twisten, alleen over wat je ermee maakt. Laat een ritme van vijf over zestien lopen onder een gewone beat.</li>
+    <li><b>Gereedschap van spelers.</b> De ladder van Harris is gemaakt aan de piano en meteen te gebruiken. Speel een melodietoon en hang er drie tonen onder uit de ladder, om en om.</li>
+    <li><b>Een andere bril.</b> Lydisch en de modi van Messiaen geven een kleur die je kunt opzoeken. Verhoog in een rustig stuk alle vierde tonen en luister.</li>
+    <li><b>Een omstreden theorie.</b> Het assenstelsel levert goede vondsten op, maar verklaart minder dan het belooft.</li>
+  </ul>
+  <p>Eén ding komt vier keer terug: twaalf laat zich mooi delen. In vieren geeft het verminderde akkoorden en assen, in zessen de hele-toonsladder, en zo eerlijk mogelijk in zevenen de gewone ladder. Negatieve harmonie uit <a href="../harmonie/#negatief">deel 2</a> spiegelt diezelfde kring.</p>
+  <details class="diep"><summary>Literatuur</summary><div class="diep-in"><p>Alles is Engels, tenzij anders vermeld.</p><ol class="literatuur">
+    <li>E. Hein, <a href="https://ethanhein.com/wp/2019/jacob-colliers-four-magical-chords/">Jacob Collier’s four magical chords</a> (2019). De vier akkoorden van E naar halverwege G en Gis, uitgerekend en met geluid.</li>
+    <li>M. Hughes, <a href="https://ro.ecu.edu.au/theses_hons/1562">scriptie over stemming die meebeweegt met de muziek</a> (2020). Over zuiver stemmen in de praktijk, met Collier als voorbeeld.</li>
+    <li>G. Toussaint, <a href="https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf">The Euclidean Algorithm Generates Traditional Musical Rhythms</a> (2005). Kort en goed te volgen, met een lange lijst ritmes.</li>
+    <li>J. Kárpáti, <a href="https://real.mtak.hu/65347">Axis Tonality and Golden Section Theory Reconsidered</a> (2006). De bezwaren tegen Lendvai, van een Bartókkenner.</li>
+    <li>E. Lendvai, <i>Béla Bartók: An Analysis of his Music</i> (1971). Het assenstelsel in zijn eigen woorden.</li>
+    <li>O. Messiaen, <i>Technique de mon langage musical</i> (1944, Frans). Waarin hij zijn modi en ritmes zelf uitlegt.</li>
+    <li>G. Russell, <i>Lydian Chromatic Concept of Tonal Organization</i> (1953). Zwaar, eigenzinnig en invloedrijk.</li>
+    <li>F. Galliano, <a href="https://irfu.cea.fr/Pisp/frederic.galliano/Zique/barry_harris.html">notities bij de lessen van Barry Harris</a>. De vier ladders en de familie van dominanten, met notenvoorbeelden.</li>
+  </ol></div></details>
+</section>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven in december 2026. Komma en rondje: <a href="https://en.wikipedia.org/wiki/Comma_pump">Wikipedia</a>. Russell: Wikipedia over <a href="https://en.wikipedia.org/wiki/Lydian_Chromatic_Concept_of_Tonal_Organization">het boek</a> en <a href="https://en.wikipedia.org/wiki/George_Russell_(composer)">zijn leven</a>. Harris: Galliano, <a href="https://medium.com/beyond-music-theory/the-barry-harriss-6th-diminished-scale-74e18e9b918d">Beyond Music Theory</a> en het <a href="https://www.npr.org/2021/12/08/1062389633/barry-harris-beloved-jazz-pianist-devoted-to-bebop-dies-at-91">in memoriam van NPR</a>. Messiaen: Wikipedia over <a href="https://en.wikipedia.org/wiki/Mode_of_limited_transposition">de modi</a> en <a href="https://en.wikipedia.org/wiki/Olivier_Messiaen">de componist</a>. Assen: <a href="https://en.wikipedia.org/wiki/Axis_system">Wikipedia</a> en Kárpáti. Ritmes: Toussaint. De kanttekeningen bij Russell, de indeling aan het eind en de toepassing in drumcomputers zijn van deze pagina zelf of algemene kennis.</p>
+  <p>Al het geluid wordt in je browser berekend. De boeken van Lendvai, Messiaen en Russell zijn voor deze pagina niet zelf geraadpleegd, alleen wat anderen erover schrijven.</p>
+</footer>
+<script src="../../stijl/helder.js?v=1"></script>
+<script src="../theorie.js?v=1"></script>
+<script src="../tekens.js?v=1"></script>
+<script src="../klank.js?v=1"></script>
+<script src="../schrift.js?v=2"></script>
+<script src="../harmonie/leer.js?v=1"></script>
+<script src="../harmonie/beeld.js?v=1"></script>
+<script src="regels.js?v=1"></script>
+<script src="kop.js?v=1"></script>
+<script src="zuiver.js?v=1"></script>
+<script src="ladders.js?v=1"></script>
+<script src="assen.js?v=1"></script>
+<script src="ritme.js?v=1"></script>
+<script src="../verdieping.js?v=1"></script>
+</body>
+</html>
