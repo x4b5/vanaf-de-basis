@@ -83,3 +83,7 @@ main > section > .verwanten { max-width: none; } .verwanten { list-style: none; 
 @media (max-width: 860px) { .scene { grid-template-columns: minmax(0, 1fr); } .scene .foto { max-width: 20rem; } .scene .foto.breed { max-width: none; } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.15rem; } .verwanten span { font-size: .9375rem; } }
 /* links op een donker scherm leesbaar; een proef ligt altijd op een licht vlak */
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(main p a, main li a, main td a):not(.proef a, .bon a) { color: var(--kleur); } } :root[data-theme=dark] :is(main p a, main li a, main td a):not(.proef a, .bon a) { color: var(--kleur); }
+
+/* de gegraveerde rand van een bankbiljet om elke tekening. Zie kunst.js */
+.biljet { box-sizing: border-box; padding: 12px; border: 22px solid #f3f7ea; border-image: var(--biljet) 28 / 22px round; background: var(--watermerk) 50% 50% / min(90%, 420px) no-repeat, #fdfcf3; box-shadow: 0 2px 5px #12303a33; } .biljet > svg { display: block; width: 100%; overflow: visible; } .biljet:has(> svg[hidden]) { display: none; }
+@media (max-width: 700px) { .biljet { border-width: 16px; border-image-width: 16px; padding: 8px 6px; margin-inline: -14px; } }
