@@ -19,7 +19,7 @@
     if (nu === 6) h += `<path d="M${gezet.map((v, r) => `${x(v).toFixed(1)} ${8 + (r + .62) * RIJ}`).join('L')}" fill="none" stroke="#b0281f" stroke-width="3" stroke-dasharray="${aan ? '2 7' : ''}" stroke-linecap="round" stroke-linejoin="round"/>`;
     gezet.forEach((v, r) => { h += `<circle cx="${x(v)}" cy="${8 + (r + .62) * RIJ}" r="6" fill="#ffe27a" stroke="#0a1c38" stroke-width="2"/>`; });
     if (nu < 6) h += `<path d="M${x(schuif.value / 1000)} ${12 + nu * RIJ}V${8 + (nu + 1) * RIJ - 2}" stroke="#b0281f" stroke-width="2.5"/>`;
-    svg.innerHTML = h; schuif.disabled = nu === 6; knop.textContent = nu < 6 ? 'Hier zit de spleet' : 'Begin opnieuw'; beving.hidden = nu < 6; beving.setAttribute('aria-pressed', aan);
+    svg.innerHTML = h; window.Teken.batik(svg); schuif.disabled = nu === 6; knop.textContent = nu < 6 ? 'Hier zit de spleet' : 'Begin opnieuw'; beving.hidden = nu < 6; beving.setAttribute('aria-pressed', aan);
   }
   function zeg(t) { uit.textContent = t; }
   const begin = 'Het blauwe profiel is aan de beurt. Schuif de rode lijn naar de smalle, diepe snee in de bergrug.';

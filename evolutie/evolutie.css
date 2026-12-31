@@ -8,6 +8,9 @@ button { border: 2px solid var(--inkt); border-radius: 22px; } button[aria-press
 input[type=range] { background: linear-gradient(var(--inkt), var(--inkt)) center / 100% 5px no-repeat; } input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; border: 0; background: var(--al); box-shadow: 0 0 0 3px #fff; } input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; background: var(--al); box-shadow: 0 0 0 3px #fff; }
 :root[data-theme=dark] input[type=range]::-webkit-slider-thumb { background: var(--fel); } @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) input[type=range]::-webkit-slider-thumb { background: var(--fel); } }
 label { font-weight: 600; } output { font: 400 1.0625rem/1.2 var(--titel); }
+/* de lijst: notenhout met een ingelegde bies (zie kunst.js) */
+.lijst-hout { padding: 16px; border-radius: 6px; background: var(--noten, #6d4022); box-shadow: inset 0 1.5px 0 #a87448, inset 0 -3px 0 #40210d, 0 5px 14px rgb(60 30 8 / .3); } .lijst-hout.loopt { position: relative; } .lijst-hout.loopt::after { content: ''; position: absolute; inset: 16px; background: var(--nerf); pointer-events: none; will-change: transform; }
+.lijst-hout.lijst-hout.lijst-hout svg, .lijst-hout canvas { border-radius: 0 !important; box-shadow: 0 0 0 1.5px #f3dcab, 0 0 0 5px #2b1408, 0 0 0 6.5px #f3dcab; }
 .plaat svg, .plaat canvas { display: block; width: 100%; background: #fff; border-radius: 14px; } main > .breed > .plaat { margin-top: 20px; }
 main > .breed > p { max-width: 46rem; } main > .breed > .kaal { max-width: none; }
 .uitkomst { font-size: 1.125rem; min-height: 4.8em; max-width: 46rem; }

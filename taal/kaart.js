@@ -8,12 +8,14 @@
   const KUST = LAND.map(r => { const o = []; let vorig = null, schuif = 0; for (let i = 0; i < r.length; i += 2) { const lo = r[i] / 10; if (vorig !== null && lo - vorig > 180) schuif -= 360; if (vorig !== null && lo - vorig < -180) schuif += 360; vorig = lo; o.push([lo + schuif, r[i + 1] / 10]); } return o; });
   const aan = new Set([0, 1, 2, 3, 4, 5]), cv = $('kaart'), g = cv.getContext('2d'); let gekozen = null, B = 0, H = 0;
   const X = lo => ((lo + 180 + 20) % 360) / 360 * B, Y = la => (80 - la) / 137 * H; // 20 graden opgeschoven zodat Siberië heel blijft
+  const ZEE = T.plak('#d3e6f3', .5), KLAND = T.plak('#f7e6cc', .8), stof = z => { const p = g.createPattern(z, 'repeat'); p.setTransform(new DOMMatrix().scale(T.M / z.width)); return p; };
   function teken() {
     B = Math.round(cv.parentElement.getBoundingClientRect().width); if (!B) return; H = Math.round(B * 0.47); const d = Math.min(devicePixelRatio || 1, 2);
     cv.width = B * d; cv.height = H * d; cv.style.height = H + 'px'; g.setTransform(d, 0, 0, d, 0, 0);
-    g.fillStyle = '#dcebf5'; g.fillRect(0, 0, B, H); g.fillStyle = '#fbf1e4';
+    // zee van bleek glazuur, land van klei
+    g.fillStyle = stof(ZEE); g.fillRect(0, 0, B, H); g.fillStyle = stof(KLAND); g.shadowColor = 'rgb(96 52 16 / .45)'; g.shadowBlur = 3 * d; g.shadowOffsetY = 1.5 * d;
 KUST.forEach(r => { [-360, 0, 360].forEach(o => { g.beginPath(); r.forEach(([lo, la], i) => { const x = (lo + 200 + o) / 360 * B; i ? g.lineTo(x, Y(la)) : g.moveTo(x, Y(la)); }); g.fill(); }); });
-    const r = Math.max(1.5, B / 620); for (let st = 0; st < 6; st++) if (aan.has(st)) { g.fillStyle = KLEUR[st]; g.globalAlpha = 0.8; L.forEach(t => { if (t.st === st) { g.beginPath(); g.arc(X(t.lo), Y(t.la), r, 0, 7); g.fill(); } }); }
+    g.shadowColor = 'transparent'; const r = Math.max(1.5, B / 620); for (let st = 0; st < 6; st++) if (aan.has(st)) { g.fillStyle = KLEUR[st]; g.globalAlpha = 0.8; L.forEach(t => { if (t.st === st) { g.beginPath(); g.arc(X(t.lo), Y(t.la), r, 0, 7); g.fill(); } }); }
     g.globalAlpha = 1; if (gekozen) { g.beginPath(); g.arc(X(gekozen.lo), Y(gekozen.la), 8, 0, 7); g.lineWidth = 3; g.strokeStyle = INKT; g.stroke(); g.fillStyle = GEKOZEN; g.fill(); }
   }
   bijMaat(teken);
