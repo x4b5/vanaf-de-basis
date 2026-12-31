@@ -11,5 +11,5 @@
     const mis = D.reduce((s, d, i) => s + Math.abs(d[1] - gok[i]), 0) / D.length, erg = D.map((d, i) => [Math.abs(d[1] - gok[i]), i]).sort((a, b) => b[0] - a[0])[0][1];
     $('thema-tekst').textContent = `Je zat er gemiddeld ${Math.round(mis)} procentpunt naast, het verst bij ‘${D[erg][0].toLowerCase()}’. De roze balk is het onderzoek, de gele stip jouw schatting.`; B.zet('thema', Math.round(mis));
   }
-  $('thema-knop').addEventListener('click', () => { open = true; $('p-thema').hidden = false; teken(); }); addEventListener('resize', () => { if (open) teken(); });
+  $('thema-knop').addEventListener('click', () => { open = true; $('p-thema').removeAttribute('hidden'); teken(); }); addEventListener('resize', () => { if (open) teken(); });
 })();

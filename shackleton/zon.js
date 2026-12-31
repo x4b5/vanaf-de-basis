@@ -6,10 +6,12 @@
   const JUIST = 58 + 38 / 60; let zee = 'kalm', t = 0, loopt = false, vorig = 0, stil = null, schoten = [];
   const off = u => zee === 'kalm' ? 14 * Math.sin(u * 1.1) : 40 * Math.sin(u * 1.9) + 26 * Math.sin(u * 3.1 + 1) + 12 * Math.sin(u * 5.3);
   const kantel = u => zee === 'kalm' ? 1.5 * Math.sin(u * 0.8) : 9 * Math.sin(u * 1.4) + 5 * Math.sin(u * 2.7);
+  // uitgestoken stralen om de zon; de onderste blijven weg, want daar meet je
+  const stralen = (x, y, r) => { let d = ''; for (let i = 0; i < 13; i++) { const a = Math.PI * (1.04 - i / 12 * 1.08) , u = r + 7, v = r + (i % 2 ? 15 : 24), w = 0.06, p = (q, s) => `${T.f1(x + q * Math.cos(s))} ${T.f1(y - q * Math.sin(s))}`; d += `M${p(u, a - w)}L${p(v, a)}L${p(u, a + w)}Z`; } return `<path d="${d}" fill="#f0a51d"/>`; };
   const teken = zet('zonplaat', b => {
-    const h = 250, m = b / 2, R = 118, o = stil === null ? off(t) : stil, r = 26, y = h / 2 + 26, px = 1.05; // 1 boogminuut is ongeveer 1 pixel
-    let g = vak(m - 200, y, 400, 220, DIEP) + lijn(m - 200, y, m + 200, y, INKT, 2.5) + rond(m, y - r - o * px, r, GEEL, '#c98500', 2.5);
-    const s = `<clipPath id="kijker"><circle cx="${m}" cy="${h / 2}" r="${R}"/></clipPath>${vak(0, 0, b, h, '#26333c')}<g clip-path="url(#kijker)">${vak(m - R, 0, R * 2, h, '#cfe6ee')}<g transform="rotate(${kantel(t).toFixed(2)} ${m} ${y})">${g}</g></g>` + rond(m, h / 2, R, 'none', '#0c1418', 7);
+    const h = 250, m = b / 2, R = 104, o = stil === null ? off(t) : stil, r = 26, y = h / 2 + 26, px = 1.05; // 1 boogminuut is ongeveer 1 pixel
+    let g = vak(m - 200, y, 400, 220, DIEP) + lijn(m - 200, y, m + 200, y, INKT, 2.5) + stralen(m, y - r - o * px, r) + rond(m, y - r - o * px, r, GEEL, INKT, 2.5);
+    const s = `<clipPath id="kijker"><circle cx="${m}" cy="${h / 2}" r="${R}"/></clipPath>${vak(0, 0, b, h, '#26333c')}<g clip-path="url(#kijker)">${vak(m - R, 0, R * 2, h, '#cfe6ee')}<g transform="rotate(${kantel(t).toFixed(2)} ${m} ${y})">${g}</g></g>` + rond(m, h / 2, R, 'none', '#0c1418', 8) + rond(m, h / 2, R + 9, 'none', '#d9a441', 6) + rond(m, h / 2, R + 13, 'none', '#0c1418', 2);
     return { h, s };
   });
   const lus = nu => { if (!loopt) return; t += Math.min(.05, (nu - vorig) / 1000); vorig = nu; teken(); requestAnimationFrame(lus); };

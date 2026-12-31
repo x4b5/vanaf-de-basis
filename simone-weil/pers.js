@@ -2,15 +2,15 @@
    Het tempo is van ons: sneller dan bij Renault, en veel korter. */
 (function () {
   'use strict';
-  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, lijn, pad, vak, zet, $ } = T;
+  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, glas, vier, steen, strook, zet, $ } = T;
   const VERHAAL = 'De portier heeft twee sleutels. De kleine past op de kast. De grote past nergens op. Toch draagt hij hem al elf jaar bij zich, want niemand heeft hem ooit gezegd dat hij weg mag.', W = VERHAAL.split(' ');
   const TEL = 1150, WOORD = 760; // milliseconden
   let staat = 'rust', tel = 0, geperst = false, goed = 0, mis = 0, kTel, kWoord, i = 0, dubbel = 0, gedaan = [];
   const teken = zet('persplaat', b => {
     const h = 190, m = b / 2, band = 150, d = geperst ? 88 : 46, s0 = Math.min(b * 0.24, 130);
-    let s = tekst(16, 26, `goed ${goed}`, { vet: 1 }) + tekst(b - 16, 26, `gemist ${mis}`, { vet: 1, anker: 'end' });
-    s += vak(m - 9, 0, 18, d, BLEEK) + vak(m - 40, d, 80, 26, LOOD, 3) + vak(0, band, b, 12, INKT);
-    for (let j = -3; j <= 3; j++) { const x = m + j * s0, plat = j > 0 ? (gedaan.length ? gedaan[j - 1] : staat !== 'werk') : !j && geperst; if (j > 0 && staat === 'werk' && gedaan.length < j) continue; if (j || staat === 'werk') s += plat ? vak(x - 30, band - 12, 60, 12, LICHT, 2, INKT) : vak(x - 20, band - 28, 40, 28, WIT, 2, INKT); }
+    let s = strook(0, 0, b, 38) + tekst(16, 26, `goed ${goed}`, { vet: 1 }) + tekst(b - 16, 26, `gemist ${mis}`, { vet: 1, anker: 'end' });
+    s += glas(vier(m - 11, 0, 22, d), '#b9a6dd') + glas(vier(m - 42, d, 84, 26), LOOD) + steen(m - 28, d + 13, 4, '#b9a6dd', 1.5) + steen(m + 28, d + 13, 4, '#b9a6dd', 1.5); for (let x = 0, i = 0; x < b; x += 46, i++) s += glas(vier(x, band, 46, 16), ['#6d619c', '#5b5088'][i % 2], 3); for (let x = 23; x < b; x += 46) s += steen(x, band + 26, 7, '#b9a6dd', 2.5);
+    for (let j = -3; j <= 3; j++) { const x = m + j * s0, plat = j > 0 ? (gedaan.length ? gedaan[j - 1] : staat !== 'werk') : !j && geperst; if (j > 0 && staat === 'werk' && gedaan.length < j) continue; if (j || staat === 'werk') s += plat ? glas(vier(x - 30, band - 12, 60, 12), LICHT, 3) : glas(vier(x - 20, band - 30, 20, 30), '#a9bdf0', 3) + glas(vier(x, band - 30, 20, 30), '#dfe7fc', 3); }
     return { h, s };
   });
   function volgende() { if (tel) { gedaan.unshift(geperst); if (geperst) goed++; else mis++; } tel++; geperst = false; teken(); }

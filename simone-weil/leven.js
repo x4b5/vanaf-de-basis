@@ -1,7 +1,7 @@
 /* Haar leven op een kaart. De kustlijn is sterk vereenvoudigd; de plaatsen staan op hun echte lengte en breedte. */
 (function () {
   'use strict';
-  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, lijn, pad, rond, vak, zet, $ } = T;
+  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, RAND, tekst, lijn, glas, lood, vier, veld, krans, steen, zet, $ } = T;
   const LAND = [[[-1.8, 43.4], [-1.2, 44.6], [-1.2, 46], [-2.2, 47.2], [-4.7, 47.9], [-4.7, 48.5], [-1.6, 48.6], [-1.9, 49.7], [-1.2, 49.4], [.2, 49.6], [1.6, 50.5], [1.7, 50.95], [3.5, 51.5], [4.6, 52.9], [7, 53.5], [8.6, 53.9], [8.5, 56], [17, 56], [17, 43], [15.6, 44.1], [13.6, 45.6], [12.3, 45.2], [12.4, 44.2], [13.6, 43.5], [14.2, 42.4], [16, 41.8], [17, 41], [17, 39], [15.7, 39], [15.6, 40], [13.5, 41.2], [12.2, 41.8], [10.5, 42.9], [10.2, 44], [8.8, 44.4], [7.5, 43.8], [6.2, 43.1], [4.8, 43.4], [3.1, 43.2], [3.2, 42], [.8, 41], [-.3, 39.5], [-.3, 38], [-8.9, 38], [-9.4, 38.8], [-8.8, 41], [-9, 43], [-7.9, 43.7], [-3.8, 43.5]],
     [[-5.5, 50.1], [-3.5, 50.3], [-1.5, 50.7], [1, 50.9], [1.4, 51.3], [.7, 51.5], [1.7, 52.7], [.2, 53], [0, 53.7], [-1.5, 55], [-3, 56], [-5, 56], [-3, 54.9], [-3, 53.5], [-4.5, 53.3], [-4.6, 52.5], [-5.2, 51.8], [-3, 51.4], [-4.2, 51.1]]];
   const P = { Parijs: [2.35, 48.86], 'Le Puy': [3.88, 45.04], Berlijn: [13.4, 52.5], Portugal: [-8.6, 41.2], 'Pina de Ebro': [-.53, 41.49], Assisi: [12.6, 43.07], Solesmes: [-.3, 47.85], Marseille: [5.37, 43.3], Londen: [-.13, 51.5], Ashford: [.87, 51.15] };
@@ -29,14 +29,14 @@
   $('jaren').innerHTML = J.map((j, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${j[0]}</button>`).join('');
   const teken = zet('levenplaat', b => {
     const L0 = -10.5, B1 = 54.5, s1 = b / 26.5, s2 = s1 / 0.68, h = 15 * s2, x = l => (l - L0) * s1, y = l => (B1 - l) * s2, id = 'zee';
-    let s = `<defs><clipPath id="${id}"><rect width="${b}" height="${h}" rx="6"/></clipPath></defs><g clip-path="url(#${id})">${vak(0, 0, b, h, '#dfe3f5')}`;
-    LAND.forEach(p => { s += pad('M' + p.map(q => `${x(q[0]).toFixed(1)} ${y(q[1]).toFixed(1)}`).join('L') + 'Z', WIT, BLEEK, 2); });
+    let s = `<defs><clipPath id="${id}"><rect width="${b}" height="${h}" rx="6"/></clipPath></defs><g clip-path="url(#${id})">${veld(b, h, ['#a9c6f2', '#bcd5f6', '#9bbcee', '#c9dcf8', '#b3c4f1'], b < 560 ? 62 : 96, 19)}`;
+    LAND.forEach((p, i) => { const d = 'M' + p.map(q => `${x(q[0]).toFixed(1)} ${y(q[1]).toFixed(1)}`).join('L') + 'Z'; s += `<clipPath id="land${i}"><path d="${d}"/></clipPath><g clip-path="url(#land${i})">${veld(b, h, ['#fdf6e4', '#f8ecd3', '#fffaf0', '#f3e6f2', '#fbf0dc'], b < 560 ? 70 : 104, 41 + i)}</g>${lood(d, 4)}`; });
     const plek = i => J[i][1] === 'New York' ? [18, y(49.6)] : [x(P[J[i][1]][0]), y(P[J[i][1]][1])];
-    for (let i = 1; i <= n; i++) { const a = plek(i - 1), c = plek(i); s += lijn(...a, ...c, i === n ? ROOD : LOOD, i === n ? 3.5 : 2, i === n ? '' : '2 6'); }
-    for (let i = 0; i < n; i++) s += rond(...plek(i), 5, LOOD, WIT, 1.5);
-    const [px, py] = plek(n), r = px > b * 0.6; s += rond(px, py, 19, LICHT, 'none', 0) + rond(px, py, 7, LOOD, WIT, 2);
-    const w = Helder.wijd(J[n][1], 600) * 17 + 20, tx = r ? px - 26 - w : px + 26; s += vak(tx, py - 16, w, 32, WIT, 4, INKT, 1.5) + tekst(tx + 10, py + 6, J[n][1], { vet: 1, maat: 17 });
-    return { h, s: s + '</g>' };
+    for (let i = 1; i <= n; i++) { const a = plek(i - 1), c = plek(i); s += lijn(...a, ...c, i === n ? ROOD : LOOD, i === n ? 5 : 2.5, i === n ? '' : '1 7'); }
+    for (let i = 0; i < n; i++) s += steen(...plek(i), 6, '#8d7bd0', 2);
+    const [px, py] = plek(n), r = px > b * 0.6; s += krans(px, py, 21) + steen(px, py, 8, ROOD);
+    const w = Helder.wijd(J[n][1], 600) * 17 + 20, tx = r ? px - 26 - w : px + 26; s += glas(vier(tx, py - 16, w, 32), '#fffaf0', 3.5) + tekst(tx + 10, py + 6, J[n][1], { vet: 1, maat: 17 });
+    return { h, s: s + '</g>', kaal: 1 };
   });
   function toon() {
     const j = J[n]; $('jaren').querySelectorAll('button').forEach((k, i) => k.setAttribute('aria-pressed', i === n));
