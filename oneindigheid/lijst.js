@@ -18,7 +18,7 @@
     for (let b = 1; b <= B; b++) for (let i = 1; i <= S; i++) { const n = f(b, i), ja = n < Infinity, uit = doel[0] === b && doel[1] === i; s += `<g class="tik" data-plek="${b},${i}" tabindex="${uit ? 0 : -1}" role="button" aria-label="Bus ${b}, stoel ${i}${ja ? `, nummer ${n}` : ', nooit aan de beurt'}">` + (uit ? schijf(X(i), Y(b), r + 3, K.paars) + schijf(X(i), Y(b), r - 3, ja ? K.goud : K.wit, 0.3) : ja ? schijf(X(i), Y(b), r, K.goud, 0.8) : rond(X(i), Y(b), r, 'rgb(59 13 36 / .2)') + rond(X(i) + 0.8, Y(b) + 1.3, r - 1.4, '#fff')) + (ja ? tekst(X(i), Y(b) + 6, n, { maat: n > 99 ? 14.5 : 16.5, vet: 600 }) : '') + '</g>'; }
     el.innerHTML = s + korrel(w, h);
     const n = f(...doel), wie = `De reiziger uit bus ${doel[0]}, stoel ${doel[1]}`;
-    $('bussen-tekst').textContent = n < Infinity ? `${wie} krijgt kamer ${n}. ${orde === 'schuin' || orde === 'hoek' ? 'Kies wie je wilt, ook ver buiten de tekening: iedereen heeft een vast nummer.' : `Maar ${orde === 'bus' ? 'bus 1 raakt nooit leeg, dus bus 2' : 'er is altijd een volgende bus, dus stoel 2'} komt niet aan de beurt.`}`
+    $('bussen-tekst').textContent = n < Infinity ? `${wie} krijgt kamer ${n}. ${orde === 'schuin' || orde === 'hoek' ? 'In deze volgorde komt iedereen aan de beurt, ook de reizigers die niet meer op de tekening passen.' : `Maar ${orde === 'bus' ? 'bus 1 raakt nooit leeg, dus bus 2' : 'er is altijd een volgende bus, dus stoel 2'} komt niet aan de beurt.`}`
       : `${wie} is nooit aan de beurt. ${orde === 'bus' ? 'Bus 1 raakt niet leeg, dus aan bus 2 begin je niet.' : 'Er is altijd nog een bus, dus aan stoel 2 begin je niet.'}`;
   }
   tik($('p-bussen'), 'plek', v => { doel = v.split(',').map(Number); bussen(); });
@@ -26,7 +26,7 @@
   keuze($('orde'), NAAM, 'bus', k => { orde = k; bussen(); }); addEventListener('resize', bussen);
 
   /* ---- paren: op hun eigen plek, of naast elkaar gelegd ---- */
-  const WAT = { even: 'Even getallen', kwadraat: 'Kwadraten', honderd: 'Honderdtallen', heel: 'Ook onder nul' };
+  const WAT = { even: 'Even getallen', kwadraat: 'Kwadraten', honderd: 'Honderdtallen', heel: 'Alle hele getallen, ook onder nul' };
   const MEER = { even: 'even getallen', kwadraat: 'kwadraten', honderd: 'honderdtallen' };
   let wat = 'even', paar = false;
   function paren() {

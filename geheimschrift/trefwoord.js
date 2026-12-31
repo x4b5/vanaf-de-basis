@@ -19,7 +19,7 @@
     [1 / 26].forEach(p => { const y = y0 - p / mx * 96; s += lijn(12, y, b - 12, y, INKT, 1.2, '4 4'); });
     for (let k = 1; k <= 12; k++) { const p = C.samenval(G, k), x = 12 + (k - 1) * bw; if (gezien.has(k)) s += vak(x + 3, y0 - p / mx * 96, bw - 6, p / mx * 96, k === d ? SLEUTEL : ORANJE, 2, k === d ? 1.5 : 0); else s += tekst(x + bw / 2, y0 - 8, '?', { anker: 'middle', maat: 14 }); s += tekst(x + bw / 2, y0 + 18, String(k), { anker: 'middle', maat: 14, vet: k === d }); }
     const p = C.samenval(G, d);
-    $('kopie-tekst').textContent = `Bij ${d} ${d === 1 ? 'plek' : 'plekken'} valt ${nl(100 * p, 1)}% gelijk.` + (gezien.size < 12 ? ' Schuif door tot je alle twaalf staven hebt.' : ' Twee staven steken er duidelijk bovenuit: 5 en 10. Het trefwoord heeft dus vijf letters.');
+    $('kopie-tekst').textContent = `Bij ${d} ${d === 1 ? 'plek' : 'plekken'} valt ${nl(100 * p, 1)}% gelijk.` + (gezien.size < 12 ? ' Schuif door tot je alle twaalf staven hebt.' : ' Twee staven steken er duidelijk bovenuit: 5 en 10. Na tien plekken is een trefwoord van vijf letters precies twee keer herhaald, dus het trefwoord heeft vijf letters.');
     return { h: y0 + 30, s };
   });
   // tweede stap: vijf brieven van Caesar
@@ -33,7 +33,7 @@
     const af = s.every((v, i) => v === SL[i]), uit = C.veel(G.slice(0, 60), s, -1);
     strook('tref-gelezen', C.van(uit), (af ? 'goed' : 'klaar') + ' klein');
     if (!af) [...$('tref-gelezen').children].forEach((e, i) => { e.style.background = i % 5 === kol ? '#ffd23a' : ''; });
-    $('kolom-tekst').textContent = af ? 'Gekraakt. Het trefwoord is SPION, en geen van de vijf letters hoefde je te raden.' : 'Schuif tot de oranje staven onder de blauwe vallen. Let vooral op de hoge E en N en het lege stuk rond Q, X en Y.';
+    $('kolom-tekst').textContent = af ? 'Gekraakt. Het trefwoord is SPION, en geen van de vijf letters hoefde je te raden.' : 'Schuif tot de oranje staven op de blauwe vallen. Let vooral op de hoge E en N en het lege stuk rond Q, X en Y.';
     return { h: 186, s: u };
   });
   T.keuze('plek', v => { kol = +v; ks.zet(s[kol]); tekenK(); });

@@ -21,10 +21,10 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
       <h1>De slijmzwam</h1>
-      <div><p class="lede">Dit gele ding is één cel. Het heeft geen hersenen, geen ogen en geen zenuwen. Leg havervlokken neer en kijk hoe het een wegennet aanlegt. Hoe kan iets dat niet denkt zo'n probleem oplossen?</p>
-      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+      <div><p class="lede">De gele slijmzwam hieronder is één cel, zonder hersenen, ogen of zenuwen. Toch vindt hij een korte weg door een doolhof en verbindt hij voedselplekken met een net dat op een spoornet lijkt. Hij heeft daar geen plan voor: buizen waar veel doorheen stroomt worden dikker, en de rest verdwijnt. Leg havervlokken neer en kijk hoe zo'n net ontstaat.</p>
+      <div class="leeswijzer"><p>De gewone tekst kun je volgen zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
     </div>
-    <p class="kijkwijzer">Je kijkt van boven in een schaaltje. Geel is de slijmzwam, de bruine ovaaltjes zijn havervlokken. Klik in de schaal om voer of een lamp neer te leggen en kijk welke gele buizen dik blijven.</p>
+    <p class="kijkwijzer">Je kijkt van boven in een schaaltje. Geel is de slijmzwam, de bruine ovaaltjes zijn havervlokken. Klik in de schaal om voer neer te leggen, of een lamp, want fel licht mijdt hij. Kijk daarna welke gele buizen dik blijven.</p>
     <div class="naast">
       <figure class="plaat schaal"><div class="doek"><canvas id="schaal" role="img" aria-label="Een petrischaal van boven. Een gele slijmzwam groeit van havervlok naar havervlok en houdt alleen de drukste buizen over."></canvas></div></figure>
       <div class="stapel">
@@ -32,7 +32,7 @@
         <p class="uitkomst" id="schaal-tekst" aria-live="polite" style="font-weight:600"></p>
         <div class="keuzerij"><button type="button" id="schaal-strooi">Strooi zeven vlokken</button><button type="button" id="schaal-weg">Schone schaal</button></div>
         <div class="sleutel"><span><i style="--k:#f9cf00"></i>slijmzwam</span><span><i style="--k:#e6c59a"></i>havervlok</span><span><i style="--k:#e0d6f0"></i>slijmspoor</span><span><i style="--k:#cfe4ff"></i>lamp</span></div>
-        <p class="bij">Dit is een rekenmodel, geen film. Het echte dier doet hier ongeveer een dag over.</p>
+        <p class="bij">Dit is een rekenmodel, geen film. Een echte slijmzwam doet hier ongeveer een dag over.</p>
       </div>
     </div>
   </div>
@@ -65,7 +65,7 @@
 
   <section class="breed" id="regel">
     <h2>De regel die het werk doet</h2>
-    <p>Niemand in de slijmzwam heeft een plattegrond. Elk stukje buis merkt alleen hoeveel er doorheen stroomt. Veel stroom maakt de buis wijder. Weinig stroom laat hem krimpen, tot hij verdwijnt. Je kent het van een olifantenpaadje: hoe meer mensen eroverheen lopen, hoe makkelijker het loopt, en hoe meer mensen het nemen. Waar niemand komt, groeit het dicht.</p>
+    <p>Nergens in de slijmzwam zit een plattegrond. Elk stukje buis merkt alleen hoeveel er doorheen stroomt. Veel stroom maakt de buis wijder. Weinig stroom laat hem krimpen, tot hij verdwijnt. Het lijkt op een olifantenpaadje, het pad dat in het gras ontstaat waar mensen een stuk afsnijden: hoe meer mensen eroverheen lopen, hoe makkelijker het loopt, en hoe meer mensen het nemen. Waar niemand komt, groeit het dicht.</p>
     <p class="kijkwijzer stapelt">Hieronder liggen twee vlokken met twee buizen ertussen. Door een korte buis stroomt het makkelijker, dus die krijgt de meeste stroom. Kun je de regels zo zetten dat de lange route wint? Links zie je de twee buizen, rechts hoe dik ze worden in de loop van de tijd.</p>
     <figure class="plaat"><svg id="route-svg" role="img" aria-label="Twee havervlokken met een korte en een lange buis ertussen, en een grafiek van de dikte van beide buizen in de tijd"></svg></figure>
     <p class="uitkomst" id="route-tekst" aria-live="polite" style="font-weight:600;min-height:3.2em"></p>
@@ -74,12 +74,12 @@
       <div><label for="streng">Drukte wordt beloond <output id="o-streng" for="streng"></output></label><input type="range" id="streng" min="50" max="200" step="5" value="100"></div>
       <div><label for="voor">Voorsprong lange buis <output id="o-voor" for="voor"></output></label><input type="range" id="voor" min="0" max="200" step="10" value="0"></div>
     </div>
-    <p>Bij ‘gelijk op’ wint de korte route altijd, hoe groot de voorsprong van de lange ook is. Beloon je drukte strenger, dan wordt de slijmzwam een meeloper en kan een slechte route winnen omdat die toevallig al dik was. Beloon je te slap, dan kiest hij nooit. Zo'n simpele plaatselijke regel kan dus een goed antwoord geven, maar alleen als hij goed is afgesteld.</p>
+    <p>Bij ‘gelijk op’ groeit een buis precies in verhouding tot de stroom. Dan wint de korte route altijd, hoe groot de voorsprong van de lange ook is. Beloon je drukte strenger, dan telt vooral welke buis al dik was, en zo kan een slechte route winnen. Beloon je drukte veel te slap, dan blijven beide buizen open. Zo'n simpele plaatselijke regel kan dus een goed antwoord geven, maar alleen als hij goed is afgesteld.</p>
     <details class="diep"><summary>Het buizenmodel van Tero, Kobayashi en Nakagaki</summary><div class="diep-in">
       <div class="formule"><math display="block"><mrow><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo>)</mo></mrow><msub><mi>L</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mfrac><mspace width="2em"/><mfrac><mrow><mi>d</mi><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mo stretchy="false">|</mo><msub><mi>Q</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">|</mo><mo stretchy="false">)</mo><mo>−</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math><p>De stroom <i>Q</i> door een buis hangt af van het drukverschil, de lengte <i>L</i> en de doorlaatbaarheid <i>D</i>. Volgens de wet van Poiseuille groeit <i>D</i> met de vierde macht van de straal. De tweede formule is de olifantenpaadjesregel: <i>D</i> groeit door stroom en krimpt vanzelf.</p></div>
       <p>In het proefje hierboven is <i>f(Q) = Q<sup>γ</sup></i>, en de schuif verzet γ van 0,5 tot 2. Bij γ = 1 is bewezen dat het model voor elk netwerk op de kortste weg uitkomt (Bonifaci, Mehlhorn en Varma, 2012). Bij γ boven 1 hangt de uitkomst af van het begin.</p>
-      <p>In de schaal bovenaan en bij Tokio gebruikt de pagina de vorm uit het artikel van 2010, met een plafond: <i>f(Q) = Q<sup>γ</sup> / (1 + Q<sup>γ</sup>)</i>, met γ = 1,8. Bij elk stapje pompt een willekeurig gekozen vlok naar een andere.</p>
-      <p>In het levende dier is het mechanisme nog niet helemaal bekend. Kramar en Alim (2021) zagen dat buizen bij voedsel tot twee keer zo wijd worden, en dat dit zich met de stroom mee verspreidt. Zij vermoeden een stof die de wand zachter maakt, misschien ATP. Welke stof het is, hebben ze niet aangetoond. De dikke buizen die overblijven, noemen zij een geheugen: ze bewaren waar eerder voedsel lag.</p>
+      <p>In de schaal bovenaan en bij Tokio gebruikt de pagina de vorm uit het artikel van 2010, met een plafond: <i>f(Q) = Q<sup>γ</sup> / (1 + Q<sup>γ</sup>)</i>, met γ = 1,8. Bij elk stapje pompt een willekeurig gekozen vlok naar een andere. Het doolhof gebruikt γ = 1 zonder plafond, zodat daar de kortste weg overblijft.</p>
+      <p>Hoe het in een levende slijmzwam werkt, is nog niet helemaal bekend. Kramar en Alim (2021) zagen dat buizen bij voedsel tot twee keer zo wijd worden, en dat dit zich met de stroom mee verspreidt. Zij vermoeden een stof die de wand zachter maakt, misschien ATP. Welke stof het is, hebben ze niet aangetoond. De dikke buizen die overblijven, noemen zij een geheugen: ze bewaren waar eerder voedsel lag.</p>
     </div></details>
   </section>
 
@@ -93,12 +93,12 @@
         <figure class="foto"><img src="foto/topjes.jpg" width="960" height="720" alt="Gele slijmaders met bolle topjes kruipen tussen zwarte muurtjes door." loading="lazy"><figcaption>Een echte slijmzwam in een doolhof. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Maze_-_Australian_physarum.jpg" target="_blank" rel="noopener">Tim Tim (VD fr)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
     </div>
     <div class="kampen kaal">
-      <div><h3>Wat er gemeten is</h3><p>Op het ene stuk was de ene route 22 procent korter dan de andere. Die koos hij steeds. Op het andere stuk scheelde het maar 2 procent, en daar koos hij de ene keer dit en de andere keer dat. In 14 van de 19 pogingen hield hij een van de twee kortste routes over.</p></div>
+      <div><h3>Wat er gemeten is</h3><p>Op twee plekken in het doolhof kon hij kiezen tussen twee wegen. Op de ene plek was één weg 22 procent korter, en die koos hij steeds. Op de andere plek scheelde het maar 2 procent, en daar koos hij de ene keer de kortere en de andere keer de langere weg. In 14 van de 19 pogingen hield hij een van de twee kortste routes over.</p></div>
       <div><h3>Wat er vaak bij verzonnen wordt</h3><p>Hij liep niet als een muis van ingang naar uitgang. Hij zat al overal, want de onderzoekers hadden stukjes door het hele doolhof gelegd. Hij hoefde alleen nog op te geven wat niets opleverde. Dat is knap, maar wel een ander probleem dan de weg zoeken.</p></div>
     </div>
-    <div class="scene alleen"><div><h3>Eerst lachen, dan nadenken</h3><p>Een eencellige in een doolhof, dat klinkt als een grap. Nakagaki kreeg er in 2008 dan ook een Ig Nobelprijs voor, de vrolijke zus van de echte Nobelprijs. In 2010 kreeg hij er nog een, voor het spoornet hieronder. Hij vond het prachtig.</p>
+    <div class="scene alleen"><div><h3>Eerst lachen, dan nadenken</h3><p>Een eencellige in een doolhof, dat klinkt als een grap. Nakagaki kreeg er in 2008 dan ook een Ig Nobelprijs voor. Dat is een grappig bedoelde prijs voor echt onderzoek, met een knipoog naar de Nobelprijs. In 2010 kreeg hij er nog een, voor het spoornet hieronder. Hij vond het prachtig.</p>
         <blockquote><p>Het idee van de prijs is toch dat je mensen eerst laat lachen, en dan laat nadenken?</p><footer>“The spirit of the prize is to make people laugh and then make them think, isn’t it?” Toshiyuki Nakagaki, <a href="https://www.global.hokudai.ac.jp/blog/two-ig-nobel-laureates-discuss-research-that-makes-people-laugh-and-then-think/" target="_blank" rel="noopener">Universiteit van Hokkaido</a></footer></blockquote></div></div>
-    <p>Later kreeg de slijmzwam een veel moeilijker doolhof, met tienduizenden mogelijke wegen. Soms vond hij een kortste route. Vaak bleven er langere netten over. Het model hierboven vergist zich nooit, het dier wel.</p>
+    <p>Later kreeg de slijmzwam een veel moeilijker doolhof, met tienduizenden mogelijke wegen. Soms vond hij een kortste route. Vaak bleven er langere netten over. In het model hierboven blijft de kortste weg altijd over, maar bij een echte slijmzwam is dat dus niet zeker.</p>
   </section>
 
   <section class="breed" id="spoor">
@@ -106,7 +106,7 @@
     <p>Een kortste weg is mooi, maar kwetsbaar. Wie een spoornet ontwerpt, wil drie dingen tegelijk: weinig rails, korte reizen, en geen stad die onbereikbaar wordt als er één lijn uitvalt. Die wensen werken elkaar tegen. Er is geen beste antwoord, alleen een goede middenweg.</p>
     <p>In 2010 legden onderzoekers 36 havervlokken neer op de plek van steden rond Tokio. Op zee zetten ze fel licht, want daar houdt de slijmzwam niet van. Na 26 uur lag er een net. Laat het model het doen, of leg het zelf aan en probeer beter te scoren.</p>
     <div class="keuzerij" id="tokio-wie" style="margin-top:18px" role="group" aria-label="Wie legt het net aan?"></div>
-    <p class="kijkwijzer">De stippen op de kaart zijn steden rond Tokio, en op elke stad ligt voer. Laat de slijmzwam een net maken, of leg zelf lijnen aan. De tabel vergelijkt de netten: hoe lager een getal, hoe beter.</p>
+    <p class="kijkwijzer">De stippen op de kaart zijn steden rond Tokio, en op elke stad ligt voer. De tabel vergelijkt de netten: hoe lager een getal, hoe beter.</p>
     <div class="naast kaal">
       <figure class="plaat"><div class="doek"><canvas id="tokio" aria-hidden="true"></canvas><svg id="tokio-svg" role="group" aria-label="Kaart van 36 steden rond Tokio met de zee in het zuiden en oosten"></svg></div><figcaption>De steden zijn door ons gekozen en de kust is vereenvoudigd.</figcaption></figure>
       <div class="stapel">
@@ -114,15 +114,15 @@
         <div id="tokio-jijknop" hidden><div class="keuzerij"><button type="button" id="tokio-boom">Terug naar het kortste net</button></div></div>
         <p class="uitkomst" id="tokio-tekst" aria-live="polite" style="font-weight:600"></p>
         <table class="stand" id="tokio-stand"></table>
-        <p class="bij">Bij alle drie is lager beter. Lengte en reisafstand zijn vergeleken met het kortste net dat alles verbindt. Kwetsbaar is de kans dat één breuk een stad afsnijdt. De twee rechterkolommen komen uit het onderzoek, met een iets andere kaart. Vergelijk dus grof.</p></div>
+        <p class="bij">Lengte en reisafstand zijn vergeleken met het kortste net dat alles verbindt: bij 1,75 is er 1,75 keer zoveel rails nodig, en bij 0,85 zijn de reizen gemiddeld 15 procent korter. Kwetsbaar is de kans dat één breuk een stad afsnijdt. De twee rechterkolommen komen uit het onderzoek, met een iets andere kaart. Kleine verschillen tussen de kolommen zeggen daarom weinig.</p></div>
     </div>
     <div class="naast kaal">
       <figure class="foto"><img src="foto/tokio.jpg" width="960" height="727" alt="Zes kaartjes van de streek rond Tokio. In 26 uur groeit een gele vlek vanuit Tokio uit tot een net langs alle witte stippen." loading="lazy"><figcaption>Het verloop in 26 uur, nagetekend naar het onderzoek. Heure is uur. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Physarum_polycephalum_network.jpg" target="_blank" rel="noopener">Tim Tim (VD fr)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure>
       <div class="stapel"><h3>Hoe goed was het echt?</h3><p>De slijmzwam gebruikte ongeveer evenveel lengte als het echte spoor en de reizen waren even kort. Op veiligheid verloor hij. Bij het spoor sneed 4 procent van de breuken een plek af, bij de slijmzwam ongeveer 14 procent.</p><p>Dat is nog steeds opvallend goed voor iets zonder overzicht. Maar hij heeft geen spoornet ontworpen. Mensen kozen de steden, legden het voer klaar en zetten de lampen op zee. De slijmzwam loste de som op die zij hadden klaargezet.</p></div>
     </div>
     <details class="diep"><summary>De cijfers uit het artikel, en hoe dit model zich daaraan houdt</summary><div class="diep-in">
-      <p>Tero en anderen (2010) maten 21 netten. De lengte was 1,75 ± 0,30 keer die van de minimaal opspannende boom, tegen ongeveer 1,8 voor het spoor. De gemiddelde kortste afstand was 0,85 ± 0,04, bij het spoor 0,85. De kans op afsnijden was 14 ± 4 procent met lampen en 20 ± 13 procent zonder, tegen 4 procent bij het spoor. Op de verhouding tussen veiligheid en lengte lagen dier en spoor dicht bij elkaar.</p>
-      <p>Het proefje rekent met hetzelfde soort model: 36 bronnen op een rooster van ruim 700 knopen, γ = 1,8 en een pompsterkte rond 2. In vier proefdraaien vooraf kwam het bij die stand uit op een lengte van 1,3 tot 1,5, een afstand van bijna 0,8 en een kwetsbaarheid van 10 tot 28 procent. Het model is dus zuiniger dan het echte dier, op een kaart die niet precies dezelfde is. Pomp je meer rond, dan blijven er meer omwegen over.</p>
+      <p>Tero en anderen (2010) maten 21 netten. De lengte was 1,75 ± 0,30 keer die van de minimaal opspannende boom, tegen ongeveer 1,8 voor het spoor. De gemiddelde kortste afstand was 0,85 ± 0,04, bij het spoor 0,85. De kans op afsnijden was 14 ± 4 procent met lampen en 20 ± 13 procent zonder, tegen 4 procent bij het spoor. Op de verhouding tussen veiligheid en lengte lagen slijmzwam en spoor dicht bij elkaar.</p>
+      <p>Het proefje rekent met hetzelfde soort model: 36 bronnen op een rooster van ruim 700 knopen, γ = 1,8 en een pompsterkte rond 2. In vier proefdraaien vooraf kwam het bij die stand uit op een lengte van 1,3 tot 1,5, een afstand van bijna 0,8 en een kwetsbaarheid van 10 tot 28 procent. Het model is dus zuiniger dan de echte slijmzwam, op een kaart die niet precies dezelfde is. Pomp je meer rond, dan blijven er meer omwegen over.</p>
       <p>De lengte kan onder de 1 uitkomen. Het vergelijkingsnet mag alleen van stad naar stad lopen, terwijl de slijmzwam ook onderweg een splitsing mag maken. Zulke Steinerpunten besparen lengte.</p>
       <p>De onderzoekers lieten de slijmzwam vanuit Tokio groeien. Ze probeerden ook de andere volgorde, eerst alles vullen en dan pas voeren, met vergelijkbare uitkomst. Het proefje doet dat laatste. Hun doel was overigens niet om Tokio te verbeteren, maar om een rekenregel te vinden voor netwerken zonder centrale leiding, zoals sensoren die elkaar draadloos moeten bereiken.</p>
     </div></details>
@@ -131,49 +131,49 @@
   <section class="breed" id="heelal">
     <h2>Van Tokio naar het heelal</h2>
     <div class="scene alleen"><div><h3>Een draad die je niet kunt zien</h3><p>Sterrenstelsels liggen niet los door elkaar. Ze zitten op draden van gas en donkere materie, met grote lege gaten ertussen. Sterrenkundigen noemen dat het kosmische web. Alleen is het gas in die draden zo ijl dat je het bijna niet ziet. Hoe teken je een draad die onzichtbaar is?</p>
-        <p>Joe Burchett had de plekken van 37.000 stelsels, en geen lijnen. Zijn collega Oskar Elek had het werk gezien van een kunstenaar uit Berlijn, Sage Jenson, die beelden maakt met een nagebootste slijmzwam. <a href="https://news.ucsc.edu/2020/03/cosmic-web/" target="_blank" rel="noopener">Leg voer op de plek van elk stelsel</a>, stelde Elek voor. Burchett zag er eerst niets in. Tot hij het beeld zag.</p>
+        <p>De sterrenkundige Joe Burchett wist waar 37.000 stelsels staan, maar niet hoe de draden ertussen lopen. Zijn collega Oskar Elek, die computerbeelden onderzoekt, had het werk gezien van een kunstenaar uit Berlijn, Sage Jenson, die beelden maakt met een nagebootste slijmzwam. <a href="https://news.ucsc.edu/2020/03/cosmic-web/" target="_blank" rel="noopener">Leg voer op de plek van elk stelsel</a>, stelde Elek voor. Burchett zag er eerst niets in. Tot hij het beeld zag.</p>
         <blockquote><p>Dat was een soort eurekamoment. Ik wist nu dat het slijmzwammodel voor ons de weg vooruit was.</p><footer>Naar “That was kind of a Eureka moment, and I became convinced that the slime mold model was the way forward for us.” Joe Burchett, <a href="https://news.ucsc.edu/2020/03/cosmic-web/" target="_blank" rel="noopener">UC Santa Cruz</a>, 2020</footer></blockquote></div></div>
     <p class="kijkwijzer">De groene stippen zijn sterrenstelsels, en voor de slijmzwam zijn ze voer. Laat hem los en kijk waar de gele draden komen. Tik daarna op een lege plek voor een nieuw stelsel, of op een stelsel om het weg te halen.</p>
     <div class="naast kaal">
       <figure class="plaat"><canvas id="kos-doek" role="img" aria-label="Donker vlak met groene stippen voor sterrenstelsels, waartussen gele draden groeien" style="display:block;width:100%;height:auto;aspect-ratio:4/3;border-radius:18px;background:#18122e;cursor:pointer"></canvas><figcaption>Vereenvoudigd, in het platte vlak en met verzonnen stelsels. De onderzoekers werkten in drie dimensies.</figcaption></figure>
       <div class="stapel"><div class="keuzerij"><button type="button" id="kos-start">Laat de slijmzwam los</button><button type="button" id="kos-stelsels" aria-pressed="true">Toon de stelsels</button><button type="button" id="kos-opnieuw">Opnieuw</button></div><p class="uitkomst" id="kos-tekst" aria-live="polite" style="min-height:7.6em"></p></div>
     </div>
-    <p>Mooi, maar klopt het? Dat konden ze nakijken. Het licht van verre, felle sterrenstelsels gaat onderweg door zo’n draad heen, en het gas laat daar een vingerafdruk in achter. De ruimtetelescoop Hubble had die metingen al liggen. <a href="https://news.ucsc.edu/2020/03/cosmic-web/" target="_blank" rel="noopener">Waar het model een draad tekende</a>, zat ook gas.</p>
-    <p>Het heelal is geen slijmzwam. Zwaartekracht trekt de draden, en geen honger. Elek zegt zelf dat het model een paar stappen van het dier af staat. Maar allebei de netten verbinden losse punten met weinig materiaal. Daarom kon de een helpen de ander te tekenen.</p>
+    <p>Mooi, maar klopt het? Dat konden ze nakijken. Het licht van verre, felle sterrenstelsels gaat onderweg door zo’n draad heen, en het gas houdt daarbij een klein deel van het licht tegen. Aan wat er ontbreekt, zie je dat er gas zit. De ruimtetelescoop Hubble had die metingen al liggen. <a href="https://news.ucsc.edu/2020/03/cosmic-web/" target="_blank" rel="noopener">Waar het model een draad tekende</a>, zat ook gas.</p>
+    <p>Het heelal is geen slijmzwam. De draden ontstaan door zwaartekracht en niet doordat iets voedsel zoekt. Elek zegt zelf dat het model een paar stappen van de echte slijmzwam af staat. Maar allebei de netten verbinden losse punten met weinig materiaal. Daarom kon de een helpen de ander te tekenen.</p>
   </section>
 
   
     <section class="breed" id="spoor-van-slijm">
     <h2>Een geheugen dat op de grond ligt</h2>
     <p>De slijmlaag om de cel blijft achter waar hij geweest is. Voor de slijmzwam is dat een briefje: hier ben ik al geweest. Kan hij kiezen tussen een kant met slijm en een schone kant, dan kiest hij bijna altijd schoon. In een proef deden 39 van de 40 dat.</p>
-    <p>Dat helpt om uit een val te komen.</p>
-    <p class="kijkwijzer">Achter een U-vormige muur ligt suiker. De geur lokt hem recht de kuil in. Laat hem een paar keer los, en maak zijn briefjes daarna onleesbaar door de hele bodem vooraf met slijm in te smeren.</p>
+    <p>Dat helpt hem als hij vastloopt. Waar al slijm ligt, hoeft hij niet nog eens te zoeken, en zo vindt hij eerder de weg om een hindernis heen.</p>
+    <p class="kijkwijzer">Achter een U-vormige muur ligt suiker. De geur lokt hem recht de U in, en daar loopt hij vast. Laat hem een paar keer los, en maak zijn briefjes daarna onleesbaar door de hele bodem vooraf met slijm in te smeren.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="val-svg" role="img" aria-label="Van boven gezien: een slijmzwam links, een U-vormige muur in het midden en suiker rechts"></svg><figcaption>Lila is slijm. Alleen het topje van de slijmzwam is getekend.</figcaption></figure>
       <div class="stapel"><div class="keuzerij" id="val-bodem" role="group" aria-label="De bodem"></div><div class="keuzerij"><button type="button" id="val-los">Laat hem los</button><button type="button" id="val-24">Doe er 24</button></div><p class="uitkomst" id="val-tekst" aria-live="polite"></p>
-        <p>Je zou het vals kunnen vinden om dit geheugen te noemen. Maar een boodschappenlijstje werkt net zo: je onthoudt het niet, je legt het ergens neer waar je het terugziet.</p></div>
+        <p>Je kunt je afvragen of dit wel geheugen mag heten. Maar een boodschappenlijstje werkt net zo: je onthoudt het niet, je legt het ergens neer waar je het terugziet.</p></div>
     </div>
     <details class="diep"><summary>De proef van Reid en anderen, en dit model</summary><div class="diep-in">
       <p>In 2012 zetten Reid, Latty, Dussutour en Beekman 24 slijmzwammen op schone gel en 24 op gel met slijm. Ze kregen 120 uur. Op schone gel haalde 96 procent het doel, op slijm 33 procent. Zonder val maakte het slijm geen aantoonbaar verschil, dus ze konden de suiker nog gewoon ruiken. Op slijm brachten ze bijna tien keer zoveel tijd door op hun eigen spoor.</p>
       <p>De keuze is niet absoluut. Zijn beide kanten met slijm bedekt, dan gaat hij gewoon verder.</p>
-      <p>Het proefje is een wandelaar op een rooster van 31 bij 21. Elke stap wordt geloot, met meer kans voor de richting van de suiker, voor rechtdoor en voor hokjes zonder slijm. De drie gewichten zijn zo gekozen dat er ongeveer 96 en 33 procent uitkomt. Het laat dus zien dat zo'n regel genoeg kan zijn. Het bewijst niet dat het dier hem gebruikt.</p>
+      <p>Het proefje is een wandelaar op een rooster van 31 bij 21. Elke stap wordt geloot, met meer kans voor de richting van de suiker, voor rechtdoor en voor hokjes zonder slijm. De drie gewichten zijn zo gekozen dat de uitkomst in de buurt van de proef ligt: ongeveer 98 procent op een schone bodem en 40 procent op slijm. Het laat dus zien dat zo'n regel genoeg kan zijn. Het bewijst niet dat een echte slijmzwam hem gebruikt.</p>
     </div></details>
   </section>
 
   <section class="breed" id="wennen">
     <h2>Kan hij iets leren?</h2>
-    <p>De eenvoudigste vorm van leren is wennen. Jij hoort na een tijdje de koelkast niet meer. In 2016 testten onderzoekers in Toulouse of een slijmzwam dat ook kan. Zijn voedsel lag achter een brug met kinine of cafeïne. Dat vindt hij vies, maar het is onschadelijk.</p>
+    <p>De eenvoudigste vorm van leren is wennen. Jij hoort na een tijdje de koelkast niet meer. In 2016 testten onderzoekers in Toulouse of een slijmzwam dat ook kan. Zijn voedsel lag achter een brug met cafeïne of kinine, de bittere stof uit tonic. Dat vindt hij vies, maar het is onschadelijk.</p>
     <p class="kijkwijzer">Je hebt tien dagen. Zoek uit of hij went, of hij het weer vergeet, en of wennen aan de ene stof helpt bij de andere. Elke staaf is één dag. Hoe hoger de staaf, hoe langer hij over de brug doet.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="wen-svg" role="img" aria-label="Staafdiagram van de uren die de slijmzwam per dag nodig heeft om de brug over te steken"></svg><figcaption>Licht is twijfelen voor de brug, donker is oversteken. Dag 1 volgt het onderzoek. De dagen erna zijn een eigen schatting die hetzelfde patroon volgt.</figcaption></figure>
       <div class="stapel"><p class="keuzekop">De brug van vandaag</p><div class="keuzerij" id="wen-knoppen"></div><div class="keuzerij"><button type="button" id="wen-weg">Neem een nieuwe slijmzwam</button></div><p class="uitkomst" id="wen-tekst" aria-live="polite"></p></div>
     </div>
-    <p>Dat wennen aan kinine niet helpt bij cafeïne, is een belangrijk punt. Anders was hij misschien alleen moe of verdoofd. Na twee dagen rust was de gewenning aan kinine zo goed als weg.</p>
+    <p>Dat wennen aan kinine niet helpt bij cafeïne, is belangrijk. Een slijmzwam die alleen moe of verdoofd is, zou op beide stoffen minder reageren. Na twee dagen rust was de gewenning aan kinine zo goed als weg.</p>
     <p>Toch is de zaak niet rond. Voor zout vond hetzelfde laboratorium ook gewenning. Een andere groep vond in 2022 juist het omgekeerde: hun slijmzwammen werden er gevoeliger voor.</p>
     <h3>Weet hij hoe laat het is?</h3>
     <p>Slijmzwammen kruipen langzamer als het koud en droog wordt. Japanse onderzoekers gaven drie keer zo'n vlaag, precies een uur uit elkaar. De vierde keer deden ze niets. Hoeveel van de tien slijmzwammen remden toch op het uur dat de vlaag had moeten komen?</p>
     <label for="klok" style="max-width:none">Jouw schatting <output id="o-klok" for="klok"></output></label><input type="range" id="klok" min="0" max="10" step="1" value="5">
-    <p class="kijkwijzer">Elke vlek is één slijmzwam. Stel met de schuif in hoeveel van de tien het volgens jou goed doen: die worden geel. Bekijk daarna de uitslag.</p>
+    <p class="kijkwijzer">Elke vlek is één slijmzwam. Stel met de schuif in hoeveel van de tien volgens jou op het juiste moment afremden: die worden geel. Bekijk daarna de uitslag.</p>
     <figure class="plaat"><svg id="klok-svg" role="img" aria-label="Tien slijmzwammen"></svg></figure>
     <div class="keuzerij" style="margin-top:16px"><button type="button" id="klok-open">Laat de uitkomst zien</button></div>
     <p class="uitkomst" id="klok-tekst" aria-live="polite" style="min-height:3.2em"></p>
@@ -207,8 +207,8 @@
 
   <section class="breed" id="leven">
     <h2>Zijn vijf gedaanten</h2>
-    <p>Het gele net is maar één fase. Droogt het uit, dan wordt het een korst die jaren kan wachten. Raakt het voedsel op en is er licht, dan offert het zichzelf op. Doe iets met de slijmzwam en kijk wat hij wordt. Lukt het je om alle vijf te zien?</p>
-    <p class="kijkwijzer">De vijf rondjes zijn de gedaanten van de slijmzwam, en de pijlen laten zien wat in wat verandert. De gekleurde is de gedaante van nu. Doe iets met hem en kijk waar hij heen gaat.</p>
+    <p>Het gele net is maar één fase. Droogt het uit, dan wordt het een korst die jaren kan wachten. Raakt het voedsel op en is er licht, dan verandert het hele net in bolletjes met sporen, waaruit later nieuwe slijmzwammen groeien. Zo zijn er vijf gedaanten. Lukt het je om ze alle vijf te zien?</p>
+    <p class="kijkwijzer">De vijf rondjes zijn de gedaanten van de slijmzwam, en de pijlen laten zien wat in wat verandert. De gekleurde is de gedaante van nu. Kies met een knop wat er met hem gebeurt en kijk of hij daardoor verandert.</p>
     <div class="naast kaal">
       <figure class="plaat"><svg id="kring-svg" role="img" aria-label="Kringloop van spore, amoebe, slijmnet, slaapkorst en vruchtlichaampjes"></svg><figcaption>De tekeningen zijn niet op schaal.</figcaption></figure>
       <div class="stapel"><p class="uitkomst" id="kring-tekst" aria-live="polite"></p><div class="keuzerij" id="kring-knoppen"></div></div>
@@ -220,10 +220,10 @@
   </section>
 
   <section class="breed" id="vinden">
-    <h2>Er zit er een bij jou in het bos</h2>
+    <h2>Slijmzwammen in het Nederlandse bos</h2>
     <p>In Nederland zijn ruim 250 soorten slijmzwammen gevonden. De opvallendste heet heksenboter: een gele of witte klodder op dood hout, alsof iemand roerei heeft laten vallen. Dat is een neef van de soort uit de proeven. Hij doet niets en je kunt hem gewoon laten liggen.</p>
     <div class="scene alleen"><div><h3>Het monster van Dallas</h3><p>In 1973 vond iemand in een voorstad van Dallas een gele, slijmige klodder in de achtertuin. Hij groeide. Was het een ziekte van het gazon? Kwam het <a href="https://www.americanscientist.org/article/a-forgivably-flat-classic" target="_blank" rel="noopener">ergens anders vandaan, van buiten de aarde</a>? De brandweer kwam en spoot hem uit elkaar. De kranten in het hele land schreven erover.</p>
-        <p>Het duurde een week of drie. Toen had een kenner gekeken. Het was heksenboter, dezelfde die hier op een boomstronk zit.</p></div></div>
+        <p>Na een week of drie had een kenner ernaar gekeken. Het bleek heksenboter te zijn, dezelfde soort die in Nederland op dood hout groeit.</p></div></div>
     <div class="naast kaal">
       <figure class="foto"><img src="foto/heksenboter.jpg" width="960" height="720" alt="Een sponzige, lichtgele klodder op een donkere, dode boomstam." loading="lazy"><figcaption>Heksenboter bij Doetinchem, juli 2020. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Fuligo_septica_(Physaraceae),_Doetinchem,_the_Netherlands.jpg" target="_blank" rel="noopener">B. Schoenmakers, Waarneming.nl</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl" target="_blank" rel="noopener">CC BY 3.0</a>, verkleind.</figcaption></figure>
       <div class="stapel"><h3>Zelf een proef doen</h3><p>De soort uit de proeven is te koop als gedroogde korst, vaak bij leveranciers voor scholen. Je hebt verder weinig nodig: een schaaltje met een deksel, vochtig filtreerpapier, havermout en een donkere plek op kamertemperatuur.</p><p>Maak de korst nat en leg er een vlok naast. Kijk na een paar uur en de dagen erna weer. Leg daarna twee vlokken neer, of zet een lamp op de helft van het schaaltje. Een foto per tien minuten maakt er een film van. Gebruik het schaaltje daarna niet meer voor eten.</p><p>In 2021 deden ruim 4.500 Franse scholen mee aan zo'n proef, terwijl astronaut Thomas Pesquet er vier liet ontwaken in het ruimtestation ISS.</p></div>
@@ -248,7 +248,7 @@
 
   <footer>
     <h2>Bronnen</h2>
-    <p>Geschreven op 30 december 2026. De schaal, het doolhof, Tokio, de val en de brug zijn eigen rekenmodellen. Waar ze op metingen zijn afgesteld, staat dat erbij.</p>
+    <p>Geschreven op 30 december 2026. Alle proefjes op deze pagina zijn eigen rekenmodellen, ook het beeld met de sterrenstelsels. Waar ze op metingen zijn afgesteld, staat dat erbij.</p>
     <ul>
       <li><b>Overzicht:</b> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10770251/" target="_blank" rel="noopener">Reid (2023)</a>, ook over het moeilijke doolhof, het zout en de vraag of hij kan koppelen. <a href="https://ar5iv.labs.arxiv.org/html/2306.09063" target="_blank" rel="noopener">Overzicht van de natuurkunde van Physarum (2023)</a>, over kernen, buizen, stroming en levensfasen.</li>
       <li><b>Het doolhof:</b> <a href="https://www.nature.com/articles/35035159" target="_blank" rel="noopener">Nakagaki, Yamada en Tóth (2000)</a>. De telling van 14 uit 19 staat bij <a href="https://www.sciencebuddies.org/science-fair-projects/project-ideas/Zoo_p060/zoology/slime-mold-solve-maze" target="_blank" rel="noopener">Science Buddies</a>, dat ook uitlegt hoe je hem thuis houdt.</li>
@@ -264,14 +264,14 @@
 </main>
 
 <script src="../stijl/helder.js?v=1"></script>
-<script src="model.js?v=1"></script>
+<script src="model.js?v=2"></script>
 <script src="teken.js?v=1"></script>
 <script src="steden.js?v=1"></script>
-<script src="schaal.js?v=1"></script>
-<script src="proeven.js?v=1"></script>
-<script src="kosmos.js?v=1"></script>
+<script src="schaal.js?v=2"></script>
+<script src="proeven.js?v=2"></script>
+<script src="kosmos.js?v=2"></script>
 <script src="verdieping.js?v=1"></script>
-<script src="eindtoets.js?v=1"></script>
+<script src="eindtoets.js?v=2"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=2"></script>
 </body>

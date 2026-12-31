@@ -18,7 +18,7 @@
     el.innerHTML = s + korrel(w, h);
   }
   opnieuw(() => gang());
-  const zin = () => { $('gang-tekst').textContent = erbij ? `Vol is het nog steeds. ${erbij === 1 ? 'Er is één gast bijgekomen' : `Er zijn ${erbij} gasten bijgekomen`} en niemand is weggestuurd.` : 'Elke kamer is bezet. Bij de balie staat iemand die een kamer zoekt.'; };
+  const zin = () => { $('gang-tekst').textContent = erbij ? `Vol is het nog steeds. ${erbij === 1 ? 'Er is één gast bijgekomen' : `Er zijn ${erbij} gasten bijgekomen`} en niemand is weggestuurd. Elke gast schoof een kamer op, en zo kwam kamer 1 vrij.` : 'Elke kamer is bezet. Bij de balie staat iemand die een kamer zoekt.'; };
   $('gang-knop').addEventListener('click', () => {
     if (bezig) return; if (rustig) { erbij++; gang(); zin(); return; }
     const t0 = performance.now(); const stap = t => { const u = Math.min(1, Math.max(0, (t - t0) / 900)), e = u * u * (3 - 2 * u); if (u < 1) { gang(e); bezig = requestAnimationFrame(stap); } else { erbij++; bezig = 0; gang(); zin(); } }; bezig = requestAnimationFrame(stap);
@@ -65,7 +65,7 @@
     const vb = `Gast 10 zit nu in kamer ${M.verhuis(10, keer, plus)}.`; let t;
     if (!stand) t = `Buiten: ${WIE[wie].naam.toLowerCase()}. Bedenk een opdracht waardoor er genoeg kamers vrijkomen, en roep hem om.`;
     else if (v === 0) t = 'Niemand verhuist, dus er komt niets vrij. De nieuwkomers staan nog buiten.';
-    else if (v < n) t = n === Infinity ? `${vb} Er ${plus === 1 ? 'kwam één kamer' : `kwamen ${plus} kamers`} vrij. Buiten staan er nog steeds oneindig veel. Hoeveel je ook optelt, zo krijg je de bus nooit leeg.` : `${vb} Er ${v === 1 ? 'kwam één kamer' : `kwamen ${v} kamers`} vrij, en dat is te weinig: nog ${n - v} te gaan.`;
+    else if (v < n) t = n === Infinity ? `${vb} Er ${plus === 1 ? 'kwam één kamer' : `kwamen ${plus} kamers`} vrij. Buiten staan er nog steeds oneindig veel. Hoeveel je ook optelt, zo krijg je ${wie === 'drie' ? 'de bussen' : 'de bus'} nooit leeg.` : `${vb} Er ${v === 1 ? 'kwam één kamer' : `kwamen ${v} kamers`} vrij, en dat is te weinig: nog ${n - v} te gaan.`;
     else if (n === Infinity) t = `${vb} Er kwamen oneindig veel kamers vrij. ${wie === 'drie' ? 'De drie bussen lopen om en om binnen' : 'De hele bus is binnen'}, en het hotel is weer precies vol.`;
     else if (v === n) t = `${vb} Iedereen is binnen, en het hotel is weer precies vol.`;
     else t = v === Infinity ? `${vb} Iedereen is binnen. Wel staan er nu oneindig veel kamers leeg, terwijl er niemand vertrok.` : `${vb} Iedereen is binnen. Er ${v - n === 1 ? 'blijft één kamer' : `blijven ${v - n} kamers`} leeg, terwijl het hotel net nog vol was.`;

@@ -13,12 +13,12 @@
   });
   function vertel() {
     const uit = Object.keys(aan).filter(q => !aan[q]), e = M.eens(z), g = M.groepen(z, 5).maten.filter(m => m > 4).length;
-    $('lucht-maat').textContent = `Dezelfde kant op: ${nl(Math.round(e * 20) * 5)} procent. Groepen: ${g}.`;
+    $('lucht-maat').textContent = `Gelijke richting: ${nl(Math.round(e * 20) * 5)} procent. Bij 100 vliegen ze allemaal precies dezelfde kant op. Aantal groepen: ${g}.`;
     zeg('lucht-tekst', uit.length === 3 ? 'Zonder regels is het geen zwerm meer. Er hangen alleen nog losse vogels in dezelfde lucht.' :
-      uit.length === 2 ? 'Met één regel over blijft er weinig van over. Zet er een bij en kijk welke het meeste verschil maakt.' :
+      uit.length === 2 ? 'Er staat nog maar één regel aan. Zet er een bij en kijk welke het meeste verschil maakt.' :
       uit[0] === 'afstand' ? 'Zonder afstand houden klontert de zwerm samen tot een paar strakke knopen. Echte vogels zouden botsen.' :
       uit[0] === 'richting' ? 'Zonder meedraaien wordt het een wolk muggen. Iedereen blijft in de buurt, maar niemand gaat dezelfde kant op.' :
-      uit[0] === 'bijeen' ? 'Zonder bijeenblijven vliegen ze nog gelijk op, maar de zwerm waaiert uit. Niets haalt een afgedwaalde vogel terug.' :
+      uit[0] === 'bijeen' ? 'Zonder bijeenblijven vliegen ze nog gelijk op, maar verder uit elkaar. Ze blijven alleen in beeld doordat het model alle vogels zachtjes naar het midden trekt.' :
       z.valk ? 'De vogels bij de valk schieten opzij. De rest ziet de valk misschien niet eens, maar volgt zijn buren.' : na ? 'De valk is weg en de gaten groeien dicht. Ook daarvoor geeft niemand een teken.' :
       'Alle drie de regels staan aan. De zwerm draait, rekt uit en blijft bij elkaar, en geen enkele vogel heeft de leiding.');
   }
@@ -40,7 +40,7 @@
       [1, 2, 3].map(j => `<g data-j="${j}" tabindex="0" role="button" aria-label="Buur ${j}, verplaats met slepen of de pijltjestoetsen"><circle cx="${f1(X(v.x[j]))}" cy="${f1(X(v.y[j]))}" r="${f1(Math.max(26, sch * .7))}" fill="#fff" fill-opacity=".65"/>${vogelsvg(X(v.x[j]), X(v.y[j]), Math.atan2(v.v[j], v.u[j]), sch * .5, ziet.has(j) ? T : '#8a90ab')}</g>`).join('') +
       vogelsvg(x, y, 0, sch * .56, K.geel, T, 2.5) + pijl(x, y, som[0] * P, som[1] * P, T, 13) + ['afstand', 'richting', 'bijeen'].map(r => pijl(x, y, q[r][0] * P, q[r][1] * P, K[r], 6)).join('') + woord(10, y + 5, 'blinde hoek', 14.5);
     const g = r => Math.hypot(...q[r]), top = ['afstand', 'richting', 'bijeen'].sort((a, c) => g(c) - g(a))[0], blind = 3 - ziet.size;
-    zeg('vogel-tekst', (blind ? `${blind === 1 ? 'Eén buur vliegt' : nl(blind) + ' buren vliegen'} in de blinde hoek en ${blind === 1 ? 'telt' : 'tellen'} niet mee. ` : '') + (blind === 3 ? 'De gele vogel heeft niemand om op te letten en vliegt rechtdoor.' : Math.hypot(...som) < .15 ? 'De wensen heffen elkaar bijna op. De vogel vliegt rechtdoor.' : top === 'afstand' ? 'Er zit iemand binnen de oranje cirkel. Ruimte maken wint het nu van de rest.' : top === 'richting' ? 'Niemand is te dichtbij. Vooral de draai van de buren telt: de vogel stuurt mee.' : 'De wens om bij de buren te blijven is nu het sterkst. Hoe verder zij weg zijn, hoe harder die trekt.'));
+    zeg('vogel-tekst', (blind ? `${blind === 1 ? 'Eén buur vliegt' : nl(blind) + ' buren vliegen'} in de blinde hoek en ${blind === 1 ? 'telt' : 'tellen'} niet mee. ` : '') + (blind === 3 ? 'De gele vogel heeft niemand om op te letten en vliegt rechtdoor.' : Math.hypot(...som) < .15 ? 'De wensen heffen elkaar bijna op. De vogel vliegt rechtdoor.' : top === 'afstand' ? 'Er zit iemand binnen de oranje cirkel. Ruimte maken wint het nu van de rest.' : top === 'richting' ? 'De vliegrichting van de buren telt nu het zwaarst: de gele vogel draait met hen mee.' : 'De wens om bij de buren te blijven is nu het sterkst. Hoe verder zij weg zijn, hoe harder die trekt.'));
   }
   const vs = $('vogel-svg'); let pak = 0;
   const verzet = (j, x, y) => { v.x[j] = Math.max(.7, Math.min(13.3, x)); v.y[j] = Math.max(.7, Math.min(8, y)); vogel(); };
@@ -76,7 +76,7 @@
   const los = l => l.filter(m => m < 5).reduce((a, m) => a + m, 0), gr = l => l.filter(m => m >= 5).length;
   function schrijf() {
     const u = i => { const l = S[i].na, g = gr(l), a = los(l); return `<b>${g === 1 ? 'één groep' : g + ' groepen'}</b> en ${a === 0 ? 'geen enkele' : a} losse vogel${a === 1 || a === 0 ? '' : 's'}`; };
-    if (S[0].na) { zeg('sky-tekst', `Na de aanval telt de linkerlucht ${u(0)}, de rechterlucht ${u(1)}. ` + (S[1].na.length > S[0].na.length ? 'Wie op een vast aantal buren let, raakt minder snel alleen, ook als die buren ver weg zijn gevlogen.' : 'Deze keer hield rechts het net zo goed vol. Met een grote afstand let een vogel daar op veel meer buren.')); return; }
+    if (S[0].na) { zeg('sky-tekst', `Na de aanval zie je links ${u(0)}, en rechts ${u(1)}. ` + (S[1].na.length > S[0].na.length ? 'Wie op een vast aantal buren let, raakt minder snel alleen, ook als die buren ver weg zijn gevlogen.' : 'Deze keer hield rechts het minstens zo goed vol. Dat gebeurt als je links weinig buren instelt, of rechts een grote afstand, want dan let een vogel daar op veel meer buren.')); return; }
     if (fase !== 'rust') { zeg('sky-tekst', 'De valk komt eraan. Let op wat er met de randen gebeurt.'); return; }
     zeg('sky-tekst', `De gele vogel let links op ${S[0].l || w('buren')} buren. Rechts zijn het er nu ${S[1].l === undefined ? 'een paar' : S[1].l}: iedereen in de blauwe cirkel. Voor de aanval zien de zwermen er bijna hetzelfde uit.`);
   }

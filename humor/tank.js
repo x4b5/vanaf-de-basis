@@ -11,7 +11,7 @@
     'vissen aquarium schoonmaakt': 'Twee vissen bespreken het huishouden. Niets botst.',
     'vissen legertank bestuurt': 'Dezelfde situatie als in de grap, maar nu wist je het vanaf de eerste zin. De verrassing is weg.',
     'vissen legertank schoonmaakt': 'Vreemd vanaf het begin, en het blijft vreemd. Dat heet nonsens. Een deel van de lezers vindt juist dat leuk.',
-    'soldaten tank bestuurt': 'Bij soldaten denk je meteen aan de goede tank. Het laatste woord verandert niets meer. Dit is een opleidingsprobleem.',
+    'soldaten tank bestuurt': 'Bij soldaten denk je meteen aan een legertank, dus het laatste woord verandert niets meer. Het is nu gewoon een soldaat die niet weet hoe zijn tank werkt.',
     'soldaten tank schoonmaakt': 'Corvee. Alles klopt, dus er valt niets te lachen.',
     'soldaten aquarium bestuurt': 'Heel vreemd, zonder uitweg. Je wacht op een uitleg die niet komt.',
     'soldaten aquarium schoonmaakt': 'Een vreemd beeld dat niet wordt opgelost. Het lijkt meer op het begin van een grap dan op een grap.',

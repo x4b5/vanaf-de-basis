@@ -57,7 +57,7 @@
   (function () {
     const BEGIN = ['#################', '# #             #', '# # ########### #', '# # #   #       #', '# # ### # ### # #', '# #     # #     #', '# ##### # ### ###', '# #   # #   #   #', '# # # ### # ### #', '#   #       #   #', '#################'];
     const c = $('doolhof'), H = 11, B = 17, S0 = '1,1', E0 = '15,9'; let hok, net, los = false, kort = -1, teller = 0, g = 1, klaar = false;
-    const maak = () => { net = S.hofnet(hok, { g, I0: 1, dt: .1, weg: .02, oud: 20, zaad: 5 }); net.vul(0); net.voer = [net.nr[S0], net.nr[E0]]; kort = S.stappen(net, ...net.voer); net.voer = kort < 0 ? [net.nr[S0]] : net.voer; teller = 0; klaar = false; };
+    const maak = () => { net = S.hofnet(hok, { g, plafond: false, I0: 1, dt: .1, weg: .02, oud: 20, zaad: 5 }); net.vul(0); net.voer = [net.nr[S0], net.nr[E0]]; kort = S.stappen(net, ...net.voer); net.voer = kort < 0 ? [net.nr[S0]] : net.voer; teller = 0; klaar = false; };
     const terug = () => { hok = BEGIN.map(r => [...r].map(q => q === ' ')); los = false; maak(); zeg(); start(); };
     function zeg() {
       const t = $('doolhof-tekst'); let s;
@@ -96,11 +96,11 @@
       $('tokio-stand').innerHTML = `<thead><tr><th scope="col"></th><th scope="col"${s ? ' class="nu"' : ''}>Model</th><th scope="col"${s ? '' : ' class="nu"'}>Jij</th><th scope="col">Echte slijmzwam</th><th scope="col">Echt spoor</th></tr></thead><tbody>` + [['lengte', 'Lengte', '1,75', '1,8'], ['afstand', 'Reisafstand', '0,85', '0,85'], ['kwetsbaar', 'Kwetsbaar', '14%', '4%']].map(([k, n, e, r]) => `<tr><th scope="row">${n}</th><td${s ? ' class="nu"' : ''}>${v(m, k)}</td><td${s ? '' : ' class="nu"'}>${v(mj, k)}</td><td>${e}</td><td>${r}</td></tr>`).join('') + '</tbody>';
     }
     function zeg() {
-      let s; if (stand === 'slijm') s = stap < 500 ? 'De slijmzwam ligt over het hele land en begint te knijpen in de stille buizen.' : 'De hoofdlijnen staan. Verzet de schuif en laat hem opnieuw beginnen.';
+      let s; if (stand === 'slijm') s = stap < 500 ? 'De slijmzwam bedekt eerst het hele land. Buizen waar weinig doorheen stroomt, worden nu dunner en verdwijnen.' : 'De hoofdlijnen staan. Verzet de schuif en hij begint opnieuw. Hoe meer hij rondpompt, hoe meer omwegen er overblijven.';
       else if (vast !== null) s = `${namen[vast]} gekozen. Tik nu een tweede stad aan.`;
       else if (mj.kwetsbaar === null) s = 'Nog niet alle steden zijn verbonden.';
-      else if (!eigen) s = 'Dit is het kortste net dat alle steden verbindt. Goedkoop, maar elke breuk snijdt iemand af. Tik twee steden aan om er een lijn bij te leggen, of om een lijn weg te halen.';
-      else s = mj.kwetsbaar <= .14 && mj.lengte <= 1.8 && mj.afstand <= .85 ? 'Je haalt op alle drie de punten minstens de gemeten slijmzwam.' : mj.kwetsbaar > .14 ? `Bij ${pct(mj.kwetsbaar)} van de breuken valt er nog een stad af. Maak ergens een rondje.` : mj.lengte > 1.8 ? 'Stevig, maar duur. Welke lijn kun je missen?' : 'Zuinig en stevig. De reizen zijn nog wat om.';
+      else if (!eigen) s = 'Dit is het kortste net dat alle steden verbindt. Goedkoop, maar bij elke breuk raakt minstens één stad los van de rest. Tik twee steden aan om er een lijn bij te leggen, of om een lijn weg te halen.';
+      else s = mj.kwetsbaar <= .14 && mj.lengte <= 1.75 && mj.afstand <= .85 ? 'Je haalt op alle drie de punten minstens de gemeten slijmzwam.' : mj.kwetsbaar > .14 ? `Bij ${pct(mj.kwetsbaar)} van de breuken valt er nog een stad af. Maak ergens een rondje.` : mj.lengte > 1.75 ? 'Stevig, maar duur. Welke lijn kun je missen?' : 'Zuinig en stevig. De reizen zijn nog wat langer dan bij de echte slijmzwam.';
       if ($('tokio-tekst').textContent !== s) $('tokio-tekst').textContent = s;
     }
     function teken(t) {

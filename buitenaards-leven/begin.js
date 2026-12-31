@@ -20,7 +20,7 @@
   const gok = $('gok'); try { const g = localStorage.getItem('buitenaards-gok'); if (g !== null) gok.value = g; } catch (e) { /* dan zonder bewaren */ }
   function gokt() {
     const g = +gok.value; $('o-gok').textContent = `${g} procent`;
-    $('gok-tekst').textContent = g === 0 ? 'Jij weet het zeker: er is iemand.' : g === 100 ? 'Jij weet het zeker: er is niemand.' : g < 35 ? 'Jij denkt dat er waarschijnlijk iemand is. Onthoud dit getal.' : g < 66 ? 'Jij houdt het open. Onthoud dit getal.' : 'Jij denkt dat het waarschijnlijk stil is. Onthoud dit getal.';
+    $('gok-tekst').textContent = g === 0 ? 'Jij weet het zeker: er is iemand.' : g === 100 ? 'Jij weet het zeker: er is niemand.' : g < 35 ? 'Jij denkt dat er waarschijnlijk iemand is. Verderop vergelijk je dit getal met je eigen berekening.' : g < 66 ? 'Jij houdt het open. Verderop vergelijk je dit getal met je eigen berekening.' : 'Jij denkt dat er waarschijnlijk niemand is. Verderop vergelijk je dit getal met je eigen berekening.';
     try { localStorage.setItem('buitenaards-gok', g); } catch (e) { /* niets */ } dispatchEvent(new Event('gok'));
   }
   gok.addEventListener('input', gokt); gokt();
@@ -34,7 +34,7 @@
       u.map((v, i) => { const s = Z.begin(v, w), y = top + i * rij + 4; return lijn(X(0), y, X(5.3), y, T.LIJN, 3) + lijn(X(s), y, X(s + 4.2), y, T.LEVEN, 6) + stip(X(s + 4.2), y, 6, T.JIJ); }).join('') +
       tekst(l, 328, 'planeet wordt bruikbaar', { aan: 'start', maat: 15 }) + tekst(r, 328, '5,3 miljard jaar later', { aan: 'end', maat: 15 }) + (smal ? '' : '');
     $('terug-leven').textContent = `${T.eenop(Math.log10(t.leven))} planeten`.replace('altijd planeten', 'vrijwel elke planeet'); $('terug-vroeg').textContent = T.procent(t.vroeg);
-    $('terug-tekst').textContent = w < 0.15 ? 'Leven ontstaat hier vlot. Bijna overal waar iemand terugkijkt, begon het vroeg, net als bij ons.' : w < 3 ? 'Leven laat al op zich wachten. Toch zien alle terugkijkers een begin in het eerste vijfde deel van de tijd.' : 'Leven is hier een zeldzaam toeval. En nog steeds ziet ongeveer een op de vijf terugkijkers een heel vroeg begin. Wie te laat begon, heeft niemand om terug te kijken.';
+    $('terug-tekst').textContent = w < 0.15 ? 'Leven ontstaat hier vlot. Bijna overal waar iemand terugkijkt, begon het vroeg, net als bij ons.' : w < 50 ? 'Leven laat al op zich wachten. Toch zien alle terugkijkers een begin in het eerste vijfde deel van de tijd.' : 'Leven is hier een zeldzaam toeval. En nog steeds ziet ongeveer een op de vijf terugkijkers een heel vroeg begin. Wie te laat begon, heeft niemand om terug te kijken.';
   }
   T.volg(['wacht'], terug);
 
@@ -42,8 +42,8 @@
   const S = [
     ['Een radiobron die precies elke 1,337 seconde piept.', 0, 'Geen leven. Jocelyn Bell vond dit in 1967 en de groep noemde het voor de grap LGM-1, naar little green men. Het was een pulsar: een ineengestorte ster die ronddraait als een vuurtoren.'],
     ['Donkere vlekken op Mars die elk voorjaar groter worden.', 0, 'Geen leven. Tot in de jaren zestig dachten serieuze onderzoekers aan planten. Het is stof dat door de wind verschuift.'],
-    ['Een planeet met veel zuurstof én methaan in de lucht, tegelijk.', 1, 'Leven. De ruimtesonde Galileo mat dit in 1990, bij de aarde. De twee gassen ruimen elkaar op, dus iets moet ze blijven aanvullen.'],
-    ['Wormvormige draadjes in een steen van Mars.', 0, 'Waarschijnlijk geen leven. In 1996 hield president Clinton er een toespraak over. Later bleek dat elk kenmerk ook zonder leven kan ontstaan.'],
+    ['Een planeet met veel zuurstof én methaan in de lucht, tegelijk.', 1, 'Leven. De ruimtesonde Galileo mat dit in 1990, bij de aarde. De twee gassen reageren met elkaar en verdwijnen dan. Er moet dus steeds nieuw gas bij komen, en op aarde doet het leven dat.'],
+    ['Wormvormige draadjes in een steen van Mars.', 0, 'Waarschijnlijk geen leven. In 1996 dachten onderzoekers dat het versteende bacteriën waren, en president Clinton hield er een toespraak over. Later bleek dat elk kenmerk ook zonder leven kan ontstaan.'],
     ['Een gas dat op aarde vrijwel alleen van plankton komt, in een ijsklomp in de ruimte.', 0, 'Geen leven. Het gas dimethylsulfide werd in 2024 herkend in metingen aan komeet 67P. Het ontstaat dus ook zonder plankton.'],
     ['Marsgrond die gas afgeeft zodra je er voedsel bij druppelt.', 2, 'Onbeslist, al denken de meeste onderzoekers van niet. De Viking-landers zagen dit in 1976. Waarschijnlijk reageerde een agressieve stof in de grond met het voedsel. Een kleine groep houdt vol dat het leven was.']];
   let nu = 0, goed = 0; const klaar = [];
@@ -52,7 +52,7 @@
     ['sig-ja', 'sig-nee'].forEach((id, i) => { $(id).disabled = g !== undefined; $(id).setAttribute('aria-pressed', g === (i ? 0 : 1)); });
     $('sig-uit').textContent = g === undefined ? 'Kies eerst. Daarna staat hier wat het was.' : uit; $('sig-verder').hidden = g === undefined; $('sig-verder').textContent = nu < S.length - 1 ? 'Volgend signaal' : 'Opnieuw';
     $('sig-rij').innerHTML = S.map((s, i) => `<i class="${klaar[i] === undefined ? '' : s[1] === 2 ? 'half' : klaar[i] === s[1] ? 'goed' : 'mis'}${i === nu ? ' nu' : ''}"></i>`).join('');
-    const af = klaar.filter(x => x !== undefined).length === S.length; $('sig-eind').hidden = !af; if (af) $('sig-eind').textContent = `Je had er ${goed} van de 5 goed; het zesde telt niet mee. Eén vreemd signaal zegt weinig. Pas de combinatie van twee gassen die elkaar opruimen, wees op leven.`;
+    const af = klaar.filter(x => x !== undefined).length === S.length; $('sig-eind').hidden = !af; if (af) $('sig-eind').textContent = `Je had er ${goed} van de 5 goed; het zesde telt niet mee. Van deze signalen wees alleen de combinatie van zuurstof en methaan duidelijk op leven. Die gassen reageren met elkaar, dus zonder steeds nieuwe aanvoer zouden ze verdwijnen.`;
   }
   const kies = k => { if (klaar[nu] !== undefined) return; klaar[nu] = k; if (S[nu][1] === k) goed++; kaart(); };
   $('sig-ja').addEventListener('click', () => kies(1)); $('sig-nee').addEventListener('click', () => kies(0));

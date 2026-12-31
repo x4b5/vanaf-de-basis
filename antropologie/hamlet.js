@@ -3,11 +3,11 @@
   'use strict';
   const $ = id => document.getElementById(id), svg = $('ham-svg'); if (!svg) return;
   const R = [
-    ['De dode koning verschijnt ’s nachts aan zijn zoon Hamlet.', ['Een geest. Griezelig, maar het kan', 'Dat was hij niet: doden lopen niet', 'Hij wil begraven worden'], 1, '‘Onmogelijk.’ Een dode kan niet lopen. Het was een teken, gestuurd door een heks.', 'geest', 'voorteken van een heks'],
+    ['De dode koning verschijnt ’s nachts aan zijn zoon Hamlet.', ['Dat was hij niet: doden lopen niet', 'Een geest. Griezelig, maar het kan', 'Hij wil begraven worden'], 0, '‘Onmogelijk.’ Een dode kan niet lopen. Het was een teken, gestuurd door een heks.', 'geest', 'voorteken van een heks'],
     ['Zijn moeder trouwt binnen een maand met de broer van de dode.', ['Schandalig snel', 'Goed gedaan van die broer', 'Ze had moeten vluchten'], 1, '‘Hij deed er goed aan.’ De jongere broer trouwt met de weduwe en zorgt voor de kinderen. Zo hoort het.', 'schande', 'plicht'],
-    ['Hamlet wil zijn vader wreken en zijn oom doden.', ['Dapper: hij zoekt recht', 'Dat mag nooit: de oom is zijn oudere', 'Hij moet het in het geheim doen'], 1, 'Geen man mag geweld gebruiken tegen een oudere verwant. Hamlet had de leeftijdsgenoten van zijn vader moeten vragen.', 'recht zoeken', 'misdaad'],
-    ['Polonius staat stil achter een gordijn. Hamlet steekt hem dood.', ['Arme Polonius', 'Dom van Polonius: hij had moeten roepen', 'Hamlet moet de familie betalen'], 1, 'Elk kind weet dat je roept: ‘Ik ben het!’ Bohannan had van het gordijn een kleed gemaakt, en ritselen achter een kleed klinkt voor een jager als wild.', 'moord', 'jachtongeluk'],
-    ['Ophelia wordt gek en verdrinkt.', ['Van verdriet', 'Door hekserij', 'Door een ongeluk'], 1, 'Alleen hekserij maakt iemand gek, en alleen heksen laten mensen verdrinken. Water zelf doet niemand kwaad, dat drink je.', 'verdriet', 'hekserij']];
+    ['Hamlet wil zijn vader wreken en zijn oom doden.', ['Dapper: hij zoekt recht', 'Hij moet het in het geheim doen', 'Dat mag nooit: de oom is zijn oudere'], 2, 'Geen man mag geweld gebruiken tegen een oudere verwant. Hamlet had de leeftijdsgenoten van zijn vader moeten vragen.', 'recht zoeken', 'misdaad'],
+    ['Polonius, de raadsheer van de nieuwe koning, luistert Hamlet af van achter een gordijn. Hamlet hoort iets en steekt hem dood.', ['Arme Polonius', 'Dom van Polonius: hij had moeten roepen', 'Hamlet moet de familie betalen'], 1, 'Elk kind weet dat je roept: ‘Ik ben het!’ Bohannan had van het gordijn een kleed gemaakt, en ritselen achter een kleed klinkt voor een jager als wild.', 'moord', 'jachtongeluk'],
+    ['Ophelia, de dochter van Polonius en de geliefde van Hamlet, wordt gek en verdrinkt.', ['Door hekserij', 'Van verdriet', 'Door een ongeluk'], 0, 'Alleen hekserij maakt iemand gek, en alleen heksen laten mensen verdrinken. Water zelf doet niemand kwaad, dat drink je.', 'verdriet', 'hekserij']];
   let i = 0, gekozen = -1, goed = 0;
   // een vuur met luisteraars; wie het met jou oneens is, steekt een arm op
   function vuur() {

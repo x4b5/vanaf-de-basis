@@ -1,10 +1,10 @@
 /* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
 window.EINDTOETS = { pagina: 'buitenaards-leven', vragen: [
   { vraag: 'Op aarde begon het leven vroeg. Waarom bewijst dat niet dat leven overal makkelijk ontstaat?', naar: 'een-voorbeeld',
-    goed: ['Alleen na een vroeg begin kijkt er iemand terug', 'Daarna duurde het nog ruim vier miljard jaar tot er mensen waren. Een planeet met een laat begin krijgt nooit terugkijkers.'],
+    goed: ['Alleen na een vroeg begin kijkt er iemand terug', 'Daarna duurde het nog ruim vier miljard jaar tot er mensen waren. Begint het leven op een planeet te laat, dan komt er nooit iemand die zich kan afvragen hoe het begon.'],
     fout: [['We weten eigenlijk niet of het leven hier vroeg begon', 'Dat past goed bij de metingen: ongeveer 4,2 miljard jaar geleden. Het punt is wat je eruit mag afleiden.'], ['De aarde is de enige planeet met water', 'Er zijn meer plekken met water, zoals onder het ijs van manen.']] },
   { vraag: 'Welke vondst in de lucht van een planeet is de sterkste aanwijzing voor leven?', naar: 'signalen',
-    goed: ['Zuurstof en methaan samen', 'Die twee ruimen elkaar op. Zijn ze er allebei, dan moet iets ze steeds aanvullen.'],
+    goed: ['Zuurstof en methaan samen', 'Die twee reageren met elkaar en verdwijnen dan. Zijn ze er allebei, dan moet iets ze steeds aanvullen.'],
     fout: [['Heel veel zuurstof, zonder iets anders', 'Zuurstof kan ook overblijven als fel sterlicht water splitst. Eén gas is veel zwakker bewijs.'], ['Methaan, want dat maken alleen levende wezens', 'Methaan komt ook uit vulkanen en uit water dat met gesteente reageert.']] },
   { vraag: 'Een krant kopt: "Mogelijk leven op verre planeet." Wat vraag je als eerste?', naar: 'meetlat',
     goed: ['Kan dit ook zonder leven ontstaan?', 'Daar strandden de meeste beweringen. Geen enkele kwam tot nu toe voorbij trede drie van de zeven.'],

@@ -1,6 +1,6 @@
 /* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
 window.EINDTOETS = { pagina: 'antropologie', vragen: [
-  { vraag: 'Waarom bleef Malinowski zo lang in één dorp wonen?', naar: 'veldwerk', kop: 'Blijf lang genoeg om saai te worden',
+  { vraag: 'Waarom bleef Malinowski zo lang in één dorp wonen?', naar: 'veldwerk', kop: 'Waarom een antropoloog zo lang blijft',
     goed: ['Pas na lange tijd zie je het gewone leven', 'Toen niemand meer op hem lette, zag hij ruzies en kookpotten in plaats van een voorstelling voor een gast.'],
     fout: [['Hij wilde de dorpelingen zijn eigen leefwijze leren', 'Hij kwam om van hen te leren: meedoen, kijken en elke avond opschrijven.'], ['Alleen dan geven mensen eerlijk antwoord op vragen', 'Vragen alleen is niet genoeg. Wat mensen zeggen en wat ze doen, loopt uiteen, zoals het vuilnis in Tucson liet zien.']] },
   { vraag: 'Een oog gaat dicht. Een camera legt dat precies vast. Wat mist er volgens Geertz nog?', naar: 'veldwerk', kop: 'En dan nog: wat betekent het?',
@@ -10,7 +10,7 @@ window.EINDTOETS = { pagina: 'antropologie', vragen: [
     goed: ['Een kruisnicht hoort bij een andere groep', 'Trouwen verbindt twee groepen, als een verdrag. Dat werkt niet binnen je eigen groep.'],
     fout: [['Een kruisnicht is genetisch minder verwant aan jou', 'Beide nichten zijn even verwant. Het gaat om de groep waar ze bij horen.'], ['Dat is een toevallige regel zonder reden', 'Hij komt op heel veel plaatsen voor. Dat past bij het idee dat trouwen vrienden oplevert.']] },
   { vraag: 'Een vriend betaalt jou na een etentje meteen precies zijn deel terug. Wat zou Mauss daarover zeggen?', naar: 'geven', kop: 'Wat levert het op?',
-    goed: ['Jullie staan quitte, en de band is even weg', 'De tijd tussen gift en tegengift houdt de draad gespannen. Wie zegt "de volgende keer ik", houdt hem vast.'],
+    goed: ['Jullie staan quitte, en de band is even weg', 'Zolang er nog iets terug moet komen, blijft er een band. Wie zegt "de volgende keer ik", houdt die band in stand.'],
     fout: [['Dat is de sterkste manier om vriendschap te tonen', 'Het is netjes, maar het lijkt op een betaling. Een gift vraagt juist om later.'], ['Een gift hoort altijd zonder verwachting te zijn', 'Mauss zag juist drie plichten: geven, aannemen en teruggeven. Dat laatste niet te snel.']] },
   { vraag: 'Richard Lee gaf een vette os cadeau, en iedereen noemde het een zak botten. Waarom?', naar: 'geven', kop: 'De os van Richard Lee',
     goed: ['Zo gaat niemand zich een baas voelen', 'Met spot houden ze iedereen even groot. Elke goede jager krijgt dit te horen.'],
@@ -18,7 +18,7 @@ window.EINDTOETS = { pagina: 'antropologie', vragen: [
   { vraag: 'Je eigen speeksel is niet vies in je mond, en wel in een glas. Wat laat dat zien?', naar: 'grenzen',
     goed: ['Vies hangt af van de plek', 'Er is niets bijgekomen, er is alleen een grens overgegaan. Mary Douglas noemde vuil materie op de verkeerde plaats.'],
     fout: [['In het glas komen er meteen bacteriën bij', 'Ook in een schoon glas, na één seconde, wil je het niet meer. Dat gaat sneller dan bacteriën.'], ['Walging is overal ter wereld precies hetzelfde', 'Dat mensen kunnen walgen, delen we. Waarvan precies, leren we.']] },
-  { vraag: 'Van alle genetische verschillen tussen mensen zit ongeveer 85 procent binnen één bevolking. Wat volgt daaruit?', naar: 'ladder', kop: 'De ladder zat ook in het bloed',
+  { vraag: 'Van alle genetische verschillen tussen mensen zit ongeveer 85 procent binnen één bevolking. Wat volgt daaruit?', naar: 'ladder', kop: 'Zijn mensen in rassen in te delen?',
     goed: ['Groepen overlappen voor het grootste deel', 'Verschillen lopen geleidelijk in elkaar over. Voor een paar vaste rassen geven ze geen grond.'],
     fout: [['Er zijn helemaal geen verschillen naar herkomst', 'Die zijn er wel. Met veel kenmerken samen kan een DNA-test iets zeggen over waar je voorouders woonden.'], ['Racisme bestaat dus ook niet', 'Racisme is een indeling die mensen maken. Die heeft grote gevolgen, ook zonder grond in de genen.']] },
   { vraag: 'Bij ebola haalden mannen in witte pakken de doden weg. Families gingen hun doden verstoppen. Wat hielp beter?', naar: 'oordeel',
