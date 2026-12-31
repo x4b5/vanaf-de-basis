@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'vaclav-smil', vragen: [
+  { vraag: 'De Canadese schrijver Vaclav Smil rekent uit hoeveel diesel er in een tomaat zit. Wat bedoelt hij daarmee?', naar: 'maat',
+    goed: ['Alle energie die nodig was om hem te maken, uitgedrukt in diesel', 'Hij telt kas, kunstmest, plastic en vrachtwagen bij elkaar op. Een glas diesel zie je voor je, een megajoule niet.'],
+    fout: [['De diesel die de vrachtwagen verbruikte', 'Het vervoer telt mee, maar een verwarmde kas kost vaak veel meer.'], ['De energie die je lichaam uit de tomaat haalt', 'Dat zijn de calorieën. Het gaat hier om wat erin gestopt is.']] },
+  { vraag: 'Volgens Smil is het maken van ammoniak uit lucht de belangrijkste uitvinding van de twintigste eeuw. Waarom?', naar: 'kunstmest',
+    goed: ['Er wordt kunstmest van gemaakt, en daar eet ongeveer de helft van de mensen van', 'Planten hebben stikstof nodig. Met alleen mest en klaver was daar veel te weinig van.'],
+    fout: [['Er kwam een einde aan het gebruik van springstof', 'Het omgekeerde is waar. Van ammoniak kun je ook springstof maken, en dat gebeurde in de Eerste Wereldoorlog.'], ['Boeren hadden daardoor geen aardgas en olie meer nodig', 'Voor kunstmest is juist veel gas nodig. Ons eten hangt er meer dan ooit aan.']] },
+  { vraag: 'Smil noemt cement, staal, kunststof en ammoniak de vier pijlers van de moderne wereld. Waarom helpt een zonnepaneel hier maar een beetje?', naar: 'pijlers',
+    goed: ['Bij het maken gaan er ook cokes, gas en olie in, en niet alleen stroom', 'Een deel van die brandstof is grondstof of nodig voor het proces. Een stekker vervangt dat niet zomaar.'],
+    fout: [['Er is te weinig zon op de plekken waar de fabrieken staan', 'Ook met zon genoeg blijft het probleem bestaan. Stroom is maar een deel van wat er nodig is.'], ['De vier materialen kosten bijna geen energie', 'Samen vragen ze volgens hem ongeveer 17 procent van alle energie.']] },
+  { vraag: 'Een windpark heeft per vierkante meter veel minder opbrengst dan een gascentrale. Welke kanttekening hoort daarbij?', naar: 'ruimte', kop: 'Wat het vierkant niet laat zien',
+    goed: ['De grond onder de molens kun je blijven gebruiken', 'Een koe kan er gewoon grazen, en op zee staat een park niemands akker in de weg. Bij brandhout kan dat niet.'],
+    fout: [['Een gascentrale heeft buiten het gebouw geen grond nodig', 'Er hoort een boorput bij, en als die leeg is moet er een nieuwe komen.'], ['Het verschil klopt niet, want molens leveren net zo veel per vierkante meter', 'Het verschil is echt en heel groot. De vraag is alleen wat je ermee kunt zeggen.']] },
+  { vraag: 'De wereld stapte ooit over van hout op kolen, en later op olie. Wat leidt Smil daaruit af?', naar: 'overgang',
+    goed: ['Zo’n overstap duurt voor de hele wereld tientallen jaren', 'Schepen, ovens en leidingen gaan lang mee. En de nieuwe bron moet ook nog de groei bijhouden.'],
+    fout: [['Geen enkel land kan het sneller', 'Eén land kan het wel. Nederland haalde in ongeveer tien jaar de helft van zijn energie uit gas.'], ['Overstappen is onmogelijk, want er bleef altijd steenkool over', 'Hij noemt het traag, en dat is iets anders dan onmogelijk.']] },
+  { vraag: 'Iets nieuws groeit al vijf jaar steeds harder. Je wilt weten wanneer het stopt. Wat is het probleem?', naar: 'groei',
+    goed: ['Het begin van een S-kromme lijkt precies op groei zonder einde', 'Veel verschillende krommen passen dan even goed. Pas later zie je waar het plafond zit.'],
+    fout: [['Vijf jaar cijfers is te weinig, maar met tien jaar weet je het zeker', 'Ook met meer jaren kun je je vergissen. Bij mobiele telefoons leek het plafond in 2005 vast te staan, en het lag veel hoger.'], ['Groei stopt altijd precies halverwege', 'Halverwege een S gaat de groei juist het hardst. Alleen weet je vooraf niet waar halverwege is.']] },
+  { vraag: 'De een zegt dat zon en wind in 2025 ruim 17 procent leverden, de ander ruim 3 procent. Wie heeft gelijk?', naar: 'verder',
+    goed: ['Allebei, want ze nemen een deel van iets anders', 'Het was ruim 17 procent van alle stroom, en ruim 3 procent van alle energie. Vraag dus altijd: waarvan?'],
+    fout: [['Degene met 3 procent, want die telt alles mee', 'Beide getallen kloppen, zolang je erbij zegt waarvan het een deel is.'], ['Degene met 17 procent, want de ander gebruikt verouderde cijfers', 'Beide getallen gaan over hetzelfde jaar.']] },
+  { vraag: 'Smil komt niet met één groot plan voor de toekomst. Waar zit volgens hem wel snelle winst?', naar: 'glas',
+    goed: ['Minder gebruiken voor hetzelfde resultaat', 'Zijn favoriete voorbeeld is een beter raam: even warm binnen, veel minder warmte die weglekt.'],
+    fout: [['Wachten op een uitvinding die alles verandert', 'Dat past beter bij Bill Gates, die zijn boeken graag leest maar meer van uitvindingen verwacht.'], ['Alle fossiele brandstof binnen tien jaar verbieden', 'Dat houdt hij voor onhaalbaar, omdat eten en materialen er nog aan hangen.']] }
+] };
