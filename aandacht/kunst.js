@@ -18,9 +18,10 @@
   const KAAL = ['p-zoek', 'p-pijl'], STIFT = /^#(84f86a|ff8fcf|ffc4e6)$/i;
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst') || KAAL.includes(svg.id)) return;
-    [...svg.querySelectorAll('path, rect, circle, ellipse')].forEach(v => {
+    const alle = [...svg.querySelectorAll('path, rect, circle, ellipse')], maten = alle.map(maat); // eerst alles meten, dan pas toevoegen: dat scheelt veel rekenwerk
+    alle.forEach((v, i) => {
       if (v.closest('[data-cijfer], .bordje') || v.getAttribute('opacity')) return;
-      const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1, na = [], m = k ? maat(v) : 0, streep = v.getAttribute('stroke-dasharray'), op = v.getAttribute('transform') || '';
+      const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1, na = [], m = k ? maten[i] : 0, streep = v.getAttribute('stroke-dasharray'), op = v.getAttribute('transform') || '';
       if (m > 7 && !/^#(fff|ffffff)$/i.test(k)) na.push(kopie(v, { fill: `url(#k-${STIFT.test(k) ? 'stift' : 'potlood'})` })); if (m > 14 && !STIFT.test(k) && !/^#f/i.test(k)) na.push(kopie(v, { fill: 'url(#k-korrel)' }));
       if (l && !streep && w >= 1.5) { na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w }), kopie(v, { fill: 'none', stroke: 'url(#k-korrel)', 'stroke-width': w }), kopie(v, { fill: 'none', stroke: l, 'stroke-opacity': .5, 'stroke-width': .8, transform: `${op}translate(1.6 -1.1)` })); }
       v.after(...na);

@@ -14,12 +14,13 @@
   const T = window.T, mens = T.mens; T.mens = (x, y, h, k, soort = '') => { const s = mens(x, y, h, k, soort); return soort === 'weg' || h < 12 ? s : s.replace(/<\/g>$/, '<path d="M-3.700 -16.800V-9.700M-2 -24A2.200 2.200 0 0 1 -.4 -25" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.100" stroke-linecap="round" pointer-events="none"/><path d="M4.400 -16.800V-9.700M2.700 -8.500V-.6" fill="none" stroke="#1a0d00" stroke-opacity=".28" stroke-width="1.100" pointer-events="none"/></g>'); };
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return;
-    [...svg.querySelectorAll('path, rect, circle, ellipse')].forEach((v, i) => {
+    const alle = [...svg.querySelectorAll('path, rect, circle, ellipse')], maten = alle.map(maat); // eerst alles meten, dan pas toevoegen: dat scheelt veel rekenwerk
+    alle.forEach((v, i) => {
       if (v.closest('[data-cijfer], .bordje, g[transform*="scale"]') || v.getAttribute('opacity') || v.getAttribute('stroke-dasharray')) return;
       const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1;
       if (i === 0) { v.after(kopie(v, { fill: 'url(#k-blik)' })); return; }
       if (!k) { if (l && w >= 5) v.after(kopie(v, { stroke: '#fff', 'stroke-opacity': .4, 'stroke-width': w * .28, transform: `${v.getAttribute('transform') || ''}translate(${-w * .12} ${-w * .2})` })); return; }
-      const m = maat(v); if (m < 9) return; const na = [], groot = m > 170 || (v.tagName === 'rect' && +v.getAttribute('width') > 240 && m > 60);
+      const m = maten[i]; if (m < 9) return; const na = [], groot = m > 170 || (v.tagName === 'rect' && +v.getAttribute('width') > 240 && m > 60);
       if (!groot) { v.before(kopie(v, { fill: '#2a1400', 'fill-opacity': .2, transform: `${v.getAttribute('transform') || ''}translate(1.2 2.2)` })); na.push(kopie(v, { fill: 'url(#k-bol)' })); }
       if (m > 26) na.push(kopie(v, { fill: 'url(#k-blik)' })); if (l) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); else if (!groot) na.push(kopie(v, { fill: 'none', stroke: '#2a1400', 'stroke-opacity': .3, 'stroke-width': .8 }));
       v.after(...na);

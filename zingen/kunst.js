@@ -15,11 +15,12 @@
   const VLOT = ['p-klep', 'p-plooi', 'p-opening', 'p-scheef', 'p-scheefopen', 'p-register', 'p-contact', 'p-rand']; // deze bewegen de hele tijd: daar alleen licht en schaduw, geen vingerafdrukken
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return; const vlot = VLOT.includes(svg.id);
-    [...svg.querySelectorAll('path, rect, circle, ellipse')].forEach(v => {
+    const alle = [...svg.querySelectorAll('path, rect, circle, ellipse')], maten = alle.map(maat); // eerst alles meten, dan pas toevoegen: dat scheelt veel rekenwerk
+    alle.forEach((v, i) => {
       if (v.closest('[data-cijfer], .bordje, defs, clipPath') || v.getAttribute('opacity') || v.getAttribute('stroke-dasharray')) return;
       const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1, op = v.getAttribute('transform') || '';
       if (!k) { if (l && w >= 4) { v.before(kopie(v, { stroke: '#46001e', 'stroke-opacity': .22, 'stroke-width': w, transform: `${op}translate(1.2 2)` })); v.after(kopie(v, { stroke: '#fff', 'stroke-opacity': .38, 'stroke-width': w * .3, transform: `${op}translate(${-w * .1} ${-w * .2})` })); } return; }
-      const m = maat(v); if (m < 6) return; const na = [];
+      const m = maten[i]; if (m < (svg.id === 'p-klep' ? 16 : 6)) return; const na = [];
       if (m < 190 && !(v.tagName === 'rect' && +v.getAttribute('width') > 200)) { v.before(kopie(v, { fill: '#46001e', 'fill-opacity': .18, transform: `${op}translate(1.4 2.6)` })); na.push(kopie(v, { fill: 'url(#k-bol)' })); }
       if (!vlot && m > 12) na.push(kopie(v, { fill: 'url(#k-klei)' })); if (l) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w }));
       v.after(...na);

@@ -17,11 +17,13 @@
   const licht = k => { const m = k.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i), v = m ? m.slice(1).map(h => parseInt(h, 16)) : /^#fff$/i.test(k) ? [255] : [0]; return Math.min(...v) > 190; };
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return;
-    [...svg.querySelectorAll('path, rect, circle, ellipse')].forEach(v => {
+    const alle = [...svg.querySelectorAll('path, rect, circle, ellipse')], veel = alle.length > 90, maten = veel ? [] : alle.map(maat); // het slakkenhuis bestaat uit veel partjes: die krijgen alleen een lichte papierrand
+    alle.forEach((v, i) => {
       if (v.closest('[data-cijfer], .bordje') || v.getAttribute('opacity') || v.getAttribute('fill-opacity') || v.getAttribute('stroke-dasharray')) return;
       const f = v.getAttribute('fill') || '', k = kleur(f) || (f.startsWith('url') ? f : ''), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1, op = v.getAttribute('transform') || '';
       if (!k) { if (l && w >= 2.5) { v.before(kopie(v, { stroke: '#2f1430', 'stroke-opacity': .2, 'stroke-width': w, transform: `${op}translate(1.2 1.8)` })); v.after(kopie(v, { stroke: '#fff', 'stroke-opacity': .5, 'stroke-width': Math.min(1.2, w * .3) })); } return; }
-      const m = maat(v); if (m < 7) return; const na = [], bleek = licht(k);
+      if (veel && !l) { if (v.tagName === 'path') v.after(kopie(v, { fill: 'none', stroke: '#fff', 'stroke-opacity': .4, 'stroke-width': .7 })); return; }
+      const m = veel ? maat(v) : maten[i]; if (m < 7) return; const na = [], bleek = licht(k);
       if (m < 230) v.before(kopie(v, { fill: '#2f1430', 'fill-opacity': bleek ? .1 : .2, transform: `${op}translate(1.5 2.2)` }));
       na.push(kopie(v, { fill: `url(#k-${bleek ? 'papier' : m < 20 ? 'krulk' : 'krul'})` }));
       if (l) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); if (!bleek) na.push(kopie(v, { fill: 'none', stroke: '#fff', 'stroke-opacity': .75, 'stroke-width': 1.1 }));
