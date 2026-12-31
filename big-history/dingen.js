@@ -20,11 +20,11 @@ window.DINGEN = {
     ['Kunstmest uit de lucht', 'Sinds 1913 maken fabrieken kunstmest met stikstof uit de lucht. Ongeveer de helft van de mensen eet dankzij die uitvinding.']] },
   telefoon: { naam: 'Telefoon', lagen: [null,
     ['Een beetje lithium in de accu', 'Bij de oerknal ontstond naast waterstof en helium ook een spoortje lithium. Een klein deel van het lithium in je accu is dus zo oud als het heelal. De rest is later in de ruimte gemaakt.'],
-    ['De ovens', 'Op waterstof na zijn alle andere atomen in je telefoon zwaarder dan lithium. Vrijwel allemaal komen ze uit sterren of uit wat sterren achterlieten, want nergens anders was het lang genoeg heet en dicht genoeg.'],
+    ['Sterren als ovens', 'Op waterstof na zijn alle andere atomen in je telefoon zwaarder dan lithium. Vrijwel allemaal komen ze uit sterren of uit wat sterren achterlieten, want nergens anders was het lang genoeg heet en dicht genoeg.'],
     ['Silicium, koper en goud', 'Zware sterren maakten het silicium van de chip. Het goud op de contacten vraagt nog meer geweld. Een deel komt van botsende neutronensterren: de samengeperste resten van ontplofte sterren.'],
     ['Zand en erts', 'Chips en glas beginnen als kwartszand, metalen als erts. In een jonge planeet zitten zulke stoffen door elkaar. Water en vulkanen brachten ze op sommige plekken bij elkaar, zodat ze te winnen zijn.'],
     ['Plastic uit oude zee', 'Plastic wordt meestal van aardolie gemaakt. Aardolie is wat er overbleef van piepkleine zeewezens die miljoenen jaren geleden naar de bodem zakten.'],
-    ['Niemand kan hem alleen maken', 'Er bestaat geen mens die weet hoe je een hele telefoon maakt, van erts tot app. De kennis zit verspreid over duizenden mensen, die weer leerden van mensen vóór hen.'],
+    ['Niemand kan hem in zijn eentje maken', 'Er bestaat geen mens die weet hoe je een hele telefoon maakt, van erts tot app. De kennis zit verspreid over duizenden mensen, die weer leerden van mensen vóór hen.'],
     ['Tijd voor iets anders dan eten zoeken', 'Pas toen boeren voedsel voor anderen overhielden, konden mensen beroepen krijgen: smid, schrijver, wiskundige. Zonder akkers zijn er geen steden en geen ingenieurs.'],
     ['De chip', 'In 1947 werkte de eerste transistor, een schakelaar zonder bewegende delen. In een telefoon zitten er nu miljarden. Zulke kleine dingen maken kan alleen met heel veel energie en heel zuivere stoffen.']] },
   ring: { naam: 'Gouden ring', lagen: [null,
@@ -44,7 +44,7 @@ window.DINGEN = {
     ['Een ketting zonder breuk', 'Elke cel in je lichaam komt uit een andere cel. Volg je die lijn terug, dan kom je zonder één onderbreking uit bij de eerste levende cellen, ongeveer 4 miljard jaar geleden.'],
     ['De woorden in je hoofd', 'Bijna alles wat je weet, heb je van anderen: je taal, tellen, dat je je handen moet wassen. Je hersenen zijn van jou, maar de inhoud is voor een groot deel geleend.'],
     ['Melk na je kindertijd', 'De meeste volwassen zoogdieren verdragen geen melk. In streken met veeteelt werden mensen die dat wel konden in de loop van duizenden jaren steeds talrijker. De landbouw veranderde dus ook ons lichaam.'],
-    ['Dat je er waarschijnlijk nog bent', 'In 1800 leefden er bijna 1 miljard mensen en stierf een groot deel van de kinderen voor hun vijfde. Nu zijn het er ruim 8 miljard. Schoon water, vaccins en kunstmest maken dat verschil.']] }
+    ['Een veel grotere kans om op te groeien', 'In 1800 leefden er bijna 1 miljard mensen en stierf een groot deel van de kinderen voor hun vijfde. Nu zijn het er ruim 8 miljard. Schoon water, vaccins en kunstmest maken dat verschil.']] }
 };
 /* Voor een ding dat de lezer zelf kiest: welk materiaal vraagt om welke laag? */
 window.STOFFEN = {

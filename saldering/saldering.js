@@ -35,15 +35,15 @@
     zet('r-totaal', euro(u.met.totaal), euro(u.zonder.totaal));
 
     const meer = u.zonder.totaal - u.met.totaal, over = krijg - kosten;
-    const zin = Math.round(meer) > 0 ? `In 2027 betaal je ${euro(meer)} meer.` : Math.round(meer) < 0 ? `In 2027 ben je ${euro(-meer)} goedkoper uit.` : 'Het maakt geen verschil.';
+    const zin = Math.round(meer) > 0 ? `In 2027 betaal je ${euro(meer)} meer.` : Math.round(meer) < 0 ? `In 2027 ben je ${euro(-meer)} goedkoper uit.` : 'In beide jaren betaal je evenveel.';
     $('bon-verschil').textContent = zin;
     $('stand').textContent = `2026: ${euro(u.met.totaal)} · 2027: ${euro(u.zonder.totaal)}`;
     $('uitleg').textContent = u.streep < 0.5 ? 'Er valt niets weg te strepen, dus het einde van salderen maakt hier geen verschil.'
-      : `Je streepte ${getal(u.streep)} kWh weg. Voortaan koop je die voor ${prijs(koop)} en ${over < 0 ? `betaal je ${cent(-over)} bij als je ze verkoopt` : `houd je er ${cent(over)} aan over als je ze verkoopt`}. ${zin}`;
+      : `In 2026 streep je ${getal(u.streep)} kWh weg. Vanaf 2027 kan dat niet meer. Je betaalt dan ${prijs(koop)} voor elke kWh die je van het net haalt, en ${over < 0 ? `je moet ${cent(-over)} bijbetalen` : `je houdt ${cent(over)} over`} voor elke kWh die je aan het net levert. ${zin}`;
     $('som-live').textContent = `Met de getallen op de rekening: ${getal(u.streep)} kWh × (${prijs(koop)} − ${prijs(over / 100)}) = ${euro(u.streep * (koop - over / 100))}.`;
     const anders = bereken({ opwek, verbruik, zelf: Math.min(100, zelf + 10), koop, krijg: krijg / 100, kosten: kosten / 100 });
     const a = u.met.totaal - anders.met.totaal, b = u.zonder.totaal - anders.zonder.totaal;
-    $('zelf-tekst').textContent = zelf === 100 ? 'Volledig eigen verbruik komt in een gewoon huishouden vrijwel niet voor.' : `Tien procent erbij scheelt je in 2026 ${euro(a)} en in 2027 ${euro(b)}. ${Math.round(a) === 0 && Math.round(b) > 0 ? 'Met salderen maakte het niet uit wanneer je de stroom gebruikte. Nu wel.' : ''}`;
+    $('zelf-tekst').textContent = zelf === 100 ? 'Volledig eigen verbruik komt in een gewoon huishouden vrijwel niet voor.' : `Gebruik je nog eens ${Math.min(10, 100 - zelf)} procent van je zonnestroom meteen zelf, dan scheelt dat in 2026 ${euro(a)} en in 2027 ${euro(b)}. ${Math.round(a) === 0 && Math.round(b) > 0 ? 'Met salderen maakt het niet uit wanneer je de stroom gebruikt. Zonder salderen wel.' : ''}`;
   }
 
   /* ---- Welk blad ligt open? ---- */

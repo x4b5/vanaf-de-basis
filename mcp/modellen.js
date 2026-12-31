@@ -7,7 +7,7 @@
     grafiek(svg, { x: [2, 20], y: [0, 400], titel: 'werk, in losse koppelingen', xas: [[2, '2'], [8, '8'], [14, '14'], [20, '20']], yas: [[0, '0'], [200, '200'], [400, '400']], lijnen: [{ p: reeks(37, i => [2 + i / 2, (2 + i / 2) ** 2]), kleur: ROOD }, { p: [[2, 4 * k], [20, 40 * k]], kleur: GROEN }], punten: [{ x: m, y: m * m, kleur: ROOD }, { x: m, y: 2 * k * m, kleur: GROEN }] });
     zet('o-net-k', komma(k, k % 1 ? 1 : 0) + ' keer zoveel'); zet('o-net-m', m);
     const los = m * m, st = 2 * k * m;
-    zet('t-net', `Zonder standaard ${los} (rood), met standaard ${komma(st, 0)} (groen). ` + (st < los ? `De standaard loont.` : st === los ? 'Precies gelijk.' : `De standaard loont pas boven ${komma(2 * k, 0)} apps en diensten.`));
+    zet('t-net', `Zonder standaard ${los} (rood), met standaard ${komma(st, 0)} (groen). ` + (st < los ? `De standaard loont.` : st === los ? 'Precies gelijk.' : `De standaard loont pas bij meer dan ${komma(2 * k, 0)} apps en evenveel diensten.`));
   });
 
   model('g-aanval', ['aanval-p', 'aanval-n'], ({ 'aanval-p': p, 'aanval-n': n }, svg) => {

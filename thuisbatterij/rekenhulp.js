@@ -41,8 +41,8 @@
     $('perjaar').textContent = euro(uit.euro);
     $('terug').textContent = uit.euro <= 0 ? 'nooit' : terug > 50 ? 'meer dan 50 jaar' : getal(terug) + ' jaar';
     $('oordeel').textContent = terug < LEEFTIJD[0] ? 'Met deze getallen is hij terugverdiend binnen de verwachte levensduur.'
-      : terug <= LEEFTIJD[1] ? 'Met deze getallen valt het terugverdienen samen met het einde van de levensduur.'
-      : 'Met deze getallen is de levensduur eerder om dan de terugverdientijd.';
+      : terug <= LEEFTIJD[1] ? 'Met deze getallen is de batterij pas terugverdiend rond de tijd dat hij waarschijnlijk versleten is.'
+      : 'Met deze getallen is de batterij waarschijnlijk versleten voordat hij is terugverdiend.';
     tekenJaren(aanschaf, uit.euro);
   }
 

@@ -51,7 +51,7 @@
     const veel = () => {
       const k = +$('nbits').value, m = Math.pow(2, k);
       $('o-nbits').textContent = k;
-      const wat = k < 2 ? 'Genoeg voor ja of nee.' : k < 5 ? 'Nog te weinig voor het alfabet.' : k < 8 ? 'Genoeg voor de 26 letters.' : k < 18 ? 'Genoeg voor alle letters en leestekens van het Nederlands. Voor Chinees kom je er niet mee.' : k < 24 ? 'Genoeg voor elk teken in Unicode.' : k < 32 ? 'Genoeg voor alle kleuren op een gewoon scherm.' : 'Toch te weinig om elk mens op aarde een eigen nummer te geven.';
+      const wat = k < 2 ? 'Genoeg voor ja of nee.' : k < 5 ? 'Nog te weinig voor het alfabet.' : k < 8 ? 'Genoeg voor de 26 letters.' : k < 18 ? 'Genoeg voor alle letters en leestekens van het Nederlands, maar te weinig om elk teken in Unicode een eigen nummer te geven.' : k < 24 ? 'Genoeg voor elk teken in Unicode.' : k < 32 ? 'Genoeg voor alle kleuren op een gewoon scherm.' : 'Toch te weinig om elk mens op aarde een eigen nummer te geven.';
       $('nbits-tekst').textContent = nl(m) + ' verschillende patronen. ' + wat;
     };
     bij('nbits', veel); veel();
@@ -71,7 +71,7 @@
         `<text x="180" y="61" text-anchor="middle">Precies één</text><text x="180" y="137" text-anchor="middle">En</text>` +
         `<rect class="bit ${l(a)}" x="11" y="27" width="26" height="26"/><rect class="bit ${l(b)}" x="11" y="59" width="26" height="26"/><text x="24" y="20" text-anchor="middle">A</text><text x="24" y="104" text-anchor="middle">B</text>` +
         `<rect class="bit ${l(x)}" x="282" y="40" width="32" height="32"/><rect class="bit ${l(e)}" x="282" y="116" width="32" height="32"/><text x="298" y="30" text-anchor="middle">enen</text><text x="298" y="106" text-anchor="middle">tweeën</text>`;
-      $('p-tekst').textContent = a + ' + ' + b + ' = ' + e + x + ' binair, dus ' + (a + b) + '.';
+      $('p-tekst').textContent = a + ' + ' + b + ' = ' + e + x + ' met alleen enen en nullen. In gewone cijfers is dat ' + (a + b) + '.';
     };
     $('p-a').addEventListener('click', () => { a ^= 1; toon(); }); $('p-b').addEventListener('click', () => { b ^= 1; toon(); }); toon();
     const POORT = [['En', (p, q) => p & q], ['Of', (p, q) => p | q], ['Precies één', (p, q) => p ^ q]];
@@ -87,7 +87,7 @@
       const f = POORT[+$('u-1').value][1], g = POORT[+$('u-2').value][1], bol = v => '<i class="' + (v ? 'aan' : '') + '" role="img" aria-label="' + (v ? 'aan' : 'uit') + '"></i>'; let mis = 0, o = '<tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">Moet zijn</th><th scope="col">Jouw schakeling</th></tr>';
       for (let i = 0; i < 8; i++) { const p = i >> 2 & 1, q = i >> 1 & 1, r = i & 1, wil = PUZZEL[u][1](p, q, r), is = g(f(p, q), r); if (wil !== is) mis++; o += '<tr class="' + (wil !== is ? 'mis' : '') + '"><td>' + [p, q, r, wil].map(bol).join('</td><td>') + '</td><td>' + bol(is) + (wil !== is ? ' fout' : '') + '</td></tr>'; }
       $('u-vraag').innerHTML = '<b>Puzzel ' + (u + 1) + ' van ' + PUZZEL.length + '.</b> ' + PUZZEL[u][0]; $('u-tabel').innerHTML = o;
-      $('u-tekst').textContent = mis ? mis + ' van de 8 gevallen kloppen nog niet. Probeer een andere poort.' : 'Alle 8 gevallen kloppen.';
+      $('u-tekst').textContent = mis ? mis + ' van de 8 gevallen ' + (mis === 1 ? 'klopt' : 'kloppen') + ' nog niet. Probeer een andere poort.' : 'Alle 8 gevallen kloppen.';
     };
     bij('u-1', puzzel); bij('u-2', puzzel); $('u-1').value = 2; puzzel();
     $('u-verder').addEventListener('click', () => { u = (u + 1) % PUZZEL.length; $('u-1').value = $('u-2').value = 0; if (!u) $('u-1').value = 2; puzzel(); });
@@ -199,9 +199,9 @@
     };
     const draai = i => {
       open.add(i); const k = open.size, w = NAMEN[doel], keer = k + (k === 1 ? ' stap' : ' stappen');
-      if (i === doel) { uit = true; return toon(w + ' gevonden in ' + keer + '. ' + (k <= 5 ? 'Met steeds het midden zijn vijf stappen altijd genoeg.' : 'Met steeds het midden kan het in hoogstens vijf.')); }
+      if (i === doel) { uit = true; return toon(w + ' gevonden in ' + keer + '. ' + (k <= 5 ? 'Kijk je steeds in het midden, dan zijn vijf stappen altijd genoeg.' : 'Kijk je steeds in het midden, dan lukt het in hoogstens vijf stappen.')); }
       if (i < doel) l = Math.max(l, i + 1); else r = Math.min(r, i - 1); const over = r - l + 1;
-      toon(NAMEN[i] + '. ' + w + ' komt ' + (i < doel ? 'erna' : 'ervoor') + '. ' + (over === 1 ? 'Er blijft 1 kaartje over.' : 'Er blijven ' + over + ' kaarten over.')); $('z-kaartjes').children[Math.floor((l + r) / 2)].firstChild.focus({ preventScroll: true });
+      toon(NAMEN[i] + '. ' + w + ' komt ' + (i < doel ? 'erna' : 'ervoor') + '. ' + (over === 1 ? 'Er blijft 1 kaart over.' : 'Er blijven ' + over + ' kaarten over.')); $('z-kaartjes').children[Math.floor((l + r) / 2)].firstChild.focus({ preventScroll: true });
     };
     const begin = () => { open = new Set(); l = 0; r = NAMEN.length - 1; uit = false; toon('Zoek ' + NAMEN[doel] + '. Welke kaart bekijk je eerst?'); };
     $('z-nieuw').addEventListener('click', () => { let d; do d = Math.floor(Math.random() * NAMEN.length); while (d === doel); doel = d; begin(); }); begin();
@@ -284,7 +284,7 @@
   {
     let STUK, binnen, ronde, verstuurd, bezig = 0;
     const toon = tekst => { $('i-pak').replaceChildren(...STUK.map((s, i) => { const li = maak('li', binnen[i] ? 'binnen' : ronde ? '' : 'klaar'); li.append(maak('small', '', 'nr. ' + (i + 1)), binnen[i] || !ronde ? s.replace(/ /g, '␣') : '?'); return li; })); $('i-tekst').textContent = tekst; };
-    const begin = () => { bezig++; STUK = window.REIS.tekst.match(/[^]{1,4}/g); binnen = STUK.map(() => false); ronde = 0; verstuurd = 0; $('i-stuur').disabled = false; $('i-stuur').textContent = 'Verstuur'; toon('Het bericht is verdeeld in ' + STUK.length + ' pakketten.'); };
+    const begin = () => { bezig++; STUK = window.REIS.tekst.match(/[^]{1,4}/g); binnen = STUK.map(() => false); ronde = 0; verstuurd = 0; $('i-stuur').disabled = false; $('i-stuur').textContent = 'Verstuur'; toon(STUK.length === 1 ? 'Het bericht past in 1 pakket.' : 'Het bericht is verdeeld in ' + STUK.length + ' pakketten.'); };
     $('i-stuur').addEventListener('click', () => {
       const ik = ++bezig, open = STUK.map((_, i) => i).filter(i => !binnen[i]); ronde++; verstuurd += open.length; $('i-stuur').disabled = true;
       const volg = open.slice().sort(() => Math.random() - .5), k = +$('i-v').value / 100;
@@ -293,7 +293,7 @@
         if (volg.length) { const i = volg.pop(); if (Math.random() >= k) binnen[i] = true; toon('Ronde ' + ronde + ': de pakketten zijn onderweg.'); return stil() ? een() : setTimeout(een, 110); }
         const mist = binnen.map((b, i) => b ? 0 : i + 1).filter(Boolean);
         $('i-stuur').disabled = !mist.length; $('i-stuur').textContent = mist.length ? 'Stuur wat mist opnieuw' : 'Compleet';
-        toon(mist.length ? 'Nog niet binnen: nummer ' + mist.join(', ') + '.' : 'Compleet na ' + ronde + (ronde === 1 ? ' ronde' : ' rondes') + ' en ' + verstuurd + ' verstuurde pakketten.');
+        toon(mist.length ? 'Nog niet binnen: nummer ' + mist.join(', ') + '.' : 'Compleet na ' + ronde + (ronde === 1 ? ' ronde' : ' rondes') + ' en ' + verstuurd + (verstuurd === 1 ? ' verstuurd pakket.' : ' verstuurde pakketten.'));
       }; een();
     });
     $('i-opnieuw').addEventListener('click', begin); window.REIS.luister.push(begin); bij('i-v', () => { $('o-iv').textContent = $('i-v').value + ' procent'; }); $('o-iv').textContent = '30 procent'; begin();

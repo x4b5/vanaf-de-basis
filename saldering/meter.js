@@ -21,21 +21,21 @@
     const kwh = n => n.toLocaleString('nl-NL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '\u00a0kWh', euro = n => (n < -.004 ? '-' : '') + '€\u00a0' + Math.abs(n).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     $('o-meter-uur').textContent = u + ' uur';
     $('meter-tekst').textContent = u === 0 ? 'Middernacht. Beide meters staan aan het begin van de dag.'
-      : u === 24 ? `De dag is om. Er ging ${kwh(op)} het net op en er kwam ${kwh(af)} af. De oude meter staat weer waar hij begon: ${euro(netto * KOOP)}. De nieuwe rekent beide richtingen apart af: ${euro(af * KOOP - op * VERKOOP)}.`
-      : nu < 0 ? 'De opwek is groter dan het verbruik. De schijf van de oude meter draait terug. Rechts loopt alleen de teller voor verkopen.' : 'Het huis gebruikt meer dan het dak levert. De schijf draait vooruit. Rechts loopt de teller voor kopen.';
+      : u === 24 ? `De dag is om. Er ging ${kwh(op)} het net op en er kwam ${kwh(af)} af. De oude meter staat weer waar hij begon: ${euro(netto * KOOP)}. De nieuwe meter telt beide richtingen apart. Zonder salderen kost deze dag dan ${euro(af * KOOP - op * VERKOOP)}, bij 30 cent per kWh voor kopen en 3 cent voor verkopen.`
+      : nu < 0 ? 'De opwek is groter dan het verbruik. De schijf van de oude meter draait terug. Op de nieuwe meter loopt alleen de teller voor verkopen.' : 'Het huis gebruikt meer dan het dak levert. De schijf van de oude meter draait vooruit. Op de nieuwe meter loopt alleen de teller voor kopen.';
     if (!svg.clientWidth) return;
     const smal = svg.clientWidth < 480, B = smal ? 440 : 720, H = smal ? 640 : 350, maat = Math.max(17, 15 * B / svg.clientWidth);
     const kast = (x, y, titel) => knip(vak(x, y, 300, 262, '#fff', 14)) + knip(vak(x + 14, y + 14, 272, 234, '#dbe7e3', 9)) + naam(x + 150, y + 290, titel, maat, true);
     const [ax, ay, bx, by] = smal ? [70, 14, 70, 334] : [36, 20, 384, 20];
     let s = vak(0, 0, B, H, '#fff6da');
     // de oude meter: telwerk en schijf
-    s += kast(ax, ay, '2026: alles op één teller') + cijfers(ax + 68, ay + 44, BEGIN + netto, KLEUR.eigen, maat);
+    s += kast(ax, ay, 'Oude meter: één teller') + cijfers(ax + 68, ay + 44, BEGIN + netto, KLEUR.eigen, maat);
     const hoek = -(netto * 170) % 360, cx = ax + 150, cy = ay + 164;
     s += knip(`<ellipse cx="${cx}" cy="${cy}" rx="104" ry="26" fill="#8fa6b2"/>`) + `<ellipse cx="${cx}" cy="${cy - 5}" rx="104" ry="26" fill="#cfdde3"/>` +
       reeks(8, i => { const h = (hoek + i * 45) * Math.PI / 180; return `<path d="M${f1(cx + Math.cos(h) * 40)} ${f1(cy - 5 + Math.sin(h) * 10)}L${f1(cx + Math.cos(h) * 96)} ${f1(cy - 5 + Math.sin(h) * 24)}" stroke="${i ? '#8fa6b2' : KLEUR.net}" stroke-width="${i ? 3 : 10}" stroke-linecap="round"/>`; }) + rond(cx, cy - 5, 7, KLEUR.staal);
     if (nu) s += pijl(cx + (nu < 0 ? -30 : 30), ay + 216, nu < 0 ? -1 : 1, nu < 0 ? '#f0a000' : KLEUR.net) + strook(`M${cx + (nu < 0 ? 40 : -40)} ${ay + 216}H${cx + (nu < 0 ? -26 : 26)}`, nu < 0 ? '#f0a000' : KLEUR.net, 8);
     // de nieuwe: twee tellers die nooit teruglopen
-    s += kast(bx, by, '2027: twee tellers');
+    s += kast(bx, by, 'Nieuwe meter: twee tellers');
     [['kopen', af, KLEUR.net, nu > 0, 48], ['verkopen', op, '#f0a000', nu < 0, 152]].forEach(([t, n, k, aan, y]) => { s += cijfers(bx + 68, by + y + 16, n, k, maat) + `<text x="${bx + 68}" y="${by + y}" style="font-size:${f1(maat)}px;font-weight:600">${t}</text>` + (aan ? pijl(bx + 30, by + y + 36, 1, k) : ''); });
     svg.setAttribute('viewBox', `0 0 ${B} ${H}`);
     svg.innerHTML = s;

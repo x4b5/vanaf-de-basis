@@ -14,7 +14,7 @@
     s += lijn([[X(v), t - 8], [X(v), o]], INKT, 3) + stip(X(v), t - 4, 7, INKT); svg.innerHTML = s;
     $('o-klok').textContent = `${v >= 1e10 ? jaren(v) : veel(v)} jaar geleden`;
     const e = E.reduce((a, q) => Math.abs(Math.log(q[0] / v)) < Math.abs(Math.log(a[0] / v)) ? q : a);
-    $('klok-tekst').textContent = toen ? (raak ? 'Rond 1900 kwam je hier alleen met geschreven bronnen. Zulke bronnen gaan over wie kon schrijven, dus over een klein deel van de mensen.' : 'Rond 1900 had je hier geen enkele klok. Je zag wel aan aardlagen wat ouder was dan wat, maar niet hoeveel jaar ouder.') : `Dichtstbijzijnde voorbeeld: ${e[1]}, ${jaren(e[0])} jaar geleden. ${e[2]}`;
+    $('klok-tekst').textContent = toen ? (raak ? 'Rond 1900 kwam je hier alleen met geschreven bronnen. Zulke bronnen gaan vooral over volken en mensen die het schrift kenden, en dat was lang maar een klein deel van de mensheid.' : 'Rond 1900 had je hier geen enkele klok. Je zag wel aan aardlagen wat ouder was dan wat, maar niet hoeveel jaar ouder.') : `Dichtstbijzijnde voorbeeld: ${e[1]}, ${jaren(e[0])} jaar geleden. ${e[2]}`;
     $('klok-aantal').textContent = raak === 1 ? '1 klok werkt hier' : `${raak} klokken werken hier`;
   }
   keuze('klok-tijd', [['nu', 'Klokken van nu'], ['toen', 'Klokken rond 1900']], 'nu', k => { toen = k === 'toen'; teken(); }); schuif('klok', teken);

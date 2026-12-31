@@ -13,18 +13,18 @@
     { id: 'meteen', naam: 'Direct gebruiken', kort: 'de wasmachine aan', kop: 'Direct gebruikt', ding: 2, waarde: p => p.koop, kaartjes: () => ['', ''],
       tekst: p => `De wasmachine draait terwijl de zon schijnt. De stroom blijft in huis en vervangt een kilowattuur die anders 's avonds was gekocht. Dat bespaart ${cent(p.koop)}.` },
     { id: 'salderen', naam: 'Verrekenen met het net', kort: 'kan tot en met 31 december 2026', kop: 'Volledig verrekend', ding: 3, waarde: p => p.koop, kaartjes: () => ['1 erop', '1 eraf'],
-      tekst: p => `Overdag gaat er 1 kWh het net op, 's avonds komt er 1 vanaf. Het energiebedrijf streept ze tegen elkaar weg. Dat heet salderen. Het bespaart ${cent(p.koop)}, en het net werkt financieel als een batterij zonder verlies.` },
+      tekst: p => `Overdag gaat er 1 kWh het net op, 's avonds komt er 1 vanaf. Het energiebedrijf streept ze tegen elkaar weg. Dat heet salderen. Het bespaart ${cent(p.koop)}. Voor je rekening is het alsof je de stroom zonder verlies hebt bewaard.` },
     { id: 'winkel', naam: 'Verkopen aan het net', kort: 'zo gaat het vanaf 2027', kop: p => p.verkoop < p.koop ? 'Verkocht, en duurder teruggekocht' : 'Verkocht zonder nadeel', ding: 3, waarde: p => p.verkoop, kaartjes: p => [`+${p.verkoop} ct`.replace('+-', '-'), `-${p.koop} ct`],
-      tekst: p => (p.verkoop < 0 ? `Je moet ${cent(-p.verkoop)} bijbetalen om je stroom kwijt te raken.` : `Je houdt er ${cent(p.verkoop)} aan over.`) + ` En vanavond koop je er een terug voor ${cent(p.koop)}. ` + (p.verkoop < p.koop ? 'De stroom loopt door dezelfde kabel als bij verrekenen. Alleen de afrekening is anders.' : 'Zolang verkopen zoveel oplevert, is dat geen probleem.') },
+      tekst: p => (p.verkoop < 0 ? `Je moet ${cent(-p.verkoop)} bijbetalen om je stroom kwijt te raken.` : `Je houdt er ${cent(p.verkoop)} aan over.`) + ` Vanavond koop je een kilowattuur terug voor ${cent(p.koop)}. ` + (p.verkoop < p.koop ? 'De stroom loopt door dezelfde kabel als bij verrekenen. Alleen de afrekening is anders.' : 'Omdat verkopen minstens zoveel oplevert als kopen kost, verlies je daar niets mee.') },
     { id: 'batterij', naam: 'Zelf bewaren', kort: 'in een thuisbatterij', kop: 'Bewaard, met 15 procent verlies', ding: 4, waarde: p => p.koop * B.RENDEMENT, kaartjes: () => ['1 erin', '0,85 eruit'],
-      tekst: p => `De stroom blijft bij je huis. Van 1 kWh komt ongeveer 0,85 terug; de rest wordt warmte in de omvormer en de cellen. Dat bespaart ${cent(p.koop * B.RENDEMENT)}. De aanschaf van de batterij is hier niet meegeteld.` }
+      tekst: p => `De stroom blijft bij je huis. Van 1 kWh komt ongeveer 0,85 terug; de rest gaat als warmte verloren bij het laden en ontladen. Dat bespaart ${cent(p.koop * B.RENDEMENT)}. De aanschaf van de batterij is hier niet meegeteld.` }
   ];
   const DINGEN = [
-    'De zonnepanelen maken het meeste rond het middaguur. In de avond leveren ze niets meer.',
+    'De zonnepanelen maken de meeste stroom rond het middaguur. Als de zon onder is, leveren ze niets.',
     'De wasmachine kan wachten tot de zon schijnt. Dat geldt ook voor de vaatwasser en de auto.',
     'Het stroomnet neemt op wat jij over hebt en levert wat je tekortkomt.',
     'Een thuisbatterij bewaart stroom voor een paar uur, niet voor een paar maanden.',
-    'Koken valt in de avond, als de panelen niets leveren. Die stroom moet uit een andere bron komen.'
+    'De meeste mensen koken aan het eind van de dag, als de panelen weinig of niets leveren. De stroom voor het fornuis komt dan van het net of uit een batterij.'
   ];
 
   function toonWeg() {
@@ -38,12 +38,12 @@
     $('o-koop').textContent = cent(p.koop);
     $('o-verkoop').textContent = cent(p.verkoop);
     $('weg-kop').textContent = !w ? 'Kies een route' : typeof w.kop === 'function' ? w.kop(p) : w.kop;
-    $('weg-tekst').textContent = !w ? 'Links in de tekening is het middag, rechts staat hetzelfde huis om negen uur \'s avonds. Elke route brengt de kilowattuur op een andere manier van links naar rechts.' : w.tekst(p);
+    $('weg-tekst').textContent = !w ? 'Klik boven de tekening op een van de vier routes. Je leest hier dan wat er met de kilowattuur gebeurt en wat hij je oplevert.' : w.tekst(p);
     $('stand').textContent = !w ? ''
-      : p.verkoop < p.koop * B.RENDEMENT ? 'Vanaf 2027 is direct gebruiken het meeste waard, zonder aanschaf. Daarna volgt bewaren. Verkopen levert het minst op.' : 'Bij deze prijzen levert bewaren niets extra op.';
+      : p.verkoop < p.koop * B.RENDEMENT ? 'Vanaf 2027 kun je niet meer verrekenen. Direct gebruiken levert dan het meeste op, en je hoeft er niets voor te kopen. Bewaren in een batterij levert iets minder op, en verkopen het minst.' : 'Bij deze prijzen levert bewaren niet meer op dan verkopen.';
     $('waarde-vak').hidden = !w;
     if (w) $('weg-waarde').textContent = cent(w.waarde(p));
-    document.querySelectorAll('.verder').forEach(v => { v.hidden = v.dataset.bij !== weg; });
+    document.querySelectorAll('.verder[data-bij]').forEach(v => { v.hidden = v.dataset.bij !== weg; });
     $('ding-tekst').textContent = ding ? DINGEN[ding - 1] : 'Klik op een cijfer in de tekening voor uitleg.';
     window.tekenBrug($('brug'), { weg, kaartjes: w ? w.kaartjes(p) : [], gekozen: ding });
   }
@@ -67,8 +67,9 @@
     $('staven').innerHTML = rijen.map(([naam, x, soort]) => `<div><dt>${naam}</dt><dd><i class="${soort}${x < 0 ? ' terug' : ''}" style="width:${Math.abs(x) / hoogste * 100}%"></i><b>${Math.round(x) < 0 ? 'je krijgt ' + euro(-x) : euro(x)}</b></dd></div>`).join('');
     const verschil = zonder - met, terug = zonder - accu;
     $('lab-tekst').textContent = panelen === 0 ? 'Zonder panelen zijn de rekeningen gelijk. Er is niets om weg te strepen en niets om te bewaren.'
-      : Math.round(verschil) <= 0 ? 'Met deze getallen maakt het einde van salderen geen verschil.'
-      : `Zonder salderen betaal je ${euro(verschil)} per jaar meer. ` + (Math.round(terug) > 0 ? `De batterij haalt daar ${euro(terug)} van terug. De rest blijft, omdat er in de winter te weinig zon is om hem te vullen.` : 'De batterij helpt hier niet.');
+      : Math.round(verschil) < 0 ? `Bij deze prijzen betaal je zonder salderen ${euro(-verschil)} per jaar minder, omdat verkopen meer oplevert dan kopen kost.`
+      : Math.round(verschil) === 0 ? 'Met deze getallen maakt het einde van salderen geen verschil.'
+      : `Zonder salderen betaal je ${euro(verschil)} per jaar meer. ` + (Math.round(terug) > 0 ? `Met de batterij betaal je ${euro(terug)} per jaar minder dan zonder batterij. Die besparing is beperkt, omdat bij het opslaan stroom verloren gaat en er in de winter te weinig zonnestroom is om de batterij te vullen. In de zomer kan hij juist zo snel vol zijn dat de rest van de stroom alsnog naar het net gaat.` : 'De batterij maakt de rekening bij deze prijzen niet lager.');
   }
 
   $('lab').addEventListener('submit', e => e.preventDefault());

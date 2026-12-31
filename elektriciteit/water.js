@@ -32,11 +32,11 @@
     else { c.fillStyle = K.koper; c.fillRect(L - 20, my - 34, 40, 16); c.fillStyle = '#2b3654'; c.fillRect(L - 20, my - 18, 40, 52); c.strokeStyle = K.inkt; c.lineWidth = 2.5; c.strokeRect(L - 20, my - 34, 40, 68); c.fillStyle = K.grijs; c.fillRect(L - 9, my - 41, 18, 7); schrijf(c, L, my - 20, '+', { maat: 18, vet: 1, anker: 'center', kleur: '#fff' }); schrijf(c, L, my + 26, '−', { maat: 20, vet: 1, anker: 'center', kleur: '#fff' }); }
     schrijf(c, x0 + 12, y0 + 26, water ? 'Water' : 'Stroom', { maat: 17, vet: 1 });
     const m = L + 40; if (!knip() || !water) schrijf(c, m, my - 6, water ? 'de pomp maakt druk' : 'de batterij maakt spanning', { maat: 14 });
-    if (!knip() || !water) schrijf(c, m, my + 16, water ? `doorstroming: ${water && dik() ? 'zestien keer zoveel' : knip() ? '0' : nl(i / .9 * 100) + ' %'}` : `stroom: ${knip() ? '0' : nl(i, 2)} A`, { maat: 14, vet: 1 });
+    if (!knip() || !water) schrijf(c, m, my + 16, water ? `doorstroming: ${water && dik() ? 'zestien keer zoveel' : knip() ? '0' : nl(i / .9 * 100) + ' %'}` : `stroom: ${knip() ? '0 A' : dik() ? 'vier keer zoveel' : nl(i, 2) + ' A'}`, { maat: 14, vet: 1 });
     schrijf(c, R - w / 2 - 14, O - w / 2 - 14, water ? 'nauwe buis' : 'weerstand', { maat: 14, anker: 'right' });
   }
   function toon() {
-    zeg('water-tekst', geval === 'knip' ? '<b>Hier breekt de vergelijking.</b> Een open buis loopt leeg, een open draad niet. Lucht laat elektronen niet door, dus de hele kring staat stil. Daarom lekt er geen stroom uit een leeg stopcontact.'
+    zeg('water-tekst', geval === 'knip' ? '<b>Hier breekt de vergelijking.</b> Een doorgeknipte buis loopt leeg, een doorgeknipte draad niet. Lucht laat elektronen niet door, dus de hele kring staat stil. Daarom lekt er geen stroom uit een leeg stopcontact.'
       : geval === 'dik' ? '<b>Hier breekt de vergelijking.</b> Een buis die twee keer zo dik is, laat zestien keer zoveel water door, want water plakt aan de wand. Een draad die twee keer zo dik is, laat vier keer zoveel stroom door: elektronen gebruiken de hele doorsnede.'
       : `<b>Hier klopt de vergelijking.</b> Meer druk geeft meer stroom, een nauwere doorgang geeft minder. ${nl(u.v)} volt over ${nl(r.v)} ohm is ${nl(I(), 2)} ampère. Verdubbel de spanning en de stroom verdubbelt mee.`);
   }

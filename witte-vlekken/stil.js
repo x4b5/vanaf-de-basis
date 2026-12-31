@@ -5,7 +5,7 @@
 
   // vier zwemmers, waarvan nummer 3 verdrinkt
   const WIE = [
-    ['Deze zwemmer roept en zwaait.', 'Dat is nood, dus ook hier moet hulp komen. Maar wie nog kan roepen, krijgt lucht en kan meestal nog een touw vastpakken. Iemand anders heeft minder tijd.'],
+    ['Deze zwemmer roept en zwaait.', 'Dat is nood, dus ook hier moet hulp komen. Maar wie nog kan roepen, krijgt lucht en kan meestal nog een touw vastpakken. Een van de andere zwemmers heeft nog sneller hulp nodig. Klik op wie jij denkt dat het is.'],
     ['Deze zwemmer drijft op de rug.', 'Het gezicht blijft boven water en de ademhaling gaat gewoon door. Dit is uitrusten.'],
     ['Dit is degene die verdrinkt.', 'De mond komt net boven water en zakt weer weg, te kort om te roepen. De armen duwen zijwaarts op het water. Het lichaam hangt rechtop en komt niet vooruit.'],
     ['Deze zwemmer spettert met een bal.', 'Veel beweging en veel lawaai. Wie genoeg lucht heeft om te gillen van plezier, verdrinkt op dat moment niet.']
@@ -36,10 +36,10 @@
     return { h, s: `<g class="kunst">${kunst(b)}</g>` + P.map(([u, y], i) => { const x = u * b, k = kies === i, q = y + (smal ? 56 : 76); return `<g class="plek${k ? ' gekozen' : ''}" ${raak('zwemmer', i, 'Zwemmer ' + (i + 1))}><rect class="rand" x="${f1(x - (smal ? .23 : .115) * b)}" y="${y - (smal ? 80 : 85)}" width="${f1((smal ? .46 : .23) * b)}" height="${smal ? 156 : 185}" rx="12" fill="#fff" fill-opacity="0" stroke="${K.inkt}" stroke-width="${k ? 4 : 0}"/>${rond(x, q, 15, k ? K.geel : K.inkt, K.inkt)}<text x="${f1(x)}" y="${q}" dy=".36em" text-anchor="middle" style="font-size:15px;font-weight:600;fill:${k ? K.inkt : '#fff'}">${i + 1}</text></g>`; }).join('') };
   });
   function tik(nu) { if (!loopt) return; if (vorig) t += Math.min(.05, (nu - vorig) / 1000); vorig = nu; const g = $('p-water').querySelector('.kunst'); if (g) g.innerHTML = kunst(maatB); if (begin && kies < 0) klok(); requestAnimationFrame(tik); }
-  let inBeeld = false; const lopen = () => { const moet = inBeeld && !stil.matches && kies < 0; if (moet && !loopt) { loopt = true; vorig = 0; requestAnimationFrame(tik); } else if (!moet) loopt = false; };
+  let inBeeld = false; const lopen = () => { const moet = inBeeld && !stil.matches && kies !== 2; if (moet && !loopt) { loopt = true; vorig = 0; requestAnimationFrame(tik); } else if (!moet) loopt = false; };
   new IntersectionObserver(r => { inBeeld = r[r.length - 1].isIntersecting; if (inBeeld && !begin) { begin = true; t0 = performance.now(); } lopen(); }, { threshold: .6 }).observe($('p-water'));
   let t0 = 0; const klok = () => { const n = Math.floor((performance.now() - t0) / 1000); zeg('water-klok', n < 60 ? `${n} ${n === 1 ? 'seconde' : 'seconden'} gekeken` : 'Meer dan een minuut gekeken'); };
-  function kiesZwemmer(i) { kies = i; lopen(); water(); const n = t0 ? Math.max(1, Math.round((performance.now() - t0) / 1000)) : 0; if (n) zeg('water-klok', n < 60 ? `${n} ${n === 1 ? 'seconde' : 'seconden'} gekeken` : 'Meer dan een minuut gekeken'); zeg('water-tekst', `<b>${WIE[i][0]}</b> ${WIE[i][1]}${i === 2 && n && !stil.matches ? ` Je keek ${n} ${n === 1 ? 'seconde' : 'seconden'}. Meestal duurt dit <b>20 tot 60 seconden</b> voordat iemand onder water zakt.` : ''}`); $('water-weer').hidden = false; }
+  function kiesZwemmer(i) { kies = i; lopen(); water(); const n = t0 ? Math.max(1, Math.round((performance.now() - t0) / 1000)) : 0; if (n) zeg('water-klok', n < 60 ? `${n} ${n === 1 ? 'seconde' : 'seconden'} gekeken` : 'Meer dan een minuut gekeken'); zeg('water-tekst', `<b>${WIE[i][0]}</b> ${WIE[i][1]}${i === 2 && n && !stil.matches ? ` Je keek ${n} ${n === 1 ? 'seconde' : 'seconden'}. Meestal duurt het <b>20 tot 60 seconden</b> voordat iemand onder water zakt.` : ''}`); $('water-weer').hidden = false; }
   klik('p-water', 'zwemmer', i => kiesZwemmer(+i));
   $('water-weer').addEventListener('click', () => { kies = -1; begin = true; t0 = performance.now(); $('water-weer').hidden = true; zeg('water-tekst', 'Wie heeft nu hulp nodig? Klik op een zwemmer.'); water(); lopen(); });
 
@@ -60,7 +60,7 @@
   });
   function coTekst() {
     const v = ppm.v, op = '<b>De rookmelder blijft stil,</b> want er is geen rook. ';
-    zeg('co-tekst', v === 0 ? '<b>Schone lucht.</b> Beide melders zwijgen, en dat klopt.' : v < 30 ? op + '<b>De CO-melder ook.</b> Onder 30 ppm mág hij volgens de norm niet afgaan, zodat hij niet om kleinigheden loeit. Gezond is het niet: de Wereldgezondheidsorganisatie raadt gemiddeld meer dan ongeveer 3,5 ppm per etmaal af.' : v < 50 ? op + '<b>De CO-melder kan afgaan,</b> maar het hoeft pas vanaf 50 ppm.' : op + `<b>De CO-melder gaat af,</b> ${v >= 300 ? 'binnen 3 minuten.' : v >= 100 ? 'na 10 tot 40 minuten. Bij 300 ppm moet het binnen 3 minuten.' : 'na 60 tot 90 minuten. Hoe meer koolmonoxide, hoe sneller het gevaarlijk wordt, en hoe sneller de melder moet waarschuwen.'}`);
+    zeg('co-tekst', v === 0 ? '<b>Schone lucht.</b> Beide melders zwijgen, en dat klopt.' : v < 30 ? op + '<b>De CO-melder ook.</b> Onder 30 ppm mág hij volgens de norm niet afgaan, zodat hij niet om kleinigheden loeit. Gezond is het niet: volgens de Wereldgezondheidsorganisatie moet het gemiddelde over een etmaal onder ongeveer 3,5 ppm blijven.' : v < 50 ? op + '<b>De CO-melder kan afgaan,</b> maar het hoeft pas vanaf 50 ppm.' : op + `<b>De CO-melder gaat af,</b> ${v >= 300 ? 'binnen 3 minuten.' : v >= 100 ? 'na 10 tot 40 minuten. Bij 300 ppm moet het binnen 3 minuten.' : 'na 60 tot 90 minuten. Hoe meer koolmonoxide, hoe sneller het gevaarlijk wordt, en hoe sneller de melder moet waarschuwen.'}`);
   }
   coTekst();
 

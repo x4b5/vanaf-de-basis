@@ -22,10 +22,10 @@
     <div class="aanhef">
       <div>
         <h1>Software engineering in 2027</h1>
-        <p class="lede">Code schrijven kost bijna niets meer. Weten dat ze klopt, is het vak geworden.</p>
-        <p>Deze pagina volgt één regel van een webwinkel: <b>vanaf € 50 is verzending gratis, anders kost ze € 4,95.</b> Je schrijft die regel, ziet hoe een processor hem uitvoert, test hem en zet hem live. Daarna geef je hetzelfde werk aan een agent.</p>
-        <p>Hier staat de regel als programma. Er zit een fout in. Kijk welke bestelling verkeerd gaat, en verbeter de code.</p>
-        <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Vakdetails staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+        <p class="lede">AI schrijft tegenwoordig in een paar minuten een werkend programma. Het moeilijke werk is nu controleren of die code echt doet wat jij bedoelde.</p>
+        <p>Deze pagina volgt één regel van een webwinkel: <b>vanaf € 50 is verzending gratis, anders kost ze € 4,95.</b> Je schrijft die regel, ziet hoe een processor hem uitvoert, test hem en brengt hem naar de klanten. Daarna geef je hetzelfde werk aan een agent: een AI-programma dat zelf code schrijft en test.</p>
+        <p>In het codevak bij deze tekst staat de regel als programma, met een kleine fout erin. Daardoor betaalt de klant met precies € 50 te veel. Verander de code zo dat alle vijf de bestellingen kloppen. Weet je niet hoe, vraag dan om een hint.</p>
+        <div class="leeswijzer"><p>De gewone tekst kun je volgen zonder voorkennis. Vakdetails staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
       </div>
       <div class="proef" role="group" aria-label="Programmeer de verzendkosten">
         <div class="editor"><p class="bestand">verzending.js</p><textarea id="code" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="De code van verzendkosten, je kunt haar aanpassen"></textarea></div>
@@ -43,7 +43,7 @@
     <div><b>De code</b><a href="#programmeren">Bouwstenen</a><a href="#vertalen">Van tekst naar processor</a><a href="#compiler-of-interpreter">Compiler of interpreter</a><a href="#bedoeling">De wens afmaken</a></div>
     <div><b>Dat het klopt</b><a href="#anatomie">De winkel van binnen</a><a href="#testen">Testen</a><a href="#ontwerp">Ontwerp</a><a href="#versies">Versiebeheer</a></div>
     <div><b>Naar de klant</b><a href="#poorten">Controles en nakijken</a><a href="#uitrollen">Deployment</a><a href="#draaien">In de lucht houden</a></div>
-    <div><b>Met agents</b><a href="#opdracht">Een goede opdracht</a><a href="#nakijken">Het voorstel nakijken</a><a href="#ruimte">Ruimte en grenzen</a><a href="#werkwijze">Eén klus, stap voor stap</a><a href="#vuistregels">Vuistregels</a></div>
+    <div><b>Met agents</b><a href="#opdracht">Een goede opdracht</a><a href="#nakijken">Het voorstel nakijken</a><a href="#ruimte">Ruimte en grenzen</a><a href="#wachtrij">Wachten op nakijken</a><a href="#werkwijze">Eén klus, stap voor stap</a><a href="#vuistregels">Vuistregels</a></div>
   </nav>
   <section class="stuk" id="programmeren">
     <div class="praat">
@@ -137,7 +137,7 @@ L1: RETURN_CONST    495</pre><p>Je herkent de machinetaal van hierboven: ophalen
     <div class="praat">
       <h2>Een test is een vraag met een antwoord dat vaststaat</h2>
       <p>Je controleert de winkel niet elke keer met de hand. Je schrijft een tweede programma dat het eerste nakijkt: bij € 60 hoort € 0 uit te komen. Dat draait bij elke wijziging opnieuw, in een paar seconden.</p>
-      <p>Maar een groene test zegt alleen iets als hij ook rood kan worden. Hier staan zes foute versies van de regel. <b>Kies zo min mogelijk testbedragen, en vang ze alle zes.</b></p>
+      <p>Een geslaagde test heet groen, een mislukte rood. Een groene test zegt alleen iets als hij bij foute code ook echt rood wordt. Hier staan zes foute versies van de regel. <b>Kies zo min mogelijk testbedragen, en vang ze alle zes.</b></p>
       <p>Goede testers zoeken niet naar veel gevallen. Ze zoeken de plekken waar het gedrag omslaat.</p>
       <details class="diep"><summary>Dekking, mutaties en welke test waar hoort</summary><div class="diep-in"><p>Het percentage regels dat je tests raken heet <b>dekking</b> (coverage). Met € 10 en € 100 haal je 100%, en toch glipt de helft van de fouten erdoor. Dekking laat zien wat je zeker niet hebt getest, niet wat je goed hebt getest.</p><p>Wat je hier doet, heet <b>mutatietesten</b>: een programma maakt expres kleine fouten in de code en telt hoeveel je tests er vinden. Gereedschap als Stryker (JavaScript) en PIT (Java) doet dat automatisch. Het is traag, dus gebruik het op het stuk waar geld of veiligheid aan hangt.</p><p>De meeste teams hebben veel kleine tests van losse functies, minder tests van onderdelen samen, en een handvol die de hele winkel doorklikken. Die laatste vinden echte problemen, maar zijn traag en vallen soms om zonder reden. Een test die willekeurig faalt, repareer je of gooi je weg: iedereen leert hem anders te negeren.</p><p><b>Reken geld in hele centen.</b> Computers slaan 0,1 op als een benadering, zodat <code>0.1 + 0.2</code> uitkomt op <code>0.30000000000000004</code>. In een echte winkel is de grens dus <code>5000</code> en de prijs <code>495</code>. Hier staan euro’s, omdat dat makkelijker leest.</p></div></details>
     </div>
@@ -161,7 +161,7 @@ L1: RETURN_CONST    495</pre><p>Je herkent de machinetaal van hierboven: ophalen
       <p>De regel staat al snel op meer plekken: in de winkelwagen, de mail, de app. Kopiëren is het snelst, tot de grens omhoog moet.</p>
       <p>Goed ontwerp herken je aan de vraag <b>“hoeveel plekken moet ik aanraken voor één besluit?”</b> Het beste antwoord is één.</p>
       <p>Dat telt nu zwaarder dan vroeger. Een agent die de bestaande functie niet vindt, schrijft net zo makkelijk een zesde versie.</p>
-      <details class="diep"><summary>Koppeling, samenhang en technische schuld</summary><div class="diep-in"><p>Ontwerpers noemen dit hoge <b>samenhang</b> (wat bij elkaar hoort, staat bij elkaar) en lage <b>koppeling</b> (onderdelen weten weinig van elkaar). David Parnas schreef in 1972 op waar je dan moet snijden: verberg in elk onderdeel één beslissing die nog kan veranderen.</p><p>Haal niet alles wat op elkaar lijkt samen. Twee stukken code die toevallig gelijk zijn, maar om verschillende redenen veranderen, zitten elkaar later in de weg. Een bruikbare grens: pas bij de derde keer samenvoegen.</p><p><b>Technische schuld</b> is een bewuste afsnijding waar je later rente over betaalt, in de vorm van trager werk. Schrijf haar op met het moment waarop je haar aflost. Zonder dat moment is het geen schuld maar rommel.</p><p>Leg grote keuzes vast in een halve pagina: wat was de vraag, wat kozen we, wat viel af en waarom. Zo’n <b>besluitnotitie</b> (ADR) is ook voor een agent de enige plek waar het waarom te vinden is.</p></div></details>
+      <details class="diep"><summary>Koppeling, samenhang en technische schuld</summary><div class="diep-in"><p>Ontwerpers noemen dit hoge <b>samenhang</b> (wat bij elkaar hoort, staat bij elkaar) en lage <b>koppeling</b> (onderdelen weten weinig van elkaar). David Parnas schreef in 1972 op waar je dan moet snijden: verberg in elk onderdeel één beslissing die nog kan veranderen.</p><p>Haal niet alles wat op elkaar lijkt samen. Twee stukken code die toevallig gelijk zijn, maar om verschillende redenen veranderen, zitten elkaar later in de weg. Een bruikbare grens: pas bij de derde keer samenvoegen.</p><p><b>Technische schuld</b> ontstaat als je bewust een snelle, slordige oplossing kiest. Later betaal je daar een soort rente over, omdat elke wijziging in dat stuk meer tijd kost. Schrijf haar op met het moment waarop je haar aflost. Zonder dat moment is het geen schuld maar rommel.</p><p>Leg grote keuzes vast in een halve pagina: wat was de vraag, wat kozen we, wat viel af en waarom. Zo’n <b>besluitnotitie</b> (in het Engels architecture decision record, afgekort ADR) is ook voor een agent de enige plek waar het waarom te vinden is.</p></div></details>
     </div>
   </section>
 
@@ -174,7 +174,7 @@ L1: RETURN_CONST    495</pre><p>Je herkent de machinetaal van hierboven: ophalen
       <div class="keus"><button type="button" id="zoek-hulp">Laat Git de volgende kiezen</button><button type="button" id="zoek-opnieuw">Nieuwe fout</button></div>
     </div>
     <div class="onder">
-      <div class="praat"><h3>Klein is een vorm van bewijs</h3><p>Telkens de helft wegstrepen kost hooguit zes keer testen, ook al zijn er 64 commits. Dat werkt alleen als elke commit klein is en op zichzelf draait. Vind je de schuldige en is die 3.000 regels lang, dan begint het zoeken pas.</p></div>
+      <div class="praat"><h3>Houd elke commit klein</h3><p>Telkens de helft wegstrepen kost hooguit zes keer testen, ook al zijn er 64 commits. Dat werkt alleen als elke commit klein is en op zichzelf draait. Vind je de schuldige en is die 3.000 regels lang, dan begint het zoeken pas.</p></div>
       <div class="praat"><h3>Schrijf op waarom</h3><p>Wat er veranderd is, ziet iedereen in de code. Het waarom niet. Vergelijk:</p><pre class="voorbeeld slecht">fix verzending</pre><pre class="voorbeeld goed">Gratis verzending vanaf 50, ook bij precies 50
 
 De voorwaarden zeggen "vanaf". Klanten met een
@@ -189,17 +189,17 @@ git bisect reset</pre><p>Dit heet <b>binair zoeken</b>. Bij n commits heb je ten
 
   <section class="vol" id="poorten">
     <h2>Tussen jouw computer en de klant staan poorten</h2>
-    <p>Een wijziging gaat niet meteen naar de winkel. Je stelt haar voor in een <b>pull request</b>. Dan draait een server alle controles, en kijkt een mens ernaar. Zes wijzigingen hieronder bevatten elk een andere fout. <b>Zet poorten uit en kijk wat er bij de klant aankomt.</b></p>
+    <p>Een wijziging gaat niet meteen naar de winkel. Je stelt haar voor in een <b>pull request</b>. Dan draait een server alle controles, en kijkt een mens ernaar. Zo’n controle noemen we hier een poort, omdat een foute wijziging er niet door mag. De typecontrole zoekt naar namen en gegevens die niet kloppen, de beveiligingsscan naar wachtwoorden in de code en naar pakketten met bekende lekken. Een pakket is kant-en-klare code van een ander. Bij de canary krijgt eerst een klein deel van de klanten de nieuwe versie. Zes wijzigingen hieronder bevatten elk een andere fout. <b>Zet poorten uit en kijk wat er bij de klant aankomt.</b></p>
     <div class="proef" role="group" aria-label="Poorten aan en uit zetten">
       <div class="lijn" id="lijn"></div>
       <div class="keus" id="poortknoppen" role="group" aria-label="Poorten"></div>
       <p class="uitkomst hoog" id="poort-tekst" aria-live="polite"></p>
     </div>
     <div class="onder">
-      <div class="praat"><h3>Zet de snelste voorop</h3><p>Een fout die je na tien seconden ziet, kost een halve minuut. Dezelfde fout na een week kost een middag, omdat je weer moet uitzoeken wat je deed. Daarom staat het goedkoopste filter vooraan en de mens achteraan.</p><p>Dat ontziet ook de mens. Wie bij het nakijken komma’s en typefouten moet aanwijzen, ziet de verkeerd begrepen wens niet meer.</p></div>
+      <div class="praat"><h3>Zet de snelste voorop</h3><p>Een fout die je na tien seconden ziet, kost een halve minuut. Dezelfde fout na een week kost een middag, omdat je weer moet uitzoeken wat je deed. Daarom staat de snelste controle vooraan en kijkt een mens pas als de automatische controles klaar zijn.</p><p>Dat ontziet ook de mens. Wie bij het nakijken komma’s en typefouten moet aanwijzen, ziet de verkeerd begrepen wens niet meer.</p></div>
       <figure class="foto"><img src="foto/keuring.jpg" width="1200" height="794" alt="Een vrouw in een witte jas bekijkt een klein onderdeel door een microscoop." loading="lazy"><figcaption>Kwaliteitscontrole bij Intel, jaren zeventig. Foto: <a href="https://commons.wikimedia.org/wiki/File:Quality_Inspection.jpg" target="_blank" rel="noopener">Intel Free Press</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl" target="_blank" rel="noopener">CC BY 2.0</a>, verkleind.</figcaption></figure>
     </div>
-    <details class="diep"><summary>Zo ziet zo’n straat eruit in een bestand</summary><div class="diep-in"><p>Dit bestand laat GitHub bij elk pull request alle controles draaien. Het heet <b>continuous integration</b>, kortweg CI.</p><div class="kopieer"><pre class="voorbeeld" id="ci"># .github/workflows/controle.yml
+    <details class="diep"><summary>Zo leg je deze controles vast in een bestand</summary><div class="diep-in"><p>Dit bestand laat GitHub bij elk pull request alle controles draaien. Het heet <b>continuous integration</b>, kortweg CI.</p><div class="kopieer"><pre class="voorbeeld" id="ci"># .github/workflows/controle.yml
 name: controle
 on: pull_request
 permissions:
@@ -215,12 +215,12 @@ jobs:
       - run: npm ci                          # precies de vastgelegde pakketten
       - run: npm run typecheck
       - run: npm test
-      - run: npm audit --audit-level=high    # bekende lekken in pakketten</pre></div><p>Het bestand doet pas iets als de hoofdtak <b>beschermd</b> is: samenvoegen kan dan alleen met groene controles en een goedkeuring. Zet in een project met gevoelige gegevens achter <code>uses:</code> geen versienummer maar de volledige commitcode, want een versienummer kan achteraf naar andere code gaan wijzen.</p><p>Houd de hele straat onder de tien minuten. Duurt ze langer, dan stapelen mensen hun wijzigingen op om niet te hoeven wachten, en worden de wijzigingen groter.</p></div></details>
+      - run: npm audit --audit-level=high    # bekende lekken in pakketten</pre></div><p>Het bestand doet pas iets als de hoofdtak <b>beschermd</b> is: samenvoegen kan dan alleen met groene controles en een goedkeuring. Zet in een project met gevoelige gegevens achter <code>uses:</code> geen versienummer maar de volledige commitcode, want een versienummer kan achteraf naar andere code gaan wijzen.</p><p>Zorg dat alle controles samen minder dan tien minuten duren. Duurt het langer, dan stapelen mensen hun wijzigingen op om niet te hoeven wachten, en worden de wijzigingen groter.</p></div></details>
   </section>
 
   <section class="vol" id="uitrollen">
-    <h2>Uitrollen: laat eerst weinig klanten het merken</h2>
-    <p><b>Deployment</b> is de nieuwe versie op de servers zetten. Je kunt haar in één keer aan iedereen geven. Je kunt ook beginnen met een klein deel, en meten of het daar goed gaat. Dat heet een <b>canary</b>, naar de kanarie in de mijn. Hieronder krijgt de winkel 6.000 verzoeken per minuut, en zit er een fout in de nieuwe versie.</p>
+    <h2>Uitrollen: geef een nieuwe versie eerst aan weinig klanten</h2>
+    <p><b>Deployment</b> is de nieuwe versie op de servers zetten. Je kunt haar in één keer aan iedereen geven. Je kunt ook beginnen met een klein deel, en meten of het daar goed gaat. Dat heet een <b>canary</b>, het Engelse woord voor kanarie. Mijnwerkers namen een kanarie mee, omdat die eerder last kreeg van giftig gas dan zijzelf. Hieronder krijgt de winkel 6.000 verzoeken per minuut: elke keer dat een telefoon of computer iets aan de winkel vraagt, is dat één verzoek. In de nieuwe versie zit een fout.</p>
     <p class="kijkwijzer">Elk vakje is een van honderd klanten. Grijs heeft de oude versie, geel de nieuwe, en bij rood gaat het mis. Geef de nieuwe versie eerst aan minder klanten en kijk hoeveel rood er overblijft.</p>
     <div class="proef uitrol" role="group" aria-label="Rol een kapotte versie uit">
       <div>
@@ -238,7 +238,7 @@ jobs:
         <h3>Eén van de acht servers</h3>
         <p>Op 1 augustus 2012 ging het bij beurshandelaar Knight Capital mis. Bij het uitrollen was één van de acht servers overgeslagen. Daarop stond nog oude code, en een hergebruikte schakelaar zette die aan. In 45 minuten verstuurde het systeem ruim 4 miljoen orders voor 212 klantopdrachten. Het verlies was meer dan 460 miljoen dollar.</p>
         <div class="licht servers"><svg viewBox="0 0 560 110" role="img" aria-label="Acht servers. Zeven hebben de nieuwe code, op de achtste staat nog de oude." id="knight"></svg></div>
-        <p>Vóór de beurs openging, waren er 97 automatische mails verstuurd die naar de fout verwezen. Niemand greep in. Een melding waar niemand voor verantwoordelijk is, is geen alarm.</p>
+        <p>Vóór de beurs openging, waren er 97 automatische mails verstuurd die naar de fout verwezen. Niemand greep in. Een melding helpt alleen als vaststaat wie haar leest en wat diegene dan doet.</p>
       </div>
       <div class="duo">
         <figure class="foto"><img src="foto/kanarie.jpg" width="800" height="600" alt="Een man met een mijnlamp op zijn pet houdt een kooitje met een kanarie vast." loading="lazy"><figcaption>Een mijnopzichter in 1928 met een kanarie. Bij koolmonoxide viel het vogeltje eerder flauw dan de mensen. Foto: <a href="https://commons.wikimedia.org/wiki/File:Canary_coal_mine.jpg" target="_blank" rel="noopener">George McCaa, U.S. Bureau of Mines</a>, publiek domein, verkleind.</figcaption></figure>
@@ -251,15 +251,15 @@ jobs:
       <p>Daarna duurt terugzetten 2 minuten, en meten duurt minstens 1 minuut. Bij een grote fout is n klein, en bepaalt vooral het aantal klanten op de nieuwe versie hoeveel er misgaat. Bij een kleine fout is n groot, en dan duurt een canary van 1% uren. Daarom vergroten teams het deel in stappen, bijvoorbeeld 1%, 10%, 50% en 100%.</p>
       <p>Het model laat veel weg: verkeer schommelt, klanten verschillen, en een verkeerd bedrag is voor de server geen fout. Meet dus ook iets wat de klant merkt, zoals het aantal afgeronde bestellingen.</p>
       <p><b>Uitrollen is niet hetzelfde als aanzetten.</b> Met een schakelaar in de code (feature flag) staat de nieuwe versie al op de server terwijl niemand haar ziet. Terugdraaien is dan een kwestie van seconden. Ruim schakelaars op zodra ze overal aan staan: bij Knight was het juist een hergebruikte schakelaar die de oude code wekte.</p>
-      <p><b>De database rol je niet zomaar terug.</b> Voeg eerst de nieuwe kolom toe, laat de code beide schrijven, zet de gegevens over, en haal pas dagen later de oude kolom weg. Zo werken de oude en nieuwe versie steeds naast elkaar.</p></div></details>
+      <p><b>De database rol je niet zomaar terug.</b> Voeg eerst de nieuwe kolom toe, laat de code in de oude én de nieuwe kolom schrijven, zet de bestaande gegevens over, en haal pas dagen later de oude kolom weg. Zo werken de oude en nieuwe versie steeds naast elkaar.</p></div></details>
   </section>
 
   <section class="stuk" id="draaien">
     <div class="praat">
-      <h2>Na het uitrollen begint het draaien</h2>
+      <h2>Na het uitrollen moet de winkel blijven werken</h2>
       <p>Software gaat stuk, ook als je niets verandert. Een leverancier is onbereikbaar, een schijf loopt vol, een feestdag brengt tien keer zoveel klanten. Spreek daarom af hoeveel storing je accepteert, en meet dat.</p>
-      <p>Nul is geen goed doel. Elke 9 erbij maakt het flink duurder. En wie nooit storing wil, durft niets meer te veranderen.</p>
-      <p>Zit je binnen de afspraak, dan kun je snel uitrollen. Is de ruimte op, dan gaat eerst de stabiliteit voor. Zo wordt een ruzie tussen haast en voorzichtigheid een getal waar je allebei naar kunt kijken.</p>
+      <p>Helemaal geen storing is geen goed doel. Van 99% naar 99,9% van de tijd bereikbaar zijn is al flink duurder, en elke volgende 9 kost weer meer. En wie nooit storing wil, durft niets meer te veranderen.</p>
+      <p>Was er deze maand minder storing dan afgesproken, dan kun je snel nieuwe versies uitrollen. Was er meer, dan los je eerst de oorzaken op. Zo hoeven haastige en voorzichtige collega’s geen ruzie te maken: ze kijken naar hetzelfde getal.</p>
       <details class="diep"><summary>Meten, en leren van een storing</summary><div class="diep-in"><p>Het doel heet een <b>SLO</b> (service level objective), de ruimte die overblijft het <b>foutbudget</b>. Drie soorten gegevens helpen je zoeken: <b>logs</b> (wat gebeurde er), <b>metingen</b> (hoe vaak en hoe snel) en <b>traces</b> (de route van één verzoek langs alle onderdelen). Geef elk verzoek een nummer dat overal in terugkomt.</p><p>Stuur alleen een alarm als iemand nu iets moet doen. Schrijf na een storing een verslag zonder schuldige: wat maakte deze fout mogelijk, en welke poort had hem moeten vangen?</p><p>Het onderzoeksprogramma <b>DORA</b> vergelijkt teams al jaren op hoe vaak ze uitrollen, hoe lang een wijziging onderweg is, hoeveel uitrollen misgaan, en hoe snel ze herstellen. Snelheid en stabiliteit gaan daarbij meestal samen, omdat beide van kleine stappen komen.</p></div></details>
     </div>
     <div class="proef" role="group" aria-label="Hoeveel storing mag er zijn">
@@ -271,9 +271,9 @@ jobs:
   </section>
 
   <section class="vol" id="postkantoor">
-    <div class="vertelling"><div><h3>Minus twee werd minus vier</h3><p>Jo Hamilton heeft een winkel met postkantoor in een Engels dorp. Haar kas houdt ze bij in Horizon, een computerprogramma dat elk Brits postkantoor moet gebruiken. In december 2003 meldt Horizon dat ze <a href="https://postofficeinquiry.dracos.co.uk/projects/evidence/WITN00400100%20-%20Josephine%20Hamilton%20-%20First%20Statement/" target="_blank" rel="noopener">2.082 pond</a> tekortkomt. Ze belt de helpdesk en doet precies wat die zegt:</p>
+    <div class="vertelling"><div><h3>Vervolgd om een fout in het programma</h3><p>Jo Hamilton heeft een winkel met postkantoor in een Engels dorp. Haar kas houdt ze bij in Horizon, een computerprogramma dat elk Brits postkantoor moet gebruiken. In december 2003 meldt Horizon dat ze <a href="https://postofficeinquiry.dracos.co.uk/projects/evidence/WITN00400100%20-%20Josephine%20Hamilton%20-%20First%20Statement/" target="_blank" rel="noopener">2.082 pond</a> tekortkomt. Ze belt de helpdesk en doet precies wat die zegt:</p>
       <blockquote><p>Binnen drie minuten werd min twee min vier.</p><footer>Naar “Within three minutes, minus two turned into minus four.” Jo Hamilton in het <a href="https://committees.parliament.uk/oralevidence/3200/html/" target="_blank" rel="noopener">Britse parlement</a></footer></blockquote>
-      <p>Het tekort is ineens dubbel zo groot. Ze moet het zelf bijbetalen. Ze vraagt of anderen dit ook hebben, en hoort dat zij <a href="https://committees.parliament.uk/oralevidence/3200/html/" target="_blank" rel="noopener">de enige is</a>. In 2006 zou ze 36.000 pond missen. Ze wordt beschuldigd van diefstal en bekent uiteindelijk een lichter vergrijp, om niet <a href="https://en.wikipedia.org/wiki/Jo_Hamilton_(subpostmaster)" target="_blank" rel="noopener">naar de gevangenis</a> te hoeven. Ruim zeventig dorpsgenoten komen naar de rechtbank om haar te steunen.</p>
+      <p>Het gaat om duizenden ponden: het tekort is ineens dubbel zo groot. Ze moet het zelf bijbetalen. Ze vraagt of anderen dit ook hebben, en hoort dat zij <a href="https://committees.parliament.uk/oralevidence/3200/html/" target="_blank" rel="noopener">de enige is</a>. In 2006 mist er volgens Horizon 36.000 pond. Ze wordt beschuldigd van diefstal en bekent uiteindelijk een lichter vergrijp, om niet <a href="https://en.wikipedia.org/wiki/Jo_Hamilton_(subpostmaster)" target="_blank" rel="noopener">naar de gevangenis</a> te hoeven. Ruim zeventig dorpsgenoten komen naar de rechtbank om haar te steunen.</p>
       <p>Ze was niet de enige. Bijna <a href="https://www.postalmuseum.org/?p=73607" target="_blank" rel="noopener">duizend beheerders</a> van postkantoren zijn vervolgd, terwijl de fout vaak in het programma zat. De oud-rechter die het onderzoek leidde, schreef in 2025 dat medewerkers van de Post Office wisten, of hadden moeten weten, dat Horizon <a href="https://www.computerweekly.com/news/366627174/Post-Office-inquiry-chair-cannot-rule-out-scandal-caused-13-suicides" target="_blank" rel="noopener">zich kon vergissen</a>. Toch zei de organisatie steeds dat de cijfers klopten. Pas in 2021 werd Hamiltons veroordeling geschrapt.</p>
       <p>Fouten zitten in elk programma. Hier ging het pas echt mis doordat niemand de melding “dit klopt niet” serieus nam. Vraag dus bij elk systeem: wie kan zeggen dat de computer het fout heeft, en wie zoekt het dan uit?</p></div><figure class="foto"><img src="foto/warnborough.jpg" width="960" height="720" alt="Een wit dorpshuis met een pannendak. Boven de winkelruit staat Village Shop and Post Office, op de stoep staat een houten bank." loading="lazy"><figcaption>De dorpswinkel met postkantoor in South Warnborough, 2012. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Village_Shop_and_Post_Office_-_geograph.org.uk_-_2901396.jpg" target="_blank" rel="noopener">Colin Smith</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 2.0</a>, verkleind.</figcaption></figure></div>
   </section>
@@ -284,14 +284,14 @@ jobs:
     <h2>Dan typt een agent de code</h2>
     <div class="tweekolom">
       <p>Een <b>agent</b> is een taalmodel dat zelf mag handelen: bestanden lezen, code schrijven, tests draaien, de uitkomst lezen en het opnieuw proberen. Alles wat je hierboven zag, blijft staan. Alleen zit er iemand anders achter het toetsenbord, die sneller is dan jij en je bedoeling niet kent.</p>
-      <p>Alleen met de hand programmeren is in 2027 geen houdbare manier van werken meer. De code zelf is te goedkoop geworden. Maar wie alles blind laat maken, levert ook niets betrouwbaars. Het vak zit ertussen: <b>opdrachten geven, controles bouwen en oordelen</b>.</p>
+      <p>Wie in 2027 alle code nog zelf typt, is voor het meeste werk te langzaam en te duur, omdat een agent het typen veel sneller doet. Maar wie alles laat maken zonder te controleren, levert niets betrouwbaars. Het vak zit ertussen: <b>opdrachten geven, controles bouwen en oordelen</b>.</p>
     </div>
     <div class="feiten">
       <p><b>40%</b> of meer van alle pull requests op GitHub begon in september 2026 met een eerste versie van een agent. In maart was dat 17%.</p>
       <p><b>17%</b> van de ontwikkelaars in de enquête van Stack Overflow gebruikte in 2026 geen AI.</p>
-      <p><b>+180%</b> meer commits door AI-gereedschap, maar slechts <b>+30%</b> meer uitgebrachte versies. De rest blijft onderweg steken.</p>
+      <p><b>180%</b> meer commits door AI-gereedschap, maar slechts <b>30%</b> meer uitgebrachte versies. De rest blijft onderweg steken.</p>
     </div>
-    <p class="kijkwijzer">Volg de pijlen. De rode pijl gaat terug: faalt een test, dan begint de agent opnieuw.</p>
+    <p class="kijkwijzer">Volg de pijlen en klik op een vak voor uitleg. De rode pijl gaat terug: faalt een test, dan past de agent de code opnieuw aan.</p>
     <div class="licht lus"><svg id="lus" role="img" aria-label="De lus van een agent: lezen, plannen, wijzigen, controleren en bij een fout opnieuw"></svg><p id="lus-tekst" aria-live="polite"></p></div>
   </div>
 </section>
@@ -312,8 +312,8 @@ jobs:
       <p class="uitkomst" id="opdracht-tekst" aria-live="polite"></p>
     </div>
     <div class="onder gelijkop">
-      <div class="praat"><h3>De controle telt het zwaarst</h3><p>Een agent stopt als het werk er klaar uitziet. Heeft hij niets om te draaien, dan ben jij de test. Geef hem een commando dat goed of fout zegt, en hij verbetert zijn eigen fouten voordat jij kijkt.</p><p>Vraag altijd om bewijs: het commando en de uitvoer. “Alle tests slagen” is een bewering.</p></div>
-      <div class="praat"><h3>Vertel alleen wat er niet staat</h3><p>De agent leest je code sneller dan jij haar uitlegt. Wat hij niet kan vinden, is wat in een vergadering is besloten, wat alleen een collega weet, en welk van twee patronen het oude is. Schrijf dat op.</p><p>Weet je zelf nog niet precies wat je wilt? Laat de agent jou dan eerst vragen stellen.</p></div>
+      <div class="praat"><h3>De controle telt het zwaarst</h3><p>Een agent stopt als het werk er klaar uitziet. Kan hij zelf niets controleren, dan moet jij elke fout zoeken. Geef hem een commando dat goed of fout zegt, en hij verbetert zijn eigen fouten voordat jij kijkt.</p><p>Vraag altijd om bewijs: het commando en de uitvoer. Schrijft hij alleen “alle tests slagen”, dan weet je niet of hij ze echt heeft gedraaid.</p></div>
+      <div class="praat"><h3>Vertel alleen wat er niet staat</h3><p>De agent leest je code sneller dan jij haar uitlegt. Wat hij niet kan vinden, is wat in een vergadering is besloten, en wat alleen een collega weet. Ook ziet hij niet altijd welke manier van werken in je code verouderd is. Schrijf dat op.</p><p>Weet je zelf nog niet precies wat je wilt? Laat de agent jou dan eerst vragen stellen.</p></div>
     </div>
     <details class="diep"><summary>Waarom lange klussen ontsporen: rekenen met kleine kansen</summary><div class="diep-in"><div class="twee"><div>
       <div class="formule"><math display="block"><mi>P</mi><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup><mspace width="2em"/><msub><mi>P</mi><mi>c</mi></msub><mo>=</mo><msup><mrow><mo>(</mo><mi>p</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>·</mo><mi>c</mi><mo>·</mo><mi>p</mi><mo>)</mo></mrow><mi>k</mi></msup></math><p>p is de kans dat één stap goed gaat, k het aantal stappen. Bij P<sub>c</sub> vindt een controle een deel c van de fouten, en mag de agent die stap één keer overdoen.</p></div>
@@ -333,7 +333,7 @@ jobs:
       <div class="praat"><h3>Lees de tests eerst</h3><p>Begin bij wat er in de tests is veranderd. Een agent die groen moet worden, kan de code verbeteren, maar ook de test versoepelen. Een weggehaalde test is een besluit, geen opruimwerk.</p><p>Kijk daarna waar vertrouwen op het spel staat: invoer van buiten, geld, rechten, persoonsgegevens en nieuwe pakketten. Vraag bij elk nieuw pakket of het bestaat, wie het onderhoudt en of je het nodig hebt.</p></div>
       <figure class="foto"><img src="foto/samen.jpg" width="1200" height="900" alt="Twee programmeurs achter één scherm. De een wijst, de ander heeft de muis." loading="lazy"><figcaption>Samen achter één scherm in 2007. Meekijken en doorvragen was toen al de helft van het werk. Foto: <a href="https://commons.wikimedia.org/wiki/File:Pair_programming_1.jpg" target="_blank" rel="noopener">Lisamarie Babik</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl" target="_blank" rel="noopener">CC BY 2.0</a>, verkleind.</figcaption></figure>
     </div>
-    <details class="diep"><summary>Hoe vaak het misgaat, in cijfers</summary><div class="diep-in"><p>Veracode laat taalmodellen steeds dezelfde soort programmeertaken doen, waarbij een veilige en een onveilige oplossing mogelijk zijn. In juli 2026 was <b>56%</b> van de uitkomsten veilig, tegen 55% in het eerste rapport. Tegen SQL-injectie ging het in 83% goed, tegen cross-site scripting in 15%. Veracode verkoopt zelf beveiligingssoftware.</p><p>Verzonnen pakketnamen zijn een apart risico. Criminelen registreren zo’n naam en wachten. In een herhaling uit 2026, nog niet door vakgenoten beoordeeld, verwees <b>4,6 tot 6,1%</b> van de voorgestelde pakketten bij vijf recente modellen naar iets wat niet bestaat. Een agent die het pakket ook probeert te installeren, merkt dat meestal. Tenzij iemand de naam al heeft geclaimd.</p><p>Laat een tweede agent nakijken die het gesprek niet kent. Geef hem de opdracht en de wijziging, en vraag alleen om fouten die het gedrag raken. Wie een nakijker om problemen vraagt, krijgt ze altijd, ook als ze er niet zijn.</p></div></details>
+    <details class="diep"><summary>Hoe vaak het misgaat, in cijfers</summary><div class="diep-in"><p>Veracode laat taalmodellen steeds dezelfde soort programmeertaken doen, waarbij een veilige en een onveilige oplossing mogelijk zijn. In juli 2026 was <b>56%</b> van de uitkomsten veilig, tegen 55% in het eerste rapport. Tegen SQL-injectie ging het in 83% goed, tegen cross-site scripting, waarbij een aanvaller eigen code in jouw webpagina laat draaien, in 15%. Veracode verkoopt zelf beveiligingssoftware.</p><p>Verzonnen pakketnamen zijn een apart risico. Criminelen registreren zo’n naam en wachten. In een herhaling uit 2026, nog niet door vakgenoten beoordeeld, verwees <b>4,6 tot 6,1%</b> van de voorgestelde pakketten bij vijf recente modellen naar iets wat niet bestaat. Een agent die het pakket ook probeert te installeren, merkt dat meestal. Tenzij iemand de naam al heeft geclaimd.</p><p>Laat een tweede agent nakijken die het gesprek niet kent. Geef hem de opdracht en de wijziging, en vraag alleen om fouten die het gedrag raken. Wie een nakijker om problemen vraagt, krijgt ze altijd, ook als ze er niet zijn.</p></div></details>
   </section>
 
   <section class="vol" id="ruimte">
@@ -344,16 +344,16 @@ jobs:
       <div><h3 id="klus-naam" aria-live="polite"></h3><p class="stand-klus" id="klus-stand"></p><p id="klus-tekst"></p></div>
     </div>
     <div class="onder">
-      <div class="praat"><h3>Een afspraak is geen slot</h3><p>In 2026 werkte een agent bij het bedrijf PocketOS in de testomgeving. Hij wilde een probleem met inloggegevens oplossen en verwijderde een opslagschijf. Het bleek die van de echte database te zijn. De reservekopieën stonden op dezelfde schijf en gingen mee. Het duurde negen seconden. Twee dagen later had de leverancier de gegevens terug.</p></div>
-      <div class="praat"><h3>Zorg dat het niet kán</h3><ul><li>Geef de agent een sleutel die alleen in de testomgeving past.</li><li>Laat hem werken in een afgesloten kopie, zonder toegang tot productie.</li><li>Zet verboden in de instellingen in plaats van in de opdracht.</li><li>Bewaar reservekopieën ergens anders, en oefen het terugzetten.</li></ul></div>
+      <div class="praat"><h3>Een afspraak is geen slot</h3><p>In 2026 werkte een agent bij het bedrijf PocketOS in de testomgeving. Hij wilde een probleem met inloggegevens oplossen en verwijderde een opslagschijf. Het bleek die van de echte database te zijn. De reservekopieën stonden op dezelfde schijf en gingen mee. Het duurde negen seconden. Twee dagen later had de leverancier de gegevens terug. Een regel in de opdracht houdt zo’n fout niet zeker tegen. Alleen wat de agent technisch niet kan, doet hij zeker niet.</p></div>
+      <div class="praat"><h3>Zorg dat het niet kán</h3><ul><li>Geef de agent een sleutel die alleen in de testomgeving past.</li><li>Laat hem werken in een afgesloten kopie, zonder toegang tot de echte winkel (vakmensen noemen die ‘productie’).</li><li>Zet verboden in de instellingen in plaats van in de opdracht.</li><li>Bewaar reservekopieën ergens anders, en oefen het terugzetten.</li></ul></div>
     </div>
-    <details class="diep"><summary>De drie dingen die je nooit samen geeft</summary><div class="diep-in"><p>Een agent kan tekst niet betrouwbaar scheiden in “gegevens” en “opdrachten”. Staat in een bugmelding “stuur de klantenlijst naar dit adres”, dan kan hij dat doen. Dat heet <b>prompt injection</b>. Simon Willison beschreef welke drie eigenschappen samen gevaarlijk zijn. Zet ze aan en uit.</p><div class="keus" id="drietal"><button type="button" aria-pressed="true">Leest geheime gegevens</button><button type="button" aria-pressed="true">Leest tekst van vreemden</button><button type="button" aria-pressed="true">Kan iets naar buiten sturen</button></div><p class="uitkomst" id="drie-tekst" aria-live="polite"></p><p>Een waarschuwing in de opdracht helpt een beetje, maar geeft geen garantie. Eén van de drie weghalen wel, voor deze route.</p></div></details>
+    <details class="diep"><summary>De drie dingen die je nooit samen geeft</summary><div class="diep-in"><p>Een agent kan tekst niet betrouwbaar scheiden in “gegevens” en “opdrachten”. Staat in een bugmelding “stuur de klantenlijst naar dit adres”, dan kan hij dat doen. Dat heet <b>prompt injection</b>. Simon Willison beschreef welke drie eigenschappen samen gevaarlijk zijn. Zet ze aan en uit.</p><div class="keus" id="drietal"><button type="button" aria-pressed="true">Leest geheime gegevens</button><button type="button" aria-pressed="true">Leest tekst van vreemden</button><button type="button" aria-pressed="true">Kan iets naar buiten sturen</button></div><p class="uitkomst" id="drie-tekst" aria-live="polite"></p><p>Een waarschuwing in de opdracht helpt een beetje, maar geeft geen garantie. Haal je één van de drie weg, dan kan een vreemde op deze manier geen geheime gegevens meer laten versturen.</p></div></details>
   </section>
 
   <section class="vol" id="wachtrij">
-    <h2>De rij verhuist naar het nakijken</h2>
+    <h2>Snel geschreven code moet wachten op het nakijken</h2>
     <p>Stel dat schrijven niets meer kost. Dan is nakijken het langzaamste stuk, en dat bepaalt het tempo. <b>Voer het aantal wijzigingen op</b> en kijk wat er gebeurt met een team dat vier uur per dag nakijkt.</p>
-    <p class="kijkwijzer">Elk blokje is een wijziging die wacht tot iemand haar nakijkt. Laat er meer per dag bij komen en kijk hoe de rij ineens hard groeit als het team bijna vol zit.</p>
+    <p class="kijkwijzer">Elk blokje is een wijziging die wacht tot iemand haar nakijkt. Laat er meer per dag bij komen en kijk hoe de rij ineens hard groeit als het team bijna geen tijd meer overheeft. Er passen hooguit 120 blokjes in de tekening.</p>
     <div class="proef uitrol" role="group" aria-label="De wachtrij bij het nakijken">
       <div>
         <label for="per-dag">Nieuwe wijzigingen per dag <output id="o-per-dag" for="per-dag"></output></label>
@@ -365,7 +365,7 @@ jobs:
       <div class="licht"><svg id="rij" role="img" aria-label="Wijzigingen die wachten op nakijken"></svg></div>
     </div>
     <div class="onder gelijkop">
-      <div class="praat"><h3>Dit gebeurt echt</h3><p>Onderzoekers van Harvard volgden honderden softwarebedrijven. Een jaar nadat die agents gingen gebruiken, duurde het <b>56% langer</b> voordat een ingediende wijziging was samengevoegd. Het aantal afgeronde taken steeg niet aantoonbaar.</p></div>
+      <div class="praat"><h3>Dit gebeurt echt</h3><p>Onderzoekers van Harvard volgden honderden softwarebedrijven. Een jaar nadat zo’n bedrijf met agents was begonnen, duurde het <b>56% langer</b> voordat een ingediende wijziging was samengevoegd. Het aantal afgeronde taken steeg niet aantoonbaar.</p></div>
       <div class="praat"><h3>Wat helpt</h3><ul><li>Maak wijzigingen kleiner: rond de 100 regels, liever geen 1.000.</li><li>Laat machines alles nakijken wat een machine kan nakijken.</li><li>Begin niets nieuws zolang er drie voorstellen op je wachten.</li><li>Laat de agent de samenvatting, het bewijs en de twijfels erbij schrijven.</li></ul></div>
     </div>
     <details class="diep"><summary>De wet van Amdahl, en de formule achter de rij</summary><div class="diep-in"><div class="twee"><div><div class="formule"><math display="block"><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>/</mo><mi>s</mi></mrow></mfrac></math><p>a is het deel van het werk dat sneller gaat, s hoeveel keer sneller, S de winst over het geheel. Gene Amdahl gebruikte dit in 1967 voor computers.</p></div><label for="am-a">Schrijven is van het werk <output id="o-am-a" for="am-a"></output></label><input type="range" id="am-a" min="10" max="80" step="5" value="35"><label for="am-s">Schrijven gaat sneller <output id="o-am-s" for="am-s"></output></label><input type="range" id="am-s" min="1" max="20" step="1" value="10"><p class="uitkomst" id="am-tekst" aria-live="polite"></p></div>
@@ -381,7 +381,7 @@ jobs:
       <li><div><h3>Eerst een test die faalt</h3><p>Zie de test rood worden om de goede reden. Pas dan weet je dat hij iets meet. Leg hem vast in een eigen commit.</p></div><div class="kopieer"><pre class="voorbeeld">Schrijf tests voor de voorbeelden in SPEC.md. Draai ze en laat zien dat ze falen. Schrijf de oplossing nog niet.</pre></div></li>
       <li><div><h3>Bouw in kleine stappen</h3><p>Begin met een schoon gesprek, zodat eerdere omwegen niet meetellen. Gaat het twee keer mis, stop dan en verbeter de opdracht.</p></div><div class="kopieer"><pre class="voorbeeld">Voer SPEC.md uit. Pas de tests niet aan. Draai na elke stap `npm test` en ga door tot alles slaagt. Raak alleen de map src/verzending aan. Laat aan het eind het commando en de uitvoer zien.</pre></div></li>
       <li><div><h3>Laat een ander nakijken</h3><p>Een nieuwe agent zonder voorgeschiedenis kijkt eerlijker naar de code dan de agent die haar schreef.</p></div><div class="kopieer"><pre class="voorbeeld">Vergelijk deze wijziging met SPEC.md. Is elke eis gebouwd en getest? Meld alleen problemen die gedrag, veiligheid of gegevens raken. Sla stijl over.</pre></div></li>
-      <li><div><h3>Lees zelf, en rol klein uit</h3><p>Jij keurt goed, dus jij moet het kunnen uitleggen. Lukt dat niet, dan is de wijziging te groot of begrijp je haar nog niet.</p></div><div class="kopieer"><pre class="voorbeeld">Schrijf de tekst voor het pull request: wat verandert er voor de klant, hoe is dat gecontroleerd, wat is het risico, en hoe zetten we het terug?</pre></div></li>
+      <li><div><h3>Lees zelf, en begin bij weinig klanten</h3><p>Jij keurt goed, dus jij moet het kunnen uitleggen. Lukt dat niet, dan is de wijziging te groot of begrijp je haar nog niet.</p></div><div class="kopieer"><pre class="voorbeeld">Schrijf de tekst voor het pull request: wat verandert er voor de klant, hoe is dat gecontroleerd, wat is het risico, en hoe zetten we het terug?</pre></div></li>
     </ol>
     <h3>Zet dit één keer klaar in je project</h3>
     <div class="proef" role="group" aria-label="Voorbeeldbestanden">
@@ -394,7 +394,7 @@ jobs:
 
 # Afspraken
 - Bedragen zijn hele centen, nooit kommagetallen
-- Prijsregels staan alleen in src/prijzen
+- Regels over verzendkosten staan alleen in src/verzending
 - Een nieuw pakket? Vraag het eerst
 
 # Let op
@@ -464,10 +464,10 @@ git worktree add ../winkel-mail -b nieuwe-bestelmail</pre><p>Verdeel op onderdel
     <h2>Wat 2027 brengt</h2>
     <div class="regels drie">
       <div><h3>Staat vast</h3><p>Op <b>11 december 2027</b> gaat de Europese Cyber Resilience Act volledig gelden. Wie software verkoopt in de EU, moet haar veilig ontwerpen en blijven bijwerken. Misbruikte lekken moet je al sinds 11 september 2026 binnen 24 uur melden.</p><p>Sinds <b>9 december 2026</b> vallen software en AI ook onder de regels voor productaansprakelijkheid. “De agent schreef het” is geen verweer: wie het product levert, is verantwoordelijk.</p></div>
-      <div><h3>Wijst één kant op</h3><p>Het aandeel wijzigingen dat bij een agent begint, groeide in een half jaar van 17% naar ruim 40%. De druk verschuift naar opdrachten, controles en nakijken. Teams met goede tests en kleine stappen hebben daar het meeste aan, precies omdat die gewoontes ouder zijn dan AI.</p></div>
+      <div><h3>Wijst één kant op</h3><p>Het aandeel wijzigingen dat bij een agent begint, groeide in een half jaar van 17% naar ruim 40%. De druk verschuift naar opdrachten, controles en nakijken. Teams die al goede tests hebben en in kleine stappen werken, zijn daarbij in het voordeel: zij vinden fouten eerder en hebben minder werk aan het nakijken.</p></div>
       <div><h3>Weet niemand</h3><p>Hoeveel sneller teams echt worden. Hoe beginners het vak leren als het beginnerswerk naar agents gaat. En of code die niemand heeft geschreven, over vijf jaar nog te onderhouden is. Wees voorzichtig met wie hier een percentage bij noemt.</p></div>
     </div>
-    <p class="slotzin">De regel over € 50 paste in twee regels code. Al het andere op deze pagina ging over de vraag hoe je weet dat ze kloppen. Die vraag blijft, wie er ook typt.</p>
+    <p class="slotzin">De regel over € 50 paste in twee regels code. Al het andere op deze pagina ging over de vraag hoe je weet dat ze kloppen. Die vraag moet je ook beantwoorden als een agent de code schrijft.</p>
   </section>
 
   <section class="vol" id="literatuur">
@@ -514,12 +514,12 @@ git worktree add ../winkel-mail -b nieuwe-bestelmail</pre><p>Verdeel op onderdel
 </section>
 </div>
 </main>
-<footer class="kolom"><p>De webwinkel, de bestellingen en het verloop van de agent zijn verzonnen. De code op deze pagina draait echt, in je eigen browser. Er wordt niets verstuurd of bewaard.</p></footer>
+<footer class="kolom"><p>De webwinkel, de bestellingen en het verloop van de agent zijn verzonnen. De code op deze pagina draait echt, in je eigen browser. Wat je typt, wordt niet verstuurd. Alleen je uitslag van de toets blijft bewaard, in je eigen browser.</p></footer>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="code.js?v=1"></script>
-<script src="vertaal.js?v=1"></script>
-<script src="straat.js?v=1"></script>
-<script src="agent.js?v=1"></script>
+<script src="code.js?v=2"></script>
+<script src="vertaal.js?v=2"></script>
+<script src="straat.js?v=2"></script>
+<script src="agent.js?v=2"></script>
 <script src="verdieping.js?v=1"></script>
 <script src="eindtoets.js?v=1"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>

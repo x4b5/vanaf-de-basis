@@ -51,7 +51,7 @@
     schrijf(c, gx - 6, gy - 325 / 390 * A + 5, '+325', { maat: 13, anker: 'right' }); schrijf(c, gx - 6, gy + 5, '0', { maat: 13, anker: 'right' }); if (soort === 'wissel') schrijf(c, gx - 6, gy + 325 / 390 * A + 5, '−325', { maat: 13, anker: 'right' }); schrijf(c, gx + gb, gy + A + 28, 'een tiende seconde', { maat: 14, anker: 'right' });
     return !stil.matches && tm.v > 0;
   });
-  function toon() { const f = tm.v / 60; zeg('draai-tekst', !tm.v ? 'De spoel staat stil: geen spanning.' : `${nl(f, f < 10 ? 1 : 0)} keer per seconde heen en terug, dus <b>${nl(f, f < 10 ? 1 : 0)} hertz</b>. De hoogste spanning is ${nl(top())} volt.` + (soort === 'gelijk' ? ' Een ringetje op de as wisselt elke halve slag de draden om. Zo blijft de stroom dezelfde kant op gaan: gelijkstroom, met hobbels.' : tm.v === 3000 ? ' Dit is precies wat er uit je stopcontact komt.' : '')); }
+  function toon() { const f = tm.v / 60; zeg('draai-tekst', !tm.v ? 'De spoel staat stil: geen spanning.' : `${nl(f, f < 10 ? 1 : 0)} keer per seconde heen en terug, dus <b>${nl(f, f < 10 ? 1 : 0)} hertz</b>. De hoogste spanning is ${nl(top())} volt.` + (soort === 'gelijk' ? ' Een ringetje op de as wisselt elke halve slag de draden om. Zo blijft de stroom dezelfde kant op gaan: gelijkstroom, met hobbels.' : tm.v === 3000 ? ' Zo komt de spanning ook uit je stopcontact. De bekende 230 volt is een soort gemiddelde van deze golf.' : '')); }
   rij('draai-soort', [['wissel', 'Zoals het eruit komt'], ['gelijk', 'Met omschakelaar op de as']], soort, v => { soort = v; toon(); gaD(); });
   toon();
 })();

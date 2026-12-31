@@ -36,7 +36,7 @@
       vraag: '"Maak het weekbericht en stuur het naar alle leden."', mails: 60,
       nodig: {
         koppeling: 'De inhoud ontbreekt. Het model heeft geen toegang tot de mailbox.',
-        sub: 'De ledenvergadering ontbreekt. Tussen 60 mails in één context is ze over het hoofd gezien.',
+        sub: 'De ledenvergadering ontbreekt. Claude las alle 60 mails zelf en zag de mail daarover over het hoofd.',
         hook: 'Een privénummer is naar alle leden gestuurd. Dat mag nooit gebeuren, ook niet af en toe.',
         skill: 'De opbouw is willekeurig, en volgende week weer anders.',
         regels: 'De toon is vormelijk. Deze vereniging schrijft "je", maar dat is nergens vastgelegd.'
@@ -46,7 +46,7 @@
       vraag: '"Wat vinden de ouders van de nieuwe trainingstijden? Er kwamen 60 mails."', mails: 60,
       nodig: {
         koppeling: 'Het model heeft geen mail gezien en vult iets waarschijnlijks in.',
-        sub: 'De telling is onnauwkeurig. Zestig mails in één context tellen gaat vaak mis.'
+        sub: 'De telling is onnauwkeurig. Claude las alle zestig mails achter elkaar, en dan gaat tellen vaak mis.'
       }
     },
     rooster: {
@@ -108,12 +108,12 @@
       else if (aan.sub) {
         S.push(['De ' + n + ' mails gaan naar de subagent.', { ...vel('mail', 'koker', 'onder', 'hulp'), na: () => stapel('d-stapel2', n, 'rommel2') }]);
         S.push(['De subagent leest alles en schrijft een samenvatting.', { bezig: 'd-hulp' }]);
-        S.push(['Alleen de samenvatting komt in de hoofdcontext.', { ...vel('hulp', 'onder', 'boven', 'bureau'), na: () => stapel('d-stapel', 1, 'een') }]);
+        S.push(['Alleen de samenvatting komt op het bureau van Claude.', { ...vel('hulp', 'onder', 'boven', 'bureau'), na: () => stapel('d-stapel', 1, 'een') }]);
       } else {
-        S.push(['Alle ' + n + ' mails komen in de hoofdcontext.', { ...vel('mail', 'koker', 'boven', 'bureau'), na: () => stapel('d-stapel', n, 'rommel') }]);
-        S.push(['Het model leest ze zelf. ' + (n > 20 ? 'De context raakt vol.' : 'Dat past ruim.'), { bezig: 'd-ai' }]);
+        S.push(['Alle ' + n + ' mails komen op het bureau van Claude.', { ...vel('mail', 'koker', 'boven', 'bureau'), na: () => stapel('d-stapel', n, 'rommel') }]);
+        S.push(['Het model leest ze zelf. ' + (n > 20 ? 'Door die hoeveelheid mist het sneller iets.' : 'Dat past ruim.'), { bezig: 'd-ai' }]);
       }
-    } else if (aan.koppeling || aan.sub) S.push(['Mailbox en subagent zijn beschikbaar, maar deze taak vraagt er niet om.', { bezig: 'd-ai' }]);
+    } else if (aan.koppeling || aan.sub) S.push(['Voor deze taak hoeft Claude geen mails te lezen, dus die hulp blijft ongebruikt.', { bezig: 'd-ai' }]);
     if (klus === 'brief') S.push(aan.skill
       ? ['De beschrijving past bij de vraag, dus de skill "weekbericht" wordt geladen.', { bezig: 'd-ai', voor: () => $('d-open').removeAttribute('hidden') }]
       : ['Er is geen vaste werkwijze. Het model kiest zelf een opbouw.', { bezig: 'd-ai' }]);
@@ -179,12 +179,12 @@
       const [h, gegeven] = laatste;
       zin = !gegeven ? (nieuw.length ? 'Dit onderdeel was nodig. ' + nodig[nieuw[0]] : 'Het resultaat verandert niet.')
         : !(h in nodig) ? NAAM[h] + ' verandert hier niets. ' + DOET[h]
-        : vorige.includes(h) ? NAAM[h] + ' helpt.' + (nieuw.length ? ' Er ontstaat wel een nieuw probleem, dat eerst niet kon optreden.' : '')
+        : vorige.includes(h) ? NAAM[h] + ' helpt.' + (nieuw.length ? ' Nu Claude de mails kan lezen, gaat er wel iets nieuws mis.' : '')
         : fouten.length ? NAAM[h] + ' heeft nu nog geen effect. ' + DOET[h] : '';
     }
     zin += fouten.length ? ' Klik in de tekst aan wat er misgaat.'
       : over.length ? ' Niet nodig voor deze taak: ' + lijstje(over.map(h => h === 'regels' || h === 'koppeling' ? NAAM[h] : NAAM[h].toLowerCase())) + '.'
-      : klus === 'brief' ? ' Vijf onderdelen, elk voor een eigen probleem. Kies nu een andere taak en ga na welke daar nodig zijn.' : klus === 'gedicht' ? ' Eenmalig werk zonder eigen gegevens vraagt geen inrichting.' : '';
+      : klus === 'brief' ? ' Elk van de vijf onderdelen loste een eigen probleem op. Kies nu een andere taak en ga na welke onderdelen daar nodig zijn.' : klus === 'gedicht' ? ' Eenmalig werk zonder eigen gegevens vraagt geen inrichting.' : '';
     $('waarom').textContent = zin.trim();
     $('stap').textContent = 'Klik op een onderdeel voor uitleg.' + (HULP.every(h => aan[h]) ? '' : ' Wat gestippeld is, ontbreekt nog.');
     vorige = fouten; laatste = null; gewezen = null;
@@ -298,7 +298,7 @@
     const trouw = Number($('trouw').value), n = Number($('keren').value);
     const mis = worpen.slice(0, n).filter(w => w >= trouw).length;
     const kans = (1 - Math.pow(trouw / 100, n)) * 100;
-    $('o-trouw').textContent = trouw + ' van de 100 keer';
+    $('o-trouw').textContent = trouw + ' van de 100 gevallen';
     $('o-keren').textContent = n + ' keer';
     $('stippen').innerHTML = worpen.slice(0, n).map(w => w >= trouw ? '<i class="mis"></i>' : '<i></i>').join('');
     const kansTekst = trouw === 100 ? 'nul' : kans > 99.5 ? 'bijna 100 procent' : getal(kans) + ' procent';
@@ -344,8 +344,8 @@
     $('c-totaal').textContent = totaal;
     $('c-tijd').textContent = tijd;
     $('sub-tekst').textContent = !k ? 'De hoofdagent leest alles zelf. Alle mails blijven in de hoofdcontext.'
-      : hoofd >= mails || tijd >= mails ? 'Dit loont niet. Instrueren en samenvatten kost meer dan zelf lezen.'
-      : 'De hoofdcontext blijft vrijwel leeg en de doorlooptijd daalt. Er wordt wel ' + (totaal - mails) + ' blokjes extra gelezen.';
+      : hoofd >= mails || tijd >= mails ? 'Uitbesteden duurt hier even lang of langer dan zelf lezen, omdat subagents ook instructies moeten lezen en samenvattingen moeten leveren.' + (hoofd < mails / 4 ? ' De hoofdcontext blijft wel bijna leeg.' : '')
+      : 'De hoofdcontext blijft een stuk leger en het werk is eerder klaar. In totaal worden er wel ' + (totaal - mails) + ' blokjes extra gelezen.';
   }
   ['mails', 'hulpen'].forEach(id => $(id).addEventListener('input', subagents));
 
