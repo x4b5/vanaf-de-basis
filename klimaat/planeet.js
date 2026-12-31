@@ -18,7 +18,7 @@
   function jaar(i) {
     gekozen = Math.min(G.length - 1, Math.max(0, i)); const t = G[gekozen], j = 1850 + gekozen;
     $('jaar').value = j; $('o-jaar').textContent = j;
-    $('jaar-tekst').innerHTML = `<b>${j}: ${t < 0 ? graad(Math.abs(t), 2) + ' kouder' : graad(t, 2) + ' warmer'}</b> dan gemiddeld tussen 1850 en 1900.` + ({ 1878: ' Een zeer sterke El Niño maakte dit jaar warm.', 1884: ' Een jaar na de uitbarsting van de Krakatau.', 1992: ' Het stof van de Pinatubo hield zonlicht tegen.', 1998: ' Een sterke El Niño, toen het warmste jaar.', 2024: ' Het warmste jaar van de reeks.' }[j] || '');
+    $('jaar-tekst').innerHTML = `<b>${j}: ${t < 0 ? graad(Math.abs(t), 2) + ' kouder' : graad(t, 2) + ' warmer'}</b> dan gemiddeld tussen 1850 en 1900.` + ({ 1878: ' Er was een zeer sterke El Niño: een periode waarin de Stille Oceaan extra warmte aan de lucht afgeeft.', 1884: ' In 1883 barstte in Indonesië de vulkaan Krakatau uit. De fijne druppels hoog in de lucht hielden daarna zonlicht tegen.', 1992: ' Stof van de vulkaan Pinatubo, die in 1991 op de Filipijnen uitbarstte, hield zonlicht tegen.', 1998: ' Een sterke El Niño, toen het warmste jaar.', 2024: ' Het warmste jaar van de reeks.' }[j] || '');
     dispatchEvent(new Event('strepen'));
   }
   const teken = () => dispatchEvent(new Event('resize'));
@@ -79,7 +79,7 @@
     s += pad(`M${X} ${f1(Y(6))}L${vx} ${vy}M${X} ${f1(Y(3.9))}L${vx} ${vy + vh}`, 'none', 1.5, '#8fa9b8');
     for (let i = 0; i < 30; i++) { const km = 3.9 + i * .07; s += vak(vx, Z(km + .07), vb, Z(km) - Z(km + .07) + .8, warm(grond - 6.5 * km, -62, 34)); }
     s += pad(`M${vx} ${f1(Z(begin))}h${vb}`, 'none', 2, '#fff', 'stroke-dasharray="6 6"') + pad(`M${vx} ${f1(Z(hoogte))}h${vb}`, 'none', 4) + vak(vx, vy, vb, vh, 'none', 2, 4);
-    s += woord(vx + 8, Z(hoogte) + (d >= 0 ? -10 : 22), 'nu −18°', 15, 'class="vet" ' + omrand) + (Math.abs(d) > .3 ? woord(vx + 8, Z(begin) + (d >= 0 ? 20 : -9), '1750', 14.5, omrand) : '') + woord(vx, vy - 10, 'vergroot', 14.5);
+    s += woord(vx + 8, Z(hoogte) + (d >= 0 ? -10 : 22), 'hier −18°', 15, 'class="vet" ' + omrand) + (Math.abs(d) > .3 ? woord(vx + 8, Z(begin) + (d >= 0 ? 20 : -9), '1750', 14.5, omrand) : '') + woord(vx, vy - 10, 'vergroot', 14.5);
     s += woord(b - 10, Y(0) - 2, `${nl(grond, 1)}°`, klein ? 24 : 32, 'text-anchor="end" class="vet"') + woord(b - 10, Y(0) + 20, 'aan de grond', 14.5, 'text-anchor="end"') + woord(lx, h - 10, klein ? 'warm onderaan, koud bovenin' : 'de lucht wordt 6,5 graden kouder per kilometer', 14.5);
     svg.innerHTML = s;
   });
@@ -91,7 +91,7 @@
   Object.keys(TERUG).forEach(k => { const e = $('t-' + k); e.querySelector('svg').innerHTML = doekje[k](); e.addEventListener('click', () => { e.setAttribute('aria-pressed', e.getAttribute('aria-pressed') !== 'true'); terug(); }); });
   function terug() {
     const aan = lijst(), l = PLANCK - aan.reduce((s, k) => s + TERUG[k], 0), dT = K.F2 / l, svg = $('terug-svg'), b = maat(svg, 120);
-    $('terug-tekst').textContent = `Een verdubbeling van CO₂ geeft ${graad(dT)} opwarming. ` + (!aan.length ? 'Dat is alleen het gas zelf, zonder dat de aarde reageert.' : aan.length === 3 ? 'Met alles aan is dat bijna drie keer zoveel als het gas alleen. Het IPCC weegt ook metingen en het verre verleden mee, en komt op 3 graden, waarschijnlijk tussen 2,5 en 4.' : 'De terugkoppelingen versterken ook elkaar: het effect van twee samen is groter dan de som van beide.');
+    $('terug-tekst').textContent = `Een verdubbeling van CO₂ geeft ${graad(dT)} opwarming. ` + (!aan.length ? 'Dat is alleen het gas zelf, zonder dat de aarde reageert.' : aan.length === 3 ? 'Met alles aan is dat bijna drie keer zoveel als het gas alleen. Het IPCC weegt ook metingen en het verre verleden mee, en komt op 3 graden, waarschijnlijk tussen 2,5 en 4.' : (aan.length === 1 ? 'De opwarming door het gas zelf (1,2 graad) wordt hierdoor versterkt.' : 'Zulke versterkingen heten terugkoppelingen. Ze versterken ook elkaar: twee samen doen meer dan de som van beide.'));
     if (!b) return; const X = t => 14 + t / 5 * (b - 40);
     svg.innerHTML = vak(X(2.5), 14, X(4) - X(2.5), 62, '#ffe9a8') + woord(X(3.25), 34, b < 500 ? 'IPCC' : 'waarschijnlijk volgens IPCC', 14.5, 'text-anchor="middle"') + vak(14, 42, X(dT) - 14, 30, warm(dT, -5, 5), 2, 4) + pad(`M${f1(X(1.22))} 42v30`, 'none', 2, T, 'stroke-dasharray="4 4"') + [0, 1, 2, 3, 4, 5].map(v => pad(`M${f1(X(v))} 78v7`) + woord(X(v), 104, v + '°', 15, 'text-anchor="middle"')).join('');
   }

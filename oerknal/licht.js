@@ -13,7 +13,7 @@
   }
   function zet() {
     T = +$('mist').value; vrij = H.vrij(T); const t = H.bijWarmte(T).t / H.JAAR; $('o-mist').textContent = `${K.vast(T)} graden`; $('mist-tijd').textContent = `${K.vast(Math.round(t / 1000) * 1000)} jaar`; $('mist-vrij').textContent = vrij > 0.995 ? 'alle' : vrij < 0.01 ? 'minder dan 1 procent' : `${Math.round(vrij * 100)} procent`;
-    $('mist-tekst').textContent = vrij > 0.95 ? 'Het licht botst steeds op losse elektronen en komt nergens. Het heelal is een gloeiende mist.' : vrij > 0.03 ? 'Protonen vangen elektronen. Er ontstaan atomen, en het licht komt steeds verder.' : 'Bijna alle elektronen zitten vast in atomen. Het licht vliegt rechtdoor, en een deel daarvan komt nu bij ons aan.'; if (K.rustig) teken(0.016);
+    $('mist-tekst').textContent = vrij > 0.95 ? 'Het licht botst steeds op losse elektronen en komt nergens. Het heelal is een gloeiende mist.' : vrij > 0.03 ? 'Protonen vangen elektronen. Er ontstaan atomen, en het licht komt steeds verder.' : 'Bijna alle elektronen zitten vast in atomen. Het licht vliegt rechtdoor, en een deel daarvan komt nu bij ons aan. In het echt ging het iets trager dan in dit proefje: het licht kwam vrij na ongeveer 372.000 jaar.'; if (K.rustig) teken(0.016);
   }
   K.schuif('mist', zet); if (K.rustig) teken(0); else K.loop($('p-mist'), teken);
 })();

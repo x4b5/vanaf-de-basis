@@ -3,7 +3,7 @@
   'use strict';
   const { doek, tekst, stip, lijn } = window.Korrel, $ = id => document.getElementById(id), OUD = 13.79e9, JAAR = 365 * 86400;
   // jaren geleden, wat er gebeurde, kleur
-  const GEBEURD = [[OUD, 'de oerknal', '#ff9a00'], [OUD - 372e3, 'het eerste licht komt vrij', '#ff9a00'], [OUD - 1.5e8, 'de eerste sterren', '#ff9a00'], [4.57e9, 'de zon en de aarde', '#2b5fd9'], [5.4e8, 'dieren met ogen en schelpen', '#0b8f6a'], [6.6e7, 'de grote dinosauriërs sterven uit', '#0b8f6a'],
+  const GEBEURD = [[OUD, 'de oerknal', '#ff9a00'], [OUD - 372e3, 'het licht komt vrij uit de mist', '#ff9a00'], [OUD - 1.5e8, 'de eerste sterren', '#ff9a00'], [4.57e9, 'de zon en de aarde', '#2b5fd9'], [5.4e8, 'dieren met ogen en schelpen', '#0b8f6a'], [6.6e7, 'de grote dinosauriërs sterven uit', '#0b8f6a'],
     [3e7, 'de eerste mensapen', '#0b8f6a'], [6e6, 'onze lijn splitst van die van de chimpansee', '#0b8f6a'], [3e5, 'de eerste mensen zoals wij', '#e0245e'], [1.17e4, 'de eerste akkers', '#e0245e'], [4600, 'de piramide van Cheops', '#e0245e'], [1550, 'het einde van het West-Romeinse rijk', '#e0245e'], [384, 'De Nachtwacht', '#e0245e'], [178, 'de Grondwet van Thorbecke', '#e0245e'], [57, 'mensen op de maan', '#e0245e']];
   const STUK = { jaar: ['Het hele jaar', 1, [0, 1, 2, 3, 4, 5]], dag: ['De laatste dag', 1 / 365, [6, 7, 8]], minuut: ['De laatste minuut', 60 / JAAR, [9, 10, 11]], tel: ['De laatste seconde', 1 / JAAR, [12, 13, 14]] };
   const nl = (n, d = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: d }), M = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];

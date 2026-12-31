@@ -11,7 +11,7 @@
     MATEN.forEach(([m, naam], i) => { const x = X(m), op = i % 2 === 0, laatste = i === 4; t += lijn([[x, op ? 74 : 142], [x, op ? 96 : 166]], K.INKT, laatste ? 4 : 2) + tekst(laatste ? Math.min(x + 40, b - 8) : x, op ? 64 : 186, naam, { maat: smal ? 14.5 : 16, vet: laatste ? 700 : 400, aan: laatste ? 'end' : i ? 'middle' : 'start' }); });
     t += tekst(12, 26, 'Zo groot is nu het gebied dat contact had', { aan: 'start', maat: smal ? 14.5 : 17, vet: 600 }) + tekst(b - 12, 232, 'sterk samengedrukte schaal', { aan: 'end', maat: 14.5 });
     svg.innerHTML = t; $('o-inf').textContent = `${n} keer`;
-    $('inf-tekst').textContent = n === 0 ? 'Zonder inflatie reikt het gebied nu 18 centimeter ver. Hoe kan de hele hemel dan dezelfde temperatuur hebben?' : !raak ? `De ruimte groeit ${n < 14 ? K.veel(2 ** n) : K.macht(Math.round(n * Math.LOG10E * Math.LN2))} keer. Het gebied reikt nu ${K.lengte(s)} ver. Nog niet genoeg: wij zien 46 miljard lichtjaar ver.` : `Genoeg. De ruimte groeit ${K.macht(Math.round(n * Math.LOG10E * Math.LN2))} keer, en alles wat wij zien komt uit één plek die ooit in evenwicht was.`;
+    $('inf-tekst').textContent = n === 0 ? 'Zonder inflatie reikt het gebied nu 18 centimeter ver. Hoe kan de hele hemel dan dezelfde temperatuur hebben?' : !raak ? `De ruimte groeit ${n < 14 ? K.veel(2 ** n) : K.macht(Math.round(n * Math.LOG10E * Math.LN2))} keer. Het gebied reikt nu ${K.lengte(s)} ver. Nog niet genoeg: wij zien 46 miljard lichtjaar ver.` : `Genoeg. De ruimte groeit ${K.macht(Math.round(n * Math.LOG10E * Math.LN2))} keer, en alles wat wij zien komt uit één klein gebied waarin de warmte zich had kunnen verdelen. Daarom is de temperatuur nu overal gelijk.`;
   }
   K.schuif('inf', teken);
 })();

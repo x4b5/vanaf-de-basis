@@ -10,7 +10,7 @@
     const x0 = he ? 14 + heK * hs + r * 3 : 14 + r, kol = Math.floor((b - x0 - 8) / (r * 2.5)); for (let i = 0; i < ph; i++) t += stip(x0 + (i % kol) * r * 2.5, 66 + Math.floor(i / kol) * r * 2.5, r, K.PROTON);
     t += tekst(12, 36, `${he} helium`, { aan: 'start', maat: 17, vet: 600 }) + tekst(b - 12, 36, `${ph} waterstof`, { aan: 'end', maat: 17, vet: 600 });
     svg.innerHTML = t; const y = 200 * x; $('o-hel').textContent = K.duur(s); $('hel-deel').textContent = `${K.rondaf(y, y < 10 ? 2 : 3)} procent`;
-    $('hel-tekst').textContent = y > 23.8 && y < 25.6 ? 'Raak. Zo lang duurde het echt, en in het oudste gas dat we kennen zit 24,6 procent helium.' : s < 170 ? 'Te vroeg. Er zijn nog veel neutronen, dus er ontstaat te veel helium.' : 'Te laat. Losse neutronen vallen uiteen: na ruim tien minuten is de helft weg. Er ontstaat te weinig helium.';
+    $('hel-tekst').textContent = y > 23.8 && y < 25.6 ? 'Raak, op hooguit één procentpunt na. Zo lang duurde het ongeveer ook in het echt: in oud gas is 24,6 procent helium gemeten.' : y >= 25.6 ? 'Te vroeg. Er zijn nog veel neutronen, dus er ontstaat te veel helium.' : 'Te laat. Losse neutronen vallen uiteen: na ruim tien minuten is de helft weg. Er ontstaat te weinig helium.';
   }
   K.schuif('hel', teken); $('hel-echt').addEventListener('click', () => K.zet('hel', Math.log10(216) / 3.7 * 1000));
 
