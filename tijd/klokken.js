@@ -7,7 +7,7 @@
   const groot = $('stationsklok'), begin = performance.now(), PER_SEC = M.grond(1.6) * 1e15;
   function kop() {
     const d = new Date(), sec = d.getSeconds() + d.getMilliseconds() / 1000, min = d.getMinutes() + sec / 60;
-    groot.innerHTML = wijzerplaat(200, 200, 182, { uur: (d.getHours() % 12 + min / 60) / 12, min: min / 60, sec: (rustig ? Math.floor(sec) : sec) / 60, streepjes: 60 });
+    groot.innerHTML = wijzerplaat(200, 200, 182, { uur: (d.getHours() % 12 + min / 60) / 12, min: min / 60, sec: (rustig ? Math.floor(sec) : sec) / 60, streepjes: 60 }); window.T.emaille(groot);
     $('hoofd-voeten').textContent = getal((performance.now() - begin) / 1000 * PER_SEC, 2);
   }
   kop(); if (rustig) setInterval(kop, 1000); else loop(groot, kop);

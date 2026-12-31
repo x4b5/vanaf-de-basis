@@ -2,7 +2,7 @@
    komt uit de beeldpunten zelf: de huid naast de grond, op lichtheid, kleur, en vlekken in twee maten. */
 (function () {
   'use strict';
-  const { $, ruis, bij, w, keuzes, langs, stil, speel } = window.Teken;
+  const { $, ruis, bij, w, keuzes, langs, stil, speel, steentjes } = window.Teken;
   const rgb = (c, a = 1) => `rgba(${c.map(v => Math.round(Math.max(0, Math.min(255, v)))).join(',')},${a})`;
   const keer = (c, f) => c.map(v => v * f);
 
@@ -84,7 +84,7 @@
       l.save(); l.clip(v.p); l.setTransform(1, 0, 0, 1, 0, 0); l.globalCompositeOperation = 'source-over'; l.drawImage(t, 0, 0); l.setTransform(dpr, 0, 0, dpr, 0, 0); l.filter = `blur(${3 * s}px)`; l.lineWidth = 8 * s; l.strokeStyle = 'rgba(30,12,26,.36)'; l.translate(0, 3 * s); l.stroke(v.p); l.lineWidth = 4 * s; l.strokeStyle = 'rgba(255,250,235,.2)'; l.translate(0, -1 * s); l.restore();
       if (st.ruw > 15) for (let k = 4; k < v.lijn.length - 6; k += 3) { const q = v.lijn[k], o = (ruis(k * 7 + i) - .5) * 1.3, r = Math.min(q.r * .16, 2.4 * s) * st.ruw / 70 + .6, x = q.x - Math.sin(q.h) * q.r * o, y = q.y + Math.cos(q.h) * q.r * o; l.fillStyle = 'rgba(30,12,26,.34)'; l.beginPath(); l.arc(x, y + r * .7, r, 0, 7); l.fill(); l.fillStyle = 'rgba(255,248,230,.24)'; l.beginPath(); l.arc(x, y - r * .2, r * .8, 0, 7); l.fill(); }
     });
-    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(laag, 0, 0); c.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(laag, 0, 0); c.restore(); steentjes(c, c.canvas.width, c.canvas.height, 5.4 * W * dpr / (c.canvas.clientWidth || W));
     const b = kleur(st.licht, st.tint); oog(c, dx + 192 * s, dy + 132 * s, 8.5 * s, dicht, b); oog(c, dx + 247 * s, dy + 130 * s, 8.5 * s, dicht, b);
     return t;
   }

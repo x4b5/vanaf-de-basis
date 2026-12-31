@@ -1,15 +1,15 @@
 /* Raad de richting van een film, en laat een gas los dat je precies kunt terugspoelen. Het gas zelf staat in model.js. */
 (function () {
   'use strict';
-  const { K, $, rustig, f1, streep, tekst, vak, doek, canvas, getal, veel, macht, duur, loop } = window.T, { Gas, B, H, JAAR } = window.Model;
+  const { K, $, rustig, f1, streep, tekst, vak, doek, canvas, getal, veel, macht, duur, loop, grond, goud, druppel } = window.T, { Gas, B, H, JAAR } = window.Model;
 
   function teken(el, gas, { schot = false, merk = -1 } = {}) {
     const [c, b, h] = canvas(el), m = 8, s = Math.min((b - 2 * m) / B, (h - 2 * m) / H), x0 = (b - B * s) / 2, y0 = (h - H * s) / 2;
-    c.fillStyle = '#fff'; c.fillRect(0, 0, b, h); c.fillStyle = '#eafaf2'; c.fillRect(x0, y0, B * s, H * s);
-    c.strokeStyle = K.inkt; c.lineWidth = 6; c.strokeRect(x0, y0, B * s, H * s);
-    if (schot) { c.beginPath(); c.moveTo(b / 2, y0); c.lineTo(b / 2, y0 + H * s); c.stroke(); } else { c.lineWidth = 2; c.setLineDash([3, 9]); c.beginPath(); c.moveTo(b / 2, y0 + 6); c.lineTo(b / 2, y0 + H * s - 6); c.stroke(); c.setLineDash([]); }
+    c.fillStyle = '#fff'; c.fillRect(0, 0, b, h); c.fillStyle = '#eafaf2'; c.fillRect(x0, y0, B * s, H * s); grond(c, x0, y0, B * s, H * s);
+    c.beginPath(); c.rect(x0, y0, B * s, H * s); goud(c);
+    if (schot) { c.beginPath(); c.moveTo(b / 2, y0); c.lineTo(b / 2, y0 + H * s); goud(c); } else { c.strokeStyle = K.inkt; c.lineWidth = 2; c.setLineDash([3, 9]); c.beginPath(); c.moveTo(b / 2, y0 + 6); c.lineTo(b / 2, y0 + H * s - 6); c.stroke(); c.setLineDash([]); }
     const r = gas.r * s * 0.92;
-    for (let i = 0; i < gas.n; i++) { c.beginPath(); c.arc(x0 + gas.x[i] * s, y0 + gas.y[i] * s, r, 0, 7); c.fillStyle = i === merk ? K.geel : K.groen; c.fill(); if (i === merk) { c.lineWidth = 3; c.strokeStyle = K.inkt; c.stroke(); } }
+    for (let i = 0; i < gas.n; i++) { c.beginPath(); c.arc(x0 + gas.x[i] * s, y0 + gas.y[i] * s, r, 0, 7); c.fillStyle = i === merk ? K.geel : K.groen; c.fill(); if (i === merk) { c.lineWidth = 3; c.strokeStyle = K.inkt; c.stroke(); } else druppel(c, x0 + gas.x[i] * s, y0 + gas.y[i] * s, r); }
   }
 
   /* ---- raad de richting ---- */

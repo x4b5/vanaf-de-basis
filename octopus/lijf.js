@@ -53,7 +53,7 @@
     s += arm(O, 1) + arm(V, 1) + pad(midden(V, 0, .8), 'none', 16, '#fff') + pad(midden(V, 0, .82), 'none', 9, K.zenuw) + reeks(11, i => { const p = V[4 + i * 6]; return rond(p.x - Math.sin(p.h) * p.r * .42, p.y + Math.cos(p.h) * p.r * .42, Math.max(2.5, p.r * .14), K.zenuw); }) + pad(`M594 206C630 206 660 216 ${f1(V[0].x)} ${f1(V[0].y)}`, 'none', 7, K.zenuw);
     const m = Math.max(17, 14.5 / z);
     DELEN.forEach((d, i) => { let [x, y] = d[3]; const naar = d[2].slice(); if (smal && i === 15) { x = 744; y = 176; naar[0] = 750; naar[1] = 243; } const nr = i + 1; s += bordje({ x: Math.max(m + 6, x), y: Math.max(m + 4, y), n: nr, naam: smal ? '' : d[0], naar, maat: m, aan: nr === aan, links: false }); });
-    svg.innerHTML = s;
+    svg.innerHTML = s; window.Teken.leg(svg);
   }
   plaat('d-svg', 'd-lijst', 'd-tekst', DELEN, lijf);
 
