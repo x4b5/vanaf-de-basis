@@ -4,7 +4,7 @@
   const T = window.Teken, { vlak, lijn, stip, balk, stuk, mens, zeg, INK, BLAUW, GEEL, ROOD, GROEN, ROZE } = T;
   const deur = (x, y, b, h, k) => balk(x, y, b, h, k, 3) + stip(x + b - 9, y + h / 2, 4, INK);
   const bed = { lucht: '#b9c8f5', vloer: '#8798d6', stukken: () =>
-    stuk(balk(236, 84, 128, 92, '#5d74c9', 4) + stip(326, 116, 20, GEEL) + stip(317, 110, 17, '#5d74c9') + stip(262, 108, 3, '#fff') + stip(280, 146, 3, '#fff') + stip(346, 156, 3, '#fff') + lijn('M300 84V176M236 130H364', '#fff', 5) + balk(230, 78, 140, 8, '#fff') + balk(230, 172, 140, 10, '#fff'), 'boven', 0) +
+    stuk(balk(236, 84, 128, 92, '#5d74c9', 4) + vlak('M330 96A20 20 0 1 1 306 118A17 17 0 0 0 330 96Z', GEEL) + stip(262, 108, 3, '#fff') + stip(280, 146, 3, '#fff') + stip(346, 156, 3, '#fff') + lijn('M300 84V176M236 130H364', '#fff', 5) + balk(230, 78, 140, 8, '#fff') + balk(230, 172, 140, 10, '#fff'), 'boven', 0) +
     stuk(balk(136, 196, 18, 128, '#8a5a30', 4) + balk(446, 236, 18, 88, '#8a5a30', 4) + balk(146, 284, 308, 26, '#8a5a30', 3) + balk(154, 262, 292, 26, '#fff', 6) + balk(160, 238, 84, 30, '#fff', 13) + stip(212, 230, 24, '#f3c9a6') + lijn('M216 226q7 5 13 0', INK, 3) + vlak('M236 270Q250 212 310 224Q380 232 446 246V292H236Z', BLAUW), 'onder', 1) };
   const S = {
     keuken: { tekst: 'Je staat in de keuken van je oude school. Een keuken had die school nooit.', lucht: '#fff3c4', vloer: '#e6c98a', stukken: () =>

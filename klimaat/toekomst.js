@@ -1,7 +1,7 @@
 /* De knoppen van de toekomst, wat een graad betekent, de dijk en het kantelen. */
 (function () {
   'use strict';
-  const { $, T, nl, graad, pad, vlek, vak, rond, woord, omrand, pijl, warm, kleur, maat, bij, op, w, keuzes, f1 } = window.Teken, K = window.Klimaat;
+  const { $, T, nl, graad, pad, vlek, vak, rond, woord, omrand, pijl, warm, kleur, maat, bij, op, w, keuzes, f1, glad, steken, kring, garen } = window.Teken, K = window.Klimaat;
 
   /* ---- Uitstoot, CO₂ en temperatuur onder elkaar ---- */
   const PAD = { gelijk: [2027, 0, 0], traag: [2030, -2.5, 20], snel: [2027, -4.4, 50], stop: [2027, -100, 0] };
@@ -17,13 +17,13 @@
     const svg = $('toekomst-svg'), b = maat(svg, 560); if (!b) return;
     const l = 46, re = b - (b < 560 ? 12 : 20), X = j => l + (j - 1970) / 130 * (re - l), rij = [[38, 112, 0, 90, [0, 40, 80], 'uitstoot, miljard ton CO₂ per jaar'], [204, 112, 300, 800, [300, 500, 700], 'CO₂ in de lucht, ppm'], [370, 150, 0, 3.6, [0, 1, 2, 3], 'opwarming in graden']];
     const reeks = [VROEGER.map(j => K.uitstootVroeger(j) * 3.664).concat(r.E), K.vroeger().ppm.slice(120).concat(r.ppm), K.GEMETEN.slice(120).concat(r.T)];
-    let s = vak(X(2026), 0, X(2100) - X(2026), 520, '#fff');
+    let s = vak(X(2026), 0, X(2100) - X(2026), 520, '#fffdf4');
     rij.forEach(([y, h, a, z, as, naam], n) => {
       const Y = v => y + h - (Math.min(z, Math.max(a, v)) - a) / (z - a) * h, P = reeks[n].map((v, i) => [X(1970 + i), Y(v), v]);
       if (n === 2) s += P.map(([x, q, v], i) => vak(x - 1, q, (re - l) / 130 + 1.6, y + h - q, warm(v - 1.5, -3, 3))).join('');
-      else s += vlek(`M${f1(P[0][0])} ${y + h}L${P.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L')}V${y + h}Z`, n ? '#d9dfe3' : '#c3ccd2');
+      else s += glad(`M${f1(P[0][0])} ${y + h}L${P.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L')}V${y + h}Z`, n ? '#c9d3da' : '#a9b6bf');
       if (n === 2) s += [1.5, 2].map(v => pad(`M${l} ${f1(Y(v))}H${re}`, 'none', 1.5, T, 'stroke-dasharray="5 5"') + woord(l + 6, Y(v) - 5, v === 2 ? '2 graden' : '1,5 graad', 14.5)).join('');
-      s += pad('M' + P.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L'), 'none', 3) + pad(`M${l} ${y + h}H${re}`, 'none', 1.5) + as.map(v => woord(l - 7, Y(v) + 5, v, 14.5, 'text-anchor="end"')).join('') + woord(6, y - 14, naam, 15, 'class="vet"');
+      s += pad('M' + P.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L'), 'none', 4) + garen('M' + P.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L'), 4) + pad(`M${l} ${y + h}H${re}`, 'none', 1.5) + as.map(v => woord(l - 7, Y(v) + 5, v, 14.5, 'text-anchor="end"')).join('') + woord(6, y - 14, naam, 15, 'class="vet"');
       const e = P[P.length - 1]; s += rond(e[0], e[1], 6, '#ffd23f', 2.5) + woord(re - 4, Math.max(y - 2, e[1] - 12), n === 2 ? nl(e[2], 1) : nl(e[2]), 15, `text-anchor="end" class="vet" ${omrand}`);
     });
     s += pad(`M${f1(X(2026))} 24V520`, 'none', 1.5, T, 'stroke-dasharray="3 6"') + [1980, 2026, 2060, 2100].map(j => woord(X(j), 544, j === 2026 ? 'nu' : j, 14.5, `text-anchor="${j === 2100 ? 'end' : 'middle'}"`)).join('');
@@ -58,17 +58,21 @@
     const svg = $('dijk-svg'), b = maat(svg, b => b < 560 ? 330 : 400); if (!b) return;
     const h = b < 560 ? 330 : 400, Y = m => 26 + (12.5 - m) / 17.5 * (h - 40), kr = b * (b < 560 ? .6 : .5), d0 = b * (b < 560 ? .5 : .4), s4 = Y(0) - Y(4.55), top = 9, hel = (b < 560 ? 9 : 24);
     let s = vak(0, 0, b, h, '#eaf5fa');
-    s += vlek(`M0 ${Y(-4)}Q${b * .2} ${Y(-3.6)} ${d0 - hel * 4} ${Y(-1.5)}L${kr - 14} ${Y(top)}H${kr + 14}L${kr + 14 + hel * 5} ${Y(-1.5)}H${b}V${h}H0Z`, '#b98d5b');
+    s += glad(`M0 ${Y(-4)}Q${b * .2} ${Y(-3.6)} ${d0 - hel * 4} ${Y(-1.5)}L${kr - 14} ${Y(top)}H${kr + 14}L${kr + 14 + hel * 5} ${Y(-1.5)}H${b}V${h}H0Z`, '#b98d5b');
     const zeeRand = m => { const x0 = d0 - hel * 4, x1 = kr - 14, q = (m + 1.5) / (top + 1.5); return x0 + (x1 - x0) * Math.min(1, q); };
     const storm = 4.55 + z, x2 = zeeRand(storm);
-    s += vlek(`M0 ${Y(z)}H${f1(zeeRand(z))}L${d0 - hel * 4} ${Y(-1.5)}Q${b * .2} ${Y(-3.6)} 0 ${Y(-4)}Z`, '#2f86c1');
+    s += glad(`M0 ${Y(z)}H${f1(zeeRand(z))}L${d0 - hel * 4} ${Y(-1.5)}Q${b * .2} ${Y(-3.6)} 0 ${Y(-4)}Z`, '#2f86c1');
+    // ingeweven golfjes in de zee en grondlagen in de dijk
+    const zy = Math.max(Y(z), z ? Y(0) : 0);
+    for (let r = 0; r < 4; r++) for (let x = 14 + r % 2 * 17; x < zeeRand(-1.4) - 26; x += 34) if (zy + 32 + r * 15 < Y(-4 + (x + 30) / (d0 - hel * 4) * 2.5) - 6) s += pad(`M${x} ${f1(zy + 34 + r * 15)}l7 -5l7 5l7 -5`, 'none', 2.2, '#8cc4e6');
+    for (let r = 0; r < 5; r++) { const m = 7 - r * 2.1, u = (top - m) / (top + 1.5); s += pad(`M${f1(kr - 14 - (kr - 14 - d0 + hel * 4) * u + 12)} ${f1(Y(m))}H${f1(kr + 14 + hel * 5 * u - 12)}`, 'none', 3, r % 2 ? '#d3ab78' : '#94683a', 'stroke-dasharray="10 7"'); }
     s += pad(`M0 ${Y(storm)}H${f1(storm > top ? b : x2)}`, 'none', 3, '#174a78', 'stroke-dasharray="8 7"');
     s += pad(`M${d0 - hel * 4} ${Y(-1.5)}L${kr - 14} ${Y(top)}H${kr + 14}L${kr + 14 + hel * 5} ${Y(-1.5)}H${b}`, 'none', 6, '#5f9c4f');
     if (z) s += pad(`M0 ${Y(0)}H${f1(zeeRand(0))}`, 'none', 2, '#fff', 'stroke-dasharray="5 6"');
     if (h1) s += vak(8, Y(h1), 9, Y(a) - Y(h1), '#ffd23f', 1.5, 3);
     // huis in de polder: 7 meter hoog
     const hx = b - (b < 560 ? 66 : 150), hb = b < 560 ? 46 : 74, v = Y(-1.5);
-    s += vak(hx, Y(2.5), hb, v - Y(2.5), '#fff', 2.5) + vlek(`M${hx - 7} ${Y(2.5)}L${hx + hb / 2} ${Y(5.5)}L${hx + hb + 7} ${Y(2.5)}Z`, '#8fa3b0') + vak(hx + hb * .15, Y(1.4), hb * .25, Y(.1) - Y(1.4), '#cfe7f3', 2) + vak(hx + hb * .6, Y(.7), hb * .25, v - Y(.7), '#ffd23f', 2);
+    s += vak(hx, Y(2.5), hb, v - Y(2.5), '#fff', 2.5) + glad(`M${hx - 7} ${Y(2.5)}L${hx + hb / 2} ${Y(5.5)}L${hx + hb + 7} ${Y(2.5)}Z`, '#8fa3b0') + vak(hx + hb * .15, Y(1.4), hb * .25, Y(.1) - Y(1.4), '#cfe7f3', 2) + vak(hx + hb * .6, Y(.7), hb * .25, v - Y(.7), '#ffd23f', 2);
     [0, 5, 10].forEach(m => { s += pad(`M${b - 8} ${Y(m)}h8`, 'none', 2) + woord(b - 12, Y(m) + 5, m === 10 ? '10 m' : m, 14.5, `text-anchor="end" ${omrand}`); });
     s += woord(24, Y(storm) - 8, b < 560 ? `storm: ${nl(storm, 2)} m` : `storm als in 1953: ${nl(storm, 2)} m`, 14.5, 'class="vet" ' + omrand) + woord(24, Math.max(Y(z), z ? Y(0) : 0) + 20, z ? `zee: +${nl(z * 100)} cm` : 'zeeniveau', 14.5, 'class="vet wit"') + woord(kr, Y(top) - 10, 'dijk, 9 m', 14.5, 'text-anchor="middle" class="vet"');
     if (b > 560) s += woord(hx + hb / 2, Y(-1.5) + 24, 'polder, 1,5 m onder NAP', 14.5, 'text-anchor="middle"');
@@ -85,7 +89,7 @@
     $('sneeuw-tekst').textContent = wit ? `De aarde is een sneeuwbal van ${graad(Tp, 0)}. Al dat wit kaatst het zonlicht terug` + (z > .925 ? '. De zon is weer minstens even sterk als toen het nog warm was, en toch blijft alles bevroren.' : ', en daardoor blijft het koud. Probeer de zon weer op 100 procent te zetten.') : oud < -5 ? `Het ijs is verdwenen en de aarde schiet door naar ${graad(Tp, 0)}.` : z < 1 ? `Iets minder zon, en het wordt ${graad(Tp, 0)}. Het ijs groeit, maar de planeet houdt stand.` : `Het is gemiddeld ${graad(Tp, 0)}. Draai de zon langzaam zachter.`;
     const svg = $('sneeuw-svg'), b = maat(svg, 300);
     if (b) { const R = 104, cx = b / 2, cy = 150, r = Math.max(0, .12 + ijs * .95);
-      svg.innerHTML = vak(0, 0, b, 300, '#e4f1f7') + rond(-60, 40, 60 + 90 * z, '#ffd23f') + `<clipPath id="sn"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#sn)">` + rond(cx, cy, R, '#2f86c1') + vlek(`M${cx - 70} ${cy - 40}q40 -34 78 -6q10 34 -24 40q-6 26 -34 14q-34 -10 -20 -48ZM${cx + 26} ${cy + 8}q40 -14 58 14q-6 40 -36 46q-34 -20 -22 -60Z`, '#6d9a5c') + vak(cx - R, cy - R, 2 * R, R * r, '#fff') + vak(cx - R, cy + R * (1 - r), 2 * R, R * r + 2, '#fff') + '</g>' + rond(cx, cy, R, 'none', 2.5) + woord(cx, cy + 9, graad(Tp, 0), 26, 'text-anchor="middle" class="vet" ' + omrand); }
+      svg.innerHTML = vak(0, 0, b, 300, '#e4f1f7') + rond(-60, 40, 76 + 90 * z, '#ffe58a') + rond(-60, 40, 60 + 90 * z, '#ffcb2e') + rond(cx, cy, R + 4, T) + `<clipPath id="sn"><path d="${steken(kring(cx, cy, R))}"/></clipPath><g clip-path="url(#sn)">` + rond(cx, cy, R, '#2f86c1') + vlek(`M${cx - 70} ${cy - 40}q40 -34 78 -6q10 34 -24 40q-6 26 -34 14q-34 -10 -20 -48ZM${cx + 26} ${cy + 8}q40 -14 58 14q-6 40 -36 46q-34 -20 -22 -60Z`, '#6d9a5c') + vak(cx - R, cy - R, 2 * R, R * r, '#fff') + vak(cx - R, cy + R * (1 - r), 2 * R, R * r + 2, '#fff') + '</g>' + rond(cx, cy, R, 'none', 2.5) + woord(cx, cy + 9, graad(Tp, 0), 26, 'text-anchor="middle" class="vet" ' + omrand); }
     window.tekenGrafiek($('g-sneeuw'), { x: [80, 145], y: [-50, 50], xas: [80, 100, 120, 140].map(v => [v, v]), yas: [-40, -20, 0, 20, 40].map(v => [v, nl(v)]), xnaam: 'zonkracht in procent', ynaam: 'gemiddelde temperatuur', lijnen: [{ pt: heen, kleur: '#d6322b', naam: 'van warm naar koud', bij: [81, 28] }, { pt: terug, kleur: '#1f6fae', stippel: true, naam: 'van koud naar warm', bij: [101, -40] }], punten: [{ x: z * 100, y: Tp, kleur: '#ffd23f' }] });
   }
   $('zonkracht').addEventListener('input', sneeuw); bij(sneeuw);

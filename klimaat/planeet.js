@@ -1,19 +1,20 @@
 /* De strepen in de kop, de planeet die je opbouwt, de luchtlaag en de terugkoppelingen. */
 (function () {
   'use strict';
-  const { $, T, nl, graad, pad, vlek, vak, rond, woord, omrand, pijl, golf, warm, kleur, maat, bij, op, w, keuzes, f1 } = window.Teken, K = window.Klimaat;
+  const { $, T, nl, graad, pad, vlek, vak, rond, woord, omrand, pijl, golf, warm, kleur, maat, bij, op, w, keuzes, f1, steken, kring, weef, garen, franje } = window.Teken, K = window.Klimaat;
 
   /* ---- Elk jaar een streep ---- */
   const G = K.GEMETEN, streepKleur = t => kleur(.06 + (t + .35) / 1.95 * .94);
   let gekozen = G.length - 1;
   bij(function strepen() {
-    const svg = $('strepen'), b = svg.clientWidth, h = svg.clientHeight; if (!b) return;
-    svg.setAttribute('viewBox', `0 0 ${b} ${h}`);
+    const svg = $('strepen'), b = svg.clientWidth, H = svg.clientHeight, F = 20, h = H - F; if (!b) return;
+    svg.setAttribute('viewBox', `0 0 ${b} ${H}`); svg.dataset.franje = F;
     const s = b / G.length, Y = t => h - 34 - (t + .35) / 1.95 * (h - 64), t = G[gekozen], x = (gekozen + .5) * s;
-    svg.innerHTML = G.map((v, i) => vak(i * s, 0, s + .6, h, streepKleur(v))).join('') +
-      pad('M' + G.map((v, i) => f1((i + .5) * s) + ' ' + f1(Y(v))).join('L'), 'none', 5, T, 'opacity=".5"') + pad('M' + G.map((v, i) => f1((i + .5) * s) + ' ' + f1(Y(v))).join('L'), 'none', 2.4, '#fff') +
+    svg.innerHTML = franje(G.map(streepKleur), b, h, F) + G.map((v, i) => vak(i * s, 0, s + .6, h, streepKleur(v))).join('') +
+      pad('M' + G.map((v, i) => f1((i + .5) * s) + ' ' + f1(Y(v))).join('L'), 'none', 5, T, 'opacity=".5"') + pad('M' + G.map((v, i) => f1((i + .5) * s) + ' ' + f1(Y(v))).join('L'), 'none', 3, '#fff') +
       pad(`M${f1(x)} 0V${h}`, 'none', 2, T, 'stroke-dasharray="3 6"') + rond(x, Y(t), 8, '#ffd23f', 3) +
       [1850, 1900, 1950, 2000].map(j => woord(Math.max(8, (j - 1850 + .5) * s), h - 10, j, 15, omrand + (j === 1850 ? '' : ' text-anchor="middle"') + ' class="vet"')).join('');
+    weef(svg);
   });
   function jaar(i) {
     gekozen = Math.min(G.length - 1, Math.max(0, i)); const t = G[gekozen], j = 1850 + gekozen;
@@ -41,13 +42,13 @@
     const b = maat(svg, b => b < 560 ? 330 : 400); if (!b) return;
     const klein = b < 560, h = klein ? 330 : 400, R = klein ? 62 : 92, cx = b * (klein ? .53 : .52), cy = h / 2, schaal = (klein ? 34 : 52) / 340, land = warm(t, -45, 45);
     const thermo = b - (klein ? 34 : 60), ty = v => h - 46 - (v + 60) / 110 * (h - 80);
-    let s = vak(0, 0, b, h, '#e4f1f7') + rond(-h * .62, cy, h * .82, '#ffe58a') + rond(-h * .62, cy, h * .74, '#ffd23f') + woord(12, cy + 5, 'zon', 16, 'class="vet"');
+    let s = vak(0, 0, b, h, '#e4f1f7') + rond(-h * .62, cy, h * .82, '#ffe58a') + rond(-h * .62, cy, h * .775, '#ffdb5e') + rond(-h * .62, cy, h * .73, '#ffcb2e') + woord(12, cy + 5, 'zon', 16, 'class="vet"');
     s += pijl(h * .24, cy, cx - R - 6, cy, 340 * schaal, '#f5b700');
     if (alb > .005) s += pijl(cx - R * .62, cy - R * .82, h * .22, 26, 340 * alb * schaal, '#fbe08c');
     if (lucht) s += rond(cx, cy, R * 1.26, '#a7d3ea') + rond(cx, cy, R * 1.13, '#cfe7f3');
     s += rond(cx, cy, R, land, 2.5);
     if (alb > .005) { const n = Math.min(1, alb / .6), wolk = (x, y, m) => vlek(`M${f1(x - 20 * m)} ${f1(y)}a${f1(8 * m)} ${f1(8 * m)} 0 0 1 ${f1(7 * m)} ${f1(-8 * m)}a${f1(11 * m)} ${f1(11 * m)} 0 0 1 ${f1(21 * m)} ${f1(-1 * m)}a${f1(7 * m)} ${f1(7 * m)} 0 0 1 ${f1(9 * m)} ${f1(9 * m)}Z`, '#fff');
-      s += `<clipPath id="bol"><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${R - 1.5}"/></clipPath><g clip-path="url(#bol)">` + vak(cx - R, cy - R, 2 * R, R * (.1 + .5 * n), '#fff') + vak(cx - R, cy + R * (.9 - .5 * n), 2 * R, R, '#fff') + '</g>' + wolk(cx - R * .3, cy - R * .12, R / 62 * (.5 + n * .6)) + wolk(cx + R * .32, cy + R * .24, R / 62 * (.5 + n * .6)); }
+      s += `<clipPath id="bol"><path d="${steken(kring(cx, cy, R))}"/></clipPath><g clip-path="url(#bol)">` + vak(cx - R, cy - R, 2 * R, R * (.1 + .5 * n), '#fff') + vak(cx - R, cy + R * (.9 - .5 * n), 2 * R, R, '#fff') + '</g>' + wolk(cx - R * .3, cy - R * .12, R / 62 * (.5 + n * .6)) + wolk(cx + R * .32, cy + R * .24, R / 62 * (.5 + n * .6)); }
     const uit = 340 * (1 - alb) * schaal, u0 = cx + R * (lucht ? 1.32 : 1.05);
     s += pijl(u0, cy, Math.min(thermo - (klein ? 22 : 46), u0 + (klein ? 60 : 150)), cy, uit, '#e0402f');
     if (lucht) s += golf(cx + R * .55, cy - R * .88, cx + R * .86, cy - R * 1.2, '#e0402f', 3.5, 2) + golf(cx + R * 1.12, cy - R * .8, cx + R * .8, cy - R * .5, '#e0402f', 3.5, 2) + golf(cx + R * .55, cy + R * .88, cx + R * .86, cy + R * 1.2, '#e0402f', 3.5, 2) + golf(cx + R * 1.12, cy + R * .8, cx + R * .8, cy + R * .5, '#e0402f', 3.5, 2);
@@ -88,7 +89,7 @@
   const TERUG = { damp: 1.30, ijs: .35, wolk: .42 }, PLANCK = 3.22;
   const lijst = () => Object.keys(TERUG).filter(k => $('t-' + k).getAttribute('aria-pressed') === 'true');
   const doekje = { damp: () => vak(0, 90, 300, 50, '#2f86c1') + vlek('M0 92q25 -10 50 0t50 0t50 0t50 0t50 0t50 0V140H0Z', '#2f86c1') + [50, 120, 190, 255].map((x, i) => pad(`M${x} 80q-9 -10 0 -20t0 -20t0 -18`, 'none', 5, i % 2 ? '#f3a27f' : '#e2654d')).join(''), ijs: () => vak(0, 84, 300, 56, '#174a78') + vlek('M0 84L24 66H118L150 84L140 104H0Z', '#fff') + vlek('M178 84l12 -10h34l14 10l-8 10h-46Z', '#fff') + pijl(96, 6, 78, 60, 12, '#f5b700') + pijl(56, 58, 34, 14, 10, '#fbe08c') + pijl(262, 6, 256, 82, 12, '#f5b700'), wolk: () => vak(0, 116, 300, 24, '#6d9a7c') + vlek('M46 72a22 22 0 0 1 18 -26a34 34 0 0 1 64 -8a26 26 0 0 1 34 14a20 20 0 0 1 8 20Z', '#fff') + vlek('M200 44a14 14 0 0 1 14 -14a20 20 0 0 1 38 0a12 12 0 0 1 14 14Z', '#fff') + golf(110, 112, 110, 80, '#e0402f', 4, 2) + golf(232, 112, 232, 56, '#e0402f', 4, 3) };
-  Object.keys(TERUG).forEach(k => { const e = $('t-' + k); e.querySelector('svg').innerHTML = doekje[k](); e.addEventListener('click', () => { e.setAttribute('aria-pressed', e.getAttribute('aria-pressed') !== 'true'); terug(); }); });
+  Object.keys(TERUG).forEach(k => { const e = $('t-' + k); e.querySelector('svg').innerHTML = doekje[k](); weef(e.querySelector('svg')); e.addEventListener('click', () => { e.setAttribute('aria-pressed', e.getAttribute('aria-pressed') !== 'true'); terug(); }); });
   function terug() {
     const aan = lijst(), l = PLANCK - aan.reduce((s, k) => s + TERUG[k], 0), dT = K.F2 / l, svg = $('terug-svg'), b = maat(svg, 120);
     $('terug-tekst').textContent = `Een verdubbeling van CO₂ geeft ${graad(dT)} opwarming. ` + (!aan.length ? 'Dat is alleen het gas zelf, zonder dat de aarde reageert.' : aan.length === 3 ? 'Met alles aan is dat bijna drie keer zoveel als het gas alleen. Het IPCC weegt ook metingen en het verre verleden mee, en komt op 3 graden, waarschijnlijk tussen 2,5 en 4.' : (aan.length === 1 ? 'De opwarming door het gas zelf (1,2 graad) wordt hierdoor versterkt.' : 'Zulke versterkingen heten terugkoppelingen. Ze versterken ook elkaar: twee samen doen meer dan de som van beide.'));
