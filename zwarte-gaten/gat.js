@@ -1,5 +1,5 @@
 /* De basis van deze map: natuurconstanten, het gekozen zwarte gat, getallen in gewone taal en tekenhulp.
-   Tekenstijl: ruitjespapier. Blauwe lijnen zijn de ruimte, oranje is licht, roze is wie of wat er valt, en alleen het gat is bijna zwart. */
+   Tekenstijl: zeefdruk, zie kunst.js. Blauwe lijnen zijn de ruimte, oranje is licht, roze is wie of wat er valt, en alleen het gat is bijna zwart. */
 (function () {
   'use strict';
   const G = 6.6743e-11, C = 299792458, ZON = 1.98847e30, JAAR = 31557600;
@@ -33,7 +33,7 @@
 
   const pad = (d, vul = 'none', dik = 0, lijn = INKT, extra = '') => `<path d="${d}" fill="${vul}" stroke="${dik ? lijn : 'none'}" stroke-width="${dik}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
   const rond = (x, y, r, vul, dik = 0, lijn = INKT, extra = '') => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${vul}" stroke="${dik ? lijn : 'none'}" stroke-width="${dik}" ${extra}/>`;
-  const tekst = (x, y, t, { maat = 16, aan = 'middle', vet = 400, kleur = '' } = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${aan}" style="font-size:${maat}px;font-weight:${vet}${kleur ? `;fill:${kleur}` : ''}">${t}</text>`;
+  const tekst = (x, y, t, { maat = 16, aan = 'middle', vet = 400, kleur = '' } = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${aan}" style="font-size:${maat}px;font-weight:${vet}${kleur ? `;fill:${kleur}` : ';paint-order:stroke;stroke:#fff3da;stroke-width:4px;stroke-linejoin:round'}">${t}</text>`;
   const punten = p => p.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join('');
   /* een tekening op ware grootte: 1 punt is 1 pixel */
   const doek = (svg, h) => { const b = Math.max(120, Math.round(svg.clientWidth)); svg.setAttribute('viewBox', `0 0 ${b} ${h}`); svg.style.height = h + 'px'; return b; };

@@ -1,7 +1,7 @@
 /* Doorsnede van een zwart gat met schijf en stralen. De binnenste maten zijn op schaal: horizon 1, lichtring 1,5, laatste stabiele baan 3. */
 (function () {
   'use strict';
-  const { $, nu, bij, INKT, LICHT, GEEL, ROZE, BLAUW, GROEN, RASTER, C, lengte, doek, pad, rond, tekst, opnieuw } = window.Gat, { bordje } = window.Helder, el = $('p-snee');
+  const { $, nu, bij, INKT, LICHT, GEEL, ROZE, BLAUW, GROEN, RASTER, C, lengte, doek, pad, rond, tekst, opnieuw, PAPIER, LIJN, stippen, korrel } = window.Gat, { bordje } = window.Helder, el = $('p-snee');
   const DEEL = [
     ['Horizon', g => `De grens waarachter niets meer terugkomt. Er is daar geen oppervlak dat je kunt aanraken, alleen een grens. Doorsnede ${lengte(2 * g.rs)}.`],
     ['Singulariteit', () => 'Volgens de vergelijkingen eindigt alles hier, bij een oneindige kromming. De meeste natuurkundigen lezen dat als een teken dat de theorie hier ophoudt.'],
@@ -12,16 +12,16 @@
   let aan = 0;
   function teken() {
     const smal = el.clientWidth < 640, h = smal ? 400 : 520, b = doek(el, h), x = b / 2, y = h / 2, s = smal ? 34 : Math.min(74, b / 15), op = i => aan === i;
-    let t = pad(Array.from({ length: 40 }, (_, i) => `M${x + (i - 20) * s} 0V${h}M0 ${y + (i - 20) * s}H${b}`).join(''), 'none', 1, '#d5deff');
+    let t = pad(Array.from({ length: 40 }, (_, i) => `M${x + (i - 20) * s} 0V${h}M0 ${y + (i - 20) * s}H${b}`).join(''), 'none', 1, LIJN) + stippen(x, y, 1.2 * s, 4.6 * s, '#a9bcff');
     t += [-1, 1].map(k => `<linearGradient id="heet${k}" x1="${k < 0 ? 1 : 0}" x2="${k < 0 ? 0 : 1}"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd257"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>`).join('');
     [-1, 1].forEach(k => { // stralen, van smal naar breed
-      t += pad(`M${x - 0.42 * s} ${y + k * 0.95 * s}C${x - 0.7 * s} ${y + k * 2 * s} ${x - 1.1 * s} ${y + k * 3 * s} ${x - 1.5 * s} ${k < 0 ? -10 : h + 10}H${x + 1.5 * s}C${x + 1.1 * s} ${y + k * 3 * s} ${x + 0.7 * s} ${y + k * 2 * s} ${x + 0.42 * s} ${y + k * 0.95 * s}Z`, '#d9c9ff', op(5) ? 4 : 0) + pad(`M${x - 0.16 * s} ${y + k * 1.02 * s}L${x - 0.5 * s} ${k < 0 ? -10 : h + 10}H${x + 0.5 * s}L${x + 0.16 * s} ${y + k * 1.02 * s}Z`, '#a98bff');
+      t += pad(`M${x - 0.42 * s} ${y + k * 0.95 * s}C${x - 0.7 * s} ${y + k * 2 * s} ${x - 1.1 * s} ${y + k * 3 * s} ${x - 1.5 * s} ${k < 0 ? -10 : h + 10}H${x + 1.5 * s}C${x + 1.1 * s} ${y + k * 3 * s} ${x + 0.7 * s} ${y + k * 2 * s} ${x + 0.42 * s} ${y + k * 0.95 * s}Z`, '#d3c2ff', op(5) ? 4 : 0) + stippen(x, y + k * 1.1 * s, 0, 5.6 * s, '#a98bff', 6, 0.6, (px, py) => (py - y) * k > s && Math.abs(px - x) < 0.3 * s + 0.24 * Math.abs(py - y) - 0.1 * s) + pad(`M${x - 0.16 * s} ${y + k * 1.02 * s}L${x - 0.5 * s} ${k < 0 ? -10 : h + 10}H${x + 0.5 * s}L${x + 0.16 * s} ${y + k * 1.02 * s}Z`, '#a98bff');
       const X = q => x + k * q * s, ver = b / 2 / s + 1; const wig = (a, e, k1, d0) => pad(`M${X(a)} ${y}C${X(a + 0.7)} ${y - d0 * s} ${X(e - 1)} ${y - d0 * 2.1 * s} ${X(e)} ${y - d0 * 2.6 * s}V${y + d0 * 2.6 * s}C${X(e - 1)} ${y + d0 * 2.1 * s} ${X(a + 0.7)} ${y + d0 * s} ${X(a)} ${y}Z`, k1, op(4) && d0 > 0.3 ? 4 : 0);
       t += wig(3, ver, '#ffb24a', 0.34) + wig(3.04, ver, '#ff8a00', 0.2) + wig(3.1, ver, `url(#heet${k})`, 0.12) + pad(`M${X(3)} ${y}C${X(2.3)} ${y - 0.07 * s} ${X(1.6)} ${y - 0.05 * s} ${X(1)} ${y}C${X(1.6)} ${y + 0.05 * s} ${X(2.3)} ${y + 0.07 * s} ${X(3)} ${y}Z`, '#ff8a00');
     });
-    t += rond(x, y, 3 * s, 'none', op(3) ? 6 : 3, GROEN, 'stroke-dasharray="3 9"') + rond(x, y, 1.5 * s, 'none', op(2) ? 8 : 4.5, LICHT);
+    t += rond(x, y, 3 * s, 'none', 10, PAPIER, 'opacity=".8"') + rond(x, y, 3 * s, 'none', op(3) ? 7 : 4.5, GROEN, 'stroke-dasharray="3 9"') + rond(x, y, 1.5 * s, 'none', op(2) ? 8 : 4.5, LICHT);
     t += rond(x, y, s, INKT, op(0) ? 6 : 0, ROZE); // open gesneden: een taartpunt laat de binnenkant zien
-    t += pad(`M${x} ${y}L${x - s * 0.94 * Math.sin(0.75)} ${y - s * 0.94 * Math.cos(0.75)}A${s * 0.94} ${s * 0.94} 0 0 1 ${x + s * 0.94 * Math.sin(0.75)} ${y - s * 0.94 * Math.cos(0.75)}Z`, '#5b6df0') + [0.35, 0.62].map(q => pad(`M${x - s * q * Math.sin(0.75)} ${y - s * q * Math.cos(0.75)}A${s * q} ${s * q} 0 0 1 ${x + s * q * Math.sin(0.75)} ${y - s * q * Math.cos(0.75)}`, 'none', 2, '#aab8ff')).join('') + [-0.5, 0, 0.5].map(a => { const q = 0.8 * s, e = 0.3 * s, S = Math.sin(a), K = Math.cos(a); return pad(`M${x + S * q} ${y - K * q}L${x + S * e} ${y - K * e}`, 'none', 3, '#fff'); }).join('') + rond(x, y, op(1) ? 9 : 6, ROZE, 2.5, '#fff');
+    t += pad(`M${x} ${y}L${x - s * 0.94 * Math.sin(0.75)} ${y - s * 0.94 * Math.cos(0.75)}A${s * 0.94} ${s * 0.94} 0 0 1 ${x + s * 0.94 * Math.sin(0.75)} ${y - s * 0.94 * Math.cos(0.75)}Z`, '#5b6df0') + [0.35, 0.62].map(q => pad(`M${x - s * q * Math.sin(0.75)} ${y - s * q * Math.cos(0.75)}A${s * q} ${s * q} 0 0 1 ${x + s * q * Math.sin(0.75)} ${y - s * q * Math.cos(0.75)}`, 'none', 2, '#aab8ff')).join('') + [-0.5, 0, 0.5].map(a => { const q = 0.8 * s, e = 0.3 * s, S = Math.sin(a), K = Math.cos(a); return pad(`M${x + S * q} ${y - K * q}L${x + S * e} ${y - K * e}`, 'none', 3, '#fff'); }).join('') + rond(x, y, op(1) ? 9 : 6, ROZE, 2.5, PAPIER) + korrel(b, h);
     const P = smal ? [[x - 1.7 * s, 26], [x + 1.7 * s, 26], [26, y - 3 * s], [b - 26, y - 3 * s], [26, y + 2.6 * s], [b - 26, y + 3.8 * s]] : [[x - 4.4 * s, 60], [x + 4.4 * s, 60], [x - 5.2 * s, y - 1.75 * s], [x + 5.2 * s, y - 1.75 * s], [x - 5.2 * s, y + 2.2 * s], [x + 4.4 * s, h - 60]], q = Math.SQRT1_2;
     const N = [[x - s * 0.86, y - s * 0.5], [x, y], [x - 1.5 * s * 0.9, y - 1.5 * s * 0.43], [x + 3 * s * 0.966, y - 3 * s * 0.259], [x - 4.6 * s, y + 0.4 * s], [x + 0.75 * s, y + 2.7 * s]];
     t += DEEL.map(([n], i) => bordje({ x: P[i][0], y: P[i][1], n: i + 1, naam: smal ? '' : n, naar: N[i], maat: 16, aan: op(i), links: !smal && P[i][0] < x })).join('');

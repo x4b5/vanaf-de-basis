@@ -1,24 +1,24 @@
 /* Eén tekening, vier namen; en verderop dezelfde tekening met regels die je kunt veranderen. */
 (function () {
   'use strict';
-  const { K, $, f1, nl, pad, streep, rond, vak, tekst, doek, pion, keuze, schuif, opnieuw } = T;
+  const { K, $, f1, nl, pad, streep, rond, vak, tekst, doek, pion, keuze, schuif, opnieuw, bol, buis, wand, plank, verf } = T;
 
   /* ---------- de grafiek met twee lijnen ---------- */
   /* o: n anderen, M en P functies van k, kies = 'mee' | 'pak' | null, k, max, namen, extra(tekenhulp) */
   function grafiek(svg, o) {
     const smal = svg.clientWidth < 520, H = smal ? 330 : 380, b = doek(svg, H), L = 14, R = 14, y0 = H - 82, y1 = 46, g = b - L - R - 24, X = k => L + 12 + g * k / o.n, Y = v => y0 - (y0 - y1) * v / o.max;
-    let u = vak(L, y1 - 14, b - L - R, y0 - y1 + 14, '#f4f8ee', 4) + streep(L, y0, b - R, y0, 2);
+    let u = wand(L, y1 - 14, b - L - R, y0 - y1 + 56) + streep(L + 6, y0, b - R - 6, y0, 1.5, '#b9a88f') + plank(L, y0 + 40, b - L - R, 9);
     u += o.onder ? o.onder(X, Y, g) : '';
-    const lijn = (f, kl) => streep(X(0), Y(f(0)), X(o.n), Y(f(o.n)), 6, kl);
+    const lijn = (f, kl) => buis(X(0), Y(f(0)), X(o.n), Y(f(o.n)), kl);
     u += lijn(o.P, K.rood) + lijn(o.M, K.blauw);
     u += tekst(L, 20, o.as, { aan: 'start', vet: 600, maat: 15 });
     // de anderen als pionnen onder de as
-    const s = Math.min(38, g / o.n * 0.95, 46), stap = g / o.n; for (let i = 0; i < o.n; i++) u += pion(X(0) + stap * (i + 0.5), y0 + 44, Math.max(9, s), i >= o.k);
+    const s = Math.min(38, g / o.n * 0.95, 46), stap = g / o.n; for (let i = 0; i < o.n; i++) u += pion(X(0) + stap * (i + 0.5), y0 + 40, Math.max(9, s), i >= o.k);
     u += tekst(b / 2, H - 14, o.n === 1 ? (o.k ? 'De ander houdt zich in' : 'De ander pakt zijn kans') : `${o.k} van de ${o.n} anderen houden zich in`, { maat: 15 });
     if (o.boven) u += o.boven(X, Y);
     // de twee punten bij de gekozen k
     const ym = Y(o.M(o.k)), yp = Y(o.P(o.k)), x = X(o.k);
-    u += streep(x, y0, x, Math.min(ym, yp), 2, K.inkt, 'stroke-dasharray="2 6"') + rond(x, ym, o.kies === 'mee' ? 12 : 7, o.kies === 'mee' ? K.geel : K.blauw, 3) + rond(x, yp, o.kies === 'pak' ? 12 : 7, o.kies === 'pak' ? K.geel : K.rood, 3);
+    u += streep(x, y0, x, Math.min(ym, yp), 2, K.inkt, 'stroke-dasharray="2 6"') + bol(x, ym, o.kies === 'mee' ? 14 : 9, o.kies === 'mee' ? K.geel : K.blauw) + bol(x, yp, o.kies === 'pak' ? 14 : 9, o.kies === 'pak' ? K.geel : K.rood);
     svg.innerHTML = u;
   }
 
@@ -60,13 +60,13 @@
     const r = regels(), m = loopt === null ? start : loopt, kk = M.kantel(r), laag = 12;
     /* de as toont de negen anderen; de stand toont alle tien */
     const smal = P.clientWidth < 520, H = smal ? 340 : 390, b = doek(P, H), L = 46, y0 = H - 96, y1 = 40, g = b - L - 30, X = k => L + 8 + g * k / 9, Y = v => y0 - (y0 - y1) * (v + laag) / (44 + laag);
-    let u = vak(L, y1 - 12, b - L - 8, y0 - y1 + 12, '#f4f8ee', 4);
+    let u = wand(L, y1 - 12, b - L - 8, y0 - y1 + 12);
     if (kk > 0 && kk < 10) { const c = cross(r); u += vak(X(c), y1 - 12, b - 8 - X(c), y0 - y1 + 12, '#d9e8fb'); } else if (kk === 0) u += vak(L, y1 - 12, b - L - 8, y0 - y1 + 12, '#d9e8fb', 4);
     [0, 10, 20, 30, 40].forEach(v => { u += streep(L, Y(v), b - 8, Y(v), 1, '#cfc6d3') + tekst(L - 8, Y(v) + 5, v, { aan: 'end', maat: 14 }); });
     u += tekst(8, 18, 'Euro per ronde, voor jou', { aan: 'start', vet: 600, maat: 15 });
-    u += streep(X(0), Y(M.pak(0, r)), X(9), Y(M.pak(9, r)), 6, K.rood) + streep(X(0), Y(M.mee(0, r)), X(9), Y(M.mee(9, r)), 6, K.blauw);
+    u += buis(X(0), Y(M.pak(0, r)), X(9), Y(M.pak(9, r)), K.rood) + buis(X(0), Y(M.mee(0, r)), X(9), Y(M.mee(9, r)), K.blauw);
     u += tekst(X(0), y0 + 20, '0 anderen leggen in', { aan: 'start', maat: 14 }) + tekst(X(9), y0 + 20, smal ? '9' : '9 anderen leggen in', { aan: 'end', maat: 14 });
-    const s = Math.min(44, (b - 20) / 11); for (let i = 0; i < 10; i++) u += pion(b / 2 + (i - 4.5) * s * 1.02, H - 8, s, i >= m);
+    const s = Math.min(44, (b - 20) / 11); u += plank(4, H - 10, b - 8, 8); for (let i = 0; i < 10; i++) u += pion(b / 2 + (i - 4.5) * s * 1.02, H - 10, s, i >= m);
     P.innerHTML = u;
     let t = kk === 0 ? 'De blauwe lijn ligt nu overal boven de rode. Inleggen is voor ieder het beste, wat de rest ook doet. De val is weg.'
       : M.mee(9, r) === M.pak(9, r) && !r.h ? 'De lijnen vallen precies samen. Inleggen en je geld houden leveren jou nu evenveel op. Maak de boete of de waarde van meedoen iets hoger, en de val is weg.'
