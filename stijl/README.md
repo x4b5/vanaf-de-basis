@@ -126,6 +126,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Kwantummechanica | fosforgroen met inktpaars | Doto | Een oplichtend scherm. Een harde roze stip is gemeten, zacht blauw is de golf uit de theorie, een stippelrand is uitleg. Oranje is energie, donkerpaars wand en apparaat |
 | Big History | lila met acht strepen | Abril Fatface | Een boorkern met acht lagen. Geel oerknal, oranje sterren, rood zware elementen, bruin zon en aarde, groen leven, blauw samen leren, turkoois landbouw, paars moderne tijd |
 | Belangrijk, maar weinig bekend | perzik met inkt | Hepta Slab | Een oude landkaart met witte vlekken die je inkleurt. Groen is goed beantwoord of veilig, oranje nieuw of let op, rood verlies of gevaar, geel jouw keuze |
+| Opkomende technologie | helder cyaan met inkt | Tektur | Bruggen in aanbouw. Groen is af of werkt, oranje is in aanbouw of een plan, rood is waar het misgaat, blauw is gewoon, geel jouw keuze, stippellijn is er nog niet |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
