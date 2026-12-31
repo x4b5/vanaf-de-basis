@@ -20,8 +20,8 @@
     alle.forEach((v, i) => {
       if (v.closest('[data-cijfer], .bordje') || v.getAttribute('opacity') || v.getAttribute('stroke-dasharray')) return;
       const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1;
-      if (i === 0) { v.after(kopie(v, { fill: `url(#k-${k === '#1f2344' ? 'verf' : 'rots'})`, stroke: 'none' })); return; } if (veel) return; const na = [], m = v.tagName === 'line' ? 0 : maat(v);
-      if (k && m > 9) { na.push(kopie(v, { fill: /^#(1f2344|7a4637|6f6989)$/i.test(k) ? 'url(#k-verf)' : /^#f{3,6}$/i.test(k) ? 'url(#k-wit)' : m > 190 ? 'url(#k-rots)' : 'url(#k-verf)', stroke: 'none' })); if (!l && m < 190) v.before(kopie(v, { fill: 'none', stroke: k, 'stroke-opacity': .2, 'stroke-width': 6, 'stroke-linejoin': 'round' })); }
+      if (i === 0) { v.after(kopie(v, { fill: `url(#k-${k === '#1f2344' ? 'verf' : 'rots'})`, 'fill-opacity': k === '#1f2344' ? .35 : 1, stroke: 'none' })); return; } if (veel) return; const na = [], m = v.tagName === 'line' ? 0 : maat(v);
+      if (k && m > 9) { na.push(kopie(v, { fill: /^#(1f2344|7c4a3a|6f6989)$/i.test(k) ? 'url(#k-verf)' : /^#f{3,6}$/i.test(k) ? 'url(#k-wit)' : m > 190 ? 'url(#k-rots)' : 'url(#k-verf)', 'fill-opacity': /^#(1f2344|7c4a3a|6f6989)$/i.test(k) ? .5 : 1, stroke: 'none' })); if (!l && m < 190) v.before(kopie(v, { fill: 'none', stroke: k, 'stroke-opacity': .2, 'stroke-width': 6, 'stroke-linejoin': 'round' })); }
       if (l && w >= 1.5) { if (m > 9 || !k) v.before(kopie(v, { fill: 'none', stroke: l, 'stroke-opacity': .15, 'stroke-width': w + 4.5 })); if (na.length) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); if (m > 9 || !k) na.push(kopie(v, { fill: 'none', stroke: 'url(#k-verf)', 'stroke-width': w })); }
       v.after(...na);
     });
