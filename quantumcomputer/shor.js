@@ -25,18 +25,19 @@
     while (m) { const q = Math.floor(t / m);[t, m] = [m, t - q * m];[h0, h1] = [h1, q * h1 + h0];[k0, k1] = [k1, q * k1 + k0]; if (k1 >= N) break; uit.push([h1, k1]); }
     return uit;
   }
-  const PECH = 'Deze meting levert niets op. Dat hoort erbij: het kost soms een paar pogingen. Meet opnieuw.', ANDER = `De herhaling is gevonden, maar met dit getal leidt ze niet tot de factoren. Kies andere machten.`;
+  const PECH = 'Uit deze meting is de lengte van de herhaling niet af te leiden. De uitkomst is deels toeval, dus soms heb je een paar metingen nodig. Meet opnieuw.', ANDER = `De lengte van de herhaling is gevonden, maar met de machten van dit getal kun je de factoren er niet uit afleiden. Kies hierboven machten van een ander getal en meet opnieuw.`;
   function meet() {
     let u = Math.random(), c = 0; while (c < Q - 1 && (u -= kans[c]) > 0) c++; gemeten = c; spectrum();
-    const b = kettingbreuk(c), [s, q] = b[b.length - 1]; let t = `<li>Gemeten: c = <b>${c}</b>, dus c/Q = ${c}/${Q} = ${T.vast(c / Q, 4)}.</li>`;
+    const b = kettingbreuk(c); let [s, q] = b[b.length - 1], t = `<li>Gemeten: c = <b>${c}</b>, dus c/Q = ${c}/${Q} = ${T.vast(c / Q, 4)}.</li>`;
     if (c === 0) return zet(t + '<li>Hier zit geen informatie over <i>r</i> in. Dat gebeurt met kans 1/<i>r</i>. Meet opnieuw.</li>', 'nee', PECH);
     t += `<li>De kettingbreuk geeft de beste breuk met noemer onder ${N}: <b>${s}/${q}</b>. Kandidaat: r = ${q}.</li>`;
     if (machtMod(a, q, N) !== 1) return zet(t + `<li>Controle: ${a}<sup>${q}</sup> mod ${N} = ${machtMod(a, q, N)}, niet 1. ${r % q === 0 ? `De echte orde is een veelvoud van ${q}: teller en noemer hadden een deler gemeen.` : 'Deze meting lag naast een piek.'} Meet opnieuw.</li>`, 'nee', PECH);
+    for (let k = 1; k < q; k++) if (q % k === 0 && machtMod(a, k, N) === 1) { t += `<li>${q} is een veelvoud van de echte orde: ook ${a}<sup>${k}</sup> mod ${N} = 1. Dus r = ${k}.</li>`; q = k; break; }
     t += `<li>Controle: ${a}<sup>${q}</sup> mod ${N} = 1. De orde is gevonden.</li>`;
     if (q % 2) return zet(t + `<li>Maar ${q} is oneven, en we hebben ${a}<sup>r/2</sup> nodig. Kies een ander grondtal a.</li>`, 'nee', ANDER);
     const w = machtMod(a, q / 2, N), f = ggd(w - 1, N), g = ggd(w + 1, N);
     if (w === N - 1) return zet(t + `<li>Maar ${a}<sup>${q / 2}</sup> mod ${N} = ${w} = N − 1. Dan levert de truc alleen 1 en N op. Kies een ander grondtal a.</li>`, 'nee', ANDER);
-    zet(t + `<li>${a}<sup>${q / 2}</sup> mod ${N} = ${w}. De factoren: ggd(${w - 1}, ${N}) = <b>${f}</b> en ggd(${w + 1}, ${N}) = <b>${g}</b>.</li><li class="klaar">${N} = ${f} × ${N / f}</li>`, 'ja', `<b class="vondst">${N} = ${f} × ${N / f}</b> Eén meting op een piek was genoeg.`);
+    zet(t + `<li>${a}<sup>${q / 2}</sup> mod ${N} = ${w}. De factoren: ggd(${w - 1}, ${N}) = <b>${f}</b> en ggd(${w + 1}, ${N}) = <b>${g}</b>.</li><li class="klaar">${N} = ${f} × ${N / f}</li>`, 'ja', `<b class="vondst">${N} = ${f} × ${N / f}</b> Uit deze meting volgt hoe lang de herhaling is, en daaruit volgen de factoren.`);
   }
   function zet(h, k, kort) { $('s-stappen').innerHTML = h; $('s-stappen').className = k; $('s-kort').innerHTML = kort; }
   function kies(nieuweN) {

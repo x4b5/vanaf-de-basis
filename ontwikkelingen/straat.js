@@ -20,14 +20,14 @@
       { t: 2027.05, soort: 'vast', tekst: 'Op 1 januari stopt salderen. Zonnestroom zelf bewaren levert dan meer op.' },
       { t: 2027.6, soort: 'gok', tekst: 'Batterijen worden weer goedkoper, na een stijging in 2026.' }] },
     { naam: 'Afslankmedicijnen', id: 'afslanken', items: [
-      { t: 2026.39, soort: 'vast', tekst: 'In mei kreeg de eerste afslankpil van dit type een positief Europees oordeel.' },
-      { t: 2027.5, soort: 'plan', tekst: 'Het Zorginstituut gaat verder met zijn advies over vergoeding. Een datum is er nog niet.' }] },
+      { t: 2026.39, soort: 'vast', tekst: 'In mei kreeg Wegovy als pil een positief oordeel van het Europees Geneesmiddelenbureau. Tot dan toe was dit afslankmiddel er alleen als prik.' },
+      { t: 2027.5, soort: 'plan', tekst: 'Het Zorginstituut werkt weer aan zijn advies of afslankmedicijnen vergoed moeten worden. Wanneer dat klaar is, is nog niet bekend.' }] },
     { naam: 'Nieuwe versleuteling', id: 'quantum', items: [
-      { t: 2026.92, soort: 'plan', tekst: 'Eind dit jaar moeten alle EU-landen met de overstap zijn begonnen.' },
-      { t: 2030.92, soort: 'plan', tekst: 'Eind dit jaar gebruiken vitale diensten, zoals energie en zorg, nieuwe versleuteling.' },
-      { t: 2035.85, soort: 'plan', tekst: 'Eind dit jaar is de overstap overal klaar.' }] },
+      { t: 2026.92, soort: 'plan', tekst: 'Eind 2026 moeten alle EU-landen zijn begonnen met de overstap op versleuteling die bestand is tegen quantumcomputers.' },
+      { t: 2030.92, soort: 'plan', tekst: 'Eind 2030 gebruiken vitale diensten, zoals energie en zorg, de nieuwe versleuteling.' },
+      { t: 2035.85, soort: 'plan', tekst: 'Eind 2035 is overal de nieuwe versleuteling in gebruik.' }] },
     { naam: 'Digitale portemonnee en euro', id: 'portemonnee', items: [
-      { t: 2026.92, soort: 'vast', tekst: 'Eind dit jaar verloopt de Europese deadline voor de digitale portemonnee. Nederland haalt die niet.' },
+      { t: 2026.92, soort: 'vast', tekst: 'Eind 2026 moet elk EU-land een digitale portemonnee aanbieden, een app voor je identiteitsgegevens. Nederland haalt dat niet.' },
       { t: 2027.4, soort: 'plan', tekst: 'Vóór de zomer mag iedereen reageren op de Nederlandse wet voor de portemonnee.' },
       { t: 2027.87, soort: 'plan', tekst: 'De Europese Centrale Bank begint een proef met de digitale euro.' },
       { t: 2028.5, soort: 'plan', tekst: 'Inloggen bij de overheid kan met de digitale portemonnee, is het streven.' },
@@ -98,7 +98,7 @@
     $('jaar').value = jaar; $('o-jaar').textContent = jaar;
     const alle = SPOREN.flatMap(spoor => spoor.items.map(e => ({ ...e, spoor }))), er = alle.filter(e => Math.floor(e.t) <= jaar), n = k => er.filter(e => e.soort === k).length;
     const nieuw = er.filter(e => Math.floor(e.t) === jaar || (e.tot && jaar <= Math.floor(e.tot)));
-    $('telling').textContent = `${er.length} verdiepingen: ${n('vast')} vast, ${n('plan')} gepland en ${n('gok')} geschat.` + (jaar >= 2029 ? ' Na 2028 staat niets op deze pagina nog vast.' : '');
+    $('telling').textContent = `Tot en met ${jaar} telt de straat ${er.length} verdiepingen: ${n('vast')} vast, ${n('plan')} gepland en ${n('gok')} geschat.` + (jaar >= 2029 ? ' Alles wat hier na 2028 bij komt, is gepland of geschat.' : '');
     $('gebeurt').innerHTML = nieuw.length ? nieuw.map(e => `<li><i class="teken ${e.soort}"></i><span><a href="#${e.spoor.id}">${e.spoor.naam}</a> (${SOORT[e.soort]}). ${e.tekst}</span></li>`).join('')
       : '<li><i></i><span>Dit jaar komt er niets bij. Dat betekent niet dat er niets gebeurt. Voor verre jaren bestaan nog weinig plannen.</span></li>';
     tekenStraat();

@@ -32,7 +32,7 @@
     $('o-groei').textContent = groei === 1 ? 'zoveel als nu' : getal(groei, groei % 1 ? 1 : 0) + ' keer zoveel als nu';
     kromme(u, onder);
     const pg = Math.round(gat / vraag * 100), po = Math.round(over / vraag * 100);
-    $('week-tekst').textContent = `Er ontbreekt ${pg}% van de stroom. Dat komt nu uit gas, kolen, het buitenland of opslag. ` + (po ? `Op andere uren is er te veel: samen ${po}% van wat we deze week gebruiken.` : 'Er is nergens te veel.');
+    $('week-tekst').textContent = (gat === 0 ? 'Er is op elk uur genoeg stroom. ' : `Er ontbreekt ${pg < 1 ? 'minder dan 1' : pg}% van de stroom. Dat deel moet uit gas, kolen, het buitenland of opslag komen. `) + (po ? `${gat === 0 ? 'Er is' : 'Op andere uren is er'} te veel: samen ${po}% van wat we deze week gebruiken.` : 'Er is op geen enkel uur stroom over.');
   }
   /* ---- De restvraag van dezelfde week, op volgorde van hoog naar laag ---- */
   function kromme(u, onder) {

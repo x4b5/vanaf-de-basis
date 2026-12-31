@@ -8,14 +8,14 @@
     noordkaap: { naam: 'Noordkaap', breedte: 71.17, lengte: 25.78, land: 'noord' }, libreville: { naam: 'Libreville', breedte: .39, lengte: 9.45, land: 'evenaar', vast: true } // Gabon: dezelfde wintertijd als wij, geen zomertijd
   };
   const TUSSENDOOR = [
-    [0, 'De zon staat laag en de middagen zijn kort. De avond begint elke dag nog iets eerder, maar dat houdt over een paar dagen op.'],
-    [38, 'Nu doet ook de ochtend mee. De zon komt eerder op en gaat later onder, dus het licht wint aan twee kanten.'],
-    [78, 'Er komt elke dag bijna vier minuten licht bij. De zon klimt ook elke middag wat hoger. Vergelijk zijn baan met die van 21 december.'],
-    [122, 'De bomen lopen uit en de avonden rekken op. De toename wordt per dag kleiner, omdat de langste dag nadert.'],
-    [209, 'De langste dag is voorbij. Het verschil is nog klein: er gaat per dag maar een paar minuten licht af.'],
+    [0, 'De zon staat laag en de middagen zijn kort. De zon gaat elke dag nog iets eerder onder, maar rond 13 december houdt dat op.'],
+    [38, 'De zon gaat al weken steeds later onder, en komt nu ook elke ochtend eerder op. Daardoor komt er aan beide kanten van de dag licht bij.'],
+    [78, 'Er komt elke dag ongeveer vier minuten licht bij. De zon klimt ook elke middag wat hoger. Vergelijk zijn baan met die van 21 december.'],
+    [122, 'De avonden worden nog steeds langer. Er komt alleen elke dag iets minder licht bij dan de dag ervoor, omdat de langste dag nadert.'],
+    [209, 'De langste dag is voorbij. Het verschil is nog klein: er gaat per dag minder dan een minuut licht af.'],
     [222, 'De avonden worden korter, eerst langzaam en dan steeds sneller. Ook de baan van de zon zakt weer.'],
-    [301, 'Het licht gaat er snel af. Zet de zon bovenaan op zes uur in de avond en blader verder om te zien op welke dag het dan donker is.'],
-    [339, 'De dagen worden nog korter, maar steeds langzamer. In december lopen de avond en de ochtend opnieuw uit de pas.']];
+    [301, 'Het licht gaat er snel af. Sleep de zon in de tekening bovenaan naar zeven uur in de avond en blader dag voor dag door oktober. Dan zie je vanaf welke dag de zon op dat tijdstip al onder is.'],
+    [339, 'De dagen worden nog korter, maar steeds langzamer. In december gaat de zon opnieuw al later onder terwijl hij ’s ochtends ook nog later opkomt.']];
 
   const nacht = i => Date.UTC(2026, 11, 1 + i) - 36e5;
   const verhalen = [...document.querySelectorAll('[data-dag]')].map(el => ({ el, dag: +el.dataset.dag, van: +el.dataset.van, tot: +el.dataset.tot }));
@@ -58,7 +58,7 @@
     const sprong = dag > 0 ? (e - extra(dag - 1)) * 60 : 0;
     $('datum').textContent = datum(dag, { day: 'numeric', month: 'long', year: 'numeric' });
     $('op').textContent = pool || klok(d.op + e); $('onder').textContent = pool || klok(d.onder + e); $('duur').textContent = duur(lengte(d));
-    $('op-dag').textContent = pool ? '' : sprong ? 'door de klok' : verschil((d.op - g.op) * 60 + sprong, 'later', 'eerder'); $('onder-dag').textContent = pool ? '' : sprong ? 'door de klok' : verschil((d.onder - g.onder) * 60 + sprong, 'later', 'eerder');
+    $('op-dag').textContent = pool ? '' : sprong ? (sprong > 0 ? 'klok een uur vooruit' : 'klok een uur terug') : verschil((d.op - g.op) * 60 + sprong, 'later', 'eerder'); $('onder-dag').textContent = pool ? '' : sprong ? (sprong > 0 ? 'klok een uur vooruit' : 'klok een uur terug') : verschil((d.onder - g.onder) * 60 + sprong, 'later', 'eerder');
     $('duur-dag').textContent = pool ? '' : verschil((lengte(d) - lengte(g)) * 60, 'langer', 'korter');
     $('lint').setAttribute('aria-valuenow', dag); $('lint').setAttribute('aria-valuetext', datum(dag));
     $('rol').querySelectorAll('.blaadje').forEach(b => b.classList.toggle('hier', +b.dataset.ga === dag));
@@ -77,8 +77,8 @@
     if (!v) {
       const top = dag < 202 && dag > 20, n = lengte(dagen[dag]) - lengte(dagen[top ? 20 : 202]), per = (lengte(dagen[dag]) - lengte(dagen[Math.max(0, dag - 1)])) * 60;
       $('onderweg-kop').textContent = datum(dag, { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase());
-      $('onderweg-licht').textContent = dag < 20 ? '' : `Sinds de ${top ? 'kortste' : 'langste'} dag is er ${duur(Math.abs(n)).trim()} licht ${n >= 0 ? 'bij gekomen' : 'af gegaan'}.` + (per ? ` Vandaag is het ${verschil(per, 'langer', 'korter')} licht dan gisteren.` : '');
-      $('onderweg-tekst').textContent = TUSSENDOOR.filter(([i]) => i <= dag).pop()[1];
+      $('onderweg-licht').textContent = dag < 20 ? '' : `Sinds de ${top ? 'kortste' : 'langste'} dag is er ${duur(Math.abs(n)).trim()} licht ${n >= 0 ? 'bijgekomen' : 'afgegaan'}.` + (Math.abs(Math.round(per)) >= 1 ? ` Op deze dag is het ${verschil(per, 'langer', 'korter')} licht dan de dag ervoor.` : '');
+      $('onderweg-tekst').textContent = (plek.land === 'nl' ? '' : 'In Nederland geldt voor deze tijd van het jaar: ') + TUSSENDOOR.filter(([i]) => i <= dag).pop()[1];
     }
     const vorige = verhalen.filter(x => x.tot < dag && x !== v).pop(), volgende = verhalen.find(x => x.van > dag);
     [['vorige', vorige, '← '], ['volgende', volgende, '→ ']].forEach(([id, x, pijl]) => { $(id).hidden = !x; if (x) { $(id).dataset.ga = x.dag; $(id).innerHTML = `${id === 'vorige' ? pijl : ''}${datum(x.dag)}${id === 'volgende' ? ' →' : ''}`; } });

@@ -31,8 +31,8 @@
   });
   function toon() {
     const F = kracht();
-    if (!q) return zeg('wrijf-tekst', wat === 'snipper' ? 'Ongewreven doet barnsteen niets. De snipper blijft liggen.' : 'Ongewreven merken ze niets van elkaar.');
-    if (wat === 'snipper') zeg('wrijf-tekst', F > GEWICHT ? 'De snipper springt op. Hij is zelf niet geladen, maar zijn elektronen schuiven een stukje van het barnsteen weg. De kant die dan het dichtst bij is, trekt harder dan de verre kant duwt.' : `Er trekt al ${rond2(F)} miljoenste newton. Dat is te weinig: de snipper weegt er ongeveer ${GEWICHT}. Kom dichterbij of wrijf harder.`);
+    if (!q) return zeg('wrijf-tekst', wat === 'snipper' ? 'Ongewreven doet barnsteen niets. De snipper blijft liggen.' : 'Zolang je niet wrijft, trekken of duwen de twee elkaar niet.');
+    if (wat === 'snipper') zeg('wrijf-tekst', F > GEWICHT ? 'De snipper springt op. Hij is zelf niet geladen, maar zijn elektronen schuiven een stukje van het barnsteen weg. De kant van de snipper die het dichtst bij is, wordt daardoor harder aangetrokken dan de verre kant wordt weggeduwd.' : `Het barnsteen trekt met ${rond2(F)} miljoenste newton aan de snipper. Dat is te weinig, want de zwaartekracht trekt er met ongeveer ${GEWICHT} miljoenste newton aan. Maak de afstand kleiner of wrijf nog eens.`);
     else zeg('wrijf-tekst', wat === 'wol' ? 'De wol mist precies de elektronen die het barnsteen erbij kreeg. Tekort en overschot trekken elkaar aan.' : 'Twee keer een overschot. Gelijke ladingen duwen elkaar weg.');
   }
   $('wrijf-knop').addEventListener('click', () => { q = Math.min(40, q + 8); $('wrijf-knop').textContent = q >= 40 ? 'Meer gaat er niet op' : 'Wrijf nog eens'; $('wrijf-knop').disabled = q >= 40; teken(); toon(); });

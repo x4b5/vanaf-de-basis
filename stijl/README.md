@@ -13,6 +13,8 @@ Voorbeelden: `thuisbatterij/` en `git/`. Leg ze naast elkaar en je ziet hoe ver 
 | `helder.css` | Per thema vier kleuren en een titelletter, plus labels, foto's in kleur en de donkere stand |
 | `helder.js` | `window.Helder`: `bordje` (label), `wijd` (breedte van een tekst), `reeks` en `f1` |
 | `telefoon.css`, `telefoon.js` | Knop Inhoud en kijkraam op een telefoon |
+| `begin.js` | Onderwerp en datums boven de titel, en de knop naar het begin |
+| `datums.json`, `datums.py` | Wanneer elke pagina gemaakt en gewijzigd is, en het script dat dat uitzoekt |
 | `eindtoets.css`, `eindtoets.js` | De toets onder aan een pagina |
 | `plaat.js`, `huisraad.js` | Van de oude, gearceerde stijl. Alleen nog voor pagina's die niet zijn omgezet. Verdwijnt daarna |
 
@@ -82,10 +84,10 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Jazz | mosterd met inktblauw | Anton | Platenhoes: geknipte vormen zonder omtrek. Elke rol in de band houdt overal dezelfde kleur: melodie rood, tegenstem paars, akkoorden geel, bas blauw, ritme groen |
 | Hiphop | spuitbusoranje met nachtblauw | Dela Gothic One | Platenhoes: donkerblauw vinyl. Elke klank heeft een vaste kleur: bastrommel oranje, klap blauw, hihat geel, bas groen, sample roze, stem paars, scratch lichtblauw |
 | Radiohead en The Smile | ijsblauw met oranje | Anton | Geluidsband: elk instrument is een spoor met blokjes. Een kleur is altijd dezelfde muzikant, op het podium en op de band |
-| Evolutie | eucalyptus met roestbruin | Caprasimo | Landschap met één bedacht dier. Elke eigenschap heeft een vaste kleur: roze oren, blauw vachtdikte, groen poten, bruin vachtkleur |
+| Evolutie | eucalyptus met roestbruin | Caprasimo | Inlegwerk van hout (`kunst.js`): elk vlak een stukje fineer met eigen nerf, in een lijst van notenhout. De nerf ligt doorzichtig over de kleur, zodat die precies blijft wat het model zegt. Landschap met één bedacht dier. Elke eigenschap heeft een vaste kleur: roze oren, blauw vachtdikte, groen poten, bruin vachtkleur |
 | De oerknal | vanille met gloeiend oranje en paarse inkt | Krona One | Korrels: alles bestaat uit stippen. Rood is proton, blauw neutron, groen elektron, oranje licht, paars donkere materie. De achtergrond heeft de kleur van de hitte |
-| De diepzee | zeeblauw met koraalrood | Paytone One | Waterkolom: de kleur van het water is altijd de diepte. Rood is een dier dat zich verbergt, turkoois licht dat een dier zelf maakt, geel lamplicht, wit eten dat valt |
-| Nederland en het water | zeeblauw met oranje | Saira Stencil One | Peilschaal: elke tekening is een doorsnede met de NAP-lijn erin. Blauw is water, groen gras, bruin veen of klei, geel zand, oranje is waar het misgaat |
+| De diepzee | zeeblauw met koraalrood | Paytone One | Batik (`kunst.js`): lichte randen van was om de dieren, golven in het water en barstjes over het doek. Een dier dat in het donker wegvalt, krijgt ook geen lichte rand. Waterkolom: de kleur van het water is altijd de diepte. Rood is een dier dat zich verbergt, turkoois licht dat een dier zelf maakt, geel lamplicht, wit eten dat valt |
+| Nederland en het water | zeeblauw met oranje | Saira Stencil One | Tegeltableau in Delfts blauw (`kunst.js`): witte tegels met ossenkopjes, kobaltblauwe omtrek, gewassen vulling. Een grafiek is één grote tegel. Elke tekening is een doorsnede met de NAP-lijn erin. Blauw is water, groen gras, bruin veen of klei, geel zand, oranje is waar het misgaat |
 | Het geheugen | zeegroen met robijnrood | Sansita Swashed | Draad en knopen: een herinnering is een draad tussen twee knopen. Rood is vastgehouden, grijs en gerafeld is kwijt, blauw gestreept is door je brein zelf ingevuld, geel is nu aan de beurt |
 | Kleur en licht | magenta met inktpaars | Caprasimo | Verfstalen op neutraal grijs, want elke andere achtergrond verandert de kleur ernaast. Rood, groen en blauw zijn de drie soorten kegels, verder is kleur altijd iets om naar te kijken |
 | Fotografie | grijskaart met vier knopkleuren | Michroma | Doorsnede van een camera en een berekende foto. Paars is diafragma, oranje sluitertijd, groen ISO, geel is licht |
@@ -96,8 +98,8 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Oorlog | kaartzand met klaproosrood | Rokkitt | Stafkaart met hoogtelijnen. Blauw en oranje zijn altijd twee partijen, zonder goede of slechte kant. Rood is geweld, groen een akkoord of vrede, paars honger en ziekte |
 | Psychologie | pistache met petrol en wijnrood | Gloock | Hoofden van opzij, uitgeknipt, met binnenin wat je van buiten niet ziet. Blauw ben jij, petrol zijn de anderen, paars is wat de onderzoeker verandert. Groen bleef overeind, geel deels, rood niet |
 | Gezond leven | botergeel met busrood | Jost | Beeldstatistiek: rijen gelijke poppetjes, zoals Neurath en Arntz ze maakten. Meer is een langere rij, nooit een groter poppetje. Grijs is roken, groen bewegen, oranje eten, paars alcohol, blauw rust, rood bloeddruk, bruin geld |
-| Het netwerk onder het bos | amethist met dennengroen | Bagel Fat One | Bosbodem in doorsnede: geel is suiker, blauw voeding, paars schimmel, turkoois de andere groep schimmels, groen boom |
-| Tijd | klokwit met zwart en seconderood | Archivo | Stationsklok: witte wijzerplaten, dikke zwarte balken, platte vlakken. Rood is jouw klok, blauw de andere, geel licht en nu, groen deeltjes, paars tijd in je hoofd |
+| Het netwerk onder het bos | amethist met dennengroen | Bagel Fat One | Borduurwerk (`kunst.js`): linnen, vlakken in satijnsteek, draden in stiksteek, stippen als knoopjes. Waar je een waarde aan afleest, loopt de draad door. Geel is suiker, blauw voeding, paars schimmel, turkoois de andere groep schimmels, groen boom |
+| Tijd | klokwit met zwart en seconderood | Archivo | Email op goud (`kunst.js`): gekleurd glas over gegraveerde golflijnen, gouddraad als rand, een gouden lijst en witte wijzerplaten met een rozet. Rood is jouw klok, blauw de andere, geel licht en nu, groen deeltjes, paars tijd in je hoofd |
 | Zingen | keelroze met wijnrood | Bagel Fat One | Anatomische doorsnede met dezelfde kleuren als de keel bij metal: rood is de echte stemplooi, oranje de valse, blauwgrijs kraakbeen, blauw lucht, geel de ruimte die meeklinkt, roze de tong |
 | Geschiedenis van China | lakrood met jadegroen | Gloock | Atlasblad: bleek land en lichte zee. Wie regeert staat in één volle kleur: rood zegt China te regeren, blauw ook maar met een top uit de steppe of het noorden, geel is een ander, paars een land van overzee |
 | Gamification en serious games | violet met goud | Bowlby One | Spaarkaart: zegels met tandjes. Goud is de beloning, blauw wat je echt doet of leert, rood wat het kost, bleek de rest |
@@ -106,16 +108,16 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Aphex Twin | zand met amber en framboos | Chakra Petch | Klankfoto: tijd naar rechts, toonhoogte omhoog, donkerder is harder. Alles wat klinkt, is ook zo te zien |
 | Triphop | rookroze met petrol | Saira Stencil One | Spuitsjabloon op een muur: effen vormen met een waas verf eromheen. Elke rol heeft een vaste kleur: kick oranje, snare rood, hihat geel, bas petrol, oude plaat roze, stem paars. In de tijdlijn is oranje altijd Bristol |
 | Humor | bananengeel met inktblauw | Chango | Tekenfilm: vlakke figuren. Blauw is wat je verwacht of wat in orde is, rood de draai of wat mis is, geel waar gelachen wordt |
-| De octopus | diep turkoois met aubergine | Sour Gummy | Oranje is octopus, blauw is zenuw, turkoois is bloed. Schuiven zijn een arm met zuignappen |
+| De octopus | diep turkoois met aubergine | Sour Gummy | Mozaïek (`kunst.js`): elk vlak in steentjes, elke omtrek een rij donkere steentjes, de octopus op canvas gelegd uit zijn eigen beeldpunten. Gelijke kleuren blijven gelijk. Oranje is octopus, blauw is zenuw, turkoois is bloed. Schuiven zijn een arm met zuignappen |
 | Zwermen | avondrood met nachtblauw | Oleo Script | Avondlucht met vogels als silhouet: oranje is afstand houden, blauw meedraaien, groen bijeenblijven, geel de gekozen vogel, rood de valk |
-| De slijmzwam | dooiergeel met aubergine | Modak | Petrischaal van boven: geel is slijmzwam, bruin voedsel, lila het slijmspoor, rood wat hij vies vindt, blauw ben jij. Dikte van een buis is hoeveel erdoor stroomt |
+| De slijmzwam | dooiergeel met aubergine | Modak | Kintsugi (`kunst.js`): wit porselein met haarscheurtjes, de slijmzwam is de gouden naad. Petrischaal van boven: geel is slijmzwam, bruin voedsel, lila het slijmspoor, rood wat hij vies vindt, blauw ben jij. Dikte van een buis is hoeveel erdoor stroomt |
 | Aandacht | markeerstiftgroen met inktpaars | Calistoga | Potlood en markeerstift: alles is bleek, een groene haal is waar aandacht op ligt. Roze is wat haar wegtrekt of kost |
 | Simone Weil | grijslila met lichtgeel | Marcellus | Glas in lood (`kunst.js`): elk stuk glas een eigen tint in een loden rand. Geel licht is aandacht, donkerpaars lood is zwaarte of macht, mensen zijn een hoofd en een romp zonder gezicht |
 | Oneindigheid | turkoois met tapijtrood en koper | Limelight | Papierknipsel van een hotel uit de jaren dertig: vellen papier op elkaar met een schaduwrand, boogdeuren in vier lagen, gasten met een hoed (`oneindigheid/kunst.js`). Rood is wie er al was, goud wie erbij komt, turkoois de kamers en de lijst, paars wat in geen enkele lijst past |
 | Geheimschrift | legergroen met inktblauw | Kode Mono | Strookjes papier met letters, als telegrammen. Blauw is leesbaar, oranje geheim, geel sleutel, groen gekraakt, rood kan niet |
 | Leven buiten de aarde | lichtgroen met paars | Tilt Warp | Zekerheid is smal, onzekerheid is breed. Groen is leven of een mogelijk spoor, oranje een verklaring zonder leven, blauw water, paars wat de lezer kiest |
 | Dromen | zeeschuim met pruim | Limelight | Aquarel (`kunst.js`): een geschilderde kijkdoos, verf in dunne lagen met een opgedroogde rand. Roze is wat het brein opvoert, blauw het slapende lichaam, geel weten dat je droomt, groen wakker, rood de rem |
-| Taal | klei met lapisblauw | Calistoga | Kleitegels: elke klank of elk teken is een tegel. Klei is onbekend, blauw is gelezen, groen leert een kind, rood is verdwenen |
+| Taal | klei met lapisblauw | Calistoga | Kleitabletten (`kunst.js`): spijkers langs de rand, tekens in de klei gedrukt. Geen putjes in de tegels, want die lijken op accenten. Kleitegels: elke klank of elk teken is een tegel. Klei is onbekend, blauw is gelezen, groen leert een kind, rood is verdwenen |
 | Vaclav Smil | staalblauw met dieseloranje | Oswald | Maatglas: alles staat op schaal. Vol vlak is een getal van Smil, stippelrand een nieuwer getal van een ander. Oranje is diesel en olie, geel zon, blauw wind, groen hout, paars gas, donker kolen |
 | Gedragseconomie | ambergeel met zeeblauw | Changa One | Prijskaartjes en kassabon. Geel ben jij, blauw is de rekenaar, paars zijn andere mensen, groen is winst en rood is verlies |
 | Sociale dilemma's | weidegroen met aubergine | Rowdies | Beeldjes met licht van linksboven: blauw en gedraaid houdt zich in, rood en gevouwen pakt zijn kans, geel is de lezer, groen is wat je samen hebt (`sociale-dilemmas/kunst.js`) |
@@ -176,6 +178,18 @@ Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=3">` na
   Dat werkt voor `svg` en `canvas` in hetzelfde onderdeel (`figure`, `.proef`, `section` of `article`).
 - Heeft de pagina zelf een balk onderin, geef die dan de klasse `.balk`, dan gaat de knop erboven staan.
 - De voorpagina doet niet mee: die heeft bovenin al een balk met groepen.
+
+## Datum, onderwerp en knop naar het begin
+
+Zet op elke pagina `<script src="../stijl/begin.js?v=1"></script>` als allerlaatste script, na `telefoon.js`. Meer is niet nodig: de opmaak zit erin.
+
+- **Datums.** Boven de titel staat wanneer de pagina gemaakt en gewijzigd is. Vul die nooit met de hand in. Na elke samenvoeging op `main` zoekt
+  GitHub ze zelf op in de geschiedenis (`.github/workflows/datums.yml` draait `datums.py`) en zet ze in `datums.json`. Neem `datums.json` dus niet mee in een pull request.
+  Alleen wat een lezer merkt telt: tekst, tekeningen, proefjes en foto's. Opmaak in `.css`, nummers achter `?v=` en het inladen van bestanden tellen niet.
+  Waarom een pagina een datum heeft, zie je met `python3 stijl/datums.py --uitleg water/`.
+- **Onderwerp.** Voor de datums staat de naam van de deur op de voorpagina, behalve als die al in de titel of in de link terug staat. Een nieuwe deur is dus genoeg.
+- **Naar het begin.** Op een computer staat de knop rechtsonder zodra je anderhalf scherm gelezen hebt. Op een telefoon komt hij alleen als je omhoog veegt of
+  onderaan bent, boven de knop ☰, zodat hij tijdens het lezen niets bedekt.
 
 ## De toets aan het eind
 

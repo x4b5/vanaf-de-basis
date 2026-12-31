@@ -52,15 +52,15 @@
     if (!aan) { aan = true; woord = ''; plek = 0; rijNr = -1; rondes = 0; gemist = 0; klikken = 0; t0 = performance.now(); knop.textContent = 'Klik'; $('spel-stop').hidden = false; melding = 'Schrijf HULP. Wacht tot de rij met de H oplicht.'; uit(); licht(); herstart(); return; }
     klikken++; if (Math.random() * 100 >= sig.v) { gemist++; melding = '<b>Deze klik kwam niet aan.</b> Wacht tot de rij of letter weer oplicht.'; uit(); return; }
     if (rijNr < 0) { rijNr = plek; plek = 0; rondes = 0; melding = `Rij ${LET[rijNr][0]} tot ${LET[rijNr][5]} gekozen. Nu de letter.`.replace('⌫', 'wissen'); }
-    else { const l = LET[rijNr][plek]; woord = l === '⌫' ? woord.slice(0, -1) : (woord + l).slice(-10); rijNr = -1; plek = 0; melding = woord === DOEL ? '' : DOEL.startsWith(woord) ? `Goed. ${woord.length < 4 ? `Nu de ${DOEL[woord.length]}.` : ''}` : 'Dat was een andere letter. Kies ⌫ in de onderste rij om te wissen.'; }
+    else { const l = LET[rijNr][plek]; woord = l === '⌫' ? woord.slice(0, -1) : (woord + l).slice(-10); rijNr = -1; plek = 0; melding = woord === DOEL ? '' : DOEL.startsWith(woord) ? `Goed. ${woord.length < 4 ? `Nu de ${DOEL[woord.length]}.` : ''}` : l === '⌫' ? 'Gewist. Er staat nog een verkeerde letter, dus kies nog eens ⌫.' : 'Dat was een andere letter. Kies ⌫ in de onderste rij om te wissen.'; }
     uit(); licht(); if (woord === DOEL) stop(true); else herstart();
   });
   $('spel-stop').addEventListener('click', () => stop(false));
 
   /* ---------- licht: energie van een lichtdeeltje tegen de drempel van elke laag ---------- */
   const SI = 1.12, PV = 1.68, deel = (E, dubbel) => dubbel && E >= PV ? PV / E : E >= SI ? SI / E : 0;
-  const naam = n => n < 400 ? 'ultraviolet' : n < 440 ? 'violet' : n < 495 ? 'blauw' : n < 570 ? 'groen' : n < 590 ? 'geel' : n < 625 ? 'oranje' : n < 750 ? 'rood' : 'infrarood';
-  const verf = n => n < 400 ? '#7a3fd0' : n < 440 ? '#6a35e0' : n < 495 ? '#2a62f0' : n < 570 ? '#22a83a' : n < 590 ? '#e6c400' : n < 625 ? '#f08a1c' : n < 750 ? '#e02a1c' : '#8a2b2b';
+  const naam = n => n < 400 ? 'ultraviolet' : n < 440 ? 'violet' : n < 495 ? 'blauw' : n < 570 ? 'groen' : n < 590 ? 'geel' : n < 625 ? 'oranje' : n < 740 ? 'rood' : 'infrarood';
+  const verf = n => n < 400 ? '#7a3fd0' : n < 440 ? '#6a35e0' : n < 495 ? '#2a62f0' : n < 570 ? '#22a83a' : n < 590 ? '#e6c400' : n < 625 ? '#f08a1c' : n < 740 ? '#e02a1c' : '#8a2b2b';
   const nm = schuif('licht-nm', n => `${naam(n)}, ${nl(n)} nanometer`, () => { licht2(); lichtTekst(); });
   const licht2 = zet('p-licht', b => {
     const h = 292, n = nm.v, E = 1240 / n, g = 14, w = (b - 3 * g) / 2, kl = verf(n); let s = vak(0, 0, b, h, '#eaf6fd');

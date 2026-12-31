@@ -24,7 +24,7 @@
   function munten(T) {
     const svg = $('p-munt'), [B, H] = doek(svg, 236), n = BAK.length, s = B / n, basis = 190;
     svg.innerHTML = BAK.map(([naam, l, kl], i) => { const kost = C2 / l / T, gem = 1 / (Math.exp(kost) - 1), cx = s * (i + .5), h = Math.min(150, 26 * 530 / l), q = Math.min(150, 26 * 530 * T / C2), b = Math.min(46, s * .34);
-      return vak(cx - b, basis - h, b * .94, h, kl, 4) + vak(cx + b * .06, basis - q, b * .94, q, K.energieBleek, 4, `stroke="${K.energie}" stroke-width="2.5"`) + tekst(cx, basis + 20, B < 480 && naam === 'ultraviolet' ? 'uv' : B < 480 && naam === 'infrarood' ? 'infra' : naam, 14, 'font-weight="600"') + tekst(cx, basis + 39, gem >= .095 ? cijfers(gem) : gem > 1e-3 ? '1 op ' + getal(+(1 / gem).toPrecision(1)) : 'niets', 14); }).join('') + streep(6, basis, B - 6, basis, 2.5, K.inkt);
+      return vak(cx - b, basis - h, b * .94, h, kl, 4) + vak(cx + b * .06, basis - q, b * .94, q, K.energieBleek, 4, `stroke="${K.energie}" stroke-width="2.5"`) + tekst(cx, basis + 20, B < 480 && naam === 'ultraviolet' ? 'uv' : B < 480 && naam === 'infrarood' ? 'infra' : naam, 14, 'font-weight="600"') + tekst(cx, basis + 39, gem >= .095 ? cijfers(gem) : gem > 1e-3 ? '1 op ' + getal(+(1 / gem).toPrecision(1)) : 'bijna 0', 14); }).join('') + streep(6, basis, B - 6, basis, 2.5, K.inkt);
   }
   $('gloed-T').addEventListener('input', teken); bijMaat(teken);
 })();

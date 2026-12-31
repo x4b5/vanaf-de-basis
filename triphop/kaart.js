@@ -8,7 +8,7 @@
     ['Knowle West', 51.4215, -2.5890, 'stem', 'Een buurt met sociale huurwoningen aan de zuidkant, vooral wit en arm. Tricky groeide er op, en ook de broers Flynn en Krust van Fresh 4.', 'vak-naam', 1],
     ['Bristol Beacon', 51.4549, -2.5985, 'snare', 'De grootste concertzaal. Hij heette tot 2020 Colston Hall, naar een slavenhandelaar. Massive Attack weigerde er onder die naam te spelen.', 'vak-erfenis', -1],
     ['Clifton Down', 51.4735, -2.6230, 'bas', 'Een groot grasveld boven de stad. Op 25 augustus 2024 gaf Massive Attack er een concert met zo min mogelijk uitstoot.', 'vak-nu', -1],
-    ['Portishead', 51.4840, -2.7680, 'sample', 'Het kustplaatsje waar Geoff Barrow opgroeide. Er gebeurde volgens hem weinig. De naam werd de bekendste die het plaatsje ooit had.', 'vak-blauw', 1]
+    ['Portishead', 51.4840, -2.7680, 'sample', 'Het kustplaatsje waar Geoff Barrow opgroeide. Er gebeurde volgens hem weinig. Zijn groep noemde zich naar het plaatsje, en daardoor kennen mensen in de hele wereld nu die naam.', 'vak-blauw', 1]
   ];
   let nu = 0;
   function teken() {

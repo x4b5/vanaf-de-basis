@@ -4,10 +4,10 @@
   const $ = id => document.getElementById(id);
   const DELEN = [
     ['De kap', 'Beschermt de binnenkant tegen stof, water en stoten. Er zit niets in dat stroom bewaart.'],
-    ['De bewaker (BMS)', 'Een printplaat die spanning, stroom en temperatuur in de gaten houdt. Wordt iets te warm of te vol, dan schakelt hij de batterij uit. De brandweer noemt het als eerste punt om op te letten bij de aanschaf.'],
+    ['De bewaker (BMS)', 'Een printplaat die spanning, stroom en temperatuur in de gaten houdt. BMS staat voor battery management system. Wordt een cel te warm of te vol, dan schakelt de bewaker de batterij uit. De brandweer noemt dit systeem als eerste punt om op te letten als je een batterij koopt.'],
     ['De cellen', 'Hier is de energie opgeslagen. In een batterij van 5 kWh zitten vaak 16 platte cellen achter elkaar, elk ongeveer 3,2 volt en 0,3 kWh. Eén cel bevat genoeg energie om ongeveer drie liter water aan de kook te brengen.'],
-    ['De omvormer', 'Batterijen en panelen werken met gelijkstroom, je stopcontacten met wisselstroom. De omvormer vertaalt, en bij elke vertaling gaat iets verloren als warmte. De ribbels voeren die warmte af. Bij sommige merken hangt hij los naast de batterij.'],
-    ['De achterplaat', 'Hangt aan een muur die niet kan branden, met ruimte eromheen om af te koelen.']
+    ['De omvormer', 'Batterijen en panelen werken met gelijkstroom, die steeds dezelfde kant op loopt. Je stopcontacten geven wisselstroom, die honderd keer per seconde omkeert. De omvormer zet de ene soort om in de andere, en daarbij gaat elke keer iets verloren als warmte. De ribbels voeren die warmte af. Bij sommige merken hangt hij los naast de batterij.'],
+    ['De achterplaat', 'Met deze plaat hangt de batterij aan de muur. Kies een muur die niet kan branden en houd ruimte vrij, zodat de batterij zijn warmte kwijt kan.']
   ];
   let gekozen = 2;
 
@@ -95,7 +95,7 @@
 
   /* ---- De foto: een cijfer per onderdeel ---- */
   const FOTO = [
-    [25, 19, 'Een omvormer voor de zonnepanelen. Rechts hangt er nog een. Die maakt van de gelijkstroom van het dak wisselstroom.'],
+    [25, 19, 'Een omvormer voor de zonnepanelen. Rechts hangt er nog een. Ze maken allebei wisselstroom van de gelijkstroom die van het dak komt.'],
     [63, 19, 'De omvormer van de batterij. Bij dit merk hangt hij los, en niet in de kast zelf.'],
     [25, 69, 'Een kast met schakelaars en zekeringen. Daarmee zet een installateur alles veilig uit.'],
     [62, 80, 'De batterij. Elke witte laag is een blok met cellen. Wil je meer opslag, dan komt er een laag bij.']

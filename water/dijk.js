@@ -52,7 +52,7 @@
     let g = vak(0, 0, b, H, uur > -12 && uur < 12 ? '#d5e2ec' : K.lucht);
     // zee met golven
     let zee = `M0 ${f1(Y(h))}`; const xs = X(kust) + (h > D.kruin || bres ? X(k1) - X(kust) : 6); for (let x = 0; x <= xs; x += 6) zee += `L${x} ${f1(Y(h + amp * Math.sin(x / 15 - ph) * Math.min(1, (xs - x) / 40 + .25)))}`;
-    g += vlek(zee + `L${f1(xs)} ${H}H0Z`, K.water);
+    g += vlek(zee + `L${f1(xs)} ${f1(Y(h))}V${H}H0Z`, K.water);
     // huizen en polder
     for (const [q0, k, dak] of smal ? [[.9, .8, '#d8492b']] : [[.86, 1, '#d8492b'], [.945, 1.1, '#8a3f2a']]) g += huis(Math.max(b * q0, X(eind) + 24 + (q0 > .9 && !smal ? 56 : 0)), Y(W.LAND), k, dak);
     if (vol !== null) g += vlek(`M${f1(xs - 1)} ${f1(Y(h))}L${f1(xs + 46)} ${f1(Y(Math.min(vol, h)))}V${f1(Y(W.LAND))}H${f1(xs - 1)}Z`, K.water) + `<path d="M${f1(xs + 46)} ${f1(Y(Math.min(vol, h)))}H${b}V${f1(Y(W.LAND))}H${f1(xs + 46)}Z" fill="${K.water}" opacity=".8"/>`;

@@ -14,8 +14,8 @@
     s += `<rect x="${xe + (smal ? 28 : 70)}" y="94" width="26" height="70" rx="5" fill="${INKT}"/><rect x="${x1 - 6}" y="92" width="14" height="74" rx="3" fill="#dfe5ee"/>`;
     [110, 148].forEach((y, i) => { s += `<path d="M${x0 - 34} ${y}H${x1}" stroke="#fff" stroke-width="${i ? 3 : 4.5}"/><path d="M${xs} ${y}H${x1}" stroke="${'#ffd98a'}" stroke-width="${i ? 5 : 7}"/>`; });
     const [a, b] = STEM[stem].map(o => o + stand());
-    s += `<g><rect x="${xs - 15}" y="78" width="30" height="102" rx="11" fill="#dfe5ee" stroke="${INKT}" stroke-width="3.5"/><path d="M${xs - 6} 90v78" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
-    const tx = Math.max(150, Math.min(B - 150, xs)); s += T(tx, smal ? 0 : 34, `${naam(a)} en ${naam(b)}`, 'middle', INKT, 600) + T(tx, smal ? 32 : 60, `${getal(R.hz(a))} en ${getal(R.hz(b))} hertz`) + T(xs, smal ? 224 : 214, 'slide');
+    s += frets ? (stand() ? [110, 148].map(y => `<circle cx="${xs - 14}" cy="${y}" r="13" fill="#f0c9a4" stroke="${INKT}" stroke-width="3"/>`).join('') : '') : `<g><rect x="${xs - 15}" y="78" width="30" height="102" rx="11" fill="#dfe5ee" stroke="${INKT}" stroke-width="3.5"/><path d="M${xs - 6} 90v78" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
+    const tx = Math.max(150, Math.min(B - 150, xs)); s += T(tx, smal ? 0 : 34, `${Math.abs(stand() - Math.round(stand())) < 0.08 ? '' : 'ongeveer '}${naam(a)} en ${naam(b)}`, 'middle', INKT, 600) + T(tx, smal ? 32 : 60, `${getal(R.hz(a))} en ${getal(R.hz(b))} hertz`) + T(xs, smal ? 224 : 214, frets ? (stand() ? 'vingers' : '') : 'slide');
     if (!smal) s += T(Math.min(xe - 170, (xs + x1) / 2), 240, 'dit deel van de snaren trilt'); else s += T(Math.min(B - 110, (xs + x1) / 2 + 40), 258, 'dit deel trilt');
     svg.innerHTML = s;
   }
@@ -24,7 +24,7 @@
   function bij() {
     hals(); $('slide').value = fret; const [a] = STEM[stem].map(o => o + stand()), er = Math.abs(fret - Math.round(fret));
     $('slide').setAttribute('aria-valuetext', `${getal(stand(), 1)} halve tonen boven de open snaren`);
-    $('hals-tekst').textContent = frets ? `De frets hakken de snaar in stappen. Op fret ${Math.round(fret)} klinkt altijd dezelfde ${naam(a)}, en ertussen zit niets.` : er < 0.08 ? `De slide staat recht boven de plek van fret ${Math.round(fret)}. Beide snaren zijn ${Math.round(fret) ? 'evenveel verkort' : 'nog open'}, dus de afstand ertussen blijft gelijk.` : `Tussen twee tonen van de piano in. Hier leeft de slide: hij komt altijd ergens vandaan en gaat ergens heen.`;
+    $('hals-tekst').textContent = frets ? `Met frets kan een snaar alleen vaste tonen geven. ${Math.round(fret) ? `Op fret ${Math.round(fret)} klinkt` : 'Zonder ingedrukte fret klinkt'} de lage snaar altijd als dezelfde ${naam(a)}. De tonen tussen twee frets kun je zo niet spelen.` : er < 0.08 ? Math.round(fret) ? `De slide staat recht boven de plek van fret ${Math.round(fret)}. Beide snaren zijn evenveel verkort. Hun tonen zijn dus allebei hoger, maar liggen nog even ver uit elkaar.` : 'De slide staat helemaal links. Beide snaren trillen over hun hele lengte en geven hun laagste toon.' : `Deze tonen liggen tussen twee toetsen van de piano in. Met frets kun je ze niet spelen, met een slide wel.`;
   }
   const naar = (e, nieuw) => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * maat.B, p = Math.max(0, Math.min(0.5, (x - maat.x0) / (maat.L * 0.98))); fret = Math.min(12, -12 * Math.log2(1 - p)); bij(); klink(nieuw); };
   svg.addEventListener('pointerdown', e => { sleept = true; svg.setPointerCapture(e.pointerId); naar(e, true); e.preventDefault(); }); svg.addEventListener('pointermove', e => { if (sleept) naar(e); }); ['pointerup', 'pointercancel'].forEach(t => svg.addEventListener(t, () => { sleept = false; }));

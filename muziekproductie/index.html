@@ -20,16 +20,16 @@
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <h1>Een nummer produceren</h1>
-    <p class="lede">Wat je op een streamingdienst hoort, is bijna nooit wat er in de studio klonk. Ertussen zit muziekproductie: opnemen, editen, mixen en masteren. Degene die dat leidt, is de producer.</p>
-    <p class="lede">Hieronder staat een kort nummer met vijf sporen. Luister eerst naar de ruwe opname en dan naar het eindresultaat. Daarna doe je het zelf.</p>
-    <p class="kijkwijzer">Elke gekleurde strook is een spoor. Waar de golf dik is, klinkt dat instrument hard, waar hij dun is zacht. Wissel tussen de vier versies en kijk welke golven dikker, gelijkmatiger of netter worden.</p>
+    <p class="lede">Een ruwe opname klinkt vaak teleurstellend: er zitten valse noten in, de band speelt niet precies gelijk en de zang verdwijnt achter de gitaar. Toch wordt daar een nummer van dat je op een streamingdienst wilt horen. Dat werk heet muziekproductie: opnemen, de beste stukken kiezen en verbeteren (editen), de instrumenten op elkaar afstemmen (mixen) en het geheel afwerken (masteren). Degene die dat leidt, is de producer.</p>
+    <p class="lede">Hieronder staat een kort nummer met vijf sporen: drums, bas, gitaar, toetsen en zang, die elk apart zijn opgenomen. Luister eerst naar de ruwe versie en dan naar de gemasterde. Verderop maak je met dezelfde opnames je eigen versie.</p>
+    <p class="kijkwijzer">Elke gekleurde strook is een spoor. Waar de golf dik is, klinkt dat instrument hard, waar hij dun is zacht. Wissel tussen de vier versies. Tussen Ruw en Geëdit zie je vooral de zang veranderen, omdat er andere uitvoeringen zijn gekozen. Wat mixen en masteren doen, zie je hier niet, maar hoor je wel.</p>
     <div class="kopspeler vast">
       <canvas id="p-sporen" role="img" aria-label="Vijf sporen onder elkaar: drums, bas, gitaar, toetsen en zang, elk als golfvorm."></canvas>
       <div class="rij" id="kop-standen" role="group" aria-label="Luister naar het nummer in vier standen"></div>
       <p id="kop-tekst" aria-live="polite"></p>
       <p class="bij">Zet het volume eerst laag. Een koptelefoon helpt. Hoor je niets op een iPhone, kijk dan of de stilteknop uit staat. Alle geluid wordt in je browser berekend, ook de zangstem.</p>
     </div>
-    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De techniek staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <div class="leeswijzer"><p>De gewone tekst kun je volgen zonder voorkennis. De techniek staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
   </div>
 </header>
 
@@ -52,8 +52,8 @@
 
 <section id="opnemen">
   <h2>Opnemen: wat je hier mist, komt nooit meer terug</h2>
-  <p>Een microfoon maakt van bewegende lucht een elektrische spanning.</p>
-  <p class="kijkwijzer">Hieronder staat er een opengezaagd. De belangrijkste keuze heeft niets met apparatuur te maken: hoe ver sta je ervandaan? Klik op een cijfer voor uitleg, en schuif de zanger naar voren en naar achteren.</p>
+  <p>Klinkt een stem op de opname hol, of hoor je gekraak en ruis, dan is dat later nauwelijks te herstellen. Bij het opnemen let je daarom op twee dingen: hoe ver je van de microfoon staat en hoe hard je opneemt. Een microfoon vangt trillingen van de lucht op en maakt er een elektrische spanning van.</p>
+  <p class="kijkwijzer">Hieronder zie je een microfoon van binnen. Klik op een cijfer om te lezen wat dat onderdeel doet. Schuif daarna de zanger dichterbij en verder weg, en luister hoeveel je van de kamer gaat horen.</p>
   <figure class="proef breed2 vast">
     <svg id="p-mic" role="img" aria-label="Een zanger voor een doorgesneden studiomicrofoon, met vijf genummerde onderdelen."></svg>
     <div class="kant">
@@ -65,11 +65,11 @@
     </div>
   </figure>
   <h3>Hard genoeg, maar niet te hard</h3>
-  <p>De tweede keuze is het opnameniveau. Er is een absoluut maximum, 0 decibel. Wat daarboven komt, wordt afgekapt. Onderin wacht de ruis van de apparatuur. Je zoekt het gebied ertussen.</p>
-  <p class="kijkwijzer">De golf is één gezongen zin. De roze randen boven en onder zijn het maximum. Schuif het niveau omhoog tot de golf groot is, maar het roze net niet raakt. Rood is wat er dan wordt afgekapt.</p>
+  <p>De tweede keuze is het opnameniveau. De sterkte van geluid meet je in decibel. Op een computer is 0 decibel het maximum, en alles wat zachter is, krijgt een minteken. Wat boven de 0 uitkomt, wordt afgekapt en klinkt als gekraak. Neem je te zacht op, dan hoor je de ruis van de apparatuur. Je zoekt dus het gebied ertussen.</p>
+  <p class="kijkwijzer">De golf is één gezongen zin. De roze randen boven en onder zijn het maximum. Schuif de versterking omhoog tot de golf groot is, maar het roze niet raakt. Schuif je te ver, dan worden de toppen afgekapt. Die plekken kleuren rood.</p>
   <figure class="proef vast">
     <canvas id="p-niveau" role="img" aria-label="De golfvorm van een gezongen zin, met rood waar de toppen zijn afgekapt."></canvas>
-    <label for="niveau">Opnameniveau <output id="o-niveau" for="niveau"></output></label><input type="range" id="niveau" min="-36" max="24" step="1" value="-22">
+    <label for="niveau">Versterking van de microfoon <output id="o-niveau" for="niveau"></output></label><input type="range" id="niveau" min="-36" max="24" step="1" value="-22">
     <div class="rij"><button type="button" class="hoor" id="hoor-niveau" data-hoor>Luister naar de opname</button></div>
     <p id="niveau-tekst" class="uitkomst" aria-live="polite"></p>
     <p class="bij">Bij het afspelen zetten we elke opname even hard, zoals je dat bij het mixen ook zou doen.</p>
@@ -87,21 +87,21 @@
     <p id="eigen-tekst" class="uitkomst" aria-live="polite">Dit mag je overslaan. De rest werkt ook zonder.</p>
     <div id="eigen-na" hidden><label for="schuif">Verschuif in de tijd <output id="o-schuif" for="schuif"></output></label><input type="range" id="schuif" min="-500" max="200" step="5" value="0"><p class="bij">Geluid doet er even over om door de computer te gaan. Daardoor kan je spoor iets te laat staan. In een studio is dat precies hetzelfde.</p><div class="rij"><button type="button" class="hoor" data-stand="geedit">Luister met de band</button><button type="button" id="eigen-weg">Wis mijn opname</button></div></div>
   </figure>
-  <details class="diep"><summary>Van golf naar getallen: waarom 44.100 keer per seconde</summary><div class="diep-in"><p>Een computer legt geluid vast door de spanning heel vaak te meten. Dat heet <b>bemonsteren</b>. Een cd gebruikt 44.100 metingen per seconde, video meestal 48.000.</p><div class="formule"><math display="block"><mrow><msub><mi>f</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>f</mi><mrow><mi>s</mi></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>De hoogste toon die je kunt vastleggen, is de helft van het aantal metingen per seconde f<sub>s</sub>. Bij 44.100 is dat 22.050 hertz, net boven wat een jong oor hoort. Onder die grens is de vastlegging niet ongeveer goed, maar volledig: er past precies één golf door de punten. Dat is het bemonsteringstheorema van Nyquist en Shannon.</p></div><p class="kijkwijzer">De punten zijn de metingen, de lijn is de golf die de computer eruit terugrekent. Maak de toon hoger en er zijn steeds minder punten per golf. Op een gegeven moment tekent de computer een golf die er niet was.</p><canvas id="p-alias" role="img" aria-label="Een golf met meetpunten en de golf die de computer ervan maakt."></canvas><label for="alias">Toon die de microfoon binnenkomt <output id="o-alias" for="alias"></output></label><input type="range" id="alias" min="0" max="100" step="1" value="20"><button type="button" class="hoor" id="hoor-alias" data-hoor>Luister naar wat de computer ervan maakt</button><p id="alias-tekst" class="uitkomst" aria-live="polite"></p><p>Om die spiegeltonen te voorkomen zit er voor elke omzetter een filter dat alles boven de grens weghaalt. In een programma kunnen ze alsnog ontstaan, bijvoorbeeld bij vervorming. Daarom rekenen veel effecten intern met een veelvoud van de meetfrequentie.</p></div></details>
+  <details class="diep"><summary>Van golf naar getallen: waarom 44.100 keer per seconde</summary><div class="diep-in"><p>Een computer legt geluid vast door de spanning heel vaak te meten. Dat heet <b>bemonsteren</b>. Een cd gebruikt 44.100 metingen per seconde, video meestal 48.000.</p><div class="formule"><math display="block"><mrow><msub><mi>f</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>f</mi><mrow><mi>s</mi></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>De hoogste toon die je kunt vastleggen, is de helft van het aantal metingen per seconde f<sub>s</sub>. Bij 44.100 is dat 22.050 hertz, net boven wat een jong oor hoort. Onder die grens is de vastlegging niet ongeveer goed, maar volledig: er past precies één golf door de punten. Dat is het bemonsteringstheorema van Nyquist en Shannon.</p></div><p class="kijkwijzer">De punten zijn de metingen. De grijze lijn is de toon die binnenkomt, de blauwe lijn is de golf die de computer uit de punten terugrekent. Maak de toon hoger en er zijn steeds minder punten per golf. Op een gegeven moment tekent de computer een golf die er niet was.</p><canvas id="p-alias" role="img" aria-label="Een golf met meetpunten en de golf die de computer ervan maakt."></canvas><label for="alias">Toon die de microfoon binnenkomt <output id="o-alias" for="alias"></output></label><input type="range" id="alias" min="0" max="100" step="1" value="20"><button type="button" class="hoor" id="hoor-alias" data-hoor>Luister naar wat de computer ervan maakt</button><p id="alias-tekst" class="uitkomst" aria-live="polite"></p><p>Om die spiegeltonen te voorkomen zit er voor elke omzetter een filter dat alles boven de grens weghaalt. In een programma kunnen ze alsnog ontstaan, bijvoorbeeld bij vervorming. Daarom rekenen veel effecten intern met een veelvoud van de meetfrequentie.</p></div></details>
   <details class="diep"><summary>Hoeveel bits heb je nodig?</summary><div class="diep-in"><p>Elke meting wordt afgerond op een vast aantal standen. Dat afronden voegt ruis toe.</p><div class="formule"><math display="block"><mrow><mtext>SNR</mtext><mo>≈</mo><mn>6,02</mn><mspace width="0.2em"/><mi>N</mi><mo>+</mo><mn>1,76</mn><mspace width="0.2em"/><mtext>dB</mtext></mrow></math><p>SNR is de afstand tussen een toon op volle sterkte en de afrondruis, N is het aantal bits. Elke bit extra geeft 6 decibel. Zestien bits geven 98 decibel, vierentwintig in theorie 146. Geen enkele microfoonversterker is zo stil.</p></div><p class="kijkwijzer">De grijze golf is de echte zang, de roze trap wat er wordt opgeslagen. Minder bits betekent grovere treden. Het verschil tussen die twee is de ruis die je hoort.</p><canvas id="p-bits" role="img" aria-label="Een stukje zang als vloeiende golf en als trap van afgeronde waarden."></canvas><label for="bits">Aantal bits <output id="o-bits" for="bits"></output></label><input type="range" id="bits" min="2" max="16" step="1" value="4"><button type="button" class="hoor" id="hoor-bits" data-hoor>Luister</button><p id="bits-tekst" class="uitkomst" aria-live="polite"></p><p>Het nut van 24 bits zit dus in de marge. Je kunt met pieken rond −12 decibel opnemen en houdt toch ruim genoeg afstand tot de ruis. Bij het terugbrengen naar 16 bits voegen technici met opzet een beetje ruis toe, <b>dither</b>. Die maakt van de afrondfout een gelijkmatig zacht geruis, in plaats van vervorming die met de muziek meebeweegt.</p></div></details>
   <details class="diep"><summary>Twee microfoons: waarom een instrument dun kan gaan klinken</summary><div class="diep-in"><p>Staat de tweede microfoon verder weg, dan komt het geluid daar later aan. Tel je beide op, dan versterken sommige tonen elkaar en doven andere uit.</p><div class="formule"><math display="block"><mrow><msub><mi>f</mi><mrow><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mspace width="0.2em"/><mi>Δt</mi></mrow></mfrac><mo>,</mo><mspace width="0.6em"/><mi>Δt</mi><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mi>c</mi></mrow></mfrac></mrow></math><p>d is het verschil in afstand en c de geluidssnelheid, 343 meter per seconde. Bij f<sub>k</sub> komt de ene golf omhoog als de andere omlaag gaat. Er ontstaat een kam van gaten: k is 0, 1, 2 enzovoort.</p></div><p class="kijkwijzer">Links lage tonen, rechts hoge. Waar de lijn naar beneden schiet, is die toon bijna weg. Verander de afstand en de gaten schuiven op.</p><canvas id="p-kam" role="img" aria-label="Een grafiek met regelmatige gaten in het geluidsspectrum."></canvas><label for="kam">Verschil in afstand <output id="o-kam" for="kam"></output></label><input type="range" id="kam" min="0" max="100" step="1" value="17"><button type="button" class="hoor" id="hoor-kam" data-hoor>Luister naar de gitaar</button><p id="kam-tekst" class="uitkomst" aria-live="polite"></p><p>Een vuistregel uit de studio is 3 op 1: zet de tweede microfoon minstens drie keer zo ver van de eerste als die van zijn bron. De ongewenste kopie is dan zo zacht dat de gaten ondiep blijven.</p></div></details>
 </section>
 
 <section id="editen">
   <h2>Editen: de beste uitvoering bestaat uit stukjes</h2>
-  <p>Een zanger zingt een couplet meestal een paar keer. Eén zo'n poging heet een <b>take</b>. Zelden is er één van begin tot eind de beste.</p>
-  <p class="kijkwijzer">Dus kies je per zin, en plak je die zinnen aan elkaar. Dat heet <b>comping</b>. Elke rij is een take, elke kolom een zin. Klik een vakje om het te horen en te kiezen. Roze is wat er in je samenstelling komt.</p>
+  <p>Een zanger zingt een couplet meestal een paar keer. Eén zo'n poging heet een <b>take</b>. Zelden is er één van begin tot eind de beste. Daarom kies je per zin de beste take en plak je die zinnen aan elkaar. Dat heet <b>comping</b>.</p>
+  <p class="kijkwijzer">Elke rij is een take, elke kolom een zin. Klik op een vakje om die zin te horen en te kiezen. Roze is wat er in je samenstelling komt.</p>
   <figure class="proef vast">
     <div class="takes" id="takes" role="group" aria-label="Kies per zin een take"></div>
     <p id="take-tekst" class="uitkomst" aria-live="polite">Klik op een vakje om die zin te horen en te kiezen.</p>
     <div class="rij"><button type="button" class="hoor" id="hoor-comp" data-hoor>Luister naar jouw samenstelling</button></div>
   </figure>
-  <p>De zuiverste zin is niet altijd de beste. Valse noten zijn te verhelpen. Een zin zonder overtuiging niet. Een producer kiest daarom liever een geladen take met een schoonheidsfout.</p>
+  <p>De zuiverste zin is niet altijd de beste. Een valse noot kun je later bijstellen, maar gevoel kun je er niet meer in stoppen. Een producer kiest daarom liever een take vol overtuiging met een foutje dan een foutloze take die vlak klinkt.</p>
   <h3>Toonhoogte bijstellen</h3>
   <p class="kijkwijzer">De roze blokken zijn de bedoelde noten. De lijn is wat er echt gezongen is, gemeten in het geluid. Schuif de correctie omhoog en kijk wat er met de lijn gebeurt.</p>
   <figure class="proef vast">
@@ -111,9 +111,9 @@
     <div class="rij"><button type="button" class="hoor" id="hoor-toon" data-hoor>Luister naar deze zin</button></div>
     <p id="toon-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <p>Het bekendste programma hiervoor is Auto-Tune, uit 1997. De bedenker, Andy Hildebrand, werkte eerder voor de olie-industrie. Daar gebruikte hij dezelfde soort berekening om aardlagen te vinden met geluidsgolven. Een jaar later draaiden de producers van Cher de knop in <i>Believe</i> helemaal open, en werd de reparatie zelf een klank.</p>
+  <p>Het bekendste programma hiervoor is Auto-Tune, uit 1997. De bedenker, Andy Hildebrand, werkte eerder voor de olie-industrie. Daar gebruikte hij dezelfde soort berekening om aardlagen te vinden met geluidsgolven. Een jaar later zetten de producers van de zangeres Cher de correctie in het nummer <i>Believe</i> expres op zijn sterkst. Haar stem springt daardoor hoekig van noot naar noot. Sindsdien gebruiken veel artiesten Auto-Tune als effect, en niet alleen om fouten te verbergen.</p>
   <h3>Timing rechttrekken</h3>
-  <p class="kijkwijzer">De open rondjes zijn de tellen waarop iets had moeten vallen. De gevulde rondjes zijn de gespeelde aanslagen. Met <b>quantiseren</b> schuif je ze naar elkaar toe. Links is het begin van de maat, en elke rij is een instrument.</p>
+  <p class="kijkwijzer">De open rondjes zijn de momenten waarop een aanslag had moeten klinken. De gevulde rondjes laten zien wanneer er echt gespeeld is. Met <b>quantiseren</b> schuift de computer de gevulde rondjes naar de open rondjes toe. Links is het begin van de maat, en elke rij is een instrument.</p>
   <figure class="proef vast">
     <svg id="p-maat" role="img" aria-label="Eén maat met de aanslagen van drums, bas en gitaar naast de bedoelde tellen."></svg>
     <label for="strak">Quantiseren <output id="o-strak" for="strak"></output></label><input type="range" id="strak" min="0" max="100" step="5" value="0">
@@ -130,7 +130,7 @@
 <section id="mixen">
   <h2>Mixen: vijf sporen, twee oren</h2>
   <p>De sporen zijn nu goed. Alleen speelt iedereen even hard, op dezelfde plek. Bij het mixen geef je elk instrument een eigen sterkte, klank, plaats en ruimte. Zet het nummer aan en verander iets.</p>
-  <p class="kijkwijzer stapelt vroeg">Links zie je de band van boven: een bol die groter is klinkt harder, een bol verder naar achteren krijgt meer galm. Rechts staan de schuiven van de mengtafel. Bij 'Wat opvalt aan je mix' lees je wat er nu nog wringt.</p>
+  <p class="kijkwijzer stapelt vroeg">Kies eerst welke knop je wilt gebruiken en beweeg dan de schuif van een instrument. In het beeld zie je de band van boven: een grotere bol klinkt harder, een bol verder naar achteren krijgt meer galm. Bij Klankkleur en Compressie verandert het beeld in een grafiek. Onder ‘Wat opvalt aan je mix’ lees je wat je nog kunt verbeteren.</p>
   <div class="tafel vast">
     <div class="rij"><button type="button" class="hoor" data-stand="gemixt" data-wie="jij" data-raak="mix">Speel jouw mix</button><button type="button" id="mix-voorbeeld">Zet de voorbeeldmix neer</button><button type="button" id="mix-nul">Alles terug</button></div>
     <div class="rij" id="soorten" role="group" aria-label="Waar wil je aan draaien?"></div>
@@ -138,13 +138,13 @@
     <div class="boven"><div><canvas id="p-mix" role="img" aria-label="Beeld van de mix."></canvas><p class="bij" id="beeld-tekst"></p></div><div class="stroken" id="stroken"></div></div>
     <div class="verslag"><h3 id="verslag-kop">Wat opvalt aan je mix</h3><ul id="verslag" aria-live="polite"></ul></div>
   </div>
-  <p>Het verslag onder de tafel meet je sporen en kent een paar vuistregels. Een goede mix kan ze allemaal breken. Er bestaat geen juiste stand, wel een vraag die altijd helpt: waar moet de luisteraar op letten? Meestal is dat de zang.</p>
-  <div class="met-foto"><div class="tekst"><h3>Dezelfde knoppen, honderd keer</h3><p>Een grote mengtafel lijkt ingewikkeld, maar hij bestaat uit één strook die steeds terugkomt. Elke strook heeft wat jij hierboven had: een schuif voor volume, knoppen voor klankkleur, links en rechts, en een uitgang naar de galm.</p><p>Mixers controleren hun werk vaak zacht. Op laag volume hoor je minder bas en minder hoog, en merk je meteen of de zang nog overeind staat.</p></div><figure class="foto"><img src="foto/neve.jpg" width="960" height="640" alt="Een lange mengtafel met tientallen gelijke stroken vol knoppen." loading="lazy"><figcaption>Een Neve-mengtafel uit de 81-serie. Tel de stroken en je kent de tafel. Foto: <a href="https://commons.wikimedia.org/wiki/File:Neve_81_Series_Mixing_Console.jpg" target="_blank" rel="noopener">Cashlee69</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
+  <p>Het verslag onder de tafel meet je sporen en kent een paar vuistregels. Je mag daarvan afwijken, want er bestaat niet één juiste stand. Bedenk vooral waar de luisteraar op moet letten. Meestal is dat de zang.</p>
+  <div class="met-foto"><div class="tekst"><h3>Dezelfde knoppen, honderd keer</h3><p>Een grote mengtafel lijkt ingewikkeld, maar hij bestaat uit één strook die steeds terugkomt. Elke strook heeft wat jij hierboven had: een schuif voor volume, knoppen voor klankkleur, links en rechts, en een uitgang naar de galm.</p><p>Mixers controleren hun werk vaak zacht. Op laag volume hoor je minder bas en minder hoog, en merk je meteen of de zang nog overeind staat.</p></div><figure class="foto"><img src="foto/neve.jpg" width="960" height="640" alt="Een lange mengtafel met tientallen gelijke stroken vol knoppen." loading="lazy"><figcaption>Een mengtafel van het merk Neve, uit de 81-serie. Alle stroken naast elkaar zijn vrijwel gelijk, één voor elk spoor. Foto: <a href="https://commons.wikimedia.org/wiki/File:Neve_81_Series_Mixing_Console.jpg" target="_blank" rel="noopener">Cashlee69</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
   <details class="diep"><summary>Wat een decibel is, en waarom +6 niet zes keer zo hard is</summary><div class="diep-in"><div class="formule"><math display="block"><mrow><msub><mi>L</mi><mrow><mtext>dB</mtext></mrow></msub><mo>=</mo><mn>20</mn><mspace width="0.2em"/><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mspace width="0.2em"/><mfrac><mrow><mi>A</mi></mrow><mrow><msub><mi>A</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac></mrow></math><p>A is de uitslag van de golf en A<sub>0</sub> de uitslag waarmee je vergelijkt. Verdubbelt de uitslag, dan komt er 6 decibel bij. Voor vermogen is het getal 10 in plaats van 20, en is een verdubbeling 3 decibel.</p></div><p>Decibels tellen op waar versterkingen vermenigvuldigen. Dat past bij het gehoor, dat ook in verhoudingen werkt. Ongeveer 10 decibel erbij wordt meestal ervaren als twee keer zo hard. Een verschil van 1 decibel is in een mix net te horen.</p><p>Twee verschillende instrumenten die elk even hard zijn, geven samen 3 decibel meer, geen 6. Hun golven lopen niet gelijk, dus tellen de vermogens op en niet de uitslagen. Voor vijf sporen is dat 10 log 5, ongeveer 7 decibel. Daarom loopt een mix vol als je alles harder zet.</p></div></details>
   <details class="diep"><summary>Wat een compressor precies doet</summary><div class="diep-in"><p>Een compressor meet het niveau en past er een kromme op toe. Tot de drempel verandert er niets. Daarboven telt elke decibel nog maar voor een deel mee.</p><div class="formule"><math display="block"><mrow><msub><mi>y</mi><mrow><mtext>dB</mtext></mrow></msub><mo>=</mo><mi>T</mi><mo>+</mo><mfrac><mrow><msub><mi>x</mi><mrow><mtext>dB</mtext></mrow></msub><mo>−</mo><mi>T</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mspace width="0.6em"/><mtext>voor</mtext><mspace width="0.4em"/><msub><mi>x</mi><mrow><mtext>dB</mtext></mrow></msub><mo>&gt;</mo><mi>T</mi></mrow></math><p>T is de drempel, R de ratio. Bij een ratio van 4 op 1 komt er van 8 decibel overschrijding nog 2 door. Rond de drempel gebruiken wij een vloeiende knie van 6 decibel.</p></div><p class="kijkwijzer">Links staat wat de compressor doet: tot de stippellijn blijft alles gelijk, daarboven wordt hard zachter. Rechts zie je dezelfde zin ervoor en erna. De dikke stukken zijn platter geworden.</p><canvas id="p-pers" role="img" aria-label="Links de kromme van de compressor, rechts dezelfde zin ervoor en erna."></canvas><label for="drempel">Drempel <output id="o-drempel" for="drempel"></output></label><input type="range" id="drempel" min="-40" max="0" step="1" value="-24"><label for="ratio">Ratio <output id="o-ratio" for="ratio"></output></label><input type="range" id="ratio" min="1" max="12" step="0.5" value="4"><button type="button" class="hoor" id="hoor-pers" data-hoor>Luister</button><p id="pers-tekst" class="uitkomst" aria-live="polite"></p><p>Tijd is minstens zo belangrijk. De <b>attack</b> bepaalt hoe snel hij ingrijpt, de <b>release</b> hoe snel hij loslaat. Een trage attack op een snare laat de klap door en drukt alleen het naklinken weg, waardoor de klap juist scherper lijkt. Hier staat de attack op 5 en de release op 120 milliseconden.</p></div></details>
   <details class="diep"><summary>Galm: hoe een kamer uitsterft</summary><div class="diep-in"><div class="formule"><math display="block"><mrow><msub><mi>T</mi><mrow><mn>60</mn></mrow></msub><mo>=</mo><mn>0,161</mn><mspace width="0.2em"/><mfrac><mrow><mi>V</mi></mrow><mrow><mi>S</mi><mspace width="0.2em"/><mi>α</mi></mrow></mfrac></mrow></math><p>De formule van Sabine. T<sub>60</sub> is de tijd waarin het geluid 60 decibel zakt, V het volume in kubieke meters, S het oppervlak van de wanden en α het deel dat bij elke weerkaatsing verdwijnt. We nemen een ruimte die iets langer is dan breed.</p></div><p class="kijkwijzer">Elk blauw streepje is hoe hard de galm nog is, van het begin links tot stil rechts. De rode lijn is de voorspelling. Maak de ruimte groter en de helling wordt flauwer.</p><canvas id="p-galm" role="img" aria-label="Een uitstervende galm met een rechte dalende lijn in decibel."></canvas><label for="inhoud">Inhoud van de ruimte <output id="o-inhoud" for="inhoud"></output></label><input type="range" id="inhoud" min="10" max="6000" step="10" value="200"><label for="demping">Wat de wanden opnemen <output id="o-demping" for="demping"></output></label><input type="range" id="demping" min="3" max="60" step="1" value="20"><button type="button" class="hoor" id="hoor-galm" data-hoor>Luister naar twee klappen</button><p id="galm-tekst" class="uitkomst" aria-live="polite"></p><p>Digitale galm werkt op twee manieren. De ene neemt de uitklank van een echte zaal op en rekent die uit over het geluid (<b>convolutie</b>, zoals hier, maar dan met berekende ruis). De andere laat het signaal rondgaan in vertragingslijnen, een idee van Manfred Schroeder uit 1962.</p><figure class="foto"><img src="foto/emt.jpg" width="960" height="976" alt="Een grote open kast met een opgehangen stalen plaat." loading="lazy"><figcaption>Voor de computer gebruikte men ook een opgehangen stalen plaat: de EMT 140, uit 1957. Een plaat van twee vierkante meter trilt lang na en klinkt als een ruimte. Foto: <a href="https://commons.wikimedia.org/wiki/File:EMT_140.jpg" target="_blank" rel="noopener">EMT-Archiv-Lahr</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div></details>
   <details class="diep"><summary>Waarom instrumenten elkaar wegdrukken</summary><div class="diep-in"><p>Je oor verdeelt geluid in banden van toonhoogtes die dicht bij elkaar liggen. Zitten er in zo'n band een hard en een zacht geluid, dan verdwijnt het zachte. Dat heet <b>maskering</b>. Ze werkt sterker naar boven dan naar beneden: een harde bas verbergt wat er net boven ligt.</p><p>Een equalizer lost dat op door plek te maken. Je haalt bij de gitaar het gebied weg waar de zang verstaanbaar wordt, ongeveer 2.000 tot 5.000 hertz, in plaats van de zang harder te zetten. Los klinkt die gitaar dun. In de mix mist niemand iets.</p><p>De filters op deze pagina volgen het <i>Audio EQ Cookbook</i> van Robert Bristow-Johnson. Vrijwel elke browser en veel studioprogramma's gebruiken dezelfde formules.</p></div></details>
-<div class="scene alleen"><div><h3>De mengtafel is stuk, en Prince speelt door</h3><p>Minnesota, 1986. Technicus Susan Rogers sluit in het huis van Prince een nieuwe mengtafel aan. Die is nog niet af als hij binnenkomt en meteen wil opnemen. Bij de eerste klanken schrikt ze: alle hoge tonen ontbreken, op elk spoor. Later blijkt dat een van de voedingen <a href="https://www.musicradar.com/news/prince-ballad-of-dorothy-parker-mixing-desk" target="_blank" rel="noopener">niet werkt</a>, zodat de tafel maar de helft van de stroom krijgt.</p>
+<div class="scene alleen"><div><h3>De mengtafel is stuk, en Prince speelt door</h3><p>Minnesota, 1986. Technicus Susan Rogers sluit in het huis van de popster Prince een nieuwe mengtafel aan. Die is nog niet af als hij binnenkomt en meteen wil opnemen. Bij de eerste klanken schrikt ze: alle hoge tonen ontbreken, op elk spoor. Later blijkt dat een van de voedingen <a href="https://www.musicradar.com/news/prince-ballad-of-dorothy-parker-mixing-desk" target="_blank" rel="noopener">niet werkt</a>, zodat de tafel maar de helft van de stroom krijgt.</p>
     <p>Ze wil stoppen om te meten wat er mis is. Prince speelt door, het ene instrument na het andere, tot het nummer af is. Al die tijd vraagt ze zich af of hij het merkt. Aan het eind zegt hij:</p>
     <blockquote><p>Fijne mengtafel. Wel een beetje dof, hè?</p><footer>Naar “This console’s nice. It’s kind of dull, isn’t it?” Prince, naverteld door Susan Rogers bij <a href="https://daily.redbullmusicacademy.com/2017/03/the-ballad-of-dorothy-parker" target="_blank" rel="noopener">Red Bull Music Academy</a></footer></blockquote>
     <p>Rogers repareerde de tafel, maar het nummer bleef zoals het was. <i>The Ballad of Dorothy Parker</i> klinkt alsof het onder water is opgenomen, en dat past bij de dromerige tekst. Een fout in het geluid hoeft een nummer dus niet slechter te maken. Rogers verliet later de studio, <a href="https://en.wikipedia.org/wiki/Susan_Rogers" target="_blank" rel="noopener">promoveerde</a> op hoe mensen muziek horen en werd docent.</p></div></div>
@@ -153,19 +153,19 @@
 <section id="masteren">
   <h2>Masteren: van één mix naar elke luidspreker</h2>
   <p>Vanaf hier kun je losse sporen niet meer aanpassen. Je hebt één bestand met links en rechts. De vraag is of dat overal werkt: op oortjes, in de auto, naast andere nummers in een afspeellijst. Vaak doet iemand anders dit, omdat verse oren horen waar de mixer aan gewend is geraakt.</p>
-  <p class="kijkwijzer">Boven staat je mix, onder wat je ervan maakt. De rode stippellijnen zijn het plafond. Schuif harder en de onderste golf wordt een blok dat het plafond overal raakt. Dan is alles even hard, en dat klinkt vlak.</p>
+  <p class="kijkwijzer">Boven staat je mix, onder wat je ervan maakt. De rode stippellijnen zijn het plafond: het hoogste niveau dat de muziek mag bereiken. Schuif harder en de onderste golf wordt een blok dat het plafond overal raakt. Dan is alles even hard, en dat klinkt vlak.</p>
   <figure class="proef vast">
     <canvas id="p-master" role="img" aria-label="Boven de golfvorm van de mix, onder die van de master met het plafond in rood."></canvas>
     <label for="hard">Harder, tegen de limiter aan <output id="o-hard" for="hard"></output></label><input type="range" id="hard" min="0" max="18" step="0.5" value="0">
     <label for="toon-m">Klank van het geheel <output id="o-toon-m" for="toon-m"></output></label><input type="range" id="toon-m" min="-4" max="4" step="0.5" value="0">
     <div class="rij"><button type="button" class="hoor" data-stand="gemasterd" data-wie="jij" data-raak="master">Speel jouw master</button><button type="button" id="master-voorbeeld">Neem de voorbeeldversie over</button></div>
-    <div class="meters"><div><b id="m-luid">…</b><span>luidheid, in LUFS</span></div><div><b id="m-piek">…</b><span>decibel tussen piek en gemiddelde</span></div><div><b id="m-dienst">…</b><span>decibel bijgeregeld door een dienst op −14</span></div></div>
+    <div class="meters"><div><b id="m-luid">…</b><span>luidheid, in LUFS</span></div><div><b id="m-piek">…</b><span>decibel tussen piek en gemiddelde</span></div><div><b id="m-dienst">…</b><span>decibel die Spotify erbij doet of eraf haalt</span></div></div>
     <p id="master-tekst" class="uitkomst" aria-live="polite"></p>
     <label class="vink"><input type="checkbox" id="gelijk"> Speel alles even hard af</label>
     <p id="gelijk-tekst" class="bij" aria-live="polite">Harder klinkt al snel beter, ook als het dat niet is. Zet dit aan voor een eerlijke vergelijking.</p>
   </figure>
   <p>Een <b>limiter</b> is een compressor met een plafond waar niets doorheen mag. Zet je de muziek daar harder tegenaan, dan worden de pieken platgedrukt en gaat het gemiddelde omhoog. Jarenlang probeerde iedereen zo de hardste te zijn. Dat heet de <b>loudness war</b>.</p>
-  <p>Streamingdiensten hebben die wedstrijd grotendeels zinloos gemaakt. Ze meten elk nummer en regelen het bij. Spotify mikt standaard op −14 LUFS, Apple Music op −16. Een master op −8 wordt dus zachter gezet, en klinkt dan vlakker dan een nummer dat zijn pieken nog heeft.</p>
+  <p>Streamingdiensten hebben die wedstrijd grotendeels zinloos gemaakt. Ze meten hoe hard elk nummer gemiddeld klinkt en regelen het volume bij. Die luidheid wordt uitgedrukt in LUFS, en ook hier geldt: hoe dichter bij nul, hoe harder. Spotify mikt standaard op −14 LUFS, Apple Music op −16. Een master van −8 LUFS wordt dus zachter gezet, en klinkt dan vlakker dan een nummer dat zijn pieken nog heeft.</p>
   <h3>Luister op iets anders</h3>
   <p class="kijkwijzer">Kies waar iemand naar luistert. De pagina haalt dan de tonen weg die dat apparaat niet kan weergeven.</p>
   <figure class="proef vast">
@@ -185,19 +185,19 @@
   <p>Al deze stappen gebeuren tegenwoordig in één programma, een <b>DAW</b> (<i>digital audio workstation</i>). Bekende namen zijn Pro Tools, Logic Pro, FL Studio en Cubase. Ze lijken op elkaar: een tijdlijn van links naar rechts, met de sporen onder elkaar.</p>
   <p>Ableton Live, uit Berlijn, voegde daar in 2001 iets aan toe. De makers traden op met elektronische muziek en wilden een computer kunnen bespelen. Naast de tijdlijn kwam een raster met losse stukjes muziek, <b>clips</b>, die je in elke volgorde start.</p>
   <h3>Probeer het raster</h3>
-  <p>Elke kolom is een instrument, en per kolom klinkt er één clip tegelijk. Een vierkantje stopt het spoor. Met een <b>scène</b> rechts start je een hele rij.</p>
+  <p>Elke kolom is een instrument, en elk gekleurd blokje is een clip: een stukje muziek dat zich blijft herhalen. Per kolom klinkt er één clip tegelijk. Klik je op een vakje met een vierkantje, dan stopt dat instrument. Een hele rij heet een <b>scène</b>, en die start je met de knop rechts.</p>
   <figure class="proef vast">
     <div class="raster" id="raster" role="group" aria-label="Raster met clips"></div>
     <div class="rij"><button type="button" class="hoor" id="live-speel">Start met Couplet</button><button type="button" id="live-terug" disabled>Speel de tijdlijn af</button></div>
     <p id="live-tekst" class="uitkomst" aria-live="off"></p>
-    <p class="kijkwijzer">Boven staat het raster van Live: elke kolom is een instrument, elk gekleurd blokje een stukje muziek dat blijft herhalen. Een rij samen heet een scène. Klik blokjes aan, en onder zie je wat je speelde als tijdlijn verschijnen.</p>
+    <p class="kijkwijzer">Klik clips aan in het raster hierboven. Een clip begint pas bij de volgende maat, zodat alles gelijk blijft lopen. Hieronder verschijnt wat je speelt op een tijdlijn, en die kun je daarna afspelen.</p>
     <canvas id="p-tijdlijn" role="img" aria-label="Tijdlijn waarop de gespeelde clips als blokken verschijnen."></canvas>
-    <p class="bij">Wat je speelt, wordt hier vastgelegd als arrangement.</p>
+    <p class="bij">Zo’n vastgelegde volgorde van clips heet een arrangement.</p>
     <label for="tempo">Tempo <output id="o-tempo" for="tempo"></output></label><input type="range" id="tempo" min="70" max="135" step="1" value="100">
     <label class="vink"><input type="checkbox" id="warp" checked> Warp aan</label>
     <p id="tempo-tekst" class="uitkomst" aria-live="polite"></p>
   </figure>
-  <p>Je hebt nu de twee gezichten van Live gezien. Het raster heet <b>Session View</b>, de tijdlijn <b>Arrangement View</b>. Ze gebruiken dezelfde sporen en dezelfde mengtafel. Veel makers zoeken in het raster naar combinaties die werken, nemen een doorloop op en schaven die daarna bij op de tijdlijn.</p>
+  <p>Je hebt nu de twee weergaven van Live gezien. Het raster heet <b>Session View</b>, de tijdlijn <b>Arrangement View</b>. Ze gebruiken dezelfde sporen en dezelfde mengtafel. Veel makers zoeken in het raster naar combinaties die werken, nemen een doorloop op en schaven die daarna bij op de tijdlijn.</p>
   <h3>Het venster in acht delen</h3>
   <p class="kijkwijzer">Live oogt druk, maar het venster heeft altijd dezelfde opbouw. Vergelijk het met een werkplaats: links het magazijn, in het midden de werkbank, onderin het gereedschap voor het stuk dat je nu in handen hebt. Klik op een cijfer.</p>
   <figure class="proef vast">
@@ -208,7 +208,7 @@
   </figure>
   <p>Wissel je van weergave, dan verandert alleen het midden. De sporen, de mixer en de apparaten blijven dezelfde.</p>
   <h3>Van noot naar geluid, binnen één spoor</h3>
-  <p>De belangrijkste gewoonte in Live: lees de onderste balk van links naar rechts.</p>
+  <p>Onder in het venster van Live staan de apparaten van één spoor op een rij: instrumenten en effecten. Het geluid gaat daar van links naar rechts doorheen. De volgorde bepaalt dus mee hoe het klinkt.</p>
   <p class="kijkwijzer">Links komt binnen wat in de clip staat, en elk apparaat geeft zijn resultaat door aan het volgende. Op een MIDI-spoor beginnen er noten, en pas bij het instrument worden die geluid. Zet de apparaten een voor een aan. Boven zie je de noten, onder het geluid dat eruit komt.</p>
   <figure class="proef vast">
     <div class="rij"><button type="button" class="hoor" id="hoor-keten" data-hoor>Speel dit spoor</button><button type="button" id="keten-ruil">Wissel vervorming en filter om</button></div>
@@ -240,15 +240,15 @@
     <tr><td>Intro</td><td>16</td><td>€ 79</td><td>Een eerste eigen nummer.</td></tr>
     <tr><td>Standard</td><td>onbeperkt</td><td>€ 279</td><td>Serieus produceren, met opgenomen instrumenten en zang.</td></tr>
     <tr><td>Suite</td><td>onbeperkt</td><td>€ 599</td><td>Alle instrumenten en effecten, en Max for Live om zelf apparaten te bouwen.</td></tr></tbody></table></div>
-  <p class="bij">Prijzen volgens een Nederlandse Ableton-opleiding. Kijk voor de actuele prijs bij Ableton zelf. Live 13 is aangekondigd en in openbare bèta. Ableton verwacht het begin 2027 uit te brengen, met onder meer een step sequencer en betere aansluiting op programma's voor toonhoogtecorrectie. Wie nu een Live 12-licentie koopt, krijgt die overstap gratis.</p>
+  <p class="bij">Prijzen volgens een Nederlandse Ableton-opleiding. Kijk voor de actuele prijs bij Ableton zelf. Live 13 is aangekondigd en in openbare bèta. Ableton verwacht het begin 2027 uit te brengen, met onder meer een step sequencer, een raster waarin je per stap van de maat noten aan- of uitzet, en betere aansluiting op programma's voor toonhoogtecorrectie. Wie nu een Live 12-licentie koopt, krijgt die overstap gratis.</p>
   <details class="diep"><summary>Warpen: tijd rekken zonder de toon te veranderen</summary><div class="diep-in"><p>Zet in het proefje warp uit en verander het tempo: alles gaat ook omhoog of omlaag. Dat is <i>Re-Pitch</i>, de platenspeler.</p><div class="formule"><math display="block"><mrow><mi>Δ</mi><mo>=</mo><mn>12</mn><mspace width="0.2em"/><msub><mi>log</mi><mrow><mn>2</mn></mrow></msub><mspace width="0.2em"/><mfrac><mrow><msub><mi>v</mi><mrow><mtext>nieuw</mtext></mrow></msub></mrow><mrow><msub><mi>v</mi><mrow><mtext>oud</mtext></mrow></msub></mrow></mfrac></mrow></math><p>Δ is de verschuiving in halve tonen, v het tempo. Van 100 naar 120 tellen per minuut is dat ruim 3 halve tonen.</p></div><p>Met warp aan knipt de computer het geluid in korelige stukjes, en legt die met meer of minder overlap terug. Onze versie heet WSOLA: stukjes van 40 milliseconden, waarbij hij elk volgend stukje tot 10 milliseconden verschuift om de golven op elkaar te laten aansluiten.</p><p>Live heeft zes standen, omdat geen methode overal past. <i>Beats</i> spaart de aanslagen van drums. <i>Tones</i> is voor zang en bas, <i>Texture</i> voor vlakken en ruis. <i>Re-Pitch</i> draait mee als een plaat. <i>Complex</i> en <i>Complex Pro</i> zijn voor hele nummers en vragen meer rekenkracht. Met <b>warp markers</b> pin je een aanslag vast aan een tel. Zo trek je ook een band recht die nooit met een metronoom speelde.</p></div></details>
   <details class="diep"><summary>Wat er in dit proefje anders is dan in Live</summary><div class="diep-in"><p>In Live kies je zelf hoe lang een clip op zijn beurt wacht: een maat, een tel, of helemaal niet. Dat heet <b>launch quantization</b>. Hier is het altijd een maat.</p><p>Normaal begint een clip in Live bij het begin. Hier valt hij midden in de lus in, op de plek waar hij zou zijn geweest. Daardoor passen de akkoorden altijd. In Live heet dat <i>Legato</i>, een instelling per clip.</p><p>Neem je in Live een sessie op, dan bewaart hij welke clips je startte, en ook wat je aan knoppen draaide. Het geluid wordt niet opnieuw opgenomen, dus je kunt achteraf alles nog veranderen. Zolang je een clip uit het raster speelt, zwijgt de tijdlijn van dat spoor, tot je op <i>Back to Arrangement</i> klikt.</p></div></details>
 </section>
 
 <section id="claude">
   <h2>Claude aan de knoppen van Ableton</h2>
-  <p>Je kunt Claude in gewone taal vragen om iets in Live te doen: een spoor maken, noten schrijven, een effect laden, het tempo aanpassen. Claude kan dat niet uit zichzelf. Er zit een <b>brug</b> tussen: een klein programma dat een opdracht van Claude vertaalt naar een handeling in Live.</p>
-  <p>Die brug komt niet van Ableton en niet van Anthropic, maar van losse makers. Er is ook een officiële connector, sinds april 2026. Die bedient niets, en laat Claude alleen in de handleidingen van Live en Push zoeken.</p>
+  <p>Claude is een AI-assistent van het bedrijf Anthropic. Je kunt hem in gewone taal vragen om iets in Live te doen: een spoor maken, noten schrijven, een effect laden, het tempo aanpassen. Claude kan dat niet uit zichzelf. Er zit een <b>brug</b> tussen: een klein programma dat een opdracht van Claude vertaalt naar een handeling in Live.</p>
+  <p>Die brug komt niet van Ableton en niet van Anthropic, maar van losse makers. Sinds april 2026 is er ook een officiële connector, een koppeling die je in Claude zelf aanzet. Daarmee kan Claude Live niet bedienen, maar alleen zoeken in de handleidingen van Live en van Push, het bijbehorende instrument met toetsen.</p>
   <h3>Welke weg neemt je opdracht?</h3>
   <p class="kijkwijzer">Live draait op je eigen computer. Dat bepaalt wat er vanuit de browser kan. Kies waar je typt. In het schema staat wat er dan waar draait. Het grote kader is je eigen computer, daarbuiten ligt het internet. Volg de gestreepte pijl vanaf waar jij typt tot aan Live.</p>
   <figure class="proef vast">
@@ -273,11 +273,11 @@
     <li><b>Laat Claude eerst kijken.</b> Begin met de vraag wat er in je set staat. Klopt het antwoord niet, dan klopt de rest ook niet.</li>
     <li><b>Geef sporen en clips een naam.</b> “Bas refrein” is te vinden, “7-MIDI” niet.</li>
     <li><b>Noem plek, maat en grens.</b> Welk spoor, hoeveel maten, en wat er niet mag veranderen.</li>
-    <li><b>Doe één stap tegelijk.</b> De makers van AbletonMCP raden aan een groot arrangement in stukken te vragen. Anders loopt een opdracht vast op tijd.</li>
+    <li><b>Doe één stap tegelijk.</b> De makers van AbletonMCP raden aan een groot arrangement in stukken te vragen. Anders duurt een opdracht te lang en wordt hij afgebroken.</li>
     <li><b>Schrijf vaste afspraken op.</b> Claude Code leest bij de start het bestand <code>CLAUDE.md</code> in je map. Zet daarin je tempo, je toonsoort, de rol van elk spoor, en bijvoorbeeld dat het Main-spoor van jou is.</li>
     <li><b>Geef het saaie werk weg.</b> Namen, kleuren, groepen, lege scènes voor couplet en refrein: daar win je de meeste tijd, en er valt weinig te verpesten.</li>
     <li><b>Vraag waarom.</b> Laat Claude uitleggen welk apparaat hij koos en welke knop wat doet. Dan leer je Live ondertussen kennen.</li>
-    <li><b>Beslis met je oren.</b> De meeste bruggen lezen noten en knopstanden, en horen niets. Enkele kunnen een opname nameten. Ook dan krijg je cijfers, geen smaak.</li>
+    <li><b>Beslis met je oren.</b> De meeste bruggen lezen noten en knopstanden, en horen niets. Enkele kunnen een opname nameten, bijvoorbeeld hoe hard die is. Of het mooi klinkt, moet je zelf beoordelen.</li>
   </ul>
   <h3>Opdrachten om over te nemen</h3>
   <ul class="kopieer">
@@ -308,7 +308,7 @@
       <li><b>Blijf ruim onder nul.</b> Een te harde opname is niet te redden, een zachte wel. Dat hoor je in de <a href="#opnemen">proef met het opnameniveau</a>.</li>
       <li><b>Los het bij de bron op.</b> Een andere plek, een nieuwe snaar of een stap dichterbij doet meer dan een effect achteraf.</li>
       <li><b>Neem altijd meer takes op.</b> Ook als de eerste goed was. Uit drie takes kies je de beste zinnen.</li>
-      <li><b>Hoor je jezelf te laat?</b> Zet de buffer kleiner tijdens het opnemen. Je computer rekent dan in kortere stukjes. Zet hem bij het mixen weer groter, tegen haperingen. Vermijd bluetooth.</li>
+      <li><b>Hoor je jezelf te laat?</b> Zet de buffer kleiner tijdens het opnemen. Je computer rekent dan in kortere stukjes. Zet hem bij het mixen weer groter, tegen haperingen. Gebruik geen koptelefoon via bluetooth, want die voegt zelf vertraging toe.</li>
       <li><b>Neem een paar seconden stilte op.</b> Dan weet je hoe de kamer klinkt, en heb je materiaal om een knip mee te vullen.</li></ul></div>
     <div data-tips="editen"><h3>Editen</h3><ul class="tips">
       <li><b>Kies op gevoel, herstel op techniek.</b> Een zin met overtuiging en één valse noot wint van een zin die alleen klopt.</li>
@@ -318,7 +318,7 @@
       <li><b>Bewaar het origineel.</b> Dupliceer het spoor voor je iets samenvoegt, en zet de kopie uit.</li></ul></div>
     <div data-tips="mixen"><h3>Mixen</h3><ul class="tips">
       <li><b>Vergelijk op gelijke sterkte.</b> Harder klinkt al snel beter. Maakt een effect het geluid ook luider, zet het dan evenveel terug voor je oordeelt.</li>
-      <li><b>Zet de mix op mono.</b> Wat dan verdwijnt, is op een telefoon ook weg.</li>
+      <li><b>Zet de mix op mono.</b> Links en rechts worden dan samengevoegd tot één kanaal, zoals bij veel kleine luidsprekers. Sommige geluiden doven elkaar daarbij uit, en dat wil je op tijd horen.</li>
       <li><b>Mix zacht.</b> Kun je er gewoon bij praten, dan zit je goed.</li>
       <li><b>Neem elk uur tien minuten pauze.</b> Je oor went aan alles, ook aan te veel hoog. Luister voor de laatste aanpassingen pas na een paar uur weer.</li>
       <li><b>Leg de ruwe versie ernaast.</b> Is die eigenlijk leuker, dan heb je te veel gedaan.</li>
@@ -351,8 +351,8 @@
   <p>Een streamingdienst neemt meestal geen nummers van losse makers aan. Dat loopt via een distributeur. Die levert je master af, met de hoes en een <b>ISRC</b>: een uniek nummer voor precies deze opname. Daarmee is te tellen hoe vaak ze klinkt.</p>
   <p>In Nederland zijn er twee organisaties die geld verdelen, omdat er twee soorten rechten zijn. <b>Buma/Stemra</b> is er voor wie het lied schreef: componist, tekstschrijver en uitgever. <b>Sena</b> is er voor wie op de opname te horen is, en voor de producent. Let op dat woord: in de wet is de producent degene die de opname betaalt en bezit, en dat hoeft niet de producer te zijn.</p>
   <h3>Wat AI verandert</h3>
-  <p>Programma's kunnen een kant-en-klaar nummer in losse sporen splitsen, een master maken, of een heel nummer genereren uit een zin. Dat laatste loopt hard. Volgens Deezer was in de zomer van 2026 meer dan de helft van de nieuwe nummers die er per dag binnenkwamen volledig door AI gemaakt, zo'n 90.000 stuks. Ze waren samen goed voor 1 tot 3 procent van wat er beluisterd werd, en een groot deel daarvan was fraude. Dit zijn cijfers van Deezer zelf.</p>
-  <p>Het maken van geluid wordt dus goedkoop. De keuzes die je hier maakte, welke take, wat vooraan staat, wanneer het af is, zijn het werk van de producer. Die blijven over.</p>
+  <p>Programma's kunnen een kant-en-klaar nummer in losse sporen splitsen, een master maken, of een heel nummer genereren uit een zin. Dat laatste groeit snel. Volgens Deezer was in de zomer van 2026 meer dan de helft van de nieuwe nummers die er per dag binnenkwamen volledig door AI gemaakt, zo'n 90.000 stuks. Ze waren samen goed voor 1 tot 3 procent van wat er beluisterd werd, en een groot deel daarvan was fraude: computers speelden de nummers af om er geld mee te verdienen. Dit zijn cijfers van Deezer zelf.</p>
+  <p>Geluid maken kost dus steeds minder moeite. Iemand moet nog wel kiezen welke take de beste is, welk instrument vooraan staat en wanneer het nummer af is. Dat is het werk van de producer, en die keuzes heb je op deze pagina zelf gemaakt.</p>
   <h3>Zelf beginnen</h3>
   <ul>
     <li><b>Een programma.</b> GarageBand is gratis op een Mac, iPhone of iPad. Op Windows zijn onder meer Waveform Free en Cakewalk Sonar gratis te gebruiken. BandLab werkt in de browser.</li>
@@ -400,21 +400,22 @@
   <span id="versie"></span>
 </div>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="klank.js?v=1"></script>
+<script src="klank.js?v=2"></script>
 <script src="teken.js?v=1"></script>
 <script src="band.js?v=2"></script>
 <script src="balk.js?v=1"></script>
-<script src="opnemen.js?v=1"></script>
-<script src="editen.js?v=1"></script>
-<script src="mixen.js?v=1"></script>
-<script src="masteren.js?v=1"></script>
-<script src="ableton.js?v=1"></script>
-<script src="venster.js?v=1"></script>
-<script src="claude.js?v=2"></script>
-<script src="diep.js?v=1"></script>
+<script src="opnemen.js?v=2"></script>
+<script src="editen.js?v=2"></script>
+<script src="mixen.js?v=2"></script>
+<script src="masteren.js?v=2"></script>
+<script src="ableton.js?v=2"></script>
+<script src="venster.js?v=2"></script>
+<script src="claude.js?v=3"></script>
+<script src="diep.js?v=2"></script>
 <script src="verdieping.js?v=1"></script>
 <script src="eindtoets.js?v=1"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=2"></script>
+<script src="../stijl/begin.js?v=1"></script>
 </body>
 </html>

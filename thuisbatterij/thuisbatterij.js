@@ -15,7 +15,7 @@
 
   const ONDERDELEN = [
     ['Zonnepanelen', 'Ze maken stroom zodra er licht op valt. Het getal erbij is wat ze dit uur leveren, in kWh.'],
-    ['Omvormer', 'Panelen geven gelijkstroom, je stopcontacten werken op wisselstroom. De omvormer vertaalt.'],
+    ['Omvormer', 'Panelen geven gelijkstroom, je stopcontacten werken op wisselstroom. Gelijkstroom loopt steeds dezelfde kant op, wisselstroom keert honderd keer per seconde om. De omvormer zet de ene soort om in de andere.'],
     ['Meterkast', 'Hier komen de zon, de batterij en het stroomnet samen. De meter telt wat je koopt en wat je teruggeeft.'],
     ['Batterij', 'Slaat het overschot op. Het getal is hoeveel kWh er nu in zit, en hoeveel erin past.'],
     ['Stroomnet', 'Het neemt op wat jij niet kwijt kunt en levert wat je tekortkomt. Het getal is wat er dit uur over de kabel gaat.'],
@@ -41,12 +41,12 @@
   const NU = {
     zonsopgang: c => `Je kijkt naar ${c.naam}. De zon komt op rond ${uurzin(Math.round(B.ZON_OP[c.maand]))}. ` + (!c.grootte ? 'Er hangt nog geen batterij.' : c.uren[5].vol < 0.1 ? 'De batterij is leeg.' : `In de batterij zit nog ${kwh(c.uren[5].vol)} van gisteren.`),
     binnenkant: c => !c.grootte ? 'Er hangt nu geen batterij. Zet de schuif bovenaan op 5 kWh om het laden te volgen.' : c.eersteErin === undefined ? 'Vandaag gebeurt er niets: het huis gebruikt alle zonnestroom meteen.' : `Vandaag gaat er vanaf ${uurzin(c.eersteErin)} stroom de batterij in. Voor dat uur gebruikt het huis alles zelf.`,
-    vol: c => !c.grootte ? 'Zonder batterij gaat alles wat je over hebt meteen naar het net.' : c.eersteVol !== undefined ? `Vandaag is hij rond ${uurzin(c.eersteVol + 1)} al vol. De rest van de zon gaat eraan voorbij.` : `Vandaag raakt hij niet vol. Hij komt tot ${kwh(Math.max(...c.uren.map(u => u.vol)))} van de ${c.grootte}.`,
-    overschot: c => c.weg < 0.1 ? 'Vandaag is er niets over. Kies bovenaan een zonnige dag voor een voorbeeld met overschot.' : `Vandaag loopt er ${kwh(c.weg)} het stroomnet op, de straat in.`,
-    verkoper: c => c.weg < 0.1 ? 'Op een dag als vandaag valt er weinig op te slaan. In een verkoopgesprek blijft dat vaak onvermeld.' : `Vandaag is ${kwh(c.weg)} niet zelf gebruikt. Zulke dagen vormen de basis van veel verkoopgesprekken.`,
+    vol: c => !c.grootte ? 'Zonder batterij gaat alles wat je over hebt meteen naar het net.' : c.eersteVol !== undefined ? `Vandaag is hij rond ${uurzin(c.eersteVol + 1)} al vol. Wat de panelen daarna te veel leveren, gaat naar het stroomnet.` : `Vandaag raakt hij niet vol. Hij komt tot ${kwh(Math.max(...c.uren.map(u => u.vol)))} van de ${c.grootte} kWh.`,
+    overschot: c => c.weg < 0.1 ? 'Vandaag gaat er niets naar het stroomnet: het huis en de batterij nemen alle zonnestroom op. Kies bovenaan een zonnige dag voor een voorbeeld met meer overschot.' : `Vandaag loopt er ${kwh(c.weg)} het stroomnet op, de straat in.`,
+    verkoper: c => c.weg < 0.1 ? 'Op een dag als vandaag valt er weinig op te slaan. In een verkoopgesprek blijft dat vaak onvermeld.' : `Vandaag gaat er ${kwh(c.weg)} naar het net, omdat het huis die stroom niet nodig heeft. In verkoopgesprekken gaat het vaak over zulke zonnige dagen.`,
     avond: c => !c.grootte ? 'Zonder batterij komt alles nu van het net.' : som(c.uren, 'eruit') < 0.1 ? 'Vandaag heeft de batterij niets te geven. Alles komt van het net.' : `Vandaag geeft de batterij in totaal ${kwh(som(c.uren, 'eruit'))}. ` + (c.leeg !== undefined ? `Rond ${uurzin((c.leeg + 1) % 24)} is hij leeg.` : 'Hij haalt de ochtend zonder leeg te raken.'),
-    rekenhulp: () => 'De batterij is nu aan het leeglopen. Of hij zijn aanschaf terugverdient, hangt af van een heel jaar.',
-    storing: c => !c.grootte ? 'Zonder batterij valt al het verbruik weg.' : c.uren[23].vol < 0.1 ? 'De batterij is op dit moment leeg.' : `Er zit nog ${kwh(c.uren[23].vol)} in de batterij. Toch gaat bij de meeste systemen het licht uit.`,
+    rekenhulp: () => 'Of een batterij zijn aanschafprijs terugverdient, kun je niet aan één dag zien. Daarvoor moet je een heel jaar doorrekenen.',
+    storing: c => !c.grootte ? 'Er hangt geen batterij. Valt het stroomnet uit, dan heeft dit huis dus helemaal geen stroom.' : c.uren[23].vol < 0.1 ? 'De batterij is op dit moment leeg.' : `Er zit nog ${kwh(c.uren[23].vol)} in de batterij. Toch gaat bij de meeste systemen het licht uit als het stroomnet uitvalt.`,
     handelen: c => !c.grootte ? 'Zonder batterij kun je alleen kopen op het uur dat je stroom nodig hebt.' : c.uren[3].vol < 0.1 ? 'De batterij is leeg en de zon laat nog uren op zich wachten.' : `Er zit nog ${kwh(c.uren[3].vol)} in de batterij. De rest van de nacht komt daaruit, of van het net.`,
     ochtend: c => `Dit was ${c.naam}. ` + (c.grootte ? `De batterij scheelde ${cent(Math.max(0, som(c.uren, 'eruit') * KOOP - som(c.uren, 'erin') * VERKOOP))}. ` : '') + `${getal((1 - som(c.uren, 'vanNet') / som(c.uren, 'gebruik')) * 100)}% van wat je gebruikte, kwam van je eigen dak.`
   };
@@ -101,7 +101,7 @@
     if (q.naarNet >= 0.05) zinnen.push(`${grootte && q.vol / grootte > 0.98 ? 'De batterij is vol. ' : ''}${kwh(q.naarNet)} gaat naar het stroomnet.`);
     if (q.eruit >= 0.05) zinnen.push(`De batterij geeft ${kwh(q.eruit)}.`);
     if (q.vanNet >= 0.05) zinnen.push(`${kwh(q.vanNet)} komt van het stroomnet.`);
-    $('lees-uur').textContent = storing ? 'De stroom is uitgevallen. Er loopt nergens meer iets.' : zinnen.join(' ');
+    $('lees-uur').textContent = storing ? 'De stroom is uitgevallen. Door de leidingen in huis loopt nu geen stroom.' : zinnen.join(' ');
 
     // het etmaal loopt van 6 tot 6, dus zoeken we in die volgorde
     const volgorde = Array.from({ length: 24 }, (_, k) => klok(k)), eersteVol = grootte ? volgorde.find(u => uren[u].vol / grootte > 0.98) : undefined;
@@ -113,11 +113,11 @@
     const zonder = dagUren(dag, grootte, false);
     const duur = r => som(r, 'vanNet') * KOOP - som(r, 'naarNet') * VERKOOP, scheelt = duur(zonder) - duur(dagUren(dag, grootte, true));
     $('was-tekst').textContent = !was ? 'Eén was gebruikt ongeveer 1 kWh. De grafiek bovenaan laat de verschuiving zien.'
-      : scheelt > 0.02 ? `Dat scheelt vandaag ${cent(scheelt)}, zonder aanschaf.`
-      : 'Vandaag scheelt het bijna niets. ' + (c.weg < 0.1 ? 'Er is geen zon over.' : 'De batterij had vanavond genoeg gehad.');
+      : scheelt > 0.02 ? `Dat scheelt vandaag ${cent(scheelt)}, en je hoeft er niets voor te kopen.`
+      : 'Vandaag scheelt het bijna niets. ' + (c.weg < 0.1 ? 'Het kleine beetje zonnestroom dat overblijft, gaat al in de batterij.' : 'Vanavond had de was op stroom uit de batterij kunnen draaien.');
     $('storing-knop').setAttribute('aria-pressed', storing);
     $('storing-knop').textContent = storing ? 'Zet de stroom weer aan' : 'Laat de stroom uitvallen';
-    $('storing-tekst').textContent = !storing ? 'Er zit stroom in de batterij, en het huis is erop aangesloten.' : grootte ? 'Alles is uit, ook met stroom in de batterij. De meeste thuisbatterijen schakelen zichzelf uit als het net wegvalt. Zo zet hij geen spanning op een kabel waar een monteur aan werkt.' : 'Alles is uit. Er is geen andere bron.';
+    $('storing-tekst').textContent = !storing ? (!grootte ? 'Er hangt nu geen batterij. Al het licht komt van het stroomnet.' : uren[uur].vol < 0.1 ? 'Het huis is op de batterij aangesloten, maar die is op dit moment leeg.' : 'Er zit stroom in de batterij, en het huis is erop aangesloten. Laat de stroom uitvallen en kijk of dat helpt.') : grootte ? 'Alles is uit, ook als er nog stroom in de batterij zit. De meeste thuisbatterijen schakelen zichzelf uit als het stroomnet wegvalt. Anders kan er spanning komen op een kabel waar een monteur aan werkt.' : 'Alles is uit. Er is geen andere bron.';
   }
 
   function opent(i, c) {
@@ -137,19 +137,19 @@
     const rij = Object.keys(DAGEN).map(d => { const u = dagUren(d, grootte, false); return { d, direct: som(u, 'direct'), erin: som(u, 'erin'), weg: som(u, 'naarNet'), zon: som(u, 'zon') }; });
     const top = Math.max(...rij.map(r => r.zon));
     const kop = { juni: 'Zonnig in juni', grijs: 'Grijs in juni', maart: 'Zonnig in maart', december: 'December' };
-    $('vier').innerHTML = rij.map(r => `<div><dt>${kop[r.d]}</dt><dd>` + ['direct', 'erin', 'weg'].map(k => `<i class="${k}" style="width:${r[k] / top * 100}%"></i>`).join('') + `</dd><dd class="cijfers">${kwh(r.erin)} bewaard, ${kwh(r.weg)} weg</dd></div>`).join('');
+    $('vier').innerHTML = rij.map(r => `<div><dt>${kop[r.d]}</dt><dd>` + ['direct', 'erin', 'weg'].map(k => `<i class="${k}" style="width:${r[k] / top * 100}%"></i>`).join('') + `</dd><dd class="cijfers">${kwh(r.erin)} bewaard, ${kwh(r.weg)} naar het net</dd></div>`).join('');
     const j = rij[0], w = rij[3];
-    $('vier-tekst').textContent = !grootte ? 'Zonder batterij loopt alles weg wat je niet meteen gebruikt.'
-      : `Op de zonnige dag in juni bewaar je ${kwh(j.erin)}, en ${j.weg < 0.1 ? 'loopt er niets meer weg' : `loopt er nog ${kwh(j.weg)} weg`}. In december bewaar je ${w.erin < 0.1 ? 'niets, hoe groot je hem ook maakt' : kwh(w.erin)}.`
-      + (grootte > 5 && j.erin < grootte * 0.9 ? ' Meer gaat er in juni niet in, want \'s nachts gebruikt het huis te weinig om hem leeg te maken.' : '');
+    $('vier-tekst').textContent = !grootte ? 'Zonder batterij gaat alle zonnestroom die je niet meteen gebruikt naar het stroomnet.'
+      : `Op de zonnige dag in juni bewaar je ${kwh(j.erin)}, en ${j.weg < 0.1 ? 'gaat er niets meer naar het net' : `gaat er nog ${kwh(j.weg)} naar het net`}. In december bewaar je ${w.erin < 0.1 ? 'niets, hoe groot je hem ook maakt' : kwh(w.erin)}.`
+      + (j.erin < grootte * 0.9 ? ' Meer gaat er in juni niet in, want \'s nachts gebruikt het huis te weinig om hem leeg te maken.' : '');
   }
 
   /* ---- Beweringen uit verkoopgesprekken: de zin, de vraag die erbij hoort en de uitleg ---- */
   const ZINNEN = [
-    ['‘Binnen vijf jaar terugverdiend’', 'Met welke aannames is gerekend?', 'De uitkomst hangt af van de stroomprijs, de vergoeding en het aantal volle dagen per jaar. Vraag ook welk deel uit handel op de stroommarkt komt, want dat is onzeker. Volgens toezichthouder ACM klopt zo’n belofte vaak niet.'],
-    ['‘Al vanaf € 3.300’', 'Is dat met btw en installatie?', 'Advertenties noemen vaak een prijs zonder btw. Die is soms terug te vragen, maar alleen onder strenge voorwaarden.'],
-    ['‘Er is subsidie, wij regelen het’', 'Welke regeling, en van wie?', 'Rijkssubsidie voor een thuisbatterij bestaat niet.'],
-    ['‘Een grotere batterij is voordeliger’', 'Hoeveel stroom gebruikt het huis ’s nachts?', 'Meer dan het nachtverbruik raakt een batterij met zonnestroom niet kwijt. De extra capaciteit staat dan het grootste deel van het jaar stil. Bij 11 uur staat de berekening.'],
+    ['‘Binnen vijf jaar terugverdiend’', 'Met welke aannames is gerekend?', 'De uitkomst hangt af van de stroomprijs, van wat je krijgt voor stroom die je aan het net levert en van hoe vaak de batterij per jaar vol en weer leeg raakt. Vraag ook welk deel van de opbrengst uit handel op de stroommarkt komt, want dat is onzeker. Volgens de Autoriteit Consument en Markt (ACM), die toezicht houdt op bedrijven, klopt zo’n belofte vaak niet.'],
+    ['‘Al vanaf € 3.300’', 'Is dat met btw en installatie?', 'Advertenties noemen vaak een prijs zonder btw. De btw kun je soms terugvragen, maar alleen onder strenge voorwaarden.'],
+    ['‘Er is subsidie, wij regelen het’', 'Welke regeling, en van wie?', 'Het Rijk geeft geen subsidie voor een thuisbatterij. Vraag daarom hoe de regeling precies heet en wie haar uitvoert, en zoek dat zelf na.'],
+    ['‘Een grotere batterij is voordeliger’', 'Hoeveel stroom gebruikt het huis ’s nachts?', 'Een batterij kan alleen opnieuw zonnestroom opnemen als het huis hem ’s avonds en ’s nachts leeg heeft gemaakt. Past er meer in dan het huis dan gebruikt, dan blijft de extra ruimte het grootste deel van het jaar ongebruikt. Bij het moment van 11 uur ’s ochtends kun je dat zelf uitproberen.'],
     ['‘De aanbieding geldt alleen vandaag’', 'Waarom zou de prijs morgen anders zijn?', 'Tijdsdruk is een verkooptechniek. Bij een aankoop van enkele duizenden euro’s is het redelijk om eerst meerdere offertes te vergelijken.']
   ];
   $('zinnen').innerHTML = ZINNEN.map((z, i) => `<button type="button" data-i="${i}" aria-pressed="false">${z[0]}</button>`).join('');

@@ -35,7 +35,7 @@
       for (const k in SNEL) { const f = (b) => 2 ** (b - 1) / (SNEL[k] * kaarten); let d = ''; for (let b = 10; b <= 100; b++) d += (b > 10 ? 'L' : 'M') + X(b).toFixed(1) + ' ' + y(f(b)).toFixed(1); u += lijn(d, k === gekozen($$, 'hash') ? ROOD : BLAUW, k === gekozen($$, 'hash') ? 4 : 2); }
       u += `<circle cx="${X(H)}" cy="${y(s)}" r="7" fill="${GEEL}" stroke="${T}" stroke-width="2.4"/>`;
       $('svg').innerHTML = u;
-      $('.antwoord').textContent = `Gemiddeld ${duur(s)} rekenen, bij ${net(r)} pogingen per seconde. ` + (H <= 25 ? 'In dit gebied liggen de meeste wachtwoorden die mensen zelf bedenken.' : H < 60 ? 'Hier maakt de hashfunctie van de site het verschil.' : 'Hier helpt meer rekenkracht nauwelijks nog.');
+      $('.antwoord').textContent = `Gemiddeld ${duur(s)} rekenen, bij ${net(r)} pogingen per seconde. ` + (H <= 25 ? 'In dit gebied liggen de meeste wachtwoorden die mensen zelf bedenken.' : s < 100 * JAAR ? 'Hier maakt de hashfunctie van de site het verschil.' : 'Dit duurt zo lang dat kraken geen zin meer heeft.');
     };
     $$('input').forEach((i) => i.addEventListener('input', toon)); keuze($$, 'hash', toon); toon();
   });
@@ -185,9 +185,9 @@
     const toon = () => {
       const e = +$('#on-e').value, I = +gekozen($$, 'ritme');
       const open = e < 0 ? I / 2 - e : e < I ? (I - e) ** 2 / (2 * I) : 0;
-      $('#on-e-uit').textContent = e === 0 ? 'op de dag van de reparatie' : Math.abs(e) + ' dagen ' + (e < 0 ? 'ervoor' : 'erna');
+      $('#on-e-uit').textContent = e === 0 ? 'op de dag van de reparatie' : Math.abs(e) + (Math.abs(e) === 1 ? ' dag ' : ' dagen ') + (e < 0 ? 'ervoor' : 'erna');
       const X = (d) => 90 + d * 2.9;
-      $('svg').innerHTML = `<rect x="${X(e)}" y="26" width="${Math.max(0, X(Math.max(e, I / 2)) - X(e))}" height="34" fill="#ff7564"/>` + lijn('M40 60H640') + lijn('M90 14V72', GROEN, 3) + zeg(96, 20, 'reparatie beschikbaar') + lijn(`M${X(I / 2)} 26V72`, T, 3) + zeg(Math.min(X(I / 2), 560), 90, 'jij werkt bij (gemiddeld)', X(I / 2) < 200 ? '' : 'text-anchor="middle"');
+      $('svg').innerHTML = `<rect x="${X(e)}" y="26" width="${X(e + open) - X(e)}" height="34" fill="#ff7564"/>` + lijn('M40 60H640') + lijn('M90 14V72', GROEN, 3) + zeg(96, 20, 'reparatie beschikbaar') + lijn(`M${X(I / 2)} 26V72`, T, 3) + zeg(Math.min(X(I / 2), 560), 90, 'jij werkt bij (gemiddeld)', X(I / 2) < 200 ? '' : 'text-anchor="middle"');
       $('.antwoord').textContent = `Gemiddeld staat zo’n lek bij jou ${nl(open, 1)} dagen open terwijl er misbruik van wordt gemaakt.`;
     };
     $$('input').forEach((i) => i.addEventListener('input', toon)); keuze($$, 'ritme', toon); toon();
@@ -212,11 +212,11 @@
       $('#sh-s-uit').textContent = s;
       const X = (x) => 60 + x * 140, Y = (y) => 230 - y * 6, f = (x) => s + a * x;
       let u = lijn('M60 14V230H620') + [0, 10, 20, 30].map((q) => zeg(52, Y(q) + 5, q, 'text-anchor="end"')).join('');
-      if (aan.length === 1) for (let g = 0; g <= 30; g += 5) u += lijn(`M${X(0)} ${Y(g)}L${X(3.6)} ${Math.max(14, Math.min(230, Y(g + (f(aan[0]) - g) / aan[0] * 3.6)))}`, GRIJS, 1.6, 'stroke-dasharray="6 5"');
+      if (aan.length === 1) for (let g = 0; g <= 30; g += 5) { const h = (f(aan[0]) - g) / aan[0], e = h < 0 ? Math.min(3.6, -g / h) : h > 0 ? Math.min(3.6, (36 - g) / h) : 3.6; u += lijn(`M${X(0)} ${Y(g)}L${X(e)} ${Y(g + h * e)}`, GRIJS, 1.6, 'stroke-dasharray="6 5"'); }
       if (aan.length > 1) u += lijn(`M${X(0)} ${Y(s)}L${X(3.6)} ${Y(f(3.6))}`, GROEN, 3.6) + `<circle cx="${X(0)}" cy="${Y(s)}" r="9" fill="${GEEL}" stroke="${T}" stroke-width="2.4"/>` + zeg(X(0) + 16, Y(s) - 10, 'het geheim: ' + s, 'class="vet"');
       for (const x of [1, 2, 3]) u += aan.includes(x) ? `<circle cx="${X(x)}" cy="${Y(f(x))}" r="8" fill="${ROOD}" stroke="${T}" stroke-width="2"/>` + zeg(X(x), Y(f(x)) + 26, 'deel ' + x, 'text-anchor="middle"') : zeg(X(x), 250, 'deel ' + x + ' weg', 'text-anchor="middle"');
       $('svg').innerHTML = u;
-      $('.antwoord').textContent = aan.length > 1 ? `Door ${aan.length === 2 ? 'twee punten' : 'de punten'} gaat precies één lijn. Die snijdt de as bij ${s}: het geheim is terug.` : aan.length ? 'Door één punt gaan oneindig veel lijnen. Elk geheim is nog even mogelijk, dus dit deel zegt niets.' : 'Zonder delen is er niets te zien.';
+      $('.antwoord').textContent = aan.length > 1 ? `Door ${aan.length === 2 ? 'twee punten' : 'de punten'} gaat precies één lijn. Die snijdt de as bij ${s}: het geheim is terug.` : aan.length ? 'Door één punt gaan oneindig veel lijnen. Met dit deel alleen kun je dus niet bepalen welke lijn, en welk geheim, het juiste is.' : 'Zonder delen is er niets te zien.';
     };
     $$('[data-deel]').forEach((k) => k.addEventListener('click', () => { k.setAttribute('aria-pressed', String(k.getAttribute('aria-pressed') !== 'true')); toon(); }));
     $('#sh-s').addEventListener('input', toon); toon();

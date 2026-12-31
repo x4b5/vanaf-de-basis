@@ -8,10 +8,10 @@
     [1991.95, 's', 'Rephlex begint', 'Met zijn vriend Grant Wilson-Claridge begint hij een eigen label. Het bestaat tot 2014 en brengt ook muziek van tientallen anderen uit.'],
     [1992.05, 'a', 'Digeridoo', 'In januari op R&S, in april in Engeland. De eerste hit: nummer 55.'],
     [1992.4, 'o', 'Caustic Window', 'Een reeks harde technoplaatjes in kleine oplage, onder deze naam uitgebracht op Rephlex in 1992 en 1993.'],
-    [1992.85, 'a', 'Selected Ambient Works 85–92', 'Op 9 november, bij Apollo. Begin hier. In 2012 noemde Fact het de beste plaat van de jaren negentig.'],
+    [1992.85, 'a', 'Selected Ambient Works 85–92', 'Op 9 november, bij het label Apollo. Een goede plaat om mee te beginnen als je hem nog niet kent. In 2012 noemde Fact het de beste plaat van de jaren negentig.'],
     [1993.05, 'o', 'Surfing on Sine Waves', 'Als Polygon Window, zijn eerste plaat voor Warp. Harder en dansbaarder dan de ambient van een paar maanden eerder.'],
     [1993.5, 'o', 'Universal Indicator', 'Kale acidtechno, samen met Mike Dred, uitgebracht zonder namen op de hoes.'],
-    [1993.9, 'a', 'On', 'Een ep met regen, piano en een gebroken beat. Komt in de Engelse top 40.'],
+    [1993.9, 'a', 'On', 'Een ep, een korte plaat met een paar nummers, met regen, piano en een onregelmatige beat. Komt in de Engelse top 40.'],
     [1994.2, 'a', 'Selected Ambient Works Volume II', 'Op 7 maart, bij Warp. Ruim tweeënhalf uur, bijna zonder drums en bijna zonder titels. Komt op nummer 11.'],
     [1994.8, 'a', 'Classics', 'De vroege harde nummers van R&S bij elkaar, met Digeridoo.'],
     [1995.3, 'a', '…I Care Because You Do', 'Op 24 april. Op de hoes staat zijn eigen gezicht, dat hij zelf schilderde in Photoshop. Zware beats met strijkers erboven. Componist Philip Glass maakte van één nummer een versie voor orkest.'],
@@ -21,17 +21,17 @@
     [1997.75, 'a', 'Come to Daddy', 'Begonnen als grap: een ‘waardeloos death-metaldeuntje’, zei hij zelf. Met de film van Chris Cunningham wordt het zijn bekendste beeld. Nummer 36.'],
     [1999.2, 'a', 'Windowlicker', 'Op 22 maart. Nummer 16 in Engeland, single van het jaar volgens NME. Op de achterkant zit het gezicht in het geluid.'],
     [2001.8, 'a', 'Drukqs', 'Op 22 oktober. Dertig stukken: de helft razende elektronica, de helft piano. Critici waren verdeeld. Bevat Avril 14th en QKThr, nu zijn twee meest gehoorde stukken.'],
-    [2003.2, 'a', '26 Mixes for Cash', 'Zijn remixen voor anderen bij elkaar. De titel is letterlijk bedoeld.'],
+    [2003.2, 'a', '26 Mixes for Cash', 'Remixen, bewerkingen van nummers van anderen, bij elkaar op één plaat. De titel betekent ‘26 bewerkingen voor geld’, en zo was het ook bedoeld: hij deed het voor het geld.'],
     [2005.2, 'x', 'Analord', 'Elf platen in acht maanden, met oude apparaten in plaats van een computer. Zijn eerste nieuwe werk in jaren.'],
-    [2006.3, 'a', 'Chosen Lords', 'Tien stukken uit de Analord-reeks, op één cd.'],
+    [2006.3, 'x', 'Chosen Lords', 'Tien stukken uit de Analord-reeks, op één cd.'],
     [2007.5, 'o', 'Rushup Edge', 'Van The Tuss. Volgens het label gevonden via MySpace, gemaakt door ene Karen Tregaskin. Luisteraars geloofden het niet. In 2014 werd bevestigd dat hij het was.'],
-    [2014.45, 'o', 'Caustic Window LP', 'Een plaat uit 1994 die nooit uitkwam. Er dook een proefpersing op. Luisteraars brachten via Kickstarter samen het geld op, zodat iedereen de muziek kreeg. Daarna ging de plaat voor 46.300 dollar naar Markus Persson, de maker van Minecraft.'],
-    [2014.72, 'a', 'Syro', 'De eerste plaat als Aphex Twin in dertien jaar. Wint een Grammy en komt in Engeland op nummer 8.'],
+    [2014.45, 'o', 'Caustic Window LP', 'Een plaat uit 1994 die nooit uitkwam. Er dook een proefpersing op. Luisteraars brachten via Kickstarter samen het geld op, en iedereen die meebetaalde kreeg de muziek als bestand. Daarna ging de plaat voor 46.300 dollar naar Markus Persson, de maker van Minecraft.'],
+    [2014.72, 'a', 'Syro', 'Het eerste album met nieuw werk als Aphex Twin in dertien jaar. Wint een Grammy en komt in Engeland op nummer 8.'],
     [2015.06, 'a', 'Computer Controlled Acoustic Instruments pt2', 'Dertien stukken voor piano en trommels die door een computer worden bespeeld.'],
     [2015.3, 's', '230 stukken op SoundCloud', 'Anoniem, maandenlang. Een inkijk in bijna dertig jaar aan bandjes.'],
     [2016.5, 'a', 'Cheetah', 'Gemaakt rond de Cheetah MS800, een synthesizer die bekendstaat als lastig te programmeren.'],
     [2018.7, 'a', 'Collapse', 'Op 14 september. De film flitst zo fel dat een tv-zender hem na een epilepsietest niet uitzond.'],
-    [2022.72, 's', 'Samplebrain', 'Geen plaat, wel een gratis programma, gebouwd door Dave Griffiths. Hieronder heb je het nagedaan.'],
+    [2022.72, 's', 'Samplebrain', 'Geen plaat, wel een gratis programma, gebouwd door Dave Griffiths. Een eenvoudige versie ervan staat hierboven op deze pagina.'],
     [2023.57, 'a', 'Blackbox Life Recorder 21f', 'Op 28 juli, na vijf jaar stilte. Vier stukken, en een Grammynominatie.'],
     [2024.95, 'a', 'Music from the Merch Desk', 'Op 17 december, zonder aankondiging. 38 stukken die eerder alleen bij concerten te koop waren.'],
     [2026.83, 'a', 'Drukqs, opnieuw uitgebracht', 'Op 30 oktober 2026, 25 jaar na de eerste persing. Voor het eerst in jaren weer overal op plaat en cassette te koop.']
@@ -42,7 +42,7 @@
     let s = ''; for (let j = 1995; j <= 2025; j += smal ? 10 : 5) s += `<path d="M${f1(X(j))} 0V${H - 24}" stroke="#ead9c9" stroke-width="2"/><text x="${f1(X(j))}" y="${H - 6}" text-anchor="middle" style="font-size:15px">${j}</text>`;
     k.forEach((r, i) => { const y = i * rij + (smal ? 48 : 32); s += `<text x="0" y="${smal ? y - 26 : y + 6}" style="font-size:16px;font-weight:600">${RIJ[r][0]}</text><path d="M${L} ${y}H${B}" stroke="#ead9c9" stroke-width="2"/>`; });
     const hang = {}; P.forEach((p, i) => { const r = k.indexOf(p[1]), y0 = r * rij + (smal ? 48 : 32), x = X(p[0]), h = hang[p[1]] || (hang[p[1]] = { x: -99, n: 0 }), dicht = x - h.x < (smal ? 9 : 15); h.n = dicht ? (h.n + 1) % 3 : 0; h.x = x; const y = y0 + [0, -13, 13][h.n]; s += `<circle data-p="${i}" cx="${f1(x)}" cy="${y}" r="${nu === i ? 11 : 7.5}" fill="${nu === i ? '#0b8fb0' : inkt(RIJ[p[1]][1])}" stroke="${T}" stroke-width="2"/>`; }); svg.innerHTML = s;
-    const p = P[nu]; $('plaat-uit').innerHTML = `<p class="jaartal">${Math.floor(p[0])}, ${RIJ[p[1]][0].toLowerCase().replace('aphex twin', 'als Aphex Twin').replace('afx', 'als AFX').replace('andere namen', 'onder een andere naam').replace('samen en los', 'samen, of geen plaat')}</p><h3>${p[2]}</h3><p>${p[3]}</p>`;
+    const p = P[nu]; $('plaat-uit').innerHTML = `<p class="jaartal">${Math.floor(p[0])}, ${RIJ[p[1]][0].toLowerCase().replace('aphex twin', 'als Aphex Twin').replace('afx', 'als AFX').replace('andere namen', 'onder een andere naam').replace('samen en los', 'met anderen, of geen gewone plaat')}</p><h3>${p[2]}</h3><p>${p[3]}</p>`;
   }
   svg.addEventListener('click', e => { const r = svg.getBoundingClientRect(), x = e.clientX, y = e.clientY; let best = -1, a = 34; svg.querySelectorAll('[data-p]').forEach(c => { const b = c.getBoundingClientRect(), q = Math.hypot(b.left + b.width / 2 - x, b.top + b.height / 2 - y); if (q < a) { a = q; best = +c.dataset.p; } }); if (best >= 0) { nu = best; teken(); } });
   $('plaat-terug').addEventListener('click', () => { nu = (nu + P.length - 1) % P.length; teken(); }); $('plaat-verder').addEventListener('click', () => { nu = (nu + 1) % P.length; teken(); }); let br = 0; new ResizeObserver(() => { if (svg.clientWidth !== br) { br = svg.clientWidth; teken(); } }).observe(svg);

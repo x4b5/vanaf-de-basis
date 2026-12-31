@@ -45,12 +45,12 @@
   function loop() { if (!S.speelt) { klank(); return; } for (const n in S.kijk) nu[n] = meet(n); klank(); requestAnimationFrame(loop); }
 
   const ZIN = {
-    '': 'Niemand speelt. Zet iemand aan.', bas: 'Alleen de bas. Twee snaren die een kwint uit elkaar liggen, en een slide die ertussen glijdt.', sax: 'Alleen de sax. Zijn grondtonen zijn laag, maar zijn boventonen reiken tot waar een gitaar zou zitten.', drums: 'Alleen de drums, zonder bekkens. De trommels zijn op dezelfde tonen gestemd als de bas.',
-    'bas drums': 'Een ritmesectie. Boven 300 hertz gebeurt er weinig, en precies daar komt straks de sax.', 'bas sax': 'Zonder drums hoor je hoe weinig noten er eigenlijk gespeeld worden.', 'drums sax': 'Zonder bas zweeft de sax. Hij speelt melodie, geen begeleiding.', 'bas drums sax': 'De hele band. Alles ligt laag, en toch heeft elk instrument een eigen top in de grafiek.' };
+    '': 'Niemand speelt. Zet iemand aan.', bas: 'Alleen de bas. Hij heeft twee snaren, en de bassist schuift er een metalen buisje overheen. Daardoor glijden de tonen in elkaar over.', sax: 'Alleen de sax. Hij speelt lage tonen, maar bij elke toon klinken ook hogere tonen mee. Die komen tot in het gebied waar een gitaar zou zitten.', drums: 'Alleen de drums, zonder bekkens. De trommels zijn op dezelfde tonen gestemd als de bas.',
+    'bas drums': 'Bas en drums samen. De bas is boven 300 hertz niet sterk meer, en juist daar klinkt de sax het hardst. Zet hem aan en je hoort dat hij die ruimte vult.', 'bas sax': 'Zonder drums hoor je hoe weinig noten er eigenlijk gespeeld worden.', 'drums sax': 'Zonder bas mist de sax de lage tonen eronder. Hij speelt een melodie, en niemand begeleidt hem.', 'bas drums sax': 'De hele band. Alle instrumenten spelen laag, maar in de grafiek is elk op een andere plek het sterkst. Daardoor kun je ze uit elkaar houden.' };
   function bij() {
     podium(); if (!S.speelt) klank(); document.querySelectorAll('#wie button').forEach(k => k.setAttribute('aria-pressed', S.aan[k.dataset.s]));
     const s = ['bas', 'drums', 'sax'].filter(n => S.aan[n]).join(' ');
-    $('podium-tekst').textContent = S.aan.gitaar ? (S.aan.sax || S.aan.bas ? `De gitaar vult alles tussen 100 en 1000 hertz, en laat geen stilte over. ${S.aan.sax ? 'De sax moet nu tegen hem op.' : 'De bas verdwijnt eronder.'}` : 'Een gitaar met volle akkoorden: een brede deken over het midden.') : ZIN[s];
+    $('podium-tekst').textContent = S.aan.gitaar ? (S.aan.sax || S.aan.bas ? `De gitaar vult alles tussen 100 en 1000 hertz, en laat geen stilte over. ${S.aan.sax ? 'De sax moet nu tegen hem op.' : 'De bas verdwijnt eronder.'}` : 'Een gitaar met volle akkoorden, dus veel tonen tegelijk. Samen vullen die het hele gebied tussen laag en hoog.') : ZIN[s];
   }
   const om = n => { S.zet(n, !S.aan[n]); bij(); };
   $('wie').addEventListener('click', e => { const k = e.target.closest('[data-s]'); if (k) om(k.dataset.s); }); svg.addEventListener('click', e => { const g = e.target.closest('[data-s]'); if (g) om(g.dataset.s); });

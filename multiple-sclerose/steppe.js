@@ -26,7 +26,7 @@
     [5300, 'In een grot in Italië wordt iemand begraven met de variant DRB1*15:01. Het is de oudste drager die tot nu toe is gevonden. De variant bestaat dan dus al, maar is zeldzaam.'],
     [5000, 'Op de steppe, in het huidige Oekraïne, Zuidwest-Rusland en West-Kazachstan, ontstaat het herdersvolk Yamnaya. In die tijd komt de variant snel vaker voor.'],
     [4000, 'De herders trekken met hun kuddes naar het westen en krijgen kinderen met de mensen die er al wonen. In het noorden blijft veel van hun DNA over, in het zuiden minder.'],
-    [2000, 'Ook na de tocht wordt het risico groter, generatie na generatie. Zo’n patroon ontstaat als dragers gemiddeld meer kinderen grootbrengen. De variant leverde toen dus vermoedelijk iets op.'],
+    [2000, 'Ook na de tocht komt de variant steeds vaker voor, generatie na generatie. Zo’n patroon ontstaat als dragers gemiddeld meer kinderen grootbrengen. De variant gaf toen dus vermoedelijk een voordeel.'],
     [50, 'De verdeling ligt grotendeels vast. De variant blijft, terwijl de wereld eromheen verandert.'],
     [-1, 'In het noorden van Europa komt MS ongeveer twee keer zo vaak voor als in het zuiden. De variant is nu het meest te vinden in Finland, Zweden en IJsland.']
   ];

@@ -12,7 +12,7 @@
     for (let i = 0; i < 60; i++) s += vak(0, g + i * per / 10, b, per / 10 + 1, warm(T(i / 10)));
     s += vak(0, h - 14, b, 14, warm(T(6))) + lijn(0, g, b, g, '#5f9a3c', 6);
     for (let i = 1; i <= 6; i++) s += lijn(0, g + i * per, 12, g + i * per, K.inkt, 2) + tekst(17, g + i * per + 5, `${i} km`, { maat: 14.5, rand: 1 });
-    const dom = per * .112; s += pad(`M${f1(b * .2)} ${g - 2}v${f1(-dom * .7)}l2 ${f1(-dom * .3)}l2 ${f1(dom * .3)}v${f1(dom * .7)}Z`, K.inkt, K.inkt, 1) + tekst(b * .2 + 12, g - 12, 'Domtoren', { maat: 14 });
+    const dom = per * .112; s += pad(`M${f1(b * .1)} ${g - 2}v${f1(-dom * .7)}l2 ${f1(-dom * .3)}l2 ${f1(dom * .3)}v${f1(dom * .7)}Z`, K.inkt, K.inkt, 1) + tekst(b * .1 + 12, g - 12, 'Domtoren', { maat: 14 });
     s += vak(x - 13, g - 34, 26, 32, K.oranje, 2, K.inkt, 2) + lijn(x, g - 52, x, g - 34, K.inkt, 3) + lijn(x, g, x, y, K.inkt, 6) + lijn(x, g, x, y, K.geel, 2.4) + rond(x, y, 7, K.geel, K.inkt, 2.5);
     if (plek === 'utah' && d >= 2.5 && d <= 3) { const w = Math.min(1.52 * per, b - x - 12); s += lijn(x, y, x + w, y, K.inkt, 6) + lijn(x, y, x + w, y, K.geel, 2.4); }
     // het bordje staat naast de punt, en erboven als de put opzij gaat
@@ -22,7 +22,7 @@
   });
   function aardeTekst() {
     const d = km.v, t = T(d), nodig = (150 - 10.1) / PLEK[plek];
-    zeg('aarde-tekst', (t < 45 ? '<b>Lauw water.</b> Een huis verwarmen lukt alleen met een warmtepomp erbij, die het water nog heter maakt.' : t < 100 ? '<b>Heet genoeg voor kassen en huizen.</b> ' + (plek === 'nl' ? 'Hier zitten de meeste Nederlandse aardwarmteputten. ' : '') + 'Stroom maken heeft weinig zin: daarvoor is het verschil met buiten te klein.' : t < 150 ? '<b>Stroom maken kan, maar levert weinig op.</b> Van de warmte wordt maar een klein deel stroom.' : '<b>Heet genoeg voor een elektriciteitscentrale.</b>') + (t >= 150 && plek === 'nl' ? ` In Nederland moet je daarvoor gemiddeld ${nl(nodig, 1)} kilometer diep, ruim twee keer zo diep als in Utah.` : t >= 150 ? ` In Utah bereik je dat al rond ${nl(nodig, 1)} kilometer. Dieper is het nog heter, en dan levert een put meer stroom.${d >= 2.5 && d <= 3 ? ' Op ongeveer deze diepte gaat de put van Fervo anderhalve kilometer opzij, zoals in de tekening. De tweede put, waardoor het hete water omhoogkomt, is niet getekend.' : ''}` : ''));
+    zeg('aarde-tekst', (t < 45 ? '<b>Het is op deze diepte hoogstens lauw.</b> Een huis verwarmen lukt alleen met een warmtepomp erbij, die de warmte naar een hogere temperatuur brengt.' : t < 100 ? '<b>Heet genoeg voor kassen en huizen.</b> ' + (plek === 'nl' ? 'Hier zitten de meeste Nederlandse aardwarmteputten. ' : '') + 'Stroom maken heeft weinig zin: daarvoor is het verschil met buiten te klein.' : t < 150 ? '<b>Stroom maken kan, maar levert weinig op.</b> Van de warmte wordt maar een klein deel stroom.' : '<b>Heet genoeg voor een elektriciteitscentrale.</b>') + (t >= 150 && plek === 'nl' ? ` In Nederland moet je daarvoor gemiddeld ${nl(nodig, 1)} kilometer diep, ruim twee keer zo diep als in Utah.` : t >= 150 ? ` In Utah bereik je dat al rond ${nl(nodig, 1)} kilometer. Dieper is het nog heter, en dan levert een put meer stroom.${d >= 2.5 && d <= 3 ? ' Op ongeveer deze diepte gaat de put van Fervo anderhalve kilometer opzij, zoals in de tekening. De tweede put, waardoor het hete water omhoogkomt, is niet getekend.' : ''}` : ''));
   }
   rij('aarde-plek', [['nl', 'Nederland'], ['utah', 'Utah, bij Cape Station']], plek, k => { plek = k; aarde(); aardeTekst(); }); aardeTekst();
 

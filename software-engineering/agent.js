@@ -8,7 +8,7 @@
     ['Lezen', '#bfe0ff', 'De agent zoekt de bestanden die ertoe doen. Alles wat hij leest, neemt plek in in zijn werkgeheugen. Loopt dat vol, dan raakt hij details kwijt.'],
     ['Plannen', '#ffe08a', 'Hij kiest een aanpak. Dit is het goedkoopste moment om bij te sturen: een plan lezen kost je een minuut, verkeerde code terugdraaien een uur.'],
     ['Wijzigen', '#d9ccff', 'Hij schrijft de code. Dit deel gaat snel, en is zelden het probleem.'],
-    ['Controleren', '#b8efcd', 'Hij draait de tests en leest de uitvoer. Faalt er iets, dan gaat hij terug. Zonder controle bestaat deze pijl niet, en stopt hij als het er goed uitziet.'],
+    ['Controleren', '#b8efcd', 'Hij draait de tests en leest de uitvoer. Faalt er iets, dan gaat hij terug. Heeft hij niets om te controleren, dan kan hij niet terug (de rode pijl) en stopt hij zodra het er goed uitziet.'],
     ['Jij oordeelt', '#dcff45', 'Jij leest het voorstel en het bewijs. Pas als jij goedkeurt, gaat het door de poorten naar de klant.']
   ];
   let knoop = 3;
@@ -40,15 +40,15 @@
     const r = [];
     r.push(['', p ? 'Leest verzending.js en ziet wie de functie gebruikt.' : 'Zoekt op “verzending” en vindt 23 bestanden.']);
     r.push(p ? ['ok', 'Breidt de bestaande functie uit.'] : ['nee', 'Vindt de oude functie niet, en maakt berekenVerzendingZakelijk() ernaast.']);
-    if (c) { r.push(['', 'Schrijft tests en ziet ze falen. Goed: ze meten iets.']); r.push(['', `Draait npm test: ${d ? '1 van de 9 faalt, bij € 121,00.' : 'alles slaagt.'}`]); if (d) r.push(['ok', 'Vindt de fout zelf: btw was niet afgetrokken. Nu slagen alle 9.']); else r.push(['nee', 'De tests gaan uit van € 100 inclusief btw. Ze controleren de eigen gok.']); }
-    else r.push(d ? ['', 'Rekent de voorbeelden na in de tekst, maar draait niets.'] : ['nee', 'Gokt: € 100 is inclusief btw.']);
+    if (c) { r.push(['', 'Schrijft tests en ziet ze falen. Goed: ze meten iets.']); r.push(['', `Draait npm test: ${d ? '1 van de 9 faalt: € 120,99 is gratis en moet € 4,95 zijn.' : 'alles slaagt.'}`]); if (d) r.push(['ok', 'Vindt de fout zelf: btw was niet afgetrokken. Nu slagen alle 9.']); else r.push(['nee', 'De tests gaan uit van € 100 inclusief btw. Ze bevatten dus dezelfde fout als de code en vinden die niet.']); }
+    else r.push(d ? ['', 'Rekent de voorbeelden na in de tekst, maar draait niets.'] : ['nee', 'Vergelijkt € 100 met het bedrag inclusief btw, terwijl de opdracht ‘zonder btw’ zegt.']);
     r.push(g ? ['ok', 'Laat de rest met rust.'] : ['nee', 'Ruimt meteen 11 andere bestanden op en werkt twee pakketten bij.']);
     r.push(['zegt', c && d ? '“Klaar. npm test: 9 geslaagd, 0 gefaald.”' : c ? '“Klaar. Alle tests slagen.”' : '“Klaar! Zakelijke klanten krijgen nu gratis verzending vanaf € 100.”']);
     $('scherm').innerHTML = r.map(([k, t]) => `<p class="${k}">${t}</p>`).join('');
     const bestanden = (p ? 1 : 2) + (c ? 1 : 0) + (g ? 0 : 13);
-    $('meters').innerHTML = [['Regel klopt', d && c ? 'ja' : d ? 'onzeker' : 'nee', d && c], ['Bewijs', c ? d ? 'ja' : 'van een gok' : 'geen', c && d], ['Bestanden', bestanden, g], ['Kopieën van de regel', p ? '1' : '2', p]].map(([a, b, ok]) => `<div${ok ? '' : ' class="slecht"'}><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('meters').innerHTML = [['Regel klopt', d && c ? 'ja' : d ? 'onzeker' : 'nee', d && c], ['Bewijs', c ? d ? 'ja' : 'van een foute regel' : 'geen', c && d], ['Bestanden', bestanden, g], ['Kopieën van de regel', p ? '1' : '2', p]].map(([a, b, ok]) => `<div${ok ? '' : ' class="slecht"'}><dt>${a}</dt><dd>${b}</dd></div>`).join('');
     $('opdracht-tekst').textContent = aan.size === 4 ? 'Deze opdracht kost je vijf minuten schrijven. De controle vangt de fout van de agent voordat jij kijkt, en jij leest twee bestanden.'
-      : !aan.size ? 'Eén zin, en de agent meldt vol vertrouwen dat het klaar is. Er staat nergens dat hij heeft gegokt.'
+      : !aan.size ? 'Je gaf maar één zin, en de agent meldt vol vertrouwen dat het klaar is. Hij zegt er niet bij dat hij niets heeft getest en geen rekening hield met de btw.'
         : c && !d ? 'Groene tests die de verkeerde regel controleren zijn gevaarlijker dan geen tests, want je gaat ze geloven.'
           : d && !c ? 'De bedoeling is helder. Of het klopt, moet jij nu zelf uitzoeken.' : !g ? 'De gevraagde wijziging zit verstopt tussen 13 andere. Dat kijk je niet meer goed na.' : 'Beter. Zet ook de andere onderdelen aan.';
   }
@@ -91,7 +91,7 @@
     const [, , fout, uitleg] = VERSCHIL[b.dataset.i];
     b.classList.remove('gemist'); b.classList.add(fout ? 'raak' : 'in-orde');
     if (fout) gevonden.add(b.dataset.i);
-    $('diff-tekst').textContent = uitleg + (fout ? gevonden.size === 4 ? ' Dat waren ze alle vier. Alle tests waren groen.' : ` Nog ${4 - gevonden.size}.` : '');
+    $('diff-tekst').textContent = uitleg + (fout ? gevonden.size === 4 ? ' Dat waren ze alle vier. Toch waren alle tests groen, dus zonder jou waren deze fouten niet opgevallen.' : ` Nog ${4 - gevonden.size} te vinden.` : '');
   });
   $('diff-toon').addEventListener('click', () => { $('verschil').querySelectorAll('button').forEach(b => { if (VERSCHIL[b.dataset.i][2] && !gevonden.has(b.dataset.i)) b.classList.add('gemist'); }); $('diff-tekst').textContent = gevonden.size === 4 ? 'Je had ze al allemaal.' : 'De oranje regels had je nog niet. Klik erop voor de uitleg.'; });
   $('diff-opnieuw').addEventListener('click', begin); begin();
@@ -128,7 +128,7 @@
   const drie = [...$('drietal').children];
   const drietal = () => {
     const [geheim, vreemd, uit] = drie.map(b => b.getAttribute('aria-pressed') === 'true');
-    $('drie-tekst').textContent = geheim && vreemd && uit ? 'Gevaarlijk. Een vreemde kan in een bericht zetten wat de agent moet opsturen, en hij kan erbij én naar buiten.'
+    $('drie-tekst').textContent = geheim && vreemd && uit ? 'Gevaarlijk. Een vreemde kan in een bericht zetten wat de agent moet opsturen, en de agent kan bij die gegevens én ze naar buiten sturen.'
       : !geheim ? 'Er valt niets te stelen. Bijvoorbeeld: een agent die op internet zoekt, zonder toegang tot klantgegevens.'
         : !vreemd ? 'Alle tekst komt van je eigen team. Let op: ook een pakket, een webpagina of een bugmelding telt als tekst van een vreemde.' : 'Hij kan misleid worden, maar niets versturen. Een afgesloten omgeving zonder internet werkt zo. Fouten binnen die omgeving blijven mogelijk.';
   };
@@ -141,7 +141,7 @@
     const bezet = Math.round(l / mu * 100), aantal = Math.round(L), cap = komma(mu).replace(',0', '');
     $('rij-tekst').textContent = l > mu ? `Het team kan er ${cap} per dag aan, en er komen er ${l} binnen. Na vier weken wachten er ${aantal}. Harder schrijven maakt de rij alleen langer.`
       : l === mu ? `Er komt precies zoveel binnen als het team aankan. Eén drukke dag haal je dan nooit meer in, en de rij groeit door.`
-        : `Het team is voor ${bezet}% bezet. Er zijn gemiddeld ${komma(L).replace(',0', '')} wijzigingen onderweg, en één wijziging duurt ${W < 1 ? komma(W * 8) + ' werkuren' : komma(W).replace(',0', '') + (W.toFixed(1) === '1.0' ? ' werkdag' : ' werkdagen')}.`;
+        : `Het team is voor ${bezet}% bezet. Er zijn gemiddeld ${komma(L).replace(',0', '')} wijzigingen onderweg, en van indienen tot goedkeuren duurt het gemiddeld ${W < 1 ? komma(W * 8) + ' werkuren' : komma(W).replace(',0', '') + (W.toFixed(1) === '1.0' ? ' werkdag' : ' werkdagen')}.`;
     const svg = $('rij'), n = Math.min(120, l === mu ? 60 : aantal), K = 15;
     svg.setAttribute('viewBox', '0 0 400 236');
     svg.innerHTML = reeks(n, i => `<rect x="${372 - (i % K) * 26}" y="${206 - Math.floor(i / K) * 25}" width="22" height="20" rx="3" fill="${l >= mu ? '#ff9f8c' : '#c9b7ff'}" stroke="${T}" stroke-width="1.5"/>`) + (n ? '' : `<text x="200" y="120" text-anchor="middle" style="font-size:18px;font-weight:600">Bijna niets wacht</text>`) + `<path d="M4 231H396" stroke="${T}" stroke-width="5"/>`;

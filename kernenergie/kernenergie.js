@@ -39,14 +39,14 @@
     const rij = BRON.map(([naam, w]) => [naam, naam === 'Kernenergie' ? (tsj + 2314) / TWH : w]).sort((a, b) => b[1] - a[1]);
     $('rang').innerHTML = rij.map(([naam, w]) => `<p class="${naam === 'Kernenergie' ? 'kern' : ''}"><span>${naam}</span><span class="staaf"><i style="width:${f1(w / 24.62 * 72)}%"></i>${w.toLocaleString('nl-NL', { maximumFractionDigits: w < 1 ? 2 : 1 })}</span></p>`).join('');
     const kern = (tsj + 2314) / TWH;
-    $('rang-tekst').textContent = tsj < 1000 ? 'Kernenergie zit in dezelfde orde van grootte als wind en zon.' : `Kernenergie komt uit op ${kern.toLocaleString('nl-NL', { maximumFractionDigits: 2 })}. Dat is meer dan wind en zon, en ongeveer ${Math.round(2.82 / kern)} keer zo weinig als gas.`;
+    $('rang-tekst').textContent = tsj < 1000 ? 'Kernenergie komt uit op 0,03 doden per terawattuur. Dat is ongeveer evenveel als wind en zon, en veel minder dan gas, olie en kolen.' : `Kernenergie komt uit op ${kern.toLocaleString('nl-NL', { maximumFractionDigits: 2 })} doden per terawattuur. Dat is meer dan wind en zon, en ongeveer ${Math.round(2.82 / kern)} keer zo weinig als gas.`;
     for (const k of $('tsj').children) k.setAttribute('aria-pressed', Number(k.dataset.n) === tsj);
   }
   $('tsj').addEventListener('click', e => { const k = e.target.closest('button'); if (k) rang(Number(k.dataset.n)); });
   rang(433);
 
   /* ---- straling: de oppervlakte van elk vierkant is de dosis in millisievert ---- */
-  const DOSIS = [['Longfoto', 0.04, 'Eén röntgenfoto van je borst.'], ['Vlucht over de oceaan', 0.04, 'Op tien kilometer hoogte houdt de dampkring minder kosmische straling tegen. Een vlucht telt ongeveer even zwaar als een longfoto.'], ['Een jaar in Nederland', 2.8, 'De som van bodem, bouwmaterialen, voedsel, kosmische straling en medisch onderzoek. Kerncentrales zorgen voor veel minder dan 1% hiervan.'], ['CT-scan van de buik', 10, 'In één onderzoek meer dan de gemiddelde dosis van drie jaar.'], ['Grens voor een werknemer', 20, 'Het wettelijke maximum per jaar voor wie beroepsmatig met straling werkt. EPZ, de eigenaar van Borssele, houdt gemiddeld 3 aan.'], ['Geëvacueerd bij Tsjernobyl', 30, 'Het gemiddelde van de 115.000 mensen die in 1986 zijn geëvacueerd. De eerste hulpverleners kregen veel meer.']];
+  const DOSIS = [['Longfoto', 0.04, 'Eén röntgenfoto van je borst.'], ['Vlucht over de oceaan', 0.04, 'Uit de ruimte komt voortdurend straling. Op tien kilometer hoogte is er minder lucht boven je die haar tegenhoudt. Een vlucht telt ongeveer even zwaar als een longfoto.'], ['Een jaar in Nederland', 2.8, 'De som van bodem, bouwmaterialen, voedsel, kosmische straling en medisch onderzoek. Kerncentrales zorgen voor veel minder dan 1% hiervan.'], ['CT-scan van de buik', 10, 'In één onderzoek meer dan de gemiddelde dosis van drie jaar.'], ['Grens voor een werknemer', 20, 'Het wettelijke maximum per jaar voor wie beroepsmatig met straling werkt. EPZ, de eigenaar van Borssele, houdt gemiddeld 3 aan.'], ['Geëvacueerd bij Tsjernobyl', 30, 'Het gemiddelde van de 115.000 mensen die in 1986 zijn geëvacueerd. De eerste hulpverleners kregen veel meer.']];
   let dosis = 2;
   function straling() {
     const svg = $('dosis'), smal = svg.clientWidth < 560, B = smal ? 360 : 900, K = smal ? 21 : 32; // zijde bij 1 mSv
@@ -67,9 +67,9 @@
   const WEEG = {
     klimaat: ['Per kWh komt er over de hele levensduur ongeveer 12 gram CO₂ vrij. Dat is vergelijkbaar met wind.', 'De eerste nieuwe centrale draait op zijn vroegst eind jaren dertig. Zonneparken en windmolens staan er eerder.'],
     geld: ['Een centrale gaat 60 jaar mee of langer. Na aflossing is de stroom goedkoop, en het net heeft minder opslag en reserve nodig.', 'Twee centrales kosten 20 tot 30 miljard euro, zonder rente. In Frankrijk en Engeland viel de bouw veel duurder uit dan beloofd.'],
-    zekerheid: ['Een centrale levert ook in een windstille week in januari, en splijtstof is voor jaren op voorraad te leggen.', 'Valt er één uit, dan verdwijnt in één keer 1,5 gigawatt. En ook uranium moet worden ingevoerd.'],
+    zekerheid: ['Een centrale levert ook in een windstille week in januari, en splijtstof is voor jaren op voorraad te leggen.', 'Valt een grote centrale uit, dan verdwijnt in één keer 1,5 gigawatt, ongeveer een tiende van wat Nederland gemiddeld gebruikt. Bovendien moet ook uranium worden ingevoerd.'],
     veiligheid: ['Per hoeveelheid stroom vallen er veel minder doden dan bij kolen, olie of gas.', 'Een zwaar ongeluk is zeldzaam, maar kan een hele streek voor tientallen jaren onbewoonbaar maken.'],
-    later: ['Het volume is klein, het ligt op één plek en het wordt bewaakt. CO₂ verspreidt zich over de hele dampkring.', 'De stroom is voor ons, het risico van het afval voor honderden generaties erna. Een eindberging heeft Nederland nog niet.']
+    later: ['Het gevaarlijkste afval neemt weinig ruimte in, ligt op één plek en wordt bewaakt. De CO₂ van kolen en gas verspreidt zich over de hele dampkring, en daar hebben latere generaties ook last van.', 'De stroom is voor ons, het risico van het afval voor honderden generaties erna. Een eindberging heeft Nederland nog niet.']
   };
   $('weeg').addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; for (const q of $('weeg').children) q.setAttribute('aria-pressed', q === k); toonWeeg(k.dataset.w); });
   const toonWeeg = w => { $('voor').textContent = WEEG[w][0]; $('tegen').textContent = WEEG[w][1]; };

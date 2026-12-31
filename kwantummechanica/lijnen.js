@@ -16,7 +16,7 @@
   function val(m) {
     if (m === n) return; if (m > n) { n = m; sprong = null; $('lijnen-tekst').textContent = `Je hebt het elektron opgetild naar trede ${n}. Dat kost energie. Laat het nu vallen.`; return teken(); }
     const g = golf(n, m); sprong = [n, m]; vond.add(g); n = m; const zicht = [...vond].filter(q => q > 380 && q < 700).length;
-    $('lijnen-tekst').textContent = `Het licht heeft een golflengte van ${getal(g, g < 1000 ? 1 : 0)} nanometer: ${naam(g)}. ` + (zicht >= 4 ? 'Dit zijn precies de vier kleuren die een lamp met waterstof geeft. Andere kleuren zitten er niet tussen.' : `Je hebt ${zicht} van de vier zichtbare lijnen. ${m === 2 ? 'Vallen op trede 2 geeft zichtbaar licht.' : 'Probeer eens op een andere trede te landen.'}`);
+    $('lijnen-tekst').textContent = `Het licht heeft een golflengte van ${getal(g, g < 1000 ? 1 : 0)} nanometer: ${naam(g)}. ` + (zicht >= 4 ? 'Je hebt nu alle vier de zichtbare lijnen gevonden. Een lamp met waterstof geeft precies deze vier kleuren en geen andere.' : `Je hebt ${zicht} van de vier zichtbare lijnen. ${m === 2 ? 'Vallen op trede 2 geeft zichtbaar licht.' : 'Probeer eens op een andere trede te landen.'}`);
     if (rustig()) return teken(); const b = performance.now(); requestAnimationFrame(function tik(t) { const q = Math.min(1, Math.max(0, (t - b) / 420)); teken(q); if (q < 1) requestAnimationFrame(tik); });
   }
   const knop = k => `<button type="button" data-naar="${k}">${k}</button>`; $('lijnen-knop').innerHTML = [1, 2, 3, 4, 5, 6].map(knop).join('');

@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../stijl/telefoon.css?v=3">
 <link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
     <link rel="stylesheet" href="veilig.css?v=6" />
-    <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="onderdelen.css?v=5" />
     <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
@@ -58,13 +58,13 @@
       </section>
       <div class="opening">
         <h1>Je bank belt</h1>
-        <p class="lede">Volg een oplichting van minuut tot minuut en beslis zelf wat er gebeurt. Het gesprek is verzonnen. De technieken komen uit echte zaken.</p>
+        <p class="lede">Een man belt en zegt dat hij van je bank is. Dat is niet zo: hij is uit op je geld, je codes en je pas. In dit gesprek kies jij steeds wat je doet, en zie je wat hij daardoor in handen krijgt. Zo herken je de trucs als het echt gebeurt. Het gesprek is verzonnen, de trucs komen uit echte zaken.</p>
         <div class="leeswijzer">
-          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <p>De gewone tekst kun je volgen zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
           <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
         </div>
       </div>
-      <p class="kijkwijzer">Je ziet je eigen huis en, op een breed scherm, ook de kamer van de beller. Daartussen lees je wat er gebeurt en kies je wat je doet. Wat de beller in handen krijgt, wordt rood.</p>
+      <p class="kijkwijzer">Je ziet je eigen huis, leest wat er gebeurt en kiest wat je doet. Met de knop ‘Kijk aan de andere kant van de lijn’ zie je ook de kamer van de beller. Wat de beller in handen krijgt, wordt rood.</p>
       <div class="spel" id="spel">
         <figure class="huis plaat"><svg id="thuis" viewBox="0 0 460 430" role="img" aria-label="Jouw huis, opengewerkt. Je ziet je geld, je laptop, je pas en op zolder je e-mail. Wat Mark in handen krijgt, wordt rood."></svg><figcaption>Bij jou thuis</figcaption></figure>
         <div class="scherm-verhaal" id="scherm">
@@ -79,12 +79,12 @@
       
       <section id="terugblik" class="terugblik" hidden>
         <div>
-          <h2>Jouw avond</h2>
+          <h2>Wat je deze avond goed en fout deed</h2>
           <ul id="avond" class="avond"></ul>
         </div>
         <div class="klaarzetten">
-          <h2>Verander de uitgangssituatie</h2>
-          <label><input type="checkbox" data-bij="mail"> <span><b>Een tweede slot op je e-mail</b> De code alleen is dan niet genoeg. <a href="een-avond.html">Zo doe je dat</a></span></label>
+          <h2>Speel het gesprek nog eens, maar nu voorbereid</h2><p>Vink aan wat je vooraf had willen regelen. Daarna loopt het gesprek anders.</p>
+          <label><input type="checkbox" data-bij="mail"> <span><b>Een tweede slot op je e-mail</b> Lees je de code toch voor, dan komt de beller nog steeds niet in je e-mail. <a href="een-avond.html">Zo doe je dat</a></span></label>
           <label><input type="checkbox" data-bij="limiet"> <span><b>Een daglimiet van € 1.000</b> Meer kun je op één dag niet overmaken. Verhogen kost tijd: <a href="https://www.abnamro.nl/nl/prive/abnamro/veilig-bankieren/fraude-voorkomen/hulpmiddelen.html" target="_blank" rel="noopener">bij ABN AMRO vier uur</a>. Je stelt dit in je bankapp in.</span></label>
           <label><input type="checkbox" data-bij="briefje"> <span><b>Een briefje bij de telefoon</b> “Haast? Hang op. Bel zelf.” Je ziet dan ook welke techniek de beller gebruikt.</span></label>
           <button type="button" class="knop" id="opnieuw">Begin het gesprek opnieuw</button>
@@ -110,7 +110,7 @@
                target="_blank" rel="noopener">halfjaarcijfers van de Fraudehelpdesk</a
             >.
           </p>
-          <p><a class="knop" href="huischeck.html">Welke deuren staan bij jou open?</a></p>
+          <p><a class="knop" href="huischeck.html">Tien vragen: hoe goed ben jij beveiligd?</a></p>
         </div>
       </section>
 <div class="cijferdiep" id="cijfer">      <details class="diep">
@@ -119,8 +119,8 @@
           <p>Het CBS vroeg in 2025 of mensen in de afgelopen twaalf maanden slachtoffer waren van online criminaliteit. Er zijn 614.840 mensen benaderd, en 205.117 vulden de vragen in. Bij een zuiver toevallige steekproef hoort daar deze marge bij:</p>
           <div class="formule"><math display="block"><mrow><mi>m</mi><mo>&#x0003D;</mo><mn>1</mn><mrow><mo>&#x0002C;</mo></mrow><mn>96</mn><msqrt><mrow><mfrac><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></msqrt></mrow></math><p>p is het gevonden deel, n het aantal deelnemers. In 95 van de 100 van zulke onderzoeken ligt de echte waarde binnen m van p. Bij p = 50% en n = 205.117 geeft dit 0,22 procentpunt, precies wat het CBS zelf opgeeft.</p></div>
           <p class="kijkwijzer">De rode streep is wat er gemeten is: 10,3 procent. Het blauwe blok is de marge, daar kan het echte getal overal in liggen. Vraag meer mensen en kijk hoe het blok smaller wordt.</p>
-          <div class="model" data-model="steekproef"><p>Een percentage is stevig, een schadebedrag niet</p><div><label for="st-n">Deelnemers <output id="st-n-uit" for="st-n"></output></label><input type="range" id="st-n" min="2.3" max="5.3" step="0.1" value="3" /></div><div><label for="st-claim">Schade die één deelnemer opgeeft (× € 1.000) <output id="st-claim-uit" for="st-claim"></output></label><input type="range" id="st-claim" min="1" max="100" step="1" value="50" /></div><svg viewBox="0 0 640 92" role="img" aria-label="Schaal van nul tot twintig procent met de gemeten 10,3 procent en de marge eromheen."></svg><p class="antwoord" aria-live="polite"></p></div>
-          <p>De rode streep is de gemeten 10,3%, de blauwe balk de marge. Bij een klein onderzoek wordt één hoge opgave opgeblazen tot een landelijk miljoenenbedrag. Dinei Florêncio en Cormac Herley rekenden dat na voor Amerikaanse onderzoeken en vonden schattingen die op een paar antwoorden steunden. Wantrouw daarom totaalbedragen meer dan percentages.</p>
+          <div class="model" data-model="steekproef"><p>Het percentage is betrouwbaarder dan het schadebedrag</p><div><label for="st-n">Deelnemers <output id="st-n-uit" for="st-n"></output></label><input type="range" id="st-n" min="2.3" max="5.3" step="0.1" value="3" /></div><div><label for="st-claim">Schade die één deelnemer opgeeft (× € 1.000) <output id="st-claim-uit" for="st-claim"></output></label><input type="range" id="st-claim" min="1" max="100" step="1" value="50" /></div><svg viewBox="0 0 640 92" role="img" aria-label="Schaal van nul tot twintig procent met de gemeten 10,3 procent en de marge eromheen."></svg><p class="antwoord" aria-live="polite"></p></div>
+          <p>Bij een klein onderzoek wordt één hoge opgave opgeblazen tot een landelijk miljoenenbedrag. Dinei Florêncio en Cormac Herley rekenden dat na voor Amerikaanse onderzoeken en vonden schattingen die op een paar antwoorden steunden. Wantrouw daarom totaalbedragen meer dan percentages.</p>
           <p>Er blijven fouten over die geen formule ziet. Twee op de drie benaderde mensen deden niet mee, en wie niet weet dat hij is gehackt, vult niets in.</p>
           <div class="tabel "><table><thead><tr><th scope="col">Slachtoffer in 12 maanden</th><th scope="col">2021</th><th scope="col">2023</th><th scope="col">2025</th></tr></thead><tbody><tr><th scope="row">Online oplichting en fraude</th><td>9,7%</td><td>9,3%</td><td>10,3%</td></tr><tr><th scope="row">Waarvan aankoopfraude</th><td>6,9%</td><td>6,9%</td><td>7,9%</td></tr><tr><th scope="row">Hacken</th><td>6,9%</td><td>5,5%</td><td>5,5%</td></tr><tr><th scope="row">Alle online criminaliteit</th><td>16,9%</td><td>15,6%</td><td>16,8%</td></tr></tbody></table></div>
           <p>Aankoopfraude is dus de grootste groep: iets gekocht en nooit gekregen. Een nepbankmedewerker komt veel minder vaak voor, maar kost per slachtoffer veel meer.</p>
@@ -131,7 +131,7 @@
       <section class="toneel" id="fort" data-fort aria-labelledby="fort-kop">
         <div class="toneel-kop">
           <h2 id="fort-kop">Verdediging in lagen</h2>
-          <p class="kijkwijzer">Geen maatregel houdt alles tegen. Daarom combineer je er een paar die elk iets anders afdekken. Vakmensen noemen dat <i lang="en">defence in depth</i>. Stel dat je tijd hebt voor <b>vijf</b> van de tien. Kies ze in de tekening of in de lijst en test ze tegen acht veelvoorkomende aanvallen. In de tekening is elk cijfer een onderdeel dat je aan of uit kunt zetten. Wat gestippeld is, staat uit.</p>
+          <p class="kijkwijzer">Geen maatregel houdt alles tegen. Daarom combineer je er een paar die elk iets anders afdekken. Vakmensen noemen dat <i lang="en">defence in depth</i>. Hieronder staan tien maatregelen, getekend als onderdelen van een fort. Stel dat je tijd hebt voor <b>vijf</b>. Drie staan er al aan, maar die mag je ook weghalen. Kies in de tekening of in de lijst en test je keuze tegen acht veelvoorkomende aanvallen. In de tekening is elk cijfer een onderdeel dat je aan of uit kunt zetten. Wat gestippeld is, staat uit.</p>
         </div>
         <figure class="plaat doorsnede">
           <svg viewBox="-30 0 810 592" role="group" aria-label="Een opengewerkt fort, van opzij gezien. Tien onderdelen kun je aan- en uitzetten.">
@@ -218,7 +218,7 @@
       <section class="echt-fort" data-echtfort aria-labelledby="echt-titel">
         <div class="echt-tekst">
           <h2 id="echt-titel">Hetzelfde principe in steen</h2>
-          <p class="kijkwijzer">Dit is Slot Loevestein in Gelderland. Ook dit fort leunt niet op één muur. Elke laag houdt iets anders tegen, en wie langs de ene komt, staat voor de volgende. Klik op een naam om te zien wat dat deel tegenhoudt.</p>
+          <p class="kijkwijzer">Dit is Slot Loevestein in Gelderland. Ook dit fort leunt niet op één muur. Elke laag houdt iets anders tegen, en wie langs de ene komt, staat voor de volgende. Je krijgt vijf vragen. Tik op de foto het deel aan dat bij de vraag hoort, dan lees je wat het tegenhoudt en wat je thuis hetzelfde kunt doen.</p>
         </div>
         <figure>
           <svg viewBox="0 0 1280 797" role="group" aria-label="Luchtfoto van Slot Loevestein, met water, wallen, een brug en een kasteel">
@@ -242,16 +242,16 @@
       <section class="um-verhaal" id="maastricht">
         <div class="vertelling"><div><h3>Eén klik in oktober</h3><p>23 december 2019. Ict-medewerker Jules Silvertand van de Universiteit Maastricht merkt ’s avonds dat hij niet meer bij zijn mail kan. Criminelen hebben die avond <a href="https://nos.nl/l/2321749" target="_blank" rel="noopener">267 servers</a> op slot gezet. Alleen zij hebben de sleutel, en die kost 30 bitcoin, toen ongeveer 200.000 euro.</p>
           <p>Het begon tien weken eerder. Een medewerker klikte op een link in een valse mail. Die ene klik was niet genoeg. Een paar servers draaiden op oude software met een bekend gat. Een week voor de aanval sloeg een virusscanner alarm, en <a href="https://zoek.officielebekendmakingen.nl/blg-924515.pdf" target="_blank" rel="noopener">niemand zocht verder</a>. En een deel van de reservekopieën zat aan hetzelfde netwerk vast, dus die gingen mee op slot. Eén laag die wel had gehouden, had veel ellende gescheeld.</p>
-          <p>Na een week betaalt de universiteit. Bestuurder Nick Bos zegt daarover:</p>
+          <p>Na een week betaalt de universiteit, omdat ze anders volgens het bestuur zeker een maand plat zou liggen. Bestuurder Nick Bos zegt daarover:</p>
           <blockquote><p>Je wil natuurlijk geen geld aan criminelen betalen.</p><footer>Nick Bos, vicevoorzitter van de universiteit, <a href="https://nos.nl/l/2321749" target="_blank" rel="noopener">bij de NOS</a></footer></blockquote>
-          <p>De politie vond later een deel van de bitcoins terug. Die waren intussen zo in waarde gestegen dat de universiteit <a href="https://nos.nl/l/2434926" target="_blank" rel="noopener">ongeveer 500.000 euro</a> terugkreeg. Het geld was voor studenten in nood. Zo loopt het bijna nooit af. Wat jij hiervan thuis kunt doen: updates aanzetten, en een reservekopie bewaren die niet aan je computer vastzit. Hoe dat gaat, staat bij <a href="fort-afbouwen.html">Nog sterker beveiligen</a>.</p></div><figure class="foto"><img src="foto/um.jpg" width="960" height="540" alt="Een groot donker bakstenen gebouw met een puntgevel en lange rijen ramen." loading="lazy"><figcaption>Een gebouw van de Universiteit Maastricht aan de Tongersestraat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:20150207_Maastricht_University_building_at_Tongersestraat.jpg" target="_blank" rel="noopener">Mark Ahsmann</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
+          <p>De politie vond later een deel van de bitcoins terug. Die waren intussen zo in waarde gestegen dat de universiteit <a href="https://nos.nl/l/2434926" target="_blank" rel="noopener">ongeveer 500.000 euro</a> terugkreeg. De universiteit bestemde dat geld voor studenten in geldnood. Reken daar niet op: wie losgeld betaalt, is het meestal kwijt. Wat jij hiervan thuis kunt doen: updates aanzetten, en een reservekopie bewaren die niet aan je computer vastzit. Hoe dat gaat, staat bij <a href="fort-afbouwen.html">Nog sterker beveiligen</a>.</p></div><figure class="foto"><img src="foto/um.jpg" width="960" height="540" alt="Een groot donker bakstenen gebouw met een puntgevel en lange rijen ramen." loading="lazy"><figcaption>Een gebouw van de Universiteit Maastricht aan de Tongersestraat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:20150207_Maastricht_University_building_at_Tongersestraat.jpg" target="_blank" rel="noopener">Mark Ahsmann</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div>
       </section>
 
       
       <div id="alles">
 <section class="tegelgroep" id="trucs">
-        <h2>Toen de telefoon ging</h2>
-        <p>Hoe oplichters werken, en waarom iedereen erin kan meegaan.</p>
+        <h2>Hoe oplichters te werk gaan</h2>
+        <p>Welke trucs ze gebruiken, en waarom iedereen erin kan trappen.</p>
         <ul class="tegels">
           <li>
             <a href="oplichting.html"
@@ -282,7 +282,7 @@
       </section>
 <section class="tegelgroep" id="nood">
         <h2>Als het misging</h2>
-        <p>Begin hier als er net iets gebeurd is. Lezen kan straks.</p>
+        <p>Is er net iets gebeurd? Begin dan hier. De rest van de site kan wachten.</p>
         <ul class="tegels">
           <li>
             <a href="noodgeval.html"
@@ -301,7 +301,7 @@
       </section>
 <section class="tegelgroep" id="deuren">
         <h2>Wat er bij jou openstaat</h2>
-        <p>Kijk eerst welke deuren er zijn en welk slot erop zit.</p>
+        <p>Op deze pagina’s is je digitale leven een huis: elk account is een deur, en je beveiliging is het slot. Kijk eerst wat er nog openstaat.</p>
         <ul class="tegels">
           <li>
             <a href="huischeck.html"
@@ -331,7 +331,7 @@
         </ul>
       </section>
 <section class="tegelgroep" id="sloten">
-        <h2>De sloten erop</h2>
+        <h2>Zelf beveiligen, stap voor stap</h2>
         <p>Pak je telefoon erbij. Elke pagina is een afgeronde klus.</p>
         <ul class="tegels">
           <li>
@@ -374,7 +374,7 @@
           <li>
             <a href="mensen-om-je-heen.html"
               ><span class="beeld"><img src="foto/ouder-met-telefoon.jpg" alt="" loading="lazy" /></span><b>Voor de mensen om je heen</b
-              ><span>Ouders, kinderen en collega’s: zij hebben ook een sleutel.</span></a
+              ><span>Hoe je ouders, kinderen en collega’s helpt zonder het van ze over te nemen.</span></a
             >
           </li>
           <li>
@@ -417,7 +417,7 @@
         </p>
         <ul>
           <li>Dit is uitleg voor thuis, geen beveiligingsadvies voor een bedrijf en geen juridisch advies. Honderd procent veilig bestaat niet.</li>
-          <li>Niemand betaalt om hier genoemd te worden. Er staat geen reclame op.</li>
+          <li>Niemand betaalt om hier genoemd te worden. Er staat geen reclame op deze pagina’s.</li>
           <li>Je antwoorden en vinkjes blijven in je eigen browser. Op een ander toestel begin je opnieuw.</li>
           <li>De letters worden opgehaald bij Google Fonts. Google ziet daarbij je internetadres.</li>
         </ul>
@@ -504,14 +504,15 @@
       </p>
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
-    <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=5"></script>
-    <script src="verhaal.js?v=3"></script>
-    <script src="proeven.js?v=4"></script>
-    <script src="diepte.js?v=1" defer></script>
+    <script src="gegevens.js?v=2"></script>
+    <script src="onderdelen.js?v=6"></script>
+    <script src="verhaal.js?v=4"></script>
+    <script src="proeven.js?v=5"></script>
+    <script src="diepte.js?v=2" defer></script>
     <script src="verdieping.js?v=1" defer></script>
-  <script src="eindtoets.js?v=1"></script>
+  <script src="eindtoets.js?v=2"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=2"></script>
+<script src="../stijl/begin.js?v=1"></script>
 </body>
 </html>

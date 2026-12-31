@@ -22,10 +22,10 @@
     const o = over();
     WIE.forEach(w => { const s = $('beklaagden').querySelector(`[data-w=${w.id}]`), k = s.querySelectorAll('[data-d]'); s.querySelector('.zegt').textContent = w.zegt(); s.querySelector('.blokken').innerHTML = stapel(blok[w.id]); s.querySelector('output').textContent = blok[w.id]; k[0].disabled = !blok[w.id]; k[1].disabled = !o; });
     $('over').textContent = o; $('over-blok').innerHTML = stapel(o);
-    const top = WIE.reduce((a, w) => blok[w.id] > blok[a.id] ? w : a, WIE[0]);
+    const top = WIE.reduce((a, w) => blok[w.id] > blok[a.id] ? w : a, WIE[0]), gelijk = WIE.filter(w => blok[w.id] === blok[top.id]).length > 1;
     let t = 'Verdeel de punten met plus en min. Je mag ook punten onverdeeld laten.';
-    if (o < 10) t = o ? `${o === 1 ? 'Er is nog 1 punt' : `Er zijn nog ${o} punten`} over. Laat je die liggen, dan zeg je dat een deel van deze schade niemands verantwoordelijkheid is.` : `Alles is verdeeld, met het zwaartepunt bij ${top.naam.toLowerCase()}. Verander een feit en ga na of je verdeling dan nog klopt.`;
-    if (blok.ai >= 5) t = 'Je legt het zwaartepunt bij het programma. Een verwijt veronderstelt iemand die redenen begrijpt en anders had kunnen handelen. Wie dat aan een programma toeschrijft, schrijft het meer toe dan rekenwerk.';
+    if (o < 10) t = o ? `${o === 1 ? 'Er is nog 1 punt' : `Er zijn nog ${o} punten`} over. Laat je die liggen, dan zeg je dat een deel van deze schade niemands verantwoordelijkheid is.` : `Alles is verdeeld${gelijk ? ', zonder één duidelijk zwaartepunt' : `, met het zwaartepunt bij ${top.naam.toLowerCase()}`}. Verander een feit en ga na of je verdeling dan nog klopt.`;
+    if (blok.ai >= 5 && !gelijk) t = 'Je legt het zwaartepunt bij het programma. Een verwijt veronderstelt iemand die redenen begrijpt en anders had kunnen handelen. Wie dat aan een programma toeschrijft, schrijft het meer toe dan rekenwerk.';
     else if (feit.wist && !blok.maker && o < 10) t = 'De maker kende de fout en draagt bij jou niets. Kennis vooraf geldt meestal juist als reden voor verwijt.';
     else if (feit.leert && blok.maker >= 5) t = 'Je houdt de maker verantwoordelijk voor wat het programma later leerde. Dan telt voor jou het in omloop brengen van een onvoorspelbaar systeem, niet de controle over deze ene fout.';
     $('schuld-tekst').textContent = t;
@@ -46,9 +46,9 @@
     const wezen = WEZENS.find(w => w.id === GEVAL[geval][4]);
     $('schaal').innerHTML = vak(0, 0, 560, 330, '#ffe3bd', 14) + vlek('M272 70h16v220h-16Z', INKT) + vak(214, 286, 132, 14, INKT, 7) + `<g class="${kans >= 50 ? 'aan' : ''}" transform="translate(237 196) scale(.66)">${rond(65, 90, 82, '#ffd09a')}${wezen.svg}</g>` +
       `<path d="M${punt(1).join(' ')}L${punt(-1).join(' ')}" stroke="${INKT}" stroke-width="10" stroke-linecap="round"/>` + rond(bx, by, 13, LICHT) + schaaltje(punt(1), '#c2256b', 4 + links * 8, 'verwacht leed') + schaaltje(punt(-1), CHIP, 4 + moeite * 8, 'prijs');
-    const wat = links > moeite + .15 ? 'Het verwachte leed weegt zwaarder. Voorzichtigheid is redelijk, ook zonder zekerheid.' : links < moeite - .15 ? 'De prijs weegt zwaarder. Je aanvaardt het risico dat je je vergist.' : 'Vrijwel in evenwicht. De weging alleen beslist hier niet.';
+    const wat = links > moeite + .15 ? 'Het verwachte leed weegt zwaarder. Voorzichtigheid is redelijk, ook zonder zekerheid.' : links < moeite - .15 ? 'De prijs weegt zwaarder. Je aanvaardt het risico dat je je vergist.' : 'Het verwachte leed en de prijs zijn bijna even zwaar. Met deze weegschaal alleen kom je er hier dus niet uit.';
     $('drempel').textContent = kwaad ? `Met jouw waarden: ${String(kans / 100).replace('.', ',')} × ${kwaad} = ${links.toFixed(2).replace('.', ',')}, tegenover een prijs van ${moeite}. Voorzichtigheid loont vanaf een kans van ${moeite > kwaad ? 'meer dan 100 procent, dus nooit' : Math.round(moeite / kwaad * 100) + ' procent'}.` : 'Zonder leed valt er niets te vermijden.';
-    $('schaal-tekst').textContent = wat + (kans > 0 && kans <= 10 && links > moeite ? ' Ook een kleine kans kan dus de doorslag geven.' : '') + (kans === 0 ? ' Een kans van precies nul betekent dat geen enkel bewijs je nog kan overtuigen.' : '');
+    $('schaal-tekst').textContent = wat + (kans > 0 && kans <= 10 && links > moeite + .15 ? ' Ook een kleine kans kan dus de doorslag geven.' : '') + (kans === 0 ? ' Een kans van precies nul betekent dat geen enkel bewijs je nog kan overtuigen.' : '');
   }
   D.groep($('gevallen'), 'g', i => { geval = Number(i); const g = GEVAL[geval]; $('kans').value = g[1]; $('kwaad').value = g[2]; $('moeite').value = g[3]; toonSchaal(); });
   ['kans', 'kwaad', 'moeite'].forEach(id => $(id).addEventListener('input', toonSchaal));
@@ -64,10 +64,12 @@
     if (nu.thermostaat && !nu.hommel) bots.push('Een thermostaat ervaart volgens jou iets en een hommel niet. Beide reageren op hun omgeving, maar de hommel doet dat veel rijker. Welk kenmerk geeft de doorslag?');
     if (nu.chatbot && !nu.hond) bots.push('De chatbot wel en de hond niet: dan weegt taal voor jou zwaarder dan een lichaam met pijnzenuwen.');
     if (r.praat === 'houdt' && !nu.chatbot) bots.push('Je aanvaardt dat menselijk praten bewijst dat er iemand is, maar je schrijft de chatbot geen ervaring toe.');
-    if (r.praat === 'houdt' && nu.baby) bots.push('Een baby praat niet en ervaart volgens jou wel iets. Praten kan dan hooguit een voldoende voorwaarde zijn, geen noodzakelijke.');
+    if (r.praat === 'houdt' && nu.baby) bots.push('Je vindt dat praten als een mens bewijst dat er iemand is, maar een baby praat niet en ervaart volgens jou toch iets. Dat kan samengaan, maar dan mag je uit níét praten niet afleiden dat er niemand is.');
     if (r.chips === 'houdt' && D.ruil === 'blijft') bots.push('Bij volledige vervanging door chips blijft de ervaring volgens jou bestaan. Tegelijk stel je dat ervaring hersenen vereist. Die twee sluiten elkaar uit.');
-    if (r.binnen === 'houdt' && nu.buur) bots.push('Bij de chatbot geldt dat gevoel ontbreekt omdat het binnenin niet te vinden is. In de hersenen van je buurvrouw is het evenmin te vinden, en haar schrijf je wel ervaring toe.');
-    if (r.chips === 'houdt' && nu.boom) bots.push('Ervaring vereist volgens jou hersenen. Een boom heeft die niet en ervaart volgens jou toch iets.');
+    if (r.binnen === 'houdt' && nu.buur) bots.push('Volgens jou houdt het argument stand dat iets geen gevoel heeft als je dat binnenin niet kunt vinden. In de hersenen van je buurvrouw is ook geen gevoel te vinden, maar haar schrijf je wel ervaring toe.');
+    const zonder = WEZENS.filter(w => ['steen', 'thermostaat', 'boom', 'chatbot'].includes(w.id) && nu[w.id]);
+    if (r.chips === 'houdt' && zonder.length) bots.push(`Ervaring vereist volgens jou hersenen. Toch schrijf je ook ervaring toe aan ${lijst(zonder.map(w => w.hij))}, en daar zitten geen hersenen in.`);
+    if (r.binnen === 'houdt' && nu.chatbot) bots.push('Je aanvaardt dat er in een chatbot geen gevoel zit, omdat er binnenin alleen rekenwerk te vinden is. Toch schrijf je de chatbot ervaring toe. Die twee oordelen sluiten elkaar uit.');
     if (D.schuld.ai && !nu.chatbot) bots.push(`Je gaf het programma ${D.schuld.ai === 1 ? '1 punt' : D.schuld.ai + ' punten'} verantwoordelijkheid, terwijl een chatbot volgens jou niets ervaart. Dan moet verantwoordelijkheid zonder ervaring mogelijk zijn.`);
     if (!nu.chatbot && Object.keys(r).length === 5 && Object.values(r).every(v => v === 'valt')) bots.push('Je verwerpt alle vijf de argumenten en houdt toch vol dat de chatbot niets ervaart. Dat kan juist zijn, maar het rust dan op een argument dat hier niet staat.');
     h.push(bots.length ? `<h3>Spanningen in je standpunt</h3><ul>${bots.slice(0, 3).map(b => `<li>${b}</li>`).join('')}</ul><p>Je kunt zo’n spanning oplossen door één van beide oordelen te herzien, of door een onderscheid te noemen dat ze verenigbaar maakt. Dat werk is een groot deel van de filosofie.</p>` : '<p>Tussen deze antwoorden vindt de pagina geen tegenspraak. Samenhang is nodig voor een goed standpunt, maar niet voldoende: ook een samenhangend geheel kan onjuist zijn.</p>');

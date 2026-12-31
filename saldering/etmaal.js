@@ -4,8 +4,8 @@
   const { bordje, wijd } = window.Helder, { KLEUR, pad, vak, strook, knip, zon: zonnetje, maan, ster, wolk, huis: woning, mast } = window.Papier;
   const $ = id => document.getElementById(id);
   const DELEN = [
-    ['Te veel', 'Midden op de dag maken de panelen veel meer dan je gebruikt. Alles boven de dikke lijn gaat het stroomnet op.'],
-    ['Zelf gebruikt', 'Alleen hier, onder de dikke lijn en onder de zon, gebruik je je eigen stroom op het moment dat hij gemaakt wordt.'],
+    ['Te veel', 'Midden op de dag maken de panelen veel meer dan je gebruikt. De dikke lijn is je verbruik. Alles wat de panelen daarboven maken, gaat het stroomnet op.'],
+    ['Zelf gebruikt', 'In het groene vlak vallen opwek en verbruik samen. Alleen dan gebruik je je eigen stroom op het moment dat je panelen hem maken.'],
     ['Te weinig', '’s Avonds is het verbruik het hoogst en de opwek nul. Dat tekort komt uit het stroomnet.']
   ];
   const GROND = 500, H = 580, AS = 330;

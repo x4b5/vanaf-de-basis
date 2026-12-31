@@ -76,9 +76,9 @@
     $('lijn').innerHTML = POORTEN.map(([id, naam, duur]) => `<div class="poort${open.has(id) ? '' : ' uit'}"><b>${naam}</b><small>${open.has(id) ? duur : 'staat uit'}</small>${pak(id)}</div>`).join('') + `<div class="poort klant"><b>Klant</b><small>${bij.includes('klant') ? 'merkt het' : 'merkt niets'}</small>${pak('klant')}</div>`;
     $('poortknoppen').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', open.has(b.dataset.p)));
     const n = bij.filter(b => b === 'klant').length;
-    $('poort-tekst').textContent = n === 6 ? 'Alles komt bij de klant aan. Die is nu je tester.'
+    $('poort-tekst').textContent = n === 6 ? 'Alle zes de fouten komen bij de klant aan. Je hoort er pas van als een klant erover klaagt.'
       : n ? `${n === 1 ? 'Eén fout komt' : n + ' fouten komen'} bij de klant aan. ${!open.has('types') && open.has('tests') ? 'De spelfout wordt nog wel gevangen, maar een poort later.' : 'Elke poort ziet een ander soort fout.'}`
-        : !open.has('types') ? 'De spelfout wordt nu pas bij de tests gevonden. Dat duurt langer, maar de klant merkt niets.' : 'Alles wordt tegengehouden, telkens door een andere poort. In het echt mist elke poort ook wel eens iets, dus overlap is geen verspilling.';
+        : !open.has('types') ? 'De spelfout wordt nu pas bij de tests gevonden. Dat duurt langer, maar de klant merkt niets.' : 'Alle zes de fouten worden tegengehouden, en elke poort houdt er minstens één tegen. De canary ziet de trage versie pas als een klein deel van de klanten haar al heeft. In het echt mist elke poort ook weleens iets, dus het is nuttig als twee poorten dezelfde fout kunnen vinden.';
   }
   $('poortknoppen').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; open.has(b.dataset.p) ? open.delete(b.dataset.p) : open.add(b.dataset.p); poorten(); });
   poorten();
@@ -91,8 +91,8 @@
     $('o-deel').textContent = DEEL[$('deel').value] + '%'; $('o-ernst').textContent = ERNST[$('ernst').value] + '%';
     $('geraakt').textContent = getal(raak);
     const duur = tijd < 60 ? `${getal(tijd)} minuten` : `${(tijd / 60).toFixed(1).replace('.', ',')} uur`;
-    $('uitrol-tekst').textContent = `Na ${duur} draait iedereen weer op de oude versie. ` + (d === 1 ? 'Iedereen kreeg de fout tegelijk. Zet het deel lager.'
-      : e <= .02 && d <= .05 ? 'De fout is zo klein dat het lang duurt voor je hem van toeval kunt onderscheiden.' : `Bij alles tegelijk waren het er ${getal(PER_MIN * e * (Math.max(1, n / PER_MIN) + TERUG))}.`);
+    $('uitrol-tekst').textContent = `Na ${duur} draait iedereen weer op de oude versie. ` + (d === 1 ? 'Alle klanten kregen de foute versie tegelijk. Geef haar eerst aan een kleiner deel en kijk wat dat scheelt.'
+      : e <= .02 && d <= .05 ? 'De fout is zo klein dat het lang duurt voor je hem van toeval kunt onderscheiden.' : `Had je de nieuwe versie meteen aan iedereen gegeven, dan waren er ${getal(PER_MIN * e * (Math.max(1, n / PER_MIN) + TERUG))} verzoeken mislukt.`);
     const op = Math.round(d * 100), mis = Math.round(op * e);
     $('klanten').setAttribute('viewBox', '0 0 400 200');
     $('klanten').innerHTML = reeks(100, i => { const k = i < mis ? '#d4281f' : i < op ? '#dcff45' : '#d7dbe5'; return `<rect x="${(i % 20) * 20 + 2}" y="${Math.floor(i / 20) * 40 + 4}" width="16" height="32" rx="4" fill="${k}" ${i < op ? `stroke="${T}" stroke-width="1.5"` : ''}/>`; });

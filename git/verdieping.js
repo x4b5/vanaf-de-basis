@@ -77,13 +77,13 @@
   function tekenKans() {
     const n = Math.max(2, Math.round(10 ** $('kn').value)), k = +$('kk').value, p = M.botskans(n, k), half = M.halfBij(k);
     const groot = x => x < 1e6 ? getal(+x.toPrecision(3)) : x < 1e15 ? getal(+(x / 10 ** (3 * Math.floor(Math.log10(x) / 3))).toPrecision(3), 1) + ' ' + ['', '', 'miljoen', 'miljard', 'biljoen'][Math.floor(Math.log10(x) / 3)] : tien(Math.log10(x));
-    $('kn-uit').textContent = groot(n); $('kk-uit').textContent = `${k} cijfers`;
+    $('kn-uit').textContent = groot(n); $('kk-uit').textContent = `${k} tekens`;
     const X = l => 62 + (l - 1) / 11 * 480, Y = q => 160 - q * 136;
     let o = [0, 0.5, 1].map(q => `<path d="M62 ${Y(q)}H542" stroke="#c9d3b0" stroke-width="2"/><text x="54" y="${Y(q) + 5}" text-anchor="end">${q * 100}%</text>`).join('') + [2, 4, 6, 8, 10, 12].map(l => `<text x="${X(l)}" y="186" text-anchor="middle">10<tspan dy="-6" font-size="11">${l}</tspan></text>`).join('');
     o += `<path d="M${reeksPunten(111, i => { const l = 1 + i / 10; return `${X(l).toFixed(1)} ${Y(M.botskans(10 ** l, k)).toFixed(1)}`; })}" fill="none" stroke="${JIJ}" stroke-width="5" stroke-linejoin="round"/>`;
     $('kans-plaat').innerHTML = o + `<circle cx="${X(Math.log10(n)).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="9" fill="${GEEL}" stroke="${INKT}" stroke-width="3"/>`;
     const kans = p >= 0.995 ? 'vrijwel 100%' : p >= 1e-4 ? getal(p * 100, p < 0.01 ? 2 : 0) + '%' : p > 0 ? `ongeveer 1 op ${tien(-Math.log10(p))}` : 'te klein om hier te berekenen';
-    $('kans-zin').textContent = `De kans op ergens een dubbel nummer is ${kans}. Bij ${k} cijfers is hij de helft vanaf ongeveer ${groot(half)} objecten.${k === 7 && n > 1200 && n < 1450 ? ' De repository van deze site telt er ongeveer 1.300.' : ''}`;
+    $('kans-zin').textContent = `De kans op ergens een dubbel nummer is ${kans}. Bij ${k} tekens is die kans 50% bij ongeveer ${groot(half)} objecten.${k === 7 && n > 1200 && n < 1450 ? ' De repository van deze site telt er ongeveer 1.300.' : ''}`;
   }
   const reeksPunten = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('L');
   $('kn').addEventListener('input', tekenKans); $('kk').addEventListener('input', tekenKans);

@@ -16,13 +16,13 @@
       s += [0, 1, 2].map(i => { const w = 14 + i * 12; return pad(`M${m - w} ${y - 42 + i * 6}q-10 ${42 - i * 6} 0 ${84 - i * 12}M${m + w} ${y - 42 + i * 6}q10 ${42 - i * 6} 0 ${84 - i * 12}`, 'none', 3.5, '#ff5a4f', `opacity="${Math.max(0, duw - 0.25 - i * 0.12)}"`); }).join('');
       s += kern('D', m - d, y) + kern('T', m + d, y) + tekst(m - d, y + 56, 'deuterium', { vet: 600 }) + tekst(m + d, y + 56, 'tritium', { vet: 600 });
     }
-    s += rond(20, H - 22, 8, '#ff4fc8') + tekst(36, H - 17, 'geladen (proton)', { aan: 'start', maat: 15 }) + rond(b / 2 + 14, H - 22, 8, '#fff') + tekst(b / 2 + 30, H - 17, 'niet geladen (neutron)', { aan: 'start', maat: 15 });
+    s += rond(20, H - 22, 8, '#ff4fc8') + tekst(36, H - 17, 'geladen (proton)', { aan: 'start', maat: 15 }) + rond(b * 0.46 + 14, H - 22, 8, '#fff') + tekst(b * 0.46 + 30, H - 17, 'niet geladen (neutron)', { aan: 'start', maat: b < 420 ? 13 : 15 });
     svg.innerHTML = s;
   }
   function zeg(t) {
     if (t < 1000) return 'Bij kamertemperatuur keren ze al om voor ze bij elkaar in de buurt zijn.';
     if (t < 5e6) return 'De afstoting is nog veel te sterk. De kernen ketsen af.';
-    if (t < 50e6) return 'Ze komen dichterbij. In de zon lukt het bij deze temperatuur een enkele keer. Voor een centrale is dat veel te weinig.';
+    if (t < 50e6) return 'Ze komen dichterbij, maar smelten meestal niet samen. In het hart van de zon, bij 15 miljoen graden, lukt dat maar heel af en toe. Voor een centrale is dat veel te weinig.';
     return 'De kernen smelten samen tot helium. Een neutron vliegt weg met de meeste energie. In werkelijkheid lukt dit ook bij deze temperatuur maar bij een klein deel van de botsingen.';
   }
   function schiet() {
@@ -39,5 +39,5 @@
     })(start);
   }
   const zet = () => { bezig++; $('o-bots').textContent = graden(temp()); beeld(1); };
-  schuif.addEventListener('input', zet); $('schiet').addEventListener('click', schiet); addEventListener('resize', zet); zet();
+  schuif.addEventListener('input', () => { zet(); $('bots-tekst').textContent = 'Druk op ‘Laat ze botsen’ en kijk hoe dichtbij ze nu komen.'; }); $('schiet').addEventListener('click', schiet); addEventListener('resize', zet); zet();
 })();

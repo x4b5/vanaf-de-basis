@@ -54,7 +54,7 @@
     teken($('g-piek'), { x: [5, 22], y: [0, 3], xas: [6, 9, 12, 15, 18, 21].map(v => [v, v]), yas: [0, 1, 2, 3].map(v => [v, v]), xnaam: 'uur van de dag', ynaam: 'naar het net, kW',
       lijnen: [{ pt: pt(over), kleur: '#9db4be', stippel: true, naam: 'zonder batterij', bij: [6.2, 1.45] }, { pt: pt(meteen), kleur: ROOD, naam: 'laadt meteen', bij: [21.9, 2.35], kant: 'end' }, { pt: pt(slim), kleur: GROEN, naam: 'wacht op de piek', bij: [13.6, 1.45], kant: 'middle' }] });
     $('g-piek-tekst').textContent = !g ? 'Kies hierboven een batterij om het verschil te zien.'
-      : `Zonder batterij is de hoogste teruglevering ${getal(top, 1)} kW. Met een batterij van ${g} kWh die meteen laadt, is dat ${getal(Math.max(...meteen), 1)} kW. Wacht hij op de piek, dan wordt het ${getal(Math.max(...slim), 1)} kW. In beide gevallen slaat hij ${getal(E, 1)} kWh op.`;
+      : `Deze grafiek toont altijd de zonnige dag in juni. Zonder batterij is de hoogste teruglevering dan ${getal(top, 1)} kW. Met een batterij van ${g} kWh die meteen laadt, is dat ${getal(Math.max(...meteen), 1)} kW. Wacht hij op de piek, dan wordt het ${getal(Math.max(...slim), 1)} kW. In beide gevallen slaat hij ${getal(E, 1)} kWh op.`;
   }
 
   /* ---- 9 uur: rente en slijtage. De offerte zelf komt uit de schuiven van rekenhulp.js. ---- */

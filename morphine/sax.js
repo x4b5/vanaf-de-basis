@@ -23,11 +23,11 @@
   S.schakel($('hoor-toon'), () => { houd = S.houd(tonen()); return () => { houd(); houd = null; }; }); teken(bij);
 
   /* twee saxofoons: per instrument één hand, dus maar een handvol tonen */
-  const BAR = { 46: 'bes', 48: 'c', 50: 'd', 51: 'es', 52: 'e' }, TEN = { 53: 'f', 55: 'g', 57: 'a', 58: 'bes', 59: 'b' }, AFST = ['', 'een halve toon', 'een hele toon', 'een kleine terts', 'een grote terts', 'een kwart', 'een tritonus, zes halve tonen', 'een kwint', 'een kleine sext', 'een grote sext', 'een kleine septiem', 'een grote septiem', 'een octaaf', 'een octaaf plus een halve toon'];
+  const BAR = { 46: 'bes', 48: 'c', 50: 'd', 51: 'es', 52: 'e' }, TEN = { 53: 'f', 55: 'g', 57: 'a', 58: 'bes', 59: 'b' }, AFST = ['', 'één halve toon', 'twee halve tonen', 'drie halve tonen (een kleine terts)', 'vier halve tonen (een grote terts)', 'vijf halve tonen (een kwart)', 'zes halve tonen (een tritonus)', 'zeven halve tonen (een kwint)', 'acht halve tonen (een kleine sext)', 'negen halve tonen (een grote sext)', 'tien halve tonen (een kleine septiem)', 'elf halve tonen (een grote septiem)', 'twaalf halve tonen (een octaaf)', 'dertien halve tonen (een octaaf plus een halve toon)'];
   let b = 50, t = 57, duo = null;
   const paar = () => [b, t].map(m => [R.hz(m), R.spectrumRiet(m), 0.16]), lijst = m => R.spectrumRiet(m).map((a, i) => [(i + 1) * R.hz(m), a]);
   const wring = (x, y) => R.ruw([...lijst(x), ...lijst(y)]) - R.ruw(lijst(x)) - R.ruw(lijst(y));
-  function zeg() { const d = t - b, w = wring(b, t); $('duo-tekst').textContent = `Bariton ${naam(b)} en tenor ${naam(t)} liggen ${AFST[d]} uit elkaar. ${d === 7 || d === 12 || d === 5 ? 'Dat klinkt stevig en open, als één groot instrument.' : [3, 4, 8, 9].includes(d) ? 'Dat klinkt vol, als een kleine blazerssectie.' : 'Dat wringt, en trekt alle aandacht.'}`; if (duo) duo.zet(paar()); return w; }
+  function zeg() { const d = t - b, w = wring(b, t); $('duo-tekst').textContent = `Bariton ${naam(b)} en tenor ${naam(t)} liggen ${AFST[d]} uit elkaar. ${d === 7 || d === 12 || d === 5 ? 'Dat klinkt stevig en open, als één groot instrument.' : [3, 4, 8, 9].includes(d) ? 'Dat klinkt vol, als een kleine blazerssectie.' : 'Dat wringt: de twee tonen botsen, en dat klinkt gespannen.'}`; if (duo) duo.zet(paar()); return w; }
   keuze($('duo-bar'), BAR, k => { b = +k; zeg(); }, b); keuze($('duo-ten'), TEN, k => { t = +k; zeg(); }, t); zeg();
   S.schakel($('hoor-duo'), () => { duo = S.houd(paar()); return () => { duo(); duo = null; }; });
 })();

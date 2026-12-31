@@ -43,7 +43,7 @@
     if (KORT()) return zeg('bord-tekst', '<b>Kortsluiting.</b> Er loopt ' + nl(Math.max(...Object.keys(doos).filter(k => doos[k].s === 'bat').map(k => Math.abs(uit.I[k] || 0))), 0) + ' ampère door de batterij. Alle energie wordt warmte in de draden en de batterij zelf.');
     const k = kies && doos[kies] ? kies : null; if (!k) return zeg('bord-tekst', Object.keys(doos).length < 2 ? 'Kies een onderdeel en tik op een lijntje tussen twee punten.' : 'Kies Meten en tik op een onderdeel om spanning en stroom af te lezen.');
     const e = doos[k], [a, b] = knopen(id[k]), i = Math.abs(uit.I[k] || 0), U = Math.abs(uit.V[a] - uit.V[b]);
-    zeg('bord-tekst', `<b>${SOORT[e.s][0].toUpperCase() + SOORT[e.s].slice(1)}:</b> ${e.stuk ? 'gesmolten' : `${nl(U, 1)} volt eroverheen, ${nl(i, 2)} ampère erdoor`}${e.s === 'lamp' || e.s === 'weer' ? `, dus ${nl(i * i * 30, 1)} watt` : ''}.${e.s === 'schak' ? ' Hij staat ' + (e.dicht ? 'dicht (aan).' : 'open (uit).') : ''}`);
+    zeg('bord-tekst', `<b>${SOORT[e.s][0].toUpperCase() + SOORT[e.s].slice(1)}:</b> ${e.stuk ? 'gesmolten. Haal de kortsluiting weg en tik daarna met Meten op de zekering om een nieuwe te plaatsen' : `${nl(U, 1)} volt eroverheen, ${nl(i, 2)} ampère erdoor`}${e.s === 'lamp' || e.s === 'weer' ? `, dus ${nl(i * i * 30, 1)} watt` : ''}.${e.s === 'schak' ? ' Hij staat ' + (e.dicht ? 'dicht (aan).' : 'open (uit).') : ''}`);
   }
   const maatV = v => { const p = klem(v / 9, 0, 1), m = (a, b) => Math.round(a + (b - a) * p); return `rgb(${m(43, 224)},${m(108, 69)},${m(212, 44)})`; };
   let bewegend = [], cel = 80;

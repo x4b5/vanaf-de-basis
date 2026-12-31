@@ -11,7 +11,7 @@ window.EINDTOETS = { pagina: 'kernenergie', vragen: [
     fout: [['Ja, dat is in Tsjernobyl gebeurd', 'Dat was een stoomexplosie. Zij was zeer ernstig, omdat er radioactieve stoffen vrijkwamen, maar het was geen kernexplosie.'], ['Nee, want een kerncentrale kan op geen enkele manier exploderen', 'Stoom en waterstof kunnen wel ontploffen. In Tsjernobyl en Fukushima is dat gebeurd.']] },
   { vraag: 'Je zet een kerncentrale uit. Waarom moet je haar daarna nog lang koelen?', naar: 'dag', kop: 'Nawarmte',
     goed: ['De resten van de splijting blijven zelf warmte maken', 'Zij zijn radioactief en vallen langzaam verder uiteen. Dat kun je niet stoppen. In Fukushima viel de koeling weg, en smolten er drie kernen.'],
-    fout: [['De kettingreactie loopt nog weken door', 'Die stopt vrijwel meteen. De warmte erna komt van radioactieve resten.'], ['Het beton van het gebouw houdt de warmte nog jaren vast en geeft die langzaam terug', 'Beton maakt zelf geen warmte. De brandstof blijft warmte maken, ook als de reactie stil ligt.']] },
+    fout: [['De kettingreactie loopt nog weken door', 'Die stopt vrijwel meteen. De warmte erna komt van radioactieve resten.'], ['Het beton van het gebouw houdt de warmte nog jaren vast en geeft die langzaam terug', 'Beton maakt zelf geen warmte. De brandstof blijft warmte maken, ook als de reactie stilligt.']] },
   { vraag: 'Een week lang waait het nauwelijks en schijnt de zon weinig. Waarom helpen twee keer zoveel windmolens dan bijna niet?', naar: 'week-halte',
     goed: ['Twee keer bijna niets is nog steeds bijna niets', 'Voor zo’n week is iets anders nodig: opslag, stroom uit het buitenland, een gascentrale of een kerncentrale.'],
     fout: [['Windmolens nemen elkaar de laatste wind af', 'In een windstille week is er gewoon geen wind om af te nemen.'], ['Het stroomnet kan dan niet meer stroom aan', 'Er is in zo’n week juist te weinig stroom. Het net zit dan niet vol door wind.']] },
@@ -22,6 +22,6 @@ window.EINDTOETS = { pagina: 'kernenergie', vragen: [
     goed: ['De doden per hoeveelheid stroom, ook door vuile lucht', 'Kolen maken elk jaar veel slachtoffers zonder dat het nieuws haalt. Alleen grote ongelukken tellen geeft daardoor een scheef beeld.'],
     fout: [['Het aantal ongelukken dat in het nieuws kwam', 'Dan mis je de langzame schade, zoals ziekte door de rook van kolen.'], ['De doden per centrale die er op de wereld staat', 'De ene centrale maakt veel meer stroom dan de andere. Je moet delen door de hoeveelheid stroom.']] },
   { vraag: 'Waarom haalt men plutonium en uranium uit gebruikte brandstof voordat het afval wordt opgeborgen?', naar: 'afval',
-    goed: ['Zonder plutonium neemt het gevaar veel sneller af', 'Het duurt dan duizenden in plaats van honderdduizenden jaren. Bovendien kan een deel opnieuw als brandstof dienen.'],
+    goed: ['Zonder plutonium neemt het gevaar veel sneller af', 'Het duurt dan duizenden jaren in plaats van honderdduizend jaar. Bovendien kan een deel opnieuw als brandstof dienen.'],
     fout: [['Daarna is het restafval niet meer radioactief en kan het bij het gewone afval', 'Het blijft sterk radioactief. Het wordt in glas gesmolten en streng bewaakt.'], ['Plutonium zou door het glas heen branden', 'Dat is niet de reden. Plutonium blijft zeer lang gevaarlijk, en daarom scheelt weghalen zo veel.']] }
 ] };
