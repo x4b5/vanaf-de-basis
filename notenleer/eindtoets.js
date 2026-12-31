@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'notenleer', vragen: [
+  { vraag: 'Een man en een kind zingen samen hetzelfde liedje. Het kind zingt veel hoger, en toch lijkt het dezelfde melodie. Hoe komt dat?', naar: 'hoogte',
+    goed: ['De tonen van het kind trillen precies twee keer zo snel', 'Die afstand heet een octaaf. Voor de meeste mensen klinkt dat als dezelfde toon, maar hoger.'],
+    fout: [['Het kind zingt even hoog, maar met een lichtere stem', 'Het kind zingt echt hoger. De trillingen passen alleen goed op elkaar.'], ['Hoge en lage tonen passen altijd bij elkaar', 'De meeste afstanden wringen. Alleen op een paar plekken klinkt het rustig, zoals bij het octaaf.']] },
+  { vraag: 'Je wilt een liedje lager zingen, omdat het te hoog voor je is. Wat moet gelijk blijven, zodat het hetzelfde liedje blijft?', naar: 'ladder',
+    goed: ['De afstanden tussen de tonen', 'Een liedje bestaat uit stappen omhoog en omlaag. Op welke toon je begint, maakt niet uit.'],
+    fout: [['De eerste toon, want daar bouwt de rest op', 'Juist die mag je veranderen. Je schuift het hele liedje op.'], ['De namen van de tonen', 'Die veranderen allemaal als je lager begint. Het liedje blijft toch herkenbaar.']] },
+  { vraag: 'Je speelt een liedje vanaf een andere begintoon, alleen op witte toetsen. Het klinkt niet goed. Waarom heb je een zwarte toets nodig?', naar: 'ladder',
+    goed: ['Niet alle witte toetsen liggen even ver uit elkaar', 'Tussen E en F en tussen B en C is de stap half zo groot. Begin je ergens anders, dan vallen die kleine stappen op de verkeerde plek.'],
+    fout: [['Zwarte toetsen klinken voller en vullen de gaten op', 'Een zwarte toets klinkt niet anders dan een witte. Hij ligt alleen precies tussen twee witte in.'], ['Elk liedje heeft minstens één zwarte toets nodig', 'Vader Jacob kan helemaal op witte toetsen, als je op C begint.']] },
+  { vraag: 'De notenbalk bestaat uit vijf lijnen met noten erop. Wat lees je van onder naar boven, en wat van links naar rechts?', naar: 'balk',
+    goed: ['Van onder naar boven de toonhoogte, van links naar rechts de tijd', 'De balk werkt dus als een grafiek. Hoe lang een noot duurt, zie je aan zijn vorm.'],
+    fout: [['Van onder naar boven hoe hard je speelt, van links naar rechts de toonhoogte', 'Hoe hard je speelt, staat er apart bij met letters en tekens. De hoogte lees je van onder naar boven.'], ['Van onder naar boven de tijd, van links naar rechts de toonhoogte', 'Het is andersom: je leest de tijd zoals een zin, van links naar rechts.']] },
+  { vraag: 'Rond het jaar 1020 bedacht de monnik Guido van Arezzo een balk met lijnen voor zangers. Wat konden zij daardoor voor het eerst?', naar: 'balk',
+    goed: ['Een melodie zingen die ze nog nooit hadden gehoord', 'De oude tekens zeiden hooguit of het omhoog of omlaag ging, niet hoe ver. Daarom moest iemand alles voorzingen.'],
+    fout: [['Zien hoe lang elke toon moest duren', 'Dat stond er toen nog niet bij. De vorm van een noot kreeg pas in de dertiende eeuw die betekenis.'], ['Met een groep tegelijk zingen', 'Samen zingen deden monniken al lang. Ze leerden de melodieën alleen op het gehoor.']] },
+  { vraag: 'Vader Jacob kun je zingen als canon: een tweede groep begint later met hetzelfde liedje. Waarom klinkt dat niet als een puinhoop?', naar: 'samen',
+    goed: ['Op bijna elke tel zingen de groepen tonen die samen één akkoord vormen', 'Een akkoord is een groep tonen die goed samengaat. Het hele lied draait om C, E en G.'],
+    fout: [['De groepen zingen steeds precies dezelfde toon', 'Ze zijn op een andere plek in het lied, dus vaak zingen ze verschillende tonen. Die passen alleen bij elkaar.'], ['Elk liedje kun je zo over zichzelf zingen', 'Bij de meeste liedjes botsen de tonen dan. Het moet erop gemaakt zijn.']] },
+  { vraag: 'De componist Mahler maakte van Vader Jacob een treurmars. Maakt mineur, de ladder met een lagere derde toon, muziek vanzelf droevig?', naar: 'mineur',
+    goed: ['Nee, traag, laag en zacht spelen doet minstens zoveel', 'Veel dansmuziek staat in mineur. En waar mensen weinig westerse muziek kennen, vond onderzoek geen overtuigend verschil met majeur.'],
+    fout: [['Ja, over de hele wereld horen mensen mineur als droevig', 'In Papoea-Nieuw-Guinea bleek dat niet, bij mensen die weinig westerse muziek kennen. Gewenning verklaart het meeste.'], ['Nee, mineur klinkt voor iedereen juist vrolijk', 'Wie met westerse muziek is opgegroeid, vindt majeur meestal vrolijker.']] },
+  { vraag: 'Louis Braille maakte een muziekschrift voor mensen die niet kunnen zien. Waarom liet hij de lijnen van de notenbalk weg?', naar: 'braille',
+    goed: ['Met je vingers voel je niet snel op welke lijn een noot staat', 'Daarom is elke noot bij hem een eigen groepje punten, dat de toon en de lengte aangeeft.'],
+    fout: [['Lijnen konden in zijn tijd niet voelbaar worden gedrukt', 'Voelbare lijnen kunnen wel. Ze lezen alleen veel te langzaam.'], ['Wie niet kan zien, speelt toch alleen op het gehoor', 'Met zijn schrift leren mensen juist zelf een stuk lezen, hand voor hand.']] }
+] };
