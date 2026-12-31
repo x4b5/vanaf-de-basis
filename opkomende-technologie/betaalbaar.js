@@ -15,7 +15,9 @@
     const dom = per * .112; s += pad(`M${f1(b * .2)} ${g - 2}v${f1(-dom * .7)}l2 ${f1(-dom * .3)}l2 ${f1(dom * .3)}v${f1(dom * .7)}Z`, K.inkt, K.inkt, 1) + tekst(b * .2 + 12, g - 12, 'Domtoren', { maat: 14 });
     s += vak(x - 13, g - 34, 26, 32, K.oranje, 2, K.inkt, 2) + lijn(x, g - 52, x, g - 34, K.inkt, 3) + lijn(x, g, x, y, K.inkt, 6) + lijn(x, g, x, y, K.geel, 2.4) + rond(x, y, 7, K.geel, K.inkt, 2.5);
     if (plek === 'utah' && d >= 2.5 && d <= 3) { const w = Math.min(1.52 * per, b - x - 12); s += lijn(x, y, x + w, y, K.inkt, 6) + lijn(x, y, x + w, y, K.geel, 2.4); }
-    s += vak(klem(x + 16, 0, b - 92), y - (d < .4 ? -8 : 15), 82, 30, '#fff', 8, K.inkt, 2) + tekst(klem(x + 16, 0, b - 92) + 41, y + (d < .4 ? 29 : 6), nl(T(d)) + ' °C', { anker: 'middle', vet: 1, maat: 16 });
+    // het bordje staat naast de punt, en erboven als de put opzij gaat
+    const lx = klem(x + 16, 0, b - 92), ly = d < .4 ? y + 8 : plek === 'utah' && d >= 2.5 && d <= 3 ? y - 44 : y - 15;
+    s += vak(lx, ly, 82, 30, '#fff', 8, K.inkt, 2) + tekst(lx + 41, ly + 21, nl(T(d)) + ' °C', { anker: 'middle', vet: 1, maat: 16 });
     return { h, s };
   });
   function aardeTekst() {
