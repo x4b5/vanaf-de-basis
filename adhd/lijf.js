@@ -4,7 +4,7 @@
   const { K, $, f1, tekst, tafereel, arm, recht, doek, keuze, tik, opnieuw } = T;
   {
     const DEEL = { voor: 'M188 22C240 26 282 62 286 108C284 128 262 132 236 130C214 128 200 124 190 118C180 90 178 52 188 22Z', beweeg: 'M160 16C168 16 176 17 182 20C172 52 174 90 184 116C176 118 168 118 160 114C150 84 150 46 160 16Z', wand: 'M152 16C140 48 140 84 152 112C132 112 106 108 84 104C74 76 84 44 104 28C118 20 136 16 152 16Z', achter: 'M78 48C66 64 64 88 76 110C70 128 54 140 36 138C22 120 26 84 44 66C54 56 66 50 78 48Z', slaap: 'M84 112C116 118 150 122 186 124C212 134 236 138 240 146C232 172 196 182 160 176C128 172 96 160 78 142C80 132 80 122 84 112Z' };
-    const WAT = { alles: { z: 7.5, m: 10.5, deel: Object.keys(DEEL), t: 'Over de hele hersenschors bereikte de helft van de meetpunten de grootste dikte rond 7,5 jaar bij kinderen zonder ADHD, en rond 10,5 jaar bij kinderen met ADHD. Dat is drie jaar later.' }, voor: { z: 7.5, m: 10.4, deel: ['voor'], t: 'Aan de voorkant liggen gebieden die helpen bij plannen en inhouden. Daar was het verschil ongeveer drie jaar, en in het midden van dat gebied zelfs vijf.' }, beweeg: { z: 7.4, m: 7.0, deel: ['beweeg'], t: 'De strook die je spieren aanstuurt, was als enige juist iets eerder rijp bij kinderen met ADHD. De onderzoekers opperen dat die combinatie bijdraagt aan de onrust: het gaspedaal is klaar, de rem nog niet. Dat is een idee, geen bewijs.' } };
+    const WAT = { alles: { z: 7.5, m: 10.5, deel: Object.keys(DEEL), t: 'Over de hele hersenschors bereikte de helft van de meetpunten de grootste dikte rond 7,5 jaar bij kinderen zonder ADHD, en rond 10,5 jaar bij kinderen met ADHD. Dat is drie jaar later.' }, voor: { z: 7.5, m: 10.4, deel: ['voor'], t: 'Aan de voorkant liggen gebieden die helpen bij plannen en bij het tegenhouden van een opwelling. Daar kwam het hoogtepunt bij kinderen met ADHD ongeveer drie jaar later, en in het midden van dat gebied zelfs vijf jaar later.' }, beweeg: { z: 7.4, m: 7.0, deel: ['beweeg'], t: 'De strook die je spieren aanstuurt, was als enige deel juist iets eerder op zijn dikst bij kinderen met ADHD. De onderzoekers opperen dat dit bijdraagt aan de onrust, omdat het deel dat beweging aanstuurt dan voorloopt op de delen die beweging afremmen. Dat is een idee en geen bewijs.' } };
     const svg = $('p-rijp'); let nu = 'alles', klaar = false;
     function teken() {
       const w = WAT[nu], B = doek(svg, 460), s = Math.min(1.15, B / 330), ox = B / 2 - 156 * s, t = tafereel(); let los = '';
@@ -21,12 +21,12 @@
   }
   {
     const WAT = [
-      ['Aanleg', 1, 'Het sterkste spoor. In 37 tweelingonderzoeken samen hing gemiddeld 74 procent van de verschillen tussen mensen samen met verschillen in aanleg. Een broer of zus van een kind met ADHD had in één groot onderzoek negen keer zo vaak zelf ADHD.'],
+      ['Aanleg', 1, 'Voor aanleg is het bewijs het sterkst. In 37 tweelingonderzoeken samen hing gemiddeld 74 procent van de verschillen tussen mensen samen met verschillen in aanleg. Een broer of zus van een kind met ADHD had in één groot onderzoek negen keer zo vaak zelf ADHD.'],
       ['Veel te vroeg geboren', 1, 'Kinderen die veel te vroeg of met een heel laag gewicht zijn geboren, hebben ongeveer drie keer zo vaak ADHD. De meeste te vroeg geboren kinderen krijgen het niet.'],
       ['Lood', 1, 'Lood is giftig voor hersenen in de groei. Kinderen met meer lood in hun bloed hebben vaker ADHD. Het verband is er dus, maar of lood ook de oorzaak is, is met dit soort onderzoek moeilijk te bewijzen.'],
       ['Roken in de zwangerschap', 0, 'Kinderen van moeders die in de zwangerschap rookten, hebben vaker ADHD. Maar houd je rekening met ADHD in de familie, dan verdwijnt dat verband. Waarschijnlijk is het dus de gedeelde aanleg. Slecht voor de baby blijft roken wel, om andere redenen.'],
       ['Suiker', 0, 'In zeven onderzoeken met ruim 25.000 kinderen en jongeren samen was er geen verband tussen suiker en ADHD.'],
-      ['Opvoeding', 0, 'Bij geadopteerde kinderen met ADHD komt ADHD vaker voor in de biologische familie dan in het gezin waarin ze opgroeien. Opvoeding is dus niet de hoofdoorzaak. Hoe thuis en school met een kind omgaan, bepaalt wel hoeveel last het heeft.']
+      ['Opvoeding', 0, 'Bij geadopteerde kinderen met ADHD komt ADHD vaker voor in de biologische familie dan in het gezin waarin ze opgroeien. Opvoeding is dus niet de hoofdoorzaak. Hoe mensen thuis en op school met een kind omgaan, kan wel uitmaken voor hoeveel last het van ADHD heeft.']
     ], svg = $('p-oorzaak'); let nu = '0', klaar = false;
     const PL = [[-1, 136], [-0.62, 176], [-0.2, 128], [0.22, 190], [0.6, 130], [1, 178]], R = [40, 27, 25, 25, 23, 28];
     function teken() {

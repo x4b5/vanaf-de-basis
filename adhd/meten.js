@@ -33,7 +33,7 @@
         los += tekst(cx, y0 + 20, naam, { vet: 600 }) + tekst(lx, ly + 65, '€ 10', { vet: 600 }) + tekst(rx, ry + 25 + r, '€ 20', { vet: 600, kleur: '#fff', maat: Math.min(16, Math.max(11, r * 0.62)) }) + tekst(cx, y0 + h - 12, w > 10 ? (weken.v ? 'wacht op € 20' : 'kiest € 20') : 'neemt nu € 10');
       });
       svg.innerHTML = t.uit() + los;
-      $('wacht-tekst').textContent = !+$('weken').value ? 'Zonder wachten kiezen ze allebei twintig euro.' : uit[0] && uit[1] ? 'Allebei kiezen ze het grote bedrag. De wachttijd is daarvoor nog kort genoeg.' : uit[0] ? 'Nu kiezen ze verschillend. Voor de rechter persoon voelt twintig euro op deze afstand als minder dan tien euro nu. Die weet best dat twintig meer is.' : 'Nu nemen ze allebei de tien euro. Iedereen heeft zo’n omslagpunt. Het verschil is hoe snel je er bent.';
+      $('wacht-tekst').textContent = !+$('weken').value ? 'Zonder wachten kiezen ze allebei twintig euro.' : uit[0] && uit[1] ? 'Allebei kiezen ze het grote bedrag. De wachttijd is daarvoor nog kort genoeg.' : uit[0] ? 'Nu kiezen ze verschillend. Voor de rechter persoon voelt twintig euro op deze afstand als minder dan tien euro nu. Die weet best dat twintig meer is.' : 'Nu nemen ze allebei de tien euro. Bij iedereen komt er een punt waarop tien euro nu aantrekkelijker is. De een bereikt dat al na ruim 8 weken, de ander pas na 40 weken.';
       if (smal) $('wacht-tekst').textContent = $('wacht-tekst').textContent.replace('rechter', 'onderste');
     }
     opnieuw(teken);
@@ -42,7 +42,7 @@
   /* 3. twee groepen, en honderd paren */
   {
     const svg = $('p-groepen'), WAT = {
-      lengte: { d: GEMETEN.lengte, a: 'vrouwen', b: 'mannen', ka: K.paars, kb: K.turkoois, as: 'langer', t: n => `Mannen zijn gemiddeld 13,6 centimeter langer dan vrouwen. Trek je honderd keer een man en een vrouw, dan is ongeveer ${n} keer de man het langst. Dat verschil zie je op straat.` },
+      lengte: { d: GEMETEN.lengte, a: 'vrouwen', b: 'mannen', ka: K.paars, kb: K.turkoois, as: 'langer', t: n => `Nederlandse mannen van negentien zijn gemiddeld 13,6 centimeter langer dan vrouwen van die leeftijd. Kies je honderd keer een willekeurige man en vrouw, dan is ongeveer ${n} keer de man het langst. Dit is een groot verschil, waarmee je de andere drie kunt vergelijken.` },
       reactie: { d: GEMETEN.reactie, a: 'zonder ADHD', b: 'met ADHD', as: 'wisselender', t: n => `Dit is een van de duidelijkste verschillen die er gemeten zijn, en toch: in ongeveer ${n} van de honderd paren is het kind met ADHD het wisselendst, in de andere ${100 - n} het kind zonder.` },
       wachten: { d: GEMETEN.wachten, a: 'zonder ADHD', b: 'met ADHD', as: 'kiest vaker voor nu', t: n => `In ongeveer ${n} van de honderd paren kiest de persoon met ADHD vaker voor het kleine bedrag nu. In de andere ${100 - n} doet de ander dat.` },
       amygdala: { d: GEMETEN.amygdala, a: 'zonder ADHD', b: 'met ADHD', as: 'kleinere amygdala', t: n => `De amygdala is een kern diep in de hersenen die meewerkt aan emotie. Van alle diepe kernen verschilde deze het meest. Toch is hij maar in ongeveer ${n} van de honderd paren kleiner bij de persoon met ADHD. Een munt opgooien geeft er 50.` }
