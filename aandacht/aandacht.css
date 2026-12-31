@@ -80,3 +80,9 @@ main > section > .verwanten { max-width: none; } .verwanten { list-style: none; 
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(main p a, main li a, main td a):not(.proef a) { color: var(--kleur); } } :root[data-theme=dark] :is(main p a, main li a, main td a):not(.proef a) { color: var(--kleur); }
 .lamp-bord { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; max-width: 30rem; } .proef .lamp-bord button { min-height: 0; padding: 0; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--ti); background: #84f86a; } .proef .lamp-bord button.dof { background: #58c43f; } .proef .lamp-bord button:disabled { background: #e9e7f1; opacity: 1; }
 @media (max-width: 640px) { .lamp-bord { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* het schetsblad met ringband. Zie kunst.js */
+.schetsblad { box-sizing: border-box; position: relative; padding: 34px 20px 18px; border-radius: 3px 3px 10px 3px; background: var(--vel) 0 0 / 160px, #fdfcf8; box-shadow: 0 0 0 1px #d8d4e2, 2px 3px 0 #fff, 2px 3px 0 1px #d3cfe0, 4px 6px 0 #fff, 4px 6px 0 1px #cbc6da, 6px 10px 14px #1f144626; }
+.schetsblad::before { content: ''; position: absolute; inset: -6px 8px auto; height: 26px; background: var(--ringen) 50% 0 / 24px 26px repeat-x; background-repeat: round no-repeat; pointer-events: none; }
+.schetsblad > svg, .schetsblad > canvas { display: block; width: 100%; } .schetsblad:has(> [hidden]) { display: none; }
+@media (max-width: 700px) { .schetsblad { padding: 30px 13px 14px; margin-inline: -10px; } }
