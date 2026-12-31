@@ -13,6 +13,8 @@ Voorbeelden: `thuisbatterij/` en `git/`. Leg ze naast elkaar en je ziet hoe ver 
 | `helder.css` | Per thema vier kleuren en een titelletter, plus labels, foto's in kleur en de donkere stand |
 | `helder.js` | `window.Helder`: `bordje` (label), `wijd` (breedte van een tekst), `reeks` en `f1` |
 | `telefoon.css`, `telefoon.js` | Knop Inhoud en kijkraam op een telefoon |
+| `begin.js` | Onderwerp en datums boven de titel, en de knop naar het begin |
+| `datums.json`, `datums.py` | Wanneer elke pagina gemaakt en gewijzigd is, en het script dat dat uitzoekt |
 | `eindtoets.css`, `eindtoets.js` | De toets onder aan een pagina |
 | `plaat.js`, `huisraad.js` | Van de oude, gearceerde stijl. Alleen nog voor pagina's die niet zijn omgezet. Verdwijnt daarna |
 
@@ -175,6 +177,18 @@ Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=3">` na
   Dat werkt voor `svg` en `canvas` in hetzelfde onderdeel (`figure`, `.proef`, `section` of `article`).
 - Heeft de pagina zelf een balk onderin, geef die dan de klasse `.balk`, dan gaat de knop erboven staan.
 - De voorpagina doet niet mee: die heeft bovenin al een balk met groepen.
+
+## Datum, onderwerp en knop naar het begin
+
+Zet op elke pagina `<script src="../stijl/begin.js?v=1"></script>` als allerlaatste script, na `telefoon.js`. Meer is niet nodig: de opmaak zit erin.
+
+- **Datums.** Boven de titel staat wanneer de pagina gemaakt en gewijzigd is. Vul die nooit met de hand in. Na elke samenvoeging op `main` zoekt
+  GitHub ze zelf op in de geschiedenis (`.github/workflows/datums.yml` draait `datums.py`) en zet ze in `datums.json`. Neem `datums.json` dus niet mee in een pull request.
+  Alleen wat een lezer merkt telt: tekst, tekeningen, proefjes en foto's. Opmaak in `.css`, nummers achter `?v=` en het inladen van bestanden tellen niet.
+  Waarom een pagina een datum heeft, zie je met `python3 stijl/datums.py --uitleg water/`.
+- **Onderwerp.** Voor de datums staat de naam van de deur op de voorpagina, behalve als die al in de titel of in de link terug staat. Een nieuwe deur is dus genoeg.
+- **Naar het begin.** Op een computer staat de knop rechtsonder zodra je anderhalf scherm gelezen hebt. Op een telefoon komt hij alleen als je omhoog veegt of
+  onderaan bent, boven de knop ☰, zodat hij tijdens het lezen niets bedekt.
 
 ## De toets aan het eind
 
