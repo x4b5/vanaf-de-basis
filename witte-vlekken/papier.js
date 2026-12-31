@@ -22,7 +22,7 @@
   }
   rij('gar-soort', [['duur', 'Dure machine'], ['goedkoop', 'Goedkope machine']], 'duur', k => { duur = k; lint(); garTekst(); }); garTekst();
 
-  // erven: een huis van 400.000 euro zonder schuld, ieder de helft; tarieven en vrijstellingen van 2026
+  // erven: een huis van 400.000 euro zonder schuld, ieder de helft; tarieven en vrijstellingen van 2027 (Staatscourant 2026, 43889)
   const WAARDE = 200000, belasting = (n, vrij, a, c) => { const x = Math.max(0, n - vrij), g = 158669; return Math.min(x, g) * a + Math.max(0, x - g) * c; };
   const vink = id => $(id).checked;
   function erf() {
@@ -30,7 +30,7 @@
     ['erf-test', 'erf-contract', 'erf-vijf'].forEach(i => { $(i).disabled = trouw; });
     if (trouw) return { wie: 'partner', tax: 0, t: kind ? '<b>Je partner krijgt de hele erfenis.</b> Zo regelt de wet dat als je getrouwd bent of een geregistreerd partnerschap hebt. De kinderen hebben recht op hun deel in geld, maar kunnen dat meestal pas opvragen als de tweede ouder overlijdt.' : '<b>Je partner krijgt de hele erfenis.</b> Zo regelt de wet dat als je getrouwd bent of een geregistreerd partnerschap hebt en geen kinderen hebt.' };
     if (!test && !contract) return { wie: kind ? 'kinderen' : 'familie', tax: -1, t: `<b>Je partner krijgt niets.</b> De helft van het huis gaat naar ${kind ? 'de kinderen' : 'je ouders, broers en zussen'}. Je partner is dan samen met hen eigenaar. Wie van de twee kanten wil verkopen, kan dat uiteindelijk afdwingen.${vijf ? ' Dat jullie al vijf jaar samenwonen, verandert daar niets aan.' : ''}` };
-    const fiscaal = contract || vijf, tax = fiscaal ? belasting(WAARDE, 828035, .1, .2) : belasting(WAARDE, 2769, .3, .4), door = test ? 'het testament' : 'de afspraak in het samenlevingscontract dat gezamenlijk bezit naar de ander gaat';
+    const fiscaal = contract || vijf, tax = fiscaal ? belasting(WAARDE, 849564, .1, .2) : belasting(WAARDE, 2841, .3, .4), door = test ? 'het testament' : 'de afspraak in het samenlevingscontract dat gezamenlijk bezit naar de ander gaat';
     return { wie: 'partner', tax, t: `<b>Je partner krijgt jouw helft,</b> door ${door}. ${fiscaal ? 'De Belastingdienst ziet jullie als partners, dus over dit bedrag is geen erfbelasting nodig.' : `De Belastingdienst ziet jullie nog niet als partners. Je partner betaalt daarom <b>${euro(tax)}</b> erfbelasting. Met een samenlevingscontract van de notaris, minstens een half jaar oud, was dat nul.`}${kind && test ? ' De kinderen kunnen nog wel hun wettelijke minimum opeisen: de helft van wat ze zonder testament kregen.' : ''}` };
   }
   const erfenis = zet('p-erven', b => {
