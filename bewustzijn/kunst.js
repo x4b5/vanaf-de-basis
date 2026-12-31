@@ -19,11 +19,12 @@
   const KAAL = ['p-vlek', 'p-kubus'];
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst') || KAAL.includes(svg.id)) return;
-    [...svg.querySelectorAll('path, rect, circle, ellipse')].forEach(v => {
+    const alle = [...svg.querySelectorAll('path, rect, circle, ellipse')], veel = alle.length > 150; // het hoofd met zestig gebieden beweegt: daar ligt de verf alleen op het doek eromheen, anders hapert het
+    (svg.id === 'p-strook' ? alle.slice(0, 1) : alle).forEach(v => {
       if (v.closest('[data-cijfer], .bordje') || v.getAttribute('opacity')) return;
-      const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1, streep = v.getAttribute('stroke-dasharray'), na = [], m = k ? maat(v) : 0, licht = /^#(fff|ffffff|ffefc2|fffaf0)$/i.test(k);
+      const k = kleur(v.getAttribute('fill')), l = kleur(v.getAttribute('stroke')), w = +v.getAttribute('stroke-width') || 1, streep = v.getAttribute('stroke-dasharray'), na = [], m = !k || (veel && svg.id === 'p-echo') ? 0 : maat(v), licht = /^#(fff|ffffff|ffefc2|fffaf0)$/i.test(k);
       if (k && m > 9) na.push(kopie(v, { fill: `url(#k-${licht || m > 150 ? 'grond' : 'verf'})`, stroke: 'none' }));
-      if (l && w >= 2.5 && !streep) { if (na.length) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); v.before(kopie(v, { fill: 'none', stroke: '#32203c', 'stroke-opacity': .2, 'stroke-width': w, transform: `${v.getAttribute('transform') || ''}translate(1.4 1.8)` })); na.push(kopie(v, { fill: 'none', stroke: 'url(#k-verf)', 'stroke-width': w })); }
+      if (l && w >= 2.5 && !streep && !veel) { if (na.length) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); v.before(kopie(v, { fill: 'none', stroke: '#32203c', 'stroke-opacity': .2, 'stroke-width': w, transform: `${v.getAttribute('transform') || ''}translate(1.4 1.8)` })); na.push(kopie(v, { fill: 'none', stroke: 'url(#k-verf)', 'stroke-width': w })); }
       else if (l && na.length) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w }));
       v.after(...na);
     });
