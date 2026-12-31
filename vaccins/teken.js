@@ -2,21 +2,21 @@
    Vaste kleuren: paars is altijd het recept (mRNA), rood de stekel, geel vet, groenblauw een antistof, blauw de celkern. */
 (function () {
   'use strict';
-  const { f1, reeks } = window.Helder;
+  const { f1, reeks } = window.Helder, G = window.Glas; // de glans komt uit kunst.js
   const C = { inkt: '#3d1230', recept: '#7a4fe0', receptD: '#43238f', stekel: '#ee3f55', stekelD: '#8f1129', vet: '#ffc93c', vetD: '#a86f00', anti: '#12b3a0', antiD: '#075a51', kern: '#7d9cf0', kernD: '#2f468f',
     huid: '#ffd6b8', huidD: '#c98a66', cel: '#ffe9dc', virus: '#8fa3b8', virusD: '#42556b', licht: '#fff6ef', wit: '#ffffff', eiwit: '#f59bb8', groen: '#8fd06a', groenD: '#3c7420' };
   // toeval dat elke keer hetzelfde uitvalt, zodat een tekening niet verspringt
   const toeval = zaad => () => { zaad = (zaad * 16807) % 2147483647; return (zaad - 1) / 2147483646; };
   const g = (inhoud, x = 0, y = 0, s = 1, draai = 0, meer = '') => `<g transform="translate(${f1(x)} ${f1(y)})${draai ? ` rotate(${f1(draai)})` : ''}${s !== 1 ? ` scale(${Number(s.toFixed(3))})` : ''}" ${meer}>${inhoud}</g>`;
-  const pad = (d, vul = 'none', lijn = C.inkt, dik = 5) => `<path d="${d}" fill="${vul}" stroke="${lijn}" stroke-width="${dik}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  const rond = (x, y, r, vul, lijn = 'none', dik = 4) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${vul}"${lijn === 'none' ? '' : ` stroke="${lijn}" stroke-width="${dik}"`}/>`;
+  const pad = (d, vul = 'none', lijn = C.inkt, dik = 5) => { const rand = v => `<path d="${d}" fill="${v}" stroke="${lijn}" stroke-width="${dik}" stroke-linejoin="round" stroke-linecap="round"/>`; return vul === 'none' ? rand(vul) + G.staaf(d, lijn, dik) : dik ? `<path d="${d}" fill="${vul}"/>` + G.vlak(d, dik) + rand('none') : rand(vul); };
+  const rond = (x, y, r, vul, lijn = 'none', dik = 4) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${vul}"${lijn === 'none' ? '' : ` stroke="${lijn}" stroke-width="${dik}"`}/>` + G.bol(x, y, r, 1);
   /* een bobbel: een rondje met n bulten */
   function bobbel(x, y, r, n, vul, lijn = C.inkt, dik = 4, plat = 1) {
     const p = i => [x + Math.cos(i / n * 2 * Math.PI) * r, y + Math.sin(i / n * 2 * Math.PI) * r * plat].map(f1).join(' '), b = f1(r * Math.sin(Math.PI / n) * 1.12);
-    return `<path d="M${p(0)}${reeks(n, i => `A${b} ${b} 0 0 1 ${p(i + 1)}`)}Z" fill="${vul}" stroke="${lijn}" stroke-width="${dik}" stroke-linejoin="round"/>`;
+    return `<path d="M${p(0)}${reeks(n, i => `A${b} ${b} 0 0 1 ${p(i + 1)}`)}Z" fill="${vul}" stroke="${lijn}" stroke-width="${dik}" stroke-linejoin="round"/>` + G.bol(x, y, r, plat, dik > 3);
   }
   /* een snoer kralen langs een lijn: ronde streepjes met lengte nul */
-  const kralen = (d, vul, lijn, maat, stap = maat * 0.86, rand = maat * 0.36) => [[lijn, maat + rand], [vul, maat]].map(([k, w]) => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${f1(w)}" stroke-dasharray="0 ${f1(stap)}" stroke-linecap="round"/>`).join('');
+  const kralen = (d, vul, lijn, maat, stap = maat * 0.86, rand = maat * 0.36) => [[lijn, maat + rand], [vul, maat]].map(([k, w]) => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${f1(w)}" stroke-dasharray="0 ${f1(stap)}" stroke-linecap="round"/>`).join('') + G.snoer(d, maat, stap);
   const cirkel = (x, y, r) => `M${f1(x - r)} ${f1(y)}a${r} ${r} 0 1 1 ${2 * r} 0a${r} ${r} 0 1 1 ${-2 * r} 0`;
   /* een celwand: twee rijen kralen met staartjes ertussen */
   const wand = (x, y, r, maat, vul, lijn) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${lijn}" stroke-opacity=".35" stroke-width="${f1(maat * 1.7)}" stroke-dasharray="3 ${f1(maat * 0.55)}"/>` + kralen(cirkel(x, y, r + maat * 0.85), vul, lijn, maat) + kralen(cirkel(x, y, r - maat * 0.85), vul, lijn, maat);

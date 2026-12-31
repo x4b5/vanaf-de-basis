@@ -35,7 +35,7 @@
     const om = 10 ** +$('om').value, duur = 10 ** +$('zendt').value, n = Z.zenders(om, duur), { c, b, h } = T.canvas(M), R = Math.max(20, Math.min(b, h) / 2 - 8), x0 = b / 2, y0 = h / 2, wx = x0 + R * .52, wy = y0; $('o-om').textContent = `${T.veel(om, 1)} jaar`; $('o-zendt').textContent = `${T.veel(duur, 1)} jaar`;
     c.fillStyle = '#dcd6f0'; c.beginPath(); c.arc(x0, y0, R, 0, 7); c.fill(); c.strokeStyle = '#c3b9e6'; c.lineWidth = R * .11; c.lineCap = 'round';
     for (let a = 0; a < 4; a++) { c.beginPath(); for (let t = 0; t < 3.6; t += .06) { const q = R * .13 * Math.exp(t * .52), f = a * Math.PI / 2 + t; if (q > R * .93) break; c.lineTo(x0 + q * Math.cos(f), y0 + q * Math.sin(f)); } c.stroke(); }
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(x0, y0, R * .13, 0, 7); c.fill(); const k = n >= 1 ? Math.min(6000, Math.round(n)) : 0, d = Z.buur(n), dik = k > 1500 ? 1.8 : k > 200 ? 3 : 5; c.fillStyle = T.LEVEN;
+    T.kolk?.(c, x0, y0, R); c.fillStyle = '#fff'; c.beginPath(); c.arc(x0, y0, R * .13, 0, 7); c.fill(); const k = n >= 1 ? Math.min(6000, Math.round(n)) : 0, d = Z.buur(n), dik = k > 1500 ? 1.8 : k > 200 ? 3 : 5; c.fillStyle = T.LEVEN;
     for (let i = 0; i < k; i++) { c.beginPath(); c.arc(x0 + P[i][0] * R, y0 + P[i][1] * R, dik, 0, 7); c.fill(); }
     if (n >= 1) { c.save(); c.beginPath(); c.arc(x0, y0, R + 4, 0, 7); c.clip(); c.strokeStyle = T.JIJ; c.lineWidth = 3; c.setLineDash([7, 6]); c.beginPath(); c.arc(wx, wy, Math.max(7, d / Z.R * R), 0, 7); c.stroke(); c.restore(); }
     c.fillStyle = T.JIJ; c.beginPath(); c.arc(wx, wy, 5, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
