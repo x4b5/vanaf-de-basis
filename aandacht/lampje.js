@@ -15,7 +15,7 @@
     bezig = false; cancelAnimationFrame(loop); lampen.forEach(l => { l.disabled = true; l.classList.remove('dof'); }); op.disabled = true; start.disabled = false; start.textContent = 'Nog een keer'; teken();
     const h = getal(Math.round(hoogte / 10) * 10), l = `${goed} ${goed === 1 ? 'lampje' : 'lampjes'}`;
     uit.textContent = reden === 'grond' ? `Je vond ${l}, en intussen zakte de meter naar nul. Dat duurde ruim twintig seconden.`
-      : hoogte > 1900 ? `Je zag het al op ${h} voet, met ${l} gevonden. Jij wist dan ook dat het zou komen. De bemanning niet: die dacht dat de automaat oplette.`
+      : hoogte > 1900 ? `Je greep in op ${h} voet, met ${l} gevonden. Jij wist vooraf dat de hoogte kon zakken. De bemanning wist dat niet en dacht dat de automatische piloot de hoogte vasthield.`
       : `Je merkte het op ${h} voet, met ${l} gevonden. ${hoogte < 1750 ? 'Op 1.750 stond er kort een muzieknootje bij de meter. Zag je dat? In het echt was het een toon.' : 'Net op tijd: op 1.750 klonk in het echt een waarschuwing.'}`;
   }
   function stap(nu) {

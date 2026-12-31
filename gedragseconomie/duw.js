@@ -2,10 +2,10 @@
 (function () {
   'use strict';
   const { $, INK, JIJ, REKEN, ANDER, WINST, BLEEK, GRIJS, WIT, svg, zeg, stip, balk, opnieuw, keuze, balken } = window.Teken;
-  const vink = $('vink'), bij = () => { $('vink-uit').textContent = vink.checked ? 'Het staat nog aan. Misschien wilde je dat, misschien heb je het niet gezien. Aan de uitkomst is dat verschil niet te zien.' : 'Je hebt het uitgezet. Daarmee hoor je bij de mensen die wel even naar de standaard kijken.'; }; vink.addEventListener('change', bij); bij();
+  const vink = $('vink'), bij = () => { $('vink-uit').textContent = vink.checked ? 'Het staat nog aan. Misschien wilde je dat, of misschien heb je het vakje niet gezien. Aan het vinkje alleen kan niemand zien welke van de twee het was.' : 'Je hebt het uitgezet. Daarmee hoor je bij de mensen die wel even naar de standaard kijken.'; }; vink.addEventListener('change', bij); bij();
 
   const V = [['Je bent geen donor, tenzij je je aanmeldt', 42], ['Je bent donor, tenzij je je afmeldt', 82], ['Er staat niets ingevuld, je moet zelf kiezen', 79]]; let gezien = new Set();
-  const kies = keuze($('donor-keus'), V.map(v => v[0]), i => { gezien.add(i); $('donor-tekst').textContent = [`Met dit formulier werd 42% van de mensen donor.`, 'Zelfde mensen, zelfde vraag, andere standaard: 82% werd donor.', 'Zonder standaard koos 79% ervoor om donor te zijn. Wie moet kiezen, lijkt hier dus op wie zich moet afmelden.'][i]; staaf(); });
+  const kies = keuze($('donor-keus'), V.map(v => v[0]), i => { gezien.add(i); $('donor-tekst').textContent = [`Met dit formulier werd 42% van de mensen donor.`, 'Een andere groep kreeg dezelfde vraag, maar met een andere standaard: daar werd 82% donor.', 'Zonder standaard koos 79% ervoor om donor te zijn. Dat is bijna evenveel als bij het formulier waarop je je moet afmelden.'][i]; staaf(); });
   const staaf = opnieuw(() => balken($('p-donor'), V.map(([n, p], i) => [['Aanmelden', 'Afmelden', 'Zelf kiezen'][i], gezien.has(i) ? p : 0, ANDER, gezien.has(i) ? p + '%' : '?']), 100)); void kies;
 
   opnieuw(() => { // het donorregister op 1 januari 2026

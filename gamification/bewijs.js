@@ -9,7 +9,7 @@
     for (let i = 0; i < n; i++) { const x = 14 + stap * (i % kol + 0.5), y = 14 + h * (Math.floor(i / kol) + 1); t += pop(x, y, r, i < 50 ? INKT : i < boven ? BLAUW : BLEEK); }
     const y = 14 + h * n / kol + 32; let ly = y, lx = 14;
     [[INKT, '50 hadden het zonder spel ook gehaald'], [BLAUW, `${boven - 50} extra door het spel`], [BLEEK, `${100 - boven} blijven onder het gemiddelde`]].forEach(([k, z]) => { const w = 26 + Helder.wijd(z) * 15 + 18; if (lx > 14 && lx + w > b) { lx = 14; ly += 26; } t += vak(lx, ly - 13, 16, 16, k, 3) + tekst(lx + 24, ly, z); lx += w; });
-    $('effect-tekst').textContent = `Van de 100 mensen in de spelgroep scoren er ${boven} beter dan het gemiddelde van de gewone groep. Zonder enig effect zouden dat er 50 zijn. Zet je er van elke groep één naast elkaar, dan wint de speler in ${nl(100 * R.duel(s.v / 100))} van de 100 gevallen.`;
+    $('effect-tekst').textContent = `Van de 100 mensen in de spelgroep scoren er ${boven} beter dan het gemiddelde van de gewone groep. Zonder enig effect zouden dat er 50 zijn. Vergelijk je steeds één willekeurige persoon uit elke groep, dan scoort die uit de spelgroep hoger in ${nl(100 * R.duel(s.v / 100))} van de 100 gevallen.`;
     return { h: ly + 16, s: t };
   });
   const kies = keuze('effect', v => { s.zet(+v); teken(); });
@@ -20,7 +20,7 @@
   const tekenStap = zet('stapplaat', b => {
     const x0 = 16, w = b - 32, lo = -300, hi = 1400, X = v => x0 + w * (v - lo) / (hi - lo); let t = [0, 500, 1000].map(v => lijn(X(v), 14, X(v), 224, v ? BLEEK : INKT, v ? 1.2 : 2) + tekst(X(v), 244, v ? '+' + nl(v) : '0', { anker: 'middle', maat: 14 })).join('');
     STAP.forEach(([naam, ...m], i) => { const [v, a, c] = m[deel], y = 26 + i * 68; t += tekst(X(0) + 8, y + 6, naam, { vet: true }) + vak(X(0), y + 14, X(v) - X(0), 26, GOUD, 3) + lijn(X(a), y + 27, X(c), y + 27, INKT, 2) + lijn(X(a), y + 21, X(a), y + 33, INKT, 2) + lijn(X(c), y + 21, X(c), y + 33, INKT, 2) + tekst(X(c) + 8, y + 32, nl(v), { vet: true, maat: 16 }); });
-    $('stap-tekst').textContent = deel ? 'Twaalf weken nadat het spel stopte. De wedstrijdgroep houdt iets meer dan de helft over. Bij de teams is het verschil niet meer van toeval te onderscheiden: de lijn loopt door de nul.' : 'Tijdens het spel, 24 weken lang. Alle drie de groepen lopen meer dan de groep die alleen een stappenteller kreeg.';
+    $('stap-tekst').textContent = deel ? 'Twaalf weken nadat het spel stopte. De groep die tegen elkaar speelde en de groep met een supporter houden allebei iets meer dan de helft van hun extra stappen over. Bij de teams is het verschil niet meer van toeval te onderscheiden: de lijn loopt door de nul.' : 'Tijdens het spel, 24 weken lang. Alle drie de groepen lopen meer dan de groep die alleen een stappenteller kreeg.';
     return { h: 256, s: t };
   });
   keuze('stap', v => { deel = +v; tekenStap(); });

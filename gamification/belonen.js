@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { $, GOUD, BLAUW, ROOD, INKT, BLEEK, WIT, RAND, nl, reeks, vak, tekst, ster, zegel, zet, schuif, keuze } = G;
-  let regel = 'geen';
+  let regel = 'geen'; const wrd = n => nl(n) + (Math.round(n) === 1 ? ' woord' : ' woorden');
   const trek = schuif('trek', n => n + '%', () => teken());
   const teken = zet('kimplaat', b => {
     const u = R.kim(regel, trek.v / 100), w = b - 32 - 70, eigen = regel === 'geen' ? 1 : 1 - trek.v / 100; let t = '';
@@ -13,7 +13,7 @@
     const x9 = 16 + w * 90 / 120; t += `<path d="M${x9} 118v42" stroke="${INKT}" stroke-width="2" stroke-dasharray="4 4"/>` + tekst(x9, 178, 'zonder punten: 90', { anker: 'middle', maat: 14 });
     $('kim-tekst').textContent = regel === 'geen' ? 'Zonder punten volgt Kim een eigen plan, met wat nieuwe en wat oude woorden: 90 blijven hangen.'
       : !trek.v ? 'Kim geeft niets om punten. Dan maakt je regel ook niets uit.'
-      : `De snelste route naar punten is nu: ${u.werk.naam}. ` + (u.woorden < 89.5 ? `Kim houdt ${nl(90 - u.woorden)} woorden minder over dan zonder punten, terwijl de puntenteller stijgt.` : `Dat is toevallig ook wat het meest oplevert: ${nl(u.woorden - 90)} woorden extra.`);
+      : `De snelste route naar punten is nu: ${u.werk.naam}. ` + (u.woorden < 89.5 ? `Kim houdt ${wrd(90 - u.woorden)} minder over dan zonder punten, terwijl de puntenteller stijgt.` : `Daar leert Kim ook het meest van: ${wrd(u.woorden - 90)} meer dan zonder punten. Deze regel beloont dus wat je echt wilt bereiken.`);
     return { h: 192, s: t };
   });
   keuze('regel', v => { regel = v; teken(); });

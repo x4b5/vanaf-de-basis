@@ -16,7 +16,7 @@
     <p class="slot">${t.slot}</p>`;
     const p = el.querySelector('.tijdvak'), q = s => p.querySelector(s), knoppen = [...el.querySelectorAll('.jaren button')]; let nu = 0;
     const uit = new Set(), vak = S.vak(q('.w'), { groove: () => t.stappen[nu].g, naam: () => `${t.stappen[nu].naam}, ${t.stappen[nu].jaar}`, knop: q('.hoor'), uit });
-    function laat(i) { nu = i; uit.clear(); const s = t.stappen[i], f = FOTO[s.id]; knoppen.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); q('h3').textContent = s.naam; q('.maker').textContent = `${wanneer(s)}. ${s.door}`; q('.verhaal').innerHTML = s.tekst; q('.foto').hidden = !f; q('.foto').innerHTML = f ? fotoHtml(s.id, f) : ''; p.classList.toggle('zonder', !f); q('.bij').textContent = s.hoor || ''; if (vak.aan()) S.nieuw(); vak.bij(vak.aan() ? 0 : undefined); }
+    function laat(i) { nu = i; uit.clear(); const s = t.stappen[i], f = FOTO[s.id]; knoppen.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); q('h3').textContent = s.naam; q('.maker').textContent = `${wanneer(s)}. ${s.door}`; q('.verhaal').innerHTML = s.tekst; q('.foto').hidden = !f; q('.foto').innerHTML = f ? fotoHtml(s.id, f) : ''; p.classList.toggle('zonder', !f); q('.bij').innerHTML = s.hoor || ''; if (vak.aan()) S.nieuw(); vak.bij(vak.aan() ? 0 : undefined); }
     el.querySelector('.jaren').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) laat(+b.dataset.i); }); laat(0); return laat;
   });
   $('vakken-lijst').innerHTML = T.map(t => `<a href="#vak-${t.id}"><b>${(/\d{4}/.exec(t.van) || [''])[0]}</b>${t.kort}</a>`).join('');

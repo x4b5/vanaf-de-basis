@@ -5,11 +5,11 @@
 
   /* ---------- de bus ---------- */
   const BUS = {
-    1: ['De chauffeur', 'Hij zat ruim negentig procent van zijn dienst in een eigen hokje voor in de bus. Dezelfde werkgever, dezelfde stad, hetzelfde rooster als zijn collega achterin.'],
+    1: ['De chauffeur', 'Hij zat ruim negentig procent van zijn dienst in een eigen hokje voor in de bus. Hij had dezelfde werkgever, dezelfde stad en hetzelfde rooster als zijn collega achterin.'],
     2: ['De conducteur', 'Hij liep langs alle banken om kaartjes te verkopen, beneden en boven, de hele dienst lang.'],
-    3: ['De trap', 'Vijfhonderd tot zevenhonderdvijftig treden per dienst. Dit is het verschil waar de onderzoekers op uit waren.'],
+    3: ['De trap', 'De conducteur klom vijfhonderd tot zevenhonderdvijftig treden per dienst, de chauffeur geen enkele. De onderzoekers vermoedden dat dit verschil het hart beschermt.'],
     4: ['De passagiers', 'Voor chauffeur en conducteur dezelfde mensen en dezelfde verkoudheden. Dat maakt de vergelijking zo aantrekkelijk: bijna alles is gelijk, behalve de trap.'],
-    5: ['De open instap', 'De conducteur stond hier bij elke halte op en af. Een chauffeur kwam zijn hokje pas aan het eindpunt uit.']
+    5: ['De open instap', 'De conducteur stapte hier bij elke halte uit en weer in. Een chauffeur kwam zijn hokje pas aan het eindpunt uit.']
   };
   let busAan = 0;
   const zitter = (x, y, kleur, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">` + rond(0, -47, 10, kleur) + vlek('M-10 -34Q-10 -36 -8 -36H7Q10 -36 10 -32V-13H26Q30 -13 30 -9V12H22V-3H-6Q-10 -3 -10 -8Z', kleur) + '</g>';
@@ -51,14 +51,14 @@
   const DEEL = { 1: 'Hersenen', 2: 'Mond en keel', 3: 'Longen', 4: 'Hart', 5: 'Bloedvaten', 6: 'Lever', 7: 'Darmen', 8: 'Spieren', 9: 'Botten' };
   const DOET = {
     roken: { kleur: C.roken, naam: 'Roken', kop: 'Roken komt binnen via de longen en gaat met het bloed overal naartoe.', d: {
-      1: 'Beschadigde bloedvaten in het hoofd maken een beroerte waarschijnlijker.', 2: 'Kanker in mond, keel en strottenhoofd komt bij rokers veel vaker voor.', 3: 'Teer en fijne deeltjes beschadigen de longblaasjes, en die groeien niet terug. Zo ontstaan COPD en de meeste gevallen van longkanker.', 4: 'Koolmonoxide bezet plekken in het bloed waar zuurstof hoort. Het hart moet harder werken en krijgt zelf minder.', 5: 'De binnenwand van de vaten raakt ontstoken en stolsels vormen zich sneller. Dat herstelt na stoppen voor een groot deel.', 9: 'Botten verliezen sneller hun stevigheid.' } },
+      1: 'Beschadigde bloedvaten in het hoofd maken een beroerte waarschijnlijker.', 2: 'Kanker in mond, keel en strottenhoofd komt bij rokers veel vaker voor.', 3: 'Teer en fijne deeltjes beschadigen de longblaasjes, en die groeien niet terug. Zo ontstaan COPD, een blijvende longziekte waarbij je steeds benauwder wordt, en de meeste gevallen van longkanker.', 4: 'Koolmonoxide bezet plekken in het bloed waar zuurstof hoort. Het hart moet harder werken en krijgt zelf minder.', 5: 'De binnenwand van de vaten raakt ontstoken en stolsels vormen zich sneller. Dat herstelt na stoppen voor een groot deel.', 9: 'Botten verliezen sneller hun stevigheid.' } },
     bewegen: { kleur: C.bewegen, naam: 'Bewegen', kop: 'Bewegen is een prikkel. Wat er verandert, gebeurt vooral in de rust erna.', d: {
       1: 'Meer bewegen gaat in groepen samen met minder somberheid en minder dementie. Bij dementie is het bewijs nog dun.', 4: 'Het hart pompt per slag meer bloed rond. In rust kan het daardoor langzamer kloppen.', 5: 'In getrainde spieren komen haarvaatjes bij, in de eerste vier weken al ongeveer 13 procent.', 7: 'Mensen die meer bewegen, krijgen minder vaak darmkanker.', 8: 'Spiercellen bouwen extra energiecentrales. Na een aantal weken duurtraining is dat bijna een kwart meer.', 9: 'Bot dat belast wordt, blijft sterker. Krachttraining en springen doen hier meer dan fietsen of zwemmen.' } },
     voeding: { kleur: C.voeding, naam: 'Eten', kop: 'Het gaat om wat je jarenlang ongeveer eet. Eén maaltijd verandert hier niets aan.', d: {
-      4: 'Onverzadigd vet in plaats van verzadigd vet verlaagt het LDL-cholesterol, en daarmee de kans op een hartinfarct.', 5: 'Veel zout duwt de bloeddruk omhoog. Peulvruchten en havervezels verlagen het LDL-cholesterol.', 7: 'Bacteriën in de dikke darm leven van vezels. Wie veel vezels eet, krijgt minder vaak darmkanker; veel bewerkt vlees werkt de andere kant op.', 9: 'Botten hebben calcium en vitamine D nodig om stevig te blijven.' } },
+      4: 'Onverzadigd vet in plaats van verzadigd vet verlaagt het LDL-cholesterol. Dat is het cholesterol dat zich in de vaatwand ophoopt, dus de kans op een hartinfarct daalt mee.', 5: 'Veel zout duwt de bloeddruk omhoog. Peulvruchten en havervezels verlagen het LDL-cholesterol.', 7: 'Bacteriën in de dikke darm leven van vezels. Wie veel vezels eet, krijgt minder vaak darmkanker; veel bewerkt vlees werkt de andere kant op.', 9: 'Botten hebben calcium en vitamine D nodig om stevig te blijven.' } },
     alcohol: { kleur: C.alcohol, naam: 'Alcohol', kop: 'Je lichaam breekt alcohol af tot aceetaldehyde, een stof die het DNA beschadigt.', d: {
       1: 'Alcohol verdooft de hersenen en maakt de slaap onrustiger. Jarenlang veel drinken tast het geheugen aan.', 2: 'Hier komt alcohol het eerst langs. Kanker in mond, keel, strottenhoofd en slokdarm neemt al bij kleine hoeveelheden toe.', 4: 'Lang gedacht: goed voor het hart. Verderop zie je waarom dat zo leek.', 5: 'De bloeddruk stijgt met de hoeveelheid mee.', 6: 'De lever doet het afbreken en krijgt de meeste schade: eerst vervetting, daarna ontsteking en littekens. De eerste stap is omkeerbaar.', 7: 'Meer kans op darmkanker, oplopend met de hoeveelheid.' } },
-    rust: { kleur: C.rust, naam: 'Spanning en rust', kop: 'Kortdurende spanning is gezond gereedschap. Het gaat mis als het nooit meer uitgaat.', d: {
+    rust: { kleur: C.rust, naam: 'Spanning en rust', kop: 'Korte spanning is nuttig, want je lichaam maakt zich klaar om iets te doen. Schadelijk wordt het als de spanning lang aanhoudt en je niet meer tot rust komt.', d: {
       1: 'Lang aanhoudende spanning maakt slapen, onthouden en stoppen met piekeren moeilijker.', 4: 'Stresshormonen laten het hart sneller en krachtiger kloppen. Bij langdurige werkdruk komen hartinfarcten iets vaker voor.', 5: 'De bloeddruk schiet omhoog bij spanning en hoort daarna weer te zakken.', 7: 'Darmen en hersenen zijn met zenuwen verbonden. Buikpijn van de zenuwen is echt.', 8: 'Spieren blijven licht gespannen, vaak in nek en schouders.' } }
   };
   let gewoonte = 'bewegen', deel = 8;
@@ -96,18 +96,18 @@
     $('lijf-zin').innerHTML = `<b>${DEEL[n]}.</b> ` + (G.d[n] || `${G.naam} werkt hier niet duidelijk op in, of het bewijs is te dun om iets te beweren.`);
     document.querySelectorAll('[data-deel]').forEach(k => { k.setAttribute('aria-pressed', +k.dataset.deel === n); k.style.opacity = +k.dataset.deel in G.d ? 1 : .6; }); tekenLijf();
   }
-  const zetGewoonte = keuze('data-gewoonte', w => { gewoonte = w; $('lijf-kop').textContent = DOET[w].kop; kiesDeel(deel in DOET[w].d ? deel : +Object.keys(DOET[w].d)[0]); });
+  const zetGewoonte = keuze('data-gewoonte', w => { gewoonte = w; $('lijf-kop').textContent = DOET[w].kop + ' De gekleurde delen zijn waar dit op inwerkt. Klik op een cijfer om te lezen hoe.'; kiesDeel(deel in DOET[w].d ? deel : +Object.keys(DOET[w].d)[0]); });
   zetGewoonte('bewegen');
   $('lijfplaat').addEventListener('click', e => { const k = e.target.closest('[data-cijfer]'); if (k) kiesDeel(+k.dataset.cijfer); });
   document.querySelectorAll('[data-deel]').forEach(k => k.addEventListener('click', () => kiesDeel(+k.dataset.deel)));
 
   /* ---------- de tafel ---------- */
   const RUIL = {
-    brood: ['Wit brood wordt volkoren', 'In groepen die de meeste volkorenproducten eten, sterven 19 procent minder mensen dan in groepen die er het minst van eten. Het bewijs is van het type "gezien, niet beproefd", en telt daarom als laag. Voor vezels in het algemeen is het sterker.'],
-    beleg: ['Vleeswaren worden hummus', 'De Gezondheidsraad zegt over bewerkt vlees: zo min mogelijk. Het hangt samen met darmkanker en hart- en vaatziekten.'],
+    brood: ['Wit brood wordt volkoren', 'In groepen die de meeste volkorenproducten eten, sterven 19 procent minder mensen dan in groepen die er het minst van eten. Onderzoekers hebben die groepen alleen gevolgd en er geen proef met loting mee gedaan. Daarom geldt het bewijs als zwak. Voor vezels in het algemeen is het sterker.'],
+    beleg: ['Vleeswaren worden hummus', 'Hummus is een smeersel van kikkererwten. De Gezondheidsraad zegt over bewerkt vlees, zoals vleeswaren: zo min mogelijk. Wie er veel van eet, krijgt vaker darmkanker en hart- en vaatziekten. Dat komt vooral uit onderzoek dat groepen heeft gevolgd. Proeven met loting over precies deze ruil kennen we niet.'],
     pan: ['Gehakt wordt bruine bonen', 'Het advies is 250 gram gare peulvruchten per week. Dat ze het LDL-cholesterol verlagen, is in proeven met loting aangetoond. Ongeveer de helft van de Nederlanders eet ze nooit.'],
     snack: ['Zoutjes worden ongezouten noten', 'Bij een handje van 28 gram per dag komen 29 procent minder hartziekten voor. Maar noteneters leven gemiddeld ook op andere punten anders, dus een deel van dat verschil hoort niet bij de noten.'],
-    zout: ['Keukenzout wordt zout met kalium', 'De sterkste proef van deze tafel. In 600 Chinese dorpen werd geloot wie zout kreeg waarvan een kwart is vervangen door kaliumchloride. Er kwamen 14 procent minder beroertes en 12 procent minder sterfgevallen. Heb je een nierziekte of slik je medicijnen voor hart of bloeddruk, overleg dan eerst: kalium kan dan gevaarlijk oplopen.']
+    zout: ['Keukenzout wordt zout met kalium', 'De sterkste proef van deze tafel. In 600 Chinese dorpen werd geloot wie zout kreeg waarvan een kwart is vervangen door kaliumchloride. De K in de tekening is het scheikundige teken voor kalium. Er kwamen 14 procent minder beroertes en 12 procent minder sterfgevallen. Heb je een nierziekte of slik je medicijnen voor hart of bloeddruk, overleg dan eerst: kalium kan dan gevaarlijk oplopen.']
   };
   const om = { brood: 0, beleg: 0, pan: 0, snack: 0, zout: 0 }; let laatst = ''; const NAAM = Object.keys(om);
   function tafel(b) {

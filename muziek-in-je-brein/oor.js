@@ -51,7 +51,7 @@
 
   // --- het slakkenhuis als kaart ---
   const toonHz = () => 40 * (16000 / 40) ** ($('toonhoogte').value / 1000); let osc = null, golfT = 0;
-  const LIJKT = [[70, 'De laagste snaar van een contrabas zit hier in de buurt.'], [180, 'Hier praat een lage mannenstem.'], [330, 'Rond deze hoogte liggen de meeste gesproken grondtonen.'], [900, 'Het midden van een piano, waar de meeste melodieën zitten.'], [2200, 'Hoog gezongen, of een kind dat gilt.'], [4500, 'Hier is je oor het gevoeligst. Boven de hoogste pianotoets, 4.186 hertz, wordt het lastig om nog een melodie te herkennen.'], [9000, 'Geen melodie meer, wel de s, de bekkens en de glans.'], [20000, 'Alleen nog een dunne piep. Lang niet iedereen hoort dit.']];
+  const LIJKT = [[70, 'De laagste snaar van een contrabas zit hier in de buurt.'], [180, 'Hier praat een lage mannenstem.'], [330, 'Hier liggen veel vrouwen- en kinderstemmen bij gewoon praten.'], [900, 'Het midden van een piano, waar de meeste melodieën zitten.'], [2200, 'Hoog gezongen, of een kind dat gilt.'], [4500, 'Hier is je oor het gevoeligst. Boven de hoogste pianotoets, 4.186 hertz, wordt het lastig om nog een melodie te herkennen.'], [9000, 'Geen melodie meer, wel de s, de bekkens en de glans.'], [20000, 'Alleen nog een dunne piep. Lang niet iedereen hoort dit.']];
   function omhulling(x, xp) { return x > xp ? Math.exp(-(((x - xp) / 0.17) ** 2)) : Math.exp(-(((x - xp) / 0.05) ** 2)); } // de golf loopt vanaf de ingang op en dooft vlak na zijn plek uit
   function slak() {
     const el = $('p-slak'), hz = toonHz(), xp = M.plek(hz), breed = el.getBoundingClientRect().width > 640, h = breed ? 300 : 460, b = T.svg(el, h), R = 118, cx = breed ? 135 : b / 2, cy = breed ? 160 : 140;

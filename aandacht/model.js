@@ -22,7 +22,7 @@
      manier: 'meteen' (op een willekeurig moment), 'uur' (gebundeld, elk heel uur) of 'drie' (drie vaste momenten). */
   function dag({ aantal, terug, manier, zaad = 1, lengte = 480 }) {
     let m = [];
-    if (aantal > 0) { if (manier === 'meteen') { const r = toeval(zaad); for (let i = 0; i < aantal; i++) m.push(r() * lengte); m.sort((a, b) => a - b); } else if (manier === 'uur') for (let t = 60; t < lengte; t += 60) m.push(t); else m = [0, lengte / 2, lengte - terug]; }
+    if (aantal > 0) { if (manier === 'meteen') { const r = toeval(zaad); for (let i = 0; i < aantal; i++) m.push(r() * lengte); m.sort((a, b) => a - b); } else if (manier === 'uur') for (let t = 60; t < lengte; t += 60) m.push(t); else m = [0, lengte / 2, lengte - terug]; if (m.length > aantal) m = m.slice(0, aantal); }
     const stukken = []; let vrij = 0, weg = [];
     for (const t of m) { if (t > vrij) stukken.push([vrij, t]); const eind = Math.min(lengte, t + terug); if (weg.length && t <= weg[weg.length - 1][1]) weg[weg.length - 1][1] = Math.max(eind, weg[weg.length - 1][1]); else weg.push([t, eind]); vrij = Math.max(vrij, eind); }
     if (vrij < lengte) stukken.push([vrij, lengte]);

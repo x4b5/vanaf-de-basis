@@ -21,7 +21,7 @@ window.EINDTOETS = { pagina: 'bestuur', vragen: [
   { vraag: 'In 1999 stemde senator Hans Wiegel als enige van zijn partij tegen een wijziging van de Grondwet. Waarom was die ene stem genoeg?', naar: 'wet', kop: 'Half twee ’s nachts, één stem te weinig',
     goed: ['Er was twee derde nodig, en de voorstanders hadden precies genoeg', 'Ze hadden 50 van de 75 zetels. Met 49 stemmen ging het niet door, en het kabinet bood zijn ontslag aan.'],
     fout: [['Elke senator mag een wijziging van de Grondwet tegenhouden', 'Eén senator heeft dat recht niet. Het lukte alleen omdat er geen stem over was.'], ['Een partij moet in de Eerste Kamer altijd als één geheel stemmen', 'Elke senator stemt voor zichzelf. Daarom kon Wiegel ook afwijken van zijn partij.']] },
-  { vraag: 'In 1883 wilde de arts Aletta Jacobs op de kiezerslijst. In de wet stond niet dat een kiezer een man moest zijn. Wat gebeurde er?', naar: 'kiesrecht', kop: 'De wet zei het niet',
+  { vraag: 'In 1883 wilde de arts Aletta Jacobs op de kiezerslijst. In de wet stond niet dat een kiezer een man moest zijn. Wat gebeurde er?', naar: 'kiesrecht', kop: 'In de wet stond niet dat een kiezer een man moest zijn',
     goed: ['Ze werd geweigerd, en daarna kwam ‘mannelijk’ in de Grondwet', 'Dat gebeurde in 1887. Pas in 1919 kregen vrouwen het kiesrecht.'],
     fout: [['Ze kreeg gelijk en stemde als eerste vrouw', 'Ze moest nog bijna veertig jaar wachten. Pas in 1922 konden vrouwen de Tweede Kamer kiezen.'], ['Ze werd geweigerd omdat ze te weinig belasting betaalde', 'Ze betaalde genoeg. Volgens het stadsbestuur was de wet gewoon niet zo bedoeld.']] }
 ] };

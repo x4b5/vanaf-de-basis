@@ -24,6 +24,6 @@
   const klaar = () => { if (reis) clearTimeout(reis.t); reis = null; knop.textContent = 'Speel zestig jaar achter elkaar'; knop.classList.remove('klinkt'); };
   knop.addEventListener('click', () => { if (reis) { klaar(); Sp.stop(); return; } reis = { i: -1 }; knop.textContent = 'Stop'; knop.classList.add('klinkt'); verder(0); });
   // wie tussendoor zelf iets kiest, stopt de reis
-  Sp.op(() => { if (reis && reis.id && (!Sp.nu || (Sp.nu.sleutel !== reis.id && Sp.nu.sleutel !== (S[rij[reis.i + 1]] || {}).id))) klaar(); kleur(); const s = Sp.nu && Sp.nu.id && Sp.bij[Sp.nu.id], t = $('jack-tekst'); t.innerHTML = s ? `<b>${s.jaar}, ${s.naam}.</b> ${s.hoor}` : Sp.gehoord.size ? `Je hebt ${Sp.gehoord.size} van de ${S.length} patches gehoord.` : 'Klik op een patch. Elke patch speelt dezelfde acht tonen, in een andere stijl.'; });
+  Sp.op(() => { if (reis && reis.id && (!Sp.nu || (Sp.nu.sleutel !== reis.id && Sp.nu.sleutel !== (S[rij[reis.i + 1]] || {}).id))) klaar(); kleur(); const s = Sp.nu && Sp.nu.id && Sp.bij[Sp.nu.id], t = $('jack-tekst'); t.innerHTML = s ? `<b>${s.jaar}, ${s.naam}.</b> ${s.hoor}` : Sp.gehoord.size ? `Je hebt ${Sp.gehoord.size} van de ${S.length} patches gehoord.` : 'Klik op een patch. Elke patch speelt dezelfde riff in een andere stijl.'; });
   let was = 0; addEventListener('resize', () => { if (svg.clientWidth !== was) { was = svg.clientWidth; bouw(); } }); bouw();
 })();

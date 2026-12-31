@@ -20,7 +20,7 @@
   }
   function zeg() {
     $('shepard-tekst').textContent = open ? 'Acht tonen, telkens een octaaf uit elkaar, schuiven naar rechts. Aan de rand sterft er een uit terwijl links ongemerkt een nieuwe begint. Na elf seconden staat alles precies zoals het stond. De stijging die je hoort, bestaat alleen in je hoofd.'
-      : !loopt ? (gehoord ? 'Hij steeg al die tijd en kwam nergens aan. Bekijk nu wat er echt klonk.' : 'De bovenste sport van deze ladder komt nooit.') : s < 12 ? 'Hij klimt.' : s < 26 ? 'Hij klimt nog steeds. Hij zou nu al ruim een octaaf hoger moeten zijn.' : 'Nog steeds. Inmiddels zou hij meer dan twee octaven hoger moeten zijn. Toch klinkt hij niet hoger dan in het begin.';
+      : !loopt ? (gehoord ? 'De toon leek al die tijd te stijgen, maar eindigde ongeveer even hoog als hij begon. Bekijk nu wat er echt klonk.' : 'Je hoort zo een toon die steeds verder lijkt te stijgen.') : s < 12 ? 'Hij klimt.' : s < 26 ? 'Hij klimt nog steeds. Hij zou nu al ruim een octaaf hoger moeten zijn.' : 'Nog steeds. Inmiddels zou hij meer dan twee octaven hoger moeten zijn. Toch klinkt hij niet hoger dan in het begin.';
   }
   K.knop($('hoor-shepard'), () => { loopt = gehoord = true; return { duur: 176,
     zet(nul, bus, ctx) { const P = N * STAP, top = 440; for (let k = 0; k < N; k++) { const o = ctx.createOscillator(), g = ctx.createGain(); o.connect(g).connect(bus); g.gain.value = 0; let t = nul, u = k / N; o.start(nul);

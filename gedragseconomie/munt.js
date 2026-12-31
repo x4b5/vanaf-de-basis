@@ -15,13 +15,13 @@
     // uitslag: hoe ver ging jij, en waar houdt de rekenaar op?
     const x = q => 14 + (b - 28) * q / 200, y = 112, stop = s.vraag;
     doek.innerHTML = balk(x(0), y, x(200) - x(0), 20, BLEEK, 4) + balk(x(0), y, x(stop) - x(0), 20, JIJ, 4, `stroke="${INK}" stroke-width="1.5"`) + [0, 50, 100, 150, 200].map(q => lijn(`M${x(q)} ${y + 24}v6`) + zeg(euro(q), x(q), y + 48, { anker: q === 0 ? 'start' : q === 200 ? 'end' : 'middle' })).join('')
-      + kaart('jij: tot ' + euro(Math.round(stop)), x(stop), y - 4, JIJ, { max: b, maat: 16 }) + zeg('Zo veel wilde je riskeren voor € 100 winst', 0, 20, { maat: b < 420 ? 14 : 16, vet: true }) + `<g class="anderen">${zeg('Gemiddeld in onderzoek: ongeveer € 50', 0, 202, { maat: 15, kleur: '#7a3590' })}${lijn(`M${x(50)} ${y - 6}V${y + 26}`, ANDER, 4)}</g>` + lijn(`M${x(100)} ${y - 6}V${y + 26}`, REKEN, 4);
+      + kaart('jij: tot ' + euro(Math.round(stop)), x(stop), y - 4, JIJ, { max: b, maat: 16 }) + zeg('Zo veel wilde je riskeren voor € 100 winst', 0, 20, { maat: b < 420 ? 14 : 16, vet: true }) + zeg('Blauw: wie alleen rekent, gaat tot € 100', 0, 181, { maat: 15, kleur: '#1f5fa8' }) + `<g class="anderen">${zeg('Groot overzicht uit 2024: zo’n € 50', 0, 202, { maat: 15, kleur: '#7a3590' })}${lijn(`M${x(50)} ${y - 6}V${y + 26}`, ANDER, 4)}</g>` + lijn(`M${x(100)} ${y - 6}V${y + 26}`, REKEN, 4);
   });
   function bij() {
     const klaar = antw.length >= M.MUNTVRAGEN, s = M.munt(antw); teken(); $('munt-knoppen').hidden = klaar; $('munt-opnieuw').hidden = !antw.length;
-    if (!klaar) { $('munt-tekst').textContent = `Vraag ${antw.length + 1} van ${M.MUNTVRAGEN}. Eén keer gooien. Doe je mee?`; return; }
+    if (!klaar) { $('munt-tekst').textContent = `Vraag ${antw.length + 1} van ${M.MUNTVRAGEN}. De munt wordt één keer opgegooid. Doe je mee met deze bedragen?`; return; }
     const l = s.lambda, t = getal(l, 1);
-    $('munt-tekst').textContent = l > 1.15 ? (l > 12 ? 'Je nam bijna geen enkel risico. Het verlies telde voor jou veel zwaarder dan de winst.' : `Een verlies telt in jouw keuzes ongeveer ${t} keer zo zwaar als een even grote winst.`) : l > .87 ? 'Winst en verlies tellen in jouw keuzes ongeveer even zwaar. Zo rekent ook de rekenaar.' : 'Je ging verder dan € 100. In jouw keuzes telde de winst zwaarder dan het verlies.';
+    $('munt-tekst').textContent = l > 1.15 ? (l > 12 ? 'Je nam bijna geen enkel risico. Het verlies telde voor jou veel zwaarder dan de winst.' : `Een verlies telt in jouw keuzes ongeveer ${t} keer zo zwaar als een even grote winst.`) : l > .87 ? 'Winst en verlies tellen in jouw keuzes ongeveer even zwaar. Zo kiest ook iemand die alleen naar het gemiddelde kijkt.' : 'Je ging verder dan € 100. In jouw keuzes telde de winst zwaarder dan het verlies.';
     window.Bewaar.zet('munt', { stop: Math.round(s.vraag), l }); if (l >= 1 && l <= 4) { sl.v = Math.round(l * 10); kromme(); }
   }
   $('munt-ja').addEventListener('click', () => { antw.push(true); bij(); }); $('munt-nee').addEventListener('click', () => { antw.push(false); bij(); });
@@ -37,7 +37,7 @@
     el.innerHTML = lijn(`M8 ${my}H${b - 8}M${mx} 16V${onder}`, '#b9b19c', 1.5) + zeg('verlies', 8, my - 9) + zeg('winst', b - 8, my + 22, { anker: 'end' }) + zeg('voelt goed', mx + 10, 26) + zeg('voelt slecht', mx + 10, onder)
       + balk(mx + q * sx - 5, y(q), 10, my - y(q), WINST) + balk(mx - q * sx - 5, my, 10, y(-q) - my, VERLIES) + lijn(win, WINST, 5) + lijn(ver, VERLIES, 5)
       + kaart('+' + euro(q), mx + q * sx, y(q) - 6, WINST, { max: b }) + kaart('−' + euro(q), mx - q * sx, y(-q) + 6, VERLIES, { max: b, op: true });
-    $('kromme-tekst').textContent = L <= 1.05 ? 'Bij 1 keer is de lijn links even steil als rechts. Dertig euro verliezen voelt dan even erg als dertig euro winnen goed voelt.' : `Dertig euro verliezen weegt nu ongeveer even zwaar als ${getal(M.waarde(1, 1, 1) * 30 * Math.pow(L, 1 / a))} euro winnen.`;
+    $('kromme-tekst').textContent = L <= 1.05 ? 'Bij 1 keer is de lijn links even steil als rechts. Dertig euro verliezen voelt dan even erg als dertig euro winnen goed voelt.' : `Dertig euro verliezen weegt nu ongeveer even zwaar als ${getal(M.waarde(1, 1, 1) * 30 * Math.pow(L, 1 / a))} euro winnen. Dat is meer dan je op grond van de schuif zou verwachten, omdat elke volgende euro winst wat minder extra gevoel geeft.`;
   });
   bij();
 

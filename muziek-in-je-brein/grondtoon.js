@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const T = window.Teken, M = window.Meten, K = window.Klank, { $, f } = T, F0 = 200, N = 10; let aan = Array(N).fill(true);
-  const VOOR = [['Alles', () => true], ['Zonder grondtoon', k => k > 1], ['Zoals door de telefoon', k => k * F0 >= 300 && k * F0 <= 3400], ['Alleen 4, 5 en 6', k => k >= 4 && k <= 6], ['Alleen de even', k => k % 2 === 0]];
+  const VOOR = [['Alles', () => true], ['Zonder grondtoon', k => k > 1], ['Alleen 4, 5 en 6', k => k >= 4 && k <= 6], ['Alleen de even', k => k % 2 === 0]];
   // welke toon past er bij het patroon: de grootste gemene deler van de boventonen die klinken
   const ggd = (a, b) => b ? ggd(b, a % b) : a, lijst = () => aan.map((v, i) => v ? i + 1 : 0).filter(Boolean), gehoord = () => { const l = lijst(); return l.length ? l.reduce(ggd) * F0 : 0; };
   const sterktes = () => aan.map((v, i) => v ? 0.75 / (i + 1) ** 0.7 : 0);

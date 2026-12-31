@@ -3,10 +3,10 @@
 (function () {
   'use strict';
   const { $, nl } = window.Foto, IN = 1 / 25;
-  const duur = s => s >= 86400 * 1.5 ? `${nl(s / 86400)} dagen` : s >= 5400 ? `${nl(s / 3600)} uur` : s >= 90 ? `${nl(s / 60)} minuten` : s >= 1 ? `${nl(s)} s` : `1/${nl(+(1 / s).toPrecision(2))} s`, weg = m => m >= 1500 ? `${nl(m / 1000)} kilometer` : m >= 10 ? `${nl(m)} meter` : m >= 1 ? `${nl(m, 1)} meter` : m >= 0.01 ? `${nl(m * 100)} centimeter` : `${nl(m * 1000, m < 0.001 ? 1 : 0)} millimeter`;
+  const duur = s => s >= 86400 * 1.5 ? `${nl(s / 86400, 1)} dagen` : s >= 5400 ? `${nl(s / 3600)} uur` : s >= 90 ? `${nl(s / 60)} minuten` : s >= .3 ? `${nl(s, s < 1.5 ? 1 : 0)} s` : `1/${nl(+(1 / s).toPrecision(2))} s`, weg = m => m >= 1500 ? `${nl(m / 1000)} kilometer` : m >= 10 ? `${nl(m)} meter` : m >= 1 ? `${nl(m, 1)} meter` : m >= 0.01 ? `${nl(m * 100)} centimeter` : `${nl(m * 1000, m < 0.001 ? 1 : 0)} millimeter`;
   function tijd() {
     const s = 2 ** (18 - +$('eeuw').value), k = s >= 3600 ? 'niepce' : s >= 0.5 ? 'daguerre' : 'horse'; $('o-eeuw').textContent = duur(s); document.querySelectorAll('[data-eeuw]').forEach(f => { f.hidden = f.dataset.eeuw !== k; });
-    $('eeuw-tekst').textContent = `In die tijd loopt een wandelaar ${weg(1.4 * s)} en galoppeert een paard ${weg(17 * s)}. ` + (k === 'niepce' ? 'Zelfs de zon beweegt mee: op de oudste bewaarde foto zijn muren aan twee kanten beschenen.' : k === 'daguerre' ? (s > 20 ? 'Alles wat loopt of rijdt, is weg voor het een spoor kan nalaten. Alleen wie stilstaat, komt op de plaat.' : 'Een portret kan nu, als je je hoofd stil weet te houden.') : s > 1 / 400 ? 'Een wandelaar staat stil op de foto, een galopperend paard nog niet.' : 'Nu staat ook een galop stil, en zie je wat geen oog had kunnen volgen.');
+    $('eeuw-tekst').textContent = `In die tijd loopt een wandelaar ${weg(1.4 * s)} en galoppeert een paard ${weg(17 * s)}. ` + (k === 'niepce' ? 'Zelfs de zon verschuift in die tijd. Op de oudste bewaarde foto lijkt het licht daardoor van twee kanten tegelijk te komen.' : k === 'daguerre' ? (s > 20 ? 'Alles wat loopt of rijdt, is weg voor het een spoor kan nalaten. Alleen wie stilstaat, komt op de plaat.' : 'Een portret kan nu, als je je hoofd stil weet te houden.') : s > 1 / 60 ? 'Een wandelaar wordt nog een veeg, en een galopperend paard helemaal.' : s > 1 / 400 ? 'Een wandelaar staat vrijwel stil op de foto, een galopperend paard nog niet.' : 'Nu staat ook een galop stil, en zie je wat geen oog had kunnen volgen.');
   }
   $('eeuw').addEventListener('input', tijd); tijd();
 

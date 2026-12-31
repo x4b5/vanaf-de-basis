@@ -18,14 +18,14 @@
   });
   function toon() {
     teken(); const n = N(), t = n < 10 ? nl(n, 1) : nl(n, 0);
-    $('film-tekst').textContent = n < 1.6 ? `De stoot valt op ${t} beeld. Op het doek staat de arm eerst ingetrokken en dan gestrekt. Wat ertussen zat, zie je niet.` : n < 4 ? `De stoot beslaat ongeveer ${t} beelden. Je ziet hem gaan, als een veeg.` : `De stoot beslaat ongeveer ${t} beelden. Nu kun je de beweging volgen.`;
+    $('film-tekst').textContent = n < 1.6 ? `De stoot duurt ongeveer zo lang als ${t} beeld. Er is dus hooguit een enkel beeld van de beweging. Daarvoor is de arm ingetrokken en daarna is hij al gestrekt.` : n < 4 ? `De stoot beslaat ongeveer ${t} beelden. Je ziet hem gaan, als een veeg.` : `De stoot beslaat ongeveer ${t} beelden. Nu kun je de beweging volgen.${n > 12.5 ? ' Op de strook passen er maar twaalf.' : ''}`;
   }
-  rij('film-fps', [['12', '12 beelden per seconde'], ['24', '24, bioscoop'], ['48', '48, daarna vertraagd']], k => { fps = +k; toon(); }, '24'); toon();
+  rij('film-fps', [['12', '12 beelden per seconde'], ['24', '24, zoals in de bioscoop'], ['48', '48, om vertraagd af te spelen']], k => { fps = +k; toon(); }, '24'); toon();
 
   const F = {
     baas: ['The Big Boss', 'oktober 1971', 3.2, 'Een arbeider in Thailand ontdekt dat zijn ijsfabriek drugs smokkelt. De film is goedkoop en haastig gemaakt, en Lee begint pas laat te vechten, want hij heeft zijn moeder beloofd dat niet te doen. Ongeveer 1,2 miljoen mensen kochten een kaartje.'],
     vuist: ['Fist of Fury', 'maart 1972', 4.4, 'Shanghai, 1908. Een leerling wreekt zijn vermoorde leraar op de Japanners die in de stad de baas spelen. Voor publiek dat de bezetting nog had meegemaakt, was dat geen gewone vechtscène. De film eindigt met een sprong recht op de geweren af.'],
-    weg: ['The Way of the Dragon', 'december 1972', 5.3, 'Een plattelandsjongen helpt een Chinees restaurant in Rome. Lee schreef en regisseerde de film, en speelt zelfs slagwerk op de muziek. In het Colosseum vecht hij met Chuck Norris. Halverwege, als het misgaat, verandert hij van ritme: zijn lesstof als filmscène.']
+    weg: ['The Way of the Dragon', 'december 1972', 5.3, 'Een plattelandsjongen helpt een Chinees restaurant in Rome. Lee schreef en regisseerde de film, en speelt zelfs slagwerk op de muziek. In het Colosseum vecht hij met Chuck Norris. Als hij dreigt te verliezen, verandert hij van ritme. Zo laat hij in een filmscène zien wat hij ook in zijn lessen vertelde.']
   };
   let kies = 'baas';
   const bak = zet('kassaplaat', b => {

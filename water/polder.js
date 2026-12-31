@@ -12,6 +12,7 @@
     $('veen-getal').textContent = nl((-1.5 - land) * 100) + ' cm gezakt';
     $('veen-tekst').textContent = !jaar ? 'Dit is het begin: een weiland op 1,50 meter onder NAP. Schuif de jaren vooruit.' : volgt
       ? `Het maaiveld ligt nu op ${m(land)}. De sloot is steeds mee verlaagd, dus het land bleef even droog als in het begin. Daardoor ging het zakken ook even hard door: ${nl(W.daling(sloot), 0)} millimeter per jaar.`
+      : nat < .005 ? `Het maaiveld ligt nu op ${m(land)}, even hoog als het water in de sloot. Het land is te nat om op te boeren, en het zakken is in dit model gestopt.`
       : `Het maaiveld ligt nu op ${m(land)}. De sloot bleef staan, dus het land zakt naar het water toe. Het is nog maar ${nl(nat * 100)} centimeter boven de sloot en wordt steeds natter. Het zakken gaat daarom langzamer: nu ${nl(W.daling(nat), 0)} millimeter per jaar.`;
     if (!b) return;
     const Y = v => 40 + (0.6 - v) * (h - 40) / 7.8, x1 = b * .2, x2 = b * .3, s1 = b * .52, s2 = b * .6, hx = b * .82, onder = -6.5;
@@ -40,8 +41,8 @@
     const stand = Math.min(v, diep - .3);
     $('polder-getal').textContent = !dag ? 'droog' : v < 0 ? `sloot +${nl(dag * nat / .06 / 10)} cm` : stand < .005 ? 'land drassig' : nl(stand * 100) + ' cm water';
     $('polder-tekst').textContent = !dag ? `Water ${nl(diep, 1)} meter omhoog brengen kostte in de zeventiende eeuw ${n} ${n === 1 ? 'molen' : 'molens'} achter elkaar, want één molen tilde het hooguit ongeveer anderhalve meter op. Een elektrisch gemaal doet het in één keer.`
-      : v < 0 ? 'Regen en kwel lopen naar de sloten en blijven daar. Het gras staat nog droog, maar de ruimte raakt op.'
-      : v < .05 ? 'De sloten zijn vol. Vanaf nu komt elke bui op het land te staan.' : v < 1 ? 'Het land staat blank. Vanaf hier gaat het langzamer, omdat het water zich over de hele polder verdeelt.' : v < diep - .3 ? 'De polder is een ondiep meer geworden. Er is geen dijk gebroken: dit is alleen regen en kwel.' : 'Het meer is terug. Zo lag het erbij voordat de molens kwamen.';
+      : v < 0 ? 'Regen en kwel, grondwater dat omhoog komt, lopen naar de sloten en blijven daar. Het gras staat nog droog, maar de ruimte raakt op.'
+      : v < .05 ? 'De sloten zijn vol. Vanaf nu komt elke bui op het land te staan.' : v < 1 ? 'Het land staat blank. Het water stijgt nu veel langzamer dan eerst in de sloten, omdat het zich over de hele polder verdeelt.' : v < diep - .3 ? 'De polder is een ondiep meer geworden. Er is geen dijk gebroken: dit is alleen regen en kwel.' : 'Het meer is terug. Zo lag het erbij voordat de molens kwamen.';
     if (!b) return;
     const lo = -diep - 2.2, Y = y => 74 + (0.4 - y) * (h - 78) / (0.4 - lo), rx = b * .24, px = Math.min(b * .62, rx + 30 + n * (b < 560 ? 44 : 84)), L = Y(-diep), sx = px + (b - px) * .42;
     let s = vak(0, 0, b, h, K.lucht) + vlek(`M0 ${f1(Y(-.4))}H${f1(rx)}V${h}H0Z`, K.water);

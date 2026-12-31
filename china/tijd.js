@@ -42,7 +42,7 @@
   schuif.addEventListener('input', () => { stop(); kop(+schuif.value); });
   $('kop-speel').addEventListener('click', () => { if (klok) return stop(); if (i === G.length - 1) kop(0); $('kop-speel').textContent = 'Stop'; klok = setInterval(() => { if (i >= G.length - 1) return stop(); kop(i + 1); }, 2600); });
   $('kop-terug').addEventListener('click', () => { stop(); kop(Math.max(0, i - 1)); }); $('kop-verder').addEventListener('click', () => { stop(); kop(Math.min(G.length - 1, i + 1)); });
-  $('kaart-uitleg').innerHTML = [['r', 'Zegt: wij regeren China'], ['b', 'Zegt dat ook, met een top uit de steppe of het noorden'], ['g', 'Anderen'], ['p', 'In handen van een land van overzee'], ['c', 'Communisten, vóór 1949']].map(([k, n]) => `<span><i style="background:${K.KLEUR[k]};border-color:${K.RAND[k]}"></i>${n}</span>`).join('') + '<span><i class="streep"></i>Het gebied dat de Volksrepubliek nu bestuurt</span>';
+  $('kaart-uitleg').innerHTML = [['r', 'Zegt: wij regeren China'], ['b', 'Zegt dat ook, maar de heersers komen van de steppe of uit het noorden'], ['g', 'Anderen'], ['p', 'In handen van een land van overzee'], ['c', 'Communisten, vóór 1949']].map(([k, n]) => `<span><i style="background:${K.KLEUR[k]};border-color:${K.RAND[k]}"></i>${n}</span>`).join('') + '<span><i class="streep"></i>Het gebied dat de Volksrepubliek nu bestuurt</span>';
   kop(i);
 
   /* alle meningsverschillen bij elkaar */

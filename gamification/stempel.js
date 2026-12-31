@@ -47,7 +47,7 @@
     else {
       ronde = 3; stempel.hidden = true; af.hidden = true; $('stempel-weer').hidden = false; $('stempel-na').hidden = false;
       const [a, c] = uit;
-      zeg(`${nl(a)} keer kaal, ${nl(c)} keer met spellaag. ` + (c > a ? 'De stempels deden niets, ook in de tweede ronde niet. Toch ging je langer door.' : c < a ? 'Bij jou werkte de laag niet. Dat kan: een deel van de mensen haakt juist af op punten.' : 'Geen verschil dus. Ook dat komt voor.') + (inhaal ? ` En Sanne bestaat niet. Ze schoof ${inhaal === 1 ? 'één keer' : nl(inhaal) + ' keer'} op, telkens als jij in de buurt kwam.` : ' En Sanne bestaat niet. Was je dichterbij gekomen, dan was ze opgeschoven.'));
+      zeg(`Aantal stempels zonder spel: ${nl(a)}. Aantal met punten en een ranglijst: ${nl(c)}. ` + (c > a ? 'De stempels deden niets, ook in de tweede ronde niet. Toch ging je langer door.' : c < a ? 'Bij jou werkten de punten en de ranglijst niet. Dat kan: een deel van de mensen haakt juist af op punten.' : 'Geen verschil dus. Ook dat komt voor.') + (inhaal ? ` Sanne, je tegenstander op de ranglijst, bestaat niet. Ze schoof ${inhaal === 1 ? 'één keer' : nl(inhaal) + ' keer'} op, telkens als jij in de buurt kwam.` : ' Sanne, je tegenstander op de ranglijst, bestaat niet. Was je dichterbij gekomen, dan was ze opgeschoven.'));
     }
     teken();
   });

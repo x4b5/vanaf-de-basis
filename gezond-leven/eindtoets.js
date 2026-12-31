@@ -1,13 +1,13 @@
 /* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
 window.EINDTOETS = { pagina: 'gezond-leven', vragen: [
-  { vraag: 'Londense buschauffeurs kregen vaker een hartziekte dan de conducteurs, die de hele dag trappen liepen. Waarom bewees dat nog niet dat het door de trap kwam?', naar: 'bus', kop: 'Toen kwamen de broeken',
+  { vraag: 'Londense buschauffeurs kregen vaker een hartziekte dan de conducteurs, die de hele dag trappen liepen. Waarom bewees dat nog niet dat het door de trap kwam?', naar: 'bus', kop: 'De mannen verschilden al vóór hun eerste rit',
     goed: ['De twee groepen verschilden al vóór hun eerste rit', 'Chauffeurs hadden bij hun aanstelling al grotere uniformen. Een deel van het verschil kwam dus misschien door wie welk werk koos.'],
     fout: [['Er deden veel te weinig mannen mee om iets te kunnen zeggen', 'Het waren er 31.000. Een grote groep lost een scheve vergelijking niet op.'], ['Conducteurs hadden hun ziekte vaker verzwegen voor de arts', 'Daar is geen aanwijzing voor. Het ging om een verschil dat al eerder bestond.']] },
   { vraag: 'James Lind gaf in 1747 zes paar zieke matrozen elk een ander middel. Waarom gaf hij ze verder hetzelfde eten en dezelfde ruimte?', naar: 'lind', kop: 'Een eerlijke vergelijking, in 1747',
     goed: ['Dan kan een verschil alleen door het middel komen', 'Zo zag hij dat sinaasappels en citroenen hielpen tegen scheurbuik. Je verandert één ding en houdt de rest gelijk.'],
     fout: [['Dan werden alle twaalf mannen even snel beter', 'Dan had hij juist niets geleerd. Het ging hem om het verschil tussen de paren.'], ['Dan was er op het schip minder werk voor de kok', 'Dat kan, maar de reden was de vergelijking. Anders weet je niet of het eten of het middel hielp.']] },
   { vraag: 'Iemand stopt op zijn zestigste met roken. Heeft dat nog zin?', naar: 'roken', kop: 'Stoppen helpt sneller dan je denkt',
-    goed: ['Ja, het scheelt gemiddeld nog jaren', 'Ongeveer de helft van de winst is er al binnen drie jaar. Hoe eerder je stopt, hoe groter hij is.'],
+    goed: ['Ja, het scheelt gemiddeld nog jaren', 'Van de extra kans om te overlijden is na drie jaar al ongeveer de helft verdwenen. Hoe eerder je stopt, hoe meer jaren het scheelt.'],
     fout: [['Nee, want de schade is dan al gebeurd', 'Een deel blijft, zoals een hogere kans op longkanker. Maar het risico zakt ook dan nog flink.'], ['Alleen als je nooit veel hebt gerookt', 'Ook zware rokers winnen. Juist zij hebben veel te winnen.']] },
   { vraag: 'Wie heeft het meeste aan duizend extra stappen per dag?', naar: 'bewegen',
     goed: ['Iemand die er nu 2.000 zet', 'De eerste stappen tellen het meest. Tussen 7.000 en 10.000 verandert er nog maar weinig.'],

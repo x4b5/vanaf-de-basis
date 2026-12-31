@@ -38,12 +38,12 @@
   function vertel() {
     $('uitvaren').disabled = $('doorspelen').disabled = klaar();
     $('uitvaren').textContent = klaar() ? 'Afgelopen' : `Vaar uit in jaar ${jaar + 1}`;
-    if (!jaar) { $('meer-tekst').textContent = regel === 'vrij' ? 'Er zit 100 ton vis in het meer. Doel: zelf zo veel mogelijk vangen in vijftien jaar.' : regel === 'afspraak' ? 'Nieuwe regel: samen halen jullie nooit meer dan erbij groeit. Vraag je meer, dan houdt de afspraak je tegen.' : 'Nieuwe regel: de vis raakt nooit op. De rest van het spel is gelijk gebleven.'; return; }
+    if (!jaar) { $('meer-tekst').textContent = regel === 'vrij' ? 'Er zit 100 ton vis in het meer. Doel: zelf zo veel mogelijk vangen in vijftien jaar.' : regel === 'afspraak' ? 'Nieuwe regel: in het eerste jaar vangen jullie samen hooguit 50 ton, omdat een halfvol meer het snelst aangroeit. Daarna vangen jullie nooit meer dan erbij groeit. Vraag je meer, dan houdt de afspraak je tegen.' : 'Nieuwe regel: de vis raakt nooit op. De rest van het spel is gelijk gebleven.'; return; }
     if (!klaar()) { $('meer-tekst').textContent = stand ? `Jaar ${jaar}: jij ving ${nl(laatste[0], 1)} ton, de anderen samen ${nl(laatste[1] + laatste[2] + laatste[3], 1)}. Er zwemt nog ${nl(stand)} ton.` : `Jaar ${jaar}: het meer is leeg, met nog ${nl(MEER.jaren - jaar)} jaar te gaan. Van niets groeit niets terug.`; return; }
     const op = hist.findIndex(v => !v), h = R.houdbaar();
-    $('meer-tekst').textContent = eindeloos() ? `Jij ving ${nl(totaal[0])} ton en er was altijd genoeg. Dit spel leert je dat meer pakken gewoon beter is. Geen speler ziet dat die les in één regel zat verstopt.`
-      : regel === 'afspraak' ? `Jij ving ${nl(totaal[0])} ton en er zwemt nog ${nl(stand)} ton. De grens voelt streng, en toch levert hij het meest op.`
-      : (op > 0 ? `Na ${nl(op)} jaar was het meer leeg. ` : `Er zwemt nog ${nl(stand)} ton. `) + `Jij ving ${nl(totaal[0])} ton. Met een afspraak had ieder ${nl(h)} ton kunnen halen, en was het meer nog halfvol geweest.` + (op > 0 ? ' Niemand was dom. Wie zich inhield, zag de rest het opvissen.' : '');
+    $('meer-tekst').textContent = eindeloos() ? `Jij ving ${nl(totaal[0])} ton en er was altijd genoeg. Met deze regel leert het spel je dat meer vangen altijd beter is. Dat komt alleen doordat de maker heeft bepaald dat de vis nooit opraakt.`
+      : regel === 'afspraak' ? `Jij ving ${nl(totaal[0])} ton en er zwemt nog ${nl(stand)} ton. Met de afspraak vangen jullie samen meer dan wanneer ieder voor zich vist, omdat er elk jaar genoeg vis overblijft om weer aan te groeien.`
+      : (op > 0 ? `Na ${nl(op)} jaar was het meer leeg. ` : `Er zwemt nog ${nl(stand)} ton. `) + `Jij ving ${nl(totaal[0])} ton. Met een afspraak had ieder ${nl(h)} ton kunnen halen, en was er daarna nog 65 ton vis over geweest.` + (op > 0 ? ' Niemand wilde het meer leegvissen. Maar wie minder ving, liet vis over die de anderen dan vingen.' : '');
   }
   const opnieuw = () => { begin(); teken(); vertel(); };
   $('uitvaren').addEventListener('click', () => { jaarom(); teken(); vertel(); });

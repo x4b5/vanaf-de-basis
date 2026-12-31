@@ -16,7 +16,7 @@
     stapels.forEach(([p, k, i]) => { s += chip(x(P) + k * bak, H - r - (i - 1) * stap, r, Math.abs(p - P) > 0.01 + 1e-9 ? 'geel' : 'wit'); });
     s += lijn(16, H, b - 16, H, INKT, 2) + [0.1, 0.15, 0.2, 0.25, 0.3].map(p => tekst(x(p), H + 22, pct(p), { anker: 'middle', maat: 14 })).join('');
     const mis = polls.filter(p => Math.abs(p - P) > 0.01 + 1e-9).length, gem = polls.reduce((a, p) => a + p, 0) / 100, sp = 1.96 * K.sf(K.scheef(P, sd.v / 100), AANTAL[sn.v]);
-    $('peil-tekst').textContent = `${mis} van de 100 peilingen zitten er meer dan een procentpunt naast. ` + (sd.v === 100 ? `Bij ${nl(AANTAL[sn.v])} mensen is de foutmarge ${nl(100 * sp, 1)} punt naar beide kanten.` : `Gemiddeld komen ze uit op ${pct(gem, 1)}, niet op 20%. ` + (AANTAL[sn.v] >= 10000 ? 'De peilingen zijn het roerend met elkaar eens, en ze zijn allemaal te laag.' : 'Meer mensen ondervragen haalt die scheefheid er niet uit.'));
+    $('peil-tekst').textContent = `${mis} van de 100 peilingen zitten er meer dan een procentpunt naast. ` + (sd.v === 100 ? `Bij ${nl(AANTAL[sn.v])} mensen is de foutmarge ${nl(100 * sp, 1)} punt naar beide kanten.` : `Gemiddeld komen ze uit op ${pct(gem, 1)}, niet op 20%. ` + (AANTAL[sn.v] >= 10000 ? 'De peilingen lijken sterk op elkaar, en ze zijn bijna allemaal te laag.' : 'Meer mensen ondervragen haalt die scheefheid er niet uit.'));
     return { h: H + 36, s };
   });
   $('peil100').addEventListener('click', opnieuw);

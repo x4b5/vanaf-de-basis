@@ -15,7 +15,7 @@
     }
     if (open) uit += streep(x(j), 10, x(j), B, 2, '#a63a12'); else uit += tekst((b + L) / 2, 170, 'Doe eerst een gok', { maat: 22, vet: 600 });
     svg.innerHTML = uit; $('o-jaren').textContent = j + ' jaar'; $('jaren').disabled = !open; $('zonwind').disabled = !open;
-    $('overgang-tekst').textContent = open ? `${j} jaar na de grens van 5 procent. ${rij.join('. ')}.` : 'Kolen haalden rond 1840 vijf procent van alle energie in de wereld. Wanneer was het de helft?';
+    $('overgang-tekst').textContent = open ? `Het aandeel ${j} jaar nadat de brandstof 5 procent haalde. ${rij.join('. ')}.` : 'Kolen haalden rond 1840 vijf procent van alle energie in de wereld. Wanneer was het de helft?';
   }
   $('gok').addEventListener('input', () => { $('o-gok').textContent = $('gok').value + ' jaar'; });
   $('toon').addEventListener('click', () => { open = true; const g = Number($('gok').value), v = g - 60; $('gok-tekst').textContent = `Het duurde 60 jaar, tot ongeveer 1900. ${Math.abs(v) <= 5 ? 'Je zat er dichtbij.' : v < 0 ? `Jij gokte ${g}. De meeste mensen verwachten dat het sneller ging.`.replace('De meeste mensen verwachten dat het sneller ging.', 'Het ging dus trager dan je dacht.') : `Jij gokte ${g}. Het ging dus sneller dan je dacht.`}`; overgang(); });
@@ -34,7 +34,7 @@
     uit += `<g clip-path="url(#kader)">${kr}</g>` + streep(x(t), 10, x(t), B, 2, '#a63a12') + S.MOBIEL.filter(p => p[0] >= 1990 && (p[0] <= t || toonEcht)).map(p => rond(x(p[0]), y(p[1]), 4.5, p[0] <= t ? K.inkt : '#fff', 2.2)).join('');
     svg.innerHTML = uit; $('o-knip').textContent = t;
     const boven = e.open ? 'er zit geen bovengrens aan' : `hooguit ${getal(e.hoog)}`;
-    $('groei-tekst').textContent = `Het is ${t}. Groeit het door met een vast percentage, dan heeft iedereen in 2025 ${v(2025) > 100000 ? 'meer dan duizend' : getal(v(2025) / 100)} abonnementen. De S-krommen die even goed passen, vlakken af bij minstens ${getal(e.laag)} per 100 mensen, en ${boven}.${toonEcht ? ` Het werden er ${getal(111.5, 1)}.${e.hoog < 111.5 ? ' Ook de S-kromme zat dus te laag.' : ''}` : ''}`;
+    $('groei-tekst').textContent = `Het is ${t}. Groeit het door met een vast percentage, dan heeft iedereen in 2025 ${v(2025) > 100000 ? 'meer dan duizend' : getal(v(2025) / 100)} abonnementen. De S-krommen die even goed passen, vlakken af bij minstens ${getal(e.laag)} per 100 mensen, en ${boven}.${toonEcht ? ` In werkelijkheid waren het er in 2025 ${getal(111.5, 1)} per 100 mensen.${e.hoog < 111.5 ? ' Alle getekende S-krommen kwamen dus te laag uit.' : ''}` : ''}`;
   }
   $('knip').addEventListener('input', groei); $('echt').addEventListener('click', () => { toonEcht = !toonEcht; $('echt').setAttribute('aria-pressed', toonEcht); groei(); });
   keuze($('vorm'), { beide: 'Beide', verdubbel: 'Vast percentage', s: 'S-krommen' }, 'beide', k => { vorm = k; groei(); }); opnieuw(groei);

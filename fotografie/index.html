@@ -13,25 +13,25 @@
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=3">
 <link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
-<link rel="stylesheet" href="fotografie.css?v=2">
+<link rel="stylesheet" href="fotografie.css?v=3">
 </head>
 <body>
 <header class="kop">
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="titelrij"><h1>Licht in een doos</h1>
-    <div><p class="lede">Een camera doet één ding: hij laat even licht binnen. Hoe breed, hoelang en hoe sterk versterkt, bepaal jij. Draai aan de drie knoppen en kijk wat er met de foto gebeurt.</p>
-    <p class="leeswijzer">De hoofdlijn leest zonder voorkennis. <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></p></div></div>
+    <div><p class="lede">Een foto lukt alleen als er genoeg licht op de sensor valt, het lichtgevoelige plaatje achter in de camera. Maar elke manier om de foto lichter te maken heeft een nadeel. Een groter gat in de lens (het diafragma) maakt de achtergrond vaag. Een langere sluitertijd maakt van een fietser een veeg. Een hogere ISO, de versterking, laat korrel zien. Hier draai je zelf aan die drie knoppen en zie je wat er met de foto gebeurt.</p>
+    <p class="leeswijzer">De gewone tekst kun je volgen zonder voorkennis. <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></p></div></div>
   </div>
 </header>
 <main>
 <section class="toestel" id="toestel"><h2 class="stil">De camera</h2>
   <div class="kolom"><p class="kijkwijzer stapelt vroeg">Dit is wat je camera ziet. Rechts staan de drie knoppen, onder de foto een meter die op 0 hoort te staan. Draai aan één knop tegelijk en kijk wat er vaag, donker of korrelig wordt.</p><div class="camera" id="camera"></div>
-  <p class="bij">Je kunt ook op de foto klikken om scherp te stellen. Het tafereel is getekend, maar de onscherpte, de beweging, de helderheid en de ruis worden berekend voor een camera met een 50 mm lens.</p>
+  <p class="bij">Onder de camera lees je hoeveel stops de foto te licht of te donker is: één stop is twee keer zo veel licht, of de helft. Je kunt ook op de foto klikken om scherp te stellen. Het tafereel is getekend, maar de onscherpte, de beweging, de helderheid en de ruis worden berekend voor een camera met een lens van 50 millimeter. Zo’n lens zoomt niet in en geeft ook geen extra breed beeld.</p>
   <p class="geen-gl-tekst">Je browser kan de foto niet zelf berekenen, want WebGL2 staat uit. Je ziet daarom één vast voorbeeld.</p>
   <details class="diep"><summary>Hoe dit beeld wordt berekend, en wat eraan ontbreekt</summary><div class="diep-in">
 <p>De tulpen staan op 1,5 meter, de fietser rijdt op 5 meter, de lampjes hangen op 8 meter en de gevels staan op 40 meter. Voor elke afstand rekent je videokaart uit hoe breed een punt op de sensor uitvloeit, en hoe ver het tijdens de belichting verschuift. De fietser rijdt 18 kilometer per uur en legt daardoor in één seconde bijna anderhalf keer de beeldbreedte af.</p>
-<p>De hoeveelheid licht volgt de gangbare tabel: volle zon EV 15, zwaar bewolkt EV 12, een verlichte straat in de schemering EV 8. Voor de avond is EV 5 gekozen. Elke stap is een verdubbeling.</p>
+<p>De hoeveelheid licht staat in EV, een belichtingswaarde waarbij elk punt erbij twee keer zo veel licht betekent. De waarden komen uit de gangbare tabel: volle zon EV 15, zwaar bewolkt EV 12, een verlichte straat in de schemering EV 8. Voor de avond is EV 5 gekozen.</p>
 <p>De ruis is getekend zoals je hem ziet als je tot op de beeldpunten inzoomt. Bekijk je de hele foto op dit formaat, dan valt hij bij een echte camera flink lager uit, want dan worden veel beeldpunten tot één samengevoegd. Het model laat ook lensfouten weg, en de extra onscherpte door buiging bij een heel klein gat. Bij een schuine doorkijk kloppen de randen van onscherpe voorwerpen niet precies, omdat elke laag plat is.</p>
 </div></details></div>
 </section>
@@ -63,7 +63,7 @@
 
 <section class="snee" id="snee"><div class="kolom">
   <div class="snee-kop"><h2>Een lens mag wel een groot gat hebben</h2>
-  <div><p>Een klein gat is scherp maar donker. Een lens lost dat op. Hij vangt een brede bundel licht en buigt alles wat uit één punt komt weer naar één punt toe.</p><p>Daar hangt een prijskaartje aan: dat lukt maar voor één afstand tegelijk. Licht van dichterbij komt achter de sensor samen, licht van verder weg ervoor. Hoe breder de bundel, hoe groter de vlek die overblijft.</p></div></div>
+  <div><p>Een klein gat is scherp maar donker. Een lens lost dat op. Hij vangt een brede bundel licht en buigt alles wat uit één punt komt weer naar één punt toe.</p><p>Het nadeel is dat dit maar voor één afstand tegelijk lukt. Licht van dichterbij komt achter de sensor samen, licht van verder weg ervoor. Hoe breder de bundel, hoe groter de vlek die overblijft.</p></div></div>
   <div class="keuzes"><div role="group" aria-label="Volg het licht"><span>Volg het licht van</span><button type="button" data-bron="tulpen">de tulpen</button><button type="button" data-bron="fietser">de fietser</button><button type="button" data-bron="gevels">de gevels</button></div></div>
   <p class="kijkwijzer">Een camera, doorgesneden. Het gele vlak is het licht van één punt buiten. Waar de twee randen elkaar kruisen, is het beeld scherp: valt dat punt precies op de sensor, dan is de foto daar scherp. Klik op een cijfer voor uitleg.</p>
   <figure class="plaat"><svg id="p-snee" viewBox="0 0 1000 470" role="img" aria-label="Doorsnede van een camera: lens, diafragma, sluiter, sensor, processor en zoeker, met de lichtbundel erdoorheen."></svg></figure>
@@ -72,7 +72,7 @@
   <div class="snee-onder"><div><label for="snee-n">Diafragma <output id="o-snee-n" for="snee-n"></output></label><input type="range" id="snee-n" min="0" max="7" step="1" value="0"><label for="snee-s">Scherp op <output id="o-snee-s" for="snee-s"></output></label><input type="range" id="snee-s" min="0" max="2" step="1" value="0"></div>
   <div class="vlek"><svg id="p-vlek" viewBox="0 0 300 180" role="img" aria-label="De lichtvlek op de sensor, sterk vergroot, naast een mensenhaar."></svg><p id="snee-tekst" class="uitkomst" aria-live="polite"></p></div></div>
   <div class="snee-foto"><figure class="foto"><img src="foto/lens.jpg" width="1100" height="733" alt="Zes keer dezelfde lens van voren, met een steeds kleiner gat in het midden." loading="lazy"><figcaption>Dezelfde 85 mm lens met een steeds kleiner diafragma. Foto: <a href="https://commons.wikimedia.org/wiki/File:Lenses_with_different_apetures.jpg" target="_blank" rel="noopener">KoeppiK</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0</a>, verkleind.</figcaption></figure>
-  <div class="praat"><h3>Waarom een groter getal een kleiner gat is</h3><p>Het getal achter f/ is een deling: de brandpuntsafstand van de lens gedeeld door de breedte van het gat. Bij een lens van 50 millimeter is f/2 dus een gat van 25 millimeter en f/16 een gat van 3.</p><p>Die deling maakt lenzen vergelijkbaar. Een lange lens haalt minder licht uit elk stukje straat en heeft daar een breder gat voor nodig. Bij hetzelfde f-getal is het beeld op de sensor even helder.</p></div></div>
+  <div class="praat"><h3>Waarom een groter getal een kleiner gat is</h3><p>Het getal achter f/ is een deling: de brandpuntsafstand van de lens gedeeld door de breedte van het gat. De brandpuntsafstand is het aantal millimeters dat op een lens staat: hoe groter dat getal, hoe verder de lens inzoomt. Bij een lens van 50 millimeter is f/2 dus een gat van 25 millimeter en f/16 een gat van 3 millimeter.</p><p>Die deling maakt lenzen vergelijkbaar. Een lens die verder inzoomt, spreidt het licht van hetzelfde stukje straat uit over een groter deel van de sensor. Voor een even helder beeld heeft hij daarom een breder gat nodig. Bij hetzelfde f-getal is het beeld op de sensor even helder.</p></div></div>
   <div class="diepen"><details class="diep"><summary>De vlek uitrekenen, en wat scherptediepte is</summary><div class="diep-in">
 <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>f</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>v</mi></mrow></mfrac><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></math><p>De dunne lens: f is de brandpuntsafstand, v de afstand tot het voorwerp en b de afstand waarop het beeld scherp is.</p></div>
 <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>c</mi><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow><mrow><mi>N</mi><mspace width="0.167em" /><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x02212;</mo><mi>f</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mo stretchy="false">&#x0007C;</mo><mi>d</mi><mo>&#x02212;</mo><mi>s</mi><mo stretchy="false">&#x0007C;</mo></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math><p>c is de breedte van de vlek op de sensor, N het f-getal, s de afstand waarop je scherpstelt en d de afstand van het voorwerp.</p></div>
@@ -87,9 +87,9 @@
 <section class="stuk om" id="tijd">
   <div class="praat">
     <h2>Van dagen naar een duizendste seconde</h2>
-    <p>De eerste foto’s hadden zo veel licht nodig dat de wereld ondertussen doorging. Schuif door de belichtingstijd en zie wat er nog op de plaat kon komen.</p>
+    <p>De eerste foto’s moesten minuten tot dagen belicht worden. Alles wat in die tijd bewoog, kwam niet op de foto. Schuif door de belichtingstijd en zie wat er bij elke tijd nog op de plaat kon komen.</p>
     <p>In 1838 richtte Louis Daguerre zijn camera op een drukke Parijse boulevard. Op de plaat is de straat leeg. Alleen linksonder staat iemand, vermoedelijk een klant met zijn been op het bankje van een schoenpoetser. Omdat die twee minutenlang op hun plek bleven, zijn ze waarschijnlijk de eerste mensen op een foto.</p>
-    <p>Probeer het zelf in <a href="#toestel">de camera bovenaan</a>: bij twee seconden is de fietser weg. Wat lang stilstaat wint, wat beweegt verdwijnt.</p>
+    <p>Probeer het zelf in <a href="#toestel">de camera bovenaan</a>. Kies ‘Avond’ en ‘Statief’, zet het diafragma op f/8, de ISO op 100 en de sluitertijd op twee seconden. De fietser is dan verdwenen, op het spoor van zijn lamp na. Alleen wat lang genoeg op dezelfde plek blijft, wordt zichtbaar op de foto.</p>
   </div>
   <figure class="proef">
     <label for="eeuw">Belichtingstijd <output id="o-eeuw" for="eeuw"></output></label><input type="range" id="eeuw" min="0" max="29" step="0.25" value="1">
@@ -104,11 +104,11 @@
   <div class="praat">
     <h2>Een foto kan zien wat je oog mist</h2>
     <p>Komt een galopperend paard helemaal los van de grond? Het gaat te snel om te zien. Schilders lieten het paard zweven met de benen gestrekt.</p>
-    <p>Muybridge zette in 1878 twaalf camera’s naast een renbaan in Californië. Het paard Sallie Gardner liep zelf door de draden die de sluiters openden. Het antwoord was ja, maar juist met de benen <em>onder</em> de buik gevouwen.</p>
-    <p>Zoek de zwevende foto’s op. Op de kaart staan ze als nummer 2 en 3.</p>
+    <p>De fotograaf Eadweard Muybridge zette in 1878 twaalf camera’s naast een renbaan in Californië. Het paard Sallie Gardner liep zelf door de draden die de sluiters openden. Het antwoord was ja, maar juist met de benen <em>onder</em> de buik gevouwen.</p>
+    <p>Op twee van zijn foto’s zweeft het paard. In het proefje kun je ze zelf opzoeken.</p>
   </div>
   <figure class="proef">
-    <p class="kijkwijzer">Elf foto’s vlak na elkaar. Blader erdoorheen en zoek die ene waarop alle vier de benen los zijn.</p>
+    <p class="kijkwijzer">Elf foto’s vlak na elkaar. Blader erdoorheen en zoek de twee waarop alle vier de hoeven los van de grond zijn.</p>
     <canvas id="p-paard" role="img" aria-label="Eén van elf opeenvolgende foto’s van een galopperend paard."></canvas>
     <p id="paard-tekst" class="uitkomst kort" aria-live="polite"></p>
     <label for="paard">Blader <output id="o-paard" for="paard"></output></label><input type="range" id="paard" min="0" max="10" step="1" value="0">
@@ -116,14 +116,14 @@
     <button type="button" class="groot" id="paard-speel">Laat het paard lopen</button>
     <p class="bij">Tussen twee foto’s zit ongeveer 1/25 seconde. Foto 12, waarop het paard stilstaat, is weggelaten.</p>
   </figure>
-  <div class="diepen"><details class="diep"><summary>Hoe een sluiter korter kan dan hij zelf beweegt</summary><div class="diep-in">
+  <div class="diepen"><details class="diep"><summary>Hoe een belichting korter kan duren dan de sluiter nodig heeft om te bewegen</summary><div class="diep-in">
 <p>Een mechanische sluiter heeft twee gordijnen. Die hebben zelf ongeveer 1/250 seconde nodig om over de sensor te lopen. Voor kortere tijden vertrekt het tweede gordijn al voordat het eerste klaar is. Dan schuift er een spleet over het beeld.</p>
 <p class="kijkwijzer">Dit is de sensor van voren. De twee gekleurde vlakken zijn de gordijnen, en alleen in de spleet ertussen valt licht. Maak de tijd korter en kijk hoe de spleet smaller wordt.</p>
 <svg id="p-spleet" viewBox="0 0 320 220" role="img" aria-label="Sensor met twee gordijnen en de spleet ertussen."></svg>
 <label for="spl-t">Sluitertijd <output id="o-spl-t" for="spl-t"></output></label><input type="range" id="spl-t" min="5" max="12" step="1" value="10">
 <label for="spl-m">Moment </label><input type="range" id="spl-m" min="0" max="100" step="1" value="45">
 <p id="spl-tekst" class="uitkomst" aria-live="polite"></p>
-<p>Elk beeldpunt krijgt netjes zijn 1/1000 seconde, maar niet allemaal tegelijk. De meeste sensoren zonder gordijn lezen ook rij voor rij uit, en vaak trager. Daardoor staan propellers krom op telefoonfoto’s en hellen gebouwen over vanuit een trein. Dat heet <i>rolling shutter</i>. Sensoren die alle rijen tegelijk belichten bestaan ook, zoals in de Sony Alpha 9 III.</p>
+<p>Elk beeldpunt wordt even lang belicht, maar niet allemaal op hetzelfde moment. De meeste sensoren zonder gordijn lezen ook rij voor rij uit, en vaak trager. Daardoor staan propellers krom op telefoonfoto’s en hellen gebouwen over vanuit een trein. Dat heet <i>rolling shutter</i>. Sensoren die alle rijen tegelijk belichten bestaan ook, zoals in de Sony Alpha 9 III.</p>
 <p>De vuistregel voor uit de hand: blijf onder 1 gedeeld door de brandpuntsafstand, dus 1/50 seconde bij 50 millimeter. De camera op deze pagina rekent met die regel. Beeldstabilisatie, die de lens of de sensor laat meebewegen, geeft er meerdere stops bij. Tegen een bewegend onderwerp helpt dat niet.</p>
 </div></details></div>
 </section>
@@ -132,8 +132,8 @@
   <div class="praat">
     <h2>ISO maakt geen licht, het versterkt wat er is</h2>
     <p>Licht komt in losse deeltjes. Vergelijk het met regen op stoeptegels: na één seconde heeft de ene tegel drie druppels en de andere geen, na een uur zijn ze allemaal even nat.</p>
-    <p>Een sensor werkt net zo. Vangt een beeldpunt weinig deeltjes, dan bepaalt het toeval hoe licht het wordt. Dat toeval zie je als ruis.</p>
-    <p>Met een hogere ISO zeg je tegen de camera: neem genoegen met minder licht en maak de foto daarna helderder. Het toeval wordt dan mee versterkt. De ruis komt dus vooral door te weinig licht, niet door de knop zelf.</p>
+    <p>Een sensor werkt net zo. Vangt een beeldpunt (een pixel) weinig deeltjes, dan bepaalt het toeval hoe licht het wordt. Dat toeval zie je als ruis.</p>
+    <p>Met een hogere ISO versterkt de camera de meting, zodat een foto met weinig licht toch helder wordt. De toevallige verschillen worden dan mee versterkt. De ruis komt dus vooral door te weinig licht, niet door de knop zelf.</p>
   </div>
   <figure class="proef">
     <p class="kijkwijzer">Deze foto is opgebouwd uit losse lichtdeeltjes. Laat er meer vallen en kijk wanneer de korrel verdwijnt.</p>
@@ -143,7 +143,7 @@
     <p id="licht-iso" class="bij"></p>
   </figure>
   <div class="diepen"><details class="diep"><summary>Waarom vier keer zo veel licht twee keer zo schoon is</summary><div class="diep-in">
-<div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>S</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msqrt><mrow><mi>n</mi><mo>&#x0002B;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math><p>n is het aantal getelde elektronen, r de ruis van het uitlezen. Bij veel licht valt r weg en blijft √n over.</p></div>
+<div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>S</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mo>&#x0003D;</mo><mfrac><mrow><mi>n</mi></mrow><mrow><msqrt><mrow><mi>n</mi><mo>&#x0002B;</mo><msup><mi>r</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow></math><p>S/R is het signaal gedeeld door de ruis: hoe hoger, hoe schoner de foto. n is het aantal getelde elektronen, r de ruis van het uitlezen. Bij veel licht valt r weg en blijft √n over.</p></div>
 <p>Losse deeltjes volgen de verdeling van Poisson: verwacht je er n, dan is de spreiding √n. Vier keer zo veel licht geeft dus twee keer zo veel zekerheid. Lees meer over zulk toeval op de pagina over <a href="../kansen/">kansen en statistiek</a>.</p>
 <p>De getallen in dit proefje komen uit een schatting. Volgens ISO 12232 is een sensor bij ISO 100 verzadigd bij 0,78 lux seconde. Eén lux seconde groen licht is ongeveer 4.100 deeltjes per vierkante micrometer. Een beeldpunt van 6 bij 6 micrometer dat de helft omzet in elektronen, zit dan rond de 57.000. Het model rekent met 50.000 en met 2,5 elektron uitleesruis.</p>
 <p>ISO kan zelfs helpen. Bij veel sensoren wordt het signaal versterkt voordat het wordt gemeten, en dan telt de ruis van het meten minder zwaar. Bij camera’s waar die ruis al heel klein is, maakt het weinig uit of je de ISO vooraf verhoogt of de foto achteraf oplicht. Zulke sensoren heten <i>ISO-invariant</i>.</p>
@@ -153,9 +153,9 @@
 </div>
 
 <section class="ruil" id="ruilen"><div class="kolom">
-  <div class="snee-kop"><h2>Elke stap kost ergens een stap</h2>
-  <div><p>Fotografen rekenen in stops. Eén stop is een verdubbeling of een halvering van het licht, bij alle drie de knoppen. Van 1/60 naar 1/125 is een stop minder, van f/4 naar f/2,8 een stop meer.</p><p>Daardoor kun je ruilen.</p>
-<p class="kijkwijzer">Deze foto krijgt bij elke stand precies evenveel licht. Toch is het steeds een andere foto, en geen daarvan is de juiste. Schuif, en let op twee dingen: hoe vaag de gevels zijn en hoe erg de fietser veegt.</p></div></div>
+  <div class="snee-kop"><h2>Een groter gat ruil je tegen een kortere tijd</h2>
+  <div><p>Fotografen rekenen in stops. Eén stop is een verdubbeling of een halvering van het licht, bij alle drie de knoppen. Van 1/60 naar 1/125 is een stop minder, van f/4 naar f/2,8 een stop meer.</p><p>Daardoor kun je ruilen: zet je het gat één stop wijder open en maak je de sluitertijd één stop korter, dan blijft de foto even licht.</p>
+<p class="kijkwijzer">Deze foto krijgt bij elke stand precies evenveel licht. Toch is het steeds een andere foto, en welke de beste is, hangt af van wat je wilt laten zien. Schuif, en let op twee dingen: hoe vaag de gevels zijn en hoe erg de fietser veegt. De balk onder de foto telt de twaalf stops waarmee je licht tegenhoudt: paars door een kleiner gat, oranje door een kortere tijd.</p></div></div>
   <canvas id="p-ruil" class="drie-twee" role="img" aria-label="Hetzelfde tafereel met steeds een ander evenwicht tussen diafragma en sluitertijd."></canvas>
   <svg id="p-balk" role="img" aria-label="Twaalf stops licht, verdeeld over gat en tijd."></svg>
   <label for="ruil">Gat of tijd <output id="o-ruil" for="ruil"></output></label><input type="range" id="ruil" min="0" max="7" step="1" value="0">
@@ -172,8 +172,8 @@
 <section class="stuk" id="plek-stuk">
   <div class="praat">
     <h2>De belangrijkste knop zit niet op de camera</h2>
-    <p>Dat is de plek waar je staat. Loop achteruit terwijl je lens mee inzoomt, zodat het standbeeld even groot blijft. De achtergrond komt op je af.</p>
-    <p>Vaak heet het dat een telelens alles op elkaar drukt. Dat doet de lens niet. Van dichtbij is het standbeeld verhoudingsgewijs veel dichterbij dan het kerkje. Loop je weg, dan wordt dat verschil kleiner. De lens snijdt alleen een kleiner stuk uit wat er te zien is.</p>
+    <p>De plek waar je staat, verandert een foto vaak meer dan welke knop ook. Loop achteruit terwijl je lens mee inzoomt, zodat het standbeeld even groot blijft. De achtergrond wordt dan steeds groter en lijkt dichterbij te komen.</p>
+    <p>Vaak hoor je dat een telelens, een lens die ver inzoomt, voor- en achtergrond op elkaar drukt. Maar dat komt niet door de lens. Van dichtbij is het standbeeld verhoudingsgewijs veel dichterbij dan het kerkje. Loop je weg, dan wordt dat verschil kleiner. De lens snijdt alleen een kleiner stuk uit wat er te zien is.</p>
     <p>Om dezelfde reden krijgt een gezicht van dichtbij een grote neus. Voor een portret helpt een stap achteruit meer dan een andere lens.</p>
   </div>
   <figure class="proef">
@@ -183,18 +183,18 @@
     <div class="lensrij"><button type="button" id="plek-mee" aria-pressed="true">Lens zoomt mee</button><b id="plek-lens"></b></div>
     <p id="plek-tekst" class="uitkomst hoog" aria-live="polite"></p>
     <svg id="p-boven" viewBox="0 0 430 120" role="img" aria-label="Het plein van boven, met de beeldhoek van de camera."></svg>
-    <p class="bij">Hetzelfde plein van boven. Geel is wat er op de foto past.</p>
+    <p class="bij">Het zwarte pijltje is de camera, de gele stip het standbeeld, het rode blokje het kerkje. De groene stippen zijn bomen.</p>
   </figure>
   <div class="diepen"><details class="diep"><summary>Eén deling verklaart alles</summary><div class="diep-in">
 <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>h</mi><mo>&#x0003D;</mo><mi>f</mi><mo>&#x000B7;</mo><mfrac><mrow><mi>H</mi></mrow><mrow><mi>d</mi></mrow></mfrac></mrow></math><p>h is de grootte op de sensor, H de echte grootte, d de afstand en f de brandpuntsafstand.</p></div>
-<p>Vergelijk je twee voorwerpen op dezelfde foto, dan valt f weg. De verhouding hangt alleen af van hun afstanden, en dus van jouw plek. Zet de lens hierboven vast en loop weg: in het gele kader staat exact de foto die een langere lens zou maken, alleen met minder beeldpunten.</p>
+<p>Vergelijk je twee voorwerpen op dezelfde foto, dan valt f weg. De verhouding hangt alleen af van hun afstanden, en dus van jouw plek. Zet de knop ‘Lens zoomt mee’ hierboven uit en loop weg: in het gele kader staat exact de foto die een langere lens zou maken, alleen met minder beeldpunten.</p>
 <p>Een filmtruc keert dit om: naar voren rijden en tegelijk uitzoomen. Het gezicht blijft even groot en de achtergrond wijkt. Alfred Hitchcock maakte hem bekend met <i>Vertigo</i> uit 1958.</p>
 </div></details></div>
 </section>
 
 <section class="kaderstuk" id="kader">
   <div class="snee-kop"><h2>Wat je weglaat, vertelt mee</h2>
-  <p class="kijkwijzer stapelt vroeg">Sleep het gele kader over de straat. Het is steeds hetzelfde moment, met hetzelfde licht. Wat erbuiten valt, bestaat voor de kijker niet. Rechts zie je alleen wat er in het kader valt.</p></div>
+  <p class="kijkwijzer stapelt vroeg">Sleep het gele kader over de straat. Het is steeds hetzelfde moment, met hetzelfde licht. Rechts zie je de foto die overblijft: wie alleen die foto ziet, weet niet wat er verder in de straat gebeurde.</p></div>
   <div class="kaders"><figure class="proef"><canvas id="p-kader" tabindex="0" role="img" aria-label="De hele straat met een versleepbaar kader. Gebruik de pijltjestoetsen om het te verplaatsen."></canvas><label for="kader-g">Grootte van het kader <output id="o-kader-g" for="kader-g"></output></label><input type="range" id="kader-g" min="22" max="100" step="1" value="45"></figure>
   <figure class="afdruk"><canvas id="p-uit" role="img" aria-label="De uitgesneden foto."></canvas><figcaption id="kader-tekst" aria-live="polite"></figcaption></figure></div>
 </section>
@@ -203,7 +203,7 @@
   <div class="snee-kop"><div><h2>Tien minuten, zeven foto’s, één beroemd gezicht</h2></div>
   <div><p>Californië, maart 1936. Fotograaf Dorothea Lange is op weg naar huis. Ze passeert een bord: kamp van erwtenplukkers. <a href="https://smarthistory.org/?p=46181" target="_blank" rel="noopener">Ze wil niet stoppen</a> en rijdt door. Een heel eind verder keert ze toch om. De oogst is mislukt, en de plukkers hebben geen werk en geen eten.</p>
   <blockquote><p>Ik zag de hongerige, wanhopige moeder en liep op haar af, alsof een magneet me trok.</p><footer>Naar “I saw and approached the hungry and desperate mother, as if drawn by a magnet.” Dorothea Lange in 1960, via het <a href="https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/dorothea-lange-migrant-mother-nipomo-california-1936/" target="_blank" rel="noopener">MoMA</a></footer></blockquote></div></div>
-  <p class="kijkwijzer">Dit zijn vier van haar foto’s van dat ene gezin. Let op wie erop staat, hoeveel tent je ziet en waar de moeder kijkt. Welke zou jij naar de krant sturen? Klik erop en lees wat jouw keuze vertelt.</p>
+  <p class="kijkwijzer">In ongeveer tien minuten maakte ze zeven foto’s van één gezin. Dit zijn er vier. Let op wie erop staat, hoeveel tent je ziet en waar de moeder kijkt. Welke zou jij naar de krant sturen? Klik erop en lees wat die foto wel en niet laat zien.</p>
   <div class="proef"><div class="stroken" role="group" aria-label="Kies een foto">
     <button type="button" data-reeks="1" aria-pressed="false"><img src="foto/lange1.jpg" width="800" height="636" alt="Een open tent in een veld. Een meisje leunt op een schommelstoel, achterin zit een vrouw met een baby en twee kinderen." loading="lazy"><span>Foto 1</span></button>
     <button type="button" data-reeks="2" aria-pressed="false"><img src="foto/lange2.jpg" width="800" height="622" alt="Een vrouw met een slapende baby op schoot kijkt opzij. Achter haar schouder kijkt een kind mee, links staat een olielamp." loading="lazy"><span>Foto 2</span></button>
@@ -212,11 +212,11 @@
   </div>
   <p id="reeks-tekst" class="uitkomst hoog" aria-live="polite">Kies een foto.</p>
   <p class="bij">Beeld: Dorothea Lange, Library of Congress, publiek domein, verkleind: <a href="https://commons.wikimedia.org/wiki/File:Migrant_agricultural_worker%27s_family,_Nipomo,_California_ppmsca03054u.jpg" target="_blank" rel="noopener">foto 1</a>, <a href="https://commons.wikimedia.org/wiki/File:Migrant_Mother,_alternative_version_(LOC_fsa.8b29523).jpg" target="_blank" rel="noopener">foto 2</a>, <a href="https://commons.wikimedia.org/wiki/File:Migrant_Mother_sequence_by_Dorothea_Lange,_8b29525u.jpg" target="_blank" rel="noopener">foto 3</a>, <a href="https://commons.wikimedia.org/wiki/File:Lange-MigrantMother02.jpg" target="_blank" rel="noopener">foto 4</a>.</p></div>
-  <div class="echt-in"><div><p>De laatste foto werd een van de bekendste van de twintigste eeuw. Beelden uit de reeks stonden binnen een paar dagen in de krant, en de overheid stuurde <a href="https://fstoppers.com/historical/full-story-migrant-mother-and-woman-who-hated-it-904051" target="_blank" rel="noopener">ongeveer 9.000 kilo eten</a> naar het kamp. Een beeld kan dus iets in beweging zetten waar een rapport blijft liggen.</p>
-  <p>Later liet Lange een duim wegwerken die onderaan in beeld stak. Haar baas was daar tegen. Ook dat is een oude vraag: hoeveel mag je aan een foto veranderen?</p></div>
+  <div class="echt-in"><div><p>Foto 4 kreeg later de titel <i>Migrant Mother</i> en werd een van de bekendste foto’s van de twintigste eeuw. Beelden uit de reeks stonden binnen een paar dagen in de krant, en de overheid stuurde <a href="https://fstoppers.com/historical/full-story-migrant-mother-and-woman-who-hated-it-904051" target="_blank" rel="noopener">ongeveer 9.000 kilo eten</a> naar het kamp. De foto’s hadden dus meteen gevolg voor de mensen in het kamp.</p>
+  <p>Later liet Lange een duim wegwerken die onderaan in beeld stak. Haar baas bij de overheidsdienst waarvoor ze fotografeerde, was daartegen. Hoeveel je aan een foto mag veranderen, was dus toen al een twistpunt.</p></div>
   <div><p>Lange vroeg de vrouw niet naar haar naam. Pas in 1978 vond een journalist haar: Florence Owens Thompson. Ze was niet trots op de foto.</p>
   <blockquote><p>Had ze die foto maar niet gemaakt. Ik verdien er geen cent aan.</p><footer>Naar “I wish she hadn’t taken my picture. I can’t get a penny out of it.” Florence Owens Thompson, via <a href="https://en.wikipedia.org/wiki/Florence_Owens_Thompson" target="_blank" rel="noopener">Wikipedia</a></footer></blockquote>
-  <p>Lange schreef dat het gezin net de autobanden had verkocht voor eten. Volgens een zoon klopte dat niet: ze hadden geen banden om te verkopen. En toen het eten aankwam, waren zij al weg. De foto is echt, maar het verhaal eronder is omstreden. Vraag daarom bij elk beeld ook: wat vond degene die erop staat?</p></div></div>
+  <p>Lange schreef dat het gezin net de autobanden had verkocht voor eten. Volgens een zoon klopte dat niet: ze hadden geen banden om te verkopen. En toen het eten in het kamp aankwam, was het gezin al vertrokken. De foto is echt, maar het verhaal dat erbij werd verteld is omstreden. Bij een foto als deze telt daarom ook wat de persoon op de foto er zelf van vindt.</p></div></div>
 </section>
 
 
@@ -224,8 +224,8 @@
   <div class="praat">
     <h2>Een sensor is kleurenblind</h2>
     <p>Een beeldpunt telt hoeveel licht erin valt, niet welke kleur dat had. Kleur ontstaat pas door drie keer te meten: door een rood, een groen en een blauw filter.</p>
-    <p>Sergej Prokoedin-Gorski deed dat rond 1911 met drie losse opnamen kort na elkaar. Elke plaat was gewoon grijs. Leg ze hiernaast op elkaar en de emir van Buchara krijgt zijn blauwe mantel terug.</p>
-    <p>Je telefoon doet hetzelfde in één keer. Daar heeft elk putje een eigen filtertje, in een vast patroon. Twee derde van alle kleur op je foto’s is dus geschat uit de buren. Hoe je oog en je hersenen kleur maken, is weer een ander verhaal.</p>
+    <p>De Russische fotograaf Sergej Prokoedin-Gorski deed dat rond 1911 met drie losse opnamen kort na elkaar. Elke plaat was gewoon grijs. Leg je ze hiernaast op elkaar, dan zie je de blauwe mantel van de emir van Buchara, de vorst van een staat in Centraal-Azië.</p>
+    <p>Je telefoon doet hetzelfde in één keer. Op de sensor heeft elk beeldpunt een eigen filtertje, rood, groen of blauw, in een vast patroon. De twee kleuren die een beeldpunt niet meet, schat de camera uit de beeldpunten ernaast. Twee derde van alle kleur op je foto’s is dus geschat. Hoe je oog en je hersenen kleur zien, lees je op de pagina over <a href="../kleur/">kleur en licht</a>.</p>
   </div>
   <figure class="proef">
     <p class="kijkwijzer">Zet de rode, groene en blauwe plaat een voor een aan. Elke plaat is een zwart-witfoto door een gekleurd glas. Samen geven ze kleur.</p>
@@ -237,8 +237,8 @@
   <div class="diepen"><details class="diep"><summary>Het patroon van Bayer, witbalans en RAW</summary><div class="diep-in">
 <p>Bryce Bayer van Kodak vroeg in 1975 patent aan op het patroon dat bijna elke camera nu gebruikt: op vier putjes twee groene, een rode en een blauwe. Groen krijgt er twee, omdat ons oog details vooral aan die kant van het spectrum ziet.</p>
 <p>Het invullen van de ontbrekende kleuren heet <i>demosaicing</i>. Bij fijne regelmatige patronen, zoals een geruit overhemd, gaat dat mis en verschijnen er kleurbanden: moiré.</p>
-<label for="wb">Witbalans <output id="o-wb" for="wb"></output></label><input type="range" id="wb" min="0" max="100" step="1" value="50">
-<p>Schuif je hier, dan wordt rood sterker en blauw zwakker, of andersom. De camera doet dat bij elke foto, om wit papier wit te houden bij lamplicht en in de schaduw. In een RAW-bestand staan de metingen zonder die bewerking. Daarom kun je witbalans achteraf nog kiezen. In een JPEG is de keuze al gemaakt en is een deel van de tussenwaarden weg.</p>
+<label for="wb">Witbalans <output id="o-wb" for="wb">zoals bewaard</output></label><input type="range" id="wb" min="0" max="100" step="1" value="50">
+<p>Met deze schuif verander je het portret hierboven. Naar rechts wordt rood sterker en blauw zwakker, naar links andersom. De camera doet dat bij elke foto, om wit papier wit te houden bij lamplicht en in de schaduw. In een RAW-bestand staan de metingen zonder die bewerking. Daarom kun je witbalans achteraf nog kiezen. In een JPEG is de keuze al gemaakt en is een deel van de tussenwaarden weg.</p>
 </div></details></div>
 </section>
 
@@ -246,8 +246,8 @@
   <div class="praat">
     <h2>Je telefoon maakt niet één foto</h2>
     <p>De sensor van een telefoon is ongeveer zeven tot twaalf keer zo klein als die van een grote camera. Er valt dus veel minder licht op. Toch zijn avondfoto’s goed, en dat komt door rekenen.</p>
-    <p>De telefoon neemt een reeks korte foto’s. Hij schuift ze zo dat ze precies op elkaar liggen, en neemt het gemiddelde. Het onderwerp is op elke foto hetzelfde, het toeval niet. Dus dooft het toeval uit.</p>
-    <p>De eerste nachtstand van Google legde 6 tot 13 foto’s op elkaar, in hooguit zes seconden. Links zie je één losse foto, rechts het resultaat.</p>
+    <p>De telefoon neemt een reeks korte foto’s. Hij schuift ze zo dat ze precies op elkaar liggen, en neemt het gemiddelde. Het onderwerp is op elke foto hetzelfde, maar de korrel zit telkens ergens anders. Daardoor valt de korrel in het gemiddelde grotendeels weg.</p>
+    <p>De eerste nachtstand van Google legde 6 tot 13 foto’s op elkaar, in hooguit zes seconden.</p>
   </div>
   <figure class="proef">
     <p class="kijkwijzer">Links staat één korte foto, rechts het gemiddelde van een hele reeks. Neem er meer en kijk hoe de korrel rechts verdwijnt.</p>
@@ -269,8 +269,8 @@
   <h2>Is het dan nog wel een foto?</h2>
   <div class="echt-in"><div><p>Een foto was nooit de werkelijkheid zelf. Plek, kader, moment en belichting zijn keuzes, en Daguerre’s lege boulevard was die ochtend vol verkeer. Maar het licht kwam wel van iets dat er was.</p>
   <p>Dat laatste is niet meer vanzelfsprekend. Telefoons vullen stukken in, en een beeldgenerator heeft helemaal geen camera nodig. Aan het beeld zelf is dat vaak niet te zien.</p></div>
-  <div><p>Er worden nu twee wegen geprobeerd. In de Europese Unie moeten aanbieders van AI hun beelden sinds 2 augustus 2026 van een leesbaar merk voorzien, met uitstel tot 2 december 2026 voor systemen die er al waren.</p>
-  <p>De andere weg begint bij de camera. Sommige toestellen van Leica, Sony en Canon, en telefoons als de Google Pixel 10, zetten een digitale handtekening onder een foto. Die bewijst waar het bestand vandaan komt. Hij bewijst niet dat het tafereel eerlijk was, en als hij ontbreekt, zegt dat niets.</p></div></div>
+  <div><p>Er zijn nu twee manieren in gebruik om te laten zien waar een beeld vandaan komt. In de Europese Unie moeten aanbieders van AI hun beelden sinds 2 augustus 2026 van een merk voorzien dat computers kunnen lezen. Systemen die er al waren, kregen uitstel tot 2 december 2026.</p>
+  <p>De andere manier begint bij de camera. Sommige toestellen van Leica, Sony en Canon, en telefoons als de Google Pixel 10, zetten een digitale handtekening onder een foto. Die bewijst waar het bestand vandaan komt. Hij bewijst niet dat het tafereel eerlijk was, en als hij ontbreekt, zegt dat niets.</p></div></div>
 </section>
 </div>
 
@@ -315,14 +315,14 @@
 <script src="../stijl/helder.js?v=1"></script>
 <script src="tafereel.js?v=1"></script>
 <script src="donkerekamer.js?v=2"></script>
-<script src="camera.js?v=1"></script>
+<script src="camera.js?v=2"></script>
 <script src="gat.js?v=1"></script>
-<script src="doorsnede.js?v=1"></script>
-<script src="sluiter.js?v=1"></script>
-<script src="korrel.js?v=1"></script>
+<script src="doorsnede.js?v=2"></script>
+<script src="sluiter.js?v=2"></script>
+<script src="korrel.js?v=2"></script>
 <script src="ruil.js?v=1"></script>
-<script src="plek.js?v=1"></script>
-<script src="reeks.js?v=1"></script>
+<script src="plek.js?v=2"></script>
+<script src="reeks.js?v=2"></script>
     <script src="kleur.js?v=1"></script>
 <script src="verdieping.js?v=1"></script>
 <script src="eindtoets.js?v=1"></script>
