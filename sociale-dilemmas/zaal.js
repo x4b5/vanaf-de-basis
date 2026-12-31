@@ -32,9 +32,9 @@
   function vertel() {
     const n = telt(), z = M.zicht(staat, JIJ), ik = staat[JIJ]; let t;
     if (!n) t = gezien ? 'Iedereen zit weer. Je ziet precies zoveel als toen iedereen stond, en niemand heeft zere benen.' : 'Iedereen zit en iedereen ziet het podium. Tik op iemand om die te laten opstaan, of begin met jezelf.';
-    else if (staat.every((s, i) => s || !i || i === JIJ)) { gezien = true; t = ik ? 'Bijna de hele zaal staat. Niemand ziet meer dan toen iedereen zat, alleen worden de benen moe. Ga jij weer zitten?' : 'Jij zit weer, en je ziet alleen ruggen. De rest blijft staan. In je eentje stoppen helpt niet.'; }
-    else if (ik) t = z === 2 ? 'Jij ziet nu meer dan daarnet. Iedereen achter jou ziet alleen jouw rug. Wat zouden zij doen?' : 'Je staat en je ziet het podium weer, maar niet beter dan toen iedereen zat.';
-    else t = z ? 'Voor jou verandert er nog niets. Wie achter een staande persoon zit, ziet niets meer.' : 'Er staat iemand voor je. Zittend zie je niets meer. Opstaan lost het op, voor jou.';
+    else if (staat.every((s, i) => s || !i || i === JIJ)) { gezien = true; t = ik ? 'Bijna de hele zaal staat. Jij ziet niet meer dan toen iedereen zat, en je benen worden moe. Wat gebeurt er als jij weer gaat zitten?' : 'Jij zit weer, en je ziet alleen ruggen. De rest blijft staan. In je eentje stoppen helpt niet.'; }
+    else if (ik) t = z === 2 ? 'Jij ziet nu meer dan daarnet. Wie achter jou blijft zitten, ziet alleen ruggen. Daarom staan zij straks ook op.' : 'Je staat en je ziet het podium weer, maar niet beter dan toen iedereen zat.';
+    else t = z ? 'Voor jou verandert er nog niets. Wie achter een staande persoon zit, ziet niets meer.' : 'Er staat iemand voor je. Zolang jij zit, zie je niets meer. Sta je ook op, dan zie je het podium weer, maar wie achter jou zit niet.';
     $('zaal-tekst').textContent = t; $('zaal-op').textContent = ik ? 'Ga zitten' : 'Sta op'; $('zaal-loop').disabled = !n || n >= N - 1;
   }
   const stop = () => clearTimeout(bezig), wissel = i => { stop(); staat[i] = !staat[i]; teken(); };

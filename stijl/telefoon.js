@@ -9,8 +9,9 @@
   const boven = e => e.getBoundingClientRect().top + scrollY;
 
   /* ---------- 1. inhoud ---------- */
-  const vak = maak('div', 'tel-knoppen'), open = maak('button', '', '☰ Inhoud'), terug = maak('button', 'tel-terug', '↩ Terug');
-  terug.hidden = true; terug.setAttribute('aria-label', 'Terug naar waar je was'); open.setAttribute('aria-haspopup', 'dialog'); vak.append(terug, open);
+  // een klein rondje zonder woord, zodat de knop weinig van een tekening bedekt
+  const vak = maak('div', 'tel-knoppen'), open = maak('button', 'tel-inhoud', '☰'), terug = maak('button', 'tel-terug', '↩ Terug');
+  open.setAttribute('aria-label', 'Inhoud'); terug.hidden = true; terug.setAttribute('aria-label', 'Terug naar waar je was'); open.setAttribute('aria-haspopup', 'dialog'); vak.append(terug, open);
   const blad = maak('dialog', 'tel-blad'), kop = maak('div', 'tel-boven'), lijst = maak('ol'); blad.setAttribute('aria-label', 'Inhoud van deze pagina');
   const naarBoven = maak('button', '', '↑ Begin'), dicht = maak('button', 'tel-dicht', 'Sluit');
   const deur = document.querySelector('a.terug, a[href="../"]');

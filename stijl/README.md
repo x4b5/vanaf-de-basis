@@ -165,10 +165,10 @@ en schuiven die erbij horen. De stijl staat in `helder.css`.
 
 ## Op een telefoon: minder terugvegen
 
-Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=1">` na `helder.css`, en
-`<script src="../stijl/telefoon.js?v=1"></script>` als laatste script. Verder hoef je niets te doen. Op een breed scherm gebeurt er niets.
+Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=2">` na `helder.css`, en
+`<script src="../stijl/telefoon.js?v=2"></script>` als laatste script. Verder hoef je niets te doen. Op een breed scherm gebeurt er niets.
 
-- **Inhoud.** Rechtsonder staat een vaste knop met alle kopjes (`h2`, en ook `h3` als een onderdeel langer is dan zes schermen).
+- **Inhoud.** Rechtsonder staat een vaste ronde knop (☰, zonder woord, zodat hij weinig van een tekening bedekt) met alle kopjes (`h2`, en ook `h3` als een onderdeel langer is dan zes schermen).
   Na een sprong staat er een halve minuut een knop *Terug* naast. Pagina's korter dan vijf schermen, of met minder dan drie kopjes, krijgen de knop niet.
 - **Kijkraam.** Sleep je aan een `input type=range` terwijl de tekening die verandert buiten beeld staat, dan komt er een kleine kopie in beeld.
   Dat werkt voor `svg` en `canvas` in hetzelfde onderdeel (`figure`, `.proef`, `section` of `article`).
