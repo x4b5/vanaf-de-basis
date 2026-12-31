@@ -20,7 +20,7 @@
 
   /* slijtage: haarfijne barsten met de nerf mee, en schilfers waar het hout doorheen komt */
   const sleet = tegel(360, 300, c => { for (let i = 0; i < 46; i++) { const x = kans() * 360, y = kans() * 300, l = 20 + kans() * 90; c.strokeStyle = `rgb(110 66 26 / ${.1 + kans() * .16})`; c.lineWidth = .4 + kans() * .5; for (const d of [0, -360]) { c.beginPath(); c.moveTo(x + d, y); c.quadraticCurveTo(x + d + l / 2, y + kans() * 3 - 1.5, x + d + l, y + 1); c.stroke(); } }
-    for (let i = 0; i < 34; i++) { const x = 8 + kans() * 344, y = 8 + kans() * 284, r = .8 + kans() ** 3 * 4.6; c.fillStyle = kans() > .3 ? '#e9d2a8d0' : '#c79f68b0'; c.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 2 * Math.PI, m = r * (.55 + kans() * .7); c.lineTo(x + Math.cos(a) * m * 1.9, y + Math.sin(a) * m * .7); } c.fill(); c.strokeStyle = '#6b3f1a40'; c.lineWidth = .5; c.stroke(); } });
+    for (let i = 0; i < 34; i++) { const x = 8 + kans() * 344, y = 8 + kans() * 284, r = .8 + kans() ** 3 * 3.4; c.fillStyle = kans() > .3 ? '#e9d2a8d0' : '#c79f68b0'; c.beginPath(); for (let k = 0; k < 8; k++) { const a = k / 8 * 2 * Math.PI, m = r * (.55 + kans() * .7); c.lineTo(x + Math.cos(a) * m * 1.9, y + Math.sin(a) * m * .7); } c.fill(); c.strokeStyle = '#6b3f1a40'; c.lineWidth = .5; c.stroke(); } });
   const ruw = tegel(360, 120, c => { c.fillStyle = '#a9713f'; c.fillRect(0, 0, 360, 120); nerf(360, 120, '66 32 10', .42, 5)(c); for (let i = 0; i < 40; i++) { c.fillStyle = `rgb(255 226 180 / ${.05 + kans() * .12})`; c.fillRect(kans() * 300, kans() * 120, 20 + kans() * 60, 1); } });
   const st = document.documentElement.style; st.setProperty('--sleet', `url("${sleet.toDataURL()}")`); st.setProperty('--ruw', `url("${ruw.toDataURL()}")`);
 })();

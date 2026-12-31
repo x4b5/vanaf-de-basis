@@ -8,16 +8,17 @@
     for (const [aantal, k, sterk, r0] of wolken) for (let i = 0; i < aantal; i++) { const x = kans() * n, y = kans() * n, r = r0 * (.4 + kans()); rond(() => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgb(${k} / ${sterk})`); g.addColorStop(1, `rgb(${k} / 0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }); }
     for (const [aantal, k, sterk, dik] of aders) for (let i = 0; i < aantal; i++) { let x = kans() * n, y = kans() * n, h = kans() * 7; const p = [[x, y]]; for (let j = 0; j < 9; j++) { h += (kans() - .5) * 1.3; x += Math.cos(h) * n / 11; y += Math.sin(h) * n / 11; p.push([x, y]); } const a = sterk * (.5 + kans() * .7), w = dik * (.4 + kans()); rond(() => { c.strokeStyle = `rgb(${k} / ${a})`; c.lineWidth = w; c.lineJoin = 'round'; c.beginPath(); p.forEach(m => c.lineTo(...m)); c.stroke(); }); }
     return z.toDataURL(); };
-  const S = { blad: steen(260, [[26, '255 255 255', .3, 46], [22, '60 120 70', .13, 40]], [[9, '255 255 255', .55, 1.5], [7, '50 110 65', .22, 1]]), marmer: steen(150, [[14, '120 130 125', .1, 34]], [[8, '110 122 120', .32, 1], [3, '200 160 90', .3, .8]]), kleur: steen(120, [[20, '255 255 255', .22, 20], [22, '40 0 10', .22, 16]], [[5, '255 240 220', .5, .8], [5, '40 0 10', .3, .7]]) }, N = { blad: 260, marmer: 150, kleur: 120 };
+  const S = { blad: steen(260, [[26, '255 255 255', .3, 46], [22, '60 120 70', .13, 40]], [[9, '255 255 255', .55, 1.5], [7, '50 110 65', .22, 1]]), marmer: steen(150, [[14, '120 130 125', .1, 34]], [[8, '110 122 120', .32, 1], [3, '200 160 90', .3, .8]]), kleur: steen(120, [[20, '255 255 255', .22, 20], [18, '40 0 10', .13, 16]], [[5, '255 240 220', .5, .8], [5, '40 0 10', .3, .7]]) }, N = { blad: 260, marmer: 150, kleur: 120 };
   document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.keys(S).map(k => `<pattern id="k-${k}" width="${N[k]}" height="${N[k]}" patternUnits="userSpaceOnUse"><image href="${S[k]}" width="${N[k]}" height="${N[k]}"/></pattern>`).join('')}</defs></svg>`);
   const kopie = (v, o) => { const z = v.cloneNode(false); z.removeAttribute('stroke'); z.removeAttribute('stroke-width'); z.setAttribute('class', 'inleg'); z.setAttribute('pointer-events', 'none'); for (const a in o) z.setAttribute(a, o[a]); return z; };
   const TINT = { [T.ROOD]: ['#d3222a', '#c71c27', '#dc3a34', '#bf1d2c'], [T.WIT]: ['#ffffff', '#f7f8f3', '#fdfcf6', '#f1f4ee'], [T.GEEL]: ['#ffc928', '#f9bf1c', '#ffd24a'], [T.BLAUW]: ['#2456d6', '#1f4cc4', '#3465dd'] };
   function leg(svg) {
     if (!svg.firstElementChild || svg.querySelector('.inleg')) return;
     [...svg.querySelectorAll('rect, circle, path')].forEach((v, i) => {
-      const kl = v.getAttribute('fill') || 'none'; if (i === 0) { v.after(kopie(v, { fill: 'url(#k-blad)' })); return; } if (kl === 'none' || kl === 'transparent' || v.getAttribute('fill-opacity') || v.getAttribute('opacity')) return;
+      let kl = v.getAttribute('fill') || 'none'; if (/^#fff$/i.test(kl)) kl = T.WIT; if (i === 0) { v.after(kopie(v, { fill: 'url(#k-blad)' })); return; } if (kl === 'none' || kl === 'transparent' || v.getAttribute('fill-opacity') || v.getAttribute('opacity')) return;
       const rond = v.tagName === 'circle', maat = rond ? 2 * +v.getAttribute('r') : Math.min(+v.getAttribute('width') || 99, +v.getAttribute('height') || 99);
       if (rond && maat < 18) { const t = TINT[kl]; if (t) v.setAttribute('fill', t[(i * 7 + (i >> 3)) % t.length]); return; }
+      if (kl === T.LAKEN) { v.after(kopie(v, { fill: 'url(#k-blad)' })); return; } // vlakje achter tekst: loopt door in het blad
       if (maat < 5) return; const z = [kopie(v, { fill: `url(#${kl === T.WIT ? 'k-marmer' : 'k-kleur'})` })];
       if (!v.getAttribute('stroke') && maat < 200) z.push(kopie(v, { fill: 'none', stroke: T.INKT, 'stroke-opacity': .5, 'stroke-width': .9 })); v.after(...z);
     });
