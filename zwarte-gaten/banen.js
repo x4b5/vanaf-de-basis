@@ -2,7 +2,7 @@
    In eigen tijd is de baan van een vallend ding: x'' = -(1/2) x/r³ · (1 + 3h²/r²). Zonder de laatste term is het Newton. */
 (function () {
   'use strict';
-  const { $, nu, bij, C, INKT, RASTER, ROZE, BLAUW, GROEN, rondaf, veel, getal, duur, canvas, loop, doek, pad, tekst, punten, rond } = window.Gat, el = $('p-baan');
+  const { $, nu, bij, C, INKT, RASTER, ROZE, BLAUW, GROEN, rondaf, veel, getal, duur, canvas, loop, doek, pad, tekst, punten, rond, PAPIER, LIJN, stipDoek, korrelDoek } = window.Gat, el = $('p-baan');
   /* start dwars op de straal, met lokale snelheid v */
   function reken(r0, v, gr) {
     const g = 1 / Math.sqrt(1 - v * v), h = r0 * g * v, E = gr ? Math.sqrt(1 - 1 / r0) * g : 0; let x = r0, y = 0, vx = 0, vy = h / r0, t = 0, hoek = 0; const p = [[x, y]]; let einde = 'blijft', ver = r0, dicht = r0;
@@ -24,11 +24,11 @@
   }
   loop(el, dt => {
     const { c, b, h } = canvas(el), mx = b / 2, my = h / 2; schaal += (doel - schaal) * Math.min(1, dt * 5); const s = Math.min(b, h) / 2 / schaal, X = p => mx + p[0] * s, Y = p => my - p[1] * s;
-    c.fillStyle = '#fff'; c.fillRect(0, 0, b, h); c.lineWidth = 1; c.strokeStyle = '#d5deff'; c.beginPath(); const vak = schaal > 60 ? 20 : schaal > 24 ? 10 : schaal > 12 ? 5 : 2, stap = vak * s; for (let x = mx % stap; x < b; x += stap) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = my % stap; y < h; y += stap) { c.moveTo(0, y); c.lineTo(b, y); } c.stroke();
-    c.fillStyle = 'rgb(11 143 106 / .12)'; c.beginPath(); c.arc(mx, my, 3 * s, 0, 7); c.fill(); c.strokeStyle = GROEN; c.lineWidth = 2; c.setLineDash([3, 6]); c.stroke();
+    c.fillStyle = PAPIER; c.fillRect(0, 0, b, h); c.lineWidth = 1; c.strokeStyle = LIJN; c.beginPath(); const vak = schaal > 60 ? 20 : schaal > 24 ? 10 : schaal > 12 ? 5 : 2, stap = vak * s; for (let x = mx % stap; x < b; x += stap) { c.moveTo(x, 0); c.lineTo(x, h); } for (let y = my % stap; y < h; y += stap) { c.moveTo(0, y); c.lineTo(b, y); } c.stroke();
+    if (Math.abs(doel - schaal) < 0.4) stipDoek(c, mx, my, Math.max(3, s), Math.min(b, h) * 0.62, '#a9bcff'); c.fillStyle = 'rgb(11 143 106 / .2)'; c.beginPath(); c.arc(mx, my, 3 * s, 0, 7); c.fill(); c.strokeStyle = GROEN; c.lineWidth = 2; c.setLineDash([3, 6]); c.stroke();
     c.strokeStyle = BLAUW; c.setLineDash([9, 8]); c.lineWidth = 2.5; c.beginPath(); N.p.forEach((p, j) => j ? c.lineTo(X(p), Y(p)) : c.moveTo(X(p), Y(p))); c.stroke(); c.setLineDash([]);
-    i = Math.min(E.p.length - 1, i + dt * 330); const n = Math.floor(i); c.strokeStyle = ROZE; c.lineWidth = 3; c.beginPath(); for (let j = 0; j <= n; j++) j ? c.lineTo(X(E.p[j]), Y(E.p[j])) : c.moveTo(X(E.p[0]), Y(E.p[0])); c.stroke();
-    c.fillStyle = INKT; c.beginPath(); c.arc(mx, my, Math.max(2.5, s), 0, 7); c.fill(); const p = E.p[n]; if (Math.hypot(...p) > 1) { c.fillStyle = ROZE; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(X(p), Y(p), 9, 0, 7); c.fill(); c.stroke(); }
+    i = Math.min(E.p.length - 1, i + dt * 330); const n = Math.floor(i); const spoor = new Path2D(); for (let j = 0; j <= n; j++) j ? spoor.lineTo(X(E.p[j]), Y(E.p[j])) : spoor.moveTo(X(E.p[0]), Y(E.p[0])); c.save(); c.translate(2.5, 3); c.strokeStyle = '#ffc53d'; c.lineWidth = 5; c.stroke(spoor); c.restore(); c.strokeStyle = ROZE; c.lineWidth = 4; c.stroke(spoor);
+    const gr = Math.max(2.5, s); c.fillStyle = window.Gat.LICHT; c.beginPath(); c.arc(mx - gr * 0.06, my - gr * 0.05, gr * 1.14 + 1, 0, 7); c.fill(); c.fillStyle = INKT; c.beginPath(); c.arc(mx, my, gr, 0, 7); c.fill(); if (Math.hypot(...E.p[n]) <= 1) korrelDoek(c, b, h); const p = E.p[n]; if (Math.hypot(...p) > 1) { c.fillStyle = ROZE; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(X(p), Y(p), 9, 0, 7); c.fill(); c.stroke(); korrelDoek(c, b, h); }
   });
   ['baan-r', 'baan-v'].forEach(k => $(k).addEventListener('input', zet)); $('baan-weer').addEventListener('click', () => { i = 0; }); bij(zet);
 

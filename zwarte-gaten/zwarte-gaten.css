@@ -1,4 +1,4 @@
-/* Zwarte gaten: ruitjespapier dat krom trekt. Blauw is ruimte, oranje is licht, roze is wie of wat valt, groen is een stabiele baan.
+/* Zwarte gaten: zeefdruk op roomwit papier. Blauw is ruimte, oranje is licht, roze is wie of wat valt, groen is een stabiele baan.
    Alleen het gat zelf is bijna zwart. De vier themakleuren horen ook in ../stijl/helder.css (voor de deur op de voorpagina). */
 [data-onderwerp=zwarte-gaten] { --kleur: #7f9bff; --ti: #0d1036; --fel: #ffc53d; --al: #2b37b8; --titel: "Anybody", "Arial Narrow", sans-serif; }
 h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; } h2 { font-size: clamp(1.75rem, 3.3vw, 2.625rem); line-height: 1.1; } h3 { font-size: 1.4375rem; }
@@ -26,7 +26,7 @@ main > .venster { padding-bottom: 12px; } .gat-tekst { max-width: 52rem; margin:
 .stukken { display: grid; grid-template-columns: minmax(0, 1fr); gap: 104px; padding-block: 88px; } .stuk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 60px; align-items: start; }
 .stuk.om { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } .stuk.om > .praat { order: 2; } .stuk.om > .proef { order: 1; } .stuk > .diepen { grid-column: 1 / -1; order: 3; }
 .praat > * + * { margin-top: 14px; } .praat .foto { margin-top: 26px; } .diepte { font-weight: 600; font-size: .9375rem; line-height: 1.4; color: var(--al); } @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .diepte { color: var(--kleur); } } :root[data-theme=dark] .diepte { color: var(--kleur); }
-.proef { padding: 20px; border-radius: 6px; background: var(--papier-diep); min-width: 0; } .proef > * + * { margin-top: 12px; } .proef > svg, .proef > canvas { display: block; width: 100%; border-radius: 4px; background: #fff; }
+.proef { padding: 20px; border-radius: 6px; background: var(--papier-diep); min-width: 0; } .proef > * + * { margin-top: 12px; } .proef > svg, .proef > canvas { display: block; width: 100%; border-radius: 4px; background: #fff3da; }
 #p-baan { height: 420px; } #p-pers { height: 400px; } #p-flits { height: 400px; }
 .proef svg text, .diep svg text { fill: var(--ti); } .uitkomst { font-weight: 600; min-height: 3.2em; } .hoog { min-height: 4.8em; } output { font: 700 1.125rem/1.3 var(--titel); text-align: right; white-space: normal; font-variant-numeric: tabular-nums; }
 input[type=range] { background: linear-gradient(var(--al), var(--al)) center / 100% 4px no-repeat, repeating-linear-gradient(90deg, var(--al) 0 2px, transparent 2px 10%) center / 100% 16px no-repeat; }
@@ -38,7 +38,7 @@ input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; border: 0; 
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .l.blauw { border-color: #8fa3ff; } :root:not([data-theme=light]) .l.roze { border-color: #ff5aa9; } :root:not([data-theme=light]) .l.groen { border-color: #3fd6a8; } :root:not([data-theme=light]) .legenda i:not(.l) { border-color: #fff; } }
 
 main > .snee { background: var(--band); padding: 64px 0; } main > .val { background: var(--papier-diep); padding: 72px 0; } main > .bewijs { padding: 88px 0 0; }
-.snee .kolom > * + *, .val .kolom > * + *, .bewijs > .kolom > * + * { margin-top: 18px; } .bij-snee { max-width: 46rem; } .snee .plaat svg { border-radius: 6px; background: #fff; } #p-snee [data-cijfer] { cursor: pointer; } .snee figcaption { max-width: 52rem; color: var(--inkt); } .snee .uitkomst { max-width: 52rem; }
+.snee .kolom > * + *, .val .kolom > * + *, .bewijs > .kolom > * + * { margin-top: 18px; } .bij-snee { max-width: 46rem; } .snee .plaat svg { border-radius: 6px; background: #fff3da; } #p-snee [data-cijfer] { cursor: pointer; } .snee figcaption { max-width: 52rem; color: var(--inkt); } .snee .uitkomst { max-width: 52rem; }
 .twee > div > * + * { margin-top: 18px !important; } .twee .foto img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 20% 25%; } .twee { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 24px 48px; align-items: start; margin-top: 32px !important; } .twee figcaption { color: var(--inkt); } .foto img { border-radius: 6px; } .smal { max-width: 260px; }
 .tweeluik { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .val .proef { background: var(--papier); } .val label { max-width: none; } .kolommen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: start; }
 .bewijs .stuk { margin-top: 44px !important; } .bewijs .stuk + .stuk { margin-top: 88px !important; } .paar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .bewijs .stukken { padding-bottom: 0; }

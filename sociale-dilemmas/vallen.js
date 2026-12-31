@@ -1,14 +1,15 @@
 /* De meent, de belastingrace, de honderd werelden en het raadspel met gevallen. */
 (function () {
   'use strict';
-  const { K, $, f1, nl, pad, streep, rond, vak, tekst, doek, pion, schuif, opnieuw } = T;
+  const { K, $, f1, nl, pad, streep, rond, vak, tekst, doek, pion, schuif, opnieuw, verf, schaduw, bol, vouw, staaf, gleuf, zuil } = T;
 
   /* ---------- een koe erbij ---------- */
-  const koe = (x, y, s, kleur) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})">${vak(-20, -24, 34, 18, kleur, 6)}${vak(-17, -8, 5, 13, kleur)}${vak(6, -8, 5, 13, kleur)}${pad('M12 -26l13 -5l5 9l-5 6l-13 0z', kleur)}${pad('M14 -28l-3 -6M21 -30l3 -6', 'none', 2.5, kleur)}${pad('M-20 -20q-7 3 -5 14', 'none', 2.5, kleur)}${rond(22, -23, 1.6, '#fff')}</g>`;
+  /* een koe van klei, met de licht- en schaduwkant van een beeldje */
+  const koe = (x, y, s) => { const W = '#fbf3e6', V = '#5b3a66', w = verf('g', W), p = verf('r', '#eadcc8'); return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})">${schaduw(3, 5, 34, 5)}${vak(-18, -10, 6, 15, verf('r', '#c9b59c'), 2)}${vak(7, -10, 6, 15, verf('r', '#c9b59c'), 2)}${vak(-22, -26, 38, 20, w, 9)}${pad('M-16 -25.5Q-6 -28 -4 -20Q-6 -12 -13 -14Q-21 -17 -16 -25.5ZM3 -26Q12 -27 14 -20Q10 -15 5 -18Z', V)}${pad('M-5 -7q4 6 9 0z', '#f0a7a0')}${vak(-22, -9, 6, 14, p, 2)}${vak(3, -9, 6, 14, p, 2)}${pad('M-21 -20q-8 2 -6 15', 'none', 2.4, '#d8c6ac')}${rond(-27, -5, 2.2, V)}${pad('M11 -27C13 -37 24 -37 28 -30Q32 -23 27 -19Q18 -16 13 -20Z', w)}${pad('M16 -34q-5 -3 -4 -8M24 -35q4 -3 3 -8', 'none', 2.6, '#e0b36a')}${pad('M13 -31q-7 -1 -8 4q5 2 9 -1z', V)}${`<ellipse cx="28" cy="-22.5" rx="4.2" ry="3.6" fill="#f0a7a0"/>`}${rond(22, -28, 1.5, K.inkt)}</g>`; };
   const Pk = $('p-koe'), sN = schuif('boeren', v => v === 1 ? 'alleen jij' : `jij en ${v - 1} anderen`, () => tekenK());
   function tekenK() {
-    const n = sN.v, b = doek(Pk, 236), net = M.koe(n), sch = 2 / n, m = (b - 4) / 2.2; let u = vak(0, 0, b, 74, K.gras, 4) + koe(b / 2, 64, 1.5, K.inkt);
-    [['Extra melk voor jou', 1, K.geel, ''], ['Minder gras voor jou', sch, K.rood, ''], ['Minder gras voor de anderen samen', 2 - sch, '#f3b1a7', '']].forEach(([t, v, k], i) => { const y = 108 + i * 48; u += tekst(2, y - 6, `${t}: ${nl(v * 100)} euro`, { aan: 'start', maat: 15 }) + vak(2, y, m * v, 20, k, 3, 2); });
+    const n = sN.v, b = doek(Pk, 236), net = M.koe(n), sch = 2 / n, m = (b - 4) / 2.2; let u = vak(0, 0, b, 76, 'url(#v-wand)', 4) + pad(`M0 58Q${b * 0.25} 46 ${b * 0.5} 54T${b} 50V76H0Z`, '#a9d27e') + pad(`M0 66Q${b * 0.3} 56 ${b * 0.6} 63T${b} 60V76H0Z`, K.groen) + koe(b / 2, 62, 1.22);
+    [['Extra melk voor jou', 1, K.geel, ''], ['Minder gras voor jou', sch, K.rood, ''], ['Minder gras voor de anderen samen', 2 - sch, '#f3b1a7', '']].forEach(([t, v, k], i) => { const y = 108 + i * 48; u += tekst(2, y - 6, `${t}: ${nl(v * 100)} euro`, { aan: 'start', maat: 15 }) + staaf(2, y, m * v, 20, k); });
     Pk.innerHTML = u;
     $('koe-tekst').textContent = n === 1 ? 'De weide is van jou alleen. De koe levert jou 100 euro op en kost jou 200 euro aan gras. Je zet haar er dus niet bij.' : n === 2 ? 'Met z’n tweeën draag je zelf de helft van de schade, 100 euro. Dat is precies wat de koe je oplevert, dus voor jou maakt het niets uit. Samen gaan jullie er wel 100 euro op achteruit.' : `Jij houdt er ${nl(net * 100)} euro aan over, terwijl jullie er samen 100 euro op achteruitgaan. Wie alleen naar zijn eigen voordeel kijkt, zet de koe er dus bij. Doen alle boeren dat, dan raakt de weide kaal.`;
   }
@@ -21,7 +22,7 @@
   $('ostrom').addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (!g) return; gok = g.dataset.k; [...$('ostrom').children].forEach(x => x.setAttribute('aria-pressed', x === g)); tekenO(); $('ostrom-tekst').textContent = `${gok === 'zelf' ? 'Dat klopt.' : `Jij koos ‘${O.find(o => o[0] === gok)[1].toLowerCase()}’.`} Groepen die eerst praatten en daarna zelf voor boetes kozen, verdienden samen 90% van het hoogst haalbare. Boetes zonder overleg werkten het slechtst: het straffen kostte meer geld dan het opleverde.`; });
   function tekenO() {
     const b = doek(Po, 5 * 54 + 6); let u = '';
-    O.forEach(([k, n, , v], i) => { const y = 22 + i * 54; u += tekst(2, y - 5, n, { aan: 'start', maat: 15, vet: k === gok ? 600 : 400 }) + vak(2, y, b - 4, 24, '#efe5cf', 3); if (gok) u += vak(2, y, (b - 4) * v / 100, 24, K.groen, 3, k === gok ? 3 : 0) + tekst(Math.max(12, (b - 4) * v / 100 + 10) + (v > 80 ? -52 : 0), y + 18, `${v}%`, { aan: 'start', vet: 600, maat: 15, kleur: v > 80 ? '#fff' : '' }); else u += tekst(b / 2, y + 18, '?', { vet: 600 }); });
+    O.forEach(([k, n, , v], i) => { const y = 22 + i * 54; u += tekst(2, y - 5, n, { aan: 'start', maat: 15, vet: k === gok ? 600 : 400 }) + gleuf(2, y, b - 4, 24); if (gok) u += staaf(2, y, (b - 4) * v / 100, 24, k === gok ? '#2f7d14' : K.groen) + tekst(Math.max(12, (b - 4) * v / 100 + 10) + (v > 80 ? -52 : 0), y + 18, `${v}%`, { aan: 'start', vet: 600, maat: 15, kleur: v > 80 ? '#fff' : '' }); else u += tekst(b / 2, y + 18, '?', { vet: 600 }); });
     Po.innerHTML = u;
   }
   opnieuw(tekenO);
@@ -32,7 +33,7 @@
   function opnieuwR() { t = Array(R.n).fill(R.begin); jaar = 0; som = 0; hist = []; sT.zet(R.begin); tekenR(); }
   function tekenR() {
     const smal = Pr.clientWidth < 520, H = 330, b = doek(Pr, H), d = M.deel(t), o = M.opbrengst(t), st = b / R.n, y0 = 176, w = Math.min(64, st * 0.72); let u = tekst(0, 16, 'Belasting op winst', { aan: 'start', vet: 600, maat: 15 }) + tekst(0, 222, 'Wat de schatkist nu per jaar krijgt', { aan: 'start', vet: 600, maat: 15 });
-    t.forEach((x, i) => { const cx = st * (i + 0.5), h = x * 3.4, h2 = o[i] * 1.4; u += vak(cx - w / 2, y0 - h, w, h, i ? '#b9a5c2' : K.geel, 3, i ? 0 : 2.5) + tekst(cx, y0 - h - 7, `${nl(x, 1)}%`, { vet: 600, maat: smal ? 14 : 16 }) + tekst(cx, y0 + 19, smal && i ? i + 1 : LAND[i], { maat: 14, vet: i ? 400 : 600 }) + vak(cx - w / 2, 316 - h2, w, h2, K.groen, 3, i ? 0 : 2.5) + tekst(cx, 310 - h2, nl(o[i], 0), { vet: 600, maat: 14 }); });
+    t.forEach((x, i) => { const cx = st * (i + 0.5), h = x * 3.4, h2 = o[i] * 1.4; u += zuil(cx - w / 2, y0, w, h, i ? '#b08cc0' : K.geel, 7) + tekst(cx + 2, y0 - h - 11, `${nl(x, 1)}%`, { vet: 600, maat: smal ? 14 : 16 }) + tekst(cx, y0 + 19, smal && i ? i + 1 : LAND[i], { maat: 14, vet: i ? 400 : 600 }) + zuil(cx - w / 2, 316, w, h2, K.groen, 7) + tekst(cx + 2, 305 - h2, nl(o[i], 0), { vet: 600, maat: 14 }); });
     u += streep(0, y0, b, y0, 2) + streep(0, 316, b, 316, 2) + streep(0, y0 - R.begin * 3.4, b, y0 - R.begin * 3.4, 1.5, K.inkt, 'stroke-dasharray="2 7"'); if (sB.v) u += streep(0, y0 - sB.v * 3.4, b, y0 - sB.v * 3.4, 3, K.blauw);
     Pr.innerHTML = u; const af = jaar >= R.rondes, best = M.beste(t, 0, sB.v);
     $('race-verder').disabled = af; $('race-verder').textContent = af ? 'Afgelopen' : `Leg jaar ${jaar + 1} vast`;
@@ -47,10 +48,10 @@
   /* ---------- honderd werelden ---------- */
   const Pw = $('p-werelden'), sP = schuif('partijen', v => v, () => tekenW()), sW = schuif('woord', v => `${v}%`, () => tekenW());
   function tekenW() {
-    const n = sP.v, p = sW.v / 100, goed = Math.round(M.allen(n, p) * 100), b = doek(Pw, 10), kol = b < 460 ? 10 : 20, rijen = 100 / kol, c = Math.min(b / kol, 34), H = rijen * c + 4, x0 = (b - kol * c) / 2; doek(Pw, H); let u = '';
+    const n = sP.v, p = sW.v / 100, goed = Math.round(M.allen(n, p) * 100), b = doek(Pw, 10), kol = b < 460 ? 10 : 20, rijen = 100 / kol, c = Math.min(b / kol, 34), H = rijen * c + 16, x0 = (b - kol * c) / 2; doek(Pw, H); let u = vak(x0 - 2, 0, kol * c + 4, H, '#c98d50', 8) + vak(x0 + 4, 6, kol * c - 8, H - 12, '#f6ead6', 5) + pad(`M${x0 + 8} 9H${x0 + kol * c - 8}`, 'none', 5, '#dfc9a6');
     /* de goede werelden liggen verspreid, op een vaste volgorde */
     const orde = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100), aan = new Set(orde.slice(0, goed));
-    for (let i = 0; i < 100; i++) { const x = x0 + (i % kol + 0.5) * c, y = (Math.floor(i / kol) + 0.5) * c + 2; u += aan.has(i) ? rond(x, y, c * 0.36, K.blauw) : pad(`M${f1(x)} ${f1(y - c * 0.38)}L${f1(x + c * 0.38)} ${f1(y + c * 0.32)}H${f1(x - c * 0.38)}Z`, K.rood); }
+    for (let i = 0; i < 100; i++) { const x = x0 + (i % kol + 0.5) * c, y = (Math.floor(i / kol) + 0.5) * c + 8; u += schaduw(x + c * 0.09, y + c * 0.29, c * 0.4, c * 0.15) + (aan.has(i) ? bol(x, y, c * 0.34, K.blauw) : vouw([x, y - c * 0.4], [x - c * 0.36, y + c * 0.24], [x + c * 0.08, y + c * 0.36], [x + c * 0.37, y + c * 0.22], K.rood)); }
     Pw.innerHTML = u;
     $('werelden-tekst').textContent = `In ${goed} van de 100 werelden houdt iedereen zich aan de afspraak. In ${100 - goed} werelden breekt minstens één partij de afspraak.` + (n > 10 && sW.v >= 90 && goed < 50 ? ' Elke partij apart is bijna altijd te vertrouwen, maar bij zoveel partijen breekt er meestal toch één de afspraak.' : n === 2 && goed >= 80 ? ' Met maar twee partijen gaat het meestal goed.' : '');
   }
