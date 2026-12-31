@@ -31,9 +31,9 @@
     });
   }
   const volg = svg => { const k = new MutationObserver(() => { bewerk(svg); k.takeRecords(); }); k.observe(svg, { childList: true, subtree: true }); bewerk(svg); };
-  /* de bakstenen muur, met onderaan verf die naar beneden is gelopen */
-  const drup = [[7, 9, '#ffcf3f'], [16, 5, '#ffcf3f'], [27, 12, '#ffcf3f'], [46, 12, '#d23f2c'], [55, 7, '#d23f2c'], [65, 5, '#d23f2c'], [90, 6, '#2f6fb5'], [100, 13, '#2f6fb5'], [112, 8, '#2f6fb5'], [137, 6, '#2f8f55'], [147, 11, '#2f8f55'], [159, 7, '#2f8f55']];
+  /* de bakstenen muur, met onderaan witkalk die naar beneden is gelopen */
+  const drup = [[6, 9, 2], [13, 5, 1.4], [30, 14, 2.4], [38, 6, 1.5], [61, 8, 1.8], [70, 12, 2.2], [77, 5, 1.3], [101, 6, 1.6], [109, 13, 2.2], [131, 9, 1.9], [139, 4, 1.3], [158, 11, 2.2], [167, 6, 1.5]];
   document.documentElement.style.setProperty('--muur', `url("${muur}")`);
-  document.documentElement.style.setProperty('--druppels', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="16">${[[0, 36, '#ffcf3f'], [38, 34, '#d23f2c'], [82, 38, '#2f6fb5'], [130, 36, '#2f8f55']].map(([x, b, k]) => `<rect x="${x}" width="${b}" height="3.500" rx="1.500" fill="${k}"/>`).join('')}${drup.map(([x, h, k]) => `<path d="M${x - 3.500} 2Q${x - 1.600} 4 ${x - 1.600} ${h - 1}A2 2.400 0 1 0 ${x + 1.600} ${h - 1}Q${x + 1.600} 4 ${x + 3.500} 2Z" fill="${k}"/><path d="M${x - .5} ${h - 1}v2" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>`).join('')}</svg>`)}")`);
+  document.documentElement.style.setProperty('--druppels', `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="180" height="18">${drup.map(([x, h, r]) => `<path d="M${x - r - 2.5} 0Q${x - r} 1.500 ${x - r * .8} ${h}A${r} ${r * 1.15} 0 1 0 ${x + r * .8} ${h}Q${x + r} 1.500 ${x + r + 2.5} 0Z" fill="#f5f4ee"/><path d="M${x + r * .5} ${h - 1}v2" stroke="#1c1a2b" stroke-opacity=".18" stroke-width=".8"/>`).join('')}</svg>`)}")`);
   document.querySelectorAll('svg[role]:not(.eindtoets svg)').forEach(e => { const d = document.createElement('div'); d.className = 'muur'; d.style.cssText = e.style.marginTop ? 'margin-top:' + e.style.marginTop : ''; e.style.marginTop = 0; e.before(d); d.append(e); if (e.tagName !== 'CANVAS') volg(e); });
 })();

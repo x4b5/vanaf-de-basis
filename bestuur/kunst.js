@@ -20,13 +20,14 @@
   // eerst alles meten, daarna pas tekenen: dat scheelt veel rekenwerk
   const vormen = svg => [...svg.querySelectorAll('path, rect, circle, ellipse')].filter(v => !v.closest('defs, clipPath') && !(+(v.getAttribute('opacity') || 1) < .6) && !v.getAttribute('stroke-dasharray')).map(v => ({ v, k: kleur(v.getAttribute('fill')), l: kleur(v.getAttribute('stroke')), w: +v.getAttribute('stroke-width') || 1, op: v.getAttribute('transform') || '', m: maat(v) }));
   const schuif = (op, x, y) => `translate(${x} ${y})${op}`;
+  const ster = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? .15 : .36; return [q * Math.cos(a), q * Math.sin(a)]; });
   const BLEEK = ['#d5f0eb', '#e8defa', '#fde6cf', '#fbf0c4', '#d9e6fb', '#f9dcec'];
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return;
     vormen(svg).forEach(({ v, k, l, w, op, m }) => {
       if (v.tagName === 'ellipse' && k === '#d3202f') { // het lakzegel: een ronde klodder met een ingedrukte ring
         const x = +v.getAttribute('cx'), y = +v.getAttribute('cy'), r = v.getAttribute('rx') / .86, p = v.nextElementSibling; v.removeAttribute('transform'); v.setAttribute('rx', r * 1.04); v.setAttribute('ry', r * 1.0); v.setAttribute('fill', 'url(#k-lak)');
-        if (p && p.tagName === 'path') { p.setAttribute('d', `M${x - r * .56} ${y}a${r * .56} ${r * .56} 0 1 0 ${r * 1.12} 0a${r * .56} ${r * .56} 0 1 0 ${-r * 1.12} 0M${x} ${y - r * .3}V${y + r * .3}M${x - r * .3} ${y}H${x + r * .3}`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#7a0a16'); p.setAttribute('class', 'kunst'); } return;
+        if (p && p.tagName === 'path') { p.setAttribute('d', `M${x - r * .56} ${y}a${r * .56} ${r * .56} 0 1 0 ${r * 1.12} 0a${r * .56} ${r * .56} 0 1 0 ${-r * 1.12} 0M${ster.map(([a, b]) => `${(x + a * r).toFixed(1)} ${(y + b * r).toFixed(1)}`).join('L')}Z`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#7a0a16'); p.setAttribute('class', 'kunst'); } return;
       }
       if (!k) return; if (k === '#f4fbf9') { if (m > 60) v.after(kopie(v, { fill: 'url(#k-perkament)' })); return; } if (m < 7) return; const wit = /^#f{3,6}$/.test(k), na = [];
       if (BLEEK.includes(k) && m > 60) na.push(kopie(v, { fill: 'url(#k-ruit)' })); else if (!wit && m > 7) na.push(kopie(v, { fill: 'url(#k-verf)' })); else return;
