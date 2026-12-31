@@ -29,13 +29,14 @@
   }
   function draai(nu) { const dt = Math.min(0.04, (nu - vorig) / 1000 || 0.016); vorig = nu; const e = stap(dt / 2) + stap(dt / 2); teken(); loop = e > 0.12 ? requestAnimationFrame(draai) : 0; if (!loop) { M.forEach(m => { m.hoek.fill(0); m.snel.fill(0); }); teken(); } }
   function blaas() {
+    if (rustig) M.forEach(m => { m.hoek.fill(0); m.snel.fill(0); });
     M.forEach((m, i) => { const { duw } = aard(i); DUW.forEach((d, j) => { m.snel[j] += d * duw * (m.hoek[j] * d < -0.2 ? 0.6 : 1); }); });
-    uit.textContent = taak === 'saai' ? 'Bij een saaie taak draait hetzelfde zuchtje de gele plaat rechts veel verder weg, en het duurt langer voor hij weer naar je toe hangt. Die taak was er de hele tijd. Alleen de aandacht was even weg.'
-      : 'Veel mensen met ADHD vertellen dat het beter gaat bij iets dat boeit, nieuw is of haast heeft. Het verschil is dan kleiner, al blijft het er vaak wel. Anderen denken daardoor soms dat iemand bij saaie taken niet wil. Maar iets soms kunnen is niet hetzelfde als het altijd kunnen.';
+    uit.textContent = taak === 'saai' ? 'Bij een saaie taak draait hetzelfde zuchtje de gele plaat rechts veel verder weg, en het duurt langer voor hij weer naar je toe hangt. Zo kan bij ADHD een kleine afleiding genoeg zijn om je aandacht langer van een saaie taak af te halen.'
+      : 'Nu draait de gele plaat rechts minder ver weg en hangt hij sneller weer stil. Veel mensen met ADHD vertellen dat hun aandacht er beter bij blijft als iets boeit, nieuw is of haast heeft. Anderen denken daardoor soms dat iemand bij saaie taken niet wil, terwijl het dan echt minder goed lukt.';
     if (rustig) { for (let k = 0; k < 14; k++) stap(0.02); teken(); return; }
     if (!loop) { vorig = performance.now(); loop = requestAnimationFrame(draai); }
   }
   $('blaas').addEventListener('click', blaas); svg.addEventListener('click', blaas);
-  keuze($('taak'), { saai: 'Een saaie taak', boeiend: 'Een taak die boeit' }, 'saai', k => { taak = k; if (k === 'boeiend' || uit.dataset.al) blaas(); uit.dataset.al = '1'; });
+  keuze($('taak'), { saai: 'Een saaie taak', boeiend: 'Een taak die boeit' }, 'saai', k => { taak = k; M.forEach(m => { m.hoek.fill(0); m.snel.fill(0); }); if (k === 'boeiend' || uit.dataset.al) blaas(); uit.dataset.al = '1'; });
   T.opnieuw(teken);
 })();
