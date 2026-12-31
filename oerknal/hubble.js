@@ -12,7 +12,7 @@
     const e = Math.min(2.2, 1180 / k); DATA.forEach(([d, v]) => { s += lijn([[X(d), Y(v)], [X(d), Y(Math.min(1180, k * d))]], K.LICHT, 1.5, 'opacity=".55"'); });
     s += lijn([[X(0), Y(0)], [X(e), Y(k * e)]], K.INKT, 5) + DATA.map(([d, v]) => stip(X(d), Y(v), 7, K.PROTON, 'stroke="#fff" stroke-width="1.500"')).join(''); svg.innerHTML = s;
     const j = 977.79 / k, f = fout(k) / fout(BESTE); $('o-hub').textContent = `${k} km/s per miljoen parsec`; $('hub-jaar').textContent = `${K.rondaf(j)} miljard jaar`;
-    $('hub-tekst').textContent = k < 90 && k > 60 ? 'Dit is de helling die we nu meten. Door Hubbles punten gaat ze dwars onderdoor, want zijn afstanden waren veel te klein.' : f < 1.03 ? 'Beter past een lijn niet door deze punten. Maar gesteenten op aarde zijn 4 miljard jaar oud. De aarde zou dan ouder zijn dan het heelal.' : k < BESTE ? 'De lijn ligt te laag: de meeste stelsels gaan sneller dan jij voorspelt.' : 'De lijn is te steil: de verre stelsels gaan langzamer dan jij voorspelt.';
+    $('hub-tekst').textContent = k < 90 && k > 60 ? 'Dit is de helling die we nu meten. Ze loopt onder de meeste punten van Hubble door, want zijn afstanden waren veel te klein.' : f < 1.03 ? 'Beter past een lijn niet door deze punten. Maar gesteenten op aarde zijn 4 miljard jaar oud. De aarde zou dan ouder zijn dan het heelal. De fout zat in Hubbles afstanden: die waren veel te klein.' : k < BESTE ? 'De lijn ligt te laag: de meeste stelsels gaan sneller dan jij voorspelt.' : 'De lijn is te steil: de verre stelsels gaan langzamer dan jij voorspelt.';
   }
   K.schuif('hub', teken); $('hub-nu').addEventListener('click', () => K.zet('hub', 70)); $('hub-hem').addEventListener('click', () => K.zet('hub', 420));
 })();

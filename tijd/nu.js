@@ -22,7 +22,7 @@
   }
   function zeg() {
     const v = b(), a = eigen(G[0]), c = eigen(G[1]); $('o-nu-v').textContent = v === 0 ? 'je staat stil' : `${Math.abs(Math.round(v * 100))}% van de lichtsnelheid, naar ${v > 0 ? 'rechts' : 'links'}`;
-    $('nu-tekst').textContent = v === 0 ? 'Je staat stil, midden tussen de lampen. Voor jou flitsen 1 en 2 tegelijk. Geef jezelf snelheid en kijk wat er met de gele lijn gebeurt.'
+    $('nu-tekst').textContent = v === 0 ? 'Je staat stil, midden tussen de lampen. Die staan 1,8 miljoen kilometer uit elkaar, een afstand waar licht 6 seconden over doet. Voor jou flitsen 1 en 2 tegelijk. Geef jezelf snelheid en kijk wat er met de gele lijn gebeurt.'
       : `Voor jou flitst ${c < a ? 'de rechterlamp' : 'de linkerlamp'} eerst, en de andere pas ${getal(Math.abs(a - c) / Math.sqrt(1 - v * v), 1)} seconden later. Bericht 3 komt altijd na flits 1, hoe hard je ook gaat: dat is oorzaak en gevolg.`;
   }
   const start = () => { nu = rustig ? 0 : -2.6; stil = false; teken(); };
@@ -41,7 +41,7 @@
     s += streep(kx - 27 * sch, 134, Math.min(w - 6, kx + 27 * sch), 134, 5, K.grijs) + streep(kx, 122, kx, 146, 4) + tekst(kx, 172, 'wie stilstaat', { maat: 14.5 });
     if (kmu) s += streep(kx, 134, kx + d * sch, 134, 9, K.geel) + rond(kx + d * sch, 134, 9, K.geel, 4) + tekst(Math.max(60, Math.min(w - 46, kx + d * sch)), 116, `${rondaf(Math.abs(d))} dagen`, { vet: 600 });
     el.innerHTML = s;
-    $('loop-tekst').textContent = kmu === 0 ? 'Voor jou valt nu bij Andromeda samen met nu voor iedereen die stilstaat.' : `Jouw nu bij Andromeda ligt ${rondaf(Math.abs(d))} dagen ${kmu > 0 ? 'later' : 'eerder'} dan voor iemand die stilstaat. Draai je om, en het springt ${rondaf(2 * Math.abs(d))} dagen ${kmu > 0 ? 'terug' : 'vooruit'}.`;
+    $('loop-tekst').textContent = kmu === 0 ? 'Je staat stil. Jouw ‘nu’ bij Andromeda is hetzelfde moment als voor ieder ander die stilstaat.' : `Jouw nu bij Andromeda ligt ${rondaf(Math.abs(d))} dagen ${kmu > 0 ? 'later' : 'eerder'} dan voor iemand die stilstaat. Draai je om, en het springt ${rondaf(2 * Math.abs(d))} dagen ${kmu > 0 ? 'terug' : 'vooruit'}.`;
   }
   $('loop-v').addEventListener('input', wandel); opnieuw(wandel);
 })();

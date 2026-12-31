@@ -7,13 +7,13 @@
   const HALTES = [
     [1e-12, 'Soep', 'De bouwstenen van protonen, de <b>quarks</b>, zwerven los rond tussen licht en elektronen. Zo heet kunnen deeltjesversnellers het nog net namaken.'],
     [2.2e-5, 'Protonen', 'Het is genoeg afgekoeld. Quarks klonteren per drie samen tot <b>protonen en neutronen</b>.'],
-    [1, 'Eén seconde', 'Neutrino’s botsen niet meer en vliegen voortaan ongestoord door. Het aantal neutronen ligt bijna vast: ongeveer één op elke zes protonen.'],
+    [1, 'Eén seconde', 'Neutrino’s, heel lichte deeltjes die bijna nergens op reageren, botsen niet meer en vliegen voortaan ongestoord door. Het aantal neutronen ligt bijna vast: ongeveer één op de zes kerndeeltjes is een neutron, de rest zijn protonen.'],
     [216, 'Helium', 'Protonen en neutronen plakken aan elkaar tot <b>heliumkernen</b>. Na een kwartier is het voorbij.'],
     [372000 * J, 'Licht vrij', 'Elektronen gaan om de kernen draaien. De eerste <b>atomen</b> bestaan, de mist trekt op en het licht vliegt weg.'],
-    [6e7 * J, 'Donker', 'Er is gas, en nergens een lamp. Zwaartekracht trekt het gas langzaam naar de plekken waar net iets meer is.'],
-    [2.8e8 * J, 'Sterrenstelsels', 'Uit deze tijd komt het verste sterrenstelsel dat is bevestigd, MoM-z14.'],
+    [6e7 * J, 'Donker', 'Er is gas, maar er zijn nog bijna nergens sterren die licht geven. Zwaartekracht trekt het gas langzaam naar de plekken waar net iets meer is. Na ruwweg honderd miljoen jaar ontstaan daar de eerste sterren.'],
+    [2.8e8 * J, 'Sterrenstelsels', 'Waar veel gas samenkomt, ontstaan steeds meer sterren bij elkaar. Zo groeien de eerste sterrenstelsels. Het verste stelsel waarvan de afstand echt gemeten is, heet MoM-z14. We zien het zoals het was toen het heelal 280 miljoen jaar oud was.'],
     [9.22e9 * J, 'De aarde', 'In een van de sterrenstelsels ontstaat uit gas en stof de zon, met planeten eromheen.'],
-    [10 ** EIND, 'Nu', 'De gloed van het begin is er nog, afgekoeld tot 2,7 graden boven het absolute nulpunt.']
+    [10 ** EIND, 'Nu', 'De gloed van het begin is er nog, afgekoeld tot 2,7 graden boven het absolute nulpunt. Dat is de laagst mogelijke temperatuur, ruim 273 graden onder nul.']
   ];
   const N = 144, P = Array.from({ length: N }, (_, i) => ({ x: r(), y: r(), f: r() * 6.28, g: r() * 6.28, v: 0.6 + r() * 0.8, n: i % 8 === 7, q: [0, 1, 2].map(() => [r() - 0.5, r() - 0.5]), ex: r(), ey: r() }));
   /* kernen: groepjes van twee neutronen en twee protonen */

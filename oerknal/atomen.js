@@ -3,11 +3,11 @@
   'use strict';
   const K = window.Korrel, { $, stip, tekst } = K, KL = { oer: K.PROTON, zwaar: '#2b5fd9', licht: '#ff9a00', dwerg: '#0b8f6a', bots: '#7a3fc9' };
   const STOF = [
-    ['Waterstof', 9.5, 10, 'oer', 'Gemaakt in de eerste minuten. Elke waterstofkern in jou is 13,8 miljard jaar oud.'],
+    ['Waterstof', 9.5, 10, 'oer', 'Ontstaan bij de oerknal, nog voor de eerste sterren. Elke waterstofkern in jou is dus 13,8 miljard jaar oud. Alle andere stoffen in je lijf zijn later in sterren gemaakt.'],
     ['Zuurstof', 65, 65, 'zwaar', 'Bijna helemaal uit zware sterren die ontploften. Zulke sterren leven kort, enkele tot tientallen miljoenen jaren.'],
     ['Koolstof', 18.5, 18, 'licht', 'Voor een deel uit sterren als de zon, die hun buitenkant wegblazen, en voor een deel uit zware sterren.'],
     ['Stikstof', 2.6, 3, 'licht', 'Vooral uit sterren die iets zwaarder zijn dan de zon, aan het eind van hun leven.'],
-    ['Calcium en andere', 4.4, 4, 'dwerg', 'Calcium, fosfor en ijzer komen uit ontploffende zware sterren en uit witte dwergen die ontploffen. Een snufje jodium en goud komt uit botsende neutronensterren.']
+    ['Calcium en andere', 4.4, 4, 'dwerg', 'Calcium, fosfor en ijzer komen uit ontploffende zware sterren en uit witte dwergen die ontploffen. Een witte dwerg is de kleine, hete kern die van een lichte ster overblijft. Een snufje jodium en goud komt uit botsende neutronensterren, de zeer dichte resten van ontplofte zware sterren.']
   ];
   /* een lijf van stippen, rij voor rij: midden en halve breedte */
   const RIJEN = [[2], [4], [4], [2], [8], [8], [2, 6, 2], [2, 6, 2], [2, 6, 2], [2, 6, 2], [4], [3, 3], [3, 3], [2, 2], [2, 2], [2, 2], [2, 2]], PLEK = [];
