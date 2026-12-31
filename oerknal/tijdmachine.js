@@ -24,7 +24,7 @@
 
   function teken(dt = 0) {
     const el = $('machine'), { c, b, h } = K.canvas(el), T = stand.T, m = b < 600 ? 0.75 : 1, lg = Math.log10(T); klok += dt * klem(lg / 6, 0.12, 2.2);
-    c.fillStyle = K.achtergrond(T); c.fillRect(0, 0, b, h);
+    K.grond(c, K.achtergrond(T), b, h, 0.7);
     const los3 = glad(lg, 12, 12.9), kern = 1 - glad(lg, 8.94, 9.25), atoom = 1 - glad(T, 2900, 4200), klont = 1 - glad(lg, 1.45, 2.4), ster = 1 - glad(lg, 1.6, 1.95), stelsel = 1 - glad(lg, 1.1, 1.62);
     const plek = p => {
       const w = 0.012 + 0.03 * klem(lg / 12); let x = p.x + Math.sin(klok * p.v + p.f) * w, y = p.y + Math.cos(klok * p.v * 0.9 + p.g) * w * 1.6;
