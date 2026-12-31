@@ -73,3 +73,11 @@ main blockquote { margin: 22px 0 !important; padding-left: 20px; border-left: 6p
 /* verwante onderwerpen */
 main > section > .verwanten { max-width: none; } .verwanten { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; } main .verwanten a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .verwanten img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; } .verwanten b { font: 400 1.35rem/1.15 var(--titel); overflow-wrap: break-word; hyphens: auto; } .verwanten a:hover b { text-decoration: underline; } .verwanten span { font-size: 1rem; line-height: 1.45; }
 @media (max-width: 860px) { .scene { grid-template-columns: minmax(0, 1fr); } .scene .foto { max-width: 20rem; } .scene .foto.breed { max-width: none; } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.15rem; } .verwanten span { font-size: .9375rem; } }
+
+/* de quilt: een rand van driehoekjes om elke tekening. De rand telt mee in de hoogte, zodat de tekening even groot blijft. Zie kunst.js */
+main canvas, header canvas, #p-kaart { box-sizing: border-box; border: 12px solid #fff6e6; border-image: var(--rand-quilt) 12 / 12px round; border-radius: 0; }
+.proef .weef canvas, .tijdvak .weef canvas, .kopvak .weef canvas { height: 276px; box-shadow: 0 2px 4px rgb(36 16 56 / .28); } .weef .spelers { margin-block: 12px; }
+.proef > canvas, .stadproef canvas, #p-kaart { box-shadow: 0 2px 4px rgb(36 16 56 / .28); }
+.vast .stappen button[aria-pressed=true], .vast #slap-rij button:is([data-p="1"], [data-p="2"], [data-p="3"]) { background-image: var(--katoen) !important; background-size: 24px !important; box-shadow: inset 0 0 0 3px transparent; outline: 1.5px dashed rgb(255 255 255 / .9); outline-offset: -6px; }
+.vast .stappen button[aria-pressed=true]:focus-visible { outline: 3px solid var(--ti); outline-offset: 2px; }
+@media (max-width: 700px) { .proef .weef canvas, .tijdvak .weef canvas, .kopvak .weef canvas { height: 254px; } .weef .spelers { margin-block: 0; } }
