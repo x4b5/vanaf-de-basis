@@ -30,7 +30,7 @@
   });
   function toon() {
     if (!uit) return; const h = M.helft(SOA, uit.gezien);
-    tekst.textContent = (h ? `Bij jou ligt de grens rond ${Math.round(h)} milliseconden. ` : uit.gezien[0] >= 0.5 ? 'Jij zag zelfs de kortste rondes. Je scherm houdt het cijfer waarschijnlijk iets langer vast dan de bedoeling is. ' : 'Jij kwam niet over de helft. Probeer het met minder licht op je scherm of van dichterbij. ') +
+    tekst.textContent = (h ? `Vanaf ongeveer ${Math.round(h)} milliseconden zag jij het cijfer in meer dan de helft van de rondes. ` : uit.gezien[0] >= 0.5 ? 'Jij zag zelfs de kortste rondes. Je scherm houdt het cijfer waarschijnlijk iets langer vast dan de bedoeling is. ' : 'Bij geen enkele tijd zag jij het cijfer in minstens de helft van de rondes. Probeer het met minder licht op je scherm of van dichterbij. ') +
       (uit.on > 3 ? `Van de ${uit.on} cijfers die je niet zag, raadde je er ${uit.onGoed} goed. Blind gokken geeft gemiddeld ${getal(uit.on / 2, uit.on % 2 ? 1 : 0)}.` : '') + (uit.leeg ? ` In ${uit.leeg} van de 3 lege rondes zag je een cijfer dat er niet was.` : '');
   }
   function graf() {

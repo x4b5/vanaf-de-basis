@@ -5,7 +5,7 @@
   const P = {
     straat: ['Straat, 1983', 101, 'dmx', { k: 'x..x..x...x.x...', s: '....x.......x...', h: 'x...x...x...x...' }, 'Drie klanken en verder lucht. De bastrommel op stap 4 en 7 valt net naast de tel, en daar komt de spanning vandaan.'],
     electro: ['Electro, 1982', 127, 't808', { k: 'x.....x...x.....', s: '....x.......x...', c: '....x.......x...', h: 'xxxxxxxxxxxxxxxx', b: 'x.x..x.x.x.x..x.' }, 'Sneller, met een hihat op elke stap. De koebel speelt een eigen ritme erdoorheen.'],
-    boom: ['Boom bap, 1994', 90, 'echt', { k: 'x..x..x...x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' }, 'Bastrommel, klap, bastrommel-bastrommel, klap. Zet de swing eens terug naar recht: dan loopt hij als een robot.', 58],
+    boom: ['Boom bap, 1994', 90, 'echt', { k: 'x..x..x...x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' }, 'Twee keer de bastrommel, een klap, weer twee keer de bastrommel, een klap. Zet de swing eens terug naar recht: dan loopt hij als een robot.', 58],
     trap: ['Trap, 2013', 140, 'trap', { k: 'x.....x...x.....', s: '........x.......', h: 'x.x.x.x.x.x.x.xx', o: '..............x.' }, 'Het tempo is hoog, maar er is maar één klap per maat. Daardoor voelt het half zo snel.'],
     leeg: ['Leeg', 95, 'dmx', { k: 'x...............' }, 'Begin met een klap op stap 5 en 13. Dat is bijna altijd goed.']
   };

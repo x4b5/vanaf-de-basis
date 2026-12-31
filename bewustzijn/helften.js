@@ -21,7 +21,7 @@
     if (hand) t += lijn(`M${X(80)} 418V430`, INK, 3) + zeg('wijst aan:', X(80) - 34, 460, { anker: 'end', maat: 15 }) + ding(li, X(80), 456, .9) + (open ? ding(re, X(80) + 62, 456, .9) : '');
     el.innerHTML = t;
     $('helften-tekst').textContent = vraag < 0 ? 'Kies de plaatjes en stel een vraag.' : open ? (brug === 2 ? 'Met ongeveer een centimeter verbinding achterin gaat alles goed. ' : '') + 'Beide helften krijgen het nieuws van de ander, dus praten en aanwijzen kloppen met elkaar.'
-      : praat ? `Alleen ${D[re]}. De pratende linkerhelft kreeg ${D[li]} niet te zien. De patiënt zegt vaak dat er links niets stond.` : `De hand wijst ${D[li]} aan, terwijl de patiënt net zei dat er links niets was. De rechterhelft praat niet, maar wist het wel.`;
+      : praat ? `Alleen ${D[re]}. De pratende linkerhelft kreeg het plaatje links in beeld niet te zien. De patiënt zegt vaak dat er links niets stond.` : `De hand wijst ${D[li]} aan, terwijl de patiënt desgevraagd zegt dat er links niets was. De rechterhelft praat niet, maar wist het wel.`;
     if (vraag >= 0 && !open) window.Bewaar.zet('helften', 1);
   }
   const namen = Object.keys(D), mooi = namen.map(n => D[n].replace('een ', ''));

@@ -7,7 +7,7 @@ window.EINDTOETS = { pagina: 'oorlog', vragen: [
   { vraag: 'Een land roept zijn leger op om zich te beschermen. De buurman schrikt en doet hetzelfde. Wat laat dit zien?', naar: 'juli',
     goed: ['Beide kunnen vrede willen en toch in een oorlog belanden.', 'Wat de een als bescherming bedoelt, lijkt voor de ander op een aanval. Dat heet een veiligheidsdilemma.'],
     fout: [['Wie het eerst zijn leger oproept, wil oorlog.', 'Dat kan, maar het volgt er niet uit. Het leger oproepen kan ook uit angst gebeuren, en van buiten zie je het verschil niet.'],
-      ['Vanaf dat moment is oorlog niet meer te voorkomen.', 'In 1914 was er bij elke stap nog een andere afslag. Weinig historici zeggen dat het vanzelf ging.']] },
+      ['Vanaf dat moment is oorlog niet meer te voorkomen.', 'In 1914 waren er ook na de eerste oproep nog voorstellen om te praten. Weinig historici zeggen dat het vanzelf ging.']] },
   { vraag: 'Waarom staan er op een modern slagveld zo weinig soldaten bij elkaar?', naar: 'slagveld',
     goed: ['Wapens raken verder en vaker.', 'Wie dicht bij elkaar staat, is een makkelijk doel. Daarom verspreiden soldaten zich steeds meer.'],
     fout: [['Er wordt minder hard gevochten dan vroeger.', 'Leeg is niet hetzelfde als rustig. Het front werd juist langer en dieper.'],

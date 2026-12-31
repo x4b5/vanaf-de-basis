@@ -23,7 +23,7 @@
     if (precies) { zet(b, b.van, S.ctx.currentTime + Math.max(0, EIND - p)); setTimeout(() => uit(a), Math.max(0, (EIND - p) * 1000)); } else { uit(a); zet(b, b.van, S.ctx.currentTime); }
     const hand = precies ? 0 : p - EIND, sprong = hand + b.fout * -1, ms = Math.abs(sprong) * 1000; spoor.push([p - (a.begin0 ?? p), hand]); zij = 1 - zij; teller = ms < 110 ? teller + 1 : 0; sterk = Math.max(sterk, teller); setTimeout(() => klaar(a), 60);
     const h = Math.round(Math.abs(hand) * 1000), n = Math.round(Math.abs(b.fout) * 1000);
-    zeg(precies ? `Ronde ${teller}. De machine wisselt precies op de tel, en de naald ligt ${stand === 'oog' ? `${n} milliseconden mis. Dat hoor je` : 'precies goed'}.` : `Je wisselde ${h} ms te ${hand > 0 ? 'laat' : 'vroeg'}${stand === 'oog' ? `, en de naald lag ${n} ms mis` : ''}. ${ms < 40 ? 'Niemand hoort de naad.' : ms < 110 ? 'De dansers blijven staan.' : 'De maat struikelt.'} <b>${teller} op rij</b>, beste ${sterk}.`);
+    zeg(precies ? `Ronde ${teller}. De machine wisselt precies op de tel, en de naald ligt ${stand === 'oog' ? `${n} milliseconden mis. Dat hoor je${n < 30 ? ' niet' : ''}` : 'precies goed'}.` : `Je wisselde ${h} ms te ${hand > 0 ? 'laat' : 'vroeg'}${stand === 'oog' ? `, en de naald lag ${n} ms mis` : ''}. ${ms < 30 ? 'De naad is niet te horen.' : ms < 110 ? 'Je hoort een kleine hapering, maar de dansers kunnen doorgaan.' : 'De maat struikelt.'} <b>${teller} op rij</b>, beste ${sterk}.`);
   }
   const aan = S.hoor('platen-hoor', 'Twee platen, één break', begin, () => { clearTimeout(klok); if (deck) deck.forEach(uit); zelf = false; $('platen-zelf').setAttribute('aria-pressed', 'false'); $('wissel').disabled = true; });
   const el = $('p-platen');

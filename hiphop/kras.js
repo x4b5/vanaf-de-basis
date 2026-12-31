@@ -11,7 +11,7 @@
   /* voorgedaan: een functie van de tijd naar (plek, dicht) */
   const TRUC = {
     baby: ['Baby scratch', 0.5, t => [Math.sin(t * 2 * Math.PI) * -.5 + .5, false], 'Heen en terug, met de schuif open. De eerste scratch die iedereen leert, en die van Theodore.'],
-    knip: ['Forward scratch', 0.5, t => [t < .5 ? t * 2 : 2 - t * 2, t > .5], 'Vooruit hoor je, terug niet: dan staat de schuif dicht. Zo blijft de klank steeds hetzelfde begin houden.'],
+    knip: ['Forward scratch', 0.5, t => [t < .5 ? t * 2 : 2 - t * 2, t > .5], 'Vooruit hoor je, terug niet: dan staat de schuif dicht. Zo hoor je de klank elke keer vanaf het begin, en nooit achterstevoren.'],
     trans: ['Transformer', 1, t => [t < .5 ? t * 2 : 2 - t * 2, (t * 8) % 1 > .5], 'De plaat beweegt langzaam, de schuif hakt hem in stukjes. Genoemd naar de robots uit de tekenfilm.'],
     chirp: ['Chirp', 0.5, t => [t < .5 ? t * 2 : 2 - t * 2, t > .32 && t < .68], 'De schuif gaat dicht rond het keerpunt. Het begin en het eind klinken als een vogel.']
   };

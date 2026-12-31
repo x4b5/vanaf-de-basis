@@ -4,7 +4,7 @@ window.EINDTOETS = { pagina: 'jazz', vragen: [
     goed: ['Die tussen de tellen, naar later', 'De eerste helft van de tel wordt lang, de tweede kort. De tel zelf blijft gelijk.'],
     fout: [['Die op de tel, naar vroeger', 'De tel ligt vast, daar tikt je voet op. Het zijn de noten ertussenin die opschuiven.'], ['Geen, je speelt het hele stuk sneller', 'Het tempo mag gelijk blijven. Hoe sneller het gaat, hoe rechter drummers juist spelen.']] },
   { vraag: 'Een drummer speelt een razendsnel nummer. Wat doet zijn swing vergeleken met een langzaam stuk?', naar: 'swing',
-    goed: ['Die wordt rechter', 'De korte noot heeft tijd nodig om een noot te blijven. Bij hoog tempo verdwijnt het verschil bijna.'],
+    goed: ['Die wordt rechter', 'Veel korter dan een tiende seconde hoor je de korte noot nauwelijks nog als losse noot. Bij hoog tempo verdwijnt het verschil bijna.'],
     fout: [['Die wordt ongelijker', 'Dan zou de korte noot zo kort worden dat je hem niet meer hoort. Metingen laten het omgekeerde zien.'], ['Die blijft precies gelijk', 'Er is niet één juiste swing. Bij gemeten drummers liep de verhouding van bijna 3,5 op 1 naar 1 op 1.']] },
   { vraag: 'Vier muzikanten die elkaar nooit zagen, improviseren samen een blues. Waarom valt dat niet uit elkaar?', naar: 'blues',
     goed: ['Ze volgen allemaal dezelfde twaalf maten', 'De route van akkoorden ligt vast en iedereen kent haar uit het hoofd. Daarbinnen is alles vrij.'],
@@ -20,5 +20,5 @@ window.EINDTOETS = { pagina: 'jazz', vragen: [
     fout: [['Nee, de akkoorden horen bij het lied', 'Tientallen jazzstukken zijn zo gemaakt. Op de melodie rust recht, op de rij akkoorden niet.'], ['Alleen als je Gershwin als medeschrijver noemde', 'Dat hoefde juist niet. Daarom was het ook aantrekkelijk: het geld ging naar de nieuwe schrijver.']] },
   { vraag: 'Je spreekt af: het is pas jazz als het swingt. Wat gebeurt er?', naar: 'grens',
     goed: ['Er valt muziek af die musici zelf jazz noemen', 'Dat gebeurt bij elke eis. Daarom kijken veel onderzoekers liever naar een familie met wisselende trekken.'],
-    fout: [['Je houdt precies de echte jazz over', 'Na honderd jaar is er geen definitie waar iedereen het over eens is. Ook deze niet.'], ['Er verandert niets, want alle jazz swingt', 'Zet de eis maar aan in de lijst op de pagina. Een deel van de stukken verdwijnt.']] }
+    fout: [['Je houdt precies de echte jazz over', 'Na honderd jaar is er geen definitie waar iedereen het over eens is. Ook deze niet.'], ['Er verandert niets, want alle jazz swingt', 'Vink op de pagina alleen de eis aan dat het moet swingen. Bij een deel van de jazzstukken staat dan ‘Buiten’.']] }
 ] };

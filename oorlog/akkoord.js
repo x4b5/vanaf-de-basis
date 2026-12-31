@@ -19,7 +19,7 @@
     if (s.schuif) { $('extra-naam').textContent = s.schuif[0]; $('o-extra').textContent = nu === 'leider' ? e + ' km waard' : e + ' punten'; }
     $('akkoord-getal').textContent = kan ? (nu === 'heilig' ? 'Alles voor één' : nl(hi - lo) + ' km ruimte') : 'Geen akkoord'; $('akkoord-getal').style.color = '';
     $('akkoord-tekst').textContent = nu === 'heilig' ? (kan ? `Alleen omdat ${uiterst ? 'Blauw' : 'Oranje'} zo veel sterker is, geeft de ander alles op.` : `Op papier is er ruimte tussen ${nl(lo)} en ${nl(hi)}, maar alleen 0 en 100 zijn mogelijk. Geen van beide is goed genoeg voor allebei.`)
-      : kan ? `Elke grens tussen ${nl(lo)} en ${nl(hi)} kilometer is voor beide partijen beter dan vechten.` : `Blauw wil minstens ${nl(lo)} kilometer. Oranje geeft hooguit ${nl(hi)}. Voor allebei lijkt vechten nu beter dan toegeven, al zijn ze samen slechter af.`;
+      : kan ? `Elke grens tussen ${nl(lo)} en ${nl(hi)} kilometer vanaf de linkerkant is voor beide partijen beter dan vechten.` : `Blauw wil minstens ${nl(lo)} kilometer. Oranje geeft hooguit ${nl(hi)}. Er is dus geen grens waar ze allebei mee instemmen.`;
     $('akkoord-geval').textContent = s.geval;
     const svg = $('akkoord-svg'), b = maat(svg, 340); if (!b) return;
     const smal = b < 560, L = 18, x = v => L + v / 100 * (b - 2 * L), y0 = 84, h = 150, a = Math.min(lo, hi), z = Math.max(lo, hi), m = smal ? 14.5 : 16;
