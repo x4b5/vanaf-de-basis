@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'adhd', vragen: [
+  { vraag: 'Een jongen met ADHD speelt drie uur achter elkaar geconcentreerd een spel, maar begint niet aan zijn huiswerk. Wat zegt dat?', naar: 'wat',
+    goed: ['Dat zijn aandacht moeilijk te sturen is', 'Bij ADHD is er wel aandacht, maar die laat zich slecht richten op iets dat niet boeit. Goed kunnen gamen past daar gewoon bij.'],
+    fout: [['Dat hij geen ADHD kan hebben', 'Veel mensen met ADHD kunnen juist wel opgaan in iets dat boeit. Het verschil tussen die twee momenten hoort bij het beeld.'], ['Dat hij het huiswerk best kan maken, maar niet wil', 'Zo lijkt het van buiten. Willen en op gang komen zijn twee dingen, en juist het tweede is bij ADHD lastig.']] },
+  { vraag: 'Je meet veertig keer hoe snel iemand op een knop drukt. Wat valt bij een groep met ADHD het meest op?', naar: 'anders',
+    goed: ['De tijden wisselen sterker', 'De snelste keren schelen weinig. Er zitten vooral meer trage uitschieters tussen.'],
+    fout: [['Ze zijn bij elke druk op de knop een beetje trager', 'Het gemiddelde is hoger, maar dat komt door een aantal heel trage keren en niet door elke keer.'], ['Ze worden bij elke druk iets sneller', 'Er is geen vaste lijn omhoog of omlaag. Snelle en trage keren wisselen elkaar af.']] },
+  { vraag: 'In grote groepen verschillen de hersenen van mensen met en zonder ADHD een beetje. Waarom maakt een arts dan geen scan voor de diagnose?', naar: 'hersenen', kop: 'Een groep is geen persoon',
+    goed: ['De groepen overlappen grotendeels', 'De amygdala, een kern diep in de hersenen, is gemiddeld iets kleiner bij ADHD. Vergelijk je twee willekeurige mensen, dan klopt dat maar in 55 van de 100 gevallen. Een munt opgooien geeft er 50.'],
+    fout: [['Een scan is daarvoor te duur', 'Ook een gratis scan zou niet helpen: aan één stel hersenen is niet te zien of iemand ADHD heeft.'], ['Er is in de hersenen niets aan de hand', 'Er zijn wel verschillen gemeten, maar het zijn kleine verschillen tussen gemiddelden van groepen.']] },
+  { vraag: 'Aanleg verklaart gemiddeld 74 procent van de verschillen in ADHD tussen mensen. Wat betekent dat?', naar: 'oorzaak',
+    goed: ['Dat verschillen tussen mensen vooral met aanleg samenhangen', 'Het getal gaat over een hele bevolking. Over één persoon zegt het niets, en er is ook niet één ADHD-gen.'],
+    fout: [['Dat een kind van een ouder met ADHD 74 procent kans heeft', 'De kans is wel hoger dan gemiddeld, maar dit getal is geen kans voor één kind.'], ['Dat iemands ADHD voor 74 procent uit de genen komt en voor 26 procent uit de opvoeding', 'Je kunt het niet per persoon opdelen. Opvoeding is ook niet wat er overblijft: daar vallen allerlei andere invloeden en toeval onder.']] },
+  { vraag: 'Iemand van 22 kan zich sinds een jaar slecht concentreren. Die klachten had hij vroeger niet, en hij slaapt vijf uur per nacht. Past dat bij ADHD?', naar: 'diagnose',
+    goed: ['Nee, want er ontbreken twee voorwaarden', 'De klachten waren er niet voor het twaalfde jaar, en slaapgebrek is een betere verklaring.'],
+    fout: [['Ja, want concentratieproblemen zijn het belangrijkste kenmerk', 'Slechte concentratie heeft heel veel oorzaken. Daarom gelden er vijf voorwaarden, en niet één.'], ['Dat laat een computertest zien', 'Er is geen test die ADHD aantoont. De diagnose rust op gesprekken over iemands hele leven.']] },
+  { vraag: 'Vrouwen kregen in een groot Zweeds onderzoek de diagnose gemiddeld vier jaar later dan mannen. Wat is een belangrijke verklaring?', naar: 'verschillen',
+    goed: ['Dromerig gedrag valt minder op dan druk gedrag', 'Wie in de klas niemand hindert, wordt minder snel gezien. Meisjes hebben vaker die stille vorm.'],
+    fout: [['ADHD begint bij vrouwen op latere leeftijd', 'Volgens de regels moeten de klachten er ook bij hen al voor het twaalfde jaar zijn. Vooral de herkenning komt later.'], ['Vrouwen hebben altijd een lichtere vorm', 'Daar is geen bewijs voor. Sommige vrouwen verbergen hun moeite, waardoor anderen die onderschatten.']] },
+  { vraag: 'Een kind maakt met methylfenidaat 37 procent meer sommen per minuut. Leert het daardoor ook meer nieuwe stof?', naar: 'helpt', kop: 'Meer doen is nog niet meer leren',
+    goed: ['Niet volgens het onderzoek op deze pagina', 'De kinderen werkten sneller en rustiger, maar leerden met en zonder middel ongeveer evenveel.'],
+    fout: [['Ja, want wie meer sommen maakt, leert meer', 'Dat klinkt logisch, maar in de proef bleef het verschil in geleerde stof uit.'], ['Nee, want het medicijn doet helemaal niets', 'Het doet wel iets: meer werk af en ongeveer de helft minder regels overtreden.']] },
+  { vraag: 'Kan ADHD tegelijk te vaak én te weinig worden vastgesteld?', naar: 'oneens',
+    goed: ['Ja, bij verschillende groepen mensen', 'Sommige kinderen met milde klachten krijgen misschien een diagnose waar ze weinig aan hebben, terwijl vrouwen gemiddeld later worden herkend.'],
+    fout: [['Nee, een van de twee moet onjuist zijn', 'Het lijkt een tegenspraak, maar je kunt in de ene groep te veel en in de andere te weinig vinden.'], ['Alleen als landen verschillende voorwaarden gebruiken', 'Er zijn verschillen tussen landen, maar het kan ook binnen één land allebei gebeuren.']] }
+] };
