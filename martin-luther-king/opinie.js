@@ -16,7 +16,7 @@
     let u = ''; const g = jaar ? P[jaar][0] : 0, t = jaar ? P[jaar][1] : +s.value;
     // tegen staat vooraan, voor achteraan
     for (let i = 0; i < 100; i++) { const kl = i < t ? ROOD : i >= 100 - g ? GEEL : jaar ? BLEEK : WIT; u += rond(m + (i % k + 0.5) * stap, top + (Math.floor(i / k) + 0.5) * sy, r, kl, INKT, 1.6); }
-    u += tekst(m, 31, jaar ? `${jaar}: ${t ? t + ' ongunstig' : ''}${t ? ', ' : ''}${g} gunstig` : `Jouw gok voor 1966: ${t} van de 100 ongunstig`, { vet: 1, maat: smal ? 16 : 18 });
+    u += tekst(m, 31, jaar ? `${jaar}: ${t ? t + ' ongunstig' : ''}${t ? ', ' : ''}${g} gunstig` : `Jouw gok voor 1966: ${t} van de 100 ongunstig`, { vet: 1, maat: smal ? (jaar ? 16 : Math.min(16, (b - 2 * m) / Helder.wijd(`Jouw gok voor 1966: ${t} van de 100 ongunstig`, 600) - .2)) : 18 });
     return { h, s: u };
   });
   const jaren = $('opinie-jaren');
