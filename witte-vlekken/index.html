@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="nl" data-onderwerp="witte-vlekken">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belangrijk en onbekend, vanaf de basis</title>
+<meta name="description" content="Elf dingen die veel mensen niet weten en die er wel toe doen, over gezondheid, geld, recht en de wereld. Kleur eerst zelf de kaart in, en ontdek waarom ze onbekend blijven.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@800&family=STIX+Two+Math&family=Inter:opsz,wght@14..32,400;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stijl/plaat.css?v=2">
+<link rel="stylesheet" href="../stijl/helder.css?v=18">
+<link rel="stylesheet" href="../stijl/telefoon.css?v=1">
+<link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
+<link rel="stylesheet" href="witte-vlekken.css?v=1">
+</head>
+<body>
+<header class="kop"><div class="kolom">
+  <a class="terug" href="../">← Alle onderwerpen</a>
+  <h1>Belangrijk, maar weinig bekend</h1>
+  <div class="intro">
+    <p class="lede">Op oude landkaarten bleef onbekend gebied wit. Ook in wat wij weten zitten witte vlekken, en sommige kunnen je geld, een huis of een leven kosten. Deze pagina kleurt er elf in. Bij elke vlek hoort dezelfde vraag: als dit zo belangrijk is, waarom weten dan zoveel mensen het niet?</p>
+    <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Berekeningen en onderzoek staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+  </div>
+</div></header>
+
+<main>
+<section class="begin" id="kaart"><div class="kolom kaartvak">
+  <div>
+    <p class="kijkwijzer"><b>Dit eiland is verdeeld in elf gebieden, elk met een vraag.</b> Wit is nog onbekend. Na je antwoord kleurt een gebied groen als je het goed had, en oranje als het nieuw voor je was. Klik op een nummer om zelf een volgorde te kiezen.</p>
+    <svg id="p-kaart" role="group" aria-label="Kaart van een eiland met elf genummerde gebieden."></svg>
+    <div class="sleutel"><span>nog onbekend</span><span class="g">goed beantwoord</span><span class="o">nieuw voor je</span></div>
+  </div>
+  <div>
+    <div class="kaartvraag" id="kaart-vraag"></div>
+    <p class="stand" id="kaart-stand" style="margin-top:14px" aria-live="polite"></p>
+    <button type="button" id="kaart-weg" style="margin-top:8px" hidden>Maak de kaart weer wit</button>
+  </div>
+</div></section>
+
+<section class="streek" id="stil"><div class="kolom">
+  <div class="reden"><h2>Het maakt geen geluid</h2><div><p>We verwachten dat gevaar zich meldt, met een knal, een gil of een brandlucht. Bij films en alarmen klopt dat. Daardoor vallen gevaren die stil zijn niet op, ook niet als ze vlak naast je gebeuren.</p></div></div>
+
+  <article class="stuk" id="verdrinken">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">1</span>
+      <h3>Verdrinken ziet er niet uit als verdrinken</h3>
+      <p>De Amerikaanse badmeester en onderzoeker Francesco Pia bestudeerde filmbeelden van echte reddingen. Hij vond telkens <a href="https://dan.org/alert-diver/article/what-drowning-really-looks-like/" target="_blank" rel="noopener">hetzelfde patroon</a>, en bijna niets van wat je uit films kent.</p>
+      <p>Wie verdrinkt, krijgt te weinig lucht om te roepen. Het lichaam kiest dan voor ademen, en de armen duwen vanzelf op het water om de mond omhoog te krijgen. Zwaaien of een touw pakken lukt dan vaak niet meer. Meestal duurt dit 20 tot 60 seconden voordat iemand onder water zakt.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> In een Amerikaanse peiling uit 2016 dacht <a href="https://www.safekids.org/sites/default/files/water_safety_study_2016.pdf" target="_blank" rel="noopener">48 procent van 1.003 ouders</a> dat ze hun kind zouden horen als het vlakbij verdronk. Een Nederlandse peiling vonden we niet.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Vier mensen in het water, van een afstand gezien.</b> Een van hen is aan het verdrinken. Kijk goed en klik op die persoon.</p>
+      <svg id="p-water" role="group" aria-label="Vier zwemmers. Zwemmer 1 zwaait en roept, 2 drijft op de rug, 3 hangt rechtop met de mond op het water, 4 spettert met een bal."></svg>
+      <p id="water-klok" class="bij"></p>
+      <p id="water-tekst" class="uitkomst" aria-live="polite">Wie heeft nu hulp nodig? Klik op een zwemmer.</p>
+      <button type="button" id="water-weer" hidden>Kijk opnieuw</button>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Vraag iemand die stil in het water hangt of het gaat. Komt er geen antwoord, roep dan omstanders of een badmeester en <a href="https://nos.nl/l/2625836" target="_blank" rel="noopener">bel 112</a>. Gooi iets wat drijft vlak naast de persoon, want ver reiken lukt niet meer. Spring er zonder ervaring niet zelf in, want dan zijn er vaak twee mensen in nood. En als kinderen in het water stil worden, ga dan kijken.</p></div>
+    <div class="vol"><details class="diep"><summary>Wie verdrinken er in Nederland, en waar?</summary><div class="diep-in">
+      <p>In 2025 verdronken <a href="https://www.cbs.nl/nl-nl/nieuws/2026/20/100-inwoners-verdronken-in-2025-vooral-60-plussers" target="_blank" rel="noopener">100 inwoners door een ongeluk</a>, volgens voorlopige cijfers van het CBS. Het gemiddelde over vijf jaar is 93. Zestigplussers lopen het meeste risico: 0,8 op de 100.000, tegen 0,2 bij kinderen onder de tien.</p>
+      <p>Van de mensen die tussen 2021 en 2025 verdronken, gebeurde dat bij ongeveer 54 procent in een sloot, rivier, kanaal of gracht, bij 16 procent in een vijver of plas en bij 16 procent in of om het huis. De zee kwam op 4 procent en het zwembad op 2. Van de rest is de plek anders of onbekend. Het gaat dus vooral mis op plekken zonder badmeester.</p>
+      <p>De 20 tot 60 seconden komen uit Pia’s waarnemingen van mensen die aan de oppervlakte vochten. Iemand kan ook meteen onder water verdwijnen, bijvoorbeeld door een klap of een hartstilstand. Niet elk ongeluk volgt dus dit patroon.</p>
+    </div></details></div>
+  </article>
+
+  <article class="stuk om" id="koolmonoxide">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">2</span>
+      <h3>De rookmelder merkt koolmonoxide niet op</h3>
+      <p>Koolmonoxide, afgekort CO, is een gas dat ontstaat als gas, hout of olie te weinig zuurstof krijgt bij het branden. Je ziet, ruikt en proeft het niet. In je bloed neemt het de plaats van zuurstof in.</p>
+      <p>De klachten lijken op griep: hoofdpijn, misselijkheid, moeheid, verwarring. Eén verschil valt op: ze <a href="https://radar.avrotros.nl/artikel/wat-is-koolmonoxide-en-hoe-herken-je-een-vergiftiging-45968" target="_blank" rel="noopener">worden minder als je naar buiten gaat</a>. Dat betekent niet dat het over is. Ga dan niet terug naar binnen.</p>
+      <p>Rookmelders zijn sinds juli 2022 verplicht op elke verdieping van een woning. Een rookmelder zoekt naar rookdeeltjes. Een gas zonder rook gaat er ongemerkt langs.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Een inschatting, want een peiling over deze vraag vonden we niet. Wel meldde de brandweer in 2022 dat maar <a href="https://www.bnnvara.nl/kassa/artikelen/brandweer-waarschuwt-in-veel-huizen-geen-koolmonoxidemelder" target="_blank" rel="noopener">35 procent van de huishoudens</a> een CO-melder had.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Een huis met een cv-ketel die CO lekt.</b> Oranje stippen zijn CO, in het echt onzichtbaar. ‘ppm’ is het aantal CO-deeltjes per miljoen deeltjes lucht. Schuif de hoeveelheid omhoog en let op de twee melders aan het plafond. Een melder wordt rood als hij volgens de norm moet afgaan.</p>
+      <svg id="p-co" role="img" aria-label="Doorsnede van een huis met een cv-ketel, een CO-melder in de ketelruimte en een rookmelder in de kamer ernaast."></svg>
+      <label for="co-ppm">Koolmonoxide in de lucht <output id="o-co-ppm" for="co-ppm"></output></label>
+      <input type="range" id="co-ppm" min="0" max="300" step="10" value="0">
+      <p id="co-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Hang een CO-melder in de ruimte met de ketel, geiser of kachel, aan het plafond en 1 tot 3 meter ervandaan. CO trekt door het huis, dus ook <a href="https://www.consumentenbond.nl/cv-ketel/koolmonoxide" target="_blank" rel="noopener">een melder in de slaapkamer</a> is verstandig. Koop er een met de norm <a href="https://www.rivm.nl/ggd-richtlijn-mmk-koolmonoxide/voorlichting-koolmonoxide/risicos-verbrandingstoestellen" target="_blank" rel="noopener">EN 50291-1</a> en kijk naar de vervaldatum, want de sensor slijt. Gaat hij af, of krijgen meer mensen in huis tegelijk hoofdpijn? Zet ramen open, ga met iedereen naar buiten en bel 112, ook als jullie je buiten beter voelen.</p></div>
+    <div class="vol"><details class="diep"><summary>Hoeveel slachtoffers zijn er, en waarom weten we dat niet precies?</summary><div class="diep-in">
+      <p>De brandweer telt in Nederland gemiddeld <a href="https://www.kennisdomein.nl/maatschappelijk/koolmonoxidemelder/" target="_blank" rel="noopener">5 tot 10 doden per jaar</a>, en honderden mensen belanden in het ziekenhuis. De Onderzoeksraad voor Veiligheid, die grote ongelukken onderzoekt, schatte dat het werkelijke aantal slachtoffers drie tot vijf keer zo hoog ligt. Omdat de klachten op griep lijken, denkt niet elke arts aan CO.</p>
+      <p>De melder waarschuwt met opzet laat. Volgens de norm móét hij bij 50 ppm afgaan binnen 60 tot 90 minuten, bij 100 ppm binnen 10 tot 40 minuten en bij 300 ppm binnen 3 minuten. Onder 30 ppm mag hij niet afgaan. De Wereldgezondheidsorganisatie raadt aan om over een etmaal gemiddeld <a href="https://www.iqair.com/newsroom/2021-who-air-quality-guidelines" target="_blank" rel="noopener">onder 4 milligram per kubieke meter</a> te blijven, omgerekend ongeveer 3,5 ppm. De Gezondheidsraad, die de regering adviseert, wil dat de eisen aan melders daar beter op aansluiten.</p>
+    </div></details></div>
+  </article>
+</div></section>
+
+<section class="streek" id="naam"><div class="kolom">
+  <div class="reden"><h2>De naam zet je op het verkeerde been</h2><div><p>Sommige dingen heten zo dat je denkt dat je ze kent, of dat je ze juist overslaat. Dan zoek je niet verder, want er lijkt niets te vragen.</p></div></div>
+
+  <article class="stuk" id="sepsis">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">3</span>
+      <h3>Sepsis kost meer levens dan het verkeer</h3>
+      <p>Bij sepsis reageert het lichaam zo heftig op een infectie dat het de eigen organen beschadigt. Dat kan beginnen met een longontsteking, een blaasontsteking of een wondje. Iemand kan <a href="https://nos.nl/l/2491709" target="_blank" rel="noopener">binnen een dag</a> in levensgevaar zijn, dus snelle behandeling met antibiotica en vocht telt.</p>
+      <p>In Nederland heet het ook wel bloedvergiftiging. Veel mensen denken bij dat woord aan een rode streep op de arm. Zo’n streep is meestal een <a href="https://www.msdmanuals.com/home/infections/bacterial-skin-infections/lymphangitis" target="_blank" rel="noopener">ontstoken lymfevat</a>. Ook daarmee moet je naar de dokter, maar sepsis kan zonder streep.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Gemeten. In 2021 bleek uit een enquête onder 916 Nederlanders dat <a href="https://nos.nl/artikel/2380903-vier-op-de-vijf-kennen-dodelijke-aandoening-sepsis-niet-zo-herken-je-het" target="_blank" rel="noopener">vier op de vijf sepsis niet kenden</a>. In Duitsland, waar de overheid campagne voerde, kende 69 procent het wel.</p>
+      <figure class="foto"><img src="foto/afweercel.jpg" width="900" height="628" alt="Vier paarse bolletjes op een groen, geplooid oppervlak dat er met uitlopers omheen grijpt." loading="lazy"><figcaption>Een afweercel (groen) sluit bacteriën (paars) in. De bacteriën zijn van een soort die tegen veel antibiotica kan. Bij sepsis raakt deze verdediging zo ontregeld dat ze ook het eigen lichaam beschadigt. De kleuren zijn achteraf toegevoegd. Beeld met elektronenmicroscoop: <a href="https://commons.wikimedia.org/wiki/File:Human_neutrophil_ingesting_MRSA.jpg" target="_blank" rel="noopener">NIH</a>, publiek domein, bijgesneden.</figcaption></figure>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Elk blokje staat voor tien mensen die in Nederland in een jaar overlijden.</b> Blauw en oranje zijn cijfers van het Centraal Bureau voor de Statistiek (CBS). Geel is jouw schatting voor sepsis. Stel die in met de schuif en bekijk daarna de uitkomst, in rood.</p>
+      <label for="sepsis-gok">Jouw schatting <output id="o-sepsis-gok" for="sepsis-gok"></output></label>
+      <input type="range" id="sepsis-gok" min="1.7" max="4.3" step="0.05" value="2.7">
+      <button type="button" class="groot" id="sepsis-toon">Laat de uitkomst zien</button>
+      <p id="sepsis-tekst" class="uitkomst" style="min-height:3.2em" aria-live="polite">Zet de schuif op jouw schatting.</p>
+      <svg id="p-sepsis" role="img" aria-label="Rijen blokjes die sterfgevallen door verdrinking, verkeer en sepsis vergelijken."></svg>
+    </div>
+    <div class="doe"><b>Wat kun je ermee?</b> Bel meteen een arts, en bij levensgevaar 112, als iemand zich heel ziek voelt en een of meer van <a href="https://sepsisnederland.nl/sepsis/sepsis-herkennen" target="_blank" rel="noopener">deze signalen</a> heeft:
+      <ul><li>snel of moeilijk ademen</li><li>plotseling verward of heel suf</li><li>bleke, koude of vlekkerige huid</li><li>hevig rillen of steeds meer pijn</li><li>nauwelijks plassen, of heel duizelig zijn</li></ul>
+      <p>Stel daarbij de vraag: ‘Zou het sepsis kunnen zijn?’</p></div></div>
+    <div class="vol"><details class="diep"><summary>Waarom lopen de cijfers over sepsis zo uiteen?</summary><div class="diep-in">
+      <p>De NOS schreef in 2021 over 3.500 doden per jaar en in 2023 over 5.000. Onderzoekers van het academisch ziekenhuis in Groningen (UMCG) en het gezondheidsinstituut RIVM kwamen in 2024 uit op ongeveer <a href="https://www.sepsis-en-daarna.nl/alles-over-sepsis/feiten-en-vragen/feiten-over-sepsis/" target="_blank" rel="noopener">60.000 patiënten en 10.000 doden per jaar</a>. De cijfers lopen zo uiteen doordat sepsis vaak niet als doodsoorzaak wordt opgeschreven. In het dossier staat dan ‘longontsteking’.</p>
+      <p>Het getal is dus een schatting. Een deel van deze mensen was al ernstig ziek en overleed mét sepsis, naast een andere ziekte. Hoeveel levens er met snellere herkenning te redden zijn, valt er niet uit af te leiden.</p>
+      <p>Wereldwijd schat een studie in The Lancet Global Health <a href="https://ecommons.aku.edu/provost_office/843/" target="_blank" rel="noopener">21,4 miljoen sterfgevallen in 2021</a>, bijna een derde van alle sterfte. In dat jaar telden ook veel coronadoden mee.</p>
+      <p>Wie sepsis overleeft, houdt vaak lang klachten, zoals moeheid, geheugenproblemen en spierzwakte.</p>
+    </div></details></div>
+  </article>
+
+  <article class="stuk om" id="garantie">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">4</span>
+      <h3>Garantie houdt niet op na twee jaar</h3>
+      <p>Eén woord, twee betekenissen. De <b>fabrieksgarantie</b> is een belofte van de maker, vaak voor een vaste tijd. De <b>wettelijke garantie</b> is een recht, en geldt voor alles wat je bij een winkel koopt.</p>
+      <p>Twee jaar is het <a href="https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/indexamp_nl.htm" target="_blank" rel="noopener">minimum in de Europese regels</a>, en vaak ook de termijn van de fabriek. De Nederlandse wet noemt voor de wettelijke garantie geen aantal jaren. Een product moet <a href="https://www.acm.nl/nl/onderwerpen/consumentenrecht/garantie-en-conformiteit/recht-op-een-deugdelijk-product/" target="_blank" rel="noopener">zo lang meegaan als je redelijk mag verwachten</a>. Hoelang dat is, hangt af van het soort product, de prijs en wat de winkel beloofde. De Autoriteit Consument &amp; Markt (ACM), die hierop toeziet, geeft een voorbeeld: gaat een dure wasmachine na vijf jaar stuk, dan is gratis reparatie nog redelijk.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Gemeten. De Consumentenbond ondervroeg in 2026 ruim 1.000 leden van zijn panel met een kapot product. <a href="https://www.consumentenbond.nl/acties-claims/nieuws/2026/veel-consumenten-laten-garantierecht-liggen" target="_blank" rel="noopener">59 procent deed geen beroep op garantie</a>. Van hen dacht 64 procent dat er geen garantie meer was.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Drie balken laten zien hoelang elke bescherming duurt.</b> De groene balk vervaagt, omdat de wet geen einddatum geeft. Waar hij vervaagt is hier een voorbeeld, geen regel. Schuif naar het moment dat de wasmachine stukgaat.</p>
+      <div class="knoppen" id="gar-soort" role="group" aria-label="Wat voor machine?"></div>
+      <svg id="p-garantie" role="img" aria-label="Drie balken op een tijdlijn van twaalf jaar: fabrieksgarantie, bewijslast van de winkel en wettelijke garantie."></svg>
+      <label for="gar-jaar">De machine is <output id="o-gar-jaar" for="gar-jaar"></output></label>
+      <input type="range" id="gar-jaar" min="0" max="12" step="0.5" value="3">
+      <p id="gar-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Ga naar de winkel, niet naar de fabriek: de verkoper is verantwoordelijk. Klaag <a href="https://www.consumentenbond.nl/juridisch-advies/garantie-reparatie/garantie-binnen-garantietermijn" target="_blank" rel="noopener">binnen twee maanden</a> nadat je het gebrek ontdekte. Een zin die helpt: ‘Ik doe een beroep op de wettelijke garantie, want dit product had langer mee moeten gaan.’ Reparatie moet gratis zijn, inclusief verzenden en voorrijden. Dat geldt niet als je het zelf stukmaakte, of als je het van een particulier kocht.</p></div>
+  </article>
+</div></section>
+
+<section class="streek" id="geregeld"><div class="kolom">
+  <div class="reden"><h2>Je denkt dat het vanzelf geregeld is</h2><div><p>De wet vult veel in als je zelf niets afspreekt. Vaak doet ze dat zoals je zou verwachten, en juist daardoor verrassen de uitzonderingen. Je ontdekt ze meestal op een moment dat er niets meer te veranderen valt.</p></div></div>
+
+  <article class="stuk" id="erven">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">5</span>
+      <h3>Wie samenwoont, erft niet vanzelf</h3>
+      <p>Zonder testament kunnen volgens de wet alleen je echtgenoot of geregistreerd partner en je bloedverwanten erven. <a href="https://www.rijksoverheid.nl/onderwerpen/erven/vraag-en-antwoord/hoe-kan-ik-de-erfenis-regelen-als-ik-samenwoon" target="_blank" rel="noopener">Samenwoners horen daar niet bij</a>, ook niet na dertig jaar en ook niet als ze samen kinderen hebben.</p>
+      <p>Dat raakt vooral het huis. Is het van jullie samen, dan gaat de helft van wie overlijdt naar de kinderen, of anders naar ouders, broers en zussen. Stond het huis alleen op naam van de overledene, dan gaat alles naar hen.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Een inschatting. We vonden geen recente peiling die dit rechtstreeks vraagt. Wel zei 64 procent van ruim 22.000 leden van het RTL Nieuwspanel in 2025 <a href="https://allesovererven.nl/artikel/erfenissen-in-cijfers/" target="_blank" rel="noopener">geen testament te hebben</a>.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Jij en je partner hebben samen een huis van € 400.000, zonder schuld.</b> Stel dat jij overlijdt. De groene pijl laat zien waar jouw gele helft van € 200.000 heen gaat. Vink aan wat voor jullie geldt en kijk wanneer de pijl omdraait.</p>
+      <svg id="p-erven" role="img" aria-label="Een huis dat half van jou en half van je partner is. Een pijl wijst naar wie jouw helft krijgt."></svg>
+      <fieldset><legend>Wat geldt er voor jullie?</legend>
+        <label class="vink"><input type="checkbox" id="erf-kind">We hebben kinderen</label>
+        <label class="vink"><input type="checkbox" id="erf-vijf">We wonen al vijf jaar of langer samen</label>
+        <label class="vink"><input type="checkbox" id="erf-test">Ik heb een testament waarin mijn partner erft</label>
+        <label class="vink"><input type="checkbox" id="erf-contract">We hebben al meer dan een half jaar een samenlevingscontract van de notaris. Daarin staat dat we voor elkaar zorgen en dat gezamenlijk bezit naar de ander gaat</label>
+        <label class="vink"><input type="checkbox" id="erf-trouw">We zijn getrouwd, of geregistreerd partners</label></fieldset>
+      <p id="erf-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Woon je samen, zoek dan twee papieren op: een testament en een samenlevingscontract. Ze zijn niet uitwisselbaar. Het contract regelt gezamenlijk bezit, het testament ook de rest. Kijk ook bij je pensioenfonds of je partner daar is aangemeld, want bij samenwoners gaat dat <a href="https://www.wijzeringeldzaken.nl/pers/Ruim-helft-samenwonenden-heeft-geen-samenlevingscontract/ruim-helft-samenwonenden-heeft-geen-samenlevingscontract.pdf" target="_blank" rel="noopener">niet altijd vanzelf</a>.</p></div>
+    <div class="vol"><details class="diep"><summary>De belasting nagerekend</summary><div class="diep-in">
+      <p>In 2026 is een partner vrijgesteld van erfbelasting tot <a href="https://belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting" target="_blank" rel="noopener">€ 828.035</a>. Een ander, zoals een vriend, tot € 2.769. Daarboven betaalt een partner 10 of 20 procent, en een ander <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/tarieven-erfbelasting" target="_blank" rel="noopener">30 procent tot € 158.669 en 40 procent over de rest</a>.</p>
+      <p>Samenwoners gelden <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/partners-voor-de-erfbelasting" target="_blank" rel="noopener">voor deze belasting als partners</a> als ze minstens een half jaar een notarieel samenlevingscontract hebben waarin staat dat ze voor elkaar zorgen, of vijf jaar op hetzelfde adres staan ingeschreven. Zonder een van beide gaat het zo: € 200.000 min € 2.769 is € 197.231. Over € 158.669 is 30 procent € 47.601, over de resterende € 38.562 is 40 procent € 15.425. Samen € 63.026.</p>
+      <p>De vrijstellingen stijgen elk jaar iets. Op 1 januari 2027 gelden dus nieuwe bedragen. De proef rekent met 2026 en gaat uit van alleen het huis, zonder hypotheek en zonder ander bezit.</p>
+    </div></details></div>
+  </article>
+
+  <article class="stuk om" id="zes-weken">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">6</span>
+      <h3>Na zes weken wordt een fout een feit</h3>
+      <p>Krijg je een besluit van de overheid, bijvoorbeeld over een uitkering, een toeslag of een vergunning, dan mag je daar <a href="https://www.rijksoverheid.nl/onderwerpen/bezwaar-en-beroep/vraag-en-antwoord/bezwaar-tegen-beslissing-overheid" target="_blank" rel="noopener">gratis bezwaar tegen maken</a>. Je hebt geen advocaat nodig. De organisatie moet het besluit dan opnieuw bekijken.</p>
+      <p>Daar staat meestal zes weken voor. Ben je te laat, dan wordt je bezwaar in de regel niet meer inhoudelijk bekeken. Het besluit geldt dan als juist, ook als de overheid zich heeft vergist. Zo weet iedereen op een bepaald moment waar hij aan toe is, maar het treft ook mensen die een brief misten. Het tv-programma Nieuwsuur sprak in 2021 een vrouw die volgens DUO te laat was ingeburgerd. DUO is de overheidsdienst die onder meer leningen voor inburgering geeft. De brief daarover kreeg ze naar eigen zeggen nooit. Haar bezwaar kwam maanden later, werd niet meer bekeken, en ze moest <a href="https://nos.nl/nieuwsuur/artikel/2407555-juridische-fuik-overheid-maakt-burgers-kansloos" target="_blank" rel="noopener">10.000 euro aan DUO terugbetalen</a>.</p>
+      <p>Sinds 2024 kijken de hoogste bestuursrechters <a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/college-van-beroep-voor-het-bedrijfsleven/nieuws/2024/01/bestuursrechters-verruimen-de-verschoonbaarheid-van-de--overschrijding-van-bezwaar-en-beroepstermijnen" target="_blank" rel="noopener">iets soepeler</a> naar mensen die door ziekte of andere ellende te laat waren. Reken er niet op dat een late brief nog meetelt.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Een inschatting. De termijn staat onder elk besluit, dus veel mensen hebben hem weleens gezien. Wat er gebeurt als hij voorbij is, staat er zelden zo duidelijk bij.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Elk vakje is een dag, de rij van zes weken begint op de dag na de brief.</b> Grijs is voorbij, geel is vandaag, groen heb je nog, oranje zijn de laatste dagen. Het getal staat op de laatste dag. Vul de datum in die op je brief staat.</p>
+      <label for="brief">Datum op de brief <input type="date" id="brief"></label>
+      <svg id="p-weken" role="img" aria-label="Zes rijen van zeven dagen, van de brief tot de laatste dag voor bezwaar."></svg>
+      <p id="weken-tekst" class="uitkomst" aria-live="polite"></p>
+      <p class="bij">Een hulpmiddel, geen juridisch advies. De termijn in de brief gaat altijd voor. Is de laatste dag een feestdag, dan <a href="https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/zijn-feestdagen-van-invloed-op-een-termijn-waarbinnen-ik-moet-reageren-of-betalen" target="_blank" rel="noopener">schuift hij ook op</a>; dat rekent dit hulpje niet uit.</p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Weinig tijd? Stuur een <a href="https://www.juridischloket.nl/voorbeeldbrieven/voorbeeldbrief-voorlopig-bezwaarschrift/" target="_blank" rel="noopener">voorlopig bezwaar</a>. Daarin staat tegen welk besluit je bezwaar maakt, dat de uitleg later komt en dat je daar extra tijd voor vraagt. Zet er je naam, adres, de datum en je handtekening op en doe een kopie van het besluit erbij. Stuur de uitleg na binnen de tijd die je krijgt. Bewaar een bewijs dat je op tijd was. Hulp is gratis bij Het Juridisch Loket, 0800 - 8020.</p></div>
+  </article>
+</div></section>
+
+<section class="streek" id="langzaam"><div class="kolom">
+  <div class="reden"><h2>Het gaat zo langzaam dat het geen nieuws is</h2><div><p>Nieuws gaat over wat vandaag anders is dan gisteren. Iets wat dertig jaar lang elke dag een klein beetje verandert, haalt nooit de voorpagina. Dat geldt voor slechte ontwikkelingen, en evengoed voor goede.</p></div></div>
+
+  <article class="stuk" id="kosten">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">7</span>
+      <h3>Eén procent kosten per jaar eet in dertig jaar een kwart op</h3>
+      <p>Wie belegt of pensioen opbouwt, betaalt daarvoor. Je krijgt er meestal geen rekening voor: het bedrag gaat er stilletjes af, elk jaar, van het hele bedrag dat er staat. Eén procent klinkt als bijna niets.</p>
+      <p>Maar wat eraf gaat, groeit de jaren daarna ook niet meer mee. Als je belegging 5 procent per jaar groeit en jij 1 procent inlevert, mis je na dertig jaar een kwart van het eindbedrag.</p>
+      <p>De verschillen zijn groot. Een beleggingsfonds waarin een beheerder aandelen uitkiest, kostte in de Europese Unie in 2024 gemiddeld <a href="https://www.dirittobancario.it/wp-content/uploads/2026/03/ESMA-Costs-and-Performance-of-EU-Retail-Investment-Products-2025.pdf" target="_blank" rel="noopener">1,28 procent per jaar</a>. Een beursgenoteerd fonds, vaak een indexfonds dat simpelweg een hele beurs volgt, kostte 0,21 procent.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Half gemeten. Van de Nederlandse beleggers zag in 2023 ruim acht op de tien informatie over kosten. Dat meldt de Autoriteit Financiële Markten (AFM), die hierop toeziet. Zeven op de tien van hen <a href="https://www.afm.nl/~/profmedia/files/rapporten/2024/consumentenmonitor-2023-q4.pdf" target="_blank" rel="noopener">deden er niets mee</a>. Hoeveel mensen het effect over dertig jaar kennen, is een inschatting.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Je legt één keer € 10.000 in.</b> Naar rechts gaat de tijd, omhoog het bedrag. De rode lijn is de groei zonder kosten, 5 procent per jaar. Groen is wat jij overhoudt, rood ertussen is weg aan kosten. Verander de tijd en het percentage.</p>
+      <svg id="p-kosten" role="img" aria-label="Grafiek met de groei van een belegging met en zonder kosten."></svg>
+      <label for="kos-jaar">Hoelang? <output id="o-kos-jaar" for="kos-jaar"></output></label>
+      <input type="range" id="kos-jaar" min="1" max="45" value="30">
+      <label for="kos-pct">Kosten <output id="o-kos-pct" for="kos-pct"></output></label>
+      <input type="range" id="kos-pct" min="0" max="2.5" step="0.01" value="1">
+      <div class="knoppen"><button type="button" id="kos-actief">Fonds met beheerder: 1,28</button><button type="button" id="kos-index">Beursgenoteerd fonds: 0,21</button></div>
+      <p id="kos-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Zoek het totale kostenpercentage per jaar op, ook van een pensioenpotje van een oude baan. Aanbieders moeten het geven. Let op: naast de ‘lopende kosten’ van een fonds betaal je vaak ook je bank, en kosten voor kopen en verkopen. Lagere kosten zijn geen garantie op meer opbrengst, en beleggen kan geld kosten. Dit is uitleg, geen advies.</p></div>
+    <div class="vol"><details class="diep"><summary>Waarom je bij elke groei ongeveer hetzelfde deel kwijt bent</summary><div class="diep-in">
+      <div class="formule"><math display="block"><mrow><mtext>deel kwijt</mtext><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>g</mi><mo>−</mo><mi>k</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>g</mi></mrow></mfrac><mo>)</mo></mrow><mi>t</mi></msup></mrow></math><p>g is de groei per jaar, k de kosten per jaar, t het aantal jaren. Met g = 0,05, k = 0,01 en t = 30 komt er 0,25 uit.</p></div>
+      <p>Bij 3 procent groei is het ook 25 procent, bij 8 procent 24. Het hangt dus bijna alleen af van de kosten en de tijd. Leg je elke maand iets in, dan is het verlies kleiner, want het geld dat je later inlegt staat korter uit.</p>
+    </div></details></div>
+  </article>
+
+  <article class="stuk om" id="kinderen">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">8</span>
+      <h3>Van de kinderen die vroeger stierven, blijft nu ruim de helft leven</h3>
+      <p>In 1990 haalden 94 van elke duizend baby’s op de wereld hun vijfde verjaardag niet. In 2024 waren dat er <a href="https://data.unicef.org/wp-content/uploads/2026/05/UNIGME-Child-Mortality-Report-2025.pdf" target="_blank" rel="noopener">37</a>. Vaccins, schoner water, malarianetten en betere zorg rond de geboorte hielpen daarbij. Geen van die stappen gaf op één dag een grote kop.</p>
+      <p>Wie dit niet weet, trekt gemakkelijk de conclusie dat hulp en zorg toch niets uithalen. Het omgekeerde is ook riskant: denken dat het vanzelf doorgaat. Tussen 2000 en 2015 daalde de kindersterfte met 3,9 procent per jaar, daarna met 1,5 procent. De Verenigde Naties waarschuwen dat bezuinigingen op hulp de vooruitgang bedreigen.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Deels gemeten, met een verwante vraag. Inentingen zijn een van de oorzaken van de daling, en ook daarvan weten weinig mensen hoe ver het is. In 2017 vroegen onderzoekers in twaalf rijke landen hoeveel eenjarigen er zijn ingeënt: 20, 50 of 80 procent. <a href="https://www.ipsos.com/sites/default/files/ct/publication/documents/2018-04/mind-the-gap-misperceptions-about-the-world.pdf" target="_blank" rel="noopener">Ongeveer 13 procent</a> koos 80. Wie blind gokt, heeft het in 33 procent van de gevallen goed. Nederland deed niet mee.</p>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Duizend bolletjes staan voor duizend baby’s, ergens op de wereld.</b> Een groen bolletje wordt vijf jaar of ouder. Een open rode ring is een kind dat eerder overlijdt. Kies een jaar en let op de ringen.</p>
+      <div class="knoppen" id="kind-jaar" role="group" aria-label="Kies een jaar"></div>
+      <svg id="p-kind" role="img" aria-label="Duizend bolletjes, waarvan een deel als open rode ring."></svg>
+      <p id="kind-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Lees je dat iets slecht is, stel dan een tweede vraag: is het beter of slechter dan twintig jaar geleden? Slecht en beter kunnen allebei waar zijn. <a href="https://www.gapminder.org/studies/gms/" target="_blank" rel="noopener">Gapminder</a> verzamelt vragen waarmee je je eigen wereldbeeld kunt testen.</p></div>
+  </article>
+
+  <article class="stuk" id="lood">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">9</span>
+      <h3>Naar schatting een derde van alle kinderen heeft te veel lood in het bloed</h3>
+      <p>Lood lijkt een probleem van vroeger. In 2021 stopte Algerije als <a href="https://unep.org/news-and-stories/press-release/era-leaded-petrol-over-eliminating-major-threat-human-and-planetary" target="_blank" rel="noopener">laatste land met loodbenzine</a>. Toch heeft naar schatting <a href="https://ourworldindata.org/reducing-lead-poisoning" target="_blank" rel="noopener">één op de drie kinderen</a> nog altijd te veel lood in het bloed, vooral in armere landen. Te veel betekent hier: <a href="https://www.unicef.org/press-releases/third-worlds-children-poisoned-lead-new-groundbreaking-analysis-says" target="_blank" rel="noopener">5 microgram per deciliter bloed</a> of meer. Vanaf dat niveau moet er volgens UNICEF, de kinderorganisatie van de Verenigde Naties, worden ingegrepen.</p>
+      <p>Lood remt de ontwikkeling van de hersenen. Bij volwassenen vergroot het de kans op hart- en vaatziekten. Niemand ziet het gebeuren: een kind wordt niet zichtbaar ziek, maar leert later iets moeilijker. Een hoeveelheid die zeker veilig is, is <a href="https://news.un.org/en/story/2026/10/1168600" target="_blank" rel="noopener">niet bekend</a>.</p>
+      <p>Er is wel snel iets aan te doen. In Bangladesh gingen onderzoekers en overheid in 2019 achter handelaren aan die lood in kurkuma deden. Twee jaar later was het aandeel vervuilde potjes gedaald van <a href="https://pubmed.ncbi.nlm.nih.gov/37286126" target="_blank" rel="noopener">47 naar 0 procent</a>.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Een inschatting, met een aanwijzing: volgens de onderzoekssite Our World in Data gaven goede doelen er ongeveer 7 miljoen dollar per jaar aan uit. Dat is weinig voor een probleem van deze omvang, maar het bewijst niet dat mensen het niet weten.</p>
+      <figure class="foto"><img src="foto/pomp.jpg" width="900" height="675" alt="Een verroest wit bordje op een rode benzinepomp, met de Engelse tekst: alleen voor gebruik als motorbrandstof, bevat lood." loading="lazy"><figcaption>Een oude benzinepomp in de Amerikaanse staat Washington. Op het bordje staat: ‘Alleen als motorbrandstof. Bevat lood.’ Lood voorkwam dat benzine in de motor te vroeg ontbrandde, en kwam met de uitlaatgassen in de lucht en de grond. Foto: <a href="https://commons.wikimedia.org/wiki/File:Gas_pump_lead_warning.jpg" target="_blank" rel="noopener">Joe Mabel</a>, CC BY-SA 3.0, verkleind.</figcaption></figure>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Een keuken met vijf plekken waar lood vandaan kan komen.</b> Het is een verzamelplaatje: niet elke keuken heeft ze allemaal. Klik op een nummer, in de tekening of eronder.</p>
+      <svg id="p-lood" role="group" aria-label="Een keuken met afgebladderde verf, potjes specerijen, een pan, een waterleiding en een oude accu."></svg>
+      <div class="cijferlijst" id="lood-lijst"></div>
+      <p id="lood-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Is je huis van voor 1960? Zoek de leiding bij de watermeter en de leiding naar de keukenkraan. Een loden leiding is <a href="https://www.drinkwaterplatform.nl/loden-leidingen-huis/" target="_blank" rel="noopener">dofgrijs en klinkt dof</a> als je er met een lepel op tikt. Twijfel je, laat het water dan testen door een erkend laboratorium. Laat lood vervangen, en geef baby’s en zwangere vrouwen tot die tijd ander water. In huurhuizen, scholen en kinderopvang zijn loden leidingen sinds 2024 verboden.</p>
+    <figure class="foto"><img src="foto/kurkuma.jpg" width="900" height="450" alt="Een bergje felgeel poeder tegen een zwarte achtergrond." loading="lazy"><figcaption>Kurkuma. Hoe geler het poeder, hoe beter het verkocht, en daarom ging er in Bangladesh loodchromaat bij. Aan de kleur alleen zie je dat niet. Deze foto toont gewone kurkuma. Foto: <a href="https://commons.wikimedia.org/wiki/File:Kurkuma_pulver.jpg" target="_blank" rel="noopener">Elke Wetzig</a>, CC BY-SA 3.0, bijgesneden.</figcaption></figure></div>
+    <div class="vol"><details class="diep"><summary>Hoeveel mensen sterven aan lood? Drie antwoorden</summary><div class="diep-in">
+      <p>De Wereldgezondheidsorganisatie noemde in oktober 2026 meer dan 3,5 miljoen doden per jaar. Een studie van de Wereldbank in The Lancet Planetary Health kwam voor 2019 uit op 5,5 miljoen. Het instituut IHME, dat wereldwijd doodsoorzaken schat, kwam <a href="https://www.gpb.org/node/1025036" target="_blank" rel="noopener">rond 1,5 miljoen</a>.</p>
+      <p>Het verschil zit vooral in wat je meetelt. De laagste schatting rekent alleen met lood dat de bloeddruk verhoogt. De hoogste telt ook andere schade aan de bloedvaten mee en leunt daarvoor op onderzoek uit de Verenigde Staten, dat op de hele wereld is toegepast. Over de precieze omvang zijn onderzoekers het dus oneens. Dat het om meer dan een miljoen gaat, komt uit alle drie.</p>
+    </div></details></div>
+  </article>
+</div></section>
+
+<section class="streek" id="uitzicht"><div class="kolom">
+  <div class="reden"><h2>Het ligt uit het zicht, en het werkt</h2><div><p>Wat goed werkt, merk je niet op. Niemand denkt bij het openen van een website aan de zeebodem. Zulke systemen worden pas zichtbaar op de dag dat ze uitvallen.</p></div></div>
+
+  <article class="stuk om" id="zeekabels">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">10</span>
+      <h3>Internet ligt op de zeebodem</h3>
+      <p>Draadloos klinkt alsof alles door de lucht gaat. Dat geldt alleen voor het laatste stukje, van je telefoon naar de router of zendmast. Tussen werelddelen gaat <a href="https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx" target="_blank" rel="noopener">ongeveer 99 procent</a> van het verkeer door kabels op de zeebodem. In diep water zijn ze zo dik als een tuinslang, met glasvezels zo dun als een haar.</p>
+      <p>Wereldwijd waren er in 2025 ruim 170 reparaties nodig, ruim drie per week. Meestal is een anker of visnet de oorzaak. Waar veel kabels liggen, merk je dat amper. Waar er één ligt wel: na een vulkaanuitbarsting in januari 2022 zat de eilandstaat Tonga <a href="https://blog.cloudflare.com/internet-is-back-in-tonga-after-38-days-of-outage" target="_blank" rel="noopener">38 dagen vrijwel zonder internet</a>.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Een inschatting. We vonden geen betrouwbare peiling. Ook het getal van 99 procent is minder hard dan het klinkt: het is afgeleid van <a href="https://resources.telegeography.com/2023-mythbusting-part-3" target="_blank" rel="noopener">oude Amerikaanse cijfers over capaciteit</a>. Dat verreweg het meeste door kabels gaat, betwist niemand.</p>
+      <figure class="foto"><img src="foto/zeekabel.jpg" width="900" height="406" alt="Een rij van ruim vijftien mannen trekt op een strand een dikke kabel aan land. Op zee ligt een schip." loading="lazy"><figcaption>Takapuna, Nieuw-Zeeland, 10 augustus 1923. Mannen trekken een telegraafkabel naar Fiji aan land, het schip dat hem legt ligt op zee. Ook de internetkabels van nu komen op een strand aan land. Foto: <a href="https://commons.wikimedia.org/wiki/File:Landing_the_Suva%E2%80%93Auckland_telegraph_cable_at_Takapuna_Beach_on_10_August_1923_(A._C._Crago).jpg" target="_blank" rel="noopener">A. C. Crago</a>, publiek domein, bijgesneden.</figcaption></figure>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Een sterk vereenvoudigde kaart met een paar echte routes.</b> Donkere lijnen zijn zeekabels, groene lopen over land. Geel is de weg die je bericht neemt. Klik op een kabel om hem kapot te maken, en probeer New York en daarna Tonga af te sluiten.</p>
+      <div class="knoppen" id="kabel-doel" role="group" aria-label="Waar gaat je bericht heen?"></div>
+      <svg id="p-kabels" role="group" aria-label="Kaart met Nederland, Engeland, Denemarken, Frankrijk, New York, Californië, Sydney, Fiji en Tonga, verbonden door kabels."></svg>
+      <p id="kabel-tekst" class="uitkomst" aria-live="polite"></p>
+      <button type="button" id="kabel-heel">Repareer alle kabels</button>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Je kunt nieuws over een beschadigde kabel nu beter plaatsen: vraag hoeveel andere kabels er liggen. En ga eens na wat je op een dag zonder internet niet meer kunt. Betalen, reizen en inloggen gaan voor de meeste mensen via internet. Op de pagina over <a href="../computerscience/">computer science</a> volg je stap voor stap hoe een bericht door het netwerk reist.</p></div>
+  </article>
+
+  <article class="stuk" id="zonnestorm">
+    <div class="praat">
+      <span class="nr" aria-hidden="true">11</span>
+      <h3>De zon kan de stroom laten uitvallen</h3>
+      <p>Op 1 september 1859 tekende de Engelse sterrenkundige Richard Carrington zonnevlekken, toen hij twee felle lichtflitsen zag. Nog geen dag later raakte een wolk geladen deeltjes de aarde. Telegraaflijnen sloegen vonken. Telegrafisten in Boston en Portland haalden hun batterijen los en praatten <a href="https://en.wikipedia.org/wiki/Carrington_Event" target="_blank" rel="noopener">twee uur lang</a> op de stroom die de storm in de draad opwekte.</p>
+      <p>Toen was de telegraaf het enige grote elektrische netwerk. Nu kan zo’n storm ook de stroomvoorziening, navigatie, vliegverkeer en satellieten verstoren. In 1989 zat de Canadese provincie Quebec na een zwakkere storm negen uur zonder stroom.</p>
+      <p>Hoe groot de kans is, weet niemand precies. De Britse regering schat <a href="https://www.nao.org.uk/reports/the-uks-resilience-to-severe-space-weather/" target="_blank" rel="noopener">5 tot 25 procent</a> op een zware zonnestorm binnen vijf jaar. Voor Nederland noemde een deskundige bij de NOS de kans dat het net uitvalt <a href="https://nos.nl/l/2500337" target="_blank" rel="noopener">kleiner dan 1 procent in honderd jaar</a>. Dat spreekt elkaar niet tegen: niet elke zware storm legt een elektriciteitsnet plat.</p>
+      <p class="bekend"><b>Hoe onbekend is dit?</b> Gemeten, in het Verenigd Koninkrijk. In 2014 had <a href="https://www.ralspace.stfc.ac.uk/Pages/SWPDFinalReportWEB.pdf" target="_blank" rel="noopener">46 procent van 1.010 volwassenen</a> nog nooit van ruimteweer gehoord. Dat is de verzamelnaam voor zonnestormen en hun gevolgen bij de aarde. Sinds het noorderlicht van mei 2024 is dat vermoedelijk minder.</p>
+      <figure class="foto"><img src="foto/zonnevlekken.jpg" width="900" height="584" alt="Een getekende groep donkere zonnevlekken met vier letters erbij: A, B, C en D." loading="lazy"><figcaption>De tekening die Carrington van de zonnevlekken maakte. Bij A en B begonnen de <a href="https://iopscience.iop.org/article/10.3847/2041-8213/acd853" target="_blank" rel="noopener">twee lichtflitsen</a>, bij C en D zag hij na ongeveer vijf minuten de laatste resten. Tekening: <a href="https://commons.wikimedia.org/wiki/File:Carrington_Richard_sunspots_1859.jpg" target="_blank" rel="noopener">Richard Carrington</a>, 1859, publiek domein, verkleind.</figcaption></figure>
+    </div>
+    <div class="baan"><div class="proef">
+      <p class="kijkwijzer"><b>Links de zon, rechts de aarde, niet op schaal.</b> Bij een uitbarsting vertrekken er drie dingen: licht, snelle deeltjes en een trage wolk. Schuif door de uren en kijk wat wanneer aankomt. De wolk is zo snel als die van 1859, maar de meetapparatuur is van nu.</p>
+      <svg id="p-zon" role="img" aria-label="De zon met een uitbarsting. Licht, snelle deeltjes en een wolk reizen naar de aarde."></svg>
+      <label for="zon-uur">Tijd <output id="o-zon-uur" for="zon-uur"></output></label>
+      <input type="range" id="zon-uur" min="0" max="18" step="0.1" value="0">
+      <p id="zon-tekst" class="uitkomst" aria-live="polite"></p>
+    </div>
+    <p class="doe"><b>Wat kun je ermee?</b> Hetzelfde als bij elke lange storing. De overheid raadt aan om <a href="https://www.rijksoverheid.nl/onderwerpen/veiligheidsregios-en-crisisbeheersing/vraag-en-antwoord/wat-zit-er-in-een-noodpakket" target="_blank" rel="noopener">72 uur zonder hulp</a> te kunnen: water, houdbaar eten, een zaklamp, een radio op batterijen en contant geld. In april 2026 had <a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/04/13/steeds-meer-nederlanders-bereiden-zich-voor-op-noodsituatie-door-denk-vooruit" target="_blank" rel="noopener">44 procent van de Nederlanders</a> zo’n pakket.</p></div>
+    <div class="vol"><details class="diep"><summary>Waarom schattingen van de kans zo verschillen</summary><div class="diep-in">
+      <p>Er is één storm van deze omvang goed vastgelegd, en uit één geval kun je geen betrouwbare kans halen. Onderzoekers kijken daarom naar kleinere stormen en trekken de lijn door naar de zeldzame grote. Voor een storm zo groot als die van 1859 gaven twee verdedigbare manieren in dezelfde studie <a href="https://www.usgs.gov/publications/extreme-geomagnetic-storms-probabilistic-forecasts-and-their-uncertainties" target="_blank" rel="noopener">10,3 procent en 3,0 procent</a> per tien jaar. De foutmarge van de eerste loopt van 0,9 tot 18,7 procent.</p>
+      <p>De schade hangt ook af van de plek en het net. Quebec ligt dicht bij de magnetische pool, op slecht geleidende rots, met lange hoogspanningslijnen. In Nederland zijn de lijnen korter. Meer over stormen als deze vertelt het <a href="https://www.knmi.nl/kennis-en-datacentrum/uitleg/ruimteweer" target="_blank" rel="noopener">KNMI</a>, dat dag en nacht waakt over het ruimteweer.</p>
+    </div></details></div>
+  </article>
+</div></section>
+
+<div class="kolom onder">
+<section id="lijst">
+  <h2>Jouw lijst</h2>
+  <p>Weten verandert pas iets als je er iets mee doet. Hier staat bij elke vlek één kleine stap. <span id="doe-uitleg"></span> Je vinkjes blijven alleen in deze browser staan.</p>
+  <ul class="doelijst" id="doelijst"></ul>
+</section>
+
+<section id="zelf">
+  <h2>Zoek je eigen witte vlekken</h2>
+  <p>Deze elf zijn gekozen, en iemand anders had andere gekozen. De vijf redenen zijn daarom nuttiger dan de lijst zelf. Elke reden is om te keren tot een vraag aan jezelf. Wat je invult, blijft in deze browser en wordt nergens heen gestuurd.</p>
+  <div class="vijf">
+    <label><b>Geen geluid</b> Wat kan er in mijn huis of lichaam misgaan zonder dat ik iets hoor, ruik of voel?<textarea></textarea></label>
+    <label><b>Verkeerde naam</b> Welk woord uit een contract of diagnose gebruik ik, zonder dat ik het ooit heb opgezocht?<textarea></textarea></label>
+    <label><b>Vanzelf geregeld</b> Waarvan neem ik aan dat het geregeld is, terwijl ik het papier nooit heb gezien?<textarea></textarea></label>
+    <label><b>Te langzaam voor nieuws</b> Welk klein bedrag of klein risico heb ik nooit over dertig jaar doorgerekend?<textarea></textarea></label>
+    <label><b>Uit het zicht</b> Waar leun ik elke dag op, zonder te weten wie het repareert als het stukgaat?<textarea></textarea></label>
+  </div>
+</section>
+
+<section id="verantwoording">
+  <h2>Hoe weet je dat iets onbekend is?</h2>
+  <p>Belangrijk is na te rekenen, onbekend veel minder. Daarom staat hier per vlek waar het op rust. Bij vier vlekken is er een peiling over de vraag zelf, of over een vraag die er dichtbij ligt. Bij twee is het deels gemeten. Bij de andere vijf is het een inschatting, en die kan ernaast zitten.</p>
+  <table class="bewijs"><thead><tr><th>Vlek</th><th>Onbekendheid</th><th>Waar het op rust</th></tr></thead><tbody>
+    <tr><td>Verdrinken</td><td>gemeten</td><td>1.003 Amerikaanse ouders, 2016, online en niet representatief voor alle ouders</td></tr>
+    <tr><td>Koolmonoxide</td><td>inschatting</td><td>alleen bekend: 35 procent van de huishoudens had een CO-melder (bericht uit 2022)</td></tr>
+    <tr><td>Sepsis</td><td>gemeten</td><td>916 Nederlanders, 2021</td></tr>
+    <tr><td>Garantie</td><td>gemeten</td><td>panel van de Consumentenbond, 2026; leden weten vermoedelijk meer dan gemiddeld</td></tr>
+    <tr><td>Erven</td><td>inschatting</td><td>alleen bekend: 64 procent van een groot panel heeft geen testament</td></tr>
+    <tr><td>Zes weken</td><td>inschatting</td><td>geen peiling gevonden</td></tr>
+    <tr><td>Kosten</td><td>deels gemeten</td><td>AFM, 2023: de meeste beleggers doen niets met de kosten die ze zien</td></tr>
+    <tr><td>Kinderen</td><td>deels gemeten</td><td>ruim 10.000 mensen in twaalf landen, 2017, met een vraag over vaccinatie</td></tr>
+    <tr><td>Lood</td><td>inschatting</td><td>aanwijzing: weinig geld van goede doelen</td></tr>
+    <tr><td>Zeekabels</td><td>inschatting</td><td>geen betrouwbare peiling gevonden</td></tr>
+    <tr><td>Zonnestorm</td><td>gemeten</td><td>1.010 Britten, 2014, dus van voor het noorderlicht van 2024</td></tr>
+  </tbody></table>
+</section>
+
+<section class="eindtoets" id="eindtoets">
+  <h2>Wat weet je nog?</h2>
+</section>
+
+<section id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../gezond-leven/"><img src="../foto/gezond-leven.jpg" alt="" loading="lazy"><b>Gezond leven</b><span>Leert je bij elke bewering twee dingen vragen: hoe groot, en hoe zeker?</span></a></li>
+    <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Waarom een peiling onder 1.000 mensen iets zegt over miljoenen.</span></a></li>
+    <li><a href="../aandacht/"><img src="../foto/aandacht.jpg" alt="" loading="lazy"><b>Aandacht</b><span>Je ziet vooral waar je naar zoekt. Daarom mis je de stille zwemmer.</span></a></li>
+    <li><a href="../gedragseconomie/"><img src="../foto/gedragseconomie.jpg" alt="" loading="lazy"><b>Gedragseconomie</b><span>Waarom iets straks minder zwaar telt dan iets nu, ook bij kosten.</span></a></li>
+    <li><a href="../elektriciteit/"><img src="../foto/elektriciteit.jpg" alt="" loading="lazy"><b>Elektriciteit</b><span>Hoe een veranderend magneetveld stroom opwekt, ook tijdens een zonnestorm.</span></a></li>
+    <li><a href="../vaccins/"><img src="../foto/vaccins.jpg" alt="" loading="lazy"><b>Vaccins en mRNA</b><span>Hoe vaccins werken, een van de redenen dat meer kinderen blijven leven.</span></a></li>
+  </ul>
+</section>
+</div>
+</main>
+
+<footer class="kolom">
+  <p>Geschreven op 31 december 2026. Cijfers staan met hun bron in de tekst. Verkeersdoden in 2025: <a href="https://www.cbs.nl/nl-nl/nieuws/2026/15/meer-verkeersdoden-in-2025" target="_blank" rel="noopener">CBS</a>. Inentingen in 2025: <a href="https://www.unicef.org/press-releases/global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy" target="_blank" rel="noopener">UNICEF en WHO</a>. Aankomsttijden bij een zonnestorm: <a href="https://www.nao.org.uk/wp-content/uploads/2026/03/the-uks-resilience-to-severe-space-weather.pdf" target="_blank" rel="noopener">de Britse rekenkamer</a>.</p>
+  <p>Deze pagina geeft algemene uitleg. Regels en bedragen veranderen, en jouw situatie kan anders zijn. Vraag bij klachten een arts, en bij een erfenis of geschil een notaris of Het Juridisch Loket.</p>
+</footer>
+<script src="../stijl/helder.js?v=1"></script>
+<script src="teken.js?v=1"></script>
+<script src="kaart.js?v=1"></script>
+<script src="stil.js?v=1"></script>
+<script src="papier.js?v=1"></script>
+<script src="wereld.js?v=1"></script>
+<script src="verdieping.js?v=1"></script>
+<script src="eindtoets.js?v=1"></script>
+<script src="../stijl/eindtoets.js?v=4"></script>
+<script src="../stijl/telefoon.js?v=1"></script>
+</body>
+</html>
