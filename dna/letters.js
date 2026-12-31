@@ -7,17 +7,17 @@
   const ECHT = 'CCTGAGGAG', PLEK = ['aminozuur 5', 'aminozuur 6', 'aminozuur 7'];
   let snoer = [...ECHT];
   const gezien = new Set();
-  let gevonden = 0;
+  let gevonden = 0, getoond = false;
 
   function toestand() {
     const nu = [0, 3, 6].map(i => steen(snoer.slice(i, i + 3).join(''))), oud = [0, 3, 6].map(i => steen(ECHT.slice(i, i + 3)));
     const anders = snoer.filter((l, i) => l !== ECHT[i]).length, mis = nu.map((a, i) => a !== oud[i]);
     if (!anders) return { soort: 'gezond', nu, mis, tekst: 'De gewone volgorde. De bloedcellen zijn rond en soepel en stromen vrij door het vat.' };
-    if (nu.includes('*')) return { soort: 'stop', nu, mis, tekst: 'Dit drietal is een stopteken. Het eiwit breekt voortijdig af en deze kopie van het gen levert geen hemoglobine meer. Dat geeft bloedarmoede.' };
-    if (!mis.includes(true)) return { soort: 'gezond', nu, mis, tekst: 'Een andere letter, maar hetzelfde aminozuur. Het eiwit verandert niet. Iedereen draagt zulke stille verschillen.' };
-    if (nu[1] === 'V' && !mis[0] && !mis[2]) return { soort: 'sikkel', nu, mis, tekst: 'De mutatie van sikkelcelziekte: een A werd een T, en glutaminezuur werd valine. Het hemoglobine rijgt zich aaneen, de cellen worden krom en stijf en blokkeren het vat.' };
+    if (nu.includes('*')) return { soort: 'stop', nu, mis, tekst: 'Een van de drietallen is nu een stopteken. De cel stopt daar te vroeg met bouwen, dus dit gen levert geen bruikbaar eiwit voor hemoglobine meer. Dat kan bloedarmoede geven.' };
+    if (!mis.includes(true)) return { soort: 'gezond', nu, mis, tekst: 'Er staat een andere letter, maar het drietal hoort nog bij hetzelfde aminozuur. Het eiwit verandert dus niet. Iedereen heeft zulke verschillen in zijn DNA, zonder er iets van te merken.' };
+    if (nu[1] === 'V') return { soort: 'sikkel', nu, mis, tekst: 'De mutatie van sikkelcelziekte: een A werd een T, en glutaminezuur werd valine. Het hemoglobine rijgt zich aaneen, de cellen worden krom en stijf en blokkeren het vat.' };
     if (nu[1] === 'K' && !mis[0] && !mis[2]) return { soort: 'anders', nu, mis, tekst: 'Deze variant heet hemoglobine C en geeft meestal milde klachten. Op dezelfde plaats maakt een ander aminozuur dus een groot verschil.' };
-    return { soort: 'anders', nu, mis, tekst: 'Een ander aminozuur. Het gevolg is niet aan de letters af te lezen: het loopt uiteen van niets tot een onstabiel eiwit. Sikkelcellen geeft het niet.' };
+    return { soort: 'anders', nu, mis, tekst: 'Hier komt een ander aminozuur in het eiwit. Wat dat doet, kun je niet aan de letters aflezen: soms merk je er niets van, soms valt het eiwit te snel uit elkaar. De bloedcellen worden er niet krom van.' };
   }
 
   const r = toeval(7), CELLEN = Array.from({ length: 26 }, (_, i) => ({ x: 30 + i * 28 + r() * 12, y: 52 + r() * 118, d: r() * 360, m: 15 + r() * 3 }));
@@ -46,14 +46,14 @@
     $('gen-tekst').textContent = t.tekst;
     const los = snoer.map((l, i) => l !== ECHT[i] ? i + l : '').filter(Boolean);
     if (los.length === 1) gezien.add(los[0]);
-    if (t.soort === 'sikkel' && !gevonden) gevonden = gezien.size;
+    if (t.soort === 'sikkel' && !gevonden && !getoond) gevonden = gezien.size;
     $('gen-teller').textContent = los.length > 1 ? 'Er zijn nu meer letters tegelijk veranderd. Zet ze terug om er één te testen.'
       : gevonden ? `Sikkelcelmutatie gevonden na ${gevonden} van de 27 mogelijke veranderingen.` : `Geprobeerd: ${gezien.size} van de 27 mogelijke veranderingen.`;
   }
   $('snoer').innerHTML = reeks(3, i => `<div class="drie"><div class="kralen">${reeks(3, () => '<button type="button" class="kraal"></button>')}</div><p class="steen"></p><p class="nr">${PLEK[i]}</p></div>`);
   [...$('snoer').querySelectorAll('.kraal')].forEach((k, i) => k.addEventListener('click', () => { snoer[i] = 'ACGT'['ACGT'.indexOf(snoer[i]) + 1] || 'A'; tekenGen(); }));
   $('gen-terug').addEventListener('click', () => { snoer = [...ECHT]; tekenGen(); });
-  $('gen-toon').addEventListener('click', () => { snoer = [...'CCTGTGGAG']; tekenGen(); });
+  $('gen-toon').addEventListener('click', () => { if (!gevonden) getoond = true; snoer = [...'CCTGTGGAG']; tekenGen(); });
   tekenGen();
 
   /* ---- 2. zoeken: 3 miljard letters, twee strengen, in 3.000 boeken ---- */
@@ -99,9 +99,9 @@
   const GOED = eiwit(GEZOND), LANG = GOED.length;
   const UITLEG = {
     schaar: 'Het enzym knipt achter de letter die je kiest. De cel plakt de einden daarna weer aan elkaar.',
-    voorbeeld: 'Het enzym knipt, en je geeft een stuk gezond DNA mee. Soms schrijft de cel dat over.',
-    base: 'Eén letter wordt chemisch omgezet, zonder dubbele breuk. Alleen A en G zijn uitwisselbaar, en C en T.',
-    prime: 'Eén letter wordt vervangen door de letter die je kiest, zonder dubbele breuk.'
+    voorbeeld: 'Het enzym knipt, en je geeft een stuk gezond DNA mee als voorbeeld. Soms neemt de cel dat voorbeeld over en is het gen hersteld. Vaker plakt zij de einden gewoon slordig aan elkaar.',
+    base: 'Eén letter wordt chemisch omgezet, zonder het DNA door te knippen. Dat kan alleen van A naar G of terug, en van C naar T of terug.',
+    prime: 'Eén letter wordt vervangen door de letter die je kiest. Het DNA bestaat uit twee strengen, en hier wordt er maar één doorgeknipt.'
   };
   const GEREED = { schaar: 'knippen', voorbeeld: 'knippen met voorbeeld', base: 'letter omzetten', prime: 'letter herschrijven' };
   let zin = SIKKEL, gereedschap = 'schaar', inkt = 'A', nieuw = [], gedaan = { uit: '', heel: '' };
@@ -111,12 +111,12 @@
     while (voor < n && e[voor] === GOED[voor]) voor++;
     while (na < n - voor && e[e.length - 1 - na] === GOED[LANG - 1 - na]) na++;
     const anders = e.length - voor - na, mist = LANG - e.length;
-    if (e === GOED) return { voor, na, anders, soort: 'heel', tekst: 'Dit gen levert gewoon hemoglobine A.' };
+    if (e === GOED) return { voor, na, anders, soort: 'heel', tekst: 'Dit gen levert weer het gewone eiwit, voor gezond hemoglobine.' };
     if (!mist && anders === 1 && voor === 6 && e[6] === 'V') return { voor, na, anders, soort: 'sikkel', tekst: 'Volledig eiwit, met valine op plaats 6: hemoglobine S.' };
     if (!mist && anders === 1 && voor === 6 && e[6] === 'A') return { voor, na, anders, soort: 'heel', tekst: 'Volledig eiwit, met alanine op plaats 6: hemoglobine Makassar, een natuurlijke variant die niet ziek maakt.' };
     if (!mist && anders === 1 && voor === 6 && e[6] === 'K') return { voor, na, anders, soort: 'half', tekst: 'Volledig eiwit, met lysine op plaats 6: hemoglobine C, meestal met milde klachten.' };
-    if (na > 60) return { voor, na, anders, soort: 'half', tekst: mist > 0 ? `Er ${mist === 1 ? 'ontbreekt 1 aminozuur' : `ontbreken ${mist} aminozuren`}, maar het leesraam klopt. Of dit eiwit werkt, is zo niet te zeggen.` : 'Het eiwit heeft de volle lengte, met ' + (anders === 1 ? 'één ander aminozuur' : 'meer dan één ander aminozuur') + '. Of het werkt, is zo niet te zeggen.' };
-    return { voor, na: 0, anders: e.length - voor, soort: 'uit', tekst: e.length < LANG - 5 ? `Na ${e.length} van de ${LANG} aminozuren volgt een stopteken. Dit gen levert geen bruikbaar eiwit.` : 'Het leesraam is verschoven. Dit gen levert geen bruikbaar eiwit.' };
+    if (na > 60) return { voor, na, anders, soort: 'half', tekst: mist > 0 ? `Er ${mist === 1 ? 'ontbreekt 1 aminozuur' : `ontbreken ${mist} aminozuren`}, maar de drietallen erachter kloppen nog. Of dit eiwit werkt, is zo niet te zeggen.` : 'Het eiwit heeft de volle lengte, met ' + (anders === 1 ? 'één ander aminozuur' : 'meer dan één ander aminozuur') + '. Of het werkt, is zo niet te zeggen.' };
+    return { voor, na: 0, anders: e.length - voor, soort: 'uit', tekst: e.length < LANG - 5 ? `Na ${e.length} van de ${LANG} aminozuren volgt een stopteken. Dit gen levert geen bruikbaar eiwit.` : 'De drietallen zijn verschoven. Dit gen levert geen bruikbaar eiwit.' };
   }
   function tekenZin(bericht) {
     const o = oordeel(); let klaar = false;
@@ -142,7 +142,7 @@
     const bij = s => { zin = zin.slice(0, achter) + s + zin.slice(achter); nieuw = [...s].map((l, k) => achter + k); };
     if (lot < 0.13) { bij(letter()); return 'Bij het plakken kwam er één letter bij. Alles erachter schuift op.'; }
     if (lot < 0.31) { const n = Math.random() < 0.6 ? 1 : 2; weg(n); return `Bij het plakken ${n === 1 ? 'ging één letter' : 'gingen twee letters'} verloren. Alles erachter schuift op.`; }
-    if (lot < 0.89) { const n = 3 + Math.floor(Math.random() ** 2 * 15); weg(n); return `Bij het plakken gingen ${n} letters verloren. ` + (n % 3 ? 'Dat is niet door drie deelbaar, dus het leesraam verschuift.' : 'Dat is door drie deelbaar, dus het leesraam blijft kloppen.'); }
+    if (lot < 0.89) { const n = 3 + Math.floor(Math.random() ** 2 * 15); weg(n); return `Bij het plakken gingen ${n} letters verloren. ` + (n % 3 ? 'Dat is niet door drie deelbaar, dus alle drietallen erachter verschuiven.' : 'Dat is door drie deelbaar, dus de drietallen erachter blijven kloppen.'); }
     bij(letter() + letter()); return 'Bij het plakken kwamen er twee letters bij. Alles erachter schuift op.';
   };
   $('zin').addEventListener('click', e => {
@@ -150,7 +150,7 @@
     const i = Number(b.dataset.i); let bericht;
     if (gereedschap === 'schaar') bericht = plak(i);
     else if (gereedschap === 'voorbeeld') {
-      if (Math.random() < 0.3) { zin = GEZOND; nieuw = [19]; bericht = 'De cel heeft het voorbeeld overgeschreven.'; }
+      if (Math.random() < 0.3) { zin = GEZOND; nieuw = [19]; bericht = 'De cel heeft het voorbeeld overgenomen. De verkeerde letter is hersteld.'; }
       else bericht = 'De cel gebruikte het voorbeeld niet. ' + plak(i);
     } else {
       const was = zin[i], l = gereedschap === 'base' ? { A: 'G', G: 'A', C: 'T', T: 'C' }[was] : inkt;

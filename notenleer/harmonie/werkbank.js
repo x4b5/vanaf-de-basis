@@ -5,10 +5,10 @@
   const LIED = K.rij([[0, 4], [8, 11], [14, 20], [26, 29]].flatMap(([a, z]) => heel.slice(a, z))).map(n => ({ ...n, lied: true })), DUUR = 16;
   const NEGLIED = LIED.map(n => ({ ...L.spiegelToon(n), m: L.spiegelToon(n).m + 24, s: L.spiegelToon(n).s + 14 }));
   const VOOR = {
-    kinder: ['Kinderliedje', ['C', 'C', 'C', 'C', 'G:7', 'C', 'C', 'C'], 'Eén akkoord, en één keer de dominant.'],
-    jazz: ['Jazz', ['C:maj7', 'A:m7', 'D:m7', 'G:7', 'F:maj7', 'A:m7', 'Bes:9', 'C:maj7'], 'Septiemakkoorden, een ii – V in het midden en een achterdeur aan het slot.'],
-    leen: ['Geleend', ['C', 'A:m', 'F:maj7', 'Es:maj7', 'Bes:7', 'A:m7', 'F:m6', 'C'], 'Es, Bes en Fm komen uit c klein. De melodie verandert niet.'],
-    neg: ['Negatief', ['C:m', 'C:m', 'C:m', 'C:m', 'F:m6', 'C:m', 'C:m', 'C:m'], 'De melodie en de akkoorden van het kinderliedje, allebei gespiegeld.']
+    kinder: ['Kinderliedje', ['C', 'C', 'C', 'C', 'G:7', 'C', 'C', 'C'], 'Bijna overal klinkt het akkoord C. Alleen bij ‘alle klokken’ hoor je even G7, een akkoord dat spanning geeft en terug wil naar C.'],
+    jazz: ['Jazz', ['C:maj7', 'A:m7', 'D:m7', 'G:7', 'F:maj7', 'A:m7', 'Bes:9', 'C:maj7'], 'Elk akkoord heeft minstens één toon meer dan in het kinderliedje, en elke halve maat komt er een ander akkoord. Daardoor klinkt het voller en blijft het in beweging.'],
+    leen: ['Geleend', ['C', 'A:m', 'F:maj7', 'Es:maj7', 'Bes:7', 'A:m7', 'F:m6', 'C'], 'De akkoorden Esmaj7, Bes7 en Fm6 komen niet uit C groot maar uit c klein, de mineurladder op dezelfde begintoon. Het liedje klinkt daardoor donkerder, terwijl de melodie gelijk blijft.'],
+    neg: ['Negatief', ['C:m', 'C:m', 'C:m', 'C:m', 'F:m6', 'C:m', 'C:m', 'C:m'], 'De melodie en de akkoorden van het kinderliedje, allebei op hun kop. Waar de melodie omhoog ging, gaat ze nu omlaag, en majeur is mineur geworden.']
   };
   const spel = (ak, mel) => { const g = L.voer(ak, { laag: 53, hoog: 72 }), b = L.bas(ak); return [...mel.map(n => ({ ...n, v: 0.9 })), ...ak.flatMap((_, i) => { if (i && ak[i - 1] === ak[i] && i % 2) return []; const d = ak[i + 1] === ak[i] && i % 2 === 0 ? 4 : 2; return [...g[i].map((n, k) => ({ ...n, t: i * 2 + 0.02 * (k + 1), d, v: 0.34 })), { ...L.tonen(ak[i])[0], m: b[i], s: L.tonen(ak[i])[0].s - 7 * Math.round((L.tonen(ak[i])[0].m - b[i]) / 12), t: i * 2, d, v: 0.55 }]; })]; };
   const onder = ak => ak.map((a, i) => i && ak[i - 1] === a ? '' : B.naam(a)), knop = (k, el, geef) => K.knop(k, () => { const noten = geef(); return { noten, bpm: 100, bij: (i, tel) => B.wijzer(el, tel, DUUR) }; });
