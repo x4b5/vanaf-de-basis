@@ -18,7 +18,7 @@
   window.Reactor = { reken, kans, bij: null };
 
   const DELEN = [
-    ['Plasma', 'Hier vindt de fusie plaats. Het gas is ruim honderdduizend keer dunner dan lucht. Door de hitte is de druk toch een paar keer zo hoog als die van de buitenlucht. Er zit minder dan een gram brandstof tegelijk in.'],
+    ['Plasma', 'Hier vindt de fusie plaats. Het gas is honderdduizenden keren dunner dan lucht. Door de hitte is de druk toch een paar keer zo hoog als die van de buitenlucht. Er zit minder dan een gram brandstof tegelijk in.'],
     ['D-magneten', 'Deze staan rechtop om de ring. Ze maken het sterke veld dat rondloopt. Ze werken pas goed als ze bijna 270 graden onder nul zijn, een paar meter van het heetste plasma.'],
     ['Ringmagneten', 'Deze liggen plat om de hele machine. Ze houden het plasma op zijn plek en geven het zijn vorm.'],
     ['Middenspoel', 'Deze magneet verandert steeds van sterkte en trekt zo een stroom door het plasma. Die stroom draait de magneetlijnen. Omdat dat niet eindeloos kan, werkt een tokamak in pulsen.'],
@@ -27,7 +27,7 @@
     ['Verwarming', 'Snelle deeltjes en microgolven verwarmen het plasma. Dat is de energie die erin gaat.']
   ];
   const MACHINES = { klein: 'Klein, 1 meter', jet: 'JET', iter: 'ITER', sparc: 'SPARC' }, STAND = { klein: [50, 0.5, 3, 1], jet: [120, 0.4, 3.4, 2.95], iter: [150, 1, 5.3, 6.2], sparc: [150, 3.5, 12.2, 1.85] };
-  const UITLEG = { klein: '', jet: 'JET stond in Engeland en stopte in 2023. ', iter: 'ITER wordt gebouwd in Frankrijk. ', sparc: 'SPARC wordt gebouwd in Amerika. ' };
+  const UITLEG = { klein: '', jet: 'JET was een Europese proefreactor in Engeland, die in 2023 stopte. ', iter: 'ITER wordt gebouwd in Frankrijk. De machine heeft nog niet gedraaid, dus dit is berekend. ', sparc: 'SPARC wordt gebouwd in Amerika. De machine heeft nog niet gedraaid, dus dit is berekend. ' };
   // dichtheid bij een gekozen magneetveld: zo dat ITER op 1 en SPARC op 3,5 uitkomt, en bij zwakke velden onder de drukgrens
   const vanzelf = b => { const x = b / 5.3; return Math.min(5, x ** (x < 1 ? 2 : 1.5)); };
   const svg = $('p-reactor'), mijn = { t: 150, n: 1, vrij: false }; let gekozen = 1, m, s, naam = 'jet', smal = false;
@@ -75,8 +75,8 @@
     $('q').textContent = Q === Infinity ? '∞' : getal(Q, Q < 10 ? (Q < 0.1 ? 2 : 1) : 0);
     $('in-b').style.width = erin / groot * 100 + '%'; $('uit-b').style.width = uit / groot * 100 + '%'; $('in-t').textContent = mw(erin); $('uit-t').textContent = mw(uit);
     $('q-tekst').textContent = (UITLEG[naam] || '') + (los ? 'De druk van het plasma is groter dan de magneten aankunnen. Het raakt de wand en dooft. Sterkere magneten, minder gas of een lagere temperatuur helpen.'
-      : Q === Infinity ? 'Het helium houdt het plasma heet genoeg, zonder verwarming van buiten. Dat heeft nog geen enkele machine met magneten bereikt.'
-      : Q >= 10 ? 'Er komt minstens tien keer zo veel uit als erin gaat. Dat is het doel van ITER en SPARC.'
+      : Q === Infinity ? 'Het hete helium dat bij de fusie ontstaat, houdt het plasma op temperatuur, zonder verwarming van buiten. Dat heeft nog geen enkele machine met magneten bereikt.'
+      : Q >= 10 ? 'Er komt minstens tien keer zo veel uit als erin gaat. Dat verwachten de ontwerpers ook van ITER en SPARC.'
       : Q >= 1 ? 'Er komt meer uit het plasma dan erin gaat. Voor een centrale is dit nog te weinig.'
       : Q >= 0.1 ? 'Er is fusie, maar er gaat meer energie in dan eruit komt.'
       : s.t < 60 ? 'Er is bijna geen fusie. Het plasma is te koud.' : 'Er is bijna geen fusie. Een klein plasma verliest zijn warmte te snel, zoals een kop thee sneller afkoelt dan een vol bad.');

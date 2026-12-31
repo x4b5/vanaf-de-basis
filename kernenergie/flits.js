@@ -78,7 +78,7 @@
     if (!ooit) t = 'De reactor staat stil. Voeg neutronen toe met de knop, of klik op een kern.';
     else if (!water && warmte < LAAG) t = 'Zonder water worden de neutronen niet afgeremd. Ze splijten dan zelden een kern en de reactie dooft.';
     else if (n === 0) t = in_ > 55 ? 'De reactie is gedoofd. De staven nemen meer neutronen op dan er bij komen.' : 'De reactie is gedoofd. Bij zo weinig neutronen kan dat toeval zijn. Voeg er nog een paar toe.';
-    else if (warmte > HOOG) t = 'De reactie loopt op. Het water wordt heter en modereert minder, waardoor de reactie zichzelf deels afremt.';
+    else if (warmte > HOOG) t = 'De reactie loopt op. Het water wordt heter en remt de neutronen minder af. Daardoor splijten er minder kernen en tempert de reactie zichzelf een beetje.';
     else if (warmte >= LAAG) t = 'Ongeveer stabiel: elke splijting veroorzaakt gemiddeld één volgende. Zo werkt een kerncentrale op vast vermogen.';
     else t = 'De reactie is zwak. Trek de staven iets verder omhoog.';
     if (t !== zin) $('kern-tekst').textContent = zin = t;

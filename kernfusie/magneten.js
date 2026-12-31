@@ -4,7 +4,7 @@
   const { canvas, loop, keuze, INKT, ROZE, BLAUW } = window.Neon, $ = id => document.getElementById(id), el = $('p-magneet'), TAU = 6.2832;
   const TEKST = {
     geen: ['De deeltjes vliegen rechtdoor, tot ze de wand raken. Daar koelen ze meteen af.', 'Alle deeltjes hebben de wand geraakt. Zonder magneten is er geen opsluiting.'],
-    buis: ['Opzij kunnen ze niet meer weg. Langs de veldlijnen nog wel.', 'Ze zijn aan de uiteinden ontsnapt. Een buis zonder uiteinden is een ring.'],
+    buis: ['Opzij kunnen ze niet meer weg. Langs de veldlijnen nog wel.', 'Ze zijn aan de uiteinden ontsnapt. Buig je de buis rond tot een ring, dan zijn er geen uiteinden meer. Probeer die vorm ook.'],
     ring: ['Een ring heeft geen uiteinden. Toch drijven de deeltjes langzaam naar buiten.', 'Aan de binnenkant van de bocht zitten de magneten dichter op elkaar en is het veld sterker. Door dat verschil drijft het plasma naar buiten.'],
     draai: ['De veldlijnen lopen nu als een wenteltrap rond. Een deeltje is afwisselend aan de buitenkant en de binnenkant, en het wegdrijven heft zichzelf op.', 'De deeltjes blijven binnen. Dit is het principe van alle grote fusiemachines met magneten.']
   };

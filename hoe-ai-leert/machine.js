@@ -82,7 +82,7 @@
       if (cel >= 0 && kijkt) { som = net.b[cel]; for (let i = 0; i < N.IN; i++) som += net.W[cel * N.IN + i] * kijkt[i]; }
       $('loep-tekst').textContent = cel < 0 ? 'Dit ziet het netwerk: 196 hokjes, elk met een getal voor de hoeveelheid inkt.'
         : !kijkt ? `Cel ${cel + 1}. Inkt op oranje verhoogt de som, inkt op blauw verlaagt haar.`
-          : som > 0 ? `Cel ${cel + 1} over het cijfer heen. De som is ${getal(som)}. Boven nul, dus de cel geeft dit door.` : `Cel ${cel + 1} over het cijfer heen. De som is ${getal(som)}. Onder nul, dus de cel geeft niets door.`;
+          : som > 0 ? `Cel ${cel + 1} telt de inkt op oranje op en trekt de inkt op blauw af. De uitkomst is ${getal(som)}. Dat is boven nul, dus de cel geeft dit getal door.` : `Cel ${cel + 1} telt de inkt op oranje op en trekt de inkt op blauw af. De uitkomst is ${getal(som)}. Dat is niet boven nul, dus de cel geeft niets door.`;
     }
     draden();
   }
@@ -118,7 +118,7 @@
   function lees() {
     kijkt = N.lees(blok); if (!kijkt) return;
     const g = N.kijk(net, kijkt), p = Math.round(net.uit[g] * 100);
-    $('zegt').textContent = `Het leest een ${g}, voor ${p} procent.`;
+    $('zegt').textContent = `Het netwerk leest een ${g} en is daar ${p} procent zeker van.`;
     teken(); meld('gezien', g, p);
   }
   blok.addEventListener('pointerdown', e => {

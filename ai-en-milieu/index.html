@@ -21,8 +21,8 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening">
       <h1>Hoe zwaar weegt AI voor het milieu?</h1>
-      <div><p class="lede">Eén vraag aan een chatbot weegt bijna niets. Alle AI samen gebruikt meer stroom dan heel Nederland, en dat groeit snel. Beide zijn waar. Op deze pagina zet je AI naast de dingen die je al kent, van een kop thee tot een vlucht.</p>
-      <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
+      <div><p class="lede">Eén korte vraag aan een chatbot zoals ChatGPT kost heel weinig stroom en geeft bijna geen CO₂, het gas dat het meest bijdraagt aan de opwarming van de aarde. Toch gebruikt alle AI samen meer stroom dan heel Nederland, en dat verbruik groeit snel. Hoe dat allebei waar kan zijn, ontdek je op deze pagina. Je vergelijkt AI met dingen die je al kent, van een kop thee tot een vlucht.</p>
+      <div class="leeswijzer"><p>De gewone tekst kun je volgen zonder voorkennis. Formules en vakliteratuur staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div></div>
     </div>
     <div class="blok schat" id="schat">
       <h2>Schat eerst zelf</h2>
@@ -40,19 +40,19 @@
         <div aria-live="polite"><p class="getal" id="aantal"></p><p class="uitkomst" id="aantal-tekst"></p></div>
       </div>
     </div>
-    <p class="bij" style="margin-top:16px">CO₂ staat hier voor alle broeikasgassen samen, omgerekend naar het effect van CO₂. De cijfers per AI-taak zijn de middelste schatting van december 2026. Bij AI is gerekend met de gemiddelde stroom van datacenters wereldwijd, bij spullen in huis met Nederlandse stroom.</p>
+    <p class="bij" style="margin-top:16px">CO₂ staat hier voor alle broeikasgassen samen, omgerekend naar het effect van CO₂. Een agent is een AI-programma dat zelfstandig een opdracht in veel stappen uitvoert. De cijfers per AI-taak zijn de middelste van de schattingen die in december 2026 bekend waren. Bij AI is gerekend met de gemiddelde stroom van datacenters wereldwijd, bij spullen in huis met Nederlandse stroom.</p>
   </div>
 </header>
 
 <main class="kolom">
   <section class="breed" id="datacenter">
-    <h2>Waar je vraag stroom kost</h2>
-    <p>Je telefoon verstuurt alleen tekst. Het rekenwerk gebeurt in een datacenter: een hal vol computers die dag en nacht aanstaan. Google mat waar de energie van één gemiddelde vraag blijft.</p>
+    <h2>Waar de stroom voor je vraag heen gaat</h2>
+    <p>Je telefoon verstuurt alleen tekst. Het rekenwerk gebeurt in een datacenter: een hal vol computers die dag en nacht aanstaan. Google mat dat één gemiddelde vraag 0,24 wattuur stroom kost. Daarop brandt een ledlamp van 8 watt bijna twee minuten. Hieronder zie je welke onderdelen die stroom gebruiken.</p>
     <p class="kijkwijzer">Klik op een onderdeel. Geel is stroom, rood is warmte en lichtblauw is water.</p>
     <figure class="plaat"><svg id="hal" role="group" aria-label="Opengewerkt datacenter met de weg van stroom, warmte en water"></svg>
-    <figcaption>Een datacenter in doorsnede. Geel is stroom, rood is warmte, lichtblauw is water. Rechts, of op een telefoon eronder, één server vergroot.</figcaption></figure>
+    <figcaption>Een datacenter in doorsnede. Rechts, of op een telefoon eronder, staat één server vergroot.</figcaption></figure>
     <div class="cijferlijst" id="hal-lijst"></div>
-    <p class="kijkwijzer">De balk is alle stroom voor één gemiddelde vraag. Elk stuk is een onderdeel uit de tekening hierboven, met hetzelfde cijfer. Hoe breder, hoe meer stroom.</p>
+    <p class="kijkwijzer">De balk is alle stroom voor één gemiddelde vraag. Elk stuk is een onderdeel uit de tekening hierboven, met hetzelfde cijfer. Hoe breder, hoe meer stroom. De getallen zijn afgerond, daarom kan bij hetzelfde aantal wattuur een ander percentage staan.</p>
     <div class="onderdeel"><div id="deel" aria-live="polite"></div><div><svg id="hal-balk" role="img" aria-label="Verdeling van 0,24 wattuur over de onderdelen"></svg></div></div>
     <p>Alle stroom die erin gaat, komt er als warmte weer uit. Die warmte moet weg, en daar komt water in beeld: verdampend water voert veel warmte af. Zo hangen de drie bekendste gevolgen samen. Stroom geeft CO₂, koeling kost water, en de computers zelf moeten worden gemaakt en later afgedankt.</p>
     <details class="diep"><summary>Hoe je het verbruik van één vraag meet</summary><div class="diep-in">
@@ -61,16 +61,16 @@
       <div class="proef"><div class="schuiven"><div><label for="d-n">Lengte van het antwoord <output id="o-d-n"></output></label><input type="range" id="d-n" min="100" max="10000" step="100" value="500"></div><div><label for="d-b">Gesprekken tegelijk <output id="o-d-b"></output></label><input type="range" id="d-b" min="1" max="256" step="1" value="128"></div></div><p class="gevolg" id="d-uit" aria-live="polite"></p></div>
       <p>Dit rekenvoorbeeld gebruikt een server met acht grafische chips van samen 7 kilowatt, een PUE van 1,1 en 30 tokens per seconde per gesprek. Die waarden zijn gekozen. In het echt daalt de snelheid per gesprek als de batch groeit.</p>
       <p>De uitkomst hangt ook af van <b>de grens van de meting</b>. Tel je alleen de rekenchips in de beste datacenters, dan komt Google op 0,10 wattuur. Met processor, geheugen, reservecapaciteit en koeling wordt dat 0,24. Het trainen van het model, het netwerk naar je huis en je eigen apparaat zitten in geen van beide.</p>
-      <p>Mistral publiceerde een volledige levenscyclus van een antwoord van ongeveer 400 tokens: 1,14 gram CO₂ en 45 milliliter water. Dat is ruim acht keer de CO₂ waarmee deze pagina een kort antwoord rekent. Het verschil komt door een ruimere grens en door andere hardware en stroom. Reken je met Mistral, dan passen er nog steeds ongeveer 2.300 antwoorden in een hamburger.</p>
+      <p>Het Franse AI-bedrijf Mistral berekende de belasting van een antwoord van ongeveer 400 tokens, en telde daarbij ook het maken van de apparatuur mee: 1,14 gram CO₂ en 45 milliliter water. Dat is ruim acht keer de CO₂ waarmee deze pagina een kort antwoord rekent. Het verschil komt door een ruimere grens en door andere hardware en stroom. Ook als je met het cijfer van Mistral rekent, stoten pas ongeveer 2.300 antwoorden samen evenveel uit als één hamburger.</p>
     </div></details>
   </section>
 
   <section class="breed" id="taken-op-schaal">
-    <h2>De ene vraag is de andere niet</h2>
-    <p>Het meest geciteerde cijfer, ongeveer 0,3 wattuur, geldt voor een kort antwoord. Een video of een agent die zelfstandig doorwerkt, kost honderden keren meer.</p>
+    <h2>Een video kost honderden keren zoveel als een kort antwoord</h2>
+    <p>Het meest geciteerde cijfer, ongeveer 0,3 wattuur, geldt voor een kort antwoord. Deze pagina rekent met 0,34 wattuur, de middelste van verschillende schattingen. De meting van Google hierboven kwam met 0,24 wattuur iets lager uit. Een korte video kost honderden keren zoveel. Dat geldt ook voor een opdracht aan een agent, omdat zo’n AI-programma zelfstandig veel stappen na elkaar uitvoert.</p>
     <p class="kijkwijzer">Het oppervlak van elk vierkant hieronder is op schaal. Vol blauw is de middelste schatting, de stippellijn de hoogste. Klik op een taak om te vergelijken.</p>
     <figure class="plaat"><svg id="ladder" role="group" aria-label="Zeven AI-taken als vierkanten op schaal"></svg>
-    <figcaption>Vol blauw is de middelste schatting. De stippellijn is de hoogste schatting. Klik op een taak.</figcaption></figure>
+    <figcaption>Stroomverbruik per keer voor zeven AI-taken, in wattuur (Wh).</figcaption></figure>
     <div class="keuzerij" id="ladder-knoppen" style="margin-top:14px"></div>
     <div id="ladder-tekst" class="uitkomst" aria-live="polite" style="max-width:46rem"></div>
     <details class="diep"><summary>Waarom één gemiddelde misleidt</summary><div class="diep-in">
@@ -84,9 +84,9 @@
   </section>
 
   <section class="breed" id="jouw-jaar">
-    <h2>Jouw jaar</h2>
-    <p>Hier reken je uit wat je zelf bijdraagt. Zet de schuiven zo dat ze bij je passen. Elk hokje in de tekening is 10 kilo CO₂. De beginstanden zijn een voorbeeld, geen gemiddelde.</p>
-    <p class="kijkwijzer">Elk hokje is tien kilo uitstoot in een jaar. Vul in wat je met AI doet en wat je verder doet, en vergelijk de rij van AI met de andere rijen.</p>
+    <h2>Reken uit wat jouw AI-gebruik per jaar uitstoot</h2>
+    <p>Hier zie je hoeveel CO₂ jouw AI-gebruik geeft, naast autorijden, vliegen, rundvlees en douchen. Zet de schuiven zo dat ze bij je passen. De beginstanden zijn een voorbeeld en geen gemiddelde.</p>
+    <p class="kijkwijzer">Elk hokje is tien kilo CO₂ in een jaar. Vergelijk het aantal blauwe hokjes van AI met de hokjes van de andere activiteiten. Bij ‘Stroom van het datacenter’ kies je hoeveel CO₂ er bij een kilowattuur hoort. ‘Groen ingekocht’ is het cijfer van Google, waarin de groene stroom die het bedrijf inkoopt al is afgetrokken.</p>
     <div class="jaar kaal">
       <div>
         <div class="schuifblok"><h3><i style="background:#3a4cff"></i>AI</h3>
@@ -94,7 +94,7 @@
           <div id="s-ai"></div>
           <p class="keuzekop" style="margin-top:12px">Stroom van het datacenter</p><div class="keuzerij" id="stroom"></div>
         </div>
-        <div class="schuifblok"><h3><i style="background:#ff8a3d"></i>Een deel van de rest</h3><div id="s-leven"></div></div>
+        <div class="schuifblok"><h3><i style="background:#ff8a3d"></i>Wat je verder doet</h3><div id="s-leven"></div></div>
       </div>
       <div class="plaatkant">
         <figure class="plaat"><svg id="jaarplaat" role="img" aria-label="Jouw uitstoot per jaar in hokjes van 10 kilo"></svg></figure>
@@ -102,7 +102,7 @@
         <div class="uitkomst" id="jaar-tekst" aria-live="polite" style="margin-top:14px"></div>
       </div>
     </div>
-    <p>Een gemiddelde Nederlander komt volgens Milieu Centraal op 8.500 kilo CO₂ per jaar. Verwarming, spullen, zuivel en voorzieningen zoals wegen en ziekenhuizen tellen daarin mee, en staan hier niet als schuif. Met tien korte vragen per dag kom je nog niet aan een halve kilo. Wie elke werkdag agents laat programmeren, komt op ongeveer 200 kilo, bijna de helft van een retour Barcelona.</p>
+    <p>Een gemiddelde Nederlander komt volgens Milieu Centraal op 8.500 kilo CO₂ per jaar. Verwarming, spullen, zuivel en voorzieningen zoals wegen en ziekenhuizen tellen daarin mee, en staan hier niet als schuif. Met tien korte vragen per dag kom je in een jaar nog niet aan een halve kilo. Wie elke werkdag vijftien opdrachten aan een agent geeft, bijvoorbeeld om te programmeren, komt op ongeveer 200 kilo. Dat is bijna de helft van een retourvlucht naar Barcelona.</p>
     <details class="diep"><summary>Welke CO₂ hoort bij een kilowattuur?</summary><div class="diep-in">
       <p>Dezelfde vraag kan een factor vier in CO₂ schelen, alleen door de rekenmethode:</p>
       <div class="tabelvak"><table><thead><tr><th>Methode</th><th>Gram CO₂ per kWh</th><th>Wat het zegt</th></tr></thead><tbody>
@@ -116,39 +116,39 @@
   </section>
 
   <section class="breed" id="wereld">
-    <h2>Alle AI samen</h2>
-    <p>Eén persoon weegt weinig, maar we zijn met velen. In 2025 gebruikten datacenters die vooral voor AI draaien naar schatting 155 terawattuur, ongeveer een half procent van alle stroom op aarde.</p>
-    <p class="kijkwijzer">Het grote vierkant is alle uitstoot van broeikasgassen in dat jaar. Klik op een vierkant erin. De kleinste drie staan nog eens vergroot, anders zie je ze niet.</p>
+    <h2>Alle AI samen gebruikt meer stroom dan heel Nederland</h2>
+    <p>Per persoon is de uitstoot van AI meestal klein, maar heel veel mensen en bedrijven gebruiken het. In 2025 gebruikten datacenters die vooral voor AI draaien naar schatting 155 terawattuur stroom. Een terawattuur is een miljard kilowattuur. Het totaal is meer dan heel Nederland in een jaar gebruikt, en ongeveer een half procent van alle stroom op aarde.</p>
+    <p class="kijkwijzer">Het grote vierkant is alle uitstoot van broeikasgassen in dat jaar. Klik op een vierkant erin. De drie kleinste zijn lastig te zien. Je kunt ze ook met de knoppen kiezen, en op een breed scherm staan ze ernaast nog eens vergroot. Met de schuif zie je hoe AI en alle datacenters tot 2030 naar verwachting groeien.</p>
     <figure class="plaat"><svg id="wereldplaat" role="group" aria-label="De uitstoot van de wereld als vierkant, met daarin veeteelt, vliegen, datacenters en AI op schaal"></svg></figure>
     <div class="keuzerij" id="wereld-knoppen" style="margin-top:14px"></div>
     <label for="jaartal" style="margin-top:18px">Jaar <output id="o-jaartal" for="jaartal"></output></label><input type="range" id="jaartal" min="2025" max="2030" step="1" value="2025">
     <div class="uitkomst" id="wereld-tekst" aria-live="polite" style="max-width:46rem"></div>
-    <p>AI is dus klein naast koeien en vliegtuigen, en geen reden om die te vergeten. Maar bijna geen andere bron groeit zo hard: het stroomverbruik van AI-datacenters steeg in 2025 met de helft. Het Internationaal Energieagentschap (IEA) verwacht in 2030 een verdrievoudiging.</p>
+    <p>AI stoot dus nog veel minder uit dan de runderen of de luchtvaart. Ook Nederland stootte in 2025 meer uit dan AI, hoewel het minder stroom gebruikt. Dat komt doordat hier ook uitstoot ontstaat zonder stroom: door benzine en aardgas te verbranden, en in de landbouw. Toch letten onderzoekers erop, want bijna geen andere bron groeit zo hard: het stroomverbruik van AI-datacenters steeg in 2025 met de helft. Het Internationaal Energieagentschap (IEA) verwacht in 2030 een verdrievoudiging.</p>
     <details class="diep"><summary>Zuiniger per vraag, toch meer stroom</summary><div class="diep-in">
       <p>Volgens het IEA daalde het verbruik per AI-taak de afgelopen jaren met minstens een factor tien per jaar. Het totaal stijgt toch, omdat het gebruik nog harder groeit en taken zwaarder worden. Na <i>t</i> jaar geldt:</p>
       <div class="formule"><math display="block"><mrow><mi>E</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>E</mi><mn>0</mn></msub><mo>·</mo><msup><mrow><mo>(</mo><mfrac><mi>g</mi><mi>z</mi></mfrac><mo>)</mo></mrow><mi>t</mi></msup></mrow></math><p><i>g</i> is de factor waarmee het rekenwerk per jaar groeit, <i>z</i> de factor waarmee het per jaar zuiniger wordt. Alleen de verhouding telt.</p></div>
-      <p class="kijkwijzer">Elke staaf is het stroomverbruik van alle AI in één jaar. De rode stippellijn is wat het Internationaal Energieagentschap verwacht. Verander hoe hard het rekenwerk groeit en hoe snel het zuiniger wordt.</p>
+      <p class="kijkwijzer">Elke staaf is het stroomverbruik van alle AI in één jaar. De rode stippellijn is wat het Internationaal Energieagentschap voor 2030 verwacht: 465 terawattuur. Verander hoe hard het rekenwerk groeit en hoe snel het zuiniger wordt.</p>
       <div class="proef"><svg id="groei" role="img" aria-label="Stroomverbruik van AI van 2025 tot 2030"></svg><div class="schuiven"><div><label for="d-g">Rekenwerk per jaar <output id="o-d-g"></output></label><input type="range" id="d-g" min="1" max="20" step="0.1" value="12.5"></div><div><label for="d-z">Zuiniger per jaar <output id="o-d-z"></output></label><input type="range" id="d-z" min="1" max="20" step="0.1" value="10"></div></div><p class="gevolg" id="g-uit" aria-live="polite"></p></div>
       <p>Met een factor 12,5 en 10 kom je dicht bij de verwachting van het IEA, 465 terawattuur in 2030. Een klein verschil in een van beide verandert de uitkomst sterk, en dat maakt voorspellingen onzeker. Dat zuiniger worden het gebruik aanjaagt, heet het <b>reboundeffect</b>. De econoom Jevons beschreef het in 1865 voor steenkool.</p>
-      <p>Ook het beginpunt is onzeker. De Vries-Gao kwam voor AI in 2025 op 32,6 tot 79,7 miljoen ton CO₂. De 61 miljoen ton van deze pagina ligt daartussen: 155 terawattuur maal 396 gram. Het maken van chips en gebouwen zit er niet in. Geen enkel bedrijf publiceert aparte cijfers voor AI.</p>
+      <p>Ook het beginpunt is onzeker. Onderzoeker De Vries-Gao van de Vrije Universiteit Amsterdam kwam voor AI in 2025 op 32,6 tot 79,7 miljoen ton CO₂. De 61 miljoen ton van deze pagina ligt daartussen: 155 terawattuur maal 396 gram. Het maken van chips en gebouwen zit er niet in. Geen enkel bedrijf publiceert aparte cijfers voor AI.</p>
     </div></details>
   </section>
 
   <section class="breed" id="gat">
-    <h2>De rekening die niet sluit</h2>
-    <p>Als één vraag zo weinig kost, waar gaan die 155 terawattuur dan heen? Reken het na.</p>
-    <p class="kijkwijzer">Elk hokje is één terawattuur. In de zomer van 2025 kreeg ChatGPT ongeveer 2,5 miljard berichten per dag. Andere chatbots komen daar nog bij. Verschuif je schattingen en kijk hoeveel hokjes wit blijven: van die stroom weten we niet waar hij heen gaat.</p>
+    <h2>Chatten verklaart maar een klein deel van de stroom</h2>
+    <p>Als één vraag zo weinig kost, waar gaan die 155 terawattuur dan heen? Hieronder tel je alle berichten aan chatbots bij elkaar op, en daarna het trainen: het rekenwerk waarmee een bedrijf een nieuw AI-model maakt. Samen is dat bij de beginstanden nog geen half procent van het totaal.</p>
+    <p class="kijkwijzer">Elk hokje is één terawattuur. In de zomer van 2025 kreeg ChatGPT ongeveer 2,5 miljard berichten per dag. Met dat aantal begint de schuif. Andere chatbots komen daar nog bij, dus zet hem gerust hoger. Blauw is de stroom voor berichten. Oranje is de stroom voor het trainen van grote modellen, zoals Grok 4 van het bedrijf xAI. Van de witte hokjes weten we niet precies waar de stroom heen gaat. Verander de schattingen en kijk hoeveel hokjes wit blijven.</p>
     <figure class="plaat"><svg id="gatplaat" role="img" aria-label="155 hokjes van een terawattuur, waarvan een deel is ingekleurd"></svg></figure>
     <div class="twee kaal">
       <div id="s-gat"></div>
       <div class="uitkomst" id="gat-tekst" aria-live="polite"></div>
     </div>
-    <p>Hoe je ook schuift, chatten verklaart maar een deel. De rest gaat naar toepassingen waar je minder van ziet: video en beeld, agents, zoekmachines en tijdlijnen die voor je kiezen, software van bedrijven, onderzoek naar nieuwe modellen, en capaciteit die klaarstaat. Hoe dat precies verdeeld is, maakt niemand openbaar. OpenAI, Anthropic en xAI hadden eind 2025 samen naar schatting 20 tot 30 procent van alle rekenkracht voor AI.</p>
+    <p>Hoe je ook schuift, chatten verklaart maar een deel. De rest gaat naar toepassingen waar je minder van ziet: video en beeld, agents, zoekmachines, sociale media die uitkiezen wat jij te zien krijgt, software van bedrijven, onderzoek naar nieuwe modellen, en computers die klaarstaan voor drukke momenten. Hoe dat precies verdeeld is, maakt niemand openbaar. OpenAI, Anthropic en xAI, de makers van ChatGPT, Claude en Grok, hadden eind 2025 samen naar schatting 20 tot 30 procent van alle rekenkracht voor AI.</p>
     <h3>Wat is dan jouw deel?</h3>
-    <p>Er zijn twee eerlijke antwoorden. Je kunt optellen wat je zelf vraagt, zoals bij Jouw jaar. Je kunt ook alles verdelen, inclusief het deel dat niemand direct aanvraagt.</p>
+    <p>Dat kun je op twee manieren berekenen. Je kunt optellen wat je zelf aan AI vraagt, zoals je hierboven per jaar deed. Je kunt ook alle stroom voor AI over mensen verdelen, met het deel erbij waar niemand direct om vraagt. Kies hieronder over wie je verdeelt.</p>
     <div class="keuzerij" id="verdeel"></div>
     <div class="uitkomst" id="verdeel-tekst" aria-live="polite" style="max-width:46rem"></div>
-    <details class="diep"><summary>Weegt de training zo zwaar?</summary><div class="diep-in">
+    <details class="diep"><summary>Hoeveel stroom kost het trainen van een model?</summary><div class="diep-in">
       <p>Het trainen van Grok 4 kostte volgens Epoch AI ongeveer 310 gigawattuur en 150.000 ton CO₂. Dat is evenveel als de jaarlijkse voetafdruk van bijna 18.000 Nederlanders. Het is ook ongeveer evenveel stroom als een jaar lang 2,5 miljard korte berichten per dag:</p>
       <div class="formule"><math display="block"><mrow><mn>2,5</mn><mo>·</mo><msup><mn>10</mn><mn>9</mn></msup><mo>·</mo><mn>365</mn><mo>·</mo><mn>0,34</mn><mspace width="0.3em"/><mtext>Wh</mtext><mo>≈</mo><mn>0,31</mn><mspace width="0.3em"/><mtext>TWh</mtext></mrow></math><p>Verdeeld over een jaar gebruik verdubbelt de training in dit voorbeeld dus het cijfer per bericht.</p></div>
       <p>Bij een model met veel gebruikers wordt dat aandeel kleiner. Volgens het IEA is het zwaartepunt inmiddels verschoven van training naar gebruik. De schatting voor Grok 4 is van buitenaf gemaakt en heeft geen gepubliceerde foutmarge.</p>
@@ -156,29 +156,29 @@
   </section>
 
   <section class="breed" id="plek">
-    <h2>Wat een wereldgemiddelde verbergt</h2>
-    <p>CO₂ verspreidt zich over de hele aarde. Stroom, water, lucht en ruimte zijn juist lokaal. Daardoor kan een kleine bron wereldwijd een groot probleem zijn voor de mensen die ernaast wonen.</p>
+    <h2>Voor omwonenden kan één datacenter een groot probleem zijn</h2>
+    <p>CO₂ verspreidt zich over de hele aarde. Bij stroom, water, luchtvervuiling en ruimte merkt vooral de omgeving het. Een datacenter dat wereldwijd nauwelijks meetelt, kan daar het stroomnet vullen, schaars water gebruiken of de lucht vervuilen.</p>
     <div class="plekken">
       <article><h3>Stroom in Nederland</h3><p class="kijkwijzer">Elke staaf is het deel van alle Nederlandse stroom dat naar datacenters gaat, in procenten. Van 2017 links tot 2025 rechts.</p><svg id="cbs" role="img" aria-label="Aandeel van datacenters in het Nederlandse stroomverbruik, van 1,5 procent in 2017 tot 5,0 procent in 2025"></svg><p>Alle datacenters samen, dus niet alleen voor AI, gebruikten in 2025 5,0 procent van de Nederlandse stroom. In Ierland was dat een jaar eerder al 21,3 procent. Waar het stroomnet vol zit, concurreren ze met woningen, bedrijven en laadpalen om een aansluiting.</p></article>
-      <article><figure class="foto"><img src="foto/eemshaven.jpg" width="1280" height="720" alt="Luchtfoto van een groot datacenter met waterdamp boven de koeling, omringd door windmolens. Daarachter een elektriciteitscentrale met een rookpluim." loading="lazy"><figcaption>Het datacenter van Google in de Eemshaven, tussen windmolens en een elektriciteitscentrale. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Google_data_center_and_wind_turbines_in_Eemshaven.jpg" target="_blank" rel="noopener">Wvdp</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl" target="_blank" rel="noopener">CC0</a>, verkleind.</figcaption></figure></article>
+      <article><figure class="foto"><img src="foto/eemshaven.jpg" width="1280" height="720" alt="Luchtfoto van een groot datacenter met waterdamp boven de koeling, omringd door windmolens. Daarachter een elektriciteitscentrale met een rookpluim." loading="lazy"><figcaption>Het datacenter van Google in de Eemshaven in Groningen, tussen windmolens en een elektriciteitscentrale. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Google_data_center_and_wind_turbines_in_Eemshaven.jpg" target="_blank" rel="noopener">Wvdp</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl" target="_blank" rel="noopener">CC0</a>, verkleind.</figcaption></figure></article>
       <article><h3>Water</h3><p>Per vraag gaat het om druppels. Google meet 0,26 milliliter in het datacenter zelf. Eén douche van 55 liter is goed voor ruim 200.000 van zulke vragen. Mistral telt ook het water voor stroom en chips mee en komt op 45 milliliter. Dan zijn het er ongeveer 1.200.</p><p>Alle datacenters samen verbruikten in 2025 naar schatting 885 miljard liter, tegen ongeveer 228.000 miljard liter voor veeteelt. In een droog gebied kan één datacenter toch te veel zijn, vooral op warme dagen als iedereen water nodig heeft.</p></article>
       <article><figure class="foto" id="dakfoto"><img src="foto/koeltorens.jpg" width="960" height="720" alt="Het dak van een datacenter met een rij koeltorens en noodaggregaten." loading="lazy"><figcaption>Koeltorens en noodstroom op een datacenter in Arizona, een woestijnstaat. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg" target="_blank" rel="noopener">Rsparks3</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl" target="_blank" rel="noopener">CC0</a>, verkleind.</figcaption></figure></article>
-      <article><h3>Lucht</h3><p>Bij Memphis in de Verenigde Staten krijgt Colossus 2, een datacenter voor AI, stroom van eigen gasturbines. De staat Mississippi gaf in maart 2026 een vergunning voor 41 turbines. Volgens burgerrechtenorganisatie NAACP draaiden er op 1 november minstens 59 zonder geldige toestemming. Zij voert er een rechtszaak over. Rond die datum stootte één turbine dagenlang meer stikstofoxiden uit dan mocht. Die gassen zijn schadelijk voor de longen.</p></article>
+      <article><h3>Lucht</h3><p>Bij Memphis in de Verenigde Staten krijgt Colossus 2, een datacenter voor AI, stroom van eigen gasturbines. Die staan net over de grens met de staat Mississippi. Die staat gaf in maart 2026 een vergunning voor 41 turbines. Volgens burgerrechtenorganisatie NAACP draaiden er op 1 november minstens 59 zonder geldige toestemming. Zij voert er een rechtszaak over. Rond die datum stootte één turbine dagenlang meer stikstofoxiden uit dan mocht. Die gassen zijn schadelijk voor de longen.</p></article>
       <article><h3>Grondstoffen en afval</h3><p>AI-chips verouderen snel. Een studie uit 2024 schat dat generatieve AI in 2030 tot 2,5 miljoen ton elektronisch afval per jaar kan geven, tegen 2.400 ton in 2023. Al het elektronische afval ter wereld komt dan naar verwachting op 82 miljoen ton. Het winnen van metalen en het maken van chips kosten ook water en energie. Die zitten in de meeste cijfers op deze pagina niet.</p></article>
     </div>
-  <div class="scene alleen"><div><h3>Zeewolde zegt nee</h3><p>December 2021. De gemeenteraad van Zeewolde, een dorp in de polder van Flevoland, moet beslissen over een enorm datacenter van Meta, het bedrijf achter Facebook. Het zou op landbouwgrond komen en <a href="https://nos.nl/l/2409557" target="_blank" rel="noopener">evenveel stroom gebruiken als 460.000 huishoudens</a>. Meta belooft banen, geld voor het dorp en warmte voor een warmtenet. Hoeveel precies, is nog niet duidelijk. Van de tien insprekers op een raadsavond zijn er negen tegen. Een raadslid van de ChristenUnie zegt waarom die partij niet meedoet:</p>
+  <div class="scene alleen"><div><h3>Waarom het datacenter in Zeewolde er niet kwam</h3><p>December 2021. De gemeenteraad van Zeewolde, een dorp in de polder van Flevoland, moet beslissen over een enorm datacenter van Meta, het bedrijf achter Facebook. Het zou op landbouwgrond komen en <a href="https://nos.nl/l/2409557" target="_blank" rel="noopener">evenveel stroom gebruiken als 460.000 huishoudens</a>. Meta belooft banen, geld voor het dorp en warmte voor een warmtenet. Hoeveel precies, is nog niet duidelijk. Van de tien insprekers op een raadsavond zijn er negen tegen. Een raadslid van de ChristenUnie zegt waarom die partij tegen het plan is:</p>
       <blockquote><p>Omdat deze ontwikkeling meer neemt van Zeewolde dan geeft.</p><footer>Een raadslid van de ChristenUnie, <a href="https://nos.nl/l/2407885" target="_blank" rel="noopener">bij de NOS</a>, december 2021</footer></blockquote>
       <p>Toch stemt de raad voor, met <a href="https://nos.nl/l/2409774" target="_blank" rel="noopener">11 tegen 8</a>. Drie maanden later zijn er gemeenteraadsverkiezingen. Leefbaar Zeewolde, een partij die tegen is, <a href="https://nos.nl/artikel/2423183-vreugde-bij-tegenstanders-datacenter-zeewolde" target="_blank" rel="noopener">gaat van 5 naar 10 zetels</a> en heeft dan in haar eentje de meerderheid. Ook de Tweede Kamer wil de bouw tegenhouden. Meta zet het plan stil en <a href="https://dutchnews.nl/2022/07/not-a-good-match-facebook-parent-drops-zeewolde-data-centre-plan" target="_blank" rel="noopener">trekt zich die zomer terug</a>. In 2023 vernietigt de hoogste bestuursrechter <a href="https://www.raadvanstate.nl/actueel/nieuws/september/bestemmingsplan-datacenter-vernietigd/" target="_blank" rel="noopener">ook het plan voor het terrein</a>.</p>
       <p>Voor het klimaat zegt dit verhaal weinig: een datacenter dat hier niet komt, kan ergens anders komen. Wel laat het zien wie er meebeslist. Dat zijn niet alleen de mensen die de chatbot gebruiken, maar ook de mensen die ernaast moeten wonen.</p></div></div>
   </section>
 
   <section class="breed" id="wat-telt">
-    <h2>Wat maakt verschil?</h2>
+    <h2>Welke verandering bespaart de meeste CO₂?</h2>
     <p class="kijkwijzer">Kies een verandering en bekijk wat die per jaar scheelt. De vierkanten staan op schaal. Hoe groter het vierkant, hoe meer uitstoot je ermee voorkomt.</p>
     <figure class="plaat"><svg id="keuzeplaat" role="group" aria-label="Zes veranderingen als vierkanten op schaal"></svg></figure>
     <div class="uitkomst" id="keuze-tekst" aria-live="polite" style="max-width:46rem;margin-top:14px"></div>
-    <p>Voor je eigen voetafdruk is minder chatten dus geen grote stap. Zwaar gebruik telt wel: gebruik een agent of video als je er iets aan hebt, en een klein of snel model als dat genoeg is.</p>
-    <p>De grote keuzes liggen ergens anders. Waar komen nieuwe datacenters, op welke stroom draaien ze, wie krijgt voorrang op het net, en moeten bedrijven hun verbruik openbaar maken? Daar gaan overheden, bedrijven en grote klanten over. Als burger, werknemer of inkoper heb je er invloed op, vaak meer dan met één vraag minder.</p>
+    <p>Van deze zes scheelt 50 kilometer per week minder rijden het meest, en tien korte vragen per dag minder het minst. Voor je eigen voetafdruk is minder chatten dus geen grote stap. Zwaar gebruik telt wel: gebruik een agent of video als je er iets aan hebt, en een klein of snel model als dat genoeg is.</p>
+    <p>De keuzes met het meeste effect maak je niet als gebruiker. Waar komen nieuwe datacenters, op welke stroom draaien ze, wie krijgt voorrang op het net, en moeten bedrijven hun verbruik openbaar maken? Daar gaan overheden, bedrijven en grote klanten over. Als burger, werknemer of inkoper heb je er invloed op, vaak meer dan met één vraag minder.</p>
     <p>AI kan ook energie besparen, bijvoorbeeld in fabrieken, gebouwen en het stroomnet. Het IEA ziet in 2035 ruimte voor ongeveer 3 procent van het wereldwijde energieverbruik, als belemmeringen worden weggenomen. Dat is een mogelijkheid en geen meting.</p>
     <details class="diep"><summary>Vakliteratuur om verder te lezen</summary><div class="diep-in"><ul>
       <li><a href="https://arxiv.org/abs/2508.15734v1" target="_blank" rel="noopener">Measuring the environmental impact of delivering AI at Google Scale</a> (2025). De eerste meting door een groot bedrijf in eigen productie. Let op tabel 2, waar twee meetgrenzen naast elkaar staan.</li>
@@ -218,15 +218,15 @@
   </footer>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
-<script src="cijfers.js?v=1"></script>
+<script src="cijfers.js?v=2"></script>
 <script src="teken.js?v=1"></script>
-<script src="vergelijk.js?v=1"></script>
-<script src="datacenter.js?v=1"></script>
-<script src="jaar.js?v=1"></script>
-<script src="wereld.js?v=1"></script>
+<script src="vergelijk.js?v=2"></script>
+<script src="datacenter.js?v=2"></script>
+<script src="jaar.js?v=2"></script>
+<script src="wereld.js?v=2"></script>
 <script src="diep.js?v=1"></script>
 <script src="verdieping.js?v=1"></script>
-<script src="eindtoets.js?v=1"></script>
+<script src="eindtoets.js?v=2"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=2"></script>
 </body>

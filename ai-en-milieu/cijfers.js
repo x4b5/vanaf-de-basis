@@ -9,12 +9,12 @@
   // Wh per taak: mediaan, laagste en hoogste schatting (TokWatt, tabel 4, 2026). Zonder training en zonder het maken van de chips.
   const TAKEN = [
     { id: 'kort', naam: 'Kort antwoord', los: 'kort antwoord', veel: 'korte antwoorden', wh: 0.34, van: 0.16, tot: 0.99, uitleg: 'Een gewone vraag met een antwoord van een paar alinea’s. Vijf onafhankelijke schattingen liggen dicht bij elkaar.' },
-    { id: 'lang', naam: 'Lang antwoord', los: 'lang antwoord', veel: 'lange antwoorden', wh: 2.3, van: 0.97, tot: 3.2, uitleg: 'Bijna zeven keer zoveel als een kort antwoord. Het model berekent elk stukje tekst apart, dus de lengte telt.' },
+    { id: 'lang', naam: 'Lang antwoord', los: 'lang antwoord', veel: 'lange antwoorden', wh: 2.3, van: 0.97, tot: 3.2, uitleg: 'Het model berekent elk stukje tekst apart. Een langer antwoord kost daardoor meer stroom.' },
     { id: 'denk', naam: 'Eerst nadenken', los: 'antwoord met nadenken', veel: 'antwoorden met nadenken', wh: 4.7, van: 1.1, tot: 34, uitleg: 'Het model schrijft eerst een lange tussenredenering die je vaak niet ziet. Die tekst kost evenveel als zichtbare tekst.' },
-    { id: 'beeld', naam: 'Afbeelding', los: 'afbeelding', veel: 'afbeeldingen', wh: 1.2, van: 0.63, tot: 13, uitleg: 'Eén afbeelding kost ongeveer drie tot vier korte antwoorden. Een hogere resolutie telt zwaar mee.' },
-    { id: 'video', naam: 'Korte video', los: 'korte video', veel: 'korte video’s', wh: 124, van: 4.3, tot: 944, uitleg: 'Een paar seconden video is een grote sprong: honderden korte antwoorden. De spreiding is enorm, want lengte en resolutie tellen dubbel mee.' },
+    { id: 'beeld', naam: 'Afbeelding', los: 'afbeelding', veel: 'afbeeldingen', wh: 1.2, van: 0.63, tot: 13, uitleg: 'Een scherpere afbeelding bestaat uit meer beeldpunten en kost daardoor veel meer stroom.' },
+    { id: 'video', naam: 'Korte video', los: 'korte video', veel: 'korte video’s', wh: 124, van: 4.3, tot: 944, uitleg: 'Dit gaat over een video van een paar seconden. De schattingen lopen ver uiteen, want een langere of scherpere video kost veel meer.' },
     { id: 'agent', naam: 'Opdracht aan een agent', los: 'opdracht aan een agent', veel: 'opdrachten aan een agent', wh: 150, van: 60, tot: 290, uitleg: 'Een agent werkt zelfstandig door en leest bij elke stap alles opnieuw. Eén opdracht is al snel tientallen rondes. Dit cijfer komt uit het logboek van één gebruiker en is dus onzeker.' },
-    { id: 'sessie', naam: 'Programmeersessie', los: 'programmeersessie', veel: 'programmeersessies', wh: 321, van: 41, tot: 1200, uitleg: 'Een werksessie met een agent die code schrijft. Wie dat de hele dag doet, komt volgens dezelfde studie op ruim 2.000 wattuur per dag.' },
+    { id: 'sessie', naam: 'Programmeersessie', los: 'programmeersessie', veel: 'programmeersessies', wh: 321, van: 41, tot: 1200, uitleg: 'Een werksessie met een agent die code schrijft. Wie dat de hele dag doet, komt volgens de studie waaruit dit cijfer komt op ruim 2.000 wattuur per dag.' },
   ];
 
   // kg CO2 per keer. kleur: hoort bij het soort uitstoot en is overal op de pagina gelijk

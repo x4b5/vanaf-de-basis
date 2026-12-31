@@ -91,7 +91,7 @@
     for (let i = 0; i < 20000; i++) { const v = set[Math.floor(r() * n)]; N.leer(net, v.x, v.y, 0.03); }
     const a = N.examen(net, set).deel, b = N.examen(net, M.examen).deel, balk = (y, naam, d, vul) => `<text x="12" y="${y}">${naam}</text><rect x="12" y="${y + 8}" width="350" height="22" rx="4" fill="#e4e5d6"/><rect x="12" y="${y + 8}" width="${(d * 350).toFixed(1)}" height="22" rx="4" fill="${vul}"/><text x="374" y="${y + 24}" class="vet">${procent(d)}%</text>`;
     $('onthoud').innerHTML = balk(20, 'goed op de oefenvoorbeelden', a, '#6f7fd0') + balk(80, 'goed op het examen', b, ORANJE) + `<path d="M47 86V112" stroke="${T}" stroke-dasharray="3 3"/>`;
-    zet('u-onthoud', onzin ? (a > 0.95 ? `Het netwerk kent alle ${getal(n)} onzinantwoorden uit het hoofd en is op het examen niet beter dan een gokker.` : `Het netwerk krijgt ${getal(n)} onzinantwoorden niet meer uit het hoofd geleerd, en op het examen gokt het.`)
+    zet('u-onthoud', onzin ? (a > 0.95 ? `Het netwerk kent alle ${getal(n)} onzinantwoorden uit het hoofd en is op het examen niet beter dan een gokker.` : `Het netwerk kan niet alle ${getal(n)} onzinantwoorden onthouden: het kent er ${procent(a)} procent van. Op het examen haalt het ${procent(b)} procent, en met gokken haal je ongeveer 10 procent.`)
       : a - b > 0.1 ? `Op de oefenstof bijna foutloos, op nieuwe cijfers ${procent(b)} procent. Dat gat heet overfitting.` : `Het gat tussen oefenstof en examen is nog ${Math.max(0, procent(a) - procent(b))} procentpunten.`);
   }
   // 20.000 voorbeelden kosten even: reken pas als de schuif loslaat

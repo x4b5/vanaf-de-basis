@@ -15,7 +15,7 @@
     $('tabel').innerHTML = vak(0, 0, 760, 190, ZAND, 14) + tekst(20, 34, 'regels in de tabel', m, 'font-weight="600"') + vak(20, 46, Math.max(4, x(e) - 20), 34, ROOD, 4) +
       tekst(20, 116, 'atomen in het zichtbare heelal', m, 'font-weight="600"') + vak(20, 128, x(ATOMEN) - 20, 34, CHIP, 4) + streep(`M${x(ATOMEN)} 42v42M${x(ATOMEN)} 124v42`, INKT, 2.5);
     const grens = Math.round(ATOMEN / Math.log10(2) / H);
-    $('tabel-tekst').textContent = `De tabel krijgt ongeveer ${macht(Math.round(e))} regels. ${e > ATOMEN ? 'Dat is meer dan het aantal atomen in het zichtbare heelal' : 'Dat blijft onder het aantal atomen in het zichtbare heelal'}, naar schatting ${macht(ATOMEN)}. Bij deze keuze per letter ligt die grens rond ${grens} letters. Elke streep van gelijke lengte is hier een even grote vermenigvuldiging, geen optelling.`;
+    $('tabel-tekst').textContent = `De tabel krijgt ongeveer ${macht(Math.round(e))} regels. ${e > ATOMEN ? 'Dat is meer dan het aantal atomen in het zichtbare heelal' : 'Dat blijft onder het aantal atomen in het zichtbare heelal'}, naar schatting ${macht(ATOMEN)}. Bij deze keuze per letter ligt die grens rond ${grens} letters. Let op bij het vergelijken van de balken: elk stukje erbij betekent dat het aantal met een vast getal wordt vermenigvuldigd. Een balk die twee keer zo lang is, staat dus voor veel meer dan twee keer zoveel.`;
   }
   ['letters', 'bits'].forEach(id => $(id).addEventListener('input', tekenTabel));
 
