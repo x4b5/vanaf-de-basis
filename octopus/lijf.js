@@ -13,14 +13,14 @@
     ['Gifklier', 'Speekselklieren maken een gif dat krabben verlamt. Bijna alle octopussen hebben dit. Voor mensen is vooral de beet van de blauwgeringde octopus gevaarlijk.', [478, 214], [418, 58]],
     ['Krop', 'Een voorraadzak voor voedsel, in de slokdarm net achter het brein.', [420, 150], [330, 34]],
     ['Middendarmklier', 'De grootste klier van het lijf. Hij maakt verteringssappen en slaat voedingsstoffen op, en doet zo ongeveer het werk van onze lever en alvleesklier.', [360, 222], [120, 78]],
-    ['Inktzak', 'Een voorraad donkere inkt met slijm. Bij gevaar spuit de octopus die via de sifon naar buiten. De inkt remt ook de smaak in zuignappen, bleek in 2020 in het laboratorium.', [408, 290], [470, 476]],
+    ['Inktzak', 'Een voorraad donkere inkt met slijm. Bij gevaar spuit de octopus die via de sifon naar buiten. De inkt maakt ook dat zuignappen minder goed proeven, bleek in 2020 in het laboratorium.', [408, 290], [470, 476]],
     ['Maag', 'Hier wordt het voedsel verteerd. Wat niet bruikbaar is, gaat via de darm en de sifon naar buiten.', [238, 188], [54, 150]],
     ['Lichaamshart', 'Pompt bloed met verse zuurstof door het hele lijf. In rust slaat het ongeveer 40 tot 50 keer per minuut.', [262, 278], [60, 366]],
     ['Kieuwhart', 'Er zijn er twee, bij elke kieuw een. Ze duwen het bloed door de fijne vaatjes van de kieuw. Je ziet er hier een, de andere ligt erachter.', [220, 326], [112, 436]],
     ['Kieuw', 'Haalt zuurstof uit het water dat door de mantel stroomt. Ook die zijn er twee.', [306, 356], [250, 482]],
     ['Sifon', 'Een beweegbare buis. Het water uit de mantel gaat hierdoor naar buiten. Voor ademen gaat dat rustig, voor vluchten met kracht.', [506, 372], [590, 452]],
-    ['Voortplantingsklier', 'Eierstok of zaadbal, achter in de mantel. Een vrouwtje van de gewone octopus legt er 100 duizend tot 500 duizend eitjes uit.', [130, 256], [44, 306]],
-    ['Zenuwstreng', 'Door het hart van elke arm loopt een dikke streng met tientallen miljoenen zenuwcellen. Bij elke zuignap zit een eigen knoop.', [812, 262], [884, 176]]];
+    ['Voortplantingsklier', 'Eierstok of zaadbal, achter in de mantel. Bij een vrouwtje van de gewone octopus komen er 100 duizend tot 500 duizend eitjes uit.', [130, 256], [44, 306]],
+    ['Zenuwstreng', 'Midden door elke arm loopt een dikke streng met tientallen miljoenen zenuwcellen. Bij elke zuignap zit een eigen knoop van zenuwcellen.', [812, 262], [884, 176]]];
   function lijf(svg, aan) {
     const W0 = svg.clientWidth; if (!W0) return; const smal = W0 < 620, B = smal ? 780 : 1040, H = 512, z = W0 / B; svg.setAttribute('viewBox', `0 0 ${B} ${H}`); svg.style.height = H * z + 'px';
     let s = vak(0, 0, B, H, K.water);
@@ -58,7 +58,7 @@
   plaat('d-svg', 'd-lijst', 'd-tekst', DELEN, lijf);
 
   /* drie harten: rust, kruipen, stralen */
-  const DOEN = { rust: { slag: 45, zet: .10, druk: 40, t: 'In rust slaan de harten ongeveer 45 keer per minuut. De twee kieuwharten duwen het bloed door de kieuwen, het lichaamshart duwt het daarna de rest van het lijf door.' }, kruip: { slag: 52, zet: .2, druk: 90, t: 'Bij het kruipen gaat de hartslag maar een beetje omhoog. Elke slag wordt vooral krachtiger: de druk kan ruim verdubbelen.' }, straal: { slag: 0, zet: 0, druk: 0, t: 'Bij een krachtige straal knijpt de mantel samen. De druk daarbinnen houdt het bloed tegen dat naar de harten terug moet. De harten staan stil zolang de straal duurt. Daarom kruipt een octopus liever: zwemmen is voor even.' } };
+  const DOEN = { rust: { slag: 45, zet: .10, druk: 40, t: 'In rust slaan de harten ongeveer 45 keer per minuut. De twee kieuwharten duwen het bloed door de kieuwen, het lichaamshart duwt het daarna de rest van het lijf door.' }, kruip: { slag: 52, zet: .2, druk: 90, t: 'Bij het kruipen gaat de hartslag maar een beetje omhoog. Elke slag wordt vooral krachtiger: de druk kan ruim verdubbelen.' }, straal: { slag: 0, zet: 0, druk: 0, t: 'Om weg te schieten knijpt een octopus zijn mantel samen en perst hij een straal water door de sifon. De druk daarbinnen houdt het bloed tegen dat naar de harten terug moet. De harten staan stil zolang de straal duurt. Daarom kruipt een octopus liever: zwemmen houdt hij maar kort vol.' } };
   let doe = 'rust', fase = 0, vorig = 0, loopt = false;
   function harten() {
     const W = maat($('h-svg'), 330); if (!W) return; const D = DOEN[doe], c = Math.min(W / 2, 300), k = 1 + D.zet * Math.max(0, Math.sin(fase * 6.283)), kk = 1 + D.zet * Math.max(0, Math.sin(fase * 6.283 + 2)), dx = Math.min(150, W * .33), x = W / 2, knijp = doe === 'straal' ? 14 : 0;
@@ -77,7 +77,7 @@
 
   /* hoeveel breinen: het antwoord hangt af van wat je een brein noemt */
   const DEF = {
-    cellen: { knop: 'Een grote groep zenuwcellen', n: 9, licht: [1, 1, 1], t: 'Dan tel je het brein in de kop en de strengen in de acht armen. Hier komt het getal negen vandaan. Met deze maat heeft ook een mens er meer dan één: in onze darmwand zitten naar schatting ook meer dan honderd miljoen zenuwcellen.' },
+    cellen: { knop: 'Een grote groep zenuwcellen', n: 9, licht: [1, 1, 1], t: 'Dan tel je het brein in de kop, met de oogkwabben erbij, en de strengen in de acht armen. Hier komt het getal negen vandaan. Met deze maat heeft ook een mens er meer dan één: in onze darmwand zitten naar schatting ook meer dan honderd miljoen zenuwcellen.' },
     los: { knop: 'Iets dat zelf kan reageren', n: 9, licht: [1, 1, 1], t: 'Weer negen, want een losse arm trekt zich terug en grijpt. Maar dan is je ruggenmerg ook een brein: dat laat je hand terugschieten zonder je hoofd erbij te vragen.' },
     leer: { knop: 'De plek die leert en kiest', n: 1, licht: [1, 1, 0], t: 'Dan is het er één. Wat een octopus leert, zit in de kop en is beschikbaar voor elke arm. De onderzoeker achter de doolhofproef, Tamar Gutnick, noemt het één brein en acht heel slimme armen.' }
   };
@@ -98,7 +98,7 @@
 
   /* het gat: drie of vier stappen, gemeten; kleiner is een verhaal */
   let g = 0; const HOOFD = 25;
-  const STAP = { drie: [['Voelen', 'Eén of twee armen gaan door het gat en tasten de andere kant af.'], ['Armen erdoor', 'Drie tot vijf andere armen volgen en zuigen zich vast.'], ['Trekken', 'De armen trekken de rest in één beweging naar de overkant.']], vier: [['Voelen', 'Eén of twee armen gaan door het gat en tasten de andere kant af.'], ['Armen erdoor', 'Drie tot vijf andere armen volgen en zuigen zich vast.'], ['Alle acht', 'Het gat is te krap voor alles tegelijk. Eerst gaan ook de laatste armen erdoor.'], ['Kop, dan mantel', 'Daarna wringt de kop zich erdoor, en als laatste de mantel.']], onbekend: [['Voelen', 'De proef ging tot 5 millimeter smaller dan de afstand tussen de ogen. Hieronder houdt de meting op. Dat een octopus door elk gat past waar zijn snavel doorheen kan, wordt vaak gezegd, maar deze proef heeft het niet laten zien.']] };
+  const STAP = { drie: [['Voelen', 'Eén of twee armen gaan door het gat en tasten de andere kant af.'], ['Armen erdoor', 'Drie tot vijf andere armen volgen en zuigen zich vast.'], ['Trekken', 'De armen trekken de rest in één beweging naar de overkant.']], vier: [['Voelen', 'Eén of twee armen gaan door het gat en tasten de andere kant af.'], ['Armen erdoor', 'Drie tot vijf andere armen volgen en zuigen zich vast.'], ['Alle acht', 'Het gat is te krap voor alles tegelijk. Eerst gaan ook de laatste armen erdoor.'], ['Kop, dan mantel', 'Daarna wringt de kop zich erdoor, en als laatste de mantel.']], onbekend: [['Voelen', 'De proef ging tot 5 millimeter smaller dan de afstand tussen de ogen. Smallere gaten zijn niet onderzocht. Dat een octopus door elk gat past waar zijn snavel doorheen kan, wordt vaak gezegd, maar deze proef heeft het niet laten zien.']] };
   function gat() {
     const d = w('g-gat'), soort = M.gat(d, HOOFD), S = STAP[soort], svg = $('g-svg'), W = maat(svg, 280); g = Math.min(g, S.length); $('o-g-gat').textContent = d + ' mm';
     if (W) {
@@ -114,7 +114,7 @@
       s += wand; s += vak(12, 10, W < 480 ? 110 : 190, 28, '#fff', 14) + woord(24, 30, W < 480 ? `ogen ${HOOFD} mm` : `ogen ${HOOFD} mm uit elkaar`, 15);
       svg.innerHTML = s;
     }
-    $('g-knop').textContent = g >= S.length ? 'Opnieuw' : g === 0 ? 'Laat hem proberen' : 'Volgende stap'; $('g-tekst').innerHTML = g === 0 ? (soort === 'drie' ? 'Het gat is ruimer dan de kop.' : soort === 'vier' ? 'Het gat is smaller dan de kop. Toch lukte dit gewone octopussen in het laboratorium.' : 'Zo krap is het in deze proef niet geprobeerd.') : `<b>Stap ${g} van ${S.length}: ${S[g - 1][0].toLowerCase()}.</b> ${S[g - 1][1]}`;
+    $('g-knop').textContent = g >= S.length ? 'Opnieuw' : g === 0 ? 'Laat hem proberen' : 'Volgende stap'; $('g-tekst').innerHTML = g === 0 ? (soort === 'drie' ? 'Het gat is minstens zo breed als de afstand tussen zijn ogen.' : soort === 'vier' ? 'Het gat is smaller dan de afstand tussen zijn ogen. Toch kwamen gewone octopussen er in het laboratorium doorheen.' : 'Zo krap is het in deze proef niet geprobeerd.') : soort === 'onbekend' ? `<b>Niet onderzocht.</b> ${S[0][1]}` : `<b>Stap ${g} van ${S.length}: ${S[g - 1][0].toLowerCase()}.</b> ${S[g - 1][1]}`;
   }
   $('g-gat').addEventListener('input', () => { g = 0; gat(); }); $('g-knop').addEventListener('click', () => { const n = STAP[M.gat(w('g-gat'), HOOFD)].length; g = g >= n ? 0 : g + 1; gat(); }); bij(gat);
 })();

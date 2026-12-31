@@ -27,9 +27,9 @@
     const nu = gezet.length; if (nu === 6) { gezet = []; aan = false; schuif.value = 250; zeg(begin); teken(); return; }
     if (Math.abs(schuif.value / 1000 - MID[nu]) > .022) { zeg('Daar is het niet diep genoeg. Zoek boven op de bergrug naar een snee die dieper gaat dan alle andere.'); return; }
     gezet.push(MID[nu]); if (gezet.length < 6) schuif.value = 250;
-    zeg(gezet.length < 6 ? `Gevonden. Nog ${6 - gezet.length} te gaan.${gezet.length === 3 ? ' De volgende drie zijn lastiger, dat was bij Tharp ook zo.' : ''}` : 'Zes keer een snee, steeds op de kam. Verbind ze en je hebt een dal, dwars door de hele oceaan. Leg er nu de aardbevingen overheen.'); teken();
+    zeg(gezet.length < 6 ? `Gevonden. Nog ${6 - gezet.length} te gaan.${gezet.length === 3 ? ' De volgende drie zijn lastiger, dat was bij Tharp ook zo.' : ''}` : 'Zes keer een snee, steeds op de kam. Verbind ze en je hebt één dal, van noord naar zuid door de hele oceaan. Leg er nu de aardbevingen overheen.'); teken();
   });
-  beving.addEventListener('click', () => { aan = !aan; zeg(aan ? 'De aardbevingen liggen precies in het dal. Hier scheurt de zeebodem open en komt er nieuwe bij. Zo schuiven Amerika en Europa uit elkaar.' : 'De lijn is het dal dat jij vond.'); teken(); });
+  beving.addEventListener('click', () => { aan = !aan; zeg(aan ? 'De aardbevingen liggen precies in het dal. Hier scheurt de zeebodem open en stolt er lava tot nieuwe bodem. Zo schuiven Amerika en Europa uit elkaar.' : 'De lijn is het dal dat jij vond.'); teken(); });
   schuif.addEventListener('input', teken);
   svg.addEventListener('click', e => { if (gezet.length === 6) return; const b = svg.getBoundingClientRect(); schuif.value = Math.round(((e.clientX - b.left) / b.width * 400 - 10) / 380 * 1000); teken(); });
   zeg(begin); teken();

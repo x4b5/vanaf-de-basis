@@ -165,7 +165,7 @@ en schuiven die erbij horen. De stijl staat in `helder.css`.
 
 ## Op een telefoon: minder terugvegen
 
-Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=2">` na `helder.css`, en
+Zet op elke pagina `<link rel="stylesheet" href="../stijl/telefoon.css?v=3">` na `helder.css`, en
 `<script src="../stijl/telefoon.js?v=2"></script>` als laatste script. Verder hoef je niets te doen. Op een breed scherm gebeurt er niets.
 
 - **Inhoud.** Rechtsonder staat een vaste ronde knop (☰, zonder woord, zodat hij weinig van een tekening bedekt) met alle kopjes (`h2`, en ook `h3` als een onderdeel langer is dan zes schermen).

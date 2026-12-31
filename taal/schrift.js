@@ -40,7 +40,7 @@
     if (stap === 3) k = Object.entries(FAM).map(([id, f]) => `<button type="button" data-fam="${id}">${f[0]}</button>`).join('');
     if (REEKS[stap]) { const alle = stap === 5 ? ['p', 'x', 't', 'm'] : [...new Set(REEKS[stap][0].split(' '))].sort((a, b) => KL[a] < KL[b] ? -1 : 1); k = alle.filter(x => !bekend[x]).map(x => `<button type="button" class="klank" data-kl="${x}">${KL[x]}</button>`).join(''); }
     if (stap === 7) k = '<button type="button" data-weer="1">Begin opnieuw</button>';
-    $('sch-kop').textContent = stap < 7 ? `Stap ${stap} van 6. ${kop}` : kop; $('sch-doe').textContent = stap === 7 ? 'De laatste paar klanken en het slot van de eerste tekst zijn aangevuld met wat geleerden na Grotefend vonden. Er staat: Darius, de grote koning, koning der koningen, koning der landen, zoon van Hystaspes, uit het huis van Achaemenes, die dit paleis bouwde. Tik een woord aan om het uitgesproken te zien.' : t; $('sch-knop').innerHTML = k;
+    $('sch-kop').textContent = stap < 7 ? `Stap ${stap} van 6. ${kop}` : kop; $('sch-doe').textContent = stap === 7 ? 'De laatste paar klanken en het slot van de eerste tekst zijn aangevuld met wat geleerden na Grotefend vonden. Er staat: Darius, de grote koning, koning der koningen, koning der landen, zoon van Hystaspes, uit het huis van Achaemenes, de stamvader van de familie, die dit paleis bouwde. ‘Die’ slaat op Darius. Tik een woord aan om het uitgesproken te zien.' : t; $('sch-knop').innerHTML = k;
   }
   const zeg = t => { $('sch-zeg').textContent = t; };
   function volgende() { // het teken dat nu een klank nodig heeft
@@ -60,7 +60,7 @@
     if (stap === 7) { zeg(`${W[w][0].split(' ').map(k => KL[k]).join('-')}: ${W[w][1]}.` + (KING.includes(w) ? ' Zeg het hardop en je hoort het moderne woord sjah.' : '')); return; }
     if (stap !== 2) return;
     if (KING.includes(w)) verder('Acht keer hetzelfde begin, soms met een staartje erachter. Dat past bij ‘koning’, ‘koning der koningen’ en ‘van koning’. De groene woorden zijn nu koningen.');
-    else zeg(w === 'groot' || w === 'zoon' || w === 'ach' ? 'Dit woord staat in elke tekst één keer, op dezelfde plek. Het hoort dus bij de vaste formule, maar ‘koning’ moet vaker voorkomen.' : w === 'dar' || w === 'darv' ? 'Dit woord opent de eerste tekst en komt in de tweede bijna gelijk terug. Onthoud het. ‘Koning’ komt vaker voor.' : 'Dit woord komt maar één keer voor. Zoek een begin dat je steeds opnieuw ziet.');
+    else zeg(w === 'groot' || w === 'zoon' || w === 'ach' ? 'Dit woord staat in elke tekst één keer, op ongeveer dezelfde plek. Het hoort dus bij de vaste formule, maar ‘koning’ moet vaker voorkomen.' : w === 'dar' || w === 'darv' ? 'Dit woord opent de eerste tekst en komt in de tweede bijna gelijk terug. Onthoud het. ‘Koning’ komt vaker voor.' : 'Dit woord komt maar één keer voor. Zoek een begin dat je steeds opnieuw ziet.');
   }
   $('schrift').addEventListener('click', e => {
     const b = e.target.closest('button'), w = e.target.closest('.woord');

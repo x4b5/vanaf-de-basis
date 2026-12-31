@@ -41,15 +41,15 @@
       [0, 1000, 2000, 3000].forEach(q => { s += woord(l - 8, y(q) + 5, nl(q), 14.5, 'text-anchor="end"'); }); [100, 200, 300, 400].forEach(q => { s += woord(x(q), H - 24, q + '°', 14.5, midden); }); s += woord(l, H - 4, 'onder: temperatuur, links: diepte in meter', 14.5);
       s += rond(x(t), y(d), 11, K.lamp, `stroke="${K.inkt}" stroke-width="3"`); $('kk-svg').innerHTML = s;
     }
-    $('kk-tekst').textContent = k === Infinity ? 'Op deze diepte bestaat koken niet meer. Verhit je water hier, dan gaat het geleidelijk over in iets tussen vloeistof en gas in. Belletjes ontstaan er niet.' : t > k ? `Stoom. Op ${meter(d)} kookt water bij ${nl(k)} graden, en dit water is heter. Zak verder, dan knijpt de druk de belletjes dicht.` : `Vloeibaar. Op ${meter(d)} kookt water pas bij ${nl(k)} graden.`;
+    $('kk-tekst').textContent = k === Infinity ? 'Op deze diepte bestaat koken niet meer. Verhit je het water, dan wordt het geleidelijk iets tussen vloeistof en gas in. Belletjes ontstaan er niet.' : t > k ? `Stoom. Op ${meter(d)} kookt water bij ${nl(k)} graden, en dit water is heter. Zak verder, dan knijpt de druk de belletjes dicht.` : `Vloeibaar. Op ${meter(d)} kookt water pas bij ${nl(k)} graden.`;
   }
   op(['kk-diep', 'kk-temp'], kook);
 
   const WORM = [
     ['Pluim', 'De rode kieuw haalt zuurstof, koolstofdioxide en zwavelwaterstof uit het water. Rood is hij door hemoglobine, dezelfde soort stof als in ons bloed.'],
-    ['Bloedvaten', 'Het bloed vervoert zuurstof en zwavelwaterstof tegelijk, op aparte plekken aan het hemoglobine. Bij ons zou dat gas de ademhaling van de cellen stilleggen.'],
+    ['Bloedvaten', 'Het bloed vervoert zuurstof en zwavelwaterstof tegelijk, op aparte plekken aan het hemoglobine. Voor ons is zwavelwaterstof giftig: het legt de ademhaling van de cellen stil.'],
     ['Kamer vol bacteriën', 'Hier leven miljarden bacteriën in de cellen van de worm. Ze verbranden zwavelwaterstof en maken met die energie suikers uit koolstofdioxide. Daar leeft de worm van.'],
-    ['Koker', 'Een stevige buis van chitine, tot ongeveer twee meter lang. Bij gevaar schiet de pluim naar binnen.'],
+    ['Koker', 'Een stevige buis van chitine, de stof waar ook de schaal van een krab uit bestaat. Hij wordt tot ongeveer twee meter lang. Bij gevaar schiet de pluim naar binnen.'],
   ];
   plaat('wo-svg', 'wo-lijst', 'wo-tekst', WORM, (svg, aan) => {
     const W = svg.clientWidth; if (!W) return; const B = 440, H = 520; svg.setAttribute('viewBox', `0 0 ${B} ${H}`); svg.style.height = f1(W * H / B) + 'px'; const c = 200;
@@ -65,7 +65,7 @@
   /* walvis: tijd loopt niet gelijkmatig, want de eerste maanden gebeurt het meest */
   const JAAR = [[0, 0], [20, .5], [40, 2], [60, 6], [100, 80]];
   function walvis() {
-    const j = M.lijn(JAAR, w('wv-tijd')), W = maat($('wv-svg'), b => b < 640 ? 280 : 400); $('o-wv-tijd').textContent = j < .04 ? 'dag 1' : j < 2 ? nl(Math.max(1, Math.round(j * 12))) + ' maanden' : nl(Math.round(j)) + ' jaar';
+    const j = M.lijn(JAAR, w('wv-tijd')), W = maat($('wv-svg'), b => b < 640 ? 280 : 400); $('o-wv-tijd').textContent = j < .04 ? 'dag 1' : j < 2 ? (Math.round(j * 12) <= 1 ? '1 maand' : nl(Math.round(j * 12)) + ' maanden') : nl(Math.round(j)) + ' jaar';
     if (W) {
       const H = W < 640 ? 280 : 400, z = Math.min(1.35, W / 760), vlees = Math.max(0, 1 - j / 1.2), mat = Math.max(0, Math.min(1, (j - .8) / 3)) * Math.max(0, Math.min(1, (74 - j) / 30)), kaal = Math.max(0, Math.min(1, (j - 50) / 30)), g = H - 74;
       let s = reeks(20, i => vak(0, i * 20, W, 20.6, water(1200 + i * 60))) + ei(W / 2, H * .55, W * .5, H * .5, K.lamp, 'opacity=".1"') + pad(`M0 ${g}Q${W * .3} ${g - 14} ${W * .6} ${g + 4}T${W} ${g - 6}V${H}H0Z`, K.bodem);
@@ -84,7 +84,7 @@
       if (j > 9) s += eter(.8, .4, .6, dier('dumbo'));
       $('wv-svg').innerHTML = s;
     }
-    $('wv-tekst').innerHTML = j < 1.2 ? '<b>De aaseters.</b> Slaaphaaien en slijmprikken ruiken het van ver. Samen eten ze veertig tot zestig kilo per dag. Een grote walvis is na een half jaar tot anderhalf jaar kaal.' : j < 5 ? '<b>De restjeseters.</b> Wormen en kreeftjes leven van de vette modder rond de botten. De rode pluimpjes zijn botwormen. Ze hebben geen mond en boren met wortels in het bot.' : j < 55 ? '<b>De zwavelfase.</b> Bacteriën breken het vet in de botten af en maken zwavelwaterstof, hetzelfde gas als bij de hete bronnen. Daar leven weer mosselen, wormen en witte bacteriematten van. Dit duurt tientallen jaren.' : '<b>Het rif.</b> Het vet is op. Wat overblijft is een harde plek op een bodem van modder, waar dieren zich aan kunnen vasthouden. Deze laatste fase is een vermoeden en is nog weinig gezien.';
+    $('wv-tekst').innerHTML = j < 1.2 ? '<b>De aaseters.</b> Slaaphaaien en slijmprikken, aalvormige dieren zonder kaken, ruiken de dode walvis van ver. Samen eten ze veertig tot zestig kilo per dag. Een grote walvis is na een half jaar tot anderhalf jaar kaal.' : j < 5 ? '<b>De restjeseters.</b> Wormen en kreeftjes leven van de modder rond de botten, waar resten vet en vlees in zijn gezakt. De rode pluimpjes zijn botwormen. Ze hebben geen mond en boren met wortels in het bot.' : j < 55 ? '<b>De zwavelfase.</b> Bacteriën breken het vet in de botten af en maken zwavelwaterstof, hetzelfde gas als bij de hete bronnen. Daar leven weer mosselen, wormen en witte bacteriematten van. Dit duurt tientallen jaren.' : '<b>Het rif.</b> Het vet is op. Wat overblijft is een harde plek op een bodem van modder, waar dieren zich aan kunnen vasthouden. Deze laatste fase is vooral een verwachting: ze is nog nauwelijks waargenomen.';
   }
   op(['wv-tijd'], walvis);
 
@@ -98,7 +98,7 @@
       if (r > 30) s += `<path d="M${W / 2} ${H / 2 + r + 12}M${W / 2} ${H / 2}H${W / 2 + r}" stroke="${K.lamp}" stroke-width="3"/>`;
       $('kn-svg').innerHTML = s;
     }
-    const mln = c / 2; const dino = mln < 3 ? 'Toen begon de eerste laag, in de tijd van de vroegste mensachtigen die gereedschap maakten.' : mln < 7 ? 'Toen de eerste laag zich vormde, bestond er nog geen mens.' : 'De eerste laag is ouder dan de splitsing tussen mens en chimpansee.';
+    const mln = c / 2; const dino = mln < 3 ? 'Toen de eerste laag zich vormde, leefden er al mensachtigen die gereedschap maakten, maar onze eigen soort nog niet.' : mln < 7 ? 'Toen de eerste laag zich vormde, bestond er nog geen mens.' : 'De eerste laag is ongeveer zo oud als de splitsing tussen de voorouders van mens en chimpansee.';
     $('kn-tekst').textContent = `Bij tien millimeter per miljoen jaar is deze knol ongeveer ${nl(mln, mln % 1 ? 1 : 0)} miljoen jaar oud. ${dino}`;
   }
   op(['kn-maat'], knol);
