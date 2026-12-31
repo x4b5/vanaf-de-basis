@@ -6,16 +6,16 @@
   const STOPS = [
     [0, 'Zee', 'zwemmer', 'Aan de oppervlakte', 'Boven je drukt alleen de lucht. Dat is al ongeveer 1 kilo op elke vierkante centimeter van je huid. Je merkt het niet, omdat je lichaam even hard terugduwt.'],
     [40, 'Duiker', 'duiker', 'Een duiker met een fles', 'Veertig meter is de grens voor sportduikers. De stikstof in samengeperste lucht maakt hier al wat dronken.'],
-    [253, 'Record', 'vrijduiker', 'Op één adem', 'Herbert Nitsch liet zich in 2012 aan een gewicht naar 253,2 meter trekken. Zijn volle longen waren daar samengeperst tot minder dan een vijfentwintigste.'],
+    [253, 'Record', 'vrijduiker', 'Op één adem', 'Herbert Nitsch liet zich in 2012 aan een gewicht naar 253,2 meter trekken. De lucht in zijn longen was daar samengeperst tot minder dan een vijfentwintigste van de ruimte die ze boven innam.'],
     [500, 'Pinguïn', 'pinguin', 'De keizerspinguïn', 'Geen vogel duikt dieper: meer dan 500 meter. Rond deze diepte hangen overdag ook miljarden kleine vissen, die \'s nachts naar boven trekken.'],
     [700, 'Bijlvis', 'bijlvis', 'De bijlvis', 'Zijn ogen staan omhoog, waar nog een restje daglicht vandaan komt. Zijn buik geeft zelf licht, zodat hij van onderaf geen schaduw is.'],
     [923, 'Bol', 'bol', 'De bathysfeer', 'William Beebe en Otis Barton hingen hier in 1934 in een stalen bol aan een kabel. Zij waren de eersten die dieren in de diepzee levend zagen. Rond 900 meter ziet een mens geen spoor daglicht meer.'],
     [1500, 'Zeeduivel', 'zeeduivel', 'De diepzeehengelvis', 'Eten is hier zo schaars dat jagen te veel kost. Dit vrouwtje wacht en laat een lampje het werk doen. Het licht komt van bacteriën in de hengel.'],
     [2500, 'Bron', 'kokerwormen', 'Kokerwormen bij een hete bron', 'Ze hebben geen mond en geen darmen. Bacteriën in hun lijf maken voedsel uit giftig gas dat uit de bodem komt.'],
-    [2992, 'Dolfijn', 'spitssnuit', 'De dolfijn van Cuvier', 'Het diepste zoogdier dat ooit is gemeten: 2.992 meter, op één adem. Zijn ribben vouwen in en zijn longen klappen dicht. Zuurstof zit in zijn bloed en spieren.'],
+    [2992, 'Dolfijn', 'spitssnuit', 'De dolfijn van Cuvier', 'Het diepste zoogdier dat ooit is gemeten: 2.992 meter, op één adem. Zijn ribben vouwen in en zijn longen klappen dicht. Dat kan, want zijn voorraad zuurstof zit in zijn bloed en spieren.'],
     [4000, 'Vlakte', 'dumbo', 'De dumbo-octopus', 'Hij zweeft boven de diepzeevlakte en slaat met twee vinnen. De gemiddelde diepte van de oceaan is ongeveer 3.700 meter. Zulk donker, koud water is dus de gewoonste plek op aarde.'],
     [8336, 'Diepste vis', 'slakdolf', 'De slakdolf', 'De diepste vis die ooit is gefilmd, in 2022 bij Japan. Geen harde schubben, geen zwemblaas, een lijf als gelei. Een paar honderd meter dieper kan een vis waarschijnlijk niet leven.'],
-    [10935, 'Bodem', 'trieste', 'Challenger Deep', 'Het diepste punt van de oceaan. De Trieste bracht hier in 1960 Jacques Piccard en Don Walsh. Er leven vlokreeftjes, zeekomkommers en heel veel bacteriën.'],
+    [10935, 'Bodem', 'trieste', 'Challenger Deep', 'Het diepste punt van de oceaan. De duikboot Trieste bracht hier in 1960 de eerste mensen: Jacques Piccard en Don Walsh. Er leven vlokreeftjes, zeekomkommers en heel veel bacteriën.'],
   ];
   const svg = $('duik'), schuif = $('diepte'); let lamp = true, loopt = 0, sneeuw = [];
   for (let i = 0; i < 90; i++) sneeuw.push([ruis(i), ruis(i + 500), .8 + (i * 29 % 10) / 6]);
@@ -42,14 +42,14 @@
     const t = dichtst(d), L = M.licht(d), mens = Math.log10(L);
     $('m-diepte').textContent = meter(d); $('m-druk').textContent = nl(M.totaal(d), M.totaal(d) < 10 ? 1 : 0) + ' kilo per cm²'; $('m-temp').textContent = nl(M.temp(d), 1) + ' °C';
     $('m-licht').textContent = L > .995 ? 'vol daglicht' : L > .01 ? nl(L * 100, L < .1 ? 1 : 0) + ' procent' : mens > -6 ? '1 op ' + nl(Number((1 / L).toPrecision(1))) : d < 900 ? 'minder dan een miljoenste' : d < 1000 ? 'alleen nog voor vissenogen' : 'geen';
-    $('duik-kop').textContent = Math.abs(t[0] - d) < bereik ? t[3] : 'Onderweg'; $('duik-tekst').textContent = Math.abs(t[0] - d) < bereik ? t[4] : `Hier is vooral veel water. De volgende halte beneden je is ${(STOPS.find(x => x[0] > d) || t)[3]}, op ${meter((STOPS.find(x => x[0] > d) || t)[0])}.`;
+    $('duik-kop').textContent = Math.abs(t[0] - d) < bereik ? t[3] : 'Onderweg'; $('duik-tekst').textContent = Math.abs(t[0] - d) < bereik ? t[4] : `Hier is vooral veel water. De volgende halte ligt op ${meter((STOPS.find(x => x[0] > d) || t)[0])}: ‘${(STOPS.find(x => x[0] > d) || t)[3]}’.`;
     [...$('stops').children].forEach(k => k.setAttribute('aria-pressed', Number(k.dataset.d) === t[0] && Math.abs(t[0] - d) < bereik));
     schuif.setAttribute('aria-valuetext', meter(d));
   }
   const stop = () => { cancelAnimationFrame(loopt); loopt = 0; $('daal').textContent = w('diepte') >= M.BODEM ? 'Ga terug naar boven' : 'Daal af'; };
   function naar(doel, duur, klaar) {
     cancelAnimationFrame(loopt); const van = w('diepte');
-    if (stil.matches) { schuif.value = doel; teken(); loopt = 0; if (klaar) klaar(); return; }
+    if (stil.matches) { schuif.value = doel; teken(); loopt = 0; if (klaar) klaar(); else stop(); return; }
     let t0; const stap = t => { t0 = t0 || t; const q = Math.min(1, (t - t0) / duur), e = q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2; schuif.value = van + (doel - van) * e; teken(); if (q < 1) loopt = requestAnimationFrame(stap); else if (klaar) klaar(); else stop(); };
     loopt = requestAnimationFrame(stap);
   }
@@ -61,7 +61,7 @@
   }
   $('daal').addEventListener('click', () => { if (loopt) return stop(); if (w('diepte') >= M.BODEM) return naar(0, 3500); $('daal').textContent = 'Wacht hier'; tocht(); });
   $('lamp').addEventListener('click', e => { lamp = !lamp; e.currentTarget.setAttribute('aria-pressed', lamp); e.currentTarget.textContent = lamp ? 'Lamp aan' : 'Lamp uit'; teken(); });
-  $('stops').addEventListener('click', e => { const k = e.target.closest('button'); if (k) { naar(Number(k.dataset.d), 1100); $('daal').textContent = 'Daal af'; } });
+  $('stops').addEventListener('click', e => { const k = e.target.closest('button'); if (k) { $('daal').textContent = 'Daal af'; naar(Number(k.dataset.d), 1100); } });
   schuif.addEventListener('input', () => { stop(); teken(); }); bij(teken);
 
   // dieptemeter: elk hoofdstuk heeft een eigen diepte, ertussen loopt de meter mee

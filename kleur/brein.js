@@ -4,7 +4,7 @@
   const { vak, pad, rond, tekst, lijn, zet, schuif, $, reeks, nl, INKT, WIT, GRIJS } = T, { STOF, KANT } = Jurk;
   const SCHADUW = [0.27, 0.345, 0.56], ZON = [1.55, 1.3, 0.72]; let aan;
   const licht = t => SCHADUW.map((s, i) => Math.exp(Math.log(s) * (1 - t) + Math.log(ZON[i]) * t));
-  const naam = t => t < 0.2 ? 'blauwe schaduw' : t < 0.45 ? 'een bewolkte dag' : t < 0.75 ? 'gewoon lamplicht' : 'fel geel licht';
+  const naam = t => t < 0.2 ? 'blauwe schaduw' : t < 0.35 ? 'een bewolkte dag' : t <= 0.65 ? 'gewoon lamplicht' : 'fel geel licht';
   const plaat = zet('aanname', b => {
     const t = aan ? aan.v / 100 : 0.5, l = licht(t), mx = Math.max(...l), lamp = Reken.hex(l.map(x => x / mx * (0.35 + 0.65 * t))), smal = b < 640, h = smal ? 250 : 330, s0 = (h - 50) / 384, vb = b / 3, c = i => vb * (i + 0.5); let s = '';
     s += T.groep(c(0) - 100 * s0, 8, s0, Jurk.teken(STOF, KANT, '#cfcfcf', '#a6a6a6'));
@@ -14,7 +14,7 @@
     [['op je netvlies'], ['het licht'], ['de jurk zelf']].forEach(([n], i) => { s += tekst(c(i), h - 12, n, { anker: 'middle', vet: 1, maat: smal ? 14.5 : 16 }); });
     return { h, s };
   });
-  const zeg = () => { plaat(); const t = aan.v / 100; $('aanname-tekst').textContent = t < 0.35 ? 'Hangt de jurk in de schaduw, dan komt het blauw van het licht. Trek dat eraf en er blijft een witte jurk met goud kant over.' : t > 0.65 ? 'Staat de jurk in fel geel licht, dan is de stof zelf nog blauwer dan hij lijkt en is het kant bijna zwart.' : 'Neem je gewoon licht aan, dan blijft er lichtblauw met bruin over. Elf van de honderd mensen zagen precies dat.'; };
+  const zeg = () => { plaat(); const t = aan.v / 100; $('aanname-tekst').textContent = t < 0.35 ? 'Denk je dat er blauwig licht op de jurk valt, dan komt het blauw van dat licht. Reken het weg, en de stof wordt bijna wit en het kant goud. Hoe blauwer het licht, hoe witter de jurk.' : t > 0.65 ? 'Staat de jurk in fel geel licht, dan is de stof zelf nog blauwer dan hij op de foto lijkt. Het kant wordt donkerder en grijzer, in de richting van zwart.' : 'Neem je gewoon lamplicht aan, dan blijft er lichtblauw met bruin over. Elf van de honderd mensen zagen precies dat.'; };
   aan = schuif('aangenomen', v => naam(v / 100), zeg); zeg();
 
   // twee tegelvloeren: hetzelfde grijs lijkt blauw of geel
@@ -39,7 +39,7 @@
   $('staar').addEventListener('click', () => {
     clearInterval(klok); fase = 'staar'; rest = 20; vlag(); $('nabeeld').scrollIntoView({ block: 'center' }); $('staar').disabled = true; $('vlag-tekst').textContent = 'Kijk strak naar de stip in het midden. Nog 20 seconden.';
     klok = setInterval(() => { rest--; if (rest > 0) { if (rest % 5 === 0) $('vlag-tekst').textContent = `Kijk strak naar de stip in het midden. Nog ${rest} seconden.`; return; }
-      clearInterval(klok); fase = 'na'; vlag(); $('vlag-tekst').textContent = 'Blijf naar de stip kijken en knipper een paar keer. Zie je een vlag? Die staat niet op je scherm.'; $('staar').disabled = false; $('staar').textContent = 'Nog een keer';
+      clearInterval(klok); fase = 'na'; vlag(); $('vlag-tekst').textContent = 'Blijf naar de stip kijken en knipper een paar keer. Zie je een rood-wit-blauwe vlag? Die staat niet op je scherm. Het zijn de tegenkleuren van turkoois, zwart en okergeel.'; $('staar').disabled = false; $('staar').textContent = 'Nog een keer';
     }, 1000);
   });
 })();

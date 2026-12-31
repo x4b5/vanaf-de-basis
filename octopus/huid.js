@@ -116,13 +116,13 @@
     // alleen de huid zelf: zonder oog en zonder de schaduw die de armen uit elkaar houdt
     return verschil(meet(vel.getContext('2d').getImageData(0, 0, W, H).data, W, H, m), meting, st.ruw, GROND[grond].ruw);
   }
-  const RAAD = { licht: st => st.licht > GROND[grond].goed.licht ? 'De huid is te licht.' : 'De huid is te donker.', kleur: () => 'De kleur past niet.', vlek: () => ({ zand: 'Zand heeft geen vlekken, de huid wel.', grind: 'Grind bestaat uit kleine vlekjes. Dit patroon heeft een andere maat.', rif: 'Het rif heeft grote lichte en donkere vlakken. Dit patroon niet.' }[grond]), ruw: st => st.ruw > GROND[grond].ruw ? 'De huid is te ruw voor deze bodem.' : 'De huid is te glad voor deze bodem.' };
+  const RAAD = { licht: st => st.licht > GROND[grond].goed.licht ? 'De huid is te licht.' : 'De huid is te donker.', kleur: () => 'De kleur van de huid past niet bij deze bodem. Verschuif ‘Kleur’.', vlek: () => ({ zand: 'Zand heeft geen vlekken, de huid wel.', grind: 'Grind bestaat uit kleine vlekjes. Op de huid zie je die nu niet goed terug.', rif: 'Het rif heeft grote lichte en donkere vlakken. Op de huid zie je die nu niet goed terug.' }[grond]), ruw: st => st.ruw > GROND[grond].ruw ? 'De huid is te ruw voor deze bodem.' : 'De huid is te glad voor deze bodem.' };
   function toon(vast) {
     const st = stand(), v = schets(st), o = opval(v, grijs), z = opval(v, true);
     cv.style.filter = grijs ? 'grayscale(1)' : ''; $('c-meter').style.setProperty('--v', o + '%'); $('c-getal').textContent = o;
     const erg = Object.entries({ licht: v.licht, kleur: grijs ? 0 : v.kleur, vlek: v.vlek, ruw: v.ruw * .7 }).sort((a, b) => b[1] - a[1])[0];
     $('c-kop').textContent = o < 20 ? 'Bijna weg' : o < 38 ? 'Je moet er even naar zoeken' : o < 65 ? 'Een vis die goed kijkt, ziet dit' : 'Dit valt meteen op';
-    $('c-tekst').textContent = o < 20 ? (vast || 'Alleen de ogen verraden hem nog. Kies een andere bodem en begin opnieuw.') : grijs && v.kleur > .3 && z < 30 ? 'Zonder kleur lijkt dit te kloppen. Zet de kleur weer aan om te zien wat een vis met kleurenzicht ziet.' : RAAD[erg[0]](st);
+    $('c-tekst').textContent = grijs && v.kleur > .3 && z < 30 ? 'Zonder kleur lijkt dit te kloppen. Zet de kleur weer aan, want veel vissen die op octopussen jagen, zien wel kleur.' : o < 20 ? (vast || 'Alleen de ogen verraden hem nog. Kies een andere bodem en begin opnieuw.') : RAAD[erg[0]](st);
     for (const [id, eh] of [['c-licht', ''], ['c-tint', ''], ['c-ruw', '']]) $('o-' + id).textContent = w(id) + eh;
   }
   function nieuw() { const b = cv.clientWidth; if (!b) return; const k = Math.min(1.5, 1000 / b); W = Math.round(b * Math.max(1, 780 / b, Math.min(k, devicePixelRatio || 1))); H = Math.round(W * (b < 700 ? .86 : .47)); verfGrond(); toon(); }

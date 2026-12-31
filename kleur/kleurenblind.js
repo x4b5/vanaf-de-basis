@@ -4,8 +4,8 @@
   const { vak, pad, rond, tekst, lijn, zet, schuif, keuze, $, reeks, INKT, WIT } = T;
   const SOORT = {
     gewoon: ['', 'Drie soorten kegels, elk met een eigen pigment.'],
-    deutan: ['deutan', 'De middelste kegels ontbreken of lijken op de lange. Dit is de meest voorkomende vorm: ongeveer 6 van de 100 mannen, meestal in de milde variant.'],
-    protan: ['protan', 'De lange kegels ontbreken of lijken op de middelste. Rood wordt ook donkerder, tot bijna zwart. Ongeveer 2 van de 100 mannen.'],
+    deutan: ['deutan', 'De middellange kegels ontbreken of lijken op de lange. Dit is de meest voorkomende vorm: ongeveer 6 van de 100 mannen, meestal in de milde variant.'],
+    protan: ['protan', 'De lange kegels ontbreken of lijken op de middellange. Rood wordt ook veel donkerder. Ongeveer 2 van de 100 mannen.'],
     tritan: ['tritan', 'De korte kegels ontbreken. Zeldzaam, en even vaak bij vrouwen als bij mannen, omdat dit gen niet op het X-chromosoom ligt.']
   };
   // proefplaat: stippen met een cijfer 5 erin. Helderheid wisselt willekeurig, zodat alleen de tint het cijfer verraadt.
@@ -21,11 +21,11 @@
     const tomaat = (x, y, r, h) => rond(x, y, r, k(h)) + pad(`M${x - r * 0.6} ${y - r * 0.8}L${x} ${y - r * 0.5}L${x + r * 0.6} ${y - r * 0.8}L${x} ${y - r * 1.15}Z`, k('#2f6b2a'));
     beeld(0, 'Welke is rijp?', pad('M50 108C48 70 52 40 50 8M50 34L20 24M50 52L82 38M50 72L18 66M50 84L82 80', 'none', `stroke="${k('#4a7f35')}" stroke-width="3.5"`) + [[26, 14], [72, 22], [88, 60], [12, 50], [36, 92]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="12" ry="7" fill="${k('#5d9440')}"/>`).join('') + tomaat(24, 36, 12, '#7f9a36') + tomaat(76, 48, 13, '#c8372d') + tomaat(20, 78, 13, '#c8372d') + tomaat(80, 91, 12, '#7f9a36') + tomaat(52, 62, 11, '#d07a2c'));
     beeld(1, 'Welk cijfer?', stip.map(([x, y, r, h]) => rond(x, y + 6, r, k(h))).join(''));
-    beeld(2, 'Welke lijn?', [['M10 20H48L70 42V98', '#c8372d'], ['M10 56H34L58 80H92', '#6b8e23'], ['M24 10V38L62 76V104', '#b5651d'], ['M90 12V50L44 96H10', '#2a62c9']].map(([d, h]) => pad(d, 'none', `stroke="${k(h)}" stroke-width="7" stroke-linejoin="round"`)).join('') + [[10, 20], [70, 60], [10, 56], [92, 80], [24, 24], [90, 28], [10, 96]].map(([x, y]) => rond(x, y, 4, WIT, `stroke="${INKT}" stroke-width="2"`)).join(''));
-    beeld(3, 'Opgeladen?', vak(16, 20, 68, 74, '#d5d5da', 10) + vak(24, 28, 52, 38, '#3a3a44', 4) + rond(37, 80, 6, k('#d6342c')) + rond(63, 80, 6, k('#5fae2e')) + pad('M44 34L36 48H46L42 62L58 44H48L54 34Z', '#ffffff'));
+    beeld(2, 'Welke lijn is rood?', [['M10 20H48L70 42V98', '#c8372d'], ['M10 56H34L58 80H92', '#6b8e23'], ['M24 10V38L62 76V104', '#b5651d'], ['M90 12V50L44 96H10', '#2a62c9']].map(([d, h]) => pad(d, 'none', `stroke="${k(h)}" stroke-width="7" stroke-linejoin="round"`)).join('') + [[10, 20], [70, 60], [10, 56], [92, 80], [24, 24], [90, 28], [10, 96]].map(([x, y]) => rond(x, y, 4, WIT, `stroke="${INKT}" stroke-width="2"`)).join(''));
+    beeld(3, 'Welke is groen?', vak(16, 20, 68, 74, '#d5d5da', 10) + vak(24, 28, 52, 38, '#3a3a44', 4) + rond(37, 80, 6, k('#d6342c')) + rond(63, 80, 6, k('#5fae2e')) + pad('M44 34L36 48H46L42 62L58 44H48L54 34Z', '#ffffff'));
     const [, y] = plek(3); return { h: y + vh + 40, s };
   });
-  const zeg = () => { plaat(); const s = soort.v; $('blind-tekst').textContent = SOORT[s][1] + (s === 'gewoon' ? ' Kies hierboven andere ogen.' : mate.v < 100 ? ' Bij ' + mate.v + '% verschilt de pigmentsoort nog een beetje van de andere, en lukt er dus nog iets.' : ''); $('mate').disabled = s === 'gewoon'; };
+  const zeg = () => { plaat(); const s = soort.v; $('blind-tekst').textContent = SOORT[s][1] + (s === 'gewoon' ? ' Kies hierboven andere ogen.' : mate.v < 100 ? ' Bij ' + mate.v + '% uitval doen deze kegels hun werk nog voor een deel. Hoe lager het percentage, hoe meer kleurverschillen er overblijven.' : ''); $('mate').disabled = s === 'gewoon'; };
   mate = schuif('mate', v => v < 100 ? v + '%' : 'volledig', zeg); soort = keuze('ogen', 'gewoon', zeg); zeg();
 
   // erfelijkheid
@@ -37,6 +37,6 @@
     const uit = [[0, 'dochter'], [1, 'dochter'], [0, 'zoon'], [1, 'zoon']]; uit.forEach(([m, wie], i) => { const x = 16 + (i % kol) * (vb + 12), y = 172 + Math.floor(i / kol) * 130, f = mx[m], tel = f + (wie === 'dochter' ? vx : 0); kaart(x, y, vb, wie, (a, c) => X(a, c, f), (a, c) => wie === 'dochter' ? X(a, c, vx) : Y(a, c), wie === 'zoon' ? (f ? 'kleurenblind' : 'ziet alles') : ['ziet alles', 'draagster', 'kleurenblind'][tel]); });
     s += tekst(b / 2, 158, 'vier even waarschijnlijke kinderen', { anker: 'middle' }); return { h: smal ? 432 : 304, s };
   });
-  const ezeg = () => { erf(); const m = { gewoon: 0, drager: 1, blind: 2 }[moe.v], v = va.v === 'blind'; $('erf-tekst').textContent = ['Alle zonen zien rood en groen gewoon.', 'Elke zoon heeft een kans van één op twee.', 'Alle zonen worden kleurenblind.'][m] + ' ' + (v ? (m === 0 ? 'Alle dochters worden draagster, en zo slaat de eigenschap een generatie over.' : m === 1 ? 'Een dochter heeft een kans van één op twee om zelf kleurenblind te zijn.' : 'Alle dochters ook.') : m === 0 ? 'De dochters ook.' : m === 1 ? 'De helft van de dochters is draagster.' : 'Alle dochters worden draagster.'); };
+  const ezeg = () => { erf(); const m = { gewoon: 0, drager: 1, blind: 2 }[moe.v], v = va.v === 'blind'; $('erf-tekst').textContent = ['Alle zonen zien rood en groen gewoon.', 'Elke zoon heeft een kans van één op twee om kleurenblind te zijn.', 'Alle zonen worden kleurenblind.'][m] + ' ' + (v ? (m === 0 ? 'Alle dochters worden draagster, en zo slaat de eigenschap een generatie over.' : m === 1 ? 'Een dochter heeft een kans van één op twee om zelf kleurenblind te zijn.' : 'Alle dochters ook.') : m === 0 ? 'De dochters ook.' : m === 1 ? 'De helft van de dochters is draagster.' : 'Alle dochters worden draagster.'); };
   moe = keuze('moeder', 'drager', ezeg); va = keuze('vader', 'gewoon', ezeg); ezeg();
 })();

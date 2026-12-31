@@ -19,9 +19,9 @@
       s += woord(a, 48, 'lucht', 16, `class="vet" ${midden}`) + woord(b, 48, 'water', 16, `class="vet" ${midden}`);
       $('l-svg').innerHTML = s;
     }
-    const x = knal ? 'De ballon is geknapt. Het gas dat je op diepte bijvulde, had boven veel meer ruimte nodig. Daarom leert elke duiker als eerste: nooit je adem inhouden als je stijgt.' :
+    const x = knal ? 'De ballon is geknapt. De lucht die je op diepte bijvulde, zette bij het stijgen uit tot er geen ruimte meer was. Met longen vol lucht uit een duikfles gebeurt hetzelfde. Daarom leert elke duiker als eerste: nooit je adem inhouden als je stijgt.' :
       d < 1 ? (v > 6.3 ? `De ballon is opgezwollen tot ${nl(v, 1)} liter, maar houdt het nog net.` : 'Aan de oppervlakte zit er zes liter lucht in, ongeveer zoveel als in je longen. Laat hem zakken.') :
-      `De druk is hier ${nl(M.totaal(d), 1)} keer die aan de oppervlakte. De lucht neemt nog ${nl(v, 1)} liter in. Het water in de andere ballon is niet zichtbaar kleiner geworden.`;
+      `De druk is hier ${nl(M.totaal(d), 1)} keer die aan de oppervlakte. De lucht neemt hier ${nl(v, 1)} liter in. Het water in de andere ballon is niet zichtbaar kleiner geworden.`;
     $('l-tekst').textContent = x;
   }
   op(['l-diep'], lucht);
@@ -49,8 +49,8 @@
     }
     const r = M.over(.36, d) * 100;
     $('k-balk').innerHTML = M.KLEUREN.map(([n, , k, c]) => { const v = M.over(k, d) * 100; return `<div><span>${n}</span><i style="--v:${f1(v)}%;--c:${c}"></i><b>${v >= 1 ? nl(v) : v >= .05 ? nl(v, 1) : '0'}%</b></div>`; }).join('');
-    $('k-tekst').textContent = kl && d > 4 ? 'Een lamp brengt de kleuren terug, want dit licht hoeft maar een paar meter water door. De garnaal was al die tijd rood. Er was alleen geen rood licht om dat te laten zien.' :
-      d < 2 ? 'Vlak onder de oppervlakte is elke kleur er nog. Zak langzaam en let op de garnaal.' : d < 6 ? `Van het rode licht is nog ${nl(r)} procent over. De garnaal wordt bruin.` : d < 40 ? 'Rood is weg en oranje bijna. Het geel begint te vergroenen. De garnaal is donkergrijs.' : d < 110 ? 'Alleen blauw en wat groen zijn over. Een dier dat rood is, valt nu weg tegen het donker.' : 'Alles is blauw of zwart. Wie hier rood is, is onzichtbaar.';
+    $('k-tekst').textContent = kl && d >= 2 ? 'Een lamp brengt de kleuren terug, want dit licht hoeft maar een paar meter water door. De garnaal was al die tijd rood. Er was alleen geen rood licht om dat te laten zien.' :
+      d < 2 ? 'Vlak onder de oppervlakte is elke kleur er nog. Zak langzaam en let op de garnaal.' : d < 12 ? `Van het rode licht is nog ${nl(r)} procent over. De garnaal wordt eerst bruin, dan grijs.` : d < 40 ? 'Rood is weg en oranje bijna. Het geel begint te vergroenen. De garnaal is donker blauwgroen, net als het water.' : d < 110 ? 'Alleen blauw, violet en wat groen zijn over. Een dier dat rood is, valt nu weg tegen het donker.' : 'Alles is blauw of zwart. Wie hier rood is, is onzichtbaar.';
   }
   op(['k-diep'], kleur);
   $('k-lamp').addEventListener('click', e => { kl = !kl; e.currentTarget.setAttribute('aria-pressed', kl); e.currentTarget.textContent = kl ? 'Lamp aan' : 'Lamp uit'; kleur(); });
@@ -69,7 +69,7 @@
       s += zet(W / 2, H / 2, z, pad(vorm, tint(b)) + pad('M-20 -21Q0 -52 22 -50Q16 -30 14 -17ZM-20 21Q0 52 22 50Q16 30 14 17Z', tint(b)) + (b > .03 ? reeks(9, i => ei(-58 + i * 13, -6, 3.6, 5, K.gloed, `opacity="${stip}"`) + ei(-58 + i * 13, 6, 3.6, 5, K.gloed, `opacity="${stip}"`)) : ''));
       $('b-svg').innerHTML = s;
     }
-    $('b-tekst').textContent = Math.abs(verschil) < .045 ? 'Weg. Van onderaf is de vis even helder als het water erboven. Zak nu een stuk en kijk hoe snel dat misgaat.' : verschil < 0 ? (b < .02 ? 'Met de lampen uit is de vis een donkere vlek tegen het laatste daglicht. Rovers die omhoog kijken, zien precies dit.' : 'Nog te donker. Er blijft een schaduw over.') : 'Te fel. Nu is de vis juist een lamp in het donker.';
+    $('b-tekst').textContent = Math.abs(verschil) < .045 ? 'Weg. Van onderaf is de vis even helder als het water erboven. Verander nu de diepte: dan kloppen de lampen niet meer en zie je hem weer.' : verschil < 0 ? (b < .02 ? 'Met de lampen uit is de vis een donkere vlek tegen het laatste daglicht. Rovers die omhoog kijken, zien precies dit.' : 'Nog te donker. Er blijft een schaduw over.') : 'Te fel. Nu is de vis juist een lamp in het donker.';
   }
   op(['b-diep', 'b-licht'], buik);
 
@@ -86,7 +86,7 @@
       s += woord(x, y + 90, n, 16, `${witv} ${midden}`) + woord(x, y + 110, `kaatst ${nl(R * 100, R < .01 ? 1 : 0)}% terug`, 14.5, `${wit} ${midden}`);
     });
     svg.innerHTML = s;
-    $('h-tekst').textContent = zoek === 'blauw' ? 'Bijna alle lichtgevende dieren maken blauw licht, want dat komt het verst. Een zilveren huid spiegelt het terug en verraadt zichzelf. Rood en zwart slikken het in.' : 'Een draakvis heeft onder elk oog een rode lamp, en kan zelf rood zien. Bijna niemand anders kan dat. De rode vermomming werkt nu niet meer, en de prooi merkt niet dat hij beschenen wordt.';
+    $('h-tekst').textContent = zoek === 'blauw' ? 'Bijna alle lichtgevende dieren maken blauw licht, want dat komt het verst. Een zilveren huid spiegelt het terug en verraadt zichzelf. Rood en zwart slikken bijna alles in, en ultrazwart het meest.' : 'De draakvis, een rover uit de diepzee, heeft onder elk oog een rode lamp en kan zelf rood zien. Bijna geen ander diepzeedier kan dat. De rode vermomming werkt nu niet meer, en de prooi merkt niet dat hij beschenen wordt.';
   }
   keuzes('h-lamp', [['blauw', 'Blauw zoeklicht'], ['rood', 'Rood zoeklicht']], 'blauw', k => { zoek = k; huid(); }); bij(huid);
 
@@ -104,7 +104,7 @@
       svg.innerHTML = s;
     }
     const v = Math.abs(M.laag(u + .5) - M.laag(u - .5));
-    $('n-tekst').textContent = v > 40 ? (u < 12 ? 'De zon komt op en de hele laag zakt. Wie nu te laat is, wordt gezien.' : 'Het schemert. Miljarden dieren zwemmen omhoog, precies zo snel als het donker zakt.') : L > 300 ? 'Overdag hangt de laag rond 450 meter. Daar is het zo schemerig dat rovers weinig zien.' : 'In het donker eten de dieren zich vol in de bovenste honderd meter. Een kleiner deel blijft altijd beneden.';
+    $('n-tekst').textContent = v > 40 ? (u < 12 ? 'De zon komt op en de hele laag zakt. Wie nu te laat is, wordt gezien.' : 'Het schemert. Miljarden dieren zwemmen omhoog, even snel als het water boven hen donker wordt.') : L > 300 ? 'Overdag hangt de laag rond 450 meter. Daar is het zo schemerig dat rovers weinig zien.' : 'In het donker eten de dieren zich vol in de bovenste honderd meter. Een kleiner deel blijft altijd beneden.';
   }
   op(['n-uur'], trek);
 
@@ -117,7 +117,7 @@
       s += vak(0, H - 34, W, 34, K.bodem) + `<path d="M0 ${y(d)}H${W}" stroke="${K.lamp}" stroke-width="3"/>` + vak(12, y(d) + (d > 8500 ? -42 : 8), 104, 32, K.lamp, 16) + woord(64, y(d) + (d > 8500 ? -20 : 30), nl(g, g < 10 ? 1 : 0) + ' gram', 17, `class="vet" ${midden}`);
       $('s-svg').innerHTML = s;
     }
-    $('s-tekst').textContent = d < 200 ? 'Van honderd gram koolstof die onder de zonlaag uitzakt, is hier bijna alles er nog.' : d < 1500 ? `Er is nog ${nl(g)} gram over. De rest is onderweg opgegeten, vooral door bacteriën en kleine kreeftachtigen.` : d < 6000 ? `Op de diepzeevlakte komt nog ${nl(g, 1)} gram aan. Daar moet alles wat er leeft het mee doen.` : `Volgens dit verband is er nog ${nl(g, 1)} gram over. Toch is een trog rijker dan de vlakte ernaast: langs de steile wanden glijdt voedsel naar het diepste punt.`;
+    $('s-tekst').textContent = d < 200 ? `Hier is nog ${nl(g)} gram over van de honderd gram koolstof die op honderd meter langskwam. Dieper wordt het snel minder.` : d < 1500 ? `Er is nog ${nl(g)} gram over. De rest is onderweg opgegeten, vooral door bacteriën en kleine kreeftachtigen.` : d < 6000 ? `Op ${meter(d)} komt nog ${nl(g, 1)} gram aan. Alles wat hier leeft, moet het daarmee doen.` : `Volgens deze berekening is er nog ${nl(g, 1)} gram over. Toch is er in een trog, een lange kloof in de zeebodem, meer te eten dan op de vlakte ernaast: langs de steile wanden glijdt voedsel naar het diepste punt.`;
   }
   op(['s-diep'], val);
 })();

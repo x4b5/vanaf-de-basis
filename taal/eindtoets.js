@@ -8,7 +8,7 @@ window.EINDTOETS = { pagina: 'taal', vragen: [
     fout: [['Het gaat achteruit met taal', 'Het lijkt een stap terug, en het is een doorbraak. Het kind past nu een regel toe.'], ['Het doet een ander kind na', 'Kinderen doen dit ook met verzonnen woorden die niemand ooit heeft gezegd.']] },
   { vraag: 'Waarom zijn de dove kinderen van Managua zo belangrijk voor de taalkunde?', naar: 'leren-praten', kop: 'Het schoolplein waar een taal begon',
     goed: ['Zij maakten samen een nieuwe taal', 'Niemand deed hun die voor. Jongere kinderen gebaarden vloeiender dan oudere.'],
-    fout: [['Zij leerden als eersten goed liplezen', 'Dat mislukte juist. De taal ontstond op het plein en in de bus.'], ['Zij bewezen dat taal helemaal aangeboren is', 'Dat blijft de ruzie. Beide kampen lezen deze waarneming op hun eigen manier.']] },
+    fout: [['Zij leerden als eersten goed liplezen', 'Dat mislukte juist. De taal ontstond op het plein en in de bus.'], ['Zij bewezen dat taal helemaal aangeboren is', 'Daarover zijn taalkundigen het nog oneens. Voor- en tegenstanders verklaren deze waarneming elk op hun eigen manier.']] },
   { vraag: 'Langs de Rijn verstaan buren elkaar steeds, maar de uiteinden niet. Waar houdt het Nederlands dan op?', naar: 'grens',
     goed: ['Waar mensen de grens hebben getrokken', 'In de streektaal zelf zit geen plek voor de knip. Landen, scholen, bijbels en radio maakten er twee talen van.'],
     fout: [['Waar buren elkaar niet meer kunnen verstaan', 'Zo’n plek is er langs de rivier niet. Elk dorp verstaat het volgende.'], ['Waar het eerste Duitse woord in de streektaal opduikt', 'Elk woord verandert op een andere plek. Je krijgt dan voor elk woord een andere grens.']] },

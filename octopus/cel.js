@@ -24,10 +24,10 @@
     s += smal ? '' : woord(18, H - 16, 'één zakje', 15) + `<rect x="${f1(vx + 12)}" y="${H - 38}" width="118" height="28" rx="14" fill="#fff"/>` + woord(vx + 24, H - 19, 'een stukje huid', 15);
     $('z-svg').innerHTML = s;
     const som = t[0] + t[1] + t[2];
-    $('z-tekst').textContent = som < 25 ? (onder === 'wit' ? 'Alle spieren zijn slap. De zakjes krimpen tot stipjes en de witte laag eronder kaatst al het licht terug: de octopus is bleek.' : 'De zakjes zijn stipjes, maar zonder witte laag blijft de huid grauw. Wit ontstaat dus niet door pigment, maar door wat eronder ligt.')
+    $('z-tekst').textContent = som < 25 ? (onder === 'wit' ? 'De spieren zijn slap of bijna slap. De zakjes krimpen tot stipjes en de witte laag eronder kaatst al het licht terug: de octopus is bleek.' : 'De zakjes zijn stipjes. Zonder witte laag kaatst de huid weinig licht terug en blijft ze grauw. Wit ontstaat dus niet door pigment, maar door wat eronder ligt.')
       : t[2] > 65 ? 'Het bruin staat wijd open en dekt bijna alles af. Zo wordt een octopus donker.'
         : t[1] > 55 && t[1] > t[0] ? 'Rood overheerst. Elke spier trekt aan zijn kant van het zakje tot het een platte schijf is.'
-          : t[0] > 55 ? 'Geel overheerst. Met wat bruin erbij kom je bij zand uit.' : 'Een mengsel. Van een afstand smelten de stippen samen tot één kleur, net als de punten van een beeldscherm.';
+          : t[0] > 55 && t[0] > t[1] ? 'Geel overheerst. Met wat bruin erbij kom je bij zand uit.' : 'Een mengsel. Van een afstand smelten de stippen samen tot één kleur, net als de punten van een beeldscherm.';
   }
   op(['z-geel', 'z-rood', 'z-bruin'], huid);
   $('z-wit').addEventListener('click', () => { onder = onder === 'wit' ? 'geen' : 'wit'; $('z-wit').setAttribute('aria-pressed', onder === 'wit'); $('z-wit').textContent = onder === 'wit' ? 'Witte laag aan' : 'Witte laag uit'; huid(); });
@@ -38,7 +38,7 @@
     const g = w('s-groen'), groen = [Math.round(g * .5), g, Math.round(g * .16)], W = maat($('s-svg'), 300); $('o-s-groen').textContent = g; if (!W) return;
     const a = M.grijs(BLAUW), b = M.grijs(groen), c = v => `rgb(${v.join(',')})`, n = 8, sb = W / n, naast = Math.abs(a[0] - b[0]);
     $('s-svg').innerHTML = [[0, BLAUW, groen, 'Wat jij ziet'], [152, a, b, 'Wat een octopus ziet']].map(([y, p, q, t]) => reeks(n, i => vak(i * sb, y, sb + .6, 148, c(i % 2 ? q : p))) + vak(10, y + 10, t.length * 8.4 + 14, 30, '#fff', 15) + woord(21, y + 30, t, 15.5, 'class="vet"')).join('');
-    $('s-tekst').textContent = naast < 5 ? 'Weg. Voor een oog met één soort lichtcel zijn deze strepen nu één grijs vlak, terwijl jij nog steeds blauw en groen ziet. Dit is hoe je kleurenblindheid bewijst zonder dat het dier iets hoeft te zeggen.' : b[0] < a[0] ? 'De octopus ziet strepen, want het groen is voor hem donkerder dan het blauw. Maak het groen lichter.' : 'Nu is het groen voor hem juist lichter dan het blauw. Je bent er voorbij.';
+    $('s-tekst').textContent = naast < 5 ? 'Weg. Voor een oog met één soort lichtcel zijn deze strepen nu één grijs vlak, terwijl jij nog steeds blauw en groen ziet. Dit is hoe je kleurenblindheid bewijst zonder dat het dier iets hoeft te zeggen.' : b[0] < a[0] ? 'De octopus ziet strepen, want het groen is voor hem donkerder dan het blauw. Maak het groen lichter.' : 'Nu is het groen voor hem juist lichter dan het blauw, dus ziet hij weer strepen. Maak het groen iets donkerder.';
   }
   op(['s-groen'], strepen);
 })();

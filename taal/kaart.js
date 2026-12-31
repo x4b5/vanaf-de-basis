@@ -20,7 +20,7 @@ KUST.forEach(r => { [-360, 0, 360].forEach(o => { g.beginPath(); r.forEach(([lo,
   $('kaart-kies').innerHTML = NAAM.map((n, i) => `<button type="button" data-s="${i}" aria-pressed="true"><i style="background:${KLEUR[i]}"></i>${n} <span>${nl(L.filter(t => t.st === i).length)}</span></button>`).join('');
   $('kaart-kies').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = +b.dataset.s; aan.has(s) ? aan.delete(s) : aan.add(s); b.setAttribute('aria-pressed', aan.has(s)); if (gekozen && !aan.has(gekozen.st)) gekozen = null; teken(); tel(); });
   function tel() { const n = L.filter(t => aan.has(t.st)).length; $('kaart-tekst').textContent = `${nl(n)} van de ${nl(L.length)} talen op de kaart. Tik een stip aan voor de naam.`; }
-  const zeg = t => { $('kaart-tekst').textContent = `${t.n}: ${NAAM[t.st]}.` + (t.st === 5 ? '' : t.sp === null ? ' Het aantal sprekers staat niet in de bron.' : ` Naar schatting ${nl(t.sp)} sprekers.`); };
+  const zeg = t => { $('kaart-tekst').textContent = `${t.n}: ${NAAM[t.st]}.` + (t.st === 5 ? '' : t.sp === null ? ' Het aantal sprekers staat niet in de bron.' : ` Naar schatting ${nl(t.sp)} ${t.sp === 1 ? 'spreker' : 'sprekers'}.`); };
   cv.addEventListener('click', e => { const k = cv.getBoundingClientRect(), x = e.clientX - k.left, y = e.clientY - k.top; let best = null, bd = 400; L.forEach(t => { if (aan.has(t.st)) { const q = (X(t.lo) - x) ** 2 + (Y(t.la) - y) ** 2; if (q < bd) { bd = q; best = t; } } }); if (best) { gekozen = best; teken(); zeg(best); } });
   $('kaart-gok').addEventListener('click', () => { const v = L.filter(t => aan.has(t.st)); if (!v.length) return; gekozen = v[Math.floor(Math.random() * v.length)]; teken(); zeg(gekozen); }); tel();
 })();

@@ -23,6 +23,7 @@
   window.TaalStem = { spreek, STAP, WOORD };
 
   const band = zet('band', b => {
+    $('band-tel').textContent = open ? 'Verberg de telling' : 'Laat zien wat er te tellen valt';
     const h = open ? 232 : 150, tb = b < 560 ? 62 : 84, mid = b / 2, y = 38, s0 = nu < 0 ? 4 : nu; let s = '';
     for (let i = Math.max(0, Math.floor(s0 - mid / tb - 1)); i <= Math.min(stroom.length - 1, Math.ceil(s0 + mid / tb + 1)); i++) {
       const x = mid + (i - s0) * tb, aan = i === nu, w = Math.floor(i / 3) % 2;
@@ -35,7 +36,7 @@
 
   function vraag() {
     const el = $('band-vraag');
-    if (beurt >= 4) { open = true; band(); el.innerHTML = ''; $('band-tekst').textContent = `Je koos ${goed} van de 4 keer het echte woord. Met gokken haal je er gemiddeld 2. Onder de band staat wat er te tellen viel: hoe vaak de ene lettergreep op de andere volgde. Binnen een woord is dat altijd 100%, op een grens een derde.`; return; }
+    if (beurt >= 4) { open = true; band(); el.innerHTML = ''; $('band-tekst').textContent = `Je koos ${goed} van de 4 keer het echte woord. Met gokken haal je er gemiddeld 2. Onder de band staat wat er te tellen viel: hoe vaak de ene lettergreep op de andere volgde. Binnen een woord is dat altijd 100%, op een grens een derde. De tegels wisselen nu per woord van kleur.`; return; }
     const echt = WOORD[beurt], i = [1, 3, 0, 2][beurt], a = WOORD[i], b = WOORD[(i + 1 + beurt % 2) % 4] === a ? WOORD[(i + 2) % 4] : WOORD[(i + 1 + beurt % 2) % 4];
     const mis = [a[1], a[2], b[0]].join(''), par = Math.random() < 0.5 ? [echt.join(''), mis] : [mis, echt.join('')];
     $('band-tekst').textContent = `Vraag ${beurt + 1} van 4. Welk van deze twee is een woord in deze taal? Vertrouw op je gevoel.`;
@@ -51,6 +52,6 @@
     try { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); ctx.resume(); const uit = ctx.createGain(); uit.gain.value = 0.7; uit.connect(ctx.destination); const t = ctx.currentTime + 0.15; stroom.forEach((l, i) => spreek(ctx, uit, l, t + i * STAP)); geluid = t; } catch (e) { ctx = null; }
     klok = setInterval(() => { const s = ctx && ctx.state === 'running' ? ctx.currentTime - geluid : (performance.now() - t0) / 1000, i = Math.floor(s / STAP); if (i >= stroom.length) einde(); else if (i !== nu && i >= 0) { nu = i; band(); } }, 40);
   });
-  $('band-tel').addEventListener('click', () => { if (klok) stop(); nu = -1; $('band-vraag').innerHTML = ''; open = !open; band(); $('band-tekst').textContent = open ? 'Dit valt er te tellen. Binnen een woord volgt de volgende lettergreep altijd. Op een grens is het maar de vraag wat er komt.' : 'Luister eerst eens zonder te tellen.'; });
+  $('band-tel').addEventListener('click', () => { if (klok) stop(); nu = -1; $('band-vraag').innerHTML = ''; open = !open; band(); $('band-tekst').textContent = open ? 'Onder de band staat hoe vaak de ene lettergreep op de andere volgt. Binnen een woord is dat altijd 100%. Op een grens zijn er drie mogelijkheden, dus ongeveer 33%. De tegels wisselen per woord van kleur.' : 'Luister eerst eens zonder te tellen.'; });
   maak(); band();
 })();

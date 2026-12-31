@@ -20,11 +20,11 @@
       $('v-svg').innerHTML = s;
     }
     const t = [];
-    if (r.vol && r.nodig > M.ZEE - M.ZOUT) t.push(`Dit lukt met geen enkele stand. Op ${meter(d)} heeft de vis meer TMAO nodig dan er in past zonder zouter te worden dan de zee. Dan trekt er zeewater naar binnen, en daar is een vis niet op gebouwd.`);
+    if (r.vol && r.nodig - 25 > M.ZEE + 5 - M.ZOUT) t.push(`Dit lukt met geen enkele stand. Op ${meter(d)} heeft de vis meer TMAO nodig dan er in past zonder zouter te worden dan de zee. Dan trekt er water door zijn kieuwen en huid naar binnen, en dat overleeft hij niet.`);
     else if (r.vol) t.push('Te veel. De vis is nu zouter dan de zee, en er trekt water naar binnen door kieuwen en huid.');
-    else if (r.kort) t.push('Te weinig. De druk wringt water tussen de eiwitten, ze verliezen hun vorm. Spieren en zenuwen vallen uit.');
+    else if (r.kort) t.push('Te weinig. De druk wringt water tussen de eiwitten, en daardoor verliezen die hun vorm. Spieren en zenuwen werken dan niet meer.');
     else if (r.stijf) t.push('Meer dan nodig. De eiwitten worden te star om hun werk goed te doen.');
-    else t.push(d < 300 ? 'De vis leeft. Hier zijn bijna geen hulpstoffen nodig. Neem hem mee naar beneden.' : d > 7600 ? `De vis leeft, op ${meter(d)}. Veel dieper gaat niet: de gele en de witte streep raken elkaar bijna.` : `De vis leeft op ${meter(d)}. Hoe dieper je gaat, hoe verder de gele streep naar rechts schuift.`);
+    else t.push(d < 300 ? 'De vis leeft. Hier heeft hij bijna geen TMAO nodig. Neem hem mee naar beneden.' : d > M.visgrens ? `De vis leeft nog net, op ${meter(d)}. Hij heeft hier al iets meer nodig (geel) dan er in zeewater zit (wit). Dat het nog lukt, komt doordat het model een kleine marge toestaat.` : d > 7600 ? `De vis leeft, op ${meter(d)}. Veel dieper gaat niet: wat hij nodig heeft (geel) is hier bijna evenveel als er in zeewater zit (wit).` : `De vis leeft op ${meter(d)}. Hoe dieper je gaat, hoe verder de gele streep naar rechts schuift.`);
     $('v-tekst').textContent = t[0];
   }
   op(['v-diep', 'v-stof'], vis);
@@ -45,7 +45,7 @@
     }
     const drijft = b.massa < b.water;
     $('d-tekst').textContent = kapot ? `Op ${meter(bd)} ${b.hoe === 'knik' ? 'knikt de wand naar binnen, zoals een blikje dat je indeukt' : 'bezwijkt het materiaal'}. Dat duurt enkele milliseconden. ${b.hoe === 'knik' ? 'De wand is te dun om rond te blijven.' : 'Maak de wand dikker of kies iets sterkers.'}` :
-      bd >= M.BODEM ? `De bodem. De bol houdt het volgens dit model tot ${meter(Math.min(b.diepte, 99999))}. Hij weegt ${nl(b.massa / 1000, 1)} ton${drijft ? ', minder dan het water dat hij wegduwt, dus hij drijft vanzelf weer omhoog.' : ` en duwt ${nl(b.water / 1000, 1)} ton water weg. Zonder drijvers kom je nooit meer boven. De Trieste hing daarom onder een tank benzine.`}` :
+      bd >= M.BODEM ? `De bodem. De bol is heel gebleven. Volgens dit model zou hij pas bij de druk van ${meter(Math.min(b.diepte, 99999))} bezwijken. Hij weegt ${nl(b.massa / 1000, 1)} ton${drijft ? ', minder dan het water dat hij wegduwt, dus hij drijft vanzelf weer omhoog.' : ` en duwt ${nl(b.water / 1000, 1)} ton water weg. Zonder kabel of drijvers komt hij dus nooit meer boven. De Trieste had geen kabel en hing daarom onder een tank benzine, die lichter is dan water.`}` :
       bd > 0 ? `${meter(bd)}, ${nl(M.druk(bd))} kilo op elke vierkante centimeter.` : `Binnen is de bol anderhalve meter wijd, genoeg voor twee mensen. Hij weegt nu ${nl(b.massa / 1000, 1)} ton en duwt ${nl(b.water / 1000, 1)} ton water weg. Laat hem zakken.`;
     $('d-zak').textContent = bd > 0 ? 'Haal hem op' : 'Laat zakken';
   }
@@ -79,7 +79,7 @@
     let n = 0; gezien.forEach(v => { n += v; }); $('ka-deel').textContent = nl(n / NX / NY * 100) + '%'; $('ka-uur').textContent = nl(uren); $('ka-cam').textContent = nl(punten.length);
   }
   function peil(px, py) {
-    if (toestel === 'schip') { for (let y = Math.max(0, Math.round(py - 24)); y < Math.min(NY, py + 24); y++) for (let x = 0; x < NX; x++) gezien[y * NX + x] = 1; uren += 4; $('ka-tekst').textContent = klaar ? 'Weer een strook erbij.' : 'Het schip heeft een strook van twaalf kilometer breed gevaren. In vier uur is daar elk heuveltje van honderd meter te zien. Zoek naar een losse, spitse bult en laat daar een camera zakken.'; }
+    if (toestel === 'schip') { for (let y = Math.max(0, Math.round(py - 24)); y < Math.min(NY, py + 24); y++) for (let x = 0; x < NX; x++) gezien[y * NX + x] = 1; uren += 4; $('ka-tekst').textContent = klaar ? 'Weer een strook erbij.' : 'Het schip heeft een strook van twaalf kilometer breed gevaren. Dat duurde vier uur, en nu is daar elk heuveltje van honderd meter te zien. Een hete bron bouwt een spitse bult. Zoek er zo een en laat daar een camera zakken.'; }
     else { const raak = Math.hypot(px - bron.x, py - bron.y) < 5; punten.push([px, py, raak]); uren += 8; if (raak) klaar = true; $('ka-tekst').textContent = raak ? `Raak: een hete bron met kokerwormen. Het kostte ${nl(uren)} uur en ${nl(punten.length)} ${punten.length === 1 ? 'duik' : 'duiken'}, op een stuk zee van 60 bij 36 kilometer. De oceaan is ruim 160 duizend keer zo groot.` : gezien[Math.round(py) * NX + Math.round(px)] ? 'Modder, en een zeekomkommer. De camera ziet een paar meter om zich heen. Eén duik kost al snel een werkdag.' : 'Modder. Zonder kaart van het schip is een duik een gok.'; }
     kaart();
   }

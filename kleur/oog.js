@@ -3,8 +3,8 @@
   'use strict';
   const { vak, pad, rond, tekst, lijn, zet, schuif, $, reeks, spectrum, kurve, nl, L, M, S, INKT, WIT } = T, G = Gegevens, K = Reken.kegels();
   const DEEL = [
-    ['Hoornvlies', 'Het hoornvlies is het doorzichtige venster aan de voorkant. Het buigt het meeste licht en houdt bijna alle ultraviolet tegen.'],
-    ['Lens', 'De lens stelt scherp. Hij groeit je hele leven door en wordt geler, waardoor steeds minder blauw licht achterin aankomt. Dit is het eerste punt waar twee mensen verschillen.'],
+    ['Hoornvlies', 'Het hoornvlies is het doorzichtige venster aan de voorkant. Hier wordt het licht het sterkst afgebogen, zodat er op het netvlies een beeld ontstaat.'],
+    ['Lens', 'De lens stelt het beeld scherp, dichtbij en ver weg. Hij groeit je hele leven door en wordt geler, waardoor steeds minder blauw licht achterin aankomt. Dit is het eerste punt waar twee mensen verschillen.'],
     ['Gele vlek', 'Midden op het netvlies ligt een geel pigment dat blauw licht wegvangt. Bij de een ontbreekt het bijna, bij de ander houdt het ruim negen tiende van het licht van 460 nanometer tegen.'],
     ['Staafjes', 'Ongeveer 92 miljoen staafjes werken in het schemerdonker. Ze hebben allemaal hetzelfde pigment, dus kleur kunnen ze niet doorgeven. Daarom zijn ’s nachts alle katjes grauw.'],
     ['Kegeltjes', 'Ongeveer 4,6 miljoen kegeltjes werken bij daglicht. Er zijn drie soorten, elk met een ander pigment. Alle kleur die je ziet, begint bij de verhouding tussen die drie.'],
@@ -53,12 +53,12 @@
   function toestand() {
     if (stand === 'magenta') { const a = Reken.vangNm(K, 445), b = Reken.vangNm(K, 625); return { vangst: a.map((x, i) => 0.6 * x + b[i]), lampen: [[445, 0.6], [625, 1]], kleur: '#ff2fb4', lukt: true }; }
     const v = Reken.vangNm(K, nm.v); if (stand === 'een') return { vangst: v, lampen: [[nm.v, 1]], kleur: Reken.zuiver(nm.v), lukt: true };
-    const m = meng(v), lukt = m.every(x => x > -0.004); return { vangst: v, lampen: LAMPJES.map((n, i) => [n, Math.max(0, m[i])]), kleur: Reken.zuiver(nm.v), lukt, tekort: m };
+    const m = meng(v), lukt = m.every(x => x > -0.01 * (m[0] + m[1] + m[2])); const lampen = LAMPJES.map((n, i) => [n, Math.max(0, m[i])]), echt = [0, 1, 2].map(i => lampen.reduce((s, [n, a]) => s + a * Reken.vangNm(K, n)[i], 0)); return { vangst: lukt ? echt : v, lampen, kleur: Reken.zuiver(nm.v), lukt, tekort: m };
   }
   teken = zet('kegelplaat', b => {
     const smal = b < 700, gb = smal ? b - 32 : b * 0.62, x0 = smal ? 16 : 24, y0 = 40, h = smal ? 190 : 250, x = n => x0 + gb * (n - 400) / 300, y = v => y0 + h - h * v * 0.94, t = toestand();
     let s = vak(x0, y0, gb, h, WIT, 4) + spectrum(x0, y0 + h, gb, 16);
-    [[S, 2, 440, 'kort'], [M, 1, 540, 'midden'], [L, 0, 572, 'lang']].forEach(([k, i, p, naam]) => { const lijntje = kurve(K[i].map((v, j) => [x(400 + 5 * j), y(v / Reken.NORM[i])])); s += pad(lijntje + `L${x(700)} ${y0 + h}L${x(400)} ${y0 + h}Z`, k + '22') + pad(lijntje, 'none', `stroke="${k}" stroke-width="3"`) + tekst(x(p) + (i === 1 ? -14 : i ? 0 : 14), y0 - 12, naam, { anker: i === 1 ? 'end' : i ? 'middle' : 'start', vet: 1, kleur: k }); });
+    [[S, 2, 440, 'kort'], [M, 1, 540, 'middellang'], [L, 0, 572, 'lang']].forEach(([k, i, p, naam]) => { const lijntje = kurve(K[i].map((v, j) => [x(400 + 5 * j), y(v / Reken.NORM[i])])); s += pad(lijntje + `L${x(700)} ${y0 + h}L${x(400)} ${y0 + h}Z`, k + '22') + pad(lijntje, 'none', `stroke="${k}" stroke-width="3"`) + tekst(x(p) + (i === 1 ? -14 : i ? 0 : 14), y0 - 12, naam, { anker: i === 1 ? 'end' : i ? 'middle' : 'start', vet: 1, kleur: k }); });
     const mx = Math.max(1, ...t.lampen.map(l => l[1]));
     t.lampen.forEach(([n, a]) => { if (a > 0.004) s += lijn(x(n), y0 + h, x(n), y0 + h - Math.max(10, h * 0.94 * a / mx), INKT, 6) + lijn(x(n), y0 + h, x(n), y0 + h - Math.max(10, h * 0.94 * a / mx), stand === 'een' ? t.kleur : Reken.zuiver(n), 3) + tekst(x(n), y0 + h + 36, n, { anker: 'middle', vet: 1 }); });
     // drie buizen: de vangst
@@ -71,10 +71,10 @@
   const woord = n => n < 440 ? 'violet' : n < 485 ? 'blauw' : n < 500 ? 'blauwgroen' : n < 562 ? 'groen' : n < 574 ? 'geelgroen' : n < 588 ? 'geel' : n < 615 ? 'oranje' : 'rood';
   function bij() {
     teken(); const t = toestand(); document.querySelectorAll('[data-stand]').forEach(k => k.setAttribute('aria-pressed', k.dataset.stand === stand));
-    $('kegel-tekst').textContent = stand === 'magenta' ? 'Rood en violetblauw licht samen prikkelen de lange en de korte kegels, terwijl de middelste achterblijft. Geen enkele golflengte kan dat. Magenta komt in de regenboog dus niet voor. Je brein maakt het zelf.'
-      : stand === 'een' ? `Licht van ${nm.v} nanometer ziet er ${woord(nm.v)} uit. De drie getallen rechts zijn alles wat je brein ervan te weten krijgt.`
-      : t.lukt ? `Een heel ander mengsel met precies dezelfde drie getallen. Je oog kan het niet van zuiver licht van ${nm.v} nanometer onderscheiden. Zo maakt elk scherm ${woord(nm.v)}.`
-      : 'Dit lukt een scherm niet: het zou een lampje met minder dan nul licht nodig hebben. Een zuivere golflengte is hier feller van kleur dan welke foto of website ook kan tonen.';
+    $('kegel-tekst').textContent = stand === 'magenta' ? 'Rood en violetblauw licht samen prikkelen de lange en de korte kegels, terwijl de middellange achterblijven. Geen enkele golflengte kan dat. Magenta komt in de regenboog dus niet voor. Je brein maakt het zelf.'
+      : stand === 'een' ? `Licht van ${nm.v} nanometer ziet er ${woord(nm.v)} uit. De drie getallen onder de gekleurde balken zijn alles wat je brein ervan te weten krijgt.`
+      : t.lukt ? `Dit is een ander mengsel met bijna dezelfde drie getallen. Je oog kan het nauwelijks onderscheiden van zuiver licht van ${nm.v} nanometer. We rekenen hier met lampjes die elk maar één golflengte geven: 465, 532 en 630 nanometer. De lampjes van een gewoon scherm zijn minder zuiver, dus daar wordt dit ${woord(nm.v)} wat fletser.`
+      : 'Dit lukt een scherm niet: een van de lampjes zou minder dan nul licht moeten geven. De gekleurde balken laten daarom nog de getallen van het zuivere licht zien. De kleur van deze zuivere golflengte is voller dan een scherm met drie lampjes kan maken.';
   }
   nm = schuif('nm', v => v + ' nm, ' + woord(v), () => { if (stand === 'magenta') stand = 'een'; bij(); });
   document.querySelectorAll('[data-stand]').forEach(k => k.addEventListener('click', () => { stand = k.dataset.stand; bij(); })); bij();

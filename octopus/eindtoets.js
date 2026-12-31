@@ -13,7 +13,7 @@ window.EINDTOETS = { pagina: 'octopus', vragen: [
     goed: ['De arm regelt veel dingen zelf', 'Twee derde van de zenuwcellen zit in de armen. Het is een reflex, zoals jouw hand die van een hete pan wegtrekt.'],
     fout: [['De arm voelt pijn, net als het hele dier', 'Een reflex bewijst geen beleving. Of er in een arm iets gevoeld wordt, is een open vraag.'], ['Het brein heeft over de armen niets te zeggen', 'Dat gaat te ver. Het brein geeft de opdracht, de arm werkt de beweging uit.']] },
   { vraag: 'Iemand zegt: "Een octopus heeft negen breinen." Wat is een goed antwoord?', naar: 'breinen',
-    goed: ['Dat hangt af van wat je een brein noemt', 'De zenuwcellen zijn geteld, de breinen niet. Eén dirigent en muzikanten die veel zelf kunnen, past beter.'],
+    goed: ['Dat hangt af van wat je een brein noemt', 'De zenuwcellen zijn geteld, de breinen niet. Een beter beeld is een orkest: het brein is de dirigent, de armen zijn muzikanten die veel zelf kunnen.'],
     fout: [['Klopt, dat is met tellingen aangetoond', 'De tellingen gaan over zenuwcellen. Of je een zenuwstreng in een arm een brein noemt, kies je zelf.'], ['Onzin, alle zenuwcellen zitten in zijn kop', 'De meeste zitten juist in de armen. Ook de armen zijn onderling verbonden, buiten het brein om.']] },
   { vraag: 'Een octopus zonder botten past door een klein gat. Wat bepaalt hoe klein dat gat mag zijn?', naar: 'binnen', kop: 'Hoe klein mag het gat zijn?',
     goed: ['Het kraakbeen tussen zijn ogen', 'Daar zit het stugste deel, op de snavel na. In de proef waren de gaten net groter en net kleiner dan de afstand tussen de ogen.'],

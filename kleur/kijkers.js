@@ -46,7 +46,7 @@
     s += lijn(x0 + br * ((mix ? mix.v : 50) - 5) / 70, y - 6, x0 + br * ((mix ? mix.v : 50) - 5) / 70, y + 14, '#b0107f', 5);
     return { h: y + 62, s };
   });
-  const rzeg = () => { ray(); const q = sterk(KIJK[kijker.v]), wie = NAAM[kijker.v]; $('meng-tekst').textContent = Math.abs(q) < 0.022 ? `Voor ${wie.toLowerCase().replace(/.$/, c => c.toUpperCase())} zijn de helften nu gelijk. Verander niets aan het licht en kies iemand anders.` : `${wie} ziet de bovenste helft ${q > 0 ? 'te rood' : 'te groen'}.` + (kijker.v === 'deut' ? ' Deze kijker heeft in de middelste kegels een pigment dat sterk op het lange lijkt, en heeft veel meer groen nodig.' : ''); };
+  const rzeg = () => { ray(); const q = sterk(KIJK[kijker.v]), wie = NAAM[kijker.v]; $('meng-tekst').textContent = Math.abs(q) < 0.022 ? `Voor ${wie.toLowerCase().replace(/.$/, c => c.toUpperCase())} zijn de helften nu gelijk. Verander niets aan het licht en kies iemand anders.` : `${wie} ziet de bovenste helft ${q > 0 ? 'te rood' : 'te groen'}.` + (kijker.v === 'deut' ? ' Deze kijker heeft in de middellange kegels een pigment dat sterk op het lange lijkt, en heeft in het mengsel veel meer groen nodig.' : ''); };
   mix = schuif('meng', v => v + '% rood', rzeg); kijker = keuze('kijker', 'ser', rzeg); rzeg();
 
   // de lens
@@ -57,6 +57,6 @@
     D.forEach(([d, n], i) => { s += T.staal(16 + (smal ? i % 2 : i) * (kb + 12), 16 + (smal ? Math.floor(i / 2) : 0) * (kh + 12), smal && i === 4 ? b - 32 : kb, kh, k(Gegevens.dingen[d]), n); });
     return { h: (smal ? 3 : 1) * (kh + 12) + 20, s };
   });
-  const lzeg = () => { lens(); const a = lf.v, p = Math.round(100 * Reken.lensdoor(450, a)); $('lens-tekst').textContent = a === 20 ? 'Met een lens van twintig jaar komt het meeste blauwe licht door.' : `Van het blauwe licht van 450 nanometer bereikt nog ${p}% het netvlies, vergeleken met iemand van twintig. ` + (brein.checked ? 'Toch blijft papier wit, omdat het brein de verkleuring wegrekent. Alleen donkere blauwen en paarsen lijken wat zwarter.' : 'Zonder correctie zou alles vergelen.'); };
+  const lzeg = () => { lens(); const a = lf.v, p = Math.round(100 * Reken.lensdoor(450, a)); $('lens-tekst').textContent = a === 20 ? 'Met een lens van twintig jaar komt het meeste blauwe licht door.' : `Van het blauwe licht van 450 nanometer bereikt nog ${p}% het netvlies, vergeleken met iemand van twintig. ` + (brein.checked ? 'Toch blijft papier wit, omdat het brein de verkleuring wegrekent. Ook de andere kleuren veranderen nauwelijks. Alleen het paars van de aubergine wordt op hoge leeftijd wat valer.' : 'Zonder bijstelling door het brein zou alles steeds geler worden.'); };
   lf = schuif('leeftijd', v => v + ' jaar', lzeg); brein.addEventListener('change', lzeg); lzeg();
 })();

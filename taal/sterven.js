@@ -18,18 +18,18 @@
   function bij() {
     tS(); const st = J.v, t = totaal(st), kind = Math.round(GROOT[0] * groep(0, st)), nu = nl(Math.round(t));
     $('sterf-tekst').textContent = st === 0 ? 'Vandaag spreekt iedereen de taal: 10.000 mensen, van peuter tot overgrootmoeder. Schuif nu de tijd vooruit.' :
-      t < 1 ? 'De laatste spreker is overleden. In dit model duurt dat ongeveer een mensenleven nadat de laatste ouder ophield.' :
+      t < 1 ? 'De laatste spreker is overleden. In dit model duurt dat ongeveer een mensenleven nadat de laatste ouder ophield met doorgeven.' :
       P.v === 100 ? `Iedereen geeft de taal door en er blijven ${nu} sprekers. Tienduizend is dus niet te weinig.` :
       P.v >= 90 ? `Nog ${nu} sprekers, onder wie ${nl(kind)} kinderen en jongeren. Zelfs een klein lek telt op.` :
-      `Nog ${nu} sprekers, onder wie ${nl(kind)} kinderen en jongeren. ${st === 1 ? 'Wie alleen het totaal telt, ziet een gezonde taal. Kijk naar de onderste balk.' : kind < 50 ? 'Op straat hoor je de taal nog, op het schoolplein niet meer.' : 'Elke lichting begint kleiner dan de vorige.'}`;
+      `Nog ${nu} sprekers, onder wie ${nl(kind)} kinderen en jongeren. ${st === 1 ? 'Het totaal is nog hoog, dus wie alleen dat telt, merkt het gevaar pas laat. Kijk naar de onderste balk: daar begint het verlies.' : kind < 50 ? 'Op het schoolplein hoor je de taal bijna niet meer. Wie haar nog spreekt, is meestal volwassen of oud.' : 'Elke lichting begint kleiner dan de vorige.'}`;
   } bij();
 
   // --- hoe snel gaat het? 7.170 stippen, een per levende taal (Ethnologue 2026)
   const N = 7170, JAAR = 73, WIE = {
-    week: ['Elke twee weken een', Math.round(JAAR * 26), 'Dit is het getal dat je het vaakst hoort. Toen onderzoekers in Hawaï het wilden narekenen, bleek de herkomst nauwelijks te vinden.'],
-    maand: ['Elke drie maanden een', Math.round(JAAR * 4), 'Dat vonden de makers van de Catalogue of Endangered Languages toen ze telden welke talen de laatste tijd echt waren verdwenen. Het zegt iets over nu, en rekent geen versnelling mee.'],
+    week: ['Elke twee weken een', Math.round(JAAR * 26), 'Dit is het getal dat je het vaakst hoort. Toen onderzoekers in Hawaï het wilden narekenen, bleek nauwelijks te vinden waar het vandaan komt.'],
+    maand: ['Elke drie maanden een', Math.round(JAAR * 4), 'Dat vonden de makers van de Catalogue of Endangered Languages, een databank van bedreigde talen, toen ze telden welke talen de laatste tijd echt waren verdwenen. Het zegt iets over nu, en rekent geen versnelling mee.'],
     model: ['Minstens 1.500', 1500, 'Een model uit 2021 met 6.511 talen. Het kijkt hoe oud de sprekers nu zijn en verwacht dat het verlies binnen veertig jaar verdrievoudigt als er niets gebeurt.'],
-    krauss: ['90 procent', Math.round(N * 0.9), 'Michael Krauss schreef in 1992 dat 90 procent deze eeuw sterft of ten dode opgeschreven raakt. Dat tweede telt hier dus mee als verlies.']
+    krauss: ['90 procent', Math.round(N * 0.9), 'De taalkundige Michael Krauss schreef in 1992 dat 90 procent deze eeuw sterft of ten dode opgeschreven raakt. Ook talen die in 2100 nog enkele oude sprekers hebben, tellen hier dus als verdwenen.']
   }; let wie = 'maand';
   const orde = Array.from({ length: N }, (_, i) => i); let z = 7; const kans = () => (z = (z * 16807) % 2147483647) / 2147483647; for (let i = N - 1; i > 0; i--) { const j = Math.floor(kans() * (i + 1)); [orde[i], orde[j]] = [orde[j], orde[i]]; }
   const cv = $('tempo'), g = cv.getContext('2d');
