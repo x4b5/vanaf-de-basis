@@ -19,7 +19,7 @@
   function toon() {
     const r = reken(), mm = r.V / 3;
     zeg('fles-v', rond2(r.V * 1000) + ' V'); zeg('fles-e', r.E < 1000 ? rond2(r.E) + ' mJ' : rond2(r.E / 1000) + ' J');
-    zeg('fles-tekst', !r.Q ? 'Nog niets geladen.' : `Een vonk tot ongeveer ${rond2(mm)} mm. ` + (ding === 'mens' ? (r.V > 3 ? 'Dit is de tik van een deurklink: duizenden volts, maar zo weinig energie dat je alleen schrikt.' : 'Onder een paar duizend volt voel je hier nog niets van.') : ding === 'fles' ? (r.E > 100 ? 'Hiermee stond heel Leiden op zijn kop. Een fles houdt bij dezelfde spanning veel meer vast dan jij.' : 'Zoals je ziet kost het veel meer lading om een fles op spanning te krijgen.') : 'De bak is vier keer zo breed: dezelfde lading, een kwart van de spanning. Vul je hem hoog, dan wordt hij pas echt gevaarlijk.'));
+    zeg('fles-tekst', !r.Q ? 'Nog niets geladen.' : `Een vonk tot ongeveer ${rond2(mm)} mm. ` + (ding === 'mens' ? (r.V > 3 ? 'Dit is de tik van een deurklink: duizenden volts, maar zo weinig energie dat je alleen schrikt.' : 'Onder een paar duizend volt voel je hier nog niets van.') : ding === 'fles' ? (r.E > 100 ? 'Zo’n fles gaf in Leiden de harde schok. Een fles houdt bij dezelfde spanning veel meer vast dan jij.' : 'Zoals je ziet kost het veel meer lading om een fles op spanning te krijgen.') : 'De bak is vier keer zo breed. Met dezelfde lading krijg je daardoor een kwart van de spanning, en ook een kwart van de energie. Vier flessen geven pas een hardere klap dan één als je ze even hoog oplaadt, en daar is vier keer zoveel lading voor nodig.'));
   }
   rij('fles-ding', Object.entries(DING).map(([k, d]) => [k, d.naam]), ding, v => { ding = v; teken(); toon(); });
   toon();

@@ -3,8 +3,8 @@
   'use strict';
   const { $, K, vak, tekst, streep, pad, rond, golfje, doek, bijMaat, f1 } = window.Kw;
   const D = [
-    ['Scherm', 'Elk beeldpunt bestaat uit lichtgevende stofjes. Daarin valt een elektron een trede omlaag, net als in de waterstoflamp, en er komt één pakketje licht uit. De hoogte van de trede bepaalt de kleur: rood, groen of blauw.', 'licht'],
-    ['Rekenchip', 'In silicium mogen elektronen sommige energieën niet hebben. Door dat verboden gebied kun je de stroom aan- en uitzetten: dat is een transistor. De laagjes zijn zo dun geworden dat elektronen er soms doorheen tunnelen. Ontwerpers moeten daar rekening mee houden.', 'golf'],
+    ['Scherm', 'Elk beeldpunt bestaat uit lichtgevende stofjes. Daarin valt een elektron een trede omlaag, net als in de waterstoflamp, en er komt één pakketje licht uit. De hoogte van de trede bepaalt de kleur: rood, groen of blauw.', 'lijnen'],
+    ['Rekenchip', 'In silicium mogen elektronen sommige energieën niet hebben. Door dat verboden gebied kun je de stroom aan- en uitzetten: dat is een transistor. De laagjes zijn zo dun geworden dat elektronen er soms doorheen tunnelen. Ontwerpers moeten daar rekening mee houden.', 'lijnen'],
     ['Opslag', 'Je foto’s bestaan uit elektronen op een eilandje, omringd door een laagje dat geen stroom doorlaat. Met een flinke spanning tunnelen ze erdoorheen, naar binnen of naar buiten. Zonder spanning blijven ze jaren zitten.', 'tunnel'],
     ['Camera', 'Een pakketje licht maakt in het silicium een elektron los. Het toestel telt per beeldpunt hoeveel het er zijn. Dit is het effect waar Einstein in 1905 over schreef.', 'licht'],
     ['Navigatie', 'De chip luistert naar satellieten met een atoomklok. Die telt de trilling van het licht dat bij één sprong in een atoom hoort. Bij cesium zijn dat er 9.192.631.770, en dat is per afspraak één seconde.', 'lijnen'],

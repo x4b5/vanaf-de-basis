@@ -104,9 +104,14 @@ const BOUWVOLGORDE = [
 function toestandPerKamer(data) {
   return Object.fromEntries(
     KAMERS.map((k) => {
-      const antwoorden = VRAGEN.filter((v) => v.kamer === k.id).map((v) => data.huischeck[v.nr]);
+      // wie eerst "nee" zei en de stap daarna afvinkte, heeft het nu geregeld
+      const antwoorden = VRAGEN.filter((v) => v.kamer === k.id).map((v) => {
+        const a = data.huischeck[v.nr], s = v.stap.vinkje ?? v.stap;
+        return a !== undefined && data.lijsten[s.lijst]?.[s.id] ? true : a;
+      });
+      // `telt: false` in gegevens.js: die stap helpt, maar regelt deze plek niet
       const vinkjes = Object.entries(LIJSTEN).flatMap(([lijst, l]) =>
-        l.items.filter((it) => it.kamer === k.id).map((it) => Boolean(data.lijsten[lijst]?.[it.id])),
+        l.items.filter((it) => it.kamer === k.id && it.telt !== false).map((it) => Boolean(data.lijsten[lijst]?.[it.id])),
       );
       if (vinkjes.includes(true)) return [k.id, 'dicht'];
       // "nee" en "weet ik niet" (null) tellen allebei als open deur, net als in de uitslag
@@ -386,7 +391,7 @@ function koppelLegenda(fig, attribuut) {
       } else {
         stand.textContent = `${klaar} van de ${totaal} stappen gedaan`;
         einde.querySelector('[data-einde-kop]').textContent =
-          klaar === totaal ? 'Je fort staat' : `Je hebt ${klaar} van de ${totaal} stappen gedaan`;
+          klaar === totaal ? `Je hebt alle ${totaal} stappen gedaan` : `Je hebt ${klaar} van de ${totaal} stappen gedaan`;
         einde.querySelector('[data-einde-tekst]').textContent =
           (klaar === totaal ? s.dataset.alles : 'Wat je oversloeg, staat in Aan de slag klaar voor later.') +
           (geenOpslag ? ' Let op: deze browser onthoudt je vinkjes niet. Na het sluiten zijn ze weg.' : '');
@@ -592,7 +597,7 @@ function koppelLegenda(fig, attribuut) {
       return {
         tekst: items[i].stap,
         // de stap-id na het hekje: zo wijst de link naar precies deze stap
-        href: `${pagina.href}#${s.id}`,
+        href: `${pagina.href}#stap-${s.id}`,
         waar: pagina.naam,
         nummer: i + 1,
         tijd: items[i].tijd,
@@ -669,15 +674,16 @@ function koppelLegenda(fig, attribuut) {
       const volgorde = (v) => BOUWVOLGORDE.indexOf(vraagBij(v).kamer);
       const open = actief.filter((v) => antwoord(v) && antwoord(v) !== 'ja').sort((a, b) => volgorde(a) - volgorde(b));
       const dicht = actief.filter((v) => antwoord(v) === 'ja').sort((a, b) => volgorde(a) - volgorde(b));
-      $('[data-score]').textContent = String(ja);
-      $('[data-score-van]').textContent = `van de ${totaal}`;
-      $('[data-score-tekst]').textContent = `${totaal === 1 ? 'deur' : 'deuren'} ${ja === 1 ? 'zit' : 'zitten'} dicht`;
-      const vul = $('[data-meter-vul]');
-      vul.style.width = `${(ja / totaal) * 100}%`;
-      vul.dataset.toestand = ja / totaal >= 0.8 ? 'dicht' : 'open';
       // een afgevinkte stap doet de deur dicht, ook als je eerder "nee" zei
       const bewaard = lees().lijsten;
       const isGedaan = (s) => Boolean(s.vinkje && bewaard[s.vinkje.lijst]?.[s.vinkje.id]);
+      const opSlot = actief.filter((v) => antwoord(v) === 'ja' || (antwoord(v) && isGedaan(stapVan(vraagBij(v))))).length;
+      $('[data-score]').textContent = String(opSlot);
+      $('[data-score-van]').textContent = `van de ${totaal}`;
+      $('[data-score-tekst]').textContent = `${totaal === 1 ? 'deur' : 'deuren'} ${opSlot === 1 ? 'zit' : 'zitten'} dicht`;
+      const vul = $('[data-meter-vul]');
+      vul.style.width = `${(opSlot / totaal) * 100}%`;
+      vul.dataset.toestand = opSlot / totaal >= 0.8 ? 'dicht' : 'open';
       const nogOpen = open.filter((v) => !isGedaan(stapVan(vraagBij(v))));
       const b = band(nogOpen.map((v) => vraagBij(v).nr));
       sectie.querySelectorAll('[data-band]').forEach((el) => {
@@ -730,7 +736,7 @@ function koppelLegenda(fig, attribuut) {
           return li;
         }),
       );
-      $('[data-alle-deuren-tekst]').textContent = `Toon alle ${open.length} ${open.length === 1 ? 'stap' : 'stappen'}`;
+      $('[data-alle-deuren-tekst]').textContent = open.length === 1 ? 'Toon de stap' : `Toon alle ${open.length} stappen`;
       $('[data-open-deuren]').hidden = !klaar || !open.length;
       $('[data-dicht-lijst]').replaceChildren(
         ...dicht.map((v) => {
@@ -757,7 +763,7 @@ function koppelLegenda(fig, attribuut) {
       $('[data-melding]').textContent =
         kindZin +
         (klaar
-          ? `Klaar. ${ja} van de ${totaal} deuren ${ja === 1 ? 'zit' : 'zitten'} dicht.${sp ? ` Je gaf jezelf een ${eigenCijfer}. ${sp.kop}.` : ''} ${b.kop}.${eerste ? ` Je eerste stap: ${eerste.tekst}.` : ''} Je uitslag staat onder de vragen.`
+          ? `Klaar. ${opSlot} van de ${totaal} deuren ${opSlot === 1 ? 'zit' : 'zitten'} dicht.${sp ? ` Je gaf jezelf een ${eigenCijfer}. ${sp.kop}.` : ''} ${b.kop}.${eerste ? ` Je eerste stap: ${eerste.tekst}.` : ''} Je uitslag staat onder de vragen.`
           : `${beantwoord} van de ${totaal} beantwoord. Nog ${teGaan} ${teGaan === 1 ? 'vraag' : 'vragen'} te gaan.`);
     }
     // afvinken in de takenlijst is hetzelfde vinkje als in Aan de slag
@@ -915,7 +921,7 @@ function koppelLegenda(fig, attribuut) {
       stand.textContent =
         staat === totaal
           ? `Alle ${totaal} delen van je fort staan. Help nu iemand anders met de zijne.`
-          : `${staat} van de ${totaal} delen van je fort staan${wankelt ? `, ${wankelt} ${wankelt === 1 ? 'wankelt' : 'wankelen'} nog` : ''}.`;
+          : `${staat} van de ${totaal} delen van je fort ${staat === 1 ? 'is' : 'zijn'} klaar.${wankelt ? ` Bij ${wankelt} ${wankelt === 1 ? 'deel' : 'delen'} gaf je in de huischeck aan dat er nog iets niet geregeld is.` : ''}`;
     }
     kleur();
     window.addEventListener('veilig:gewijzigd', (e) => kleur(e.detail));
@@ -1004,7 +1010,7 @@ function koppelLegenda(fig, attribuut) {
       if (t === 5)
         return ww === 'kluis'
           ? {
-              tekst: 'Sterk. Een passkey maakt het nog phishing-bestendig: zet hem aan waar je e-mail het aanbiedt.',
+              tekst: 'Dit is al sterk, maar op een nepsite kun je de code nog steeds zelf weggeven. Met een passkey kan dat niet. Zet hem aan als je e-maildienst dat aanbiedt.',
               naar: '#trede-6',
               naarTekst: 'Lees over de passkey',
             }
@@ -1016,7 +1022,7 @@ function koppelLegenda(fig, attribuut) {
       if (t === 6 || t === 7)
         return {
           tekst:
-            'Bijna bovenaan. Alleen: raak je je toestel kwijt, dan sta je buiten. Schrijf je herstelcodes op papier en leg ze in je noodpakket.',
+            'Bijna bovenaan. Alleen: raak je je toestel kwijt, dan kun je buitengesloten zijn. Schrijf je herstelcodes op papier en leg ze in je noodpakket.',
           naar: 'een-weekend.html',
           naarTekst: 'Herstelcodes op papier',
         };
@@ -1028,8 +1034,8 @@ function koppelLegenda(fig, attribuut) {
     }
     // wie lager staat en geen herstelcodes heeft, hoort dat ook te horen:
     // anders stel je drie vragen en doe je met de derde niets
-    function noodzin(nood, t) {
-      return nood === 'nee' && t <= 5
+    function noodzin(nood, t, stap) {
+      return nood === 'nee' && t <= 5 && (stap === 'sms' || stap === 'app')
         ? ' Let op: raak je vandaag je telefoon kwijt, dan kom je er niet meer in. Schrijf je herstelcodes op papier.'
         : '';
     }
@@ -1040,9 +1046,9 @@ function koppelLegenda(fig, attribuut) {
       if (!r) return;
       const onbekend = r.t === 0;
       s.querySelector('[data-bol]').textContent = onbekend ? '?' : String(r.t).padStart(2, '0');
-      s.querySelector('[data-titel]').textContent = onbekend ? 'Nog niet zeker' : tredeInfo(r.t).titel;
+      s.querySelector('[data-titel]').textContent = onbekend ? 'Nog niet zeker' : TREDES[r.t - 1].titel;
       const a = advies(r);
-      s.querySelector('[data-advies]').textContent = a.tekst + (onbekend ? '' : noodzin(r.nood, r.t));
+      s.querySelector('[data-advies]').textContent = a.tekst + (onbekend ? '' : noodzin(r.nood, r.t, r.stap));
       const link = s.querySelector('[data-link]');
       link.hidden = onbekend;
       link.setAttribute('href', `#trede-${r.t}`);
@@ -1153,7 +1159,7 @@ function koppelLegenda(fig, attribuut) {
       vraag.textContent = '';
       keuzes.replaceChildren();
       uitkomst.dataset.uitkomst = einde.binnen ? 'binnen' : 'mislukt';
-      uitkomst.querySelector('[data-uitslag]').textContent = einde.binnen ? 'Binnen.' : 'Mislukt. Ria’s fort hield stand.';
+      uitkomst.querySelector('[data-uitslag]').textContent = einde.binnen ? 'Binnen.' : 'Mislukt. Ria maakt niets over.';
       uitkomst.querySelector('[data-uitkomst-tekst]').textContent = einde.tekst;
       uitkomst.hidden = false;
       tegenhouden.hidden = false;

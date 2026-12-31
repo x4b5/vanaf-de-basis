@@ -20,7 +20,7 @@
 
   /* ---- begrippen en opdrachten: krijg je pas als je ze nodig hebt ---- */
   const GEREEDSCHAP = {
-    commit: ['Commit', 'Een vastgelegde toestand van je hele map, met een bericht, een maker en een tijdstip.', 'Commit changes', 'git add .\ngit commit -m "bericht"', 'proef 1 niet meer terug te halen was'],
+    commit: ['Commit', 'Een vastgelegde toestand van je hele map, met een bericht, een maker en een tijdstip.', 'Commit changes', 'git add .\ngit commit -m "bericht"', 'je geen volledige versie van het verslag meer had'],
     herstel: ['Terughalen', 'Zet de inhoud van een oude commit terug in je map. Leg je dat vast, dan komt er een commit bij en verdwijnt er geen.', 'History, boven een bestand', 'git log --oneline\ngit restore --source=nummer .', 'proef 4 mislukte'],
     push: ['Push', 'Stuurt de commits die GitHub nog niet heeft.', 'Push origin, in GitHub Desktop. In je browser gebeurt het bij het vastleggen', 'git push', 'je laptop kapotging'],
     clone: ['Clone', 'Haalt een repository op, met de volledige geschiedenis.', 'Code, en dan Open with GitHub Desktop', 'git clone adres', 'je op een andere laptop verder moest'],
@@ -57,7 +57,7 @@
       tijd: 'Maandag, 14.00',
       tekst: () => S.keus.schrap
         ? '<p>Het verslag is korter en leest beter. Hoe sla je het op?</p>'
-        : '<p>Anna en jij testen recepten voor een bakkerij. Vrijdag om 12.00 uur moet het verslag bij de opdrachtgever liggen.</p><p>Proef 1 is mislukt en zegt volgens jou niets over het eindrecept. Je haalt hem eruit.</p>',
+        : '<p>Anna en jij testen recepten voor appeltaart, in opdracht van een bakkerij. Vrijdag om 12.00 uur moet jullie verslag bij die opdrachtgever liggen.</p><p>Proef 1 is mislukt en zegt volgens jou niets over het eindrecept. Je haalt hem eruit.</p>',
       keuzes: () => S.keus.schrap ? [
         { t: 'Opslaan', vol: 1, naar: 'overschreven', doe: () => { S.keus.manier = 'opslaan'; S.bestanden = [{ naam: 'verslag.md', doc: kopie(S.doc) }]; } },
         { t: 'Opslaan als kopie', vol: 1, naar: 'kopieen', doe: () => {
@@ -71,7 +71,7 @@
     overschreven: {
       tijd: 'Maandag, 16.30',
       tekst: () => S.keus.gok
-        ? `<p>${S.keus.gok === 3 ? 'Het waren er inderdaad drie, maar dat was een gok.' : `Het waren er drie. In het verslag staat nu ${S.keus.gok}, en niemand kan dat nog controleren.`}</p><p>Opslaan vervangt de oude inhoud. Je wilt met één bestand werken en toch elke eerdere versie kunnen raadplegen.</p>`
+        ? `<p>${S.keus.gok === 3 ? 'Het waren er inderdaad drie, maar dat was een gok.' : `Het waren er drie. In het verslag staat nu ${S.keus.gok}, en wie het leest, kan niet zien dat dat een gok is.`}</p><p>Opslaan vervangt de oude inhoud. Je wilt met één bestand werken en toch elke eerdere versie kunnen raadplegen.</p>`
         : '<p>De opdrachtgever mailt: <q>Rapporteer ook de mislukte proeven. Zonder die gegevens kunnen we de conclusie niet beoordelen.</q></p><p>Proef 1 moet terug, maar je hebt over het bestand heen opgeslagen. Hoeveel appels gebruikte je toen?</p>',
       keuzes: () => S.keus.gok ? [{ t: 'Zoek een betere manier', vol: 1, naar: 'aan', doe: heel }]
         : [2, 3, 4].map(n => ({ t: `${n} appels`, doe: () => { S.keus.gok = n; S.doc.proef1 = `${n} appels. Te droog.`; } }))
@@ -90,7 +90,7 @@
     aan: {
       tijd: 'Maandag, 17.00',
       tekst: () => S.kelder
-        ? '<p>In je map zit nu een verborgen map <code>.git</code>, de <b>repository</b>. Daarin komt elke versie te liggen die je vastlegt. In de tekening zie je hem onder je bestanden.</p><p>Leg de eerste versie vast. Het bericht erbij is voor wie later zoekt, meestal jijzelf.</p>'
+        ? '<p>In je map zit nu een verborgen map <code>.git</code>, de <b>repository</b>. Daarin komt elke versie te liggen die je vastlegt. De tekening laat vanaf nu de inhoud van die verborgen map zien.</p><p>Leg de eerste versie vast. Het bericht erbij is voor wie later zoekt, meestal jijzelf.</p>'
         : '<p>Je reconstrueert proef 1 uit je aantekeningen. Het verslag klopt weer, en deze toestand wil je kunnen terugvinden.</p><p>Daarvoor bestaat <b>versiebeheer</b>. Het meest gebruikte programma heet <b>Git</b> en is gratis. Je werkt met één bestand, en Git bewaart de versies die je vastlegt.</p>',
       keuzes: () => S.kelder ? [] : [{ t: 'Zet Git aan in deze map', code: 'git init', vol: 1, doe: () => { S.kelder = true; } }],
       paneel: vak => { if (S.kelder) berichtVeld(vak, 'Verslag met twee proeven', b => { maakFoto(b); krijg('commit'); ga('proef'); }); },
@@ -129,7 +129,7 @@
     terug: {
       tijd: 'Dinsdag, 16.00',
       tekst: () => S.keus.hersteld
-        ? `<p>De oude instellingen staan weer in je verslag. Er is niets gewist: Git heeft een commit toegevoegd met de inhoud van toen. Ook de mislukte proef blijft bewaard, en dat is wat de opdrachtgever vroeg.</p>${S.keus.vaag ? `<p>Je zocht wel tussen berichten als <q>${veilig(S.keus.vaag)}</q>. Een bericht dat zegt wat er is veranderd en waarom, scheelt later zoekwerk.</p>` : ''}`
+        ? `<p>De oude instellingen staan weer in je verslag. Er is niets gewist: de inhoud van toen is teruggezet en als nieuwe commit vastgelegd. Ook de commit met de mislukte proef blijft bewaard, dus je kunt die gegevens altijd nog opzoeken voor de opdrachtgever.</p>${S.keus.vaag ? `<p>Je zocht wel tussen berichten als <q>${veilig(S.keus.vaag)}</q>. Een bericht dat zegt wat er is veranderd en waarom, scheelt later zoekwerk.</p>` : ''}`
         : '<p>De korst is verbrand. Je wilt terug naar de instellingen die wel voldeden.</p><p>Kies een commit om het verslag van dat moment te lezen, en zet de juiste terug.</p>',
       fotolijst: () => !S.keus.hersteld,
       keuzes: () => S.keus.hersteld ? [{ t: 'Verder met het verslag', vol: 1, naar: 'koffie' }] : S.kijk === null ? [] : [{ t: `Zet commit ${S.kijk + 1} terug`, code: `git restore --source=${nummer(S.kijk)} .`, vol: 1, doe: () => {
@@ -144,10 +144,10 @@
     koffie: {
       tijd: 'Dinsdag, 21.00',
       tekst: () => S.keus.wijzer
-        ? '<p>Het is weer 21.00 uur en de laptop werkt nog.</p><p>De repository staat op één apparaat. Hij moet ook ergens anders staan. <b>GitHub</b> is een dienst die een tweede exemplaar van je repository bewaart. Je maakt daar eerst een lege repository aan.</p>'
+        ? '<p>Het is weer 21.00 uur en de laptop werkt nog.</p><p>De repository staat op één apparaat. Hij moet ook ergens anders staan. <b>GitHub</b> is een dienst die een tweede exemplaar van je repository bewaart. Je maakt daar eerst een lege repository aan. Het formulier hieronder is in het Engels, net als op GitHub zelf. Bij Public kan iedereen je bestanden zien, bij Private alleen jij en wie je toelaat.</p>'
         : '<p>Het verslag is bijgewerkt. Je leest het nog één keer door, met een kop koffie naast de laptop.</p>',
       paneel: vak => { if (S.keus.wijzer) nieuweKast(vak); },
-      keuzes: () => S.keus.wijzer ? [{ t: 'Neem het risico', naar: 'ramp', doe: mors }] : [{ t: 'Lees verder', vol: 1, naar: 'ramp', doe: mors }]
+      keuzes: () => S.keus.wijzer ? [{ t: 'Maak geen tweede exemplaar en lees verder', naar: 'ramp', doe: mors }] : [{ t: 'Lees verder', vol: 1, naar: 'ramp', doe: mors }]
     },
     ramp: {
       tijd: 'Dinsdag, 21.05',
@@ -158,7 +158,7 @@
     nogeen: {
       tijd: 'Dinsdag, 21.03',
       tekst: () => S.keus.conclusie
-        ? '<p>Er is een commit bij gekomen in jouw repository. Vergelijk hem met die op GitHub: daar ontbreekt hij nog. Vastleggen en versturen zijn twee aparte stappen.</p>'
+        ? (S.hub.length < S.fotos.length ? '<p>De nieuwe conclusie is vastgelegd in de repository op je laptop, maar op GitHub ontbreekt die commit nog. Vastleggen en versturen zijn twee aparte stappen.</p>' : '<p>De nieuwe conclusie is vastgelegd op je laptop en daarna verstuurd. De commit staat nu ook op GitHub.</p>')
         : '<p>Je commits staan nu ook op GitHub. Versturen heet <b>push</b>.</p><p>Je herschrijft de conclusie nog.</p>',
       keuzes: () => S.keus.conclusie ? [
         ...(S.hub.length < S.fotos.length ? [{ t: 'Stuur deze commit ook', code: 'git push', vol: 1, doe: () => { push(); S.melding = 'Beide exemplaren zijn nu gelijk.'; } }] : []),
@@ -168,9 +168,9 @@
     },
     opnieuw: {
       tijd: () => S.stuk ? 'Dinsdag, 21.05' : 'Dinsdag, 23.00',
-      tekst: () => S.stuk ? '<p>De laptop is alsnog verloren, maar nu staat er een tweede exemplaar op GitHub. Je leent een andere laptop.</p>'
+      tekst: () => S.stuk ? '<p>De koffie valt alsnog over je laptop en die start niet meer. Maar nu staat er een tweede exemplaar van je repository op GitHub. Je leent een andere laptop.</p>'
         : S.keus.kwijt ? '<p>De map is terug, met de geschiedenis erbij. Alleen je laatste commit ontbreekt: die had je wel vastgelegd, maar niet verstuurd. De conclusie moet opnieuw.</p>'
-          : '<p>De map is terug, met de volledige geschiedenis, ook de commit van drie minuten voor het ongeluk. Er is niets verloren.</p>',
+          : '<p>De map is terug, met de volledige geschiedenis, ook de commit van twee minuten voor het ongeluk. Er is niets verloren.</p>',
       keuzes: () => S.stuk ? [{ t: 'Haal alles op', code: 'git clone', vol: 1, doe: () => { S.stuk = false; S.fotos = kopie(S.hub); S.doc = kopie(laatste().doc); S.vers = S.fotos.length; krijg('clone'); } }]
         : [{ t: S.keus.kwijt ? 'Herschrijf de conclusie, leg vast en verstuur' : 'Verder op woensdag', vol: 1, naar: 'samen', doe: () => { if (S.keus.kwijt) { S.doc.conclusie = conclusie(); maakFoto('Conclusie opnieuw geschreven'); push(); } S.anna = kopie(S.doc); S.keus.oven = S.doc.oven + (S.doc.oven > 200 ? -10 : 10); } }],
       bijlage: () => S.stuk ? '' : 'mijn'
@@ -180,7 +180,7 @@
       tekst: () => S.keus.mail
         ? `<p>${S.keus.mail === 'anna' ? 'De tekst van Anna staat erin, maar de oven staat weer op de oude waarde. Anna werkte in een oudere versie.' : 'Jouw oventemperatuur klopt, maar het werk van Anna ontbreekt.'}</p><p>Dit heet een <b>verloren wijziging</b>: van twee mensen die hetzelfde bestand bewerken, wint wie het laatst opslaat.</p>`
         : `<p>Anna heeft de repository ook opgehaald. Jij zet de oven op ${S.keus.oven} graden, terwijl Anna proef 2 herschrijft. Daarna mailt Anna het hele bestand.</p>`,
-      keuzes: () => S.keus.mail ? [{ t: 'Geef Anna een eigen lijn', code: 'git switch -c proef-2', vol: 1, naar: 'spoor', doe: () => {
+      keuzes: () => S.keus.mail ? [{ t: 'Laat Anna in een eigen reeks commits werken', code: 'git switch -c proef-2', vol: 1, naar: 'spoor', doe: () => {
         S.doc = kopie(laatste().doc); const a = { ...kopie(S.doc), proef2: ANNA2 }, vanaf = S.fotos.length - 1;
         S.doc.oven = S.keus.oven; maakFoto(`Oven op ${S.keus.oven}`); S.tak = versie('Proef 2 herschreven', 'anna', a, [vanaf]); S.anna = kopie(a);
       } }] : [
@@ -209,7 +209,7 @@
       tijd: 'Donderdag, 11.05',
       tekst: () => S.conflict
         ? '<p>Jullie hebben allebei de conclusie herschreven. Uit de tekst is niet af te leiden welke de juiste is, dus zet Git ze allebei in het bestand, met markeringen ertussen. Dat heet een <b>conflict</b>. Er is niets beschadigd: Git legt de beslissing bij jou.</p>'
-        : '<p>Het conflict is opgelost. Jouw keuze staat in een nieuwe commit, ook op GitHub. De andere conclusie blijft in de geschiedenis te vinden.</p>',
+        : '<p>Het conflict is opgelost. Jouw keuze staat in een nieuwe commit, ook op GitHub. Wat je niet koos, blijft in de geschiedenis te vinden.</p>',
       paneel: vak => {
         if (!S.conflict) return;
         const f = el('form', undefined, 'veldrij'), l = el('label', 'Of schrijf een nieuwe conclusie'), i = el('input'), b = el('button', 'Gebruik deze');
@@ -226,18 +226,18 @@
     },
     voorstel: {
       tijd: 'Donderdag, 20.00',
-      tekst: () => '<p>Anna heeft de laatste correcties. Die gaan niet rechtstreeks de hoofdlijn in, maar komen als voorstel: een <b>pull request</b>. Je ziet alleen de regels die veranderen. Rood is de oude tekst, groen de nieuwe.</p><p>Beoordeel het voorstel. Klik op een regel om er een opmerking bij te plaatsen.</p>',
+      tekst: () => '<p>Anna heeft de laatste correcties. Die gaan niet rechtstreeks de hoofdlijn in, maar komen als voorstel: een <b>pull request</b>. Je ziet alleen de regels die veranderen. Rood is de oude tekst, groen de nieuwe.</p><p>Beoordeel het voorstel. Klik op een regel om er een opmerking bij te plaatsen. Met de knop Merge pull request neem je het voorstel over in de hoofdlijn.</p>',
       paneel: voorstel, diep: 'diep-diff'
     },
     tweeduizend: {
       tijd: 'Donderdag, 20.10',
-      tekst: () => '<p>In het verslag staat nu 2.000 gram suiker. Er stond een nul te veel in het voorstel, en je hebt het goedgekeurd.</p><p>Je kunt een samenvoeging ongedaan maken met een commit die het omgekeerde doet.</p>',
+      tekst: () => '<p>In het verslag staat nu 2.000 gram suiker. Dat was een typefout in het voorstel van Anna, en je hebt het goedgekeurd zonder die op te merken.</p><p>Je kunt een samenvoeging ongedaan maken met een commit die het omgekeerde doet.</p>',
       keuzes: () => [{ t: 'Draai het voorstel terug', code: 'git revert -m 1 HEAD', vol: 1, naar: 'online', doe: () => { S.doc = kopie(S.fotos[laatste().ouders[0]].doc); maakFoto('Correcties teruggedraaid'); push(); S.anna = kopie(S.doc); } }],
       diep: 'diep-diff'
     },
     online: {
       tijd: 'Vrijdag, 11.40',
-      tekst: () => '<p>De opdrachtgever mailt: <q>Graag een link in plaats van een bijlage.</q> Er zijn nog twintig minuten.</p><p>GitHub kan een repository als website tonen. Dat heet <b>Pages</b>. Je stelt het in bij Settings.</p>',
+      tekst: () => '<p>De opdrachtgever mailt: <q>Graag een link in plaats van een bijlage.</q> Er zijn nog twintig minuten.</p><p>GitHub kan een repository als website tonen. Dat heet <b>Pages</b>. Je stelt het in bij Settings, de instellingen van je repository. Kies daar wie de repository mag zien (Visibility) en uit welke branch de website komt, en klik op Save.</p>',
       paneel: pagesScherm,
       keuzes: () => S.doc.wachtwoord ? [{ t: 'Haal eerst de inlog uit het verslag', code: 'git commit', doe: () => { S.doc.wachtwoord = ''; maakFoto('Inlog verwijderd'); push(); S.keus.gewist = 1; S.melding = 'De regel staat niet meer in het verslag.'; } }] : []
     },

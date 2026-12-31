@@ -42,7 +42,7 @@
   function aanval() {
     const q = Math.pow(10, w('a-q')), n = w('a-n');
     zet('o-a-q', pct(q)); zet('o-a-n', nl(n));
-    zet('a-tekst2', 'Kans dat minstens één poging slaagt: ' + pct(1 - Math.pow(1 - q, n)) + '. De helft wordt bereikt na ongeveer ' + nl(Math.ceil(Math.log(0.5) / Math.log(1 - q))) + ' pogingen.');
+    zet('a-tekst2', 'Kans dat minstens één poging slaagt: ' + pct(1 - Math.pow(1 - q, n)) + '. De kans is 50 procent na ongeveer ' + nl(Math.ceil(Math.log(0.5) / Math.log(1 - q))) + ' pogingen.');
   }
 
   /* ---------- subagents: het beste aantal ---------- */
@@ -52,7 +52,7 @@
     const heel = [Math.max(1, Math.floor(k)), Math.ceil(k)].sort((a, b) => T(a) - T(b))[0], top = Math.max(T(1), T(40)), stap = top > 200 ? 200 : top > 60 ? 50 : 20;
     zet('o-t-n', n); zet('o-t-s', nl(s, 1));
     grafiek('g-sub', { x: [1, 40], y: [0, top], xs: [[1, '1'], [10, '10'], [20, '20'], [30, '30'], [40, '40']], ys: Array.from({ length: Math.floor(top / stap) + 1 }, (_, i) => [i * stap, i * stap]), titel: 'Doorlooptijd', asx: 'aantal subagents', lijnen: [{ f: T, kleur: GROEN }], punt: [heel, T(heel)] });
-    zet('t-tekst', 'Het optimum ligt bij ' + heel + (heel === 1 ? ' subagent' : ' subagents') + ' (berekend: ' + nl(k, 1) + '). De doorlooptijd is dan ' + nl(T(heel), 1) + ', tegen ' + n + ' zonder uitbesteden.');
+    zet('t-tekst', 'Het optimum ligt bij ' + heel + (heel === 1 ? ' subagent' : ' subagents') + ' (berekend: ' + nl(k, 1) + '). De doorlooptijd is dan ' + nl(T(heel), 1) + ', tegen ' + n + ' zonder uitbesteden.' + (T(heel) >= n ? ' Zelf lezen is hier dus sneller.' : ''));
   }
 
   /* ---------- hooks: de regel van drie ---------- */

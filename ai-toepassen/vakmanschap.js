@@ -34,13 +34,13 @@
     T('gesprek', 'Prompt', 'Alles wat jij aan Claude vraagt of vertelt.', 'een opdracht aan een vakbekwame buitenstaander', 'Vermeld wat alleen jij weet: feiten, doelgroep en eisen.', 'beide', 'prompt'),
     T('gesprek', 'System prompt', 'Instructies van de makers van het programma, die voor jouw eerste zin al klaarliggen.', 'het huisreglement', 'Je ziet hem meestal niet. Dit verklaart waarom Claude zich in de app anders gedraagt dan in Claude Code.', 'beide', 'context'),
     T('gesprek', 'Context window', 'Alles wat het model op één moment kan zien, met een vaste grens.', 'een werkblad van vaste afmeting', 'Houd het in de gaten bij lange klussen. In Claude Code met /context.', 'beide', 'context'),
-    T('gesprek', 'Sessie', 'Eén gesprek met een eigen context. In de app heet het een chat.', 'een vergadering waarvan niemand de vorige bijwoonde', 'Begin een nieuwe bij een nieuwe klus.', 'beide', 'context'),
+    T('gesprek', 'Sessie', 'Eén gesprek met een eigen context. In de app heet het een chat.', 'een vergadering met mensen die er de vorige keer niet bij waren', 'Begin een nieuwe bij een nieuwe klus.', 'beide', 'context'),
     T('gesprek', '/clear', 'Leegt de context en begint opnieuw. Het oude gesprek blijft bewaard.', 'een nieuw dossier openen', 'Tussen twee klussen die niets met elkaar te maken hebben.', 'code', 'context'),
     T('gesprek', 'Compaction', 'Het gesprek wordt vervangen door een samenvatting. Gaat vanzelf als het vol raakt, of met /compact.', 'notulen in plaats van de volledige opname', 'Midden in een lange klus. Zeg erbij wat zeker bewaard moet blijven.', 'code', 'context'),
     T('gesprek', 'Checkpoint', 'Een herstelpunt bij elke vraag die je stelt. Met /rewind ga je terug, met bestanden en al.', 'een reservekopie voor elke ingreep', 'Als Claude de verkeerde kant op ging. Teruggaan werkt vaak beter dan bijsturen.', 'code', 'toestemming'),
     T('geheugen', 'CLAUDE.md', 'Een tekstbestand met jouw afspraken, dat elke sessie vanzelf wordt gelezen.', 'huisregels die bij elke dienst worden voorgelezen', 'Als Claude dezelfde fout een tweede keer maakt.', 'code', 'regels'),
     T('geheugen', 'AGENTS.md', 'Een bestand met afspraken dat ook andere AI-programma\'s lezen. Claude gebruikt het als er geen CLAUDE.md is.', 'dezelfde huisregels in een algemeen formaat', 'Als je naast Claude nog andere AI-programma\'s gebruikt.', 'code', 'regels'),
-    T('geheugen', 'Rules', 'Losse regelbestanden in de map .claude/rules. Ze kunnen zo staan dat ze alleen meekomen bij bepaalde bestanden.', 'een veiligheidsvoorschrift dat bij de machine hangt', 'Als CLAUDE.md te lang wordt en een deel maar soms geldt.', 'code', 'regels'),
+    T('geheugen', 'Rules', 'Losse regelbestanden in de map .claude/rules. Je kunt instellen dat een regel alleen wordt geladen als Claude met bepaalde bestanden werkt.', 'een veiligheidsvoorschrift dat bij de machine hangt', 'Als CLAUDE.md te lang wordt en een deel maar soms geldt.', 'code', 'regels'),
     T('geheugen', 'Memory', 'Aantekeningen die Claude zelf maakt over jou en je werk. In Claude Code heet het auto memory.', 'aantekeningen van een medewerker', 'Kijk er af en toe in, en haal weg wat niet meer klopt.', 'beide', 'regels'),
     T('geheugen', 'Project', 'Een werkruimte met eigen gesprekken, bestanden en instructies.', 'een dossierkamer per opdracht', 'Als je vaker aan hetzelfde onderwerp werkt.', 'app', 'regels'),
     T('geheugen', 'Output style', 'Een instelling voor rol, toon en vorm van alle antwoorden.', 'afspreken hoe iemand praat, niet wat hij weet', 'Als je altijd korte antwoorden wilt, of juist uitleg erbij.', 'code', 'regels'),
@@ -54,8 +54,8 @@
     T('handen', 'Marketplace', 'Een lijst waaruit je zulke pakketten kiest en installeert.', 'een appwinkel', 'Kijk er voordat je zelf iets bouwt, en controleer wat je installeert.', 'beide', 'letop'),
     T('ploeg', 'Agent', 'Een AI die zelf stappen zet, kijkt wat het opleverde en doorgaat tot de klus af is.', 'een uitvoerder in plaats van een adviseur', 'Als pas onderweg duidelijk wordt wat er moet gebeuren.', 'beide', 'agent'),
     T('ploeg', 'Harness', 'Het programma om het model heen, met gereedschap, geheugen en grenzen. Claude Code is er een.', 'het voertuig om een motor', 'Goed om te weten: hetzelfde model doet in een ander programma ander werk.', 'beide', 'agent'),
-    T('ploeg', 'Subagent', 'Een tweede exemplaar met een eigen context, dat alleen een samenvatting teruggeeft.', 'een onderzoeksassistent die een literatuuroverzicht levert', 'Als een zijklus je gesprek volstort.', 'code', 'subagents'),
-    T('ploeg', 'Agent team', 'Meer sessies die samenwerken en elkaar berichten sturen. Nog een proef.', 'een projectgroep', 'Als agents met elkaar moeten overleggen.', 'code', 'subagents'),
+    T('ploeg', 'Subagent', 'Een tweede exemplaar van Claude met een eigen context, dat alleen een samenvatting teruggeeft.', 'een onderzoeksassistent die een literatuuroverzicht levert', 'Als een zijklus je gesprek volstort.', 'code', 'subagents'),
+    T('ploeg', 'Agent team', 'Meer sessies die samenwerken en elkaar berichten sturen. Dit is nog een proefversie.', 'een projectgroep', 'Als agents met elkaar moeten overleggen.', 'code', 'subagents'),
     T('ploeg', 'Dynamic workflow', 'Een script, geschreven door Claude, dat veel subagents tegelijk aanstuurt.', 'een productielijn met een planning', 'Bij honderden dezelfde stukjes werk.', 'code', 'subagents'),
     T('ploeg', 'Worktree', 'Een eigen kopie van de map, zodat agents elkaars werk niet overschrijven.', 'ieder een eigen werkbank', 'Als je meer sessies tegelijk aan dezelfde bestanden laat werken.', 'code', 'subagents'),
     T('ploeg', 'Scheduled task', 'Een opdracht die op een vast tijdstip vanzelf start.', 'een terugkerende afspraak in de agenda', 'Voor een terugkerende taak die je nu zelf start.', 'beide', 'controle'),
@@ -232,11 +232,11 @@
     { t: 'De vereniging heet SV De Linde. Schrijf nooit "de SV".', ok: 1, u: 'Kort, geldt altijd, en nergens anders te vinden.' },
     { t: 'Schrijf goede teksten.', u: 'Te vaag. Wat goed is, kan niemand nakijken. Schrijf liever: "hooguit 15 woorden per zin".' },
     { t: 'De ledenlijst van nu is leden/2027.csv. Die van 2026 staat er nog, maar is oud.', ok: 1, u: 'Een valkuil die je niet aan de bestanden zelf ziet.' },
-    { t: 'Het weekbericht maak je in 14 stappen: eerst de mails, dan...', u: 'Een werkwijze die je soms nodig hebt, is een skill. Hier telt hij bij elke vraag mee.' },
+    { t: 'Het weekbericht maak je in 14 stappen: eerst de mails, dan...', u: 'Een werkwijze die je af en toe nodig hebt, hoort in een skill. In CLAUDE.md telt de tekst bij elke vraag mee.' },
     { t: 'Schrijf "je", nooit "u".', ok: 1, u: 'Kort en na te kijken.' },
     { t: 'Een zin begint met een hoofdletter.', u: 'Dat weet het model al. Elke overbodige regel maakt de rest minder zichtbaar.' },
     { t: 'Het bericht van vandaag moet om vijf uur klaar zijn.', u: 'Morgen klopt dit niet meer. Zet het in je vraag.' },
-    { t: 'Wis nooit iets in de map leden, onder geen enkele voorwaarde.', u: 'Voor "nooit" is een instructie te zwak. Gebruik een hook of een permission rule.' },
+    { t: 'Wis nooit iets in de map leden, onder geen enkele voorwaarde.', u: 'Voor "nooit" is een instructie te zwak. Laat een hook het wissen tegenhouden, een programma buiten het model, of verbied het met een permission rule, een vaste regel over wat Claude mag.' },
     { t: 'Spreek leden aan met "u".', u: 'Dit spreekt een andere regel tegen. Welke van de twee het model volgt, is dan onvoorspelbaar.' }
   ];
   $('md-regels').innerHTML = REGELS.map((q, i) => '<label><input type="checkbox" data-md="' + i + '"><span>' + q.t + '</span></label>').join('');
@@ -261,7 +261,7 @@
     ['Programma', 'De Claude-app of Claude Code, met het model erin. MCP noemt dit de host.'],
     ['Client', 'Het onderdeel van het programma dat met één server praat. Per dienst is er een.'],
     ['MCP-server', 'Een programma dat de dienst kent. Het vertelt welke tools er zijn en voert ze uit.'],
-    ['Tools', 'Elke pen is één handeling die het model kan aanvragen. Wat er niet is, kan niet misbruikt worden.'],
+    ['Tools', 'Elke gele pen van de stekker is één handeling die het model kan aanvragen. Een handeling die je weglaat, kan ook niet misbruikt worden.'],
     ['Dienst', 'Het achterliggende systeem: een mailbox, een agenda, een bestandsopslag.']
   ];
   let onderdeel = 4;
@@ -284,9 +284,9 @@
       + rij('De ledenlijst gaat naar een vreemde', !lees || !stuur ? 'kan niet' : eerst ? 'jij krijgt de vraag' : 'kan gebeuren', lees && stuur && !eerst ? 'mis' : 'goed')
       + rij('Het spoor wordt gewist', !lees || !wis ? 'kan niet' : eerst ? 'jij krijgt de vraag' : 'kan gebeuren', lees && wis && !eerst ? 'mis' : 'goed');
     $('s-tekst').textContent = !lees ? 'Veilig, maar de taak kan niet meer worden uitgevoerd.'
-      : (stuur || wis) && !eerst ? 'Voor een samenvatting is één recht genoeg. De andere vergroten alleen de mogelijke schade.'
+      : (stuur || wis) && !eerst ? 'Voor een samenvatting hoeft Claude alleen mails te kunnen lezen. De andere rechten vergroten alleen de mogelijke schade.'
       : stuur || wis ? 'Beter, maar de veiligheid hangt nu af van hoe aandachtig jij de vraag leest.'
-      : concept ? 'Er kan niets naar buiten. In het ergste geval staat er een ongewenst concept klaar.' : 'Precies genoeg voor deze taak. De aanval kan nog slagen, maar richt niets aan.';
+      : concept ? 'Er kan niets naar buiten. In het ergste geval staat er een ongewenst concept klaar.' : 'Precies genoeg voor deze taak. Het model kan nog steeds in de mail trappen, maar het heeft geen rechten om schade aan te richten.';
   }
   document.querySelectorAll('#sleutels input').forEach(b => b.addEventListener('change', sleutels));
 
@@ -319,7 +319,7 @@
   $('a-opnieuw').addEventListener('click', () => { versie = 0; zelf = {}; vitrine(); });
   $('vitrine').addEventListener('click', e => {
     const b = e.target.closest('[data-dienst]');
-    if (b) { zelf[b.dataset.dienst] = 'Jij'; vitrine('De dienst is ingevuld zonder tussenkomst van het model.'); }
+    if (b) { zelf[b.dataset.dienst] = 'Jij'; vitrine('Je staat nu in het rooster. De knop op de pagina werkt vanzelf, dus Claude hoefde daar niets voor te doen.'); }
   });
 
   /* ---------- permission modes ---------- */

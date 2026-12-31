@@ -47,7 +47,7 @@
 
   /* ---- wanneer sluit de tekening ---- */
   const ggd = (a, b) => b ? ggd(b, a % b) : a;
-  schuif(['t-h', 't-n'], () => { const h = w('t-h'), n = 360 / ggd(360, h); zet('t-stelling', 'Bij ' + h + ' graden sluit de figuur voor het eerst na ' + n + ' lijnen. De pen is dan ' + n * h / 360 + ' keer rondgedraaid. Jouw programma trekt er ' + w('t-n') + '.'); });
+  schuif(['t-h', 't-n'], () => { const h = w('t-h'), n = 360 / ggd(360, h); zet('t-stelling', 'Zijn alle lijnen even lang, dan sluit de figuur bij ' + h + ' graden voor het eerst na ' + n + ' lijnen. De pen is dan ' + n * h / 360 + ' keer rondgedraaid. Jouw programma trekt er ' + w('t-n') + '.'); });
   {
     const knoop = (x, y, t, k = '') => `<rect class="knoop ${k}" x="${x - t.length * 5.6 - 8}" y="${y - 17}" width="${t.length * 11.2 + 16}" height="28"/><text x="${x}" y="${y + 3}" text-anchor="middle">${t}</text>`;
     $('boom-teken').innerHTML = '<path class="as" d="M280 30L120 90M280 30L400 90M400 90L250 155M400 90L450 155M250 155L190 220M250 155L310 220M450 155L420 220M450 155L510 220"/>' + knoop(280, 30, 'herhaal') + knoop(120, 90, '5', 'blad') + knoop(400, 90, 'blok') + knoop(250, 155, 'opdracht') + knoop(450, 155, 'opdracht') + knoop(190, 220, 'teken', 'blad') + knoop(310, 220, '100', 'blad') + knoop(420, 220, 'draai', 'blad') + knoop(510, 220, '100', 'blad');
@@ -76,7 +76,7 @@
     const p = 2039, g = 7, a = w('dh-a'), b = w('dh-b'), A = macht(g, a, p), B = macht(g, b, p), s = macht(B, a, p); zet('o-dh-a', a); zet('o-dh-b', b);
     $('dh-teken').innerHTML = `<rect class="hoog" x="150" y="0" width="180" height="170"/><text x="0" y="20">jij: a = ${a}</text><text x="480" y="20" text-anchor="end">Eva: b = ${b}</text><text x="240" y="20" text-anchor="middle">openbaar</text><path class="golf" d="M130 58H350M338 50L350 58L338 66"/><text x="240" y="50" text-anchor="middle">A = ${A}</text><path class="golf" d="M350 108H130M142 100L130 108L142 116"/><text x="240" y="100" text-anchor="middle">B = ${B}</text><text x="0" y="150">Bᵃ mod p = ${macht(B, a, p)}</text><text x="480" y="150" text-anchor="end">Aᵇ mod p = ${macht(A, b, p)}</text>`;
     let k = 0; for (let v = 1; v !== A && k < p; k++) v = v * g % p;
-    zet('dh-tekst', 'Beide kanten komen uit op ' + s + '. Alle machten van 7 proberen onthult a hier na ' + nl(k) + ' stappen.');
+    zet('dh-tekst', 'Beide kanten komen uit op ' + s + '. Dat is de gedeelde sleutel. Een afluisteraar die alle machten van 7 probeert, vindt jouw geheime getal hier al na ' + nl(k) + ' stappen.');
   });
 
   /* ---- Dijkstra en A* op de kaart van de hoofdlijn ---- */

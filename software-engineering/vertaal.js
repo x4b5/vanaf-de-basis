@@ -86,7 +86,7 @@
     if (m !== 'interpreter') s += weg(P.bron, P.comp, vertaalt) + weg(P.comp, P.best, vertaalt) + weg(P.best, P.proc, n > 0 && viaC && !jitNu);
     if (m !== 'compiler') s += weg(P.bron, P.inter, n > 0 && viaI) + weg(P.inter, P.proc, n > 0 && viaI);
     s += doos(P.bron, '#fff', 'Broncode', 'jouw tekst', viaI && n || vertaalt);
-    if (m !== 'interpreter') s += doos(P.comp, vertaalt ? '#ffcf5c' : '#fff0b0', 'Compiler', vertaalt ? 'vertaalt alles' : n ? 'niet meer nodig' : 'nog niet begonnen', vertaalt) + ((m === 'compiler' && n) || (m === 'jit' && n >= 3) ? doos(P.best, '#dcff45', 'Machinetaal', '81 ff 87 13 …', true) : `<g opacity=".55">${doos(P.best, '#f0f2f7', 'Machinetaal', 'nog leeg', false)}</g>`);
+    if (m !== 'interpreter') s += doos(P.comp, vertaalt ? '#ffcf5c' : '#fff0b0', 'Compiler', vertaalt ? (m === 'jit' ? 'vertaalt dit stuk' : 'vertaalt alles') : (m === 'jit' ? jitNa : n) ? 'niet meer nodig' : 'nog niet begonnen', vertaalt) + ((m === 'compiler' && n) || (m === 'jit' && n >= 3) ? doos(P.best, '#dcff45', 'Machinetaal', '81 ff 87 13 …', true) : `<g opacity=".55">${doos(P.best, '#f0f2f7', 'Machinetaal', 'nog leeg', false)}</g>`);
     if (m !== 'compiler') s += doos(P.inter, viaI && n ? '#d9ccff' : '#f0ebff', 'Interpreter', jitNa ? 'slaat dit nu over' : 'leest en voert uit', viaI && n);
     s += doos(P.proc, '#bfe0ff', 'Processor', n ? `bestelling ${n} klaar` : 'wacht', n);
     if (vertaalt && !jitNu) baan = [P.bron, P.comp, P.best, P.proc]; else if (viaI) baan = [P.bron, P.inter, P.proc]; else baan = [P.best, P.proc];

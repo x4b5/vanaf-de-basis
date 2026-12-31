@@ -17,9 +17,9 @@
       return `<div class="bon${ok ? '' : ' mis'}" role="listitem">mand ${euro(m)}<b>${typeof w === 'number' && isFinite(w) ? euro(w) : '?'}</b>${ok ? 'klopt' : 'fout'}</div>`;
     }).join('');
     const mis = uit ? MANDEN.filter((m, i) => !(typeof uit[i] === 'number' && Math.abs(uit[i] - goed(m)) < 1e-9)) : [];
-    $('code-tekst').textContent = fout || (!mis.length ? 'Alle vijf kloppen. Je hebt net een fout gevonden, verbeterd en gecontroleerd. De rest van deze pagina gaat over hoe je dat volhoudt als het er tienduizend zijn.'
+    $('code-tekst').textContent = fout || (!mis.length ? 'Alle vijf kloppen. Je hebt net een fout gevonden, verbeterd en gecontroleerd. De rest van deze pagina gaat over hoe je dat blijft doen in een programma van tienduizenden regels.'
       : mis.length === 1 && mis[0] === 50 ? 'Vier kloppen er. De klant met precies € 50 betaalt toch verzendkosten, terwijl de regel “vanaf” zegt.'
-        : `${mis.length === 5 ? 'Alle vijf' : mis.length + ' van de 5'} bestellingen kloppen niet.`);
+        : `${mis.length === 1 ? 'Eén van de vijf bestellingen klopt' : (mis.length === 5 ? 'Alle vijf de' : mis.length + ' van de vijf') + ' bestellingen kloppen'} niet.`);
   }
   function draai() {
     if (werker) werker.terminate();
@@ -56,12 +56,12 @@
 
   /* ---- korting ---- */
   const KORTING = {
-    ja: 'Te verdedigen: de klant koos voor € 55 aan spullen. Maar de winkel betaalt nu de korting én de verzending. Kloppen de voorwaarden op de site daarmee?',
-    nee: 'Te verdedigen: er komt maar € 45 binnen. Maar wie de code intikt, ziet ineens € 4,95 bij zijn bestelling komen, en haakt misschien af.'
+    ja: 'Daar is iets voor te zeggen, want de klant koos voor € 55 aan spullen. Maar de winkel betaalt nu de korting én de verzending. Staat dat ook zo in de voorwaarden op de site?',
+    nee: 'Daar is iets voor te zeggen, want er komt maar € 45 binnen. Maar wie de kortingscode intikt, ziet ineens € 4,95 bij zijn bestelling komen, en haakt misschien af.'
   };
   document.querySelectorAll('[data-korting]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('[data-korting]').forEach(k => k.setAttribute('aria-pressed', k === b));
-    $('korting-tekst').textContent = KORTING[b.dataset.korting] + ' Dit is geen vraag voor een programmeur. De winkel moet kiezen, en het antwoord hoort op papier.';
+    $('korting-tekst').textContent = KORTING[b.dataset.korting] + ' De programmeur kan dit niet uit de regel opmaken. De winkel moet dus kiezen en die keuze opschrijven.';
   }));
 
   /* ---- testbedragen tegen zes foute versies ---- */
@@ -69,7 +69,7 @@
     ['bedrag > 50', 'Precies 50 vergeten', b => b > 50 ? 0 : 4.95],
     ['bedrag >= 49', 'Grens te laag', b => b >= 49 ? 0 : 4.95],
     ['bedrag >= 500', 'Een nul te veel', b => b >= 500 ? 0 : 4.95],
-    ['altijd 4.95', 'Korting nooit gebouwd', () => 4.95],
+    ['altijd 4.95', 'Verzending is nooit gratis', () => 4.95],
     ['bedrag < 50', 'Omgedraaid', b => b < 50 ? 0 : 4.95],
     ['Math.round(bedrag) >= 50', 'Eerst afgerond', b => Math.round(b) >= 50 ? 0 : 4.95]
   ];
@@ -83,9 +83,9 @@
       return `<div class="mutant${vast ? ' vast' : ''}"><code>${code.replace('<', '&lt;')}</code>${naam}<span>${vast ? '✓ gevangen door ' + euro(door) : '✕ glipt erdoor'}</span></div>`;
     }).join('');
     const laag = [...gekozen].some(b => b < 50), hoog = [...gekozen].some(b => b >= 50), dek = !gekozen.size ? 0 : laag && hoog ? 100 : 67;
-    $('test-tekst').textContent = !gekozen.size ? 'Zonder tests is alles groen, en weet je niets.'
+    $('test-tekst').textContent = !gekozen.size ? 'Je hebt geen testbedrag gekozen, dus alle zes de fouten glippen erdoor.'
       : `${n} van de 6 gevangen met ${gekozen.size} ${gekozen.size === 1 ? 'test' : 'tests'}. ` + (n === 6 && gekozen.size === 2 ? 'Minder kan niet: één bedrag precies op de grens en één er vlak onder.'
-        : n === 6 ? 'Alles gevangen, maar het kan met minder.' : dek === 100 ? 'Alle regels code zijn geraakt, dus de dekking is 100%. Toch zijn er fouten die je niet ziet.' : 'Je tests raken nog niet beide paden.');
+        : n === 6 ? 'Alles gevangen, maar het kan met minder.' : dek === 100 ? 'Alle regels code zijn geraakt, dus de dekking is 100%. Toch zijn er fouten die je niet ziet.' : 'Je test nog maar één van de twee uitkomsten: gratis verzending of € 4,95.');
   }
   $('bedragen').addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; const b = +k.dataset.b; gekozen.has(b) ? gekozen.delete(b) : gekozen.add(b); test(); });
   test();
@@ -102,7 +102,7 @@
     $('grens-60').disabled = af;
     $('grens-60').textContent = !een && klaar && !af ? 'Zoek de volgende plek' : 'Verander € 50 in € 60';
     $('ontwerp-tekst').textContent = een ? (om ? 'Eén wijziging, en alle vijf plekken volgen. Er is ook maar één plek om te testen.' : 'Alle plekken vragen het getal aan dezelfde functie.')
-      : !klaar ? 'Elke plek heeft zijn eigen kopie van de regel.' : !af ? `${klaar} van de 5 aangepast. Zolang je niet klaar bent, spreekt de winkel zichzelf tegen. En hoe weet je dat er geen zesde is?` : 'Vijf wijzigingen voor één besluit. Volgend jaar weer.';
+      : !klaar ? 'Elke plek heeft zijn eigen kopie van de regel.' : !af ? `${klaar} van de 5 aangepast. Zolang je niet klaar bent, spreekt de winkel zichzelf tegen. En hoe weet je dat er geen zesde is?` : 'Je hebt vijf plekken aangepast voor één besluit. Als de grens volgend jaar weer verandert, moet dat opnieuw op alle vijf.';
   }
   document.querySelectorAll('[data-vorm]').forEach(b => b.addEventListener('click', () => { vorm = b.dataset.vorm; klaar = 0; ontwerp(); }));
   $('grens-60').addEventListener('click', () => { klaar++; ontwerp(); });
