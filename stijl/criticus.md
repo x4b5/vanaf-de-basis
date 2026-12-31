@@ -22,7 +22,10 @@ kaartjes, uitkomsten, bijschriften, uitklapblokken, labels in tekeningen en de t
 5. **Namen, woorden en afkortingen** krijgen uitleg waar ze voor het eerst staan.
 6. **Verwijswoorden kloppen.** Bij ‘het’, ‘dat’, ‘er’ en ‘ze’ is meteen duidelijk wat bedoeld is.
 7. **Getallen betekenen iets.** Honderd waarvan, en is dat veel?
-8. **Koppen, knoppen en vragen** zeggen waar het over gaat, ook voor wie de tekst nog niet las.
+8. **Het begin zegt wat het probleem is.** Wie alleen de kop en de eerste alinea leest, weet wat er
+   misgaat of wat er te ontdekken valt, en waarom dat ertoe doet. Een vraag als ‘wat doe jij, en waar
+   eindigt dat?’ laat de lezer raden. Zeg eerst wat er gebeurt en laat de lezer het daarna zelf proberen.
+9. **Koppen, knoppen en vragen** zeggen waar het over gaat, ook voor wie de tekst nog niet las.
 
 ## Waar de schrijver op let
 

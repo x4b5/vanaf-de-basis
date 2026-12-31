@@ -25,11 +25,11 @@
   /* ---------- vier namen ---------- */
   const rood = x => 24 + 58 * x, blauw = x => 6 + 58 * x;
   const G = {
-    twee: { naam: 'Prisoner’s dilemma', n: 1, mee: 'Zwijgen', pak: 'De ander verraden', wat: 'Twee verdachten zitten apart. Wie de ander verraadt, krijgt strafvermindering, wat die ander ook zegt. Verraden ze elkaar allebei, dan zitten ze allebei langer dan wanneer ze hadden gezwegen.' },
+    twee: { naam: 'Prisoner’s dilemma', n: 1, mee: 'Zwijgen', pak: 'De ander verraden', wat: 'Twee verdachten worden apart verhoord. Wie de ander verraadt, krijgt strafvermindering, wat die ander ook zegt. Verraden ze elkaar allebei, dan zitten ze allebei langer dan wanneer ze hadden gezwegen.' },
     meent: { naam: 'Tragedie van de meent', n: 9, mee: 'Geen koe erbij', pak: 'Een koe erbij', wat: 'Tien boeren delen één weide. De melk van een extra koe is voor jou. Het gras dat zij opeet, missen jullie met z’n tienen.' },
     race: { naam: 'Race to the bottom', n: 5, mee: 'Tarief zo houden', pak: 'Iets eronder gaan', wat: 'Zes landen willen dezelfde bedrijven. Wie zijn belasting iets verlaagt, trekt er een paar aan. Daarna doen de buren hetzelfde, en begint het opnieuw.' },
-    velen: { naam: 'Multipolar trap', n: 19, mee: 'Het netjes doen', pak: 'Een bocht afsnijden', wat: 'Twintig bedrijven strijden om dezelfde klanten. Wie netjes blijft terwijl de rest dat niet doet, zakt onder de stippellijn en verdwijnt. Wie overblijft, heeft dus vanzelf bochten afgesneden.' },
-    hert: { naam: 'Ter vergelijking: hertenjacht', n: 4, mee: 'Op het hert wachten', pak: 'Zelf een haas vangen', M: x => 4 + 80 * x, P: () => 34, wat: 'Vijf jagers kunnen samen een hert vangen, als bijna iedereen op zijn post blijft. Een haas vang je alleen. Hier kruisen de lijnen: doen genoeg anderen mee, dan is meedoen ook voor jou het beste. Je hoeft elkaar alleen te vertrouwen.' },
+    velen: { naam: 'Multipolar trap', n: 19, mee: 'Niet bezuinigen op veiligheid', pak: 'Bezuinigen op veiligheid', wat: 'Twintig bedrijven strijden om dezelfde klanten. Wie bezuinigt op veiligheid, kan goedkoper verkopen. Wie dat niet doet terwijl bijna alle anderen het wel doen, zakt onder de liggende stippellijn en gaat failliet. Zo blijven alleen bedrijven over die bezuinigen.' },
+    hert: { naam: 'Ter vergelijking: hertenjacht', n: 4, mee: 'Op het hert wachten', pak: 'Zelf een haas vangen', M: x => 4 + 80 * x, P: () => 34, wat: 'Vijf jagers kunnen samen een hert vangen. Hoe meer er op hun post blijven, hoe beter dat lukt. Een haas vang je in je eentje, maar daar zit minder vlees aan. Hier kruisen de lijnen: wachten er minstens twee anderen op het hert, dan is wachten ook voor jou het beste. Je hoeft er dus alleen op te vertrouwen dat zij blijven.' },
   };
   let soort = 'twee', kies = 'mee', k = 1;
   const svg = $('p-namen'), schK = schuif('anderen', v => `${v} van ${G[soort].n}`, v => { k = v; teken(); });
@@ -39,7 +39,7 @@
     const m = M(k), p = P(k), hier = kies === 'mee' ? m : p, daar = kies === 'mee' ? p : m; let t;
     if (hier < daar) t = `Je zou er nu op vooruitgaan met ‘${kies === 'mee' ? g.pak : g.mee}’.`; else t = `Je hebt geen reden om te wisselen: ‘${kies === 'mee' ? g.pak : g.mee}’ is hier slechter voor jou.`;
     if (k === 0 && kies === 'pak') t += soort === 'hert' ? ' Niemand wacht op het hert, dus wachten heeft geen zin. Zo kan een groep ook hier vastzitten.' : ' Iedereen redeneert zo, en iedereen staat hier lager dan rechts op de blauwe lijn. In je eentje kom je daar niet.';
-    else if (k === g.n && kies === 'mee') t += soort === 'hert' ? ' Dit punt houdt zichzelf in stand.' : ' Dit punt is voor iedereen samen het beste, en toch loont het voor elk apart om eruit te stappen.';
+    else if (k === g.n && kies === 'mee') t += soort === 'hert' ? ' Iedereen wacht op het hert, en niemand heeft een reden om weg te gaan.' : ' Dit punt is voor iedereen samen het beste, en toch loont het voor elk apart om eruit te stappen.';
     $('namen-tekst').textContent = t;
   }
   const kiesKnop = () => { const g = G[soort]; keuze($('eigen'), { mee: g.mee, pak: g.pak }, kies, v => { kies = v; if (klaar) teken(); }); };
@@ -69,10 +69,10 @@
     const s = Math.min(44, (b - 20) / 11); for (let i = 0; i < 10; i++) u += pion(b / 2 + (i - 4.5) * s * 1.02, H - 8, s, i >= m);
     P.innerHTML = u;
     let t = kk === 0 ? 'De blauwe lijn ligt nu overal boven de rode. Inleggen is voor ieder het beste, wat de rest ook doet. De val is weg.'
-      : M.mee(9, r) === M.pak(9, r) && !r.h ? 'De lijnen vallen precies samen. Het maakt je nu niets uit wat je doet. Een beetje extra en de val is weg.'
+      : M.mee(9, r) === M.pak(9, r) && !r.h ? 'De lijnen vallen precies samen. Inleggen en je geld houden leveren jou nu evenveel op. Maak de boete of de waarde van meedoen iets hoger, en de val is weg.'
       : kk === Infinity ? 'De rode lijn ligt overal boven de blauwe. Dit is de val: wat de rest ook doet, je houdt je geld liever zelf.'
-      : `De lijnen kruisen nu. Leggen minstens ${kk} anderen in, dan is meedoen ook voor jou het beste. Er is nu een kantelpunt, en het begin telt.`;
-    if (loopt !== null && M.loop(m, r).every(v => v === m)) t += m === 10 ? ' Afloop: iedereen legt in, 30 euro voor ieder.' : m === 0 ? ' Afloop: niemand legt in. Ieder houdt zijn 10 euro, en de 30 komt er nooit.' : ` Afloop: het blijft steken op ${m}.`;
+      : `De lijnen kruisen nu. Is het aantal anderen dat inlegt ${kk} of hoger, dan is inleggen ook voor jou het beste. Beginnen er minstens ${kk + 1} van de tien met inleggen, dan doet uiteindelijk iedereen mee.`;
+    if (loopt !== null && M.loop(m, r).every(v => v === m)) t += m === 10 ? ' Afloop: iedereen legt in, 30 euro voor ieder.' : m === 0 ? ' Afloop: niemand legt in. Ieder houdt 10 euro over, terwijl het 30 euro had kunnen zijn als allen hadden ingelegd.' : ` Afloop: het aantal mensen dat inlegt, blijft op ${m} staan.`;
     $('regel-tekst').textContent = t;
   }
   const cross = r => { const d = k => M.mee(k, r) - M.pak(k, r), a = d(0), c = d(9); return 9 * -a / (c - a); };

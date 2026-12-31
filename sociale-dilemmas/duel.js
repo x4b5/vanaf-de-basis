@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { K, $, nl, pad, streep, rond, vak, tekst, doek, pion, keuze, schuif, opnieuw } = T, S = M.STRAT, sleutels = Object.keys(S);
-  const UITLEG = { trouw: 'werkt altijd samen, wat je ook doet', pakker: 'verraadt je altijd', echo: 'begint aardig en doet daarna wat jij de vorige ronde deed', mild: 'doet je na, maar vergeeft één op de drie keer', wrok: 'werkt samen tot de eerste keer dat jij verraadt, en daarna nooit meer' };
+  const UITLEG = { trouw: 'werkt altijd samen, wat je ook doet', pakker: 'verraadt je altijd', echo: 'begint aardig en doet daarna wat jij de vorige ronde deed', mild: 'doet na wat jij de vorige ronde deed, maar laat één op de drie keer een verraad passeren', wrok: 'werkt samen tot de eerste keer dat jij verraadt, en daarna nooit meer' };
 
   /* ---------- zelf spelen ---------- */
   let wie, rij, rondes, geraden, vorige = [];
@@ -21,10 +21,10 @@
   function toon() {
     teken(); const af = rij.length >= rondes, l = rij[rij.length - 1]; $('zet-mee').disabled = $('zet-pak').disabled = af; $('raad').hidden = !af || geraden !== null;
     let t;
-    if (!l) t = 'Je speelt tegen een onbekende met een vaste gewoonte. Hoe lang het duurt, weet je niet. Verzamel zo veel mogelijk punten.';
+    if (!l) t = 'Je speelt tegen de computer, die een vaste gewoonte volgt. Hoeveel rondes het duurt, weet je niet. Verzamel zo veel mogelijk punten.';
     else if (!af) t = l[0] ? (l[1] ? 'Jullie werkten allebei samen: 3 punten voor ieder.' : 'Jij werkte samen en werd verraden: 0 voor jou, 5 voor de ander.') : l[1] ? 'Jij verraadde iemand die samenwerkte: 5 voor jou, 0 voor de ander.' : 'Jullie verraadden elkaar allebei: 1 punt voor ieder.';
-    else if (geraden === null) t = `Afgelopen na ${rondes} rondes. Jij hebt ${tel(0)} punten, de ander ${tel(1)}. Samenwerken in elke ronde had ieder ${rondes * 3} opgeleverd. Met wie speelde je?`;
-    else t = `${geraden === wie ? 'Goed gezien.' : 'Dat was het niet.'} Dit was ‘${S[wie].naam}’: ${UITLEG[wie]}. ${{ trouw: 'Hier was steeds verraden het meest waard. Zo iemand nodigt uit tot misbruik.', pakker: 'Hier helpt alleen terugverraden. Meer dan 1 punt per ronde zit er niet in.', echo: 'Hier werkt samen blijven werken het best. Verraad krijg je een ronde later terug.', mild: 'Hier kom je met een misstap soms weg, en dat maakt ruzies kort.', wrok: 'Eén misstap en het is voorbij. Dat dwingt respect af, maar een vergissing is niet te herstellen.' }[wie]}`;
+    else if (geraden === null) t = `Afgelopen na ${rondes} rondes. Jij hebt ${tel(0)} punten, de ander ${tel(1)}. Hadden jullie allebei elke ronde samengewerkt, dan had ieder er ${rondes * 3} gehad. Welke gewoonte had de ander? ‘Lik op stuk’ deed na wat jij de vorige ronde deed. ‘Vergevend’ ook, maar liet soms een verraad van jou passeren. ‘Eén kans’ werkte na jouw eerste verraad nooit meer samen.`;
+    else t = `${geraden === wie ? 'Goed gezien.' : 'Dat was het niet.'} Dit was ‘${S[wie].naam}’: ${UITLEG[wie]}. ${{ trouw: 'Hier was steeds verraden het meest waard. Zo iemand nodigt uit tot misbruik.', pakker: 'Hier helpt alleen terugverraden. Meer dan 1 punt per ronde zit er niet in.', echo: 'Hier levert blijven samenwerken het meest op, want verraad krijg je een ronde later terug.', mild: 'Doordat hij een verraad soms laat passeren, houdt het terugslaan snel weer op.', wrok: 'Dat schrikt af, maar ook een vergissing is dan niet meer goed te maken.' }[wie]}`;
     $('duel-tekst').textContent = t;
   }
   $('zet-mee').addEventListener('click', () => zet(true)); $('zet-pak').addEventListener('click', () => zet(false)); $('duel-weer').addEventListener('click', begin);
@@ -41,7 +41,7 @@
     else { ECHT.forEach(([n, v], i) => { const y = 24 + i * 70; u += tekst(2, y - 6, n, { aan: 'start', vet: 600, maat: 15 }) + vak(2, y, b - 4, 30, K.rood, 4) + vak(2, y, X(v) - 2, 30, K.blauw, 4) + tekst(12, y + 21, `${nl(v)}%`, { aan: 'start', vet: 600, maat: 15, kleur: '#fff' }) + streep(X(gok.v), y - 3, X(gok.v), y + 33, 4, K.inkt); }); }
     E.innerHTML = u;
   }
-  $('gok-toon').addEventListener('click', () => { gezien = true; $('gok').disabled = true; $('gok-toon').hidden = true; tekenE(); $('echt-tekst').textContent = `Jij gokte ${gok.v}% (de donkere streep). Blauw is samenwerken. In een spel dat je één keer speelt, is verraad de enige uitkomst die de theorie toelaat. Toch werkt een derde tot ruim de helft samen, ook als er veel geld op tafel ligt.`; });
+  $('gok-toon').addEventListener('click', () => { gezien = true; $('gok').disabled = true; $('gok-toon').hidden = true; tekenE(); $('echt-tekst').textContent = `Jij gokte ${gok.v}% (de donkere streep). Blauw is samenwerken. Wie alleen naar zijn eigen winst kijkt, zou in een spel dat je één keer speelt altijd verraden. Toch werkte in deze groepen ruim een derde tot ruim de helft samen, ook toen er veel geld te winnen was.`; });
   opnieuw(tekenE);
 
   /* ---------- het toernooi ---------- */
@@ -54,9 +54,9 @@
     P.innerHTML = u;
     $('legenda').innerHTML = [...VOLG].reverse().map(n => `<li><i style="background:${KL[n]}"></i>${S[n].naam}${smal ? ` ${nl(eind[sleutels.indexOf(n)] * 100)}%` : ''}</li>`).join('');
     const pk = eind[sleutels.indexOf('pakker')], md = eind[sleutels.indexOf('mild')], top = VOLG.map(n => [eind[sleutels.indexOf(n)], n]).sort((a, c) => c[0] - a[0])[0];
-    $('toernooi-tekst').textContent = pk > 0.5 ? (sR.v === 1 ? 'Wie elkaar maar één keer ziet, kan niets terugdoen. Verraad wint alles.' : 'De ontmoetingen zijn te kort of te rommelig om verraad af te straffen. De verraders nemen het over.')
-      : md > 0.45 ? 'De verraders zijn uitgestorven, en vergeven wint. Bij vergissingen raken strenge strategieën verstrikt in ruzies die niemand begon.'
-      : sF.v === 0 ? 'De verraders zijn uitgestorven. Alle strategieën die aardig beginnen, leven nu in vrede naast elkaar.' : `De verraders zijn uitgestorven. ‘${S[top[1]].naam}’ is nu de grootste groep.`;
+    $('toernooi-tekst').textContent = pk > 0.5 ? (sR.v === 1 ? 'Wie elkaar maar één keer ziet, kan verraad niet beantwoorden. Daarom blijven alleen de verraders over.' : 'Mensen spelen te weinig rondes met elkaar om verraad af te straffen. Daarom blijven alleen de verraders over.')
+      : md > 0.45 ? 'De verraders zijn uitgestorven, en ‘Vergevend’ wint. De strengere gewoontes blijven na één vergissing terugslaan, en dat kost ze punten.'
+      : sF.v === 0 ? 'De verraders zijn uitgestorven. Wie overblijft, begint met samenwerken. Omdat niemand zich vergist, blijft het daarbij.' : `De verraders zijn uitgestorven. ‘${S[top[1]].naam}’ is nu de grootste groep.`;
   }
   opnieuw(tekenT);
 })();
