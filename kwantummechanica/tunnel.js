@@ -32,8 +32,8 @@
   const pct = q => q >= .1 ? `${getal(q * 100)} procent` : q >= .001 ? `${getal(q * 100, 1)} procent` : `1 op de ${getal(+(1 / q).toPrecision(1))}`;
   function zeg() {
     $('o-tun-b').textContent = `${getal(breed(), 2)} nm`; $('o-tun-e').textContent = `${getal(E() / V0 * 100)} procent van de wand`; const t = exact(E(), breed());
-    $('tun-tekst').textContent = stip ? (stip > WAND ? `Gemeten: achter de wand. Je vindt altijd een heel elektron, nooit een stukje. ${tel[1]} van de ${tel[0] + tel[1]} kwam erdoor.` : `Gemeten: aan deze kant. ${tel[1]} van de ${tel[0] + tel[1]} kwam erdoor.`) : klaar ? `Van de golf zit nu ${pct(T)} achter de wand. Dat is de kans dat je het elektron daar vindt. Meet maar.` : `Bij deze wand is de kans op doorkomen ongeveer ${pct(t)}. Een knikker met te weinig vaart rolt altijd terug.`;
-    $('tun-meet').disabled = !klaar;
+    $('tun-tekst').textContent = stip ? (stip > WAND ? `Gemeten: achter de wand. Je vindt altijd een heel elektron, nooit een stukje. Aantal metingen tot nu toe: ${tel[0] + tel[1]}, waarvan ${tel[1]} achter de wand. Schiet een nieuw elektron om nog eens te meten.` : `Gemeten: vóór de wand. Aantal metingen tot nu toe: ${tel[0] + tel[1]}, waarvan ${tel[1]} achter de wand. Schiet een nieuw elektron om nog eens te meten.`) : klaar ? `Van de golf zit nu ${pct(T)} achter de wand. Dat is de kans dat je het elektron daar vindt. Meet maar.` : `Bij deze wand is de kans op doorkomen ongeveer ${pct(t)}. Een knikker met te weinig vaart rolt altijd terug.`;
+    $('tun-meet').disabled = !klaar || stip !== null;
   }
   const vraag = lus(el, () => { if (!loopt) return false; for (let i = 0; i < 26; i++) stap(); const einde = 12.5 / (2 * HM * Math.sqrt(E() / HM) / HB); if (tijd > einde) { loopt = false; klaar = true; T = door(); zeg(); } teken(); return loopt; });
   const weer = () => { loopt = false; tel = [0, 0]; begin(); teken(); zeg(); };

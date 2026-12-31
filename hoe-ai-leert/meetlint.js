@@ -13,7 +13,7 @@
     NETTEN.forEach(({ naam, n }, i) => { const x = X(n / MM), y = 12 + i * 38; s += balk(y + 16, x, i ? '#2a45c2' : '#ef6a1a') + `<text x="16" y="${y + 11}">${naam}: ${maat(n / MM)}${x > 430 ? ' →' : ''}</text>`; });
     DINGEN.filter(([, l]) => X(l) > 3 && X(l) <= 425).slice(-2).forEach(([naam, l], i) => { const y = 168 + i * 38; s += balk(y + 16, X(l), '#d9d5a0') + `<text x="16" y="${y + 11}">${naam}</text>`; });
     $('meetlint').innerHTML = s; $('o-schaal').textContent = 'tot ' + maat(breed);
-    $('u-schaal').textContent = breed < 12 ? 'Het netwerk dat postcodes las, had 9.760 gewichten: ruim twee keer zoveel als dit.' : breed < 3e5 ? 'Dit netwerk is bijna niet meer te zien. De twee taalmodellen vallen nog buiten beeld.' : breed < 4.2e7 ? 'GPT-2 had 1,5 miljard gewichten. Op deze schaal is dat ruim 360 meter.' : 'GPT-3 had 175 miljard gewichten. Tegenover de ene millimeter van dit netwerk is dat 42 kilometer.';
+    $('u-schaal').textContent = breed < 12 ? 'Het netwerk dat in 1989 postcodes las, had 9.760 gewichten. Dat is ruim twee keer zoveel als het netwerk op deze pagina.' : breed < 200 ? 'De balken van dit netwerk en het postcodenetwerk worden snel korter. De twee taalmodellen passen nog lang niet op het meetlint.' : breed < 3e5 ? 'Dit netwerk is bijna niet meer te zien. De twee taalmodellen passen nog niet op het meetlint.' : breed < 4.2e7 ? 'GPT-2 had 1,5 miljard gewichten. Op deze schaal is dat ruim 360 meter.' : 'GPT-3 had 175 miljard gewichten. Tegenover de ene millimeter van dit netwerk is dat 42 kilometer.';
   }
   $('schaal').addEventListener('input', teken); teken();
 })();

@@ -77,13 +77,13 @@
     smal: { veld: [204, 176], dicht: [68, 36], open: [[2, 44], [70, 38], [138, 30]] },
     delen: [
       { id: 'scherm', naam: 'Scherm', tekst: 'Miljoenen beeldpunten, elk opgebouwd uit rood, groen en blauw. Onder het glas meet een raster waar een vinger de elektrische lading verandert. Een toetsaanslag is dus eerst een positie op het scherm.', naar: 'bits' },
-      { id: 'processor', naam: 'Processor', tekst: 'Voert opdrachten uit, miljarden per seconde. Op dezelfde chip zitten meestal ook aparte schakelingen voor beeld en beveiliging.', naar: 'processor' },
-      { id: 'geheugen', naam: 'Werkgeheugen', tekst: 'Bevat de gegevens waar nu aan gewerkt wordt, zoals je bericht. Toegang kost ongeveer 100 nanoseconden. Zonder stroom gaat de inhoud verloren.', naar: 'processor' },
-      { id: 'opslag', naam: 'Opslag', tekst: 'Flashgeheugen voor foto’s, apps en contacten. Het bewaart gegevens zonder stroom, is veel groter dan het werkgeheugen en ongeveer duizend keer zo traag.', naar: 'zoeken' },
-      { id: 'radio', naam: 'Antennechip', tekst: 'Zet pakketten om in radiogolven en omgekeerd, voor wifi en mobiel netwerk.', naar: 'internet' },
-      { id: 'bord', naam: 'Moederbord', tekst: 'Verbindt alle chips via koperen banen in meerdere lagen.', naar: 'poorten' },
-      { id: 'accu', naam: 'Accu', tekst: 'Neemt de meeste ruimte in. Elke omklappende schakelaar kost een klein beetje energie, en dat bepaalt hoe snel een telefoon mag rekenen.' },
-      { id: 'achterkant', naam: 'Achterkant', tekst: 'Met camera’s en vaak een spoel voor draadloos laden. Een beeldsensor meet licht per punt en levert een lange rij getallen.', naar: 'bits' }
+      { id: 'processor', naam: 'Processor', tekst: 'De processor voert de opdrachten van alle apps uit, miljarden per seconde. Op dezelfde chip zitten meestal ook aparte schakelingen voor beeld en beveiliging.', naar: 'processor' },
+      { id: 'geheugen', naam: 'Werkgeheugen', tekst: 'Hier staan de gegevens waar de telefoon nu mee werkt, zoals je bericht. Iets ophalen duurt ongeveer 100 nanoseconden, een tienmiljoenste van een seconde. Zonder stroom gaat de inhoud verloren.', naar: 'processor' },
+      { id: 'opslag', naam: 'Opslag', tekst: 'Hier staan je foto’s, apps en contacten. Dit flashgeheugen bewaart gegevens ook zonder stroom, is veel groter dan het werkgeheugen en ongeveer duizend keer zo traag.', naar: 'zoeken' },
+      { id: 'radio', naam: 'Antennechip', tekst: 'Deze chip zet gegevens om in radiogolven en omgekeerd. Zo praat je telefoon met de wifi en met het mobiele netwerk.', naar: 'internet' },
+      { id: 'bord', naam: 'Moederbord', tekst: 'Op deze plaat zitten alle chips. Koperen baantjes in meerdere lagen verbinden ze met elkaar.', naar: 'poorten' },
+      { id: 'accu', naam: 'Accu', tekst: 'De accu neemt de meeste ruimte in. Elke schakelaar die omklapt, kost een klein beetje energie. Hoe sneller de telefoon rekent, hoe eerder de accu leeg is en hoe warmer het toestel wordt.' },
+      { id: 'achterkant', naam: 'Achterkant', tekst: 'Hier zitten de camera’s en vaak een spoel voor draadloos laden. Een camera meet op elk punt hoeveel licht er valt. Ook een foto is voor de telefoon dus een lange rij getallen.', naar: 'bits' }
     ],
     lagen: [
       { dicht: 0, delen: [{ id: 'scherm', x: 0, y: 0, diep: 2, boven: K.g3, zij: K.g3, punt: [26, 1], cijfer: [-16, -18], v: rondeHoek(vel(56, 100, v => {
@@ -114,11 +114,11 @@
     ruim: { veld: [340, 140], dicht: [114, 32], open: [[12, 40], [122, 34], [238, 26]] },
     smal: { veld: [204, 262], dicht: [60, 80], open: [[6, 30], [108, 28], [56, 154]] },
     delen: [
-      { id: 'besturing', naam: 'Besturing', tekst: 'Haalt opdrachten op, ontleedt ze en stuurt de juiste onderdelen aan.' },
-      { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de optellers van de vorige halte, 64 bits breed en in meervoud.', naar: 'poorten' },
+      { id: 'besturing', naam: 'Besturing', tekst: 'Dit deel haalt de opdrachten op, zoekt uit wat ze betekenen en stuurt de juiste onderdelen aan.' },
+      { id: 'reken', naam: 'Rekendeel', tekst: 'Hier zitten de schakelingen die optellen, zoals je die bij de vorige halte zag. Ze werken met getallen van 64 bits, en er zitten er meerdere naast elkaar.', naar: 'poorten' },
       { id: 'hand', naam: 'Registers', tekst: 'Enkele tientallen geheugenplaatsen in de rekenkern zelf, bereikbaar binnen één kloktik. In het proefje hieronder is er één.' },
       { id: 'cache', naam: 'Cache', tekst: 'Klein, snel geheugen naast het rekenwerk met kopieën van recent gebruikte gegevens. Toegang kost ongeveer één nanoseconde, tegen honderd voor het werkgeheugen.' },
-      { id: 'deksel', naam: 'Deksel', tekst: 'Voert warmte af. Warmte is de belangrijkste grens aan de kloksnelheid. In een telefoon ontbreekt het deksel meestal.' },
+      { id: 'deksel', naam: 'Deksel', tekst: 'Het deksel voert warmte af. Een processor kan niet steeds sneller werken, vooral omdat hij dan te heet wordt. In een telefoon ontbreekt het deksel meestal.' },
       { id: 'voet', naam: 'Contactpunten', tekst: 'Honderden tot duizenden aansluitingen voor stroom en gegevens.' }
     ],
     lagen: [
@@ -148,9 +148,9 @@
     smal: { veld: [200, 216], dicht: [50, 70], open: [[4, 28], [106, 22], [4, 130], [106, 124]] },
     delen: [
       { id: 'inhoud', naam: 'Inhoud', tekst: 'Een deel van het bericht, in de praktijk tot ongeveer 1.400 bytes. Bij een beveiligde verbinding is dit versleuteld.' },
-      { id: 'tcp', naam: 'Volgnummer', tekst: 'Hoort bij TCP. Het nummer geeft de plaats in het geheel aan. Een controlegetal ontdekt de meeste beschadigingen.' },
-      { id: 'ip', naam: 'Adressen', tekst: 'Hoort bij IP: het adres van afzender en ontvanger. Tussenstations lezen in beginsel alleen deze laag.' },
-      { id: 'lokaal', naam: 'Eerstvolgende stop', tekst: 'Geldt alleen voor het eerstvolgende stuk, zoals de wifi tot je router. Bij elk tussenstation wordt deze laag vervangen.' }
+      { id: 'tcp', naam: 'Volgnummer', tekst: 'Deze laag hoort bij TCP. Het nummer zegt op welke plek dit stuk in het bericht hoort. Met het controlegetal ontdekt de ontvanger de meeste beschadigingen.' },
+      { id: 'ip', naam: 'Adressen', tekst: 'Deze laag hoort bij IP. Er staat het adres van de afzender en van de ontvanger op. Tussenstations hebben in principe genoeg aan deze laag om het pakket door te sturen.' },
+      { id: 'lokaal', naam: 'Eerstvolgende stop', tekst: 'Op deze laag staat waar het pakket eerst naartoe moet, bijvoorbeeld via de wifi naar je router. Bij elk tussenstation wordt deze laag vervangen.' }
     ],
     lagen: [
       { dicht: 0, delen: [{ id: 'lokaal', x: 0, y: 0, diep: 3, boven: K.wit, zij: K.oranje, punt: [42, 1], cijfer: [-24, -24], v: vel(86, 56, v => { v.l(0, 55, 34, 28, K.oranje).l(85, 55, 51, 28, K.oranje).v([[0, 0], [86, 0], [43, 34]], '#ffe58a').l(0, 0, 43, 33, K.oranje, 2).l(85, 0, 43, 33, K.oranje, 2).o(43, 32, 6, 6, K.roze).o(42, 31, 3, 3, K.rozelicht).t(19, 46, 'NAAR ROUTER', K.ti); }, K.geel) }] },
@@ -186,7 +186,7 @@
     verf();
     t.querySelector('svg').innerHTML = [[76, 372, 100, 310], [660, 372, 640, 310], [470, 140, 440, 184, true], [226, 138, 214, 252], [380, 392]].map(([x, y, a, b], i) => bordje({ x, y, n: i + 1, naam: smal ? '' : TDEEL[i][0], naar: a && [a, b], maat, aan: deel === i, links: i === 1 })).join('');
     knop.setAttribute('aria-pressed', String(aan)); knop.textContent = aan ? 'Haal de spanning eraf' : 'Zet spanning op de gate';
-    tekst.textContent = aan ? 'Aan. Het veld trekt elektronen naar het grensvlak. Er ontstaat een kanaal tussen source en drain, en de lamp brandt.' : 'Uit. Tussen source en drain is er geen geleidend kanaal. Er loopt vrijwel geen stroom.';
+    tekst.textContent = aan ? 'De schakelaar staat aan. De spanning op de gate trekt elektronen aan. Daardoor ontstaat er een geleidend kanaal van source naar drain, en de lamp brandt.' : 'De schakelaar staat uit. Tussen source en drain is geen geleidend kanaal. Er loopt vrijwel geen stroom, en de lamp brandt niet.';
     $('d-tdeel').textContent = TDEEL[deel][1];
     [...$('d-tdelen').children].forEach((k, i) => k.setAttribute('aria-pressed', String(deel === i)));
   }

@@ -6,9 +6,9 @@
     gewoon: { naam: 'Alles in orde', heen: '9,6 A', terug: '9,6 A', uit: '', t: 'De stroom gaat heen door de bruine draad en terug door de blauwe. De groengele aardedraad doet niets. Zo hoort het.' },
     veel: { naam: 'Te veel apparaten', heen: '29 A', terug: '29 A', uit: 'automaat', t: 'Waterkoker, oven en droger samen op één groep: 6700 watt, dus 29 ampère door een draad die op 16 is berekend. De draad in de muur wordt warm. De automaat voelt dat ook en schakelt binnen enkele minuten uit.' },
     kort: { naam: 'Kortsluiting', heen: 'honderden A', terug: 'honderden A', uit: 'automaat', t: 'Bruin raakt blauw, zonder apparaat ertussen. De stroom schiet omhoog, en een magneetspoeltje in de automaat klapt de schakelaar in ongeveer een honderdste seconde open. Dat is het idee van Ørsted, aan het werk in je meterkast.' },
-    kast: { naam: 'Losse draad raakt metaal', heen: 'veel', terug: 'minder', uit: 'aardlek', aarde: 1, t: 'De buitenkant van het apparaat staat onder spanning. De aardedraad biedt meteen een makkelijke weg naar de grond. Er gaat dus meer heen dan er terugkomt, en de aardlekschakelaar slaat af voordat iemand het apparaat aanraakt.', zonder: 'De aardedraad voert de stroom af. Is die verbinding goed, dan slaat de automaat af. Is ze slecht, dan blijft het metaal onder spanning staan en merk je dat pas als je het aanraakt.' },
+    kast: { naam: 'Losse draad raakt metaal', heen: 'veel', terug: 'minder', uit: 'aardlek', aarde: 1, t: 'De buitenkant van het apparaat staat onder spanning. De aardedraad biedt meteen een makkelijke weg naar de grond. Er gaat dus meer heen dan er terugkomt, en de aardlekschakelaar slaat af voordat iemand het apparaat aanraakt.', zonder: 'De aardedraad voert de stroom af. Is die verbinding goed, dan slaat de automaat af. Is ze slecht, zoals in deze tekening, dan blijft de automaat aan. Het metaal blijft dan onder spanning staan, en dat merk je pas als je het aanraakt.' },
     mens: { naam: 'Iemand raakt de bruine draad', heen: '9,83 A', terug: '9,60 A', uit: 'aardlek', mens: 1, t: 'Er loopt 0,23 ampère door een lichaam naar de grond. Die komt niet terug door de blauwe draad. De aardlekschakelaar ziet het verschil en schakelt binnen enkele honderdsten van een seconde uit. Een schok krijg je wel.', zonder: '<b>Dit is dodelijk.</b> De automaat grijpt pas in boven 16 ampère. De 0,23 ampère door een lichaam merkt hij niet op, terwijl een tiende daarvan je spieren al kan vastzetten.' },
-    tussen: { naam: 'Tussen bruin en blauw in', heen: '9,83 A', terug: '9,83 A', uit: '', mens: 2, t: '<b>Dit is dodelijk, ook met aardlekschakelaar.</b> Wat er heen gaat, komt ook terug, alleen door een lichaam. Voor de meterkast ben je dan gewoon een lampje. Geen enkele beveiliging in huis ziet dit.' }
+    tussen: { naam: 'Tussen bruin en blauw in', heen: '9,83 A', terug: '9,83 A', uit: '', mens: 2, t: '<b>Dit is dodelijk, ook met aardlekschakelaar.</b> Wat er heen gaat, komt ook terug, alleen door een lichaam. De meterkast ziet dan geen verschil met een gewoon apparaat. Geen enkele beveiliging in huis ziet dit.' }
   };
   let k = 'gewoon', aardlek = true;
   const teken = zet('p-huis', b => {
@@ -39,7 +39,7 @@
   });
   function toon() { const s = S[k]; zeg('huis-tekst', !aardlek && s.zonder ? s.zonder : s.t); }
   rij('huis-wat', Object.entries(S).map(([q, s]) => [q, s.naam]), k, v => { k = v; teken(); toon(); });
-  rij('huis-lek', [['ja', 'Met aardlekschakelaar'], ['nee', 'Zonder']], 'ja', v => { aardlek = v === 'ja'; teken(); toon(); });
+  rij('huis-lek', [['ja', 'Met aardlekschakelaar'], ['nee', 'Zonder aardlekschakelaar']], 'ja', v => { aardlek = v === 'ja'; teken(); toon(); });
   toon();
   // wat stroom met een lichaam doet, op een schaal waar elke stap tien keer zoveel is
   zet('p-lijf', b => {

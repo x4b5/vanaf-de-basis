@@ -40,7 +40,7 @@
     teken($('p-kern'), D.lagen, { diep, aan: gekozen, icoon: ding });
     $('o-diep').textContent = LAGEN[9 - diep].toen;
     $('kern-kop').textContent = `${L.naam}: ${heb ? heb[0].charAt(0).toLowerCase() + heb[0].slice(1) : 'niet nodig'}`;
-    $('kern-uit').textContent = heb ? heb[1] : ding === 'ring' && gekozen === 5 ? 'Goud ontstaat en verzamelt zich zonder dat er leven aan te pas komt. Alleen de goudsmid en de drager moeten leven.' : 'Een ring kun je met de hand maken. Dat deden mensen al duizenden jaren voor er fabrieken waren.';
+    $('kern-uit').textContent = heb ? heb[1] : ding === 'ring' && gekozen === 5 ? 'Goud ontstaat en verzamelt zich zonder dat er leven aan te pas komt. De mensen die er een ring van maken en hem dragen, horen bij de lagen erboven.' : 'Een ring kun je met de hand maken. Dat deden mensen al duizenden jaren voor er fabrieken waren.';
     $('kern-vak').style.borderColor = L.kleur;
   };
   keuze('dingen', Object.entries(window.DINGEN).map(([k, d]) => [k, d.naam]), ding, k => { ding = k; beeld(); });
@@ -50,7 +50,7 @@
 
   // onderaan de pagina: een eigen ding, uit materialen opgebouwd
   const S = window.STOFFEN, aan = new Set();
-  const VAST = [null, ['Waterstof om sterren van te maken', 'Zonder de waterstof van de oerknal waren er geen sterren gekomen, en dus ook geen andere atomen.'], ['De sterren die de atomen maakten', 'Alles op aarde wat geen waterstof of helium is, komt uit een ster of uit wat een ster achterliet.'], ['Atomen uit dode sterren', 'Koolstof, zuurstof en bijna alle andere atomen in je ding zijn in en door sterren gemaakt.'], ['Een planeet om te staan', 'Het ding en jij hebben allebei een bodem nodig, en stoffen die in de aardkorst bij elkaar zijn gekomen.'], null, null, null, null];
+  const VAST = [null, ['Waterstof om sterren van te maken', 'Zonder de waterstof van de oerknal waren er geen sterren gekomen, en dus ook geen andere atomen.'], ['De sterren die de atomen maakten', 'Alles op aarde wat geen waterstof of helium is, komt uit een ster of uit wat een ster achterliet.'], ['Atomen uit dode sterren', 'Koolstof, zuurstof en bijna alle andere atomen in je ding zijn in en door sterren gemaakt.'], ['Een planeet om op te staan', 'Het ding en jij hebben allebei een bodem nodig, en stoffen die in de aardkorst bij elkaar zijn gekomen.'], null, null, null, null];
   function eigen() {
     const l = VAST.slice(), naam = ($('zelf-naam').value.trim() || 'jouw ding').slice(0, 40);
     for (let k = 1; k <= 8; k++) { const t = [...aan].filter(m => S[m][k]).map(m => S[m][k]), n = [...aan].filter(m => S[m][k]).map(m => S[m].naam); if (t.length) l[k] = [n.length > 1 ? `Nodig voor ${n.length} van je stoffen` : `Nodig voor: ${n[0]}`, t.join(' ')]; }

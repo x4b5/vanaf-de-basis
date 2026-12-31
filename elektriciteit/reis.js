@@ -7,9 +7,9 @@
     ['Koppelnet', '380 kV', 380e3, '#c2281a', 'Een transformator tilt de spanning omhoog. Nu gaat er bijna niets verloren onderweg. In de noordelijke provincies is dit deels 220 kV.', 3],
     ['Regionaal net', '150 kV', 150e3, '#e0452c', 'Een hoogspanningsstation brengt de spanning een trap omlaag, naar 150 kV of 110 kV. Vaak zie je nog masten, soms ligt het al onder de grond.', 3],
     ['Stad en dorp', '10 kV', 10e3, '#ee7b3a', 'Vanaf hier ligt in Nederland vrijwel alles onder de stoep. Er is ruim 112.000 kilometer middenspanning, bijna drie keer de aarde rond.', 3],
-    ['Transformatorhuisje', '400 / 230 V', 230, '#f2b04a', 'Dat kleine gebouwtje in je buurt. Er gaan drie fasen uit, met 400 volt onderling en 230 volt tegenover de nul.', 1],
+    ['Transformatorhuisje', '400 / 230 V', 230, '#f2b04a', 'Dat kleine gebouwtje in je buurt. Er gaan drie draden met spanning uit, de fasen, en een nuldraad voor de terugweg. Tussen twee fasen staat 400 volt, tussen een fase en de nuldraad 230 volt.', 1],
     ['Meterkast', '230 V', 230, '#f2b04a', 'De meter telt, en de automaten en de aardlekschakelaar bewaken. Hier wordt de stroom verdeeld over groepen.', 1],
-    ['Stopcontact', '230 V', 230, '#f2b04a', 'Hier is de stroom op zijn grootst: ruim negen ampère door een draadje van 2,5 vierkante millimeter. De laatste meters zijn dus de zwaarste.', 1]
+    ['Stopcontact', '230 V', 230, '#f2b04a', 'De waterkoker vraagt hier evenveel stroom als in de meterkast, ruim negen ampère. Alleen moet die nu door een dun draadje van 2,5 vierkante millimeter. Voor die ene waterkoker zijn dit dus de zwaarste meters.', 1]
   ];
   let kies = 1;
   function icoon(i, x, y, r) { // midden (x, y), halve breedte r

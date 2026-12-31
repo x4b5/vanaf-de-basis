@@ -49,14 +49,14 @@
       s.r(0, 0, 160, 120, K.lucht); for (let i = 0; i < 12; i++) s.r(i * 16 - 6, 0, 1, 120, '#b9e2f7');
       const plaatje = [(v, x, y) => v.r(x, y, 20, 14, K.blauw).r(x, y + 9, 20, 5, K.geel).r(x + 13, y + 2, 4, 4, K.geel).r(x + 4, y + 5, 2, 7, K.bruin).r(x + 1, y + 3, 8, 3, K.groendiep), (v, x, y) => v.r(x, y, 20, 14, K.lucht).v([[x, y + 14], [x + 8, y + 3], [x + 14, y + 14]], K.paars).v([[x + 8, y + 14], [x + 15, y + 6], [x + 20, y + 14]], K.paarsdiep), (v, x, y) => v.r(x, y, 20, 14, K.oranje).r(x, y + 8, 20, 6, K.blauwdiep).r(x + 7, y + 4, 6, 4, K.geel).r(x + 5, y + 9, 10, 1, K.geel), (v, x, y) => v.r(x, y, 20, 14, K.muntlicht).r(x + 3, y + 5, 4, 9, K.steen).r(x + 8, y + 2, 5, 12, K.geel).r(x + 14, y + 6, 4, 8, K.roze)];
       const kaart = (x, y, n, w) => { s.r(x + 2, y + 2, 46, 30, '#9fcbe3').k(x, y, 46, 30, K.wit); plaatje[w](s, x + 3, y + 3); s.r(x + 25, y + 3, 1, 24, K.g2).k(x + 36, y + 3, 7, 8, [K.roze, K.muntmid, K.geel, K.oranje][w]).r(x + 29, y + 15, 14, 1, K.g3).r(x + 29, y + 19, 14, 1, K.g3).r(x + 29, y + 23, 9, 1, K.g3).k(x + 3, y + 19, 11, 9, K.ti).t(x + 7, y + 21, n, K.wit); };
-      kaart(4, 6, 4, 0); kaart(108, 4, 2, 1); kaart(56, 10, 9, 2); kaart(6, 45, 1, 3); kaart(110, 42, 5, 2); kaart(4, 84, 8, 1); kaart(108, 82, 3, 0);
+      kaart(4, 6, 4, 0); kaart(108, 4, 2, 1); kaart(56, 10, 6, 2); kaart(6, 45, 1, 3); kaart(110, 42, 5, 2); kaart(4, 84, 8, 1); kaart(108, 82, 3, 0);
       s.r(57, 50, 46, 30, K.rozelicht); for (let i = 0; i < 46; i += 6) s.r(57 + i, 49, 4, 2, K.roze).r(57 + i, 80, 4, 2, K.roze); for (let i = 0; i < 30; i += 6) s.r(56, 50 + i, 2, 4, K.roze).r(102, 50 + i, 2, 4, K.roze);
       s.t(69, 57, '7?', K.rozediep, 3); s.k(63, 92, 34, 14, K.roze).t(65, 97, 'OPNIEUW', K.wit);
     },
   };
   window.BIJSCHRIFT = {
-    poorten: 'De motor draait en de rem is los: aan beide voorwaarden is voldaan.', zoeken: 'Eén blik op de M sluit de hele linkerhelft uit.', sorteren: 'Drie gesorteerde stapels worden er één. Alleen de bovenste kaarten hoeven vergeleken te worden.',
-    kluisjes: 'Een garderobe werkt ook zo: het nummer wijst het haakje aan, zonder zoeken.', internet: 'Nummer 7 ontbreekt en wordt opnieuw gevraagd.'
+    poorten: 'De motor draait en de rem is los. Aan beide voorwaarden is voldaan, dus deze auto mag wegrijden.', zoeken: 'In het midden van dit adresboek staat de M. Zoek je een naam die verder in het alfabet ligt, dan kun je de hele linkerhelft overslaan.', sorteren: 'Hier worden drie gesorteerde stapels tegelijk samengevoegd, in het proefje steeds twee. Je hoeft alleen de bovenste kaarten te vergelijken, want die komen in hun stapel het eerst.',
+    kluisjes: 'In een garderobe staat op je bonnetje het nummer van het haakje. Je vindt je jas dus zonder alle jassen langs te gaan.', internet: 'De ontvanger ziet aan de nummers dat kaart 7 ontbreekt en vraagt de afzender om die opnieuw te sturen.'
   };
 
   /* Vier plekken van 100 bij 84 pixels. Naast elkaar sluiten ze aan: de grond ligt op 60 en de kabel op 72.

@@ -33,18 +33,18 @@
   window.addEventListener('rij', () => alle(document, '.rij [data-w]').forEach(k => { k.classList.toggle('aan', Denk.rij[k.dataset.w]); k.setAttribute('aria-pressed', Denk.rij[k.dataset.w]); }));
 
   const ZIN = {
-    steen: ['Dat een steen iets ervaart is een serieus standpunt: panpsychisme, ervaring als grondeigenschap van alle materie.', 'Geen ervaring bij de steen. De meeste filosofen zijn het daarmee eens.'],
+    steen: ['Sommige filosofen denken dat ook. Volgens hen zit er in alles wat bestaat een klein beetje ervaring, zelfs in een steen. Dat standpunt heet panpsychisme.', 'Geen ervaring bij de steen. De meeste filosofen zijn het daarmee eens.'],
     thermostaat: ['Een thermostaat meet en regelt. Als dat genoeg is voor ervaring, dan is ervaring overal in de techniek.', 'De thermostaat reageert op kou zonder die te ervaren. Reageren alleen is voor jou dus niet genoeg.'],
-    boom: ['Een boom reageert op licht, droogte en vraat. Voor jou volstaat dat, ook zonder zenuwstelsel.', 'Een boom reageert op zijn omgeving, maar heeft geen zenuwstelsel. Als dat je reden is, geldt die ook voor de chatbot.'],
+    boom: ['Een boom reageert op licht, op droogte en op dieren die van hem eten. Voor jou is dat genoeg om iets te ervaren, ook zonder zenuwstelsel.', 'Een boom reageert op zijn omgeving, maar heeft geen zenuwstelsel. Als dat je reden is, geldt die ook voor de chatbot.'],
     hommel: ['Hommels hebben zeer kleine hersenen. Omvang is voor jou dus niet beslissend.', 'Geen ervaring bij de hommel. Onderaan de pagina staat onderzoek dat daar twijfel over zaait.'],
     hond: ['Bijna iedereen zegt ja bij de hond, zonder dat hij het ooit heeft verteld. Je leidt het af uit gedrag, bouw en verwantschap.', 'Geen ervaring bij de hond. In de zeventiende eeuw beschreef René Descartes dieren ook als een soort machines.'],
     baby: ['Een baby kan er niets over zeggen. Taal is voor jou dus geen voorwaarde.', 'Geen ervaring bij de baby. Dan moet er later een moment zijn waarop die begint.'],
-    buur: ['Je neemt aan dat zij ervaart zoals jij. Strikt bewijs is er niet: dit is het probleem van andere geesten.', 'Strikt genomen heb je er geen bewijs voor. Wie dit volhoudt, komt uit bij het solipsisme: alleen ik besta zeker.'],
+    buur: ['Je neemt aan dat zij ervaart zoals jij. Bewijzen kun je dat niet, want je kunt niet in haar hoofd meevoelen. Filosofen noemen dat het probleem van andere geesten.', 'Geen ervaring bij je buurvrouw. Bewijzen dat zij iets ervaart, kun je inderdaad niet. Wie daarom aan alle anderen twijfelt, komt uit bij het solipsisme: de gedachte dat alleen je eigen geest zeker bestaat.'],
     chatbot: ['Ervaring bij de chatbot. Ga na wat de doorslag gaf: wat hij zegt of hoe hij in elkaar zit.', 'Geen ervaring bij de chatbot, terwijl hij beter praat dan de hond en de baby. Iets anders dan taal geeft dus de doorslag.'],
-    jij: ['Dit oordeel staat vast. Descartes merkte op dat je aan alles kunt twijfelen, behalve aan het feit dat je twijfelt.']
+    jij: ['Dat jij iets ervaart, staat voor jezelf vast. Daarom kun je dit licht niet uitzetten. De filosoof René Descartes merkte in de zeventiende eeuw op dat je aan alles kunt twijfelen, behalve aan het feit dat je twijfelt.']
   };
   maakRij($('rij'), w => { $('rij-tekst').textContent = w.vast ? ZIN.jij[0] : ZIN[w.id][Denk.rij[w.id] ? 0 : 1]; });
-  $('rij-tekst').textContent = 'Alleen van jezelf weet je het rechtstreeks. Bij al het andere is het een gevolgtrekking.';
+  $('rij-tekst').textContent = 'Alleen van jezelf weet je zeker dat je iets ervaart, daarom brandt jouw licht al. Bij alle anderen leid je het af uit wat je ziet en hoort.';
 
   /* ---------- redenen ---------- */
   const NAMEN = { praat: 'Praten als een mens bewijst dat er iemand is', tekens: 'Tekens verwerken is geen begrijpen', chips: 'Ervaring vereist hersenen', binnen: 'Binnenin is geen gevoel te vinden', kiest: 'Een berekening is geen eigen keuze' };
@@ -110,10 +110,10 @@
   $('klep').addEventListener('click', () => {
     klep = !klep; $('klep').setAttribute('aria-pressed', klep); $('klep').textContent = klep ? 'Verberg het mechaniek' : 'Toon het mechaniek';
     $('eliza').classList.toggle('open', klep); $('na-klep').hidden = false; $('eliza').scrollTop = $('eliza').scrollHeight;
-    $('klep-tekst').textContent = klep ? 'Onder elk antwoord staat nu de regel die het voortbracht.' : 'Het mechaniek is weer verborgen. De antwoorden zijn dezelfde, alleen jouw kennis verschilt.';
+    $('klep-tekst').textContent = klep ? 'Onder elk antwoord staat nu de regel die het voortbracht.' : 'Het mechaniek is weer verborgen. De antwoorden zijn niet veranderd, maar jij weet nu dat er alleen vaste regels achter zitten. Let op of ze daardoor anders overkomen.';
   });
   groep($('turing-kies'), 't', k => {
-    $('turing-tekst').innerHTML = (k === 'mens' ? 'De fout wijst op een mens: de juiste som is 105721.' : 'De juiste som is 105721, dus een machine zou zich hebben verrekend.') + ' Turing schreef dat een machine expres fouten moet maken en moet wachten om niet op te vallen. Het antwoord bewijst dus niets.<br><br>In 2025 slaagde een taalmodel. GPT-4.5 werd na vijf minuten in 73 procent van de gevallen als de mens aangewezen, vaker dan de echte mens. Dat lukte met de opdracht om een personage te spelen. Zonder die opdracht was het 36 procent. De test meet daarmee vooral imitatie.';
+    $('turing-tekst').innerHTML = (k === 'mens' ? 'De fout wijst op een mens: de juiste som is 105721.' : 'De juiste som is 105721, dus een machine zou zich hebben verrekend.') + ' Turing schreef dat een machine expres fouten moet maken en moet wachten om niet op te vallen. Het antwoord bewijst dus niets.<br><br>In 2025 slaagde een taalmodel voor een test zoals Turing die beschreef. Het model GPT-4.5 werd na vijf minuten in 73 procent van de gevallen als de mens aangewezen, vaker dan de echte mens. Dat lukte met de opdracht om een personage te spelen. Zonder die opdracht was het 36 procent. De test laat dus vooral zien hoe goed een programma een mens kan nadoen, en niet of het denkt.';
   });
 
   /* ---------- de kamer van Searle ---------- */
@@ -158,8 +158,8 @@
   });
   kamerStap();
   groep($('kamer-kies'), 'k', k => {
-    $('kamer-ant').textContent = k === 'geheel' ? 'Eén hersencel begrijpt ook geen Nederlands, en het geheel van je hersenen wel. Searle antwoordde: leer het regelboek dan uit je hoofd. Dan ben je zelf het hele systeem, en nog weet je niet waar het gesprek over gaat.'
-      : 'Dan krijgt het teken voor ‘kat’ een band met echte katten. Searle antwoordde dat een camera alleen nog meer tekens levert. Critici merken op dat ook ogen alleen elektrische signalen naar de hersenen sturen.';
+    $('kamer-ant').textContent = k === 'geheel' ? 'Volgens deze tegenwerping ben jij maar een onderdeel, en begrijpt het geheel van mens, boek en briefjes wel Chinees. Eén hersencel begrijpt immers ook geen Nederlands, maar al je hersenen samen wel. Searle antwoordde: leer het regelboek dan uit je hoofd. Dan ben je zelf het hele systeem, en nog weet je niet waar het gesprek over gaat.'
+      : 'Als de kamer camera’s en een lichaam heeft, kan ze echte katten zien en het teken voor ‘kat’ daaraan verbinden. Zo zou begrip kunnen ontstaan. Searle antwoordde dat een camera alleen nog meer tekens levert. Critici merken op dat ook ogen alleen elektrische signalen naar de hersenen sturen.';
   });
 
   /* ---------- hersenen vervangen ---------- */
@@ -177,7 +177,7 @@
   const RUIL = {
     hier: n => n === 0 ? 'Er is nog niets vervangen. Schuif naar het punt waar de overgang volgens jou ligt.' : `De overgang ligt dan bij ${n} procent. Eén stap eerder was er volledige ervaring, daarna geen. Voor die grens is geen natuurkundige reden te geven, en aan het gedrag is ze niet te zien.`,
     dooft: () => 'Halverwege voel je dan halve pijn, terwijl je oprecht volle pijn meldt. Je zou je dus stelselmatig vergissen over je eigen ervaring, zonder dat iets in je denken hapert.',
-    blijft: () => 'Dan kan een systeem van chips pijn hebben. Het materiaal is dan geen argument meer, de organisatie nog wel.'
+    blijft: () => 'Dan kan een systeem van chips pijn hebben. Dat een chatbot op chips draait, is dan op zichzelf geen reden meer om ervaring uit te sluiten.'
   };
   const ruilZin = () => { if (Denk.ruil) $('ruil-tekst').textContent = RUIL[Denk.ruil](Number($('deel').value)); };
   $('deel').addEventListener('input', () => { tekenRuil(); if (Denk.ruil === 'hier') ruilZin(); });
@@ -188,7 +188,7 @@
     ['van buiten', 'Het gedrag is hetzelfde. Bij de mens nemen we zonder verder onderzoek pijn aan.'],
     ['het onderdeel', 'Links hersenen, rechts een rek met computers. Beide verbruiken energie en verwerken signalen. Pijn is niet te zien.'],
     ['de bouwstenen', 'Links zenuwcellen, rechts schakelingen. Je ziet patronen van activiteit die met pijn samengaan, maar niet de pijn zelf.'],
-    ['ionkanaal en transistor', 'Links een ionkanaal in het celmembraan, rechts een transistor. Beide gaan open of dicht. Op geen enkel niveau was pijn aan te wijzen, ook niet bij de mens.']
+    ['ionkanaal en transistor', 'Links een ionkanaal, een poortje in de wand van een zenuwcel. Rechts een transistor, een minuscule schakelaar in een chip. Beide laten stroom door of houden die tegen. Op geen enkel niveau was pijn aan te wijzen, ook niet bij de mens.']
   ];
   function tekenDiep() {
     const d = Number($('laag').value), g = (x, t) => `<g transform="translate(${x})">${t}</g>`, m = smal() ? 31 : 17;
@@ -237,7 +237,7 @@
     Denk.raad = { n, k: goed.filter(Boolean).length, wie }; window.dispatchEvent(new Event('raad'));
     const p = Math.round(deel() * 100), laatste = goed[n - 1] ? 'Goed voorspeld.' : 'Fout voorspeld.';
     $('raad-tekst').textContent = !n ? 'Nog geen keuzes gemaakt.' : wie === 'munt' ? `Bij de munt was ${p} procent goed voorspeld. Zonder patroon valt er niets te leren, dus de uitkomst schommelt rond de helft.`
-      : n < 30 ? `${laatste} Nog ${30 - n} keuzes tot de uitslag.` : `${laatste} Na ${n} keuzes is ${p} procent goed voorspeld. ` + (p >= 58 ? 'Je keuzes bevatten een regelmaat waar je waarschijnlijk niet op uit was.' : p >= 45 ? 'Dat is niet duidelijk beter dan toeval. Volgde je een vaste regel, dan was je keuze onvoorspelbaar voor dit programma maar niet willekeurig.' : 'Dat is slechter dan toeval. Een betere voorspeller zou juist dat gebruiken, door steeds het omgekeerde te kiezen.');
+      : n < 30 ? `${laatste} Nog ${30 - n} keuzes tot de uitslag.` : `${laatste} Na ${n} keuzes is ${p} procent goed voorspeld. ` + (p >= 58 ? 'Dat is meer dan de helft. Er kan een patroon in je keuzes zitten, ook als je dat niet wilde. Bij weinig keuzes kan het ook toeval zijn. Ga door: blijft de score zo hoog, dan wordt een patroon steeds waarschijnlijker.' : p >= 45 ? 'Dat is niet duidelijk beter dan toeval. Het programma vond dus geen patroon waar het iets aan had. Dat bewijst niet dat je keuzes willekeurig waren, want een ingewikkeld patroon kan het missen.' : 'Dat is minder dan de helft. Bij weinig keuzes is dat meestal toeval. Blijft de score zo laag, dan doe je vaak het omgekeerde van wat het programma verwacht, en ook dat is een patroon.');
   }
   $('kiest').addEventListener('click', e => { const k = e.target.closest('[data-z]'); if (!k) return; if (wie === 'munt') { keuzes = []; goed = []; wie = 'jij'; } druk(Number(k.dataset.z)); tekenRaad(); });
   $('munt').addEventListener('click', () => { keuzes = []; goed = []; wie = 'munt'; for (let i = 0; i < 100; i++) druk(Math.random() < .5 ? 0 : 1); tekenRaad(); });

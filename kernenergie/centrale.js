@@ -66,7 +66,7 @@
     bouw();
     const smal = vorm === 's', schaal = (svg.clientWidth || 1200) / (smal ? 600 : 1200), maat = Math.max(16, 14.5 / schaal);
     const staven = Number($('c-staven').value), deel = gestopt ? 0 : 1 - staven / 100, koelt = $('koeling').checked, na = NA[Number($('na').value)];
-    const warmte = gestopt ? WARMTE * na[1] : WARMTE * deel;
+    const warmte = gestopt ? WARMTE * na[1] : WARMTE * Math.max(deel, NA[0][1]);
     const stroom = gestopt || !koelt ? 0 : deel < 0.15 ? 0 : STROOM_MAX * deel;
     svg.classList.toggle('stil', !koelt); svg.classList.toggle('geenstoom', stroom === 0);
     svg.style.setProperty('--tempo', f1(0.7 + (1 - deel) * 1.4) + 's');
@@ -84,10 +84,10 @@
     $('stop').textContent = gestopt ? 'Start opnieuw' : 'Noodstop';
     $('na-vak').hidden = !gestopt; $('o-na').textContent = na[0];
     $('c-tekst').textContent = !gestopt
-      ? (!koelt ? 'De pompen staan stil terwijl de reactor draait. In een echte centrale volgt nu automatisch een noodstop.' : deel === 0 ? 'Alle staven zitten erin. De kettingreactie is uit.' : 'De centrale draait. Met de staven regel je het vermogen.')
+      ? (!koelt && deel === 0 ? 'De kettingreactie is uit, maar de pompen staan stil. De nawarmte wordt niet afgevoerd, zodat het water begint te koken.' : !koelt ? 'De pompen staan stil terwijl de reactor draait. In een echte centrale volgt nu automatisch een noodstop.' : deel === 0 ? 'Alle staven zitten erin en de kettingreactie is uit. De splijtstof geeft nog nawarmte. Druk op de noodstop om te zien hoe die in de uren en dagen daarna afneemt.' : deel < 0.15 ? 'De reactor geeft nu te weinig warmte om de turbine stroom te laten maken.' : 'De centrale draait. Met de staven regel je het vermogen.')
       : koelt ? `De kettingreactie stopt binnen enkele seconden. Toch produceert de kern ${na[0]} nog ${getal(warmte)} megawatt warmte. Zolang de pompen draaien, wordt die afgevoerd.`
-      : ['De pompen vallen uit, maar de kern gaat door met verwarmen. Het water begint te koken.', 'Er verdampt meer dan 30.000 liter per uur. Zonder nieuw water komt de kern bloot te liggen.', 'De splijtstof staat droog en smelt. Dit gebeurde in 2011 in Fukushima.', 'Ook na een week is er nog koeling nodig. Daarom is die meervoudig uitgevoerd.'][Number($('na').value)];
-    $('ketels').textContent = gestopt ? `Dat is ${(na[1] * 100).toLocaleString('nl-NL')}% van het volle vermogen.` : '';
+      : ['De pompen vallen uit, maar de kern gaat door met verwarmen. Het water begint te koken.', 'Er verdampt meer dan 30.000 liter per uur. Zonder nieuw water komt de kern bloot te liggen.', 'De splijtstof staat droog en smelt. Dit gebeurde in 2011 in Fukushima.', 'Ook na een week moet de splijtstof nog gekoeld worden. Daarom heeft een centrale meerdere koelsystemen, zodat er bij een storing altijd een ander overblijft.'][Number($('na').value)];
+    $('ketels').textContent = gestopt ? `De splijtstof geeft nu ${(na[1] * 100).toLocaleString('nl-NL')}% van de warmte bij vol vermogen.` : '';
     $('deel-tekst').innerHTML = gekozen ? `<b>${DELEN[gekozen - 1].naam}.</b> ${DELEN[gekozen - 1].tekst}` : 'Klik op een cijfer om te zien wat een onderdeel doet.';
     document.querySelectorAll('#deel-lijst button').forEach((k, i) => k.setAttribute('aria-pressed', gekozen === i + 1));
   }

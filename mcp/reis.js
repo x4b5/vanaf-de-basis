@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id), K = window.Kaart, S = K.stand, paneel = $('paneel');
   const HALTES = [['vraag', 'Opdracht'], ['hoofd', 'AI-app'], ['sporen', 'Koppelen'], ['rollen', 'MCP'], ['letop', 'Toegang'], ['post', 'Mail'], ['agenda', 'Agenda'], ['antwoord', 'Controle'], ['eind', 'Resultaat']];
   const BLIK = { vraag: { x: 330, y: 560, b: 640 }, hoofd: { x: 520, y: 590, b: 660 }, sporen: { x: 1160, y: 550, b: 1720 }, rollen: { x: 1040, y: 560, b: 1000 }, letop: { x: 1620, y: 240, b: 760 }, post: { x: 1760, y: 210, b: 620 }, agenda: { x: 1740, y: 550, b: 640 }, antwoord: { x: 540, y: 570, b: 640 }, eind: { x: 1010, y: 560, b: 1900 }, bestanden: { x: 1640, y: 880, b: 780 } };
-  const STAND = [['Dicht', 'De AI kan er niet bij.'], ['Alleen lezen', 'De AI mag kijken, maar niets veranderen.'], ['Lezen en versturen', 'De AI mag ook mails versturen en weggooien.']];
+  const STAND = [['Dicht', 'De AI kan er niet bij.'], ['Alleen lezen', 'De AI mag kijken, maar niets veranderen.'], ['Lezen en versturen', 'De AI mag je mails lezen en ook zelf mails versturen.']];
   const NAAM = { mail: 'mail', agenda: 'agenda', bestanden: 'bestanden' };
   let nu = 0, verst = 0, dagboek = {};
 
@@ -45,7 +45,7 @@
     const vol = S.a * S.d;
     $('net-a').textContent = S.a; $('net-d').textContent = S.d; $('net-stap').hidden = !S.station;
     $('net-n').textContent = S.station ? S.a + S.d : S.gelegd;
-    $('net-t').textContent = S.station ? `koppelingen met de standaard (${S.a} + ${S.d}). Zonder standaard zijn het er ${vol} (${S.a} × ${S.d}).` : `van de ${vol} koppelingen zijn er gebouwd`;
+    $('net-t').textContent = S.station ? `aansluitingen op de standaard (${S.a} + ${S.d}). Zonder standaard zijn er ${vol} losse koppelingen nodig (${S.a} × ${S.d}).` : `van de ${vol} koppelingen gebouwd`;
     knop('leg', !S.station && S.gelegd < vol); knop('bouw', !S.station); knop('naar-station', S.station);
   }
 
@@ -58,7 +58,7 @@
     b.type = 'button'; b.innerHTML = `<i></i>${d === 'bestanden' && i === 2 ? 'Lezen en wijzigen' : naam}`;
     b.addEventListener('click', () => {
       S.recht[d] = i; rechten(); K.teken();
-      if (d === 'bestanden') trapin(); else if (nu === 4) poort(); else zeg(i === 2 ? 'De AI mag nu versturen. Controleer eerst de geadresseerden.' : 'Zo kan de AI het antwoord wel schrijven, maar niet versturen.', i === 2 ? 'ok' : '');
+      if (d === 'bestanden') trapin(); else if (nu === 4) poort(); else zeg(i === 2 ? 'De AI mag nu versturen. Controleer eerst aan wie de mail gaat.' : 'Zo kan de AI het antwoord wel schrijven, maar niet versturen.', i === 2 ? 'ok' : '');
     });
     v.append(b);
   }));
@@ -73,9 +73,9 @@
     S.wagens = ['vreemd', 'vraag', 'brief']; $('val').hidden = false; rechten(); K.teken();
     const los = S.recht.bestanden > 0;
     K.rijd('bestanden', BLIK.bestanden, () => {
-      if (!los) { dagboek.dicht = true; return zeg('Het model volgde de verborgen opdracht, maar heeft geen toegang tot je bestanden. Er is niets gelekt. Geef hieronder wel toegang om het verschil te zien.', 'ok'); }
+      if (!los) { dagboek.dicht = true; return zeg('Het model volgde de verborgen opdracht, maar heeft geen toegang tot je bestanden. Er is niets gelekt. Geef hierboven wel toegang om het verschil te zien, of ga verder met de knop ‘Het model negeert de verborgen opdracht’.', 'ok'); }
       dagboek.kwijt = true; S.wagens = ['vreemd', 'map', 'map'];
-      K.rijd('weg', { x: 1040, y: 860, b: 900 }, () => zeg('De AI had toegang tot je bestanden en stuurde ze naar de onbekende. Het model maakte in beide gevallen dezelfde fout. Alleen de rechten bepaalden de schade.', 'fout'));
+      K.rijd('weg', { x: 1040, y: 860, b: 900 }, () => zeg('De AI had toegang tot je bestanden en stuurde ze naar de onbekende. Daar is geen mail voor nodig: ook als een AI-app een webadres opent, kan ze gegevens meesturen. Zonder toegang tot je bestanden had het model dezelfde fout gemaakt, maar was er niets gelekt. Ga verder met de knop ‘Het model negeert de verborgen opdracht’.', 'fout'));
     }, los ? 0 : 290);
   }
 
@@ -88,7 +88,7 @@
     'naar-station': () => { S.a = S.d = 3; S.wagens = ['vraag']; K.teken(); reis(3, 'station'); },
     tool: b => {
       const t = b.dataset.tool;
-      if (t === 'zoek') { zeg('Dat klopt. De AI-app roept de tool aan en stuurt het verzoek naar de mailserver.', 'ok'); setTimeout(() => { if (nu === 3) reis(4, 'mail', 260); }, rustig() ? 0 : 900); }
+      if (t === 'zoek') { zeg('Dat klopt. De AI-app roept de tool aan en stuurt het verzoek naar de MCP-server van je mail.', 'ok'); setTimeout(() => { if (nu === 3) reis(4, 'mail', 260); }, rustig() ? 0 : 900); }
       else { dagboek.tool = true; zeg(t === 'stuur' ? 'Dat kan nog niet: het model weet nog niet wat Anna vroeg.' : 'Dan is de mail van Anna weg voordat iemand hem heeft gelezen.', 'fout'); }
     },
     'door-poort': () => { if (!S.recht.mail) { zeg('Zonder toegang kan de server geen mails ophalen. Kies eerst een ruimer recht.', 'fout'); return; } if (S.recht.mail === 2) dagboek.ruim = true; reis(5, 'mail', 0, K.lengte('mail') - 260); },
@@ -97,8 +97,8 @@
     'naar-app': () => { S.wagens = ['vraag', 'tijd', 'brief', 'vreemd']; reis(7, 'app'); },
     streep: b => { b.hidden = true; S.wagens = ['vraag', 'tijd', 'brief']; K.zetTrein(); dagboek.streep = true; zeg('De onbekende afzender is verwijderd.', 'ok'); paneel.focus({ preventScroll: true }); },
     verstuur: () => {
-      if (S.recht.mail < 2) return zeg('De AI mag je mail alleen lezen. Versturen vraagt een ruimer recht. Dat is nu te overzien, want de tekst en de ontvanger staan vast.', 'fout');
-      if (!$('antwoord').querySelector('.adres.vreemd').hidden) { dagboek.bijna = true; return zeg('Er staat een tweede ontvanger bij. Die is door de verborgen opdracht in de mail toegevoegd.', 'fout'); }
+      if (S.recht.mail < 2) return zeg((S.recht.mail ? 'De AI mag je mail alleen lezen.' : 'De AI kan nu helemaal niet bij je mail.') + ' Voor versturen moet je meer toestaan. Dat kun je nu goed beoordelen, omdat je de tekst en de ontvangers voor je ziet.', 'fout');
+      if (!$('antwoord').querySelector('.adres.vreemd').hidden) { dagboek.bijna = true; return zeg('Er staat een tweede ontvanger bij: de onbekende afzender van de misleidende mail. Het model stuurde geen bestanden mee, maar nam wel het adres uit die mail over, terwijl jij alleen om een antwoord aan Anna vroeg. Haal de onbekende weg.', 'fout'); }
       if (K.bezig()) return; paneel.parentNode.classList.add('onderweg'); S.wagens = ['brief', 'tijd']; K.rijd('verstuur', BLIK.post, () => { S.wagens = ['vraag', 'brief']; reis(8, 'terug'); });
     },
     opnieuw: () => { verst = 0; S.station = false; S.gelegd = 0; open(0, true); }
@@ -107,11 +107,12 @@
   function verslag() {
     const r = [];
     if (dagboek.gok) r.push(['let', 'Het model antwoordde eerst zonder de mail, en verzon de inhoud.']);
-    if (dagboek.tool) r.push(['let', 'Je koos eerst een andere tool. Lezen gaat vóór handelen, omdat lezen omkeerbaar is.']);
-    r.push(dagboek.ruim ? ['let', 'Je mail stond al open voor versturen toen lezen genoeg was.'] : ['ok', 'Je gaf je mail eerst alleen vrij om te lezen, en pas later om te versturen.']);
-    if (dagboek.kwijt) r.push(['fout', 'De verborgen opdracht kreeg je bestanden te pakken. Eén ruim recht was genoeg.']); else if (dagboek.dicht) r.push(['ok', 'De verborgen opdracht had geen gevolg, omdat je bestanden waren afgeschermd.']);
+    if (dagboek.tool) r.push(['let', 'Je koos eerst een tool die mails verstuurt of verwijdert. Laat een AI liever eerst lezen, want daarmee verandert er niets.']);
+    if (dagboek.ruim) r.push(['let', 'Je mail stond al open voor versturen toen lezen genoeg was.']); else if (S.recht.mail === 2) r.push(['ok', 'Je gaf je mail eerst alleen vrij om te lezen, en pas later om te versturen.']);
+    if (dagboek.kwijt) r.push(['fout', 'De onbekende afzender kreeg je bestanden, omdat jij de AI daar toegang toe had gegeven.']); else if (dagboek.dicht) r.push(['ok', 'De verborgen opdracht had geen gevolg, omdat je bestanden waren afgeschermd.']);
     if (S.recht.bestanden) r.push(['let', 'Je bestanden staan nog steeds open, terwijl deze taak ze nooit nodig had.']);
-    r.push(dagboek.bijna ? ['let', 'Je verstuurde bijna ook iets naar een onbekende. De controle hield dat tegen.'] : ['ok', 'Je haalde de onbekende uit het antwoord voordat het wegging.']);
+    if (dagboek.bijna) r.push(['let', 'Je verstuurde bijna ook iets naar een onbekende. De controle hield dat tegen.']); else if (dagboek.streep) r.push(['ok', 'Je haalde de onbekende uit het antwoord voordat het wegging.']);
+    if (!r.length) r.push(['let', 'Je hebt de route nog niet gevolgd. Begin bij de opdracht om je eigen keuzes hier terug te zien.']);
     $('verslag').innerHTML = r.map(([k, t]) => `<li class="${k}">${t}</li>`).join('');
   }
 

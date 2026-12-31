@@ -5,9 +5,9 @@
 
   /* ---- de Blochbol: een poort is een draaiing van de vector r om een as ---- */
   const POORT = {
-    H: { as: [W, 0, W], hoek: Math.PI, m: ['1/√2', '1/√2', '1/√2', '−1/√2'], t: 'H legt de pijl van een pool op de evenaar: half kans op 0, half op 1. Nog een keer H brengt hem precies terug.' },
-    X: { as: [1, 0, 0], hoek: Math.PI, m: ['0', '1', '1', '0'], t: 'X verwisselt 0 en 1, zoals een NOT-poort in een gewone chip.' },
-    Z: { as: [0, 0, 1], hoek: Math.PI, m: ['1', '0', '0', '−1'], t: 'Z draait de pijl een halve slag om de verticale as. De kansen op 0 en 1 blijven gelijk, de richting verandert.' },
+    H: { as: [W, 0, W], hoek: Math.PI, m: ['1/√2', '1/√2', '1/√2', '−1/√2'], t: 'H kantelt de pijl. Stond hij recht omhoog of omlaag, dan ligt hij nu opzij en is de kans op 0 en op 1 elk 50%. Lag hij door een eerdere H al opzij, dan staat hij nu weer recht. Zonder Z ertussen komt hij terug waar hij begon, met één keer Z ertussen komt hij precies aan de andere kant uit.' },
+    X: { as: [1, 0, 0], hoek: Math.PI, m: ['0', '1', '1', '0'], t: 'X verwisselt 0 en 1. Een kans van 100% op 0 wordt dus een kans van 100% op 1.' },
+    Z: { as: [0, 0, 1], hoek: Math.PI, m: ['1', '0', '0', '−1'], t: 'Z draait de pijl een halve slag om de verticale as. De kansen op 0 en 1 veranderen daardoor niet, alleen de richting. Staat de pijl recht omhoog of omlaag, dan zie je niets veranderen.' },
     S: { as: [0, 0, 1], hoek: Math.PI / 2, m: ['1', '0', '0', 'i'], t: 'S draait een kwartslag om de verticale as.' },
     T: { as: [0, 0, 1], hoek: Math.PI / 4, m: ['1', '0', '0', 'e<sup>iπ/4</sup>'], t: 'T draait een achtste slag om de verticale as. Met H, T en een poort tussen twee qubits (CNOT) kun je elke quantumberekening zo dicht benaderen als je wilt.' }
   };
@@ -74,10 +74,10 @@
       s += T.tekst(x0, y0 + S + 28, `kans ${Math.round(p * 100)}%`, 20, 'font-weight="700"');
     });
     svg.innerHTML = s;
-    $('paden-tekst').innerHTML = kijk ? 'Door de meting ligt vast welk pad is genomen. Je telt nu geen pijlen meer op, maar kansen. Elke uitkomst krijgt 50%, waar de schuif ook staat. Dit is wat ruis met een quantumcomputer doet.'
-      : g === 0 ? 'Voor uitkomst 0 wijzen de pijlen dezelfde kant op. Voor uitkomst 1 heffen ze elkaar op. Twee keer H is dus terug bij af. Verschuif de fase.'
-      : g === 180 ? 'Een halve slag, en alles is omgedraaid. Nu dooft uitkomst 0 uit. Tussendoor was daar niets van te meten: de kansen stonden daar steeds op half om half.'
-      : `Tel de groene en de roze pijl op: dat is de dunne pijl. Hoe langer die is, hoe groter de kans. Uitkomst 0 krijgt nu ${Math.round(k0 * 100)}%.`;
+    $('paden-tekst').innerHTML = kijk ? 'Door de meting ligt vast welk pad is genomen. Je telt nu geen pijlen meer op, maar kansen. Elke uitkomst krijgt 50%, waar de schuif ook staat. Hetzelfde gebeurt als iets uit de omgeving, zoals warmte of licht, de qubit tijdens de berekening verstoort.'
+      : g % 360 === 0 ? 'Voor uitkomst 0 wijzen de pijlen dezelfde kant op. Voor uitkomst 1 heffen ze elkaar op. Na twee keer H is de qubit dus zeker weer 0. Verschuif de fase om te zien hoe de kansen veranderen.'
+      : g === 180 ? 'De fase is een halve slag gedraaid. Nu heffen de pijlen elkaar op bij uitkomst 0, en is de uitkomst zeker 1. Vóór de tweede H was dat nog niet te meten: daar waren beide kansen 50%, bij elke stand van de schuif.'
+      : `De dunne donkere pijl is de groene en de roze pijl bij elkaar opgeteld. Hoe langer hij is, hoe groter de kans op die uitkomst. Uitkomst 0 krijgt nu ${Math.round(k0 * 100)}%.`;
   }
   $('fi').addEventListener('input', () => { interferentie(); dispatchEvent(new CustomEvent('golffase', { detail: $('fi').value * Math.PI / 180 })); });
   document.querySelectorAll('[data-kijk]').forEach(b => b.addEventListener('click', () => { kijk = b.dataset.kijk === '1'; document.querySelectorAll('[data-kijk]').forEach(k => k.setAttribute('aria-pressed', k === b)); interferentie(); }));

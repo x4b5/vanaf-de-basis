@@ -4,7 +4,7 @@
   const { K, nl, tekst, lijn, vak, pad, rond, zet, schuif, zeg, $ } = Teken;
   let nat = true;
   const s = schuif('zuil-n', v => v + (v === 1 ? ' paar' : ' paar'), () => { teken(); toon(); });
-  const DOEN = [[1.8, 'een rood ledje', K.rood], [3, 'een wit ledje', '#fff'], [5, 'een telefoonlader', '#cfd8e6'], [12, 'een autolamp', K.oranje]];
+  const DOEN = [[1.8, 'een rood ledje', K.rood], [3, 'een wit ledje', '#fff'], [5, 'een telefoon', '#cfd8e6'], [12, 'een autolamp', K.oranje]];
   const teken = zet('p-zuil', b => {
     const n = s.v, U = nat ? n * .76 : 0, d = 15, h = 24 * d + 74, onder = h - 34, x = b < 480 ? 78 : b * .24, br = b < 480 ? 104 : 150; let t = vak(0, 0, b, h, '#fff');
     t += lijn(x - br / 2 - 8, onder + 3, x - br / 2 - 8, onder - 24 * d - 6, '#bda78f', 6) + lijn(x + br / 2 + 8, onder + 3, x + br / 2 + 8, onder - 24 * d - 6, '#bda78f', 6) + vak(x - br / 2 - 22, onder, br + 44, 12, '#d8b48c', 3, K.bruin, 2);

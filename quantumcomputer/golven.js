@@ -17,7 +17,7 @@
     $('meetpunt').style.left = m.x / BW * 100 + '%'; $('meetpunt').style.top = m.y / BH * 100 + '%';
     $('meetpunt').setAttribute('aria-label', `Meetpunt, uitwijking ${Math.round(A * 100)}% van het maximum. Verplaats met de pijltjestoetsen.`);
     $('o-golf').textContent = Math.round(A * 100) + '%';
-    $('golf-tekst').textContent = `Faseverschil: ${T.vast(Math.abs(v))} golflengte. ` + (A < .08 ? 'Een oneven aantal halve golflengtes, dus top valt op dal.' : A > .95 ? 'Vrijwel een heel aantal golflengtes, dus top valt op top.' : 'De golven heffen elkaar deels op.');
+    $('golf-tekst').textContent = (Math.abs(v) < .005 ? 'De twee golven lopen hier precies gelijk. ' : `De ene golf loopt hier ${T.vast(Math.abs(v))} golflengte voor op de andere. `) + (A < .08 ? 'Daardoor valt de top van de ene golf op het dal van de andere en blijft het water bijna stil.' : A > .95 ? 'De toppen vallen hier dus samen of bijna samen, en de golven versterken elkaar.' : 'De golven heffen elkaar deels op.');
     if (T.rustig()) water(1);
   }
   function klok(nu) { if (!inZicht) return; water(nu / 420); requestAnimationFrame(klok); }

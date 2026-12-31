@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../stijl/plaat.css?v=1" />
     <link rel="stylesheet" href="../stijl/helder.css?v=18" />
     <link rel="stylesheet" href="veilig.css?v=6" />
-    <link rel="stylesheet" href="onderdelen.css?v=4" />
+    <link rel="stylesheet" href="onderdelen.css?v=5" />
     <link rel="stylesheet" href="diepte.css?v=1" />
   </head>
   <body>
@@ -24,10 +24,10 @@
         </nav>
         <h1>Inloggen, van wachtwoord tot passkey</h1>
         <p class="lede">
-          Een wachtwoord moet je bij elk gebruik prijsgeven. Wie meekijkt of een nagemaakte site bouwt, heeft het ook. Nieuwere methoden bewijzen wie je bent zonder het geheim te versturen. Acht manieren, van zwak naar sterk.
+          Een wachtwoord vul je elke keer opnieuw in. Doe je dat op een nagemaakte site, dan heeft de oplichter het ook en kan hij in je account. Bij nieuwere methoden, zoals een passkey, verstuur je geen geheim meer, dus valt er ook niets te stelen. Deze pagina vergelijkt acht manieren van inloggen, van zwak naar sterk.
         </p>
         <div class="leeswijzer">
-          <p>De hoofdtekst leest zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
+          <p>De gewone tekst kun je volgen zonder voorkennis. Formules, onderzoek en rekenmodellen staan ingeklapt.</p>
           <button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button>
         </div>
       </div>
@@ -41,9 +41,9 @@
         <p class="lab-soort">Zelf proberen</p>
         <h2 id="ladder-kop">Welke aanval houdt welke methode tegen?</h2>
         <p>
-          Aan een inlogscherm zie je niet hoe sterk het is.</p>
+          Er zijn verschillende manieren om in te breken op een account, en niet elke manier van inloggen houdt ze allemaal tegen. Aan een inlogscherm zie je dat niet.</p>
         <p class="kijkwijzer">De acht methoden staan hier op volgorde. Schuif omhoog en kijk welke van de vijf aanvallen dan nog werkt.
-         Komt een rode balk boven het poppetje uit, dan werkt die aanval nog.</p>
+         Jij bent het poppetje op de ladder. Reikt een rode balk tot jouw trede of hoger, dan werkt die aanval bij jou nog.</p>
         <div class="ladder-vlak">
           <svg viewBox="0 -26 860 486" role="img" aria-label="Een ladder met acht treden naast een muur. Vijf aanvallen reiken elk tot een bepaalde hoogte.">
             <g data-aanvallen=""></g>
@@ -57,12 +57,12 @@
         <label for="trede-schuif">Jij staat op trede <output id="trede-uit" for="trede-schuif">1</output></label>
         <input type="range" id="trede-schuif" min="1" max="8" step="1" value="1" />
         <p class="uitkomst" data-uit="" aria-live="polite"></p>
-        <p>Tot en met trede 5 log je in met een geheim dat je kunt doorgeven, dus ook aan de verkeerde. Vanaf trede 6 verlaat het geheim je toestel niet meer. Daar zit het grote verschil.</p>
+        <p>De tekening laat alleen deze vijf aanvallen zien. Er zijn er meer. Een schadelijk programma op je eigen computer staat er bijvoorbeeld niet bij, en daar helpt ook de hoogste trede niet altijd tegen.</p>
         <p><b>Vraag.</b> Vanaf welke trede werkt een nepsite niet meer?</p>
         <details>
           <summary>Antwoord en toelichting</summary>
           <p>
-            Dat is trede 6, de passkey. Een code uit een app houdt al veel tegen, maar jij kunt die code nog op een nepsite intypen. Een passkey werkt alleen op het echte adres.
+            Dat is trede 6, de passkey. Een code uit een app houdt al veel tegen, maar jij kunt die code nog op een nepsite intypen. Bij een passkey gaat het geheim nooit naar een site. Je toestel bewijst alleen dat het de sleutel heeft, en doet dat alleen op het echte adres.
             Tegen iemand die jou overhaalt om zelf geld over te maken, helpt geen enkele trede. Daarvoor heb je een afspraak nodig, geen slot.
           </p>
         </details>
@@ -71,7 +71,7 @@
         <summary>Hoeveel houdt elke trede tegen? Gemeten bij Google</summary>
         <div class="diep-in">
           <p>Google en twee universiteiten bekeken een jaar lang pogingen om accounts over te nemen. Ze telden bij welk deel de extra controle standhield.</p>
-          <div class="tabel "><table><thead><tr><th scope="col">Extra controle</th><th scope="col">Automatische aanval</th><th scope="col">Massale phishing</th><th scope="col">Gerichte aanval</th></tr></thead><tbody><tr><th scope="row">Code per sms</th><td>100%</td><td>96%</td><td>76%</td></tr><tr><th scope="row">Vraag op je telefoon</th><td>100%</td><td>99%</td><td>90%</td></tr><tr><th scope="row">Alleen een bekend telefoonnummer</th><td>100%</td><td>99%</td><td>66%</td></tr></tbody></table></div>
+          <div class="tabel "><table><thead><tr><th scope="col">Extra controle</th><th scope="col">Automatische aanval</th><th scope="col">Massale phishing</th><th scope="col">Gerichte aanval</th></tr></thead><tbody><tr><th scope="row">Code per sms</th><td>100%</td><td>96%</td><td>76%</td></tr><tr><th scope="row">Vraag op je telefoon</th><td>100%</td><td>99%</td><td>90%</td></tr><tr><th scope="row">Alleen een telefoonnummer voor herstel, gekoppeld aan het account</th><td>100%</td><td>99%</td><td>66%</td></tr></tbody></table></div>
           <p>Van de mensen die alleen een beveiligingssleutel gebruikten, werd niemand slachtoffer van gerichte phishing. Dat past bij het mechanisme: een code kun je aan iemand geven, een handtekening voor het juiste adres niet.</p>
           <p>Lees de tabel met twee kanttekeningen. Het zijn percentages van aanvallen die Google herkende, dus gemiste aanvallen tellen niet mee. En de cijfers komen uit 2019. Phishingsites die een code direct doorsturen, zijn sindsdien gewoner geworden, zodat het cijfer voor sms nu eerder lager dan hoger zal zijn.</p>
           <p>Bron: <a href="https://research.google/pubs/evaluating-login-challenges-as-a-defense-against-account-takeover/" target="_blank" rel="noopener">Doerfler e.a., Evaluating Login Challenges as a Defense Against Account Takeover (2019)</a>, met de percentages in de <a href="https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html" target="_blank" rel="noopener">samenvatting van Google</a>.</p>
@@ -100,7 +100,7 @@
         <details>
           <summary>Antwoord en toelichting</summary>
           <p>
-            Open lukt het in een minuut: je ziet welke pin te hoog of te laag staat. Dicht weet je alleen dat het niet past, niet waar het aan ligt. Met vijf pinnen van zes hoogtes
+            Zolang je in het slot kunt kijken, lukt het in een minuut: je ziet welke pin te hoog of te laag staat. Is de behuizing dicht, dan weet je alleen dat de sleutel niet past, niet waar het aan ligt. Met vijf pinnen van zes hoogtes
             zijn er 6 × 6 × 6 × 6 × 6 = 7.776 sleutels mogelijk. Eén pin erbij maakt dat zes keer zo veel. Zo werkt een wachtwoord ook: een goede site zegt alleen “klopt niet”, en elk
             extra teken vermenigvuldigt het aantal mogelijkheden. Een computer probeert alleen veel sneller dan jij. Hoe snel, zie je hieronder.
           </p>
@@ -108,13 +108,13 @@
       </section>
       <div class="vooraan" data-vooraan="">
         <aside class="kort">
-          <p><strong>In het kort:</strong> het veiligst log je in met een passkey: je vinger, je gezicht of de pincode van je telefoon. Het zwakst is één wachtwoord voor alles.</p>
+          <p><strong>In het kort:</strong> met een passkey log je sterk beveiligd in, met je vinger, je gezicht of de pincode van je telefoon. Alleen een losse beveiligingssleutel is nog sterker. Het zwakst is één wachtwoord voor alles.</p>
         </aside>
         <div class="naardoen" data-zelf-doen="">
           <p class="kopje">Zelf doen</p>
           <ul>
-            <li><a href="een-avond.html">Installeer een wachtwoordmanager</a><span class="waar">Dit is stap 3 op de pagina ‘Ik heb één avond’.</span></li>
-            <li><a href="een-avond.html">Zet een tweede slot op je e-mail</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb één avond’.</span></li>
+            <li><a href="een-avond.html#stap-wachtwoordmanager">Installeer een wachtwoordmanager</a><span class="waar">Dit is stap 3 op de pagina ‘Ik heb één avond’.</span></li>
+            <li><a href="een-avond.html#stap-mail-tweede-slot">Zet een tweede slot op je e-mail</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb één avond’.</span></li>
           </ul>
         </div>
       </div>
@@ -142,7 +142,7 @@
       <details class="diep">
         <summary>Waarom een nepsite niets aan een passkey heeft: de handtekening</summary>
         <div class="diep-in">
-          <p>Je toestel maakt voor elke site een eigen sleutelpaar. De geheime sleutel d blijft op het toestel, de publieke sleutel Q gaat naar de site. Bij de gebruikelijke methode, ECDSA op de kromme P-256, hangen ze zo samen:</p>
+          <p>Je toestel maakt voor elke site een eigen sleutelpaar. De geheime sleutel d gaat nooit naar de site, de publieke sleutel Q gaat naar de site. Bij de gebruikelijke methode, ECDSA op de kromme P-256, hangen ze zo samen:</p>
           <div class="formule"><math display="block"><mrow><mi>Q</mi><mo>&#x0003D;</mo><mi>d</mi><mo>&#x000B7;</mo><mi>G</mi></mrow></math><p>G is een vast punt op de kromme. Van d naar Q rekenen is eenvoudig. Voor de weg terug is met gewone computers geen methode bekend die binnen een bruikbare tijd klaar is.</p></div>
           <p>Bij het inloggen stuurt de site een willekeurig getal, de <b>uitdaging</b>. De browser zet er het adres bij waar je echt bent, en je toestel zet een handtekening onder het geheel. De site controleert dus drie dingen: de handtekening, het adres en de uitdaging. Hieronder rekent je browser dat werkelijk uit.</p>
           <div class="model" data-model="zegel"><p>Wat doet de site met deze handtekening?</p><div class="keus" role="group" aria-label="Situatie"><button type="button" data-geval="echt" aria-pressed="true">Je bent op de echte site</button><button type="button" data-geval="nep" aria-pressed="false">Je bent op een nepsite</button><button type="button" data-geval="omzet" aria-pressed="false">De nepsite verandert het adres</button><button type="button" data-geval="oud" aria-pressed="false">Een oude handtekening opnieuw</button></div><p class="regels" id="ze-uit"></p><p class="antwoord" aria-live="polite"></p></div>
@@ -164,23 +164,23 @@
         <li>Je telefoon of computer vraagt om je vinger, je gezicht of je pincode. Bevestig dat.</li>
       </ol>
       <p>Gelukt? Dan vraagt de site de volgende keer om je vinger, gezicht of pincode, en niet meer om je wachtwoord.</p>
-      <p>Vraagt een site zelf of je een passkey wilt maken? Zeg dan ja.</p>
+      <p>Vraagt een site zelf of je een passkey wilt maken? Zeg dan ja als je op je eigen telefoon of computer zit. Doe het niet op een geleende of gedeelde computer.</p>
       <div class="naardoen" data-zelf-doen="">
         <p class="kopje">Zelf doen</p>
         <ul>
-          <li><a href="een-avond.html">Geef je e-mail een nieuw, lang wachtwoord</a><span class="waar">Dit is stap 1 op de pagina ‘Ik heb één avond’.</span></li>
-          <li><a href="een-weekend.html">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
+          <li><a href="een-avond.html#stap-mail-wachtwoord">Geef je e-mail een nieuw, lang wachtwoord</a><span class="waar">Dit is stap 1 op de pagina ‘Ik heb één avond’.</span></li>
+          <li><a href="een-weekend.html#stap-accounts-tweede-slot">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
         </ul>
       </div>
       <h2 id="wat-als-ik-mijn-telefoon-of-sleutel-kwijtraak">Wat als ik mijn telefoon of sleutel kwijtraak?</h2>
       <p>Dan kom je weer binnen met wat je vooraf hebt geregeld. Regel het dus nu, niet pas als het weg is.</p>
       <ul>
         <li>
-          <strong>Herstelcodes op papier.</strong> Een site geeft je die één keer. Met zo’n code kom je binnen zonder je telefoon of sleutel. Bewaar ze in je noodpakket, nooit
+          <strong>Herstelcodes op papier.</strong> Een site geeft je die één keer. Met zo’n code kom je binnen zonder je telefoon of sleutel. Bewaar ze op papier in je noodpakket. Als je buitengesloten bent, kun je immers niet bij wat je online bewaart. Zet ze dus nooit
           binnen de dienst die ze moeten redden.
         </li>
         <li>
-          <strong>Een tweede sleutel.</strong> Met één sleutel is één sleutel kwijt ook één account kwijt. Meld daarom altijd twee sleutels aan. Eén aan je sleutelbos, één in de
+          <strong>Een tweede sleutel.</strong> Een beveiligingssleutel is een klein stickje waarmee je inlogt (zie trede 7). Heb je er maar één en raak je die kwijt, dan kun je je account kwijt zijn. Meld daarom altijd twee sleutels aan. Eén aan je sleutelbos, één in de
           la.
         </li>
         <li>
@@ -191,8 +191,8 @@
       <div class="naardoen" data-zelf-doen="">
         <p class="kopje">Zelf doen</p>
         <ul>
-          <li><a href="een-weekend.html">Schrijf je herstelcodes op papier</a><span class="waar">Dit is stap 4 op de pagina ‘Ik heb een weekend’.</span></li>
-          <li><a href="verder.html">Neem een echte sleutel als tweede slot</a><span class="waar">Dit is stap 1 op de pagina ‘Ik wil verder’.</span></li>
+          <li><a href="een-weekend.html#stap-noodcodes">Schrijf je herstelcodes op papier</a><span class="waar">Dit is stap 4 op de pagina ‘Ik heb een weekend’.</span></li>
+          <li><a href="verder.html#stap-hardwaresleutel">Neem een echte sleutel als tweede slot</a><span class="waar">Dit is stap 1 op de pagina ‘Ik wil verder’.</span></li>
         </ul>
       </div>
       <section class="lab breed" id="wachtwoord-proef" data-wachtwoord="" aria-labelledby="ww-kop">
@@ -208,7 +208,7 @@
         <input type="range" id="ww-lengte" min="4" max="20" step="1" value="8" />
         <p class="voorbeeld" data-voorbeeld=""></p>
         <div class="tijdbalk" aria-hidden="true">
-          <span data-vul=""></span><i style="left: 12%">seconde</i><i style="left: 37%">dag</i><i style="left: 59%">eeuw</i><i style="left: 86%">oerknal</i>
+          <span data-vul=""></span><i style="left: 12%">seconde</i><i style="left: 32%">dag</i><i style="left: 51%">eeuw</i><i style="left: 84%">oerknal</i>
         </div>
         <p class="uitkomst" data-uit="" aria-live="polite"></p>
         <p class="bij">
@@ -248,7 +248,7 @@
       <p>Weet je niet welke methode je gebruikt? De drie vragen hieronder wijzen je de juiste trede.</p>
       <section class="tredecheck" data-tredecheck="" aria-labelledby="tredecheck-kop">
         <h3 id="tredecheck-kop">Op welke trede sta jij?</h3>
-        <p class="uitleg">Drie vragen over je e-mail, want dat is je voordeur. Je antwoorden blijven op deze pagina.</p>
+        <p class="uitleg">Drie vragen over je e-mail. Die is het belangrijkst, omdat je via je e-mail bijna overal een nieuw wachtwoord kunt aanvragen. Wie in je mail kan, kan dat ook. Je antwoorden blijven op deze pagina.</p>
         <fieldset>
           <legend>Hoe log je in op je e-mail?</legend>
           <label><input type="radio" name="tc-ww" value="zelfde" /><span>Met een wachtwoord dat ik ook ergens anders gebruik</span></label
@@ -310,7 +310,7 @@
           <div class="weeg">
             <div class="houdt">
               <p class="kopje">Hier helpt het tegen:</p>
-              <p>De buurman die over je schouder meekijkt.</p>
+              <p>Iemand die op goed geluk in je account wil en je wachtwoord niet kent.</p>
             </div>
             <div class="breekt">
               <p class="kopje">Hier gaat het mis:</p>
@@ -320,8 +320,8 @@
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="een-avond.html">Geef je e-mail een nieuw, lang wachtwoord</a><span class="waar">Dit is stap 1 op de pagina ‘Ik heb één avond’.</span></li>
-              <li><a href="een-weekend.html">Geef je belangrijkste accounts een nieuw wachtwoord</a><span class="waar">Dit is stap 1 op de pagina ‘Ik heb een weekend’.</span></li>
+              <li><a href="een-avond.html#stap-mail-wachtwoord">Geef je e-mail een nieuw, lang wachtwoord</a><span class="waar">Dit is stap 1 op de pagina ‘Ik heb één avond’.</span></li>
+              <li><a href="een-weekend.html#stap-accounts-wachtwoord">Geef je belangrijkste accounts een nieuw wachtwoord</a><span class="waar">Dit is stap 1 op de pagina ‘Ik heb een weekend’.</span></li>
             </ul>
           </div>
           <details class="meer">
@@ -371,17 +371,17 @@
           <div class="weeg">
             <div class="houdt">
               <p class="kopje">Hier helpt het tegen:</p>
-              <p>Het domino-effect: één lek opent nog maar één deur.</p>
+              <p>Een gestolen wachtwoord dat ook op andere sites past. Lekt er nu één site, dan kan een inbreker alleen in dat ene account.</p>
             </div>
             <div class="breekt">
               <p class="kopje">Hier gaat het mis:</p>
-              <p>Je geheugen. Wie vijftig sleutels moet onthouden, maakt ze kort en voorspelbaar, en daar leven kraakprogramma's van.</p>
+              <p>Vijftig verschillende wachtwoorden kun je niet onthouden. Daarom kiezen mensen korte, voorspelbare wachtwoorden, en die raadt een kraakprogramma snel.</p>
             </div>
           </div>
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="een-avond.html">Installeer een wachtwoordmanager</a><span class="waar">Dit is stap 3 op de pagina ‘Ik heb één avond’.</span></li>
+              <li><a href="een-avond.html#stap-wachtwoordmanager">Installeer een wachtwoordmanager</a><span class="waar">Dit is stap 3 op de pagina ‘Ik heb één avond’.</span></li>
             </ul>
           </div>
           <details class="meer">
@@ -430,7 +430,7 @@
           <div class="weeg">
             <div class="houdt">
               <p class="kopje">Hier helpt het tegen:</p>
-              <p>Slappe wachtwoorden. De kluis verzint er lange, wilde, onraadbare. Dat is het echte winstpunt.</p>
+              <p>Zwakke wachtwoorden. De kluis verzint voor elke site een lang, willekeurig wachtwoord dat een kraakprogramma niet kan raden.</p>
             </div>
             <div class="breekt">
               <p class="kopje">Hier gaat het mis:</p>
@@ -440,12 +440,12 @@
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="een-avond.html">Installeer een wachtwoordmanager</a><span class="waar">Dit is stap 3 op de pagina ‘Ik heb één avond’.</span></li>
+              <li><a href="een-avond.html#stap-wachtwoordmanager">Installeer een wachtwoordmanager</a><span class="waar">Dit is stap 3 op de pagina ‘Ik heb één avond’.</span></li>
             </ul>
           </div>
           <aside class="noot">
             <p><strong>Wat je nog moet onthouden</strong></p>
-            Nog maar drie wachtzinnen: die van de kluis, je computer en je telefoon. De rest verzint de kluis. Die hoef je nooit te lezen of te typen.
+            Voor al je accounts samen onthoud je alleen het wachtwoord van de kluis. Daarnaast heb je nog de codes om je computer en je telefoon te openen. De andere wachtwoorden verzint de kluis en vult hij voor je in.
           </aside>
           <section class="vraagje" data-vraagje="">
             <p class="eyebrow">Controlevraag</p>
@@ -463,7 +463,7 @@
                   type="radio"
                   name="vraagje-1unauj3"
                   value="1"
-                  data-uitleg="Een cijfer voor een letter voelt slim, maar die trucs kennen kraakprogramma’s beter dan jij. Kort met patroon blijft kort met patroon."
+                  data-uitleg="Een cijfer voor een letter voelt slim, maar die trucs proberen kraakprogramma’s ook. Dit zijn dus nog steeds twee bekende woorden met een voorspelbare vervanging."
                 /><span>K0ff!e&amp;F1ets</span></label
               ><label class="optie"
                 ><input
@@ -471,7 +471,7 @@
                   name="vraagje-1unauj3"
                   value="2"
                   data-goed="1"
-                  data-uitleg="Lengte zonder patroon is wat een computer dwarszit, niet slimmigheid. Woorden die je blind uit een lijst trekt hebben dat; een zin uit een liedje niet, want die staat in dezelfde lijsten."
+                  data-uitleg="Dit wachtwoord is lang en heeft geen patroon, dus moet een computer heel veel mogelijkheden proberen. Laat de woorden wel door toeval kiezen. Een zin uit een liedje is niet veilig, want die staat al in de lijsten van krakers."
                 /><span>kaars tractor wolk banaan sleutel</span></label
               >
             </fieldset>
@@ -482,11 +482,11 @@
             <div class="inhoud">
               <p>
                 Een kluis doet drie dingen. Hij verzint wachtwoorden die jij nooit zou bedenken, hij onthoudt ze, en hij vult ze alleen in op de site waar ze bij horen.
-                Dat laatste is een stille bonus: sta je op een nepsite, dan biedt de kluis niets aan. Die stilte is een waarschuwing.
+                Dat laatste helpt ook tegen oplichting: op een nepsite vult de kluis niets in. Gebeurt dat op een site waar hij het anders wel doet, controleer dan eerst het webadres.
               </p>
               <p>
-                Maar de sterkte van het geheel hangt nu aan die ene wachtzin. Vandaar de tekening hieronder: niet slimmigheid maar lengte zonder patroon is wat een kraker dwarszit.
-                Vakmensen noemen die gok-ruimte entropie; hoe meer mogelijkheden, hoe hopelozer het raden wordt.
+                Maar de sterkte van het geheel hangt nu aan die ene wachtzin. Die moet dus lang zijn en geen patroon hebben. De tekening hieronder laat het verschil zien.
+                Vakmensen noemen het aantal mogelijkheden de entropie. Hoe meer mogelijkheden er zijn, hoe langer het raden duurt.
               </p>
               <p class="kijkwijzer">Boven een wachtwoord zoals we het vroeger leerden, onder een zin van losse woorden. Vergelijk de lengte.</p>
               <figure class="tekening ladder-tek">
@@ -567,7 +567,7 @@
           <span class="bol weten" aria-hidden="true">04</span
           ><span class="kop"
             ><h3><span class="schermlezer">Trede 4: </span>Een code per sms</h3>
-            <span class="soort">Iets wat je weet</span></span
+            <span class="soort">Iets wat je weet en iets wat je hebt</span></span
           >
         </summary>
         <div class="binnen">
@@ -596,8 +596,8 @@
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf de sms omwisselen</p>
             <ul>
-              <li><a href="een-avond.html">Zet een tweede slot op je e-mail</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb één avond’.</span></li>
-              <li><a href="een-weekend.html">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
+              <li><a href="een-avond.html#stap-mail-tweede-slot">Zet een tweede slot op je e-mail</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb één avond’.</span></li>
+              <li><a href="een-weekend.html#stap-accounts-tweede-slot">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
             </ul>
           </div>
           <details class="meer">
@@ -619,7 +619,7 @@
                   <dt>OTP</dt>
                   <dd>one-time password: een code die maar één keer geldig is</dd>
                   <dt>SIM-swap</dt>
-                  <dd>subscriber identity module: het kapen van je telefoonnummer via de klantenservice van de provider</dd>
+                  <dd>het kapen van je telefoonnummer via de klantenservice van de provider; SIM staat voor subscriber identity module, de simkaart in je telefoon</dd>
                 </dl>
                 <p class="verder">Deze woorden staan hier in het Engels, want zo kom je ze tegen. De Nederlandse uitleg staat in het <a href="woordenboek.html">woordenboek</a>.</p>
               </details>
@@ -632,7 +632,7 @@
           <span class="bol weten" aria-hidden="true">05</span
           ><span class="kop"
             ><h3><span class="schermlezer">Trede 5: </span>Een code uit een app</h3>
-            <span class="soort">Iets wat je weet</span></span
+            <span class="soort">Iets wat je weet en iets wat je hebt</span></span
           >
         </summary>
         <div class="binnen">
@@ -654,18 +654,18 @@
           <div class="weeg">
             <div class="houdt">
               <p class="kopje">Hier helpt het tegen:</p>
-              <p>De simkaarttruc, en iedereen die alleen je wachtwoord buitmaakte.</p>
+              <p>Een oplichter die je telefoonnummer op zijn eigen simkaart laat zetten, want de code komt niet per sms. En iedereen die alleen je wachtwoord heeft.</p>
             </div>
             <div class="breekt">
               <p class="kopje">Hier gaat het mis:</p>
-              <p>Jezelf. Op een nagemaakte inlogpagina typ je de code gewoon over, en de oplichter gebruikt hem binnen de dertig seconden.</p>
+              <p>Een nagemaakte inlogpagina. Typ je de code daar in, dan gebruikt de oplichter hem binnen dertig seconden op de echte site.</p>
             </div>
           </div>
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="een-avond.html">Zet een tweede slot op je e-mail</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb één avond’.</span></li>
-              <li><a href="een-weekend.html">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
+              <li><a href="een-avond.html#stap-mail-tweede-slot">Zet een tweede slot op je e-mail</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb één avond’.</span></li>
+              <li><a href="een-weekend.html#stap-accounts-tweede-slot">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
             </ul>
           </div>
           <section class="vraagje" data-vraagje="">
@@ -692,7 +692,7 @@
                   type="radio"
                   name="vraagje-1mzj80b"
                   value="2"
-                  data-uitleg="Een code weet niet waar je hem intypt. Dat verschil komt pas bij trede 6: een passkey zegelt het webadres mee, en op een nepadres past hij niet."
+                  data-uitleg="Een code weet niet waar je hem intypt. Een passkey (trede 6) controleert het webadres wel, en werkt daarom niet op een nepsite."
                 /><span>Nee, zo’n code werkt alleen op de echte site</span></label
               >
             </fieldset>
@@ -703,7 +703,7 @@
             <div class="inhoud">
               <p>
                 Bij het instellen scan je een QR-code. Daarmee krijgen de app en de site één gedeeld geheim. Daarna rekenen ze allebei, los van elkaar, elke dertig seconden
-                dezelfde code uit op basis van dat geheim en de klok. Er reist dus niets meer over het netwerk, en wat niet reist, kan niet onderschept worden.
+                dezelfde code uit op basis van dat geheim en de klok. De code hoeft dus niet naar je telefoon te worden gestuurd, en niemand kan hem onderweg naar jou onderscheppen.
               </p>
               <details class="jargon">
                 <summary>Zo heet dit in het jargon</summary>
@@ -751,7 +751,7 @@
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="een-weekend.html">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
+              <li><a href="een-weekend.html#stap-accounts-tweede-slot">Zet op die accounts een tweede slot of een passkey</a><span class="waar">Dit is stap 2 op de pagina ‘Ik heb een weekend’.</span></li>
             </ul>
           </div>
           <aside class="noot">
@@ -762,9 +762,9 @@
           <details class="meer">
             <summary><span class="pijl" aria-hidden="true">›</span> Lees hoe het zit</summary>
             <div class="inhoud">
-              <p>Zie een passkey als een zegelring. Zo gaat het inloggen: de site stuurt een willekeurig zinnetje, je toestel drukt er een zegel in, en zegelt het webadres mee.</p>
+              <p>Je kunt een passkey vergelijken met een zegelring. Daarmee drukte iemand vroeger een eigen afdruk in de was op een brief, als bewijs dat die van hem kwam. Bij het inloggen stuurt de site een willekeurige tekst. Je toestel zet daar een digitaal zegel op, en verwerkt daarin ook het webadres waar je bent.</p>
               <p>
-                Bij het aanmaken maakt je apparaat twee helften die bij elkaar horen. De geheime helft blijft waar hij is en vertrekt nooit; de publieke helft geef je aan de site.
+                Bij het aanmaken maakt je apparaat twee helften die bij elkaar horen. De geheime helft gaat nooit naar de site; de publieke helft geef je aan de site.
                 Met die publieke helft kan de site controleren of een zegel echt is, maar er zelf geen maken. Dat is publieke-sleutelcryptografie, dezelfde techniek waarmee het
                 hangslotje in de adresbalk werkt.
               </p>
@@ -833,7 +833,7 @@
               </figure>
               <p>
                 Dezelfde nepsite, twee uitkomsten. Een code is losse informatie: de nepsite geeft hem gewoon door aan de echte site en logt in als jou. Een zegel is dat niet. Het
-                geldt alleen voor het adres dat erom vroeg, en voor pr0ton.me heeft je sleutel er geen. Er verlaat dus niets je hand.
+                geldt alleen voor het echte webadres, bijvoorbeeld proton.me. Voor het nepadres pr0ton.me, met een nul in plaats van een o, heeft je toestel geen sleutel. Het verstuurt dus niets.
               </p>
               <details class="jargon">
                 <summary>Zo heet dit in het jargon</summary>
@@ -880,27 +880,27 @@
           <div class="weeg">
             <div class="houdt">
               <p class="kopje">Hier helpt het tegen:</p>
-              <p>Alles van hierboven, plus je Apple- of Google-account als zwakke plek. Er is geen account meer om over te nemen.</p>
+              <p>Alles waar een passkey tegen helpt. Daarbovenop staat deze sleutel niet in je Apple- of Google-account. Wie dat account overneemt, krijgt hem dus niet.</p>
             </div>
             <div class="houdt">
               <p class="kopje">En ook tegen:</p>
-              <p>Het metalen vlakje moet aangeraakt worden. Software kan veel, maar niets aanraken. Dus geen stille inlog terwijl jij koffie haalt.</p>
+              <p>Een kwaadaardig programma dat ongemerkt wil inloggen. Dat lukt niet, omdat iemand het metalen vlakje op de sleutel met een vinger moet aanraken.</p>
             </div>
             <div class="breekt">
               <p class="kopje">Hier gaat het mis:</p>
-              <p>Verlies. Eén sleutel kwijt is één account kwijt.</p>
+              <p>Je raakt de sleutel kwijt. Heb je geen tweede sleutel en geen herstelcodes, dan kom je misschien niet meer in je account.</p>
             </div>
           </div>
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="verder.html">Neem een echte sleutel als tweede slot</a><span class="waar">Dit is stap 1 op de pagina ‘Ik wil verder’.</span></li>
+              <li><a href="verder.html#stap-hardwaresleutel">Neem een echte sleutel als tweede slot</a><span class="waar">Dit is stap 1 op de pagina ‘Ik wil verder’.</span></li>
             </ul>
           </div>
           <details class="meer">
             <summary><span class="pijl" aria-hidden="true">›</span> Lees hoe het zit</summary>
             <div class="inhoud">
-              <p>Ook dit is tweestapsverificatie: de sleutel is wat je hebt, de aanraking plus pincode is wie je bent.</p>
+              <p>Vraagt je sleutel ook om een pincode of vingerafdruk, dan is dit tweestapsverificatie. De sleutel is iets wat je hebt. De pincode is iets wat je weet, en de vingerafdruk iets wat je bent.</p>
               <p>
                 De geheime helft woont hier in een chip die zo gebouwd is dat er gewoon geen opdracht bestaat om hem uit te lezen. Ook jij kunt er niet bij. Zo’n chip heet een
                 secure element en zit ook in je bankpas en in je telefoon.
@@ -966,8 +966,8 @@
                 </svg>
               </figure>
               <p>
-                Allebei zegelringen, alleen niet op dezelfde plek. Een passkey wordt vanuit een kluis naar al je apparaten gekopieerd. Handig, maar die kluis is zelf een deur waar
-                iemand doorheen kan. De hardwaresleutel heeft die deur niet; de prijs is dat er ook geen reservekopie bestaat.
+                Een passkey en een losse sleutel werken op dezelfde manier, maar je bewaart ze anders. Een passkey wordt vanuit een kluis naar al je apparaten gekopieerd. Dat is handig, maar die kluis is zelf een plek waar
+                iemand kan inbreken. De losse sleutel (hardwaresleutel) staat niet in zo’n kluis. Het nadeel is dat er ook geen reservekopie van bestaat.
               </p>
               <details class="jargon">
                 <summary>Zo heet dit in het jargon</summary>
@@ -1030,8 +1030,8 @@
           <div class="naardoen" data-zelf-doen="">
             <p class="kopje">Zelf doen</p>
             <ul>
-              <li><a href="een-weekend.html">Schrijf je herstelcodes op papier</a><span class="waar">Dit is stap 4 op de pagina ‘Ik heb een weekend’.</span></li>
-              <li><a href="verder.html">Neem een echte sleutel als tweede slot</a><span class="waar">Dit is stap 1 op de pagina ‘Ik wil verder’.</span></li>
+              <li><a href="een-weekend.html#stap-noodcodes">Schrijf je herstelcodes op papier</a><span class="waar">Dit is stap 4 op de pagina ‘Ik heb een weekend’.</span></li>
+              <li><a href="verder.html#stap-hardwaresleutel">Neem een echte sleutel als tweede slot</a><span class="waar">Dit is stap 1 op de pagina ‘Ik wil verder’.</span></li>
             </ul>
           </div>
           <details class="meer">
@@ -1043,7 +1043,7 @@
                 binnen de dienst die ze moeten redden.
               </p>
               <p>
-                De tweede sleutel dekt het omgekeerde af: dat de voordeur zó goed wordt dat je er zelf niet meer door kunt. Met één sleutel is die sleutel een single point of
+                De tweede sleutel voorkomt dat je zelf niet meer kunt inloggen als je de eerste kwijtraakt. Met maar één sleutel is die sleutel een single point of
                 failure: één onderdeel waar alles van afhangt.
               </p>
               <details class="jargon">
@@ -1068,11 +1068,11 @@
         <summary><span class="pijl" aria-hidden="true">›</span> Lees hoe het zit</summary>
         <div class="inhoud">
           <p>
-            Een site die met wachtwoorden werkt, moet iets van je wachtwoord bewaren om het te kunnen herkennen. Wordt die voorraad buitgemaakt, dan gaan kraakprogramma’s er
-            dagenlang overheen, en alles wat eruit komt, wordt meteen geprobeerd op je andere accounts.
+            Een site die met wachtwoorden werkt, moet iets van je wachtwoord bewaren om het te kunnen herkennen. Wordt die lijst gestolen, dan proberen kraakprogramma’s de wachtwoorden te raden. Dat kan
+            dagen doorgaan. Elk geraden wachtwoord proberen criminelen daarna ook op je andere accounts.
           </p>
           <p>
-            Een site die met zegels werkt, bewaart je ring niet. Dat kán ook niet: die zit in het metaal. Hij bewaart alleen een afbeelding van hoe je zegel eruitziet, genoeg om
+            Een site die met passkeys werkt, krijgt je geheime sleutel nooit. Hij bewaart alleen de publieke helft. Vergelijk het met een zegelring: de site heeft een afbeelding van je zegel, genoeg om
             het te herkennen. En met een afbeelding van een zegel kun je geen zegel drukken. Met de buit kan een inbreker nergens inloggen.
           </p>
           <p class="kijkwijzer">Twee soorten buit uit dezelfde gehackte server. Vergelijk wat een inbreker links en rechts in handen krijgt.</p>
@@ -1122,10 +1122,10 @@
               <text x="460" y="168" font-size="11.5" text-anchor="middle" style="fill: var(--groen)">waardeloos voor een inbreker</text>
             </svg>
           </figure>
-          <p>Wat een inbreker van de server meeneemt. Van een wachtwoord ligt daar iets bruikbaars; van een sleutel niet, want de ring is er nooit geweest.</p>
+          <p>Links neemt de inbreker een versleuteld wachtwoord mee, dat hij kan proberen te raden. Rechts vindt hij alleen de publieke helft van een passkey. Daarmee kan hij niet inloggen.</p>
           <p>
             Wat hij wél kan is lezen wat er op die server staat. Daar helpt geen sleutel tegen, alleen versleuteling. Dat is precies waarom een versleutelde maildienst iets
-            toevoegt: als de dienst je berichten zelf niet kan lezen, kan een inbreker in hun kelder dat ook niet.
+            toevoegt: als de dienst je berichten zelf niet kan lezen, kan iemand die op de server inbreekt dat ook niet.
           </p>
         </div>
       </details>
@@ -1151,7 +1151,7 @@
         </div>
       </details>
       <h2 id="is-hoger-op-de-ladder-altijd-veiliger">Is hoger op de ladder altijd veiliger?</h2>
-      <p>Niet altijd. Een ladder doet denken aan één rechte lijn. Zo netjes is het niet.</p>
+      <p>Niet altijd. De ladder vergelijkt alleen de techniek. Hoe goed je beschermd bent, hangt ook af van hoe zorgvuldig je de rest regelt, zoals het account waarin je passkeys staan.</p>
       <details class="meer">
         <summary><span class="pijl" aria-hidden="true">›</span> Lees waarom niet</summary>
         <div class="inhoud">
@@ -1164,9 +1164,9 @@
       </details>
       <h2 id="wat-moet-ik-nu-doen">Wat moet ik nu doen?</h2>
       <ol>
-        <li>Kijk in de <a href="#welke-manieren-van-inloggen-zijn-er">lijst van acht</a> op welke trede je e-mail staat. Je e-mail is je voordeur.</li>
-        <li>Sta je op trede 1 of 2? Neem een wachtwoordkluis en zet een tweede slot op je e-mail. Dat doe je in <a href="een-avond.html">Ik heb één avond</a>.</li>
-        <li>Sta je op trede 4? Wissel de sms-code om voor een app. Dat kost vijf minuten per account. Hoe dat gaat, staat in <a href="een-weekend.html">Ik heb een weekend</a>.</li>
+        <li>Kijk in de <a href="#welke-manieren-van-inloggen-zijn-er">lijst van acht</a> op welke trede je e-mail staat. Begin daar, want met je e-mail kan iemand ook je andere wachtwoorden vervangen.</li>
+        <li>Sta je op trede 1, 2 of 3? Zet een tweede slot op je e-mail, en neem een wachtwoordkluis als je die nog niet hebt. Dat doe je in <a href="een-avond.html">Ik heb één avond</a>.</li>
+        <li>Sta je op trede 4? Wissel de sms-code om voor een app. Dat kost vijf minuten per account. Hoe dat gaat, staat in <a href="een-weekend.html">Ik heb een weekend</a>.</li><li>Sta je op trede 5 of 6? Dan ben je al goed beschermd. Zorg wel dat je herstelcodes op papier hebt. Sta je op trede 5 en biedt je maildienst een passkey aan? Zet die dan aan.</li>
         <li>
           Wil je naar trede 7 of 8? Koop twee sleutels. Zet ze op hetzelfde moment allebei aan. Leg de herstelcodes op papier in je
           <a href="noodgeval.html#het-noodpakket">noodpakket</a>. Hoe dat gaat, staat in <a href="verder.html">Ik wil verder</a>.
@@ -1180,7 +1180,7 @@
       </details>
       <aside class="verhaalplek" aria-label="Terug naar het telefoontje">
         <p class="citaatje">“Leest u de code even voor?”</p>
-        <p>Op trede 1 tot en met 5 kun je alles wat je hebt doorgeven aan een beller. In het verhaal zie je waar dat toe leidt.</p>
+        <p>Dat vraagt Mark, de oplichter in het verhaal op de voorpagina. Op trede 1 tot en met 5 log je in met een wachtwoord of code die je aan zo’n beller kunt voorlezen. In het verhaal zie je wat er dan gebeurt.</p>
         <p><a href="./#spel">Naar het telefoontje</a><a href="een-avond.html">Zet je tweede slot aan</a><a href="wie-bewaart-je-sleutel.html">Waar bewaar je je sleutels?</a></p>
       </aside>
     </main>
@@ -1192,10 +1192,10 @@
       </p>
       <p>Wat je hier invult, blijft in je eigen browser. <button type="button" class="linkknop" data-wis>Wis mijn antwoorden</button></p>
     </footer>
-    <script src="gegevens.js?v=1"></script>
-    <script src="onderdelen.js?v=5"></script>
-    <script src="proeven.js?v=4"></script>
-    <script src="diepte.js?v=1" defer></script>
+    <script src="gegevens.js?v=2"></script>
+    <script src="onderdelen.js?v=6"></script>
+    <script src="proeven.js?v=5"></script>
+    <script src="diepte.js?v=2" defer></script>
     <script src="verdieping.js?v=1" defer></script>
     <script src="../stijl/begin.js?v=1"></script>
   </body>

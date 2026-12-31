@@ -7,7 +7,7 @@
   // vaste groei per jaar tussen de twee cijfers van het IEA, met gelijkblijvende CO2 per kWh
   const twh = ([a, b]) => a * (b / a) ** ((jaar() - 2025) / 5), mt = v => twh(v) * C.STROOM.datacenter;
   const DEEL = [
-    { id: 'vee', naam: 'Runderen', kleur: K.eten, mt: () => W.vee, tekst: () => 'Runderen, voor vlees en melk, geven ongeveer 3,8 miljard ton per jaar. Vooral door methaan, voer en ontbossing. Dit cijfer gaat over 2015.' },
+    { id: 'vee', naam: 'Runderen', kleur: K.eten, mt: () => W.vee, tekst: () => 'Runderen, voor vlees en melk, geven ongeveer 3,8 miljard ton per jaar. Dat komt vooral door methaan, het verbouwen van voer en ontbossing. Dit cijfer gaat over 2015.' },
     { id: 'vliegen', naam: 'Vliegen', kleur: K.vlucht, mt: () => W.vliegen, tekst: () => 'De luchtvaart stootte in 2024 ongeveer 953 miljoen ton CO₂ uit. Condensstrepen en stikstofoxiden hoog in de lucht verwarmen extra. Die zitten hier niet in.' },
     { id: 'dc', naam: 'Alle datacenters', kleur: '#9aa4ff', mt: () => mt(W.dc), tekst: () => `Alle datacenters samen, dus ook voor websites, video en opslag: ${jaar() === 2025 ? '' : 'naar verwachting '}${C.nl(twh(W.dc), 0)} terawattuur in ${jaar()}.` },
     { id: 'nederland', naam: 'Heel Nederland', kleur: K.land, mt: () => W.nederland, tekst: () => 'Alles wat er in 2025 op Nederlandse bodem werd uitgestoten: industrie, verkeer, stroom, landbouw en gebouwen.' },
@@ -31,7 +31,7 @@
     }
     svg.innerHTML = s;
     const p = g.mt() / W.totaal * 100;
-    $('wereld-tekst').innerHTML = `<b>${g.naam}: ${g.mt() >= 1000 ? C.nl(g.mt() / 1000, 1) + ' miljard' : C.nl(g.mt(), 0) + ' miljoen'} ton, ongeveer ${C.nl(p, p < 1 ? 2 : 1)} procent.</b> ${g.tekst()}${jaar() > 2025 && ['ai', 'dc'].includes(g.id) ? ' De uitstoot per kilowattuur is hier gelijk gehouden. Wordt de stroom schoner, dan valt ze lager uit. De andere vierkanten groeien niet mee.' : ''}`;
+    $('wereld-tekst').innerHTML = `<b>${g.naam}: ${g.mt() >= 1000 ? C.nl(g.mt() / 1000, 1) + ' miljard' : C.nl(g.mt(), 0) + ' miljoen'} ton, ongeveer ${C.nl(p, p < 1 ? 2 : 1)} procent.</b> ${g.tekst()}${jaar() > 2025 && ['ai', 'dc'].includes(g.id) ? ' De uitstoot per kilowattuur is hier gelijk gehouden. Wordt de stroom schoner, dan valt ze lager uit. Alleen de vierkanten van AI en van alle datacenters groeien mee met de schuif, de andere blijven gelijk.' : ''}`;
   }
   const kies = id => { gekozen = id; zet(id); teken(); }, zet = keuzes($('wereld-knoppen'), DEEL, gekozen, id => kies(id));
   knopTik($('wereldplaat'), kies); $('jaartal').addEventListener('input', teken); bij(teken);
@@ -60,7 +60,7 @@
   const DEELDOOR = { wereld: ['iedereen op aarde', C.MENSEN], gebruik: ['alle wekelijkse gebruikers van ChatGPT', C.GEBRUIKERS] };
   function verdeel(id) {
     const [naam, n] = DEELDOOR[id], kwh = 155e9 / n, kg = kwh * C.STROOM.datacenter;
-    $('verdeel-tekst').innerHTML = `Verdeeld over ${naam} (${C.nl(n / 1e9, 1)} miljard mensen) is het ${C.nl(kwh, 0)} kWh en <b>${C.nl(kg)} kilo CO₂ per persoon per jaar</b>. Dat is ${C.nl(kg / C.VOETAFDRUK * 100, 1)} procent van een Nederlandse voetafdruk, en evenveel als ${C.nl(kg / 0.196, 0)} kilometer rijden.` + (id === 'gebruik' ? ' Deze som is streng: ze rekent ook AI van bedrijven en andere diensten aan deze groep toe.' : ' Deze som is mild voor Nederlanders, want wij gebruiken meer AI dan het wereldgemiddelde.');
+    $('verdeel-tekst').innerHTML = `Verdeeld over ${naam} (${C.nl(n / 1e9, 1)} miljard mensen) is het ${C.nl(kwh, 0)} kWh en <b>${C.nl(kg)} kilo CO₂ per persoon per jaar</b>. Dat is ${C.nl(kg / C.VOETAFDRUK * 100, 1)} procent van een Nederlandse voetafdruk, en evenveel als ${C.nl(kg / 0.196, 0)} kilometer rijden.` + (id === 'gebruik' ? ' Deze uitkomst is waarschijnlijk te hoog, want ook AI van bedrijven en andere diensten telt hier mee voor deze groep.' : ' Voor Nederlanders is deze uitkomst waarschijnlijk te laag, want wij gebruiken meer AI dan gemiddeld in de wereld.');
   }
   keuzes($('verdeel'), [{ id: 'wereld', naam: 'Over iedereen op aarde' }, { id: 'gebruik', naam: 'Over de gebruikers van ChatGPT' }], 'wereld', verdeel); verdeel('wereld');
 

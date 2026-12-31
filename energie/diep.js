@@ -10,7 +10,7 @@
     const koop = Number($('koop').value), nu = Number($('verkoop').value), kruis = koop * RENDEMENT, top = Math.max(35, Math.ceil(koop / 10) * 10 + 5);
     teken($('g-waarde'), { x: [-5, 50], y: [-5, top], xas: [0, 10, 20, 30, 40, 50].map(v => [v, v]), yas: [0, 10, 20, 30, 40, 50].filter(v => v <= top).map(v => [v, v]), xnaam: 'verkoopprijs in cent per kWh', ynaam: 'waarde in cent',
       lijnen: [{ f: () => koop, kleur: GEEL, naam: 'zelf gebruiken', bij: [-4, koop + 1.6] }, { f: () => kruis, kleur: GROEN, naam: 'batterij', bij: [-4, kruis - 3.4] }, { pt: [[-5, -5], [Math.min(50, top), Math.min(50, top)]], kleur: ROOD, naam: 'verkopen', bij: [9, 4] }], punten: [{ x: nu, y: nu, kleur: ROOD }, { x: kruis, y: kruis, kleur: '#fff' }] });
-    $('g-waarde-tekst').textContent = `Bij een koopprijs van ${koop} cent ligt het omslagpunt op ${getal(kruis, 1)} cent, de witte stip. De rode stip is de ingestelde verkoopprijs van ${getal(nu)} cent. ${nu < kruis ? 'Bewaren is dan de betere keuze.' : 'Verkopen is dan beter dan bewaren.'}`;
+    $('g-waarde-tekst').textContent = `Bij een koopprijs van ${koop} cent ligt het omslagpunt op ${getal(kruis, 1)} cent, de witte stip. De rode stip is de ingestelde verkoopprijs van ${getal(nu)} cent. ${Math.abs(nu - kruis) < 0.05 ? 'Bewaren en verkopen leveren dan evenveel op.' : nu < kruis ? 'Bewaren is dan de betere keuze.' : 'Verkopen is dan beter dan bewaren.'}`;
   }
 
   /* ---- De frequentie direct na een tekort, zonder dat iemand bijregelt ---- */

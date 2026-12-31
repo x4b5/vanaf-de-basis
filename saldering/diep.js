@@ -26,7 +26,7 @@
   function eend() {
     const gw = Number($('gw').value), rest = t => vraag(t) - gw * zon(t);
     $('o-gw').textContent = gw + ' gigawattpiek';
-    teken($('g-eend'), { x: [0, 24], y: [-15, 20], xas: [0, 6, 12, 18, 24].map(v => [v, v]), yas: [-10, 0, 10, 20].map(v => [v, getal(v)]), xnaam: 'uur van de dag', ynaam: 'gigawatt',
+    teken($('g-eend'), { x: [0, 24], y: [-18, 20], xas: [0, 6, 12, 18, 24].map(v => [v, v]), yas: [-10, 0, 10, 20].map(v => [v, getal(v)]), xnaam: 'uur van de dag', ynaam: 'gigawatt',
       lijnen: [{ f: vraag, kleur: GROEN, naam: 'vraag', bij: [0.6, 13] }, { f: rest, kleur: ROOD, naam: 'na aftrek van zon', bij: [13.5, -13], kant: 'middle' }] });
     let laag = Infinity, om = 0, klim = 0; for (let t = 0; t <= 24; t += 0.25) if (rest(t) < laag) { laag = rest(t); om = t; }
     for (let t = 14; t <= 21; t += 0.25) klim = Math.max(klim, rest(t + 3) - rest(t));

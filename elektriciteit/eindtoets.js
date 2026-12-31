@@ -5,7 +5,7 @@ window.EINDTOETS = { pagina: 'elektriciteit', vragen: [
     fout: [['Elektronen gaan met bijna de lichtsnelheid van de schakelaar naar de lamp.', 'Dat doet de duw. De elektronen zelf schuiven duizendsten van een millimeter per seconde.'],
       ['De lamp heeft een kleine voorraad stroom voor de eerste seconden.', 'Een gewone lamp bewaart niets. Knip je de kring door, dan is het licht weg.']] },
   { vraag: 'Een vonk van een deurklink is duizenden volts. Waarom overleef je dat?', naar: 'fles',
-    goed: ['Er zit maar heel weinig lading achter.', 'Spanning is hoe graag lading weg wil, niet hoeveel er is. Je bent leeg voor je hart er iets van merkt.'],
+    goed: ['Er zit maar heel weinig lading achter.', 'Spanning is hoe hard lading wordt weggeduwd, niet hoeveel er is. De lading is al uit je lichaam weg voordat je hart er iets van merkt.'],
     fout: [['Omdat hoge spanning minder gevaarlijk is dan lage.', 'Bij dezelfde voorraad lading en dezelfde weerstand is hoger juist gevaarlijker.'],
       ['Omdat vonken alleen over je huid lopen.', 'Een vonk gaat ook door je lichaam. Het scheelt vooral dat hij zo kort duurt en zo weinig bevat.']] },
   { vraag: 'Een lampje brandt op een batterij. Hoeveel stroom komt er uit het lampje terug?', naar: 'ohm',

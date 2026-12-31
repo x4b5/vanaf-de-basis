@@ -11,7 +11,7 @@
     zet('s-fout', Math.round(p * 100) + '%'); zet('s-herstel', h + ' minuten');
     let s = a.s + lijn(`M${a.X(0)} ${a.Y(10)}H${a.X(0.6)}`, T, 2.5, 'stroke-dasharray="7 7"') + woord(a.X(0.6), a.Y(10) - 8, 'zelf doen', 14, 'text-anchor="end" class="vet halo"') + lijn(pad([[a.X(0), a.Y(1)], [a.X(eind), a.Y(t(eind))]]), AI2, 5);
     if (grens < 0.6) s += lijn(`M${a.X(grens)} ${a.Y(10)}V${a.Y(0)}`, T, 1.6, 'stroke-dasharray="3 5"');
-    if (t(p) <= top) s += punt(a.X(p), a.Y(t(p)), t(p) < 10 ? AI : ROOD);
+    s += punt(a.X(p), a.Y(Math.min(top, t(p))), t(p) < 10 ? AI : ROOD) + (t(p) > top ? woord(a.X(p) - 14, a.Y(top) + 22, 'hoger dan 40', 15, 'text-anchor="end" class="halo"') : '');
     op($('foutplaat'), a.B, 260, s);
     $('fout-tekst').textContent = `Verwacht: 1 + ${komma(p, 2)} × ${h} = ${komma(t(p))} minuten. ` + (grens >= 1 ? 'Herstel is zo snel dat uitbesteden altijd loont.' : `Het kantelpunt ligt bij een foutkans van 9 / ${h} = ${Math.round(grens * 100)} procent. `) + (grens < 1 ? t(p) < 9.95 ? 'Uitbesteden loont.' : t(p) > 10.05 ? 'Zelf doen is sneller.' : 'Beide keuzes zijn even duur.' : '');
   });
@@ -20,24 +20,24 @@
   let voordeel = 'prijs';
   const L = (b, e) => 10 * Math.pow(1 / (1 - b), e - 1);
   function vraag() {
-    const b = v('s-snel') / 100, e = v('s-trek'), q = 1 / (1 - b), eps = voordeel === 'prijs' ? e : 0, week = voordeel === 'week', banen = week ? 10 : L(b, eps), n = Math.round(banen);
+    const b = v('s-snel') / 100, e = v('s-trek'), q = 1 / (1 - b), eps = voordeel === 'prijs' ? e : 0, week = voordeel === 'week', banen = week ? 10 : L(b, eps), n = Math.round(banen) === 10 && Math.abs(banen - 10) > 0.04 ? komma(banen) : Math.round(banen);
     zet('s-snel', Math.round(b * 100) + '%'); zet('s-trek', (e < 0.45 ? 'laag' : e < 0.95 ? 'matig' : e < 1.05 ? 'evenwicht' : e < 1.55 ? 'hoog' : 'zeer hoog') + ', ' + komma(e));
     $('vak-trek').hidden = voordeel !== 'prijs';
-    const a = assen($('vraagplaat'), 340, { x: [0, 0.7], y: [0, 25], xs: [0, 0.2, 0.4, 0.6], ys: [0, 5, 10, 15, 20, 25], fx: x => Math.round(x * 100) + '%', xn: 'besparing op arbeid per bestelling', yn: 'banen' });
-    const kromme = z => { const d = []; for (let i = 0; i <= 70; i++) { const y = L(i / 100, z); if (y <= 25) d.push([a.X(i / 100), a.Y(y)]); } return pad(d); };
+    const a = assen($('vraagplaat'), 340, { x: [0, 0.7], y: [0, 35], xs: [0, 0.2, 0.4, 0.6], ys: [0, 5, 10, 15, 20, 25, 30, 35], fx: x => Math.round(x * 100) + '%', xn: 'besparing op arbeid per bestelling', yn: 'banen' });
+    const kromme = z => { const d = []; for (let i = 0; i <= 70; i++) { const y = L(i / 100, z); if (y <= 35) d.push([a.X(i / 100), a.Y(y)]); } return pad(d); };
     let s = a.s;
     if (voordeel === 'prijs') {
       s += [0, 0.5, 1.5, 2].map(z => lijn(kromme(z), ZACHT, 1.8)).join('') + lijn(kromme(1), T, 2, 'stroke-dasharray="7 7"');
       s += woord(a.X(0.7), a.Y(10) + (e > 0.95 ? 20 : -8), 'vraag en besparing in evenwicht', 14, 'text-anchor="end" class="halo"') + lijn(kromme(e), AI2, 5);
     } else s += lijn(week ? `M${a.X(0)} ${a.Y(10)}H${a.X(0.7)}` : kromme(0), AI2, 5);
-    if (banen <= 25) s += punt(a.X(b), a.Y(banen), banen < 9.95 ? ROOD : AI) + woord(a.X(b), a.Y(banen) + (banen < 9.95 ? 30 : -18), `${n} banen`, 16, `text-anchor="${b > 0.55 ? 'end' : b < 0.1 ? 'start' : 'middle'}" class="vet halo"`);
+    if (banen <= 35) s += punt(a.X(b), a.Y(banen), banen < 9.95 ? ROOD : AI) + woord(a.X(b), a.Y(banen) + (banen < 9.95 ? 30 : -18), `${n} banen`, 16, `text-anchor="${b > 0.55 ? 'end' : b < 0.1 ? 'start' : 'middle'}" class="vet halo"`);
     op($('vraagplaat'), a.B, 340, s);
     const meer = Math.round((Math.pow(q, eps) - 1) * 100);
     $('vraag-tekst').textContent = b === 0 ? 'Zonder besparing verandert er niets: tien banen.'
       : voordeel === 'winst' ? `De prijs blijft gelijk en er komen geen klanten bij. Voor dezelfde bestellingen zijn ${n} van de 10 mensen nodig. De opbrengst gaat naar de eigenaar.`
-        : week ? `Alle tien banen blijven, met een werkweek van ${komma(5 / q)} dagen voor hetzelfde loon. Een concurrent die wel de prijs verlaagt, kan dan klanten weglokken.`
-          : Math.abs(e - 1) < 0.01 ? `Er zijn ${meer} procent meer bestellingen. Dat compenseert precies de besparing: tien banen, bij elk tempo van de techniek.`
-            : `De lagere prijs levert ${meer} procent meer bestellingen op. Dat is ${e < 1 ? 'te weinig om de besparing goed te maken' : 'meer dan de besparing'}: van 10 naar ${n} banen.`;
+        : week ? `Alle tien banen blijven. Iedereen werkt ${komma(5 / q)} dagen per week in plaats van vijf, voor hetzelfde loon. Een concurrent die wel de prijs verlaagt, kan dan klanten weglokken.`
+          : Math.abs(e - 1) < 0.01 ? `Er zijn ${meer} procent meer bestellingen. Dat is precies genoeg om alle tien banen te houden. Bij deze gevoeligheid blijft dat zo, hoe groot de besparing ook is.`
+            : `De lagere prijs levert ${meer} procent meer bestellingen op. Om alle tien banen te houden, was ${Math.round((q - 1) * 100)} procent extra nodig. Het zijn er dus ${e < 1 ? 'te weinig' : 'meer dan genoeg'}: het aantal banen gaat van 10 naar ongeveer ${n}.`;
     $('vraag-diep').textContent = `Met de huidige schuiven: q = ${komma(q, 2)} en ε = ${komma(eps)}. ${week ? 'Bij een kortere werkweek daalt het aantal uren per persoon met factor q en blijft L gelijk aan 10.' : `L = 10 × ${komma(q, 2)}^(${komma(eps - 1)}) = ${komma(banen)} banen.`}`;
   }
   druk($('voordeel'), b => { voordeel = b.dataset.v; kies($('voordeel'), b); vraag(); });
@@ -56,7 +56,7 @@
     const kort = E.map((e, t) => e < NODIG - 0.01 ? t + 1 : 0).filter(Boolean), diepst = Math.min(...E);
     $('jaren-tekst').textContent = !kort.length ? `Er is nooit een tekort.${h * EIND > 0 && E[EIND] > 19 ? ' Er ontstaat wel een ruime reserve, en die kost geld.' : ''}`
       : h === 0 ? `De loonkosten dalen meteen. Het tekort begint pas in jaar ${kort[0]}. Wie dan begint met aannemen, heeft de eerste ervaren kracht ${d} jaar later.`
-        : `Vanaf jaar ${kort[0]} zijn er te weinig ervaren mensen, op het laagste punt ${komma(NODIG - diepst)} te weinig. ${E[EIND] >= NODIG - 0.01 ? 'Later herstelt het.' : h < u * NODIG - 0.001 ? 'Met deze instroom komt de groep ook later niet op peil.' : 'Na vijftien jaar is het nog niet hersteld.'}`;
+        : `Vanaf jaar ${kort[0]} zijn er te weinig ervaren mensen, op het laagste punt ${komma(NODIG - diepst)} te weinig. ${E[EIND] >= NODIG - 0.01 ? 'Later herstelt het.' : h < u * NODIG - 0.001 ? 'Met zo weinig starters blijft dat ook later zo.' : 'Na vijftien jaar is het nog niet hersteld.'}`;
     const ster = u * NODIG;
     $('voorraad-diep').textContent = `h* = ${komma(u, 2)} × 15 = ${komma(ster, 2)} starters per jaar. Met ${komma(h, 2)} starters per jaar gaat de groep op den duur naar h / u = ${komma(h / u)} ervaren mensen. Het gat tussen besluit en gevolg is de leertijd: ${d} jaar.`;
   });
@@ -71,7 +71,7 @@
   });
 
   /* CBS, november 2026: aandeel van de bedrijven die AI gebruiken. Een bedrijf kon meer gevolgen noemen. */
-  const CBS = [[16, 'Minder personeel nodig', '16 procent zegt minder personeel nodig te hebben.'], [54, 'Productiever', '54 procent noemt een hogere productiviteit. Dat is ruim drie keer zoveel als het aandeel dat minder personeel nodig heeft.'], [30, 'Ander werk', 'Bij 30 procent veranderde de inhoud van het werk.'], [4, 'Nieuwe functies', 'Bij 4 procent zijn nieuwe functies nodig. Dat is een kwart van het aandeel dat minder personeel nodig heeft.'], [25, 'Geen gevolg', 'Ongeveer een kwart merkt geen gevolg.']];
+  const CBS = [[16, 'Minder personeel nodig', '16 procent zegt minder personeel nodig te hebben.'], [54, 'Productiever', '54 procent noemt een hogere productiviteit. Dat zijn ruim drie keer zoveel bedrijven als de bedrijven die minder personeel nodig hebben.'], [30, 'Ander werk', 'Bij 30 procent veranderde de inhoud van het werk.'], [4, 'Nieuwe functies', 'Bij 4 procent zijn nieuwe functies nodig. Het aantal bedrijven dat juist minder personeel nodig heeft, is vier keer zo groot.'], [25, 'Geen gevolg', 'Ongeveer een kwart merkt geen gevolg.']];
   $('antwoorden').innerHTML = CBS.map(c => `<button type="button">${c[1]}</button>`).join('');
   function cbs(i) { $('honderd').innerHTML = reeks(99, k => blok(8 + Math.round(k * 99) % 10 * 41, 8 + Math.floor(Math.round(k * 99) / 10) * 41, 35, 35, Math.round(k * 99) < CBS[i][0] ? 'a' : '')).join(''); kies($('antwoorden'), $('antwoorden').children[i]); $('honderd-tekst').textContent = CBS[i][2]; }
   druk($('antwoorden'), b => cbs([...$('antwoorden').children].indexOf(b))); cbs(0);
@@ -80,19 +80,19 @@
   const PLANKEN = [
     { kop: 'Sterke aanwijzingen voor AI', soort: 'a', wie: [
       ['Klantcontact', 'Sinds 2024 stijgt het aantal mensen met een WW-uitkering uit dit beroep relatief sterk. Sinds halverwege dat jaar dalen ook de vacatures meer dan gemiddeld.'],
-      ['Vertalers', 'De WW en de vacatures zijn redelijk stabiel, maar veel vertalers zijn zelfstandig en vallen buiten die cijfers. Bij tolken is het effect beperkt, onder meer door eisen aan privacy.'],
+      ['Vertalers', 'Het aantal WW-uitkeringen en vacatures is redelijk stabiel. Dat zegt hier weinig, want veel vertalers zijn zelfstandig en vallen buiten deze cijfers. Hun beroepsvereniging NGTV meldt dat opdrachten wegvallen, omdat klanten vertalingen door AI laten doen. Bij tolken is het effect beperkt, onder meer door eisen aan privacy.'],
       ['Auteurs', 'Het aantal werkenden daalde met 8 procent tussen 2022/2023 en 2024/2025.'],
       ['Fotografen', 'Het aantal werkenden daalde met ongeveer 10 procent tussen 2022/2023 en 2024/2025.'],
       ['Ontwerpers', 'Het aantal WW-uitkeringen steeg tussen juni 2022 en februari 2024 met de helft. Ongeveer 40 procent van de ontwerpers werkt als zelfstandige.'],
       ['Reclame en marketing', 'Het aantal WW-uitkeringen is sinds eind 2022 ruim verdubbeld. Het aantal vacatures daalde met een vijfde.'],
-      ['Financieel analisten', 'Net als bij controllers ziet UWV hier sterke aanwijzingen dat AI voor een groot deel de oorzaak is van de slechtere cijfers.']] },
+      ['Financieel analisten', 'UWV ziet sterke aanwijzingen dat het in dit beroep slechter gaat en dat AI daar voor een groot deel de oorzaak van is. Dat geldt ook voor controllers, die de geldstromen van een bedrijf bewaken.']] },
     { kop: 'AI naast andere oorzaken', soort: 's', wie: [
       ['ICT', 'De WW steeg tussen januari 2023 en juli 2026 met 94 procent, tegen 30 procent gemiddeld. Toch groeide het aantal werkenden sinds 2023 met 5 procent.'],
       ['Juristen', 'Het aantal WW-uitkeringen steeg met 80 procent sinds begin 2023, tegen 26 procent gemiddeld. Reorganisaties en bezuinigingen spelen mee.'],
-      ['Transportplanners', 'De WW steeg met ruim 60 procent, naar 445 mensen. Bij zo’n kleine groep schommelt het percentage snel.'],
-      ['Financieel adviseurs', 'AI lijkt hier eerder te versnellen wat al gaande was dan de oorzaak te zijn.']] },
+      ['Transportplanners', 'Tussen medio 2023 en medio 2026 steeg het aantal WW-uitkeringen met ruim 60 procent, naar 445. Bij zo’n kleine groep schommelt het percentage snel.'],
+      ['Financieel adviseurs', 'In dit beroep was al van alles aan het veranderen. AI lijkt dat vooral te versnellen, en lijkt niet de oorzaak te zijn.']] },
     { kop: 'Geen duidelijk effect van AI', soort: 'h', wie: [
-      ['Administratie', 'Opvallend, want de blootstelling is hoog. Een mogelijke verklaring van UWV: de digitalisering begon hier jaren eerder, dus veel winst was al geboekt.'],
+      ['Administratie', 'UWV ziet hier geen duidelijk effect van AI. Dat is opvallend, want AI kan veel van dit werk doen. Een mogelijke verklaring van UWV is dat computers al jaren eerder veel van dit werk overnamen, waardoor AI minder toevoegt.'],
       ['Data-invoer', 'Ook hier was een groot deel van het werk al geautomatiseerd voordat er taalmodellen waren.'],
       ['Loonadministratie', 'Samen met de financiële administratie daalde het aantal werkenden tussen 2022 en 2025 met ruim 16 procent. UWV schrijft dat niet duidelijk aan AI toe.'],
       ['Advocaten', 'De vraag naar advocaten is sinds 2023 alleen maar gestegen.']] }
@@ -106,7 +106,7 @@
     const t = v('s-taken'), b = v('s-spaar'), knop = [...$('schatting').children].find(k => Number(k.dataset.t) === t && Number(k.dataset.b) === b), al = knop && b === 27 ? 0.535 : 0.57, tfp = t * b / 100 * al;
     kies($('schatting'), knop); zet('s-taken', komma(t) + '%'); zet('s-spaar', Math.round(b) + '%');
     const a = assen($('macro'), 320, { x: [0, 50], y: [0, 60], xs: [0, 10, 20, 30, 40, 50], ys: [0, 20, 40, 60], fx: x => x + '%', fy: y => y + '%', xn: 'deel van de taken', yn: 'besparing' }), vak = (x, y, vul, o = '') => `<rect x="${a.X(0)}" y="${a.Y(y)}" width="${a.X(x) - a.X(0)}" height="${a.Y(0) - a.Y(y)}" ${vul} ${o}/>`;
-    op($('macro'), a.B, 320, a.s + vak(t, b, `fill="${AI}" stroke="${T}" stroke-width="2.6"`) + vak(30, 40, `fill="none" stroke="${ZACHT}" stroke-width="2" stroke-dasharray="6 6"`) + vak(4.6, 27, `fill="none" stroke="${T}" stroke-width="2" stroke-dasharray="6 6"`) + woord(a.X(Math.min(t, 30)) + 12, a.Y(b) - 10 < 34 ? 52 : a.Y(b) - 10, `+${komma(tfp, tfp < 1 ? 2 : 1)}% in tien jaar`, 17, 'class="vet halo"'));
+    op($('macro'), a.B, 320, a.s + vak(t, b, `fill="${AI}" stroke="${T}" stroke-width="2.6"`) + vak(30, 40, `fill="none" stroke="${ZACHT}" stroke-width="2" stroke-dasharray="6 6"`) + vak(4.6, 27, `fill="none" stroke="${T}" stroke-width="2" stroke-dasharray="6 6"`) + woord(Math.min(a.X(Math.min(t, 30)) + 12, a.B - 170), a.Y(b) - 10 < 34 ? 52 : a.Y(b) - 10, `+${komma(tfp, tfp < 1 ? 2 : 1)}% in tien jaar`, 17, 'class="vet halo"'));
     $('macro-tekst').textContent = `De economie haalt na tien jaar ${komma(tfp, tfp < 1 ? 2 : 1)} procent meer uit dezelfde mensen en machines, ofwel ${komma(tfp / 10, 2)} procentpunt per jaar.` + (knop ? b === 27 ? ' Dat is de schatting van Acemoglu, die hij als bovengrens ziet.' : ' Dat is de middelste schatting van Aghion en Bunel, ongeveer tien keer zo hoog.' : '');
     $('macro-diep').textContent = `Met de huidige schuiven: b · r = ${komma(t)} procent, s = ${Math.round(b)} procent en α = ${komma(al, al === 0.57 ? 2 : 3)}. Samen ${komma(t / 100, 3)} × ${komma(b / 100, 2)} × ${komma(al, 3)} = ${komma(tfp, 2)} procent.`;
   }
@@ -125,7 +125,7 @@
     op($('mijn'), 360, H, s);
     const lijst = x => mijn.filter(k => soort(k) === x).map(k => k.naam).join(', '), [a, b, c] = ['a', 's', 'h'].map(lijst);
     $('mijn-tekst').textContent = !mijn.length ? 'Nog geen taken ingevoerd.'
-      : [a && `Goed te automatiseren, met controle: ${a}.`, b && `AI kan helpen, maar beoordelen vraagt vakkennis: ${b}. Wie dit werk helemaal uit handen geeft, kan die kennis kwijtraken.`, c && `Voorlopig mensenwerk: ${c}.`].filter(Boolean).join(' ');
+      : [a && `Goed te automatiseren, met controle: ${a}.`, b && `AI kan helpen, maar een mens beslist: ${b}. Voor die beslissing is vakkennis nodig. Wie dit werk helemaal aan AI overlaat, kan die kennis kwijtraken.`, c && `Voorlopig mensenwerk: ${c}.`].filter(Boolean).join(' ');
     $('klus').disabled = mijn.length >= 8; $('klus').placeholder = mijn.length >= 8 ? 'Maximaal acht taken' : 'Bijvoorbeeld: offertes maken';
     try { localStorage.setItem(SLEUTEL, JSON.stringify(mijn)); } catch (e) { /* niet erg */ }
   }

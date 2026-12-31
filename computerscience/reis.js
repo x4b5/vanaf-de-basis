@@ -12,7 +12,7 @@
   /* typ: wat je zelf schreef. tekst: wat er na het omzetten van bits van over is, en dus verstuurd wordt. */
   const REIS = window.REIS = { typ: schoon($('woord').value) || 'Tot zo', tekst: '', tekening: null, teller: null, kaart: null, sorteer: null, luister: [], zet(t) { REIS.tekst = t; REIS.luister.forEach(f => f()); } };
   REIS.tekst = REIS.typ;
-  const teller = () => { $('s-teller').textContent = $('woord').value.length + ' van 40 tekens'; };
+  const teller = () => { const v = $('woord').value, weg = [...v].some(c => c.codePointAt(0) > 255 && !/[‘’“”\s]/.test(c)); $('s-teller').textContent = v.length + ' van 40 tekens' + (weg ? '. Emoji en sommige andere tekens kan deze pagina niet versturen. Die vallen weg.' : ''); };
   $('woord').addEventListener('input', () => { teller(); const t = schoon($('woord').value); if (t.trim()) { REIS.typ = t; REIS.zet(t); } });
   teller();
   $('s-form').addEventListener('submit', e => {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De quantumcomputer vanaf de basis</title>
-<meta name="description" content="Van één qubit tot het algoritme van Shor: reken zelf met amplitudes, interferentie, verstrengeling en foutcorrectie. De hoofdlijn is zonder voorkennis te volgen, de wiskunde klap je uit.">
+<meta name="description" content="Van één qubit tot het algoritme van Shor: reken zelf met amplitudes, interferentie, verstrengeling en foutcorrectie. De gewone tekst kun je volgen zonder voorkennis, de wiskunde klap je uit.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=3">
 <link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
-<link rel="stylesheet" href="quantumcomputer.css?v=5">
+<link rel="stylesheet" href="quantumcomputer.css?v=6">
 </head>
 <body>
 <header class="kop">
@@ -21,14 +21,14 @@
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="aanhef">
       <div>
-        <h1>Rekenen met golven</h1>
-        <p class="lede">Een quantumcomputer probeert niet alle antwoorden tegelijk uit. Hij laat foute antwoorden tegen elkaar wegvallen, zoals golven in water dat doen.</p>
-        <p>Dat begint bij de <b>qubit</b>. Meet je hem, dan geeft hij 0 of 1, net als een gewone bit. Maar zolang je niet meet, kan hij elke stand op deze bol hebben. Rekenen is die pijl draaien.</p>
-        <p>Probeer <b>H</b>, dan <b>Z</b>, dan weer <b>H</b>.</p>
-        <div class="leeswijzer"><p>De hoofdlijn leest zonder voorkennis. De wiskunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+        <h1>Een quantum&shy;computer rekent met golven</h1>
+        <p class="lede">Een grote quantumcomputer zou een deel van de beveiliging van internet kunnen kraken en moleculen kunnen narekenen waar gewone computers op vastlopen. Vaak hoor je dat hij alle antwoorden tegelijk uitprobeert, maar zo werkt het niet. Hij laat foute antwoorden tegen elkaar wegvallen, zoals golven in water dat doen.</p>
+        <p>Een gewone computer rekent met bits, die 0 of 1 zijn. Een quantumcomputer rekent met <b>qubits</b>. Meet je een qubit, dan krijg je ook 0 of 1. Maar zolang je niet meet, kan hij in veel meer standen staan. De pijl in de bol geeft die stand aan, en elke rekenstap draait de pijl.</p>
+        <p>De knoppen H, X en Z zijn zulke rekenstappen. Druk op <b>H</b>, dan op <b>Z</b> en dan weer op <b>H</b>. De qubit begint op 0 en eindigt zeker op 1, terwijl je met twee keer H gewoon weer op 0 uitkomt.</p>
+        <div class="leeswijzer"><p>De gewone tekst kun je volgen zonder voorkennis. De wiskunde staat ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
       </div>
       <div class="proef" role="group" aria-label="Eén qubit op een bol">
-        <p class="kijkwijzer">De pijl is de stand van de qubit. Wijst hij omhoog, dan meet je zeker een 0, omlaag zeker een 1. Ertussenin is het kans. De knoppen draaien de pijl.</p><div class="licht"><svg id="bol" role="img" aria-label="Een bol met de toestand van de qubit als pijl. Boven ligt 0, onder ligt 1. Sleep om de bol te draaien."></svg>
+        <p class="kijkwijzer">De pijl is de stand van de qubit. Wijst hij omhoog, dan meet je zeker een 0, omlaag zeker een 1. Wijst hij ergens daartussen, dan bepaalt het toeval de uitkomst: hoe dichter bij 0, hoe groter de kans op 0.</p><div class="licht"><svg id="bol" role="img" aria-label="Een bol met de toestand van de qubit als pijl. Boven ligt 0, onder ligt 1. Sleep om de bol te draaien."></svg>
         <div class="kans" id="psi-kans" aria-hidden="true"></div><p id="psi-kans-t"></p></div>
         <div class="keus poorten" role="group" aria-label="Bewerkingen"><button type="button" data-poort="H">H</button><button type="button" data-poort="X">X</button><button type="button" data-poort="Z">Z</button><button type="button" id="bol-meet">Meten</button><button type="button" id="bol-nul">Opnieuw</button></div>
         <p class="keten" id="bol-keten"></p>
@@ -43,7 +43,7 @@
 <div class="kolom">
   <section class="stuk een" id="fase">
     <div class="praat">
-      <h2>Er zit meer in dan kansen</h2>
+      <h2>Een qubit heeft ook een richting</h2>
       <p>Na H is de kans op 0 en op 1 allebei 50%. Na Z is dat nog steeds zo, maar de pijl wijst de andere kant op. Dat verschil heet de <b>fase</b>. Je kunt het niet rechtstreeks meten.</p>
       <p>Toch telt het mee. Doe je daarna nog een keer H, dan krijg je zeker 1. Zonder Z had je zeker 0 gekregen. Een qubit is dus geen munt waarvan je de uitkomst nog niet kent: hij heeft een richting, en die bepaalt wat er daarna gebeurt.</p>
       <details class="diep"><summary>Van pijl naar kans: amplitudes</summary><div class="diep-in"><div class="formule"><math display="block"><mrow><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>cos</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mn>0</mn><mi>&#x027E9;</mi><mo>&#x0002B;</mo><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup><mi>sin</mi><mfrac><mrow><mi>&#x003B8;</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.167em" /><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mn>1</mn><mi>&#x027E9;</mi></mrow></math><p>θ is de hoek vanaf de noordpool, φ de hoek rond de as. De getallen voor |0⟩ en |1⟩ heten <b>amplitudes</b>.</p></div><p>De notatie |0⟩ en |1⟩ staat voor de twee meetbare toestanden. De kans op een uitkomst is het kwadraat van de grootte van de amplitude. Dat is de regel van Born, een axioma van de quantummechanica:</p><div class="formule"><math display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>&#x003B1;</mi><msup><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mn>2</mn></msup><mspace width="1em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>&#x003B2;</mi><msup><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mn>2</mn></msup></mrow></math><p>α en β zijn complexe getallen. Je kunt ze zien als een pijltje in een vlak, met een lengte en een richting. Samen is de kans altijd 1: |α|² + |β|² = 1.</p></div><p>Een kans is nooit negatief. Een amplitude kan dat wel zijn, en daardoor kunnen amplitudes elkaar opheffen.</p></div></details>
@@ -62,10 +62,10 @@
       <p class="uitkomst hoog" id="paden-tekst" aria-live="polite"></p>
     </div>
     <div class="praat">
-      <h2>Wegstrepen is de truc</h2>
-      <p>Hier gaat een qubit twee keer door H. Elke uitkomst is langs twee paden te bereiken: via 0 en via 1. Elk pad levert een pijl op. De natuur telt eerst de pijlen op en maakt daar pas een kans van.</p>
+      <h2>Foute antwoorden laten wegvallen</h2>
+      <p>Hier gaat een qubit twee keer door H. Daartussen verander je met de schuif de fase. In de tekening is dat het blokje φ. Een halve slag, 180°, is hetzelfde als de knop Z hierboven. Elke uitkomst is langs twee paden te bereiken: via 0 en via 1. Bij elk pad hoort een pijl. Dat is een andere pijl dan die in de bol: hij laat zien hoeveel dit ene pad bijdraagt. De pijlen worden eerst opgeteld, en pas de lengte van de som bepaalt de kans.</p>
       <p>Wijzen de pijlen dezelfde kant op, dan versterken ze elkaar. Wijzen ze tegen elkaar in, dan blijft er niets over. Dat is <b>interferentie</b>. Een quantumprogramma schrijven betekent: zorgen dat de paden naar foute antwoorden elkaar wegstrepen.</p>
-      <p><b>Zet “tussendoor meten” aan.</b> Het effect is weg. Eén botsend lichtdeeltje dat verraadt welk pad het was, doet hetzelfde. Daarom moet de machine zo goed zijn afgeschermd.</p>
+      <p><b>Zet “tussendoor meten” aan.</b> De paden vallen dan niet meer tegen elkaar weg, want een meting legt vast welk pad het was. Een lichtdeeltje dat toevallig tegen de qubit botst, kan hetzelfde doen. Daarom moet een quantumcomputer heel goed worden afgeschermd van zijn omgeving.</p>
       <details class="diep"><summary>De som in een formule</summary><div class="diep-in"><div class="formule"><math display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mrow><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>e</mi><mrow><mi>i</mi><mi>&#x003C6;</mi></mrow></msup><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo></mrow><mn>2</mn></msup><mo>&#x0003D;</mo><msup><mi>cos</mi><mn>2</mn></msup><mfrac><mrow><mi>&#x003C6;</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math><p>Met gewone kansen zou hier altijd ¼ + ¼ = ½ staan, wat φ ook is.</p></div><p>Het verlies van interferentie doordat de omgeving informatie over het pad meeneemt, heet <b>decoherentie</b>. Daar is geen waarnemer voor nodig.</p></div></details>
     </div>
   </section>
@@ -74,8 +74,8 @@
     <div class="praat">
       <h3>Hetzelfde in water</h3>
       <p>Golven in water doen hetzelfde als de paden hierboven. Waar het water stil blijft, valt een top altijd op een dal.</p>
-      <p>Uitwijking op het meetpunt: <output id="o-golf"></output></p><p class="uitkomst" id="golf-tekst" aria-live="polite"></p>
-      <p>De vergelijking houdt ergens op. Watergolven zie je liggen. De golven van een quantumcomputer niet: daarvan krijg je alleen de meetuitkomst.</p>
+      <p>Het meetpunt is de ronde knop in het water. Zo hoog zijn de golven daar, vergeleken met het hoogst mogelijke: <output id="o-golf"></output></p><p class="uitkomst" id="golf-tekst" aria-live="polite"></p>
+      <p>De schuif voor de fase hierboven verschuift ook deze golven, en daarmee de stille banen. Er is wel een verschil: watergolven kun je zien, maar van een quantumcomputer krijg je alleen de uitkomst van de meting.</p>
       <p class="kijkwijzer">Twee bronnen maken golven. Oranje is een top, paars een dal, en in de lichte banen blijft het water stil. Versleep het meetpunt en zoek zo’n stille baan.</p>
     </div>
     <div class="tweeluik">
@@ -86,7 +86,7 @@
 
   <section class="stuk om" id="toestandsruimte">
     <div class="proef" role="group" aria-label="Omvang van de toestandsruimte">
-      <p class="kijkwijzer">De balk is hoeveel geheugen een gewone computer nodig heeft om de qubits na te rekenen. De strepen zijn een laptop en een supercomputer. Eén qubit erbij verdubbelt het.</p>
+      <p class="kijkwijzer">De balk is hoeveel geheugen een gewone computer nodig heeft om de qubits na te rekenen. De strepen geven aan hoeveel een laptop en een supercomputer hebben. Eén qubit erbij verdubbelt het geheugen. De balk schuift dan maar een klein stukje op, omdat elke stap naar rechts op deze schaal een vermenigvuldiging is.</p>
       <label for="aantal">Aantal qubits <output id="o-aantal" for="aantal"></output></label>
       <input type="range" id="aantal" min="1" max="60" step="1" value="30">
       <p class="groot-getal"><span id="golven"></span> <small>getallen om de toestand te beschrijven</small></p>
@@ -97,7 +97,7 @@
       <h2>Elke qubit verdubbelt de beschrijving</h2>
       <p>Twee qubits hebben vier mogelijke uitkomsten: 00, 01, 10 en 11. Elk van die vier heeft een eigen pijl, een <b>amplitude</b>. Bij drie qubits zijn het er acht, en bij 50 meer dan een supercomputer kan opslaan.</p>
       <p>Eén bewerking verandert al die amplitudes in één keer. Daar komt het idee vandaan dat de machine alles tegelijk uitrekent. Maar als je meet, krijg je één uitkomst te zien. De rest ben je kwijt.</p>
-      <p>De kunst is dus niet veel mogelijkheden hebben. De kunst is de goede uitkomst groot maken vóór je meet.</p>
+      <p>Veel mogelijkheden hebben is dus niet genoeg. Een quantumprogramma moet ervoor zorgen dat de goede uitkomst een grote kans heeft voordat je meet.</p>
       <details class="diep"><summary>Hoeveel informatie zit er echt in?</summary><div class="diep-in"><div class="formule"><math display="block"><mrow><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>&#x003C8;</mi><mi>&#x027E9;</mi><mo>&#x0003D;</mo><munderover><mo>&#x02211;</mo><mrow><mi>x</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msub><mi>&#x003B1;</mi><mi>x</mi></msub><mspace width="0.167em" /><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi></mrow></math><p>Een som over alle rijtjes van n bits, elk met zijn eigen amplitude.</p></div><p>De kans op uitkomst x is |αₓ|². De stelling van Holevo zegt dat je uit n qubits nooit meer dan n bits informatie haalt. Een gewone kansverdeling over n munten heeft trouwens ook 2ⁿ getallen. Het verschil zit in de interferentie.</p><p>Het geheugen is berekend met 16 byte per complex getal. Voor schakelingen met weinig verstrengeling bestaan veel zuiniger methoden, zoals tensornetwerken. De grens van wat een klassieke computer kan nabootsen, ligt daarom niet vast op een bepaald aantal qubits.</p></div></details>
     </div>
   </section>
@@ -109,14 +109,14 @@
       <h2>Verstrengeling: samenhang zonder afspraak</h2>
       <div>
         <p>Twee qubits kunnen zo verbonden zijn dat hun uitkomsten altijd overeenkomen, ook op grote afstand. Ze zijn dan <b>verstrengeld</b>.</p>
-        <p>Dat hoeft nog niet vreemd te zijn. Stop een paar handschoenen in twee koffers, en wie de linker vindt, weet dat de ander de rechter heeft. Maar bij handschoenen lag het vooraf vast. Bij qubits niet, en dat kun je meten.</p>
+        <p>Dat hoeft nog niet vreemd te zijn. Stop een paar handschoenen in twee koffers, en wie de linker vindt, weet dat de ander de rechter heeft. Bij handschoenen lag vooraf vast welke in welke koffer zat. Bij verstrengelde qubits ligt de uitkomst niet vooraf vast. Met de proef hieronder kun je dat aantonen.</p>
       </div>
     </div>
     <p class="kijkwijzer">De pijlen links en rechts zijn de richtingen waarin je meet. De schaal eronder is de score S. Komt S in het paarse deel, dan kan er vooraf niets vast hebben gelegen.</p>
     <div class="bediening gelijk">
       <div class="licht"><svg id="chsh" role="img" aria-label="Twee meetrichtingen per kant, en de score S op een schaal van min 4 tot 4"></svg></div>
       <div>
-        <p>Meet elk paar in een willekeurig gekozen richting, twee mogelijkheden per kant. De score S vat samen hoe goed de uitkomsten overeenkomen. Lag alles vooraf vast, dan is <b>S hoogstens 2</b>.</p>
+        <p>Van elk paar gaat één qubit naar links en één naar rechts. Aan elke kant kiest het toeval uit twee richtingen om in te meten. De score S vat over alle paren samen hoe sterk de uitkomsten samenhangen. Lagen de uitkomsten vooraf vast, zoals bij de handschoenen, dan is <b>S hoogstens 2</b>.</p>
         <div class="keus"><button type="button" id="chsh-nul">Gewone richtingen</button><button type="button" id="chsh-best">Slim gekozen richtingen</button><button type="button" class="groot" id="chsh-245">Meet 245 paren</button></div>
         <p class="uitkomst" id="chsh-tekst" aria-live="polite"></p>
         <p>In 2015 deed een groep in Delft deze proef met elektronen op 1,3 kilometer van elkaar. Uit 245 paren kwam S = 2,42, met een foutmarge van 0,20. De handschoenverklaring valt daarmee af. Berichten versturen kan er niet mee: elke kant ziet op zichzelf alleen toeval.</p>
@@ -134,9 +134,9 @@
 <div class="kolom">
   <section class="vol" id="grover">
     <h2>Een sleutel zoeken in minder stappen</h2>
-    <p>Stel, je zoekt één geheime code en je kunt alleen controleren of een gok klopt. Bij een miljoen mogelijkheden heb je gemiddeld een half miljoen pogingen nodig. Lov Grover vond in 1996 een manier met ongeveer achthonderd. Elke staaf hieronder is een mogelijk antwoord. Hoe langer de staaf, hoe groter de kans dat je het meet.</p>
+    <p>Stel, je zoekt één geheime code en je kunt alleen controleren of een gok klopt. Bij een miljoen mogelijkheden heeft een gewone computer gemiddeld een half miljoen pogingen nodig. De informaticus Lov Grover vond in 1996 een manier waarmee een quantumcomputer er ongeveer achthonderd nodig heeft. Hieronder voer je die stap voor stap uit.</p>
     <div class="proef" role="group" aria-label="Het algoritme van Grover">
-      <p class="kijkwijzer">Elke staaf is een mogelijk antwoord, de donkere is het goede. Hoe hoger, hoe groter de kans dat je hem meet. Druk om en om op Markeer en Spiegel, en stop op tijd: de lijn eronder daalt daarna weer.</p>
+      <p class="kijkwijzer">Elke staaf is een mogelijk antwoord, de donkere is het goede. Hoe langer de staaf, naar boven of naar beneden, hoe groter de kans dat je dat antwoord meet. Druk om en om op Markeer en Spiegel, en stop op tijd: de lijn eronder daalt daarna weer.</p>
       <div class="keus"><span class="vraag">Zoekruimte</span><button type="button" data-qubits="3" aria-pressed="true">8</button><button type="button" data-qubits="4" aria-pressed="false">16</button><button type="button" data-qubits="5" aria-pressed="false">32</button><button type="button" data-qubits="6" aria-pressed="false">64</button><button type="button" data-qubits="8" aria-pressed="false">256</button></div>
       <div class="licht"><svg id="amplitudes" role="img" aria-label="Staaf per mogelijk antwoord, met het gemiddelde als stippellijn"></svg></div>
       <div class="keus"><button type="button" id="g-orakel">1. Markeer</button><button type="button" id="g-spiegel">2. Spiegel</button><button type="button" id="g-meet">Meten</button><button type="button" id="g-nieuw">Opnieuw</button></div>
@@ -145,16 +145,16 @@
     </div>
     <div class="onder gelijkop">
       <div class="praat"><h3>Twee stappen, steeds opnieuw</h3><p><b>Markeren</b> klapt de staaf van het goede antwoord om. De machine hoeft dat antwoord niet te kennen, ze moet het alleen kunnen herkennen. Aan de kansen verandert nog niets.</p><p><b>Spiegelen</b> klapt elke staaf om de gemiddelde lijn. De omgeklapte staaf ligt daar het verst vandaan en groeit dus het meest.</p></div>
-      <div class="praat"><h3>Op tijd stoppen, en niet meer dan dit</h3><p>Na het beste moment krimpt de staaf weer. Langer rekenen maakt het antwoord dan slechter.</p><p>Het is bewezen dat blind zoeken niet sneller kan. Voor een echt grote winst moet een probleem een patroon hebben dat je met interferentie kunt vangen. Het beroemdste voorbeeld volgt nu.</p></div>
+      <div class="praat"><h3>Op tijd stoppen, en niet meer dan dit</h3><p>Na het beste moment krimpt de staaf weer, en daarna groeit hij opnieuw. De kans gaat dus in golven op en neer. Wie te lang doorrekent, kan daardoor een slechter antwoord krijgen dan wie op tijd stopt.</p><p>Het is bewezen dat ook een quantumcomputer niet sneller blind kan zoeken dan met de methode van Grover. Een veel grotere winst is alleen mogelijk als er een patroon in het probleem zit, zodat interferentie de foute antwoorden in weinig stappen kan laten wegvallen. Het beroemdste voorbeeld volgt nu: het splitsen van grote getallen.</p></div>
     </div>
     <details class="diep"><summary>Waarom het een draaiing is</summary><div class="diep-in"><div class="groverduo"><div><p>Twee spiegelingen na elkaar vormen een draaiing. De toestand blijft in het vlak van |w⟩, de oplossing, en |r⟩, de gelijke mengeling van alle andere. Bij het begin is de hoek met |r⟩ gelijk aan θ. Elke ronde telt er 2θ bij op. De tekening volgt de knoppen hierboven.</p><div class="formule"><math display="block"><mrow><mi>sin</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>N</mi></msqrt></mrow></mfrac><mspace width="2em" /><msub><mi>P</mi><mi>k</mi></msub><mo>&#x0003D;</mo><msup><mi>sin</mi><mn>2</mn></msup><mo minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mi>&#x003B8;</mi><mo minsize="1.2em" maxsize="1.2em">)</mo></mrow></math><p>De pijl wijst recht omhoog als (2k + 1)θ = 90°. Voor grote N is θ ≈ 1/√N, dus k ≈ (π/4)√N.</p></div><p id="g-formule" class="som"></p></div><div class="licht"><svg id="vlak" role="img" aria-label="De toestand als pijl in een vlak met de gezochte oplossing omhoog en de rest opzij"></svg></div></div></div></details>
     <details class="diep"><summary>De ondergrens, en wat die betekent</summary><div class="diep-in"><p>Bennett, Bernstein, Brassard en Vazirani bewezen dat elk quantumalgoritme voor zoeken zonder structuur minstens in de orde van √N vragen nodig heeft. Zalka liet zien dat Grover zelfs tot op de laatste vraag optimaal is.</p><p>Een quantumcomputer die blind zoekt, maakt van 2ⁿ mogelijkheden 2<sup>n/2</sup> stappen. Dat blijft exponentieel. Er is dan ook geen aanwijzing dat quantumcomputers NP-volledige problemen, zoals het handelsreizigersprobleem, efficiënt kunnen oplossen.</p></div></details>
   </section>
 
   <section class="vol" id="shor">
-    <h2>Een herhaling verraadt de factoren</h2>
-    <p>Veel beveiliging op internet steunt op RSA. Dat werkt omdat twee grote priemgetallen vermenigvuldigen makkelijk is, en het product weer splitsen bijna onmogelijk. Peter Shor vond in 1994 een omweg.</p>
-    <p>Neem een klein getal en vermenigvuldig het steeds met zichzelf: 2, 4, 8, 16, 32. Deel elke uitkomst door het getal dat je wilt splitsen, en schrijf alleen de rest op. Die resten gaan zich herhalen. Wie de lengte van de herhaling kent, kan de factoren uitrekenen.</p>
+    <h2>Hoe een quantumcomputer beveiliging kan kraken</h2>
+    <p>Veel beveiliging op internet steunt op RSA, een manier om berichten te versleutelen. Twee grote priemgetallen vermenigvuldigen is makkelijk. Priemgetallen zijn getallen die alleen deelbaar zijn door 1 en zichzelf. Uit de uitkomst weer afleiden welke twee het waren, de <b>factoren</b>, is voor een gewone computer bijna onmogelijk. Wie dat wel kan, kan de berichten lezen. De wiskundige Peter Shor vond in 1994 een methode waarmee een grote quantumcomputer het zou kunnen.</p>
+    <p>Neem een klein getal, bijvoorbeeld 2, en vermenigvuldig de uitkomst er steeds opnieuw mee: 2, 4, 8, 16, 32. Zulke uitkomsten heten machten van 2. Deel elke uitkomst door het getal dat je wilt splitsen, en schrijf alleen de rest op. Die resten gaan zich herhalen. Wie de lengte van de herhaling kent, kan de factoren uitrekenen.</p>
     <div class="proef" role="group" aria-label="Het algoritme van Shor voor kleine getallen">
       <p class="kijkwijzer">Links staan de resten van de machten, en die herhalen zich. Rechts maakt de quantumcomputer daar pieken van. De afstand tussen de pieken verraadt hoe lang één herhaling is.</p>
       <div class="keus"><span class="vraag">Splits het getal</span><button type="button" data-n="15">15</button><button type="button" data-n="21">21</button><button type="button" data-n="33">33</button><button type="button" data-n="35">35</button><label class="inlijn" for="s-a">met machten van <select id="s-a"></select></label></div>
@@ -168,21 +168,21 @@
       <details class="diep"><summary>Bekijk de tussenstappen</summary><div class="diep-in"><ol id="s-stappen"></ol></div></details>
     </div>
     <div class="onder gelijkop">
-      <p>Bij kleine getallen zie je de herhaling zo. Bij RSA-2048 is de rij langer dan ooit op te schrijven. De quantumcomputer verwerkt de hele rij in superpositie en laat alles wegvallen wat niet bij de herhaling past. Wat overblijft zijn een paar pieken, en één meting op een piek zegt al genoeg.</p>
+      <p>Bij kleine getallen zie je de herhaling meteen. In de praktijk gebruikt men vaak RSA-2048, met een getal van 617 cijfers. De rij resten is dan zo lang dat niemand haar ooit kan opschrijven. De quantumcomputer verwerkt de hele rij in één keer en laat alles wegvallen wat niet bij de herhaling past. Dan blijven alleen de pieken over, en een paar metingen zijn meestal genoeg.</p>
       <p>Op een gewone computer is geen snelle methode bekend. Dat er geen bestaat, is nooit bewezen.</p>
     </div>
     <details class="diep"><summary>Van herhaling naar factoren</summary><div class="diep-in"><p>De lengte van de herhaling heet de <b>orde</b> r van a modulo N.</p><p>Omdat a<sup>r</sup> gelijk is aan 1 modulo N, is a<sup>r</sup> − 1 deelbaar door N. Is r even, dan kun je dat ontbinden:</p><div class="formule"><math display="block"><mrow><msup><mi>a</mi><mi>r</mi></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>a</mi><mrow><mi>r</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>a</mi><mrow><mi>r</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>N deelt het product. Deelt N geen van beide factoren apart, dan heeft elke factor een echte deler met N gemeen. Die vind je met het algoritme van Euclides.</p></div><p>Voor een willekeurige a lukt dit met kans van minstens een half, als N oneven is en minstens twee verschillende priemfactoren heeft. Dit stuk is klassieke getaltheorie. Alleen het vinden van r is moeilijk.</p></div></details>
     <details class="diep"><summary>Van herhaling naar piek: de quantumfouriertransformatie</summary><div class="diep-in"><p>De quantumcomputer maakt een superpositie van alle x en berekent a<sup>x</sup> mod N erbij. De periode zit dan in de amplitudes, maar direct meten geeft één willekeurig punt. De <b>quantumfouriertransformatie</b> zet een periode om in een positie:</p><div class="formule"><math display="block"><mrow><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mspace width="0.278em" /><mo>&#x021A6;</mo><mspace width="0.278em" /><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>Q</mi></msqrt></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>Q</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msup><mi>e</mi><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mspace width="0.167em" /><mi>x</mi><mi>c</mi><mo>&#x0002F;</mo><mi>Q</mi></mrow></msup><mspace width="0.167em" /><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>c</mi><mi>&#x027E9;</mi></mrow></math><p>Alle x uit dezelfde herhaling dragen bij aan elke c. Alleen rond veelvouden van Q/r wijzen die bijdragen dezelfde kant op. Elders heffen ze elkaar op.</p></div><p>Dit vraagt een aantal poorten dat ongeveer groeit met het aantal cijfers tot de derde macht. Het beste bekende klassieke algoritme, de getallenlichamenzeef, groeit sneller dan elke macht van het aantal cijfers. Of er een snel klassiek algoritme bestaat dat nog niemand kent, is niet bewezen.</p><p>De verdeling hierboven is exact uitgerekend, zonder ruis.</p></div></details>
-  <div class="vertelling"><div><h3>Het gerucht was sneller dan het bewijs</h3><p>Peter Shor werkt bij Bell Labs, het onderzoekslab van een Amerikaans telefoonbedrijf. Hij hoort daar een praatje over quantumcomputers, die dan alleen op papier bestaan. Hij zoekt uit of ze ergens goed voor zijn, en <a href="https://physicstoday.aip.org/features/peter-shor-on-the-genesis-of-shors-algorithm" target="_blank" rel="noopener">vertelt het aan niemand</a>.</p>
-    <p>In april 1994 laat hij op een dinsdag zien dat zo’n machine een bepaalde moeilijke som snel kan oplossen. Het is een som die lijkt op het splitsen van grote getallen, maar niet dezelfde. Splitsen kan hij nog niet. Zijn collega’s vertellen het door, en onderweg raakt dat verschil zoek. In het weekend ligt Shor verkouden thuis als de telefoon gaat. Het is Umesh Vazirani, een informaticus uit Californië:</p>
+  <div class="vertelling"><div><h3>Het gerucht was sneller dan het bewijs</h3><p>Voor zijn ontdekking in 1994 werkt Peter Shor bij Bell Labs, het onderzoekslab van een Amerikaans telefoonbedrijf. Hij hoort daar een praatje over quantumcomputers, die in die tijd alleen op papier bestaan. Hij zoekt uit of ze ergens goed voor zijn, en <a href="https://physicstoday.aip.org/features/peter-shor-on-the-genesis-of-shors-algorithm" target="_blank" rel="noopener">vertelt het aan niemand</a>.</p>
+    <p>In april 1994 laat hij op een dinsdag in een lezing bij Bell Labs zien dat zo’n machine een bepaalde moeilijke som snel kan oplossen. Het is een som die lijkt op het splitsen van grote getallen, maar niet dezelfde. Splitsen kan hij nog niet. Zijn collega’s vertellen het door, en onderweg raakt dat verschil zoek. In het weekend ligt Shor verkouden thuis als de telefoon gaat. Het is Umesh Vazirani, een informaticus uit Californië:</p>
     <blockquote><p>Ik hoor dat je getallen kunt splitsen met een quantumcomputer. Vertel.</p><footer>Naar “I heard you know how to factor on a quantum computer. Tell me about it.” Umesh Vazirani, naverteld door Peter Shor in <a href="https://physicstoday.aip.org/features/peter-shor-on-the-genesis-of-shors-algorithm" target="_blank" rel="noopener">Physics Today</a></footer></blockquote>
     <p>Het gerucht klopte intussen. In die paar dagen had Shor ook het splitsen gevonden, en hij legde het door de telefoon uit. Daarna geloofden velen nog steeds niet dat zo’n machine ooit zou werken: fouten herstellen <a href="https://arxiv.org/pdf/2208.09964" target="_blank" rel="noopener">leek onmogelijk</a>. Hoe dat toch kan, lees je hieronder.</p></div><figure class="foto"><img src="foto/shor.jpg" width="640" height="824" alt="Peter Shor staat voor een schoolbord en legt iets uit, met een presentatieklikker in zijn hand." loading="lazy"><figcaption>Peter Shor in 2018, bij de uitreiking van de Diracmedaille. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png" target="_blank" rel="noopener">International Centre for Theoretical Physics</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl" target="_blank" rel="noopener">CC BY 3.0</a>, verkleind.</figcaption></figure></div>
 </section>
 
   <section class="vol" id="ruis">
     <h2>Fouten herstellen zonder te kijken</h2>
-    <p>Tot nu toe ging niets mis. In een echte machine mislukt ongeveer 1 op de 1.000 bewerkingen, terwijl het kraken van RSA er miljarden vraagt. Een reservekopie maken kan niet, want een onbekende quantumtoestand is niet te kopiëren. Tussendoor kijken vernietigt hem. Toch is er een oplossing.</p>
-    <p class="kijkwijzer">Elk rondje is een qubit, elk gekleurd vlak een controle van de buren. Klik op een qubit om er een fout op te zetten en kijk welke vlakken aanslaan.</p>
+    <p>In de voorbeelden hierboven maakte de machine geen fouten. In een echte quantumcomputer mislukt ongeveer 1 op de 1.000 bewerkingen, terwijl het kraken van RSA er miljarden vraagt. Een reservekopie van een qubit maken kan niet, want de natuur staat niet toe dat je een onbekende stand kopieert. Tussendoor meten verstoort de berekening. Toch kun je fouten herstellen, door de informatie over veel qubits te verdelen.</p>
+    <p class="kijkwijzer">Elk rondje is een qubit, elk gekleurd vlak controleert de qubits op zijn hoeken. Klik op een qubit om er een fout op te zetten; hij krijgt dan een X. Een paars vlak dat een fout merkt, wordt donker en toont −1. De oranje vlakken letten op een ander soort fout, die in dit proefje niet voorkomt.</p>
     <div class="stuk plat">
       <div class="proef" role="group" aria-label="De oppervlaktecode">
         <div class="keus"><span class="vraag">Rooster</span><button type="button" data-d="3" aria-pressed="false">3 × 3</button><button type="button" data-d="5" aria-pressed="true">5 × 5</button><button type="button" data-d="7" aria-pressed="false">7 × 7</button></div>
@@ -194,8 +194,8 @@
       <div class="praat">
         <h3>Vraag of de buren gelijk zijn</h3>
         <p>Verdeel de informatie van één qubit over een heel rooster. De gekleurde vlakken zijn controles. Een controle vraagt niet wat de waarde van haar buren is, maar alleen of een even of een oneven aantal is omgeklapt. Dat antwoord verraadt de fout en laat de opgeslagen informatie met rust.</p>
-        <p><b>Zet zelf een fout op het rooster.</b> De controles ernaast slaan aan. Uit dat patroon leidt een gewone computer af welke qubits hersteld moeten worden. Meestal lukt dat. Liggen er te veel fouten op een rij, dan kiest hij de verkeerde kant.</p>
-        <details class="diep"><summary>De oppervlaktecode, preciezer</summary><div class="diep-in"><p>Een <b>logische qubit</b> beslaat d × d data-qubits. De getallen 3, 5 en 7 zijn de <b>afstand</b> d. Een losse fout laat twee controles aanslaan, of één aan de rand. Een keten doet dat alleen aan de uiteinden. De paarse vlakken vinden bitfouten (X), de oranje fasefouten (Z). Omdat elke fout op één qubit een combinatie van die twee is, is dat genoeg. Zo wordt een continue afwijking teruggebracht tot een eindig aantal gevallen.</p><p>De <b>decoder</b> zoekt hier de kortste set verbindingen tussen de aangeslagen controles. Hij faalt als de fouten samen meer dan de halve afstand overbruggen. Probeer drie fouten onder elkaar in één kolom bij 5 × 5. Kopiëren is uitgesloten door de <b>no-cloningstelling</b>.</p></div></details>
+        <p><b>Zet zelf een fout op het rooster.</b> De controles ernaast slaan aan. Uit dat patroon leidt een gewone computer af welke qubits hersteld moeten worden. Meestal lukt dat. Zet je te veel fouten onder elkaar, bijvoorbeeld drie in één kolom bij 5 × 5, dan past het patroon beter bij een andere, kortere reeks fouten. De computer herstelt dan de verkeerde qubits en de informatie gaat verloren.</p>
+        <details class="diep"><summary>De oppervlaktecode, preciezer</summary><div class="diep-in"><p>Een <b>logische qubit</b> beslaat d × d data-qubits. De getallen 3, 5 en 7 zijn de <b>afstand</b> d. Een losse fout laat twee controles aanslaan, of één aan de rand. Een keten doet dat alleen aan de uiteinden. De paarse vlakken vinden bitfouten (X), de oranje fasefouten (Z). Omdat elke fout op één qubit een combinatie van die twee is, is dat genoeg. Zo wordt een continue afwijking teruggebracht tot een eindig aantal gevallen.</p><p>De <b>decoder</b> zoekt hier de kortste set verbindingen tussen de aangeslagen controles. Hij faalt als de fouten samen meer dan de halve afstand overbruggen. Dat geldt hier alleen van boven naar onder, want bitfouten kunnen in dit rooster alleen aan de boven- en onderrand ongezien eindigen. Kopiëren is uitgesloten door de <b>no-cloningstelling</b>.</p></div></details>
       </div>
     </div>
     <div class="stuk om plat">
@@ -209,23 +209,23 @@
       </div>
       <div class="praat">
         <h3>Er is een drempel</h3>
-        <p>Een groter rooster kan meer fouten verdragen, maar heeft ook meer plekken waar het misgaat. Zijn de losse qubits goed genoeg, dan wint het eerste. Zijn ze te slecht, dan maak je het met extra qubits alleen erger. Zoek de foutkans waarbij het omslaat.</p>
-        <p>Eind 2024 liet Google als eerste overtuigend zien dat een chip aan de goede kant van die drempel zit. Met elke stap, van 3 naar 5 naar 7, halveerde de fout ongeveer. Dat was een geheugen dat iets onthoudt, nog geen rekenmachine.</p>
+        <p>Een groter rooster kan meer fouten verdragen, maar heeft ook meer plekken waar het misgaat. Zijn de losse qubits goed genoeg, dan mislukt het herstel bij een groter rooster minder vaak. Zijn ze te slecht, dan mislukt het juist vaker. De foutkans waarbij dat omslaat, heet de <b>drempel</b>. Zoek hem met de schuif.</p>
+        <p>Eind 2024 liet Google als eerste overtuigend zien dat een chip aan de goede kant van die drempel zit. Met elke stap, van 3 naar 5 naar 7, halveerde de fout ongeveer. De chip bewaarde alleen informatie. Rekenen met zulke beschermde qubits is een volgende stap.</p>
         <details class="diep"><summary>De drempelstelling en de schaalwet</summary><div class="diep-in"><p>Onder de drempel daalt de logische fout exponentieel met de afstand:</p><div class="formule"><math display="block"><mrow><msub><mi>p</mi><mi>L</mi></msub><mo>&#x02248;</mo><mn>0</mn><mrow><mo>&#x0002C;</mo></mrow><mn>03</mn><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>p</mi></mrow><mrow><msub><mi>p</mi><mrow><mtext>dr</mtext></mrow></msub></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn></mrow></msup></mrow></math><p>Benadering uit Fowler e.a. (2012), met p<sub>dr</sub> ≈ 0,57% per stap.</p></div>
         <p class="kijkwijzer">Naar rechts maken de qubits meer fouten, naar boven blijven er na herstel meer over. Elke lijn is een groter rooster. Links van de stippellijn helpt een groter rooster, rechts maakt het de zaak erger.</p>
         <div class="licht"><svg id="wet" role="img" aria-label="Logische fout tegen fysieke fout, voor verschillende afstanden. Alle lijnen snijden elkaar bij de drempel."></svg></div>
         <label for="w-p">Fysieke fout per stap <output id="o-w-p" for="w-p"></output></label><input type="range" id="w-p" min="20" max="40" step="1" value="30" class="om">
         <label for="w-d">Afstand van de code <output id="o-w-d" for="w-d"></output></label><input type="range" id="w-d" min="1" max="15" step="1" value="3">
         <p id="wet-tekst" aria-live="polite"></p></div></details>
-        <details class="diep"><summary>Wat er nog aan ontbreekt</summary><div class="diep-in"><p>In het proefje hiernaast ligt de drempel rond 10%. Daar zijn de controles zelf foutloos. In een echte machine maken ook de controles fouten, en dan zakt de drempel naar 0,5 tot 1%, afhankelijk van het ruismodel en de decoder.</p><p>Google mat een factor Λ = 2,14 ± 0,02 per stap. De logische qubit hield het 2,4 keer zo lang vol als de beste losse qubit op dezelfde chip.</p><p>Voor een universele computer heb je ook T-poorten nodig, en die passen niet rechtstreeks in de oppervlaktecode. Ze vragen speciaal bereide <b>magische toestanden</b>. In schattingen voor Shor nemen die een groot deel van de qubits en de tijd in beslag. Ook correlaties vormen een open probleem: Google zag met kleinere fouten ongeveer eens per uur een golf van gelijktijdige fouten, terwijl de theorie onafhankelijke fouten aanneemt.</p></div></details>
+        <details class="diep"><summary>Wat er nog aan ontbreekt</summary><div class="diep-in"><p>In het proefje ‘Helpt een groter rooster?’ ligt de drempel rond 10%. Daar zijn de controles zelf foutloos. In een echte machine maken ook de controles fouten, en dan zakt de drempel naar 0,5 tot 1%, afhankelijk van het ruismodel en de decoder.</p><p>Google mat een factor Λ = 2,14 ± 0,02 per stap. De logische qubit hield het 2,4 keer zo lang vol als de beste losse qubit op dezelfde chip.</p><p>Voor een universele computer heb je ook T-poorten nodig, en die passen niet rechtstreeks in de oppervlaktecode. Ze vragen speciaal bereide <b>magische toestanden</b>. In schattingen voor Shor nemen die een groot deel van de qubits en de tijd in beslag. Ook correlaties vormen een open probleem: Google zag met kleinere fouten ongeveer eens per uur een golf van gelijktijdige fouten, terwijl de theorie onafhankelijke fouten aanneemt.</p></div></details>
       </div>
     </div>
   </section>
 
   <section class="vol" id="binnenkant">
-    <h2>Een atoom op een chip</h2>
-    <p>De bekendste qubits zijn elektrische schakelingen die zich als een atoom gedragen. Ze heten <b>transmons</b>. Een transmon werkt alleen als hij kouder is dan de ruimte tussen de sterren. Daarom bestaat een quantumcomputer vooral uit koeling en kabels.</p>
-    <p class="kijkwijzer">Kies een onderdeel. Je ziet hem van buiten naar binnen: eerst de besturing, dan de koelkast en ten slotte twee vergrotingen.</p>
+    <h2>Hoe een quantumcomputer eruitziet</h2>
+    <p>De bekendste qubits zijn elektrische schakelingen die zich als een atoom gedragen. Ze heten <b>transmons</b>. Een transmon werkt alleen bij ongeveer een honderdste graad boven het absolute nulpunt van −273 graden, want warmte verandert zijn stand. Dat is kouder dan de ruimte tussen de sterren. Daarom bestaat zo’n quantumcomputer vooral uit koeling en kabels.</p>
+    <p class="kijkwijzer">Kies een onderdeel. Je ziet de machine van buiten naar binnen: eerst de besturing, dan de koelkast en ten slotte twee vergrotingen.</p>
     <figure class="plaat"><div class="licht"><svg id="binnen" role="img" aria-label="Opengewerkte quantumcomputer: besturing, pulsgenerator, kabels, koelkast met verdiepingen en onderin een chip. Twee vergrotingen tonen de chip en één transmon."></svg></div></figure>
     <div class="cijferlijst" id="binnen-lijst" role="group" aria-label="Kies een onderdeel"></div>
     <div class="onder">
@@ -246,10 +246,10 @@
     <h2>Waar heb je er iets aan?</h2>
     <p>Een quantumcomputer is geen snellere gewone computer. Hij heeft voor sommige problemen minder stappen nodig, maar elke stap duurt veel langer. Alleen bij problemen met de juiste structuur weegt dat op.</p>
     <ul class="weten kolommen">
-      <li><b>Codes kraken.</b> Grote winst, zolang niemand een slim gewoon algoritme vindt. RSA moet daarom worden vervangen.</li>
+      <li><b>Codes kraken.</b> Hier is de winst heel groot, tenzij iemand ook voor gewone computers een snelle methode vindt. De beveiliging met RSA moet daarom worden vervangen.</li>
       <li><b>Moleculen en materialen.</b> Veelbelovend, want die gedragen zich zelf volgens de <a href="../kwantummechanica/">quantummechanica</a>. Hoe groot de winst in de praktijk is, staat nog niet vast.</li>
-      <li><b>Zoeken en plannen.</b> De winst is klein. Op de eerste foutgecorrigeerde machines levert dat waarschijnlijk niets op.</li>
-      <li><b>Machine learning.</b> Onzeker. Een deel van de beloofde winst verdween toen er een beter gewoon algoritme werd gevonden.</li>
+      <li><b>Zoeken en plannen.</b> De winst in stappen is veel kleiner, zoals bij het zoeken van Grover. Omdat elke stap langer duurt, zijn de eerste machines hier waarschijnlijk niet sneller dan een gewone computer.</li>
+      <li><b>Computers laten leren van voorbeelden</b> (machine learning). Hier is de winst onzeker. Een deel van de beloofde voorsprong verdween toen iemand een betere methode voor gewone computers vond.</li>
     </ul>
     <details class="diep"><summary>Reken zelf uit wanneer de quantumcomputer wint</summary><div class="diep-in"><div class="stuk plat"><div class="proef" role="group" aria-label="Omslagpunt berekenen">
         <div class="keus"><span class="vraag">Winst in stappen</span><button type="button" data-macht="2" aria-pressed="true">N → √N</button><button type="button" data-macht="4" aria-pressed="false">N → N<sup>¼</sup></button></div>
@@ -269,13 +269,13 @@
 
   <section class="vol" id="hoe-ver">
     <h2>Hoe ver is het kraken van RSA?</h2>
-    <p>Er is nog geen machine die het kan. Wel daalde de schatting van het aantal benodigde qubits in veertien jaar van een miljard naar enkele tienduizenden. Kies een regel voor de toelichting.</p>
+    <p>Er is nog geen quantumcomputer die RSA kan kraken. De schattingen hieronder gaan over RSA-2048, een veelgebruikte versie met een sleutel van 2.048 bits. In die schattingen daalde het aantal benodigde qubits in veertien jaar van een miljard naar enkele tienduizenden. Kies een regel om te lezen wat er achter het getal zit.</p>
     <div class="keus" role="group" aria-label="Kies een schaal"><button type="button" data-schaal="sprong">Stappen van tien keer</button><button type="button" data-schaal="gewoon">Gewone schaal</button></div>
     <p id="schaal-tekst"></p>
     <div class="lat" id="lat"></div>
     <p class="legenda"><span>bestaande machines</span><span>nodig voor RSA-2048, volgens berekeningen</span></p>
     <p class="uitkomst hoog" id="lat-tekst" aria-live="polite"></p>
-    <p>Het precieze jaar maakt voor de beveiliging minder uit. Versleuteld verkeer kan nu worden opgeslagen en later gelezen. De EU wil daarom dat systemen met een hoog risico uiterlijk eind 2030 zijn overgestapt op beveiliging die ook tegen quantumcomputers bestand is.</p>
+    <p>Ook als zo’n machine er pas over jaren is, moet de beveiliging nu al worden vervangen. Versleutelde berichten kunnen namelijk nu worden opgeslagen en later worden gelezen. De EU wil daarom dat systemen met een hoog risico uiterlijk eind 2030 zijn overgestapt op beveiliging die ook tegen quantumcomputers bestand is.</p>
     <details class="diep"><summary>Waarom de nieuwste schattingen dichterbij lijken dan ze zijn</summary><div class="diep-in"><p>De nieuwste getallen lijken dichtbij, maar vergelijk ze niet rechtstreeks met de machines van nu. De schatting met kat-qubits neemt een foutverhouding aan die op die schaal niet is gedemonstreerd. LDPC-codes vragen verbindingen die de meeste chips niet hebben. Bovendien moet de machine dagen achtereen foutloos blijven draaien, terwijl een decoder elke microseconde een beslissing neemt.</p><p>De nieuwe beveiliging steunt op problemen, zoals roosterproblemen, waarvoor geen efficiënt quantumalgoritme bekend is. Ook dat is een vermoeden, geen bewijs.</p></div></details>
   </section>
 
@@ -308,7 +308,7 @@
     <li><a href="../geheimschrift/"><img src="../foto/geheimschrift.jpg" alt="" loading="lazy"><b>Geheimschrift</b><span>Hoe de codes werken die zo’n machine kan breken.</span></a></li>
     <li><a href="../computerscience/"><img src="../foto/cs.jpg" alt="" loading="lazy"><b>Computer science</b><span>Hoe een gewone computer rekent, met alleen 0 en 1.</span></a></li>
     <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Wat het betekent dat iets vijftig procent kans heeft.</span></a></li>
-    <li><a href="../oneindigheid/"><img src="../foto/oneindigheid.jpg" alt="" loading="lazy"><b>Oneindigheid</b><span>Nog een plek waar het verstand de wiskunde moet volgen.</span></a></li>
+    <li><a href="../oneindigheid/"><img src="../foto/oneindigheid.jpg" alt="" loading="lazy"><b>Oneindigheid</b><span>Waarom de ene oneindigheid groter is dan de andere.</span></a></li>
     <li><a href="../ontwikkelingen/"><img src="../foto/straks.jpg" alt="" loading="lazy"><b>Wat komt eraan?</b><span>Wanneer dit en andere techniek voor jou gaat tellen.</span></a></li>
   </ul>
 </section>
@@ -320,13 +320,13 @@
 </main>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="teken.js?v=2"></script>
-<script src="qubit.js?v=2"></script>
-<script src="golven.js?v=1"></script>
-<script src="verstrengeld.js?v=2"></script>
-<script src="grover.js?v=2"></script>
-<script src="shor.js?v=2"></script>
-<script src="ruis.js?v=2"></script>
-<script src="binnenkant.js?v=2"></script>
+<script src="qubit.js?v=3"></script>
+<script src="golven.js?v=2"></script>
+<script src="verstrengeld.js?v=3"></script>
+<script src="grover.js?v=3"></script>
+<script src="shor.js?v=3"></script>
+<script src="ruis.js?v=3"></script>
+<script src="binnenkant.js?v=3"></script>
 <script src="verdieping.js?v=1"></script>
 <script src="eindtoets.js?v=1"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>

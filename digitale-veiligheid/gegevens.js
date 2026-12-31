@@ -260,7 +260,7 @@ const LANDELIJK_CIJFER = 6.9;
 const SPIEGELS = [
   {
     vanaf: 2,
-    kop: 'Je schatte jezelf hoger in dan je deuren',
+    kop: 'Je schatte jezelf hoger in dan je uitslag',
     tekst: 'Heel gewoon. Bijna iedereen heeft ergens een tweede slot, en bijna niemand overal.',
     link: 'waarom-saai.html',
     linkTekst: 'Lees waarom dat zo is',
@@ -380,7 +380,7 @@ const LIJSTEN = {
         tijd: 5,
         kamer: 'brievenbus',
       },
-      { id: 'noodcodes', stap: 'Schrijf je herstelcodes op papier', waarom: 'Zo kom je toch binnen als je telefoon weg is', tijd: 15, kamer: 'sleutels' },
+      { id: 'noodcodes', stap: 'Schrijf je herstelcodes op papier', waarom: 'Zo kom je toch binnen als je telefoon weg is', tijd: 15, kamer: 'sleutels', telt: false },
       {
         id: 'backup',
         stap: 'Maak twee reservekopieën: op internet en op een losse schijf',
@@ -449,7 +449,7 @@ const LIJSTEN = {
         waarom: 'Nuttig in de trein, in een hotel en in een café, thuis heb je er weinig aan',
         kamer: 'gang',
       },
-      { id: 'opruiming', stap: 'Ruim oude accounts en koppelingen op', waarom: 'Wat er niet meer is, kan ook niet lekken', kamer: 'sleutels' },
+      { id: 'opruiming', stap: 'Ruim oude accounts en koppelingen op', waarom: 'Wat er niet meer is, kan ook niet lekken', kamer: 'sleutels', telt: false },
       {
         id: 'profielen',
         stap: 'Maak in je browser een profiel voor werk en een voor thuis',

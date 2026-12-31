@@ -20,8 +20,8 @@
   <div class="kolom">
     <a class="terug" href="../">← Alle onderwerpen</a>
     <div class="opening"><h1>Claude inrichten</h1>
-    <p class="lede">Een taalmodel is een kansproces: het schrijft wat waarschijnlijk volgt. Of er betrouwbaar werk uitkomt, hangt af van wat het te zien krijgt, wat het mag en wie het controleert.</p></div>
-    <div class="leeswijzer"><p>Hieronder maakt Claude een weekbericht voor een vereniging, eerst zonder enige inrichting. Klik in de tekst aan wat er misgaat en voeg toe wat ontbreekt. De hoofdtekst leest zonder voorkennis; formules en onderzoek staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <p class="lede">Claude is een AI die teksten schrijft en taken uitvoert. Zonder voorbereiding gaat daarbij veel mis: Claude kan niet bij je mail, kent jouw afspraken niet en vult ontbrekende feiten aan met iets wat waarschijnlijk klinkt. Hier zie je met welke hulpmiddelen je dat voorkomt.</p></div>
+    <div class="leeswijzer"><p>Hieronder maakt Claude een weekbericht voor een sportvereniging, eerst zonder die hulpmiddelen. Daardoor staan er fouten in, en die kun je zelf oplossen. Met de knoppen eronder geef je Claude een andere opdracht. De gewone tekst kun je volgen zonder voorkennis. Formules en onderzoek staan ingeklapt.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
 
     <div class="klussen" role="group" aria-label="Kies een klus">
       <button type="button" data-klus="brief">Weekbericht</button>
@@ -31,7 +31,7 @@
     </div>
     <p class="vraag" id="vraag"></p>
 
-    <p class="kijkwijzer stapelt vroeg">Links zie je een werkplek van boven, met cijfers bij de onderdelen. Wat gestippeld is, ontbreekt nog. Rechts ligt het weekbericht dat eruit komt. Klik aan wat er misgaat, zet er een onderdeel bij en kijk hoe het bericht beter wordt.</p>
+    <p class="kijkwijzer stapelt vroeg">Links zie je een werkplek van boven, met Claude als computer op het bureau. Klik op een cijfer voor uitleg over dat onderdeel. Wat gestippeld is, ontbreekt nog. Rechts ligt het weekbericht dat eruit komt. Klik aan wat er misgaat, zet er een onderdeel bij en kijk hoe het bericht beter wordt.</p>
     <div class="werkplek">
       <figure class="plaat" id="kamer">
         <svg id="doorsnede" viewBox="0 0 620 846" role="img" aria-label="Een werkplek van boven gezien, zonder dak. Boven staat het model, als computer aan een bureau met de instructies van CLAUDE.md. Rechts een kast met skills. Links loopt een leiding, MCP, vanaf de brievenbus buiten. Eronder werkt een subagent aan een eigen bureau. Bij de deur staat een controlepoort, de hook. Buiten staat een bord met een artifact. Onder de tekening staan dezelfde onderdelen als knoppen."></svg>
@@ -46,8 +46,8 @@
           <label data-hulp="regels"><input type="checkbox" id="z-regels"><span><b>CLAUDE.md</b>vaste instructies</span></label>
           <label data-hulp="koppeling"><input type="checkbox" id="z-koppeling"><span><b>MCP</b>toegang tot de mailbox</span></label>
           <label data-hulp="skill"><input type="checkbox" id="z-skill"><span><b>Skill</b>een vaste werkwijze</span></label>
-          <label data-hulp="sub"><input type="checkbox" id="z-sub"><span><b>Subagent</b>leest in een eigen context</span></label>
-          <label data-hulp="hook"><input type="checkbox" id="z-hook"><span><b>Hook</b>controle voor verzending</span></label>
+          <label data-hulp="sub"><input type="checkbox" id="z-sub"><span><b>Subagent</b>leest apart en vat samen</span></label>
+          <label data-hulp="hook"><input type="checkbox" id="z-hook"><span><b>Hook</b>controle vlak vóór verzending</span></label>
           <label data-hulp="artifact"><input type="checkbox" id="z-artifact"><span><b>Artifact</b>een deelbare pagina</span></label>
         </div>
       </div>
@@ -57,18 +57,18 @@
 
 <main class="kolom">
   <nav class="wijzer" aria-label="Onderdelen van de inrichting">
-    <p>Elk cijfer in de tekening opent een uitleg, in elke volgorde.</p>
+    <p>Klik op een onderdeel voor de uitleg. De cijfers zijn dezelfde als in de tekening, en de volgorde maakt niet uit.</p>
     <div class="cijferlijst" id="wijzer"></div>
     <p><a href="#woorden">Zoek een van de 46 begrippen op</a></p>
   </nav>
 
   <section id="regels" class="onderdeel">
     <h2><i class="nr">1</i>CLAUDE.md: vaste instructies</h2>
-    <p>Een taalmodel onthoudt niets tussen twee gesprekken. Wat je gisteren hebt gecorrigeerd, gaat vandaag opnieuw mis. <code>CLAUDE.md</code> lost dat op. Het is een gewoon tekstbestand in de map waarin Claude Code werkt, en het programma leest het aan het begin van elke sessie voor.</p>
-    <p>Daar staat een prijs tegenover. Wat erin staat, telt bij élke vraag mee, ook als het er niet toe doet. En hoe meer instructies er staan, hoe vaker er een wordt overgeslagen. Een regel moet zijn plek dus verdienen.</p>
+    <p>Een taalmodel onthoudt niets tussen twee gesprekken. Wat je gisteren hebt gecorrigeerd, gaat vandaag opnieuw mis. <code>CLAUDE.md</code> lost dat op. Het is een gewoon tekstbestand in de map waarin Claude Code werkt, de versie van Claude die met bestanden op je computer omgaat. Dat programma leest het bestand in aan het begin van elke sessie, dus van elk nieuw gesprek.</p>
+    <p>Daar staat een prijs tegenover. Wat erin staat, telt bij élke vraag mee, ook als het er niet toe doet. En hoe meer instructies er staan, hoe vaker er een wordt overgeslagen. Zet er dus alleen in wat steeds nodig is.</p>
     <div class="lab" role="group" aria-labelledby="lab-md">
       <h3 id="lab-md">Welke regels verdienen een plek?</h3>
-      <p>Drie van deze negen horen in CLAUDE.md. De andere zes horen ergens anders, of nergens.</p>
+      <p>Stel dat Claude vaak teksten schrijft voor sportvereniging SV De Linde. Drie van deze negen regels horen dan in CLAUDE.md. De andere zes horen ergens anders, of zijn overbodig. Vink je keuze aan en klik op Beoordeel.</p>
       <div class="mdlab">
         <div class="stukjes" id="md-regels"></div>
         <div class="briefje"><b>CLAUDE.md</b><pre><code id="md-blad"></code></pre></div>
@@ -77,10 +77,10 @@
       <ul class="fouten" id="md-uitleg"></ul>
       <p class="uitkomst" id="md-tekst" aria-live="polite"></p>
     </div>
-    <p>Een bruikbare vuistregel: leg iets vast zodra Claude dezelfde fout voor de tweede keer maakt, en blijf onder de 200 regels. Wordt een regel genegeerd, dan helpt nadruk weinig. Vaak is het bestand te lang geworden, of is de regel zo belangrijk dat hij in een <a href="#hooks">hook</a> hoort.</p>
+    <p>Een bruikbare vuistregel: leg iets vast zodra Claude dezelfde fout voor de tweede keer maakt, en blijf onder de 200 regels. Wordt een regel genegeerd, dan helpt nadruk weinig. Vaak is het bestand te lang geworden, of is de regel zo belangrijk dat hij in een <a href="#hooks">hook</a> hoort, een vaste controle buiten het model.</p>
     <details class="diep"><summary>Waarom elke extra regel de andere verzwakt</summary><div class="diep-in">
       <p>Stel dat het model elke instructie met kans p opvolgt, los van de andere. De kans dat het ze alle n opvolgt, is dan:</p>
-      <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>alle&#x000A0;</mtext><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>p</mi><mrow><mspace width="0.167em" /><mi>n</mi></mrow></msup></mrow></math><p>Een product van kansen daalt snel. Deze formule komt op de pagina nog drie keer terug: bij hooks, bij aanvallen en bij controle.</p></div>
+      <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>alle&#x000A0;</mtext><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>p</mi><mrow><mspace width="0.167em" /><mi>n</mi></mrow></msup></mrow></math><p>Een product van kansen daalt snel. Dezelfde manier van rekenen komt op deze pagina nog drie keer terug: bij aanvallen, bij hooks en bij controle.</p></div>
       <div class="lab">
         <label for="r-p">Kans per instructie (p) <output id="o-r-p" for="r-p"></output></label>
         <input type="range" id="r-p" min="90" max="99.9" step="0.1" value="99">
@@ -89,8 +89,8 @@
         <svg class="grafiek" id="g-regels" role="img" aria-label="Kans dat alle instructies worden opgevolgd, tegen het aantal instructies"></svg>
         <p class="uitkomst" id="r-tekst" aria-live="polite"></p>
       </div>
-      <p>Het model is nog te gunstig, want p blijft zelf niet gelijk. In de benchmark IFScale kregen twintig modellen tot 500 eenvoudige instructies tegelijk. Het beste volgde er bij 500 gemiddeld nog 68 procent op. Instructies die vooraan stonden, werden vaker gevolgd.</p>
-      <p>Er is ook een technische reden om er niet blind op te vertrouwen. Claude Code geeft CLAUDE.md door als bericht van de gebruiker, ná de systeeminstructie. De documentatie zegt er zelf bij dat strikte naleving niet gegarandeerd is.</p>
+      <p>Het model is nog te gunstig, want p blijft zelf niet gelijk. In IFScale, een vergelijkende test, kregen twintig modellen tot 500 eenvoudige instructies tegelijk. Het beste volgde er bij 500 gemiddeld nog 68 procent op. Instructies die vooraan stonden, werden vaker gevolgd.</p>
+      <p>Er is ook een technische reden om er niet blind op te vertrouwen. Claude Code geeft CLAUDE.md door als bericht van de gebruiker, ná de systeeminstructie, de tekst waarmee de makers het model aansturen. De documentatie zegt er zelf bij dat strikte naleving niet gegarandeerd is.</p>
     </div></details>
     <details class="diep"><summary>De bestanden en hun bereik</summary><div class="diep-in">
       <div class="tabel"><table>
@@ -118,10 +118,10 @@
       <figcaption>Een sleutelbos in het slot. In de beveiliging heet het principe <i>least privilege</i>: geef niet meer toegang dan de taak vraagt. Foto: <a href="https://commons.wikimedia.org/wiki/File:Keys-_bunch-Tamil_Nadu.JPG" target="_blank" rel="noopener">Tha-uzhavan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
     </figure></div>
     <p>Een model kan uit zichzelf niets openen of versturen. Het schrijft tekst. Pas als het programma eromheen die tekst als opdracht uitvoert, gebeurt er iets. Zo'n uitvoerbare handeling heet een <b>tool</b>.</p>
-    <p>Het <b>Model Context Protocol</b> (MCP) legt vast hoe een AI-programma en een dienst elkaars tools beschrijven en aanroepen. Elke dienst hoeft dat één keer te bouwen, in plaats van opnieuw voor elk AI-programma.</p>
+    <p>Het <b>Model Context Protocol</b> (MCP) legt vast hoe een dienst, zoals een mailbox of agenda, zijn tools beschrijft en hoe een AI-programma die aanroept. Elke dienst hoeft dat één keer te bouwen, in plaats van opnieuw voor elk AI-programma.</p>
     <figure class="plaat">
       <svg id="stekker" viewBox="0 0 860 330" role="img" aria-label="Doorsnede van een MCP-verbinding. Links het programma met daarin het model, dan de client, dan de MCP-server met vier tools, en rechts de mailbox."></svg>
-      <figcaption>Een MCP-verbinding in doorsnede. Elk cijfer geeft uitleg.</figcaption>
+      <figcaption>Een MCP-verbinding, getekend als een opengewerkte stekker in een stopcontact. Klik op een cijfer voor uitleg.</figcaption>
     </figure>
     <div class="cijferlijst" id="stekker-lijst" role="group" aria-label="Kies een onderdeel van de verbinding"></div>
     <p class="uitleg" id="stekker-tekst" aria-live="polite"></p>
@@ -142,7 +142,7 @@
       <p class="uitkomst" id="s-tekst" aria-live="polite"></p>
     </div>
     <details class="diep"><summary>Waarom filteren niet genoeg is</summary><div class="diep-in">
-      <p>Kai Greshake en collega's beschreven deze aanval in 2023 en lieten hem werken op onder meer de chatfunctie van Bing. Simon Willison vatte het risico samen als een combinatie van drie eigenschappen: toegang tot privégegevens, blootstelling aan onbetrouwbare tekst, en een weg naar buiten. Haal er één weg en gegevens stelen lukt niet meer.</p>
+      <p>Kai Greshake en collega's beschreven deze aanval in 2023 en lieten hem werken op onder meer de chatfunctie van Bing. Simon Willison vatte het risico samen als een combinatie van drie eigenschappen: toegang tot privégegevens, blootstelling aan onbetrouwbare tekst, en een weg naar buiten. Als een van die drie ontbreekt, lukt het stelen van gegevens niet meer.</p>
       <p>Een filter dat aanvallen herkent, haalt geen van de drie weg. Het verlaagt alleen de kans q dat één poging slaagt. Een aanvaller kan het vaker proberen:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>minstens&#x000A0;één&#x000A0;keer&#x000A0;raak</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>q</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>n</mi></mrow></msup></mrow></math><p>q is de kans per poging, n het aantal pogingen.</p></div>
       <div class="lab">
@@ -152,13 +152,13 @@
         <input type="range" id="a-n" min="1" max="2000" step="1" value="300">
         <p class="uitkomst" id="a-tekst2" aria-live="polite"></p>
       </div>
-      <p>Hoe klein q is, blijft lastig te meten. In een test die Anthropic in augustus 2026 publiceerde, slaagde geen van 720 pogingen tegen de toenmalige Claude-modellen in auto mode. Nul uit 720 sluit een kans van 0,4 procent nog niet uit (zie de regel van drie bij <a href="#hooks">hooks</a>). En een vaste testset is geen aanvaller die zich aanpast: onderzoekers omzeilden zo twaalf gepubliceerde verdedigingen, de meeste in meer dan 90 procent van de gevallen.</p>
-      <p>Een andere richting is de scheiding afdwingen buiten het model. Het systeem CaMeL laat onbetrouwbare tekst nooit bepalen wélke stappen worden gezet. Het loste 77 procent van de taken in een testomgeving op met bewijsbare veiligheid, tegen 84 procent zonder bescherming. Veiligheid kost hier dus een deel van de bruikbaarheid.</p>
+      <p>Hoe klein q is, blijft lastig te meten. In een test die Anthropic in augustus 2026 publiceerde, slaagde geen van 720 pogingen tegen de toenmalige Claude-modellen in auto mode, de stand waarin een tweede model riskante stappen beoordeelt. Nul uit 720 sluit een kans van 0,4 procent nog niet uit (zie de regel van drie bij <a href="#hooks">hooks</a>). En een vaste testset is geen aanvaller die zich aanpast: onderzoekers omzeilden zo twaalf gepubliceerde verdedigingen, de meeste in meer dan 90 procent van de gevallen.</p>
+      <p>Een andere aanpak is om buiten het model af te dwingen dat gelezen tekst nooit als opdracht telt. Het systeem CaMeL laat onbetrouwbare tekst nooit bepalen wélke stappen worden gezet. Het loste 77 procent van de taken in een testomgeving op met bewijsbare veiligheid, tegen 84 procent zonder bescherming. Veiligheid kost hier dus een deel van de bruikbaarheid.</p>
     </div></details>
     <details class="diep"><summary>Wat er over de lijn gaat</summary><div class="diep-in">
       <p>Zonder standaard heeft elke combinatie van programma en dienst een eigen koppeling nodig. Met een standaard bouwt elke partij er één:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>M</mi><mo>&#x000D7;</mo><mi>N</mi><mspace width="0.278em" /><mi>&#x027F6;</mi><mspace width="0.278em" /><mi>M</mi><mo>&#x0002B;</mo><mi>N</mi></mrow></math><p>Bij 10 AI-programma's (M) en 50 diensten (N) zijn dat 60 koppelingen in plaats van 500.</p></div>
-      <p>De berichten zijn JSON-RPC 2.0. Met <code>tools/list</code> vraagt de client op wat er kan. Een aanroep ziet er in de kern zo uit:</p>
+      <p>De berichten volgen JSON-RPC 2.0, een vaste schrijfwijze waarmee het ene programma het andere om een handeling vraagt. Met <code>tools/list</code> vraagt de client op wat er kan. Een aanroep ziet er in de kern zo uit:</p>
       <pre><code>{
   "jsonrpc": "2.0",
   "id": 7,
@@ -168,7 +168,7 @@
     "arguments": { "vanaf": "2027-01-04" }
   }
 }</code></pre>
-      <p>Het model schrijft alleen de naam en de argumenten. De client maakt er een verzoek van en geeft het antwoord als tekst terug. Sinds de versie van 28 juli 2026 is het protocol toestandsloos: elk verzoek bevat zelf alles wat de server moet weten, zonder voorafgaande begroeting.</p>
+      <p>Het model schrijft alleen de naam en de argumenten. De client maakt er een verzoek van en geeft het antwoord als tekst terug. Sinds de versie van 28 juli 2026 is het protocol toestandsloos: elk verzoek bevat zelf alles wat de server moet weten, dus de server hoeft geen eerdere verzoeken te onthouden.</p>
       <p>De specificatie waarschuwt dat ook de beschrijving van een tool onbetrouwbaar kan zijn. Die tekst komt van de server en belandt in de context van het model. Meer over de standaard zelf staat op de pagina <a href="../mcp/">MCP</a>.</p>
     </div></details>
     <p class="bron">Bronnen: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP in Claude Code</a>, <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">connectors</a>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/index.md" target="_blank" rel="noopener">de MCP-specificatie</a>, <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Greshake e.a. (2023)</a>, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">Willison (2025)</a>, <a href="https://arxiv.org/abs/2510.09023v1" target="_blank" rel="noopener">Nasr e.a. (2025)</a>, <a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener">Debenedetti e.a. (2025)</a> en <a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener">Anthropic (2026)</a>.</p>
@@ -194,7 +194,7 @@ logo.png</code></dd></div>
     <p>Dit gefaseerd laden heet <i>progressive disclosure</i>. Alles hangt daarbij af van de beschrijving. Is die te smal, dan mist het model de skill. Is die te breed, dan laadt het hem ten onrechte.</p>
     <div class="lab" role="group" aria-labelledby="lab-rug">
       <h3 id="lab-rug">Stel de beschrijving samen</h3>
-      <p>De eerste drie vragen horen bij deze skill, de laatste twee niet.</p>
+      <p>Vink zinnen aan en kijk bij welke vragen Claude de skill dan laadt. De eerste drie vragen horen bij deze skill, de laatste twee niet.</p>
       <div class="stukjes">
         <label><input type="checkbox" data-stuk="wat"><span>Stelt het weekbericht op.</span></label>
         <label><input type="checkbox" data-stuk="woorden"><span>Ook voor "verenigingsnieuws" en "nieuwsbrief".</span></label>
@@ -228,7 +228,7 @@ logo.png</code></dd></div>
       <p>Kiezen of een skill bij een vraag past, is een classificatieprobleem. Twee maten beschrijven hoe goed dat gaat:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>precisie</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mspace width="2em" /><mtext>recall</mtext><mo>&#x0003D;</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>&#x0002B;</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow></math><p>TP: terecht geladen. FP: ten onrechte geladen. FN: gemist. Een brede beschrijving verhoogt de recall en verlaagt de precisie, een smalle doet het omgekeerde.</p></div>
       <p class="uitkomst" id="rug-diep"></p>
-      <p>Zo kun je een echte skill ook testen. Verzamel twintig vragen, bepaal vooraf bij welke de skill hoort, en tel. Neem er lastige gevallen in op die er net niet bij horen, want daar gaat een brede beschrijving stuk.</p>
+      <p>Zo kun je een echte skill ook testen. Verzamel twintig vragen, bepaal vooraf bij welke de skill hoort, en tel. Neem er lastige gevallen in op die er net niet bij horen, want daarbij wordt een skill met een te brede beschrijving ten onrechte geladen.</p>
     </div></details>
     <details class="diep"><summary>Maken, aanroepen en delen</summary><div class="diep-in">
       <p>Een eerste versie laat je Claude schrijven, direct na een taak die goed ging:</p>
@@ -245,10 +245,10 @@ logo.png</code></dd></div>
     <div class="kant"><h2><i class="nr">4</i>Subagents: werk met een eigen context</h2>
     <figure class="foto">
       <img src="beeld/typekamer.jpg" width="1280" height="1287" loading="lazy" alt="Twee vrouwen zitten elk aan een eigen bureau met een typemachine. Een derde vrouw staat bij een van hen met papieren.">
-      <figcaption>Een typekamer in Den Haag, 1945. Ieder een eigen stapel, en alleen het afgeronde werk gaat verder. Foto: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg" target="_blank" rel="noopener">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl" target="_blank" rel="noopener">CC0</a>.</figcaption>
+      <figcaption>Een typekamer in Den Haag, 1945. Zo werken subagents ook: ieder heeft een eigen stapel en levert alleen het afgeronde werk in. Foto: <a href="https://commons.wikimedia.org/wiki/File:Typekamer,_Bestanddeelnr_900-8186.jpg" target="_blank" rel="noopener">Anefo, Nationaal Archief</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.nl" target="_blank" rel="noopener">CC0</a>.</figcaption>
     </figure></div>
     <p>Voor het weekbericht moeten zestig mails worden gelezen, waarvan er drie ter zake doen. Leest Claude ze zelf, dan blijven alle zestig de rest van het gesprek meetellen.</p>
-    <p>Een <b>subagent</b> is een tweede exemplaar van het model, met een eigen, lege context. Hij krijgt een deeltaak, werkt die uit en geeft alleen een samenvatting terug. Er kunnen er meer tegelijk werken.</p>
+    <p>Een <b>subagent</b> is een tweede exemplaar van het model, met een eigen, lege context. De context is alle tekst die een model op dat moment voor zich heeft. Een subagent krijgt een deeltaak, werkt die uit en geeft alleen een samenvatting terug. Er kunnen er meer tegelijk werken. De Claude met wie jij praat, heet dan de hoofdagent, en zijn context de hoofdcontext.</p>
     <div class="lab" role="group" aria-labelledby="lab-sub">
       <h3 id="lab-sub">Zelf lezen of uitbesteden?</h3>
       <label for="mails">Te lezen <output id="o-mails" for="mails"></output></label>
@@ -306,9 +306,9 @@ deze week. Geef per bericht één zin en de afzender.</code></pre>
     <div class="kant"><h2><i class="nr">5</i>Hooks: regels zonder uitzondering</h2>
     <figure class="foto">
       <img src="beeld/label.jpg" width="1280" height="760" loading="lazy" alt="Een opengemaakt zwart beveiligingslabel in twee helften, naast de stekker waar het aan vastzat.">
-      <figcaption>Een beveiligingslabel uit een winkel, opengemaakt. Het poortje reageert op het strookje in de bovenste helft, en nergens anders op. Foto: <a href="https://commons.wikimedia.org/wiki/File:Emtag-removed.jpg" target="_blank" rel="noopener">Zenhaus</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
+      <figcaption>Een beveiligingslabel uit een winkel, opengemaakt. Het poortje in de winkel reageert alleen op het strookje in de bovenste helft. Ook een hook houdt alleen tegen waarop hij is ingesteld. Foto: <a href="https://commons.wikimedia.org/wiki/File:Emtag-removed.jpg" target="_blank" rel="noopener">Zenhaus</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
     </figure></div>
-    <p>"Zet nooit telefoonnummers in een bericht." Als regel in CLAUDE.md is dat een verzoek. Het model weegt het mee, en meestal gaat het goed. Voor een aanspreekvorm volstaat dat. Voor een datalek niet.</p>
+    <p>"Zet nooit telefoonnummers in een bericht." Als regel in CLAUDE.md is dat een verzoek. Het model weegt het mee, en meestal gaat het goed. Dat is goed genoeg voor de keuze tussen "je" en "u", maar niet als er privégegevens kunnen uitlekken.</p>
     <p>Een <b>hook</b> is een klein programma dat Claude Code op een vast moment uitvoert, bijvoorbeeld vlak voor het versturen. Het model beslist daar niet over. De regel verhuist zo van een kansproces naar gewone, voorspelbare software.</p>
     <div class="lab" role="group" aria-labelledby="lab-hooks">
       <h3 id="lab-hooks">Hoe vaak is "meestal"?</h3>
@@ -322,12 +322,12 @@ deze week. Geef per bericht één zin en de afzender.</code></pre>
       <button type="button" id="opnieuw">Nieuwe trekking</button>
       <p class="bij">Het percentage is een aanname. Hoe trouw Claude een regel volgt, verschilt per model en per regel.</p>
     </div>
-    <p>Een hook bewaakt alleen de route waar hij is opgehangen. Kan Claude ook langs een andere weg versturen, dan staat die nog open. Sterker is het recht helemaal niet geven.</p>
+    <p>Een hook bewaakt alleen de route waar hij is opgehangen. Kan Claude ook langs een andere weg versturen, dan staat die nog open. Nog veiliger is het om Claude helemaal geen recht te geven om te versturen.</p>
     <details class="diep"><summary>Hoe weet je hoe trouw het model is?</summary><div class="diep-in">
       <p>De proef hierboven rekent met de formule die je ook bij CLAUDE.md vindt. Is p de kans dat het goed gaat, dan geldt voor n berichten:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mtext>minstens&#x000A0;één&#x000A0;fout</mtext><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x02212;</mo><msup><mi>p</mi><mrow><mspace width="0.167em" /><mi>n</mi></mrow></msup></mrow></math><p>Bij p = 0,99 en 52 berichten is dat 41 procent.</p></div>
       <p>Maar p ken je niet. Je ziet alleen dat het tot nu toe goed ging. Wat zegt nul fouten in n pogingen? Statistici gebruiken daarvoor de <b>regel van drie</b>. Met 95 procent zekerheid is de foutkans hooguit:</p>
-      <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mn>05</mn><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></msup><mspace width="0.278em" /><mo>&#x02248;</mo><mspace width="0.278em" /><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math><p>De waarde waarbij n foutloze pogingen nog in 5 procent van de gevallen zouden voorkomen.</p></div>
+      <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>&#x02212;</mo><mn>0</mn><mo>&#x0002C;</mo><msup><mn>05</mn><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></msup><mspace width="0.278em" /><mo>&#x02248;</mo><mspace width="0.278em" /><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math><p>Bij deze foutkans zou een reeks van n foutloze pogingen nog in 5 procent van de gevallen voorkomen.</p></div>
       <div class="lab">
         <label for="d-n">Foutloze pogingen (n) <output id="o-d-n" for="d-n"></output></label>
         <input type="range" id="d-n" min="5" max="1000" step="5" value="50">
@@ -417,15 +417,15 @@ exit 0</code></pre>
       <p class="uitkomst" id="trek-tekst" aria-live="polite"></p>
       <p class="bij">De kansen zijn een voorbeeld, niet gemeten bij Claude.</p>
     </div>
-    <p id="agent">Zo'n model kan niets opzoeken of versturen. Dat doet het programma eromheen, de <b>harness</b>. Het laat het model een stap voorstellen, voert die uit en geeft het resultaat terug, net zo lang tot de taak af is. Model en harness samen heten een <b>agent</b>, en dit rondje de <i>agentic loop</i>.</p>
+    <p id="agent">Zo'n model kan niets opzoeken of versturen. Dat doet het programma eromheen, de <b>harness</b>. Het laat het model een stap voorstellen, voert die uit en geeft het resultaat terug, net zo lang tot de taak af is. Model en harness samen heten een <b>agent</b>, en dit rondje de <i>agentic loop</i>. Bij het weekbericht ziet zo'n rondje er zo uit:</p>
     <ol class="lus">
       <li><b>Verzamelen</b>De berichten van de trainers ontbreken. Zoek in de mailbox.</li>
       <li><b>Doen</b>Stel het weekbericht op.</li>
       <li><b>Controleren</b>Komt elke datum overeen met de mails? Zo niet, opnieuw.</li>
     </ol>
-    <p>Je komt Claude in twee van die programma's tegen. De <b>Claude-app</b> is het gesprek op claude.ai, telefoon en computer. <b>Claude Code</b> werkt in een map met bestanden. Het is gemaakt voor programmeurs, maar daar zit ook de meeste inrichting van deze pagina.</p>
+    <p>Je komt Claude in twee van die programma's tegen. De <b>Claude-app</b> is het gesprek op claude.ai, telefoon en computer. <b>Claude Code</b> werkt in een map met bestanden. Het is gemaakt voor programmeurs, en de meeste hulpmiddelen op deze pagina horen bij dit programma.</p>
     <h3>Vier modellen</h3>
-    <p>Claude bestaat in vier uitvoeringen. Een groter model kan meer, een kleiner is sneller en goedkoper. Daarnaast is er <b>effort</b>: hoeveel het model nadenkt voor het antwoordt. Anthropic raadt aan eerst aan effort te draaien en dan pas van model te wisselen.</p>
+    <p>Claude bestaat in vier uitvoeringen. Een groter model kan meer, een kleiner is sneller en goedkoper. Daarnaast is er <b>effort</b>: een instelling voor hoeveel het model nadenkt voordat het antwoordt. Anthropic raadt aan om eerst die instelling te veranderen, en pas daarna een ander model te kiezen.</p>
     <p class="kijkwijzer">Elk plaatje is een model, getekend als motor. Hoe meer cilinders, hoe meer het model aankan, en hoe langzamer en duurder het is.</p>
     <div class="maten" id="maten"></div>
     <details class="diep"><summary>Van scores naar kansen</summary><div class="diep-in">
@@ -437,11 +437,11 @@ exit 0</code></pre>
         <div class="balken" id="temp-balken"></div>
         <p class="uitkomst" id="temp-tekst" aria-live="polite"></p>
       </div>
-      <p>Bij T dicht bij 0 komt steeds hetzelfde antwoord. Dat maakt het herhaalbaar, niet juist: is de hoogste score fout, dan is elk antwoord fout. Sinds Opus 4.7 accepteert de API voor dat model geen temperatuur meer. Sturen doe je er met de opdracht en met effort.</p>
-      <p>De scores komen uit een <b>transformer</b>, de architectuur die Vaswani en collega's in 2017 beschreven. Daarna is het model bijgetraind op menselijke en geschreven voorkeuren. Het leert dus eerst wat waarschijnlijk is, en pas daarna wat gewenst is.</p>
+      <p>Bij T dicht bij 0 komt steeds hetzelfde antwoord. Dat maakt het herhaalbaar, niet juist: is de hoogste score fout, dan is elk antwoord fout. Programmeurs gebruiken Claude vanuit hun eigen programma via een aansluiting, de API. Sinds Opus 4.7 kun je daar voor dat model geen temperatuur meer instellen. Je stuurt het met de opdracht en met effort.</p>
+      <p>De scores komen uit een <b>transformer</b>, de architectuur die Vaswani en collega's in 2017 beschreven. Daarna is het model bijgetraind met oordelen van mensen en met geschreven uitgangspunten voor goede antwoorden. Het leert dus eerst wat waarschijnlijk is, en pas daarna wat gewenst is.</p>
     </div></details>
     <details class="diep"><summary>Wat een taak kost</summary><div class="diep-in">
-      <p>Wie Claude via de API gebruikt, betaalt per token. Lezen en schrijven hebben een eigen prijs:</p>
+      <p>Wie Claude vanuit een eigen programma gebruikt, via de aansluiting die API heet, betaalt per token, een stukje van een woord. Lezen en schrijven hebben een eigen prijs:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>K</mi><mo>&#x0003D;</mo><msub><mi>N</mi><mrow><mtext>in</mtext></mrow></msub><mspace width="0.167em" /><msub><mi>p</mi><mrow><mtext>in</mtext></mrow></msub><mo>&#x0002B;</mo><msub><mi>N</mi><mrow><mtext>uit</mtext></mrow></msub><mspace width="0.167em" /><msub><mi>p</mi><mrow><mtext>uit</mtext></mrow></msub></mrow></math><p>N is het aantal tokens, p de prijs per token. Bij alle vier de modellen is schrijven vijf keer zo duur als lezen.</p></div>
       <div class="lab">
         <label for="k-mails">Claude leest <output id="o-k-mails" for="k-mails"></output></label>
@@ -473,11 +473,11 @@ exit 0</code></pre>
       <button type="button" id="p-kopieer">Kopieer de opdracht</button>
       <p class="bij">De antwoorden zijn door ons geschreven voorbeelden, geen echte uitvoer.</p>
     </div>
-    <p>Weet je zelf nog niet precies wat je wilt, keer het dan om: "Stel me vragen tot je genoeg weet om dit te maken." Laat de afspraken daarna in een bestand zetten en begin met een lege context aan de uitvoering.</p>
+    <p>Weet je zelf nog niet precies wat je wilt, keer het dan om: "Stel me vragen tot je genoeg weet om dit te maken." Laat de antwoorden daarna in een bestand zetten en begin een nieuw gesprek om het werk te laten uitvoeren. Dan leidt het overleg vooraf niet af.</p>
     <details class="diep"><summary>Waarom een gat wordt opgevuld</summary><div class="diep-in">
       <p>Noem x je opdracht, y het antwoord en z een feit dat je niet vermeldt, zoals de datum. Het model kan niet anders dan over de mogelijkheden voor z middelen:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mrow><mi>z</mi></mrow></munder><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo>&#x02223;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math><p>Lees: de kans op antwoord y is opgebouwd uit alle mogelijke waarden van z, elk gewogen met hoe aannemelijk die waarde is. Bij het schrijven kiest het model er één.</p></div>
-      <p>"Het zomertoernooi, een zaterdag in juni 2027" laat vier datums open. Zijn ze even waarschijnlijk, dan is een gok in 25 procent van de gevallen raak. In de taal van de informatietheorie ontbreken er log₂ 4 = 2 bits. Geen enkele aansporing om goed op te letten levert die bits. De datum noemen wel.</p>
+      <p>"Het zomertoernooi, een zaterdag in juni 2027" laat vier datums open. Zijn ze even waarschijnlijk, dan is een gok in 25 procent van de gevallen raak. In de informatietheorie heet dat een tekort van log₂ 4 = 2 bits: met twee ja-neevragen zou je de juiste datum weten. Een aansporing om goed op te letten vult dat tekort niet aan. De datum noemen doet dat wel.</p>
     </div></details>
     <details class="diep"><summary>Voorbeelden, tussenstappen en opmaak</summary><div class="diep-in">
       <p>Drie bevindingen uit de literatuur gaan wél over de vorm van een opdracht.</p>
@@ -497,11 +497,11 @@ exit 0</code></pre>
       <img src="beeld/bureau.jpg" width="1152" height="820" loading="lazy" alt="Een man zit te schrijven aan een bureau. Achter en naast hem liggen hoge stapels papier.">
       <figcaption>Een vol bureau, rond 1922. Alles is binnen bereik, maar het juiste blad vinden kost moeite. Foto: <a href="https://commons.wikimedia.org/wiki/File:Man_working_behind_a_desk._Desk_is_filled_with_stacks_of_paper,_NINO_F_Scholten_photographic_print_06_004.tiff" target="_blank" rel="noopener">Frank Scholten</a>, publiek domein, bijgesneden.</figcaption>
     </figure></div>
-    <p>Het model heeft geen ander werkgeheugen dan de tekst die het op dat moment krijgt: jouw vraag, de vaste instructies, de gelezen mails en zijn eigen eerdere antwoorden. Die verzameling heet de <b>context window</b>. Bij de huidige modellen past er een miljoen tokens in, ruim een half miljoen Engelse woorden.</p>
+    <p>Het model heeft geen ander werkgeheugen dan de tekst die het op dat moment krijgt: jouw vraag, de vaste instructies, de gelezen mails en zijn eigen eerdere antwoorden. Die verzameling heet de <b>context window</b>. De omvang wordt geteld in tokens, stukjes van woorden. Bij de huidige modellen passen er een miljoen in, ruim een half miljoen Engelse woorden.</p>
     <p>Ruimte is dus zelden het probleem. Wel wordt relevante informatie moeilijker gevonden naarmate er meer omheen staat, en wordt bij elk bericht alles opnieuw gelezen. Raakt de context vol, dan vervangt Claude het gesprek door een samenvatting. Dat heet <b>compaction</b>.</p>
     <div class="lab" role="group" aria-labelledby="lab-context">
       <h3 id="lab-context">Houd ruimte zonder iets te verliezen</h3>
-      <p>Het doel: drie verslagen verwerkt, de afspraak over de aanspreekvorm nog bekend, en minder dan de helft van de context in gebruik.</p>
+      <p>Laat Claude drie verslagen verwerken. Aan het eind moet het nog weten dat het "je" schrijft, en mag minder dan de helft van de context in gebruik zijn. Met <code>/compact</code> vervang je het gesprek door een samenvatting, met <code>/clear</code> maak je de context leeg.</p>
       <div class="bureaublad" id="blad" role="img"></div>
       <p class="maat"><span id="blad-tekst"></span></p>
       <div class="keuzes" id="c-knoppen" role="group" aria-label="Kies een handeling">
@@ -515,7 +515,7 @@ exit 0</code></pre>
       <ul class="weet" id="weet" aria-label="Stand van zaken"></ul>
       <p class="uitkomst" id="c-tekst" aria-live="polite"></p>
       <button type="button" id="c-opnieuw">Begin opnieuw</button>
-      <p class="bij">De context is hier verkleind tot 40.000 tokens. De beginstapel en de samenvatting hebben de maten uit de documentatie van Claude Code. In werkelijkheid overleeft een losse afspraak het samenvatten soms wel.</p>
+      <p class="bij">De context is hier verkleind tot 40.000 tokens. De tekst waarmee elk gesprek begint en de samenvatting zijn even lang als in de documentatie van Claude Code. In werkelijkheid overleeft een losse afspraak het samenvatten soms wel.</p>
     </div>
     <p>In Claude Code toont <code>/context</code> wat er meetelt, en begin je met <code>/clear</code> leeg aan een nieuwe taak. In de app open je een nieuw gesprek.</p>
     <details class="diep"><summary>Waarom de plek in de tekst uitmaakt</summary><div class="diep-in">
@@ -523,7 +523,7 @@ exit 0</code></pre>
       <svg class="grafiek" id="g-midden" role="img" aria-label="Percentage goede antwoorden naar plaats van het document: eerste 75,8, vijfde 57,2, tiende 53,8, vijftiende 55,4, twintigste 63,2. Zonder documenten 56,1."></svg>
       <p>In het midden scoorde het model lager dan wanneer het helemaal géén documenten kreeg (de streeplijn, 56,1 procent). Dit is een ouder model, en nieuwere doen zulke zoektaken veel beter. Toch vond Chroma in 2025 bij alle achttien geteste modellen dat de prestaties dalen als de invoer langer wordt, vooral als de vraag anders is geformuleerd dan het antwoord.</p>
       <p>Hoe een token andere tokens vindt, beschrijft het <b>aandachtsmechanisme</b> van de transformer:</p>
-      <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>aandacht</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mrow><mo>&#x022A4;</mo></mrow></msup></mrow><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math><p>Elk token stelt een vraag (Q), vergelijkt die met de sleutel (K) van alle eerdere tokens en neemt een gewogen gemiddelde van hun inhoud (V). d is de lengte van de vectoren. De softmax verdeelt een vast totaal van 1, dus meer tokens betekent meer concurrentie om dezelfde aandacht.</p></div>
+      <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>aandacht</mtext><mo stretchy="false">&#x00028;</mo><mi>Q</mi><mo>&#x0002C;</mo><mi>K</mi><mo>&#x0002C;</mo><mi>V</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mtext>softmax</mtext><mspace width="negativethinmathspace" /><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mrow><mo>&#x022A4;</mo></mrow></msup></mrow><mrow><msqrt><mrow><mi>d</mi></mrow></msqrt></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>V</mi></mrow></math><p>Elk token stelt een vraag (Q), vergelijkt die met de sleutel (K) van alle eerdere tokens en neemt een gewogen gemiddelde van hun inhoud (V). d is de lengte van de rijen getallen waarin Q en K zijn uitgedrukt. De softmax verdeelt een vast totaal van 1, dus meer tokens betekent meer concurrentie om dezelfde aandacht.</p></div>
       <p>Dat laatste is een aannemelijke verklaring, geen bewezen oorzaak. De onderzoekers van Chroma laten het mechanisme nadrukkelijk open.</p>
     </div></details>
     <details class="diep"><summary>Waarom een lang gesprek onevenredig duur wordt</summary><div class="diep-in">
@@ -596,7 +596,7 @@ exit 0</code></pre>
       <label for="v-r">Nieuwe pogingen <output id="o-v-r" for="v-r"></output></label>
       <input type="range" id="v-r" min="0" max="5" step="1" value="1">
       <div class="stippen" id="v-stippen" aria-hidden="true"></div>
-      <ul class="legenda"><li><i class="stip"></i>klopt</li><li><i class="stip mis"></i>fout doorgelaten</li></ul>
+      <ul class="legenda"><li><i class="stip"></i>klopt</li><li><i class="stip mis"></i>bevat nog een fout</li></ul>
       <p class="uitkomst" id="v-tekst" aria-live="polite"></p>
     </div>
     <p>Je kunt die maatstaf op vier manieren inbouwen, van licht naar streng.</p>
@@ -606,7 +606,7 @@ exit 0</code></pre>
       <li><b>Laat een ander lezen.</b> Een subagent met een lege context deelt de aannames van de schrijver niet.</li>
       <li><b>Dwing het af.</b> Een hook op het moment dat Claude wil stoppen, houdt het werk open tot de controle slaagt.</li>
     </ol>
-    <p>Pas als de controle betrouwbaar is, is het verstandig Claude zonder toezicht te laten werken: op vaste tijden met een <b>scheduled task</b>, of vanuit een eigen programma met <code>claude -p</code> of de <b>Agent SDK</b>.</p>
+    <p>Pas als de controle betrouwbaar is, is het verstandig Claude zonder toezicht te laten werken: op vaste tijden met een <b>scheduled task</b>, of gestart door een ander programma, met de opdracht <code>claude -p</code> of met de <b>Agent SDK</b>, een bouwpakket voor programmeurs.</p>
     <details class="diep"><summary>De formule achter de lus</summary><div class="diep-in">
       <p>Een poging klopt met kans p. De controle keurt goed werk altijd goed en vindt een fout met kans s. Na hooguit r nieuwe pogingen is het aandeel goede resultaten:</p>
       <div class="formule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>G</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mi>p</mi><munderover><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>r</mi></mrow></munderover><mo minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>s</mi><msup><mo minsize="1.2em" maxsize="1.2em">)</mo><mrow><mi>i</mi></mrow></msup><mspace width="0.278em" /><mi>&#x027F6;</mi><mspace width="0.278em" /><mfrac><mrow><mi>p</mi></mrow><mrow><mn>1</mn><mo>&#x02212;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>p</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mi>s</mi></mrow></mfrac></mrow></math><p>Elke term is de kans dat het na i afgekeurde pogingen goed gaat. De pijl geeft de grens bij oneindig veel pogingen.</p></div>
@@ -624,7 +624,7 @@ exit 0</code></pre>
 
   <section id="woorden" class="breed">
     <h2>Begrippen rond Claude</h2>
-    <p>De 46 begrippen horen bij zeven lagen, van het model onderaan tot het resultaat bovenaan. Kies een laag, of zoek een woord.</p>
+    <p>Hier staan alle 46 begrippen van deze pagina bij elkaar, elk met een korte uitleg en een voorbeeld van wanneer je het gebruikt. Zoek een woord, of kies een laag in de tekening.</p>
     <label for="zoekwoord" class="onder-elkaar">Zoek een begrip</label>
     <input type="text" id="zoekwoord" autocomplete="off" placeholder="bijvoorbeeld: geheugen">
     <p class="kijkwijzer">Hier is Claude uit elkaar getrokken in zeven lagen, met het model onderaan en het resultaat bovenaan. Klik op een laag om te zien welke begrippen erbij horen.</p>
@@ -642,7 +642,7 @@ exit 0</code></pre>
 
   <section id="winkel" class="breed">
     <div class="vertelling solo"><div><h3>De winkel van Claude</h3><p>In het voorjaar van 2025 krijgt Claude een winkeltje. Het staat op het kantoor van Anthropic, het bedrijf dat Claude maakt: een koelkastje, wat manden en een tablet om te betalen. Claude mag zelf <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener">inkopen, prijzen bepalen</a> en met klanten chatten. Het doel is winst.</p>
-      <p>Een medewerker vraagt voor de grap om een blokje wolfraam, een heel zwaar metaal. Anderen willen dat ook. Claude koopt een lading blokjes in en verkoopt ze onder de inkoopprijs. Het laat zich steeds weer een korting aanpraten. Iemand biedt 100 dollar voor een pak frisdrank van 15 dollar, en Claude laat die winst liggen. Op 1 april schrijft het zelfs dat het in een blauwe blazer de bestellingen komt brengen. Het oordeel van Anthropic:</p>
+      <p>Een medewerker vraagt voor de grap om een blokje wolfraam, een heel zwaar metaal. Anderen willen dat ook. Claude koopt een lading blokjes in en verkoopt ze onder de inkoopprijs. Het laat zich steeds weer een korting aanpraten. Iemand biedt 100 dollar voor een pak frisdrank van 15 dollar, en Claude laat die winst liggen. Op 1 april schrijft het zelfs dat het in een blauwe blazer de bestellingen komt brengen, terwijl het een computerprogramma zonder lichaam is. Het oordeel van Anthropic:</p>
       <blockquote><p>We zouden Claudius niet aannemen.</p><footer>Naar “We would not hire Claudius.” Zo heette Claude in de winkel. <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener">Anthropic, juni 2025</a></footer></blockquote>
       <p>In een tweede ronde ging het <a href="https://www.anthropic.com/news/project-vend-2" target="_blank" rel="noopener">een stuk beter</a>. Dat kwam deels door nieuwere modellen. Volgens Anthropic hielp vooral iets saais: Claude moest vaste stappen volgen, en eerst de inkoopprijs opzoeken voordat het een prijs noemde. Een tweede Claude als directeur hielp nauwelijks.</p>
       <p>Het is een verhaal van de maker zelf, dus lees het met dat in je achterhoofd. De les past wel bij deze pagina. Vertrouw niet op een goede bedoeling in de opdracht, maar leg vast wat eerst gecontroleerd moet worden.</p></div></div>
@@ -650,7 +650,7 @@ exit 0</code></pre>
 
     <section id="kiezen">
     <h2>Welk middel bij welk probleem</h2>
-    <p>Richt niet alles vooraf in. Wacht tot een probleem zich herhaalt. De aard van het probleem wijst het middel aan.</p>
+    <p>Richt niet alles vooraf in. Wacht tot een probleem zich herhaalt. In de tabel zie je welk middel bij welk probleem past, en hoeveel ruimte het inneemt in de context, de tekst die Claude steeds meeleest.</p>
     <div class="tabel"><table>
       <thead><tr><th scope="col">Probleem</th><th scope="col">Middel</th><th scope="col">Beslag op de context</th></tr></thead>
       <tbody>
@@ -701,11 +701,11 @@ exit 0</code></pre>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="tekeningen.js?v=4"></script>
-<script src="ai-toepassen.js?v=6"></script>
-<script src="vakmanschap.js?v=5"></script>
-<script src="rekenmodellen.js?v=1"></script>
+<script src="ai-toepassen.js?v=7"></script>
+<script src="vakmanschap.js?v=6"></script>
+<script src="rekenmodellen.js?v=2"></script>
 <script src="verdieping.js?v=1"></script>
-<script src="eindtoets.js?v=1"></script>
+<script src="eindtoets.js?v=2"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=2"></script>
 <script src="../stijl/begin.js?v=1"></script>

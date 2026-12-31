@@ -9,7 +9,7 @@
   function druk() {
     const svg = $('p-druk'); if (!svg.clientWidth) return; const [B, H] = doek(svg, 260), p = +$('druk').value / 100 * 1e-6, V = .42 * Math.exp(-p / 1.05e-6), x = i => i / 300 * B, y = v => 200 - v * 165;
     svg.innerHTML = lijn(Array.from({ length: 301 }, (_, i) => [x(i), y((1 + V * Math.cos((i - 150) / 300 * 2 * Math.PI * 7)) / 1.45)]), K.golf, 4) + streep(0, 200, B, 200, 2.5, K.inkt) + tekst(10, 228, 'plaats op het scherm', 14, 'text-anchor="start"');
-    $('o-druk').textContent = `${macht(Math.max(p, 3e-8), 2)} mbar`; $('druk-tekst').textContent = `De strepen hebben nog ${getal(V * 100)} procent contrast. ${p < 1e-7 ? 'Dit is het vacuüm van de proef.' : `De lucht om je heen is ${getal(+(1013 / p / 1e9).toPrecision(1))} miljard keer zo dicht.`}`;
+    $('o-druk').textContent = `${macht(Math.max(p, 3e-8), 2)} mbar`; $('druk-tekst').textContent = `De strepen hebben nog ${getal(V * 100)} procent contrast. ${p < 1e-7 ? 'Dit is het vacuüm van de proef.' : `De lucht om je heen is ${getal(+(1013 / p / 1e9).toPrecision(1), 1)} miljard keer zo dicht.`}`;
   }
   $('druk').addEventListener('input', druk); bijMaat(druk);
 

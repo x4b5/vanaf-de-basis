@@ -23,5 +23,5 @@ window.EINDTOETS = { pagina: 'kernfusie', vragen: [
     fout: [['Ja, want brandstof is bij elke centrale verreweg de grootste kostenpost', 'Bij gas klopt dat vaak. Bij fusie, en ook bij gewone kernenergie, is het vooral de bouw.'], ['Nee, want de brandstof is duurder dan goud', 'Het gaat om zo weinig brandstof dat de prijs ervan niet beslist. De machine zelf kost het meeste.']] },
   { vraag: 'Fusieproeven hebben veel energie gehaald, lang geduurd en winst gemaakt. Wat ontbreekt er dan nog voor een centrale?', naar: 'wanneer',
     goed: ['Eén machine die dat allemaal tegelijk kan', 'De records komen van verschillende machines. Ook moet er meer uitkomen dan de hele installatie verbruikt.'],
-    fout: [['Een bewijs dat fusie op aarde mogelijk is', 'Dat bewijs is er al lang. Er zijn kernen gefuseerd in Engeland, Frankrijk en Amerika, maar nog nooit als centrale.'], ['Alleen nog een vergunning, want de techniek is klaar', 'Er is nog geen machine die lang genoeg meer energie geeft dan zij verbruikt.']] }
+    fout: [['Een bewijs dat fusie op aarde mogelijk is', 'Dat bewijs is er al lang. In Engeland en Amerika hebben machines er al veel energie mee gemaakt, maar nog nooit als centrale.'], ['Alleen nog een vergunning, want de techniek is klaar', 'Er is nog geen machine die lang genoeg meer energie geeft dan zij verbruikt.']] }
 ] };
