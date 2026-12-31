@@ -36,16 +36,18 @@
   }
 
   function vertel() {
-    const n = telt(), z = M.zicht(staat, JIJ), ik = staat[JIJ]; let t;
-    if (!n) t = gezien ? 'Iedereen zit weer. Je ziet precies zoveel als toen iedereen stond, en niemand heeft zere benen.' : 'Iedereen zit en iedereen ziet het podium. Tik op iemand om die te laten opstaan, of begin met jezelf.';
-    else if (staat.every((s, i) => s || !i || i === JIJ)) { gezien = true; t = ik ? 'Bijna de hele zaal staat. Jij ziet niet meer dan toen iedereen zat, en je benen worden moe. Wat gebeurt er als jij weer gaat zitten?' : 'Jij zit weer, en je ziet alleen ruggen. De rest blijft staan. In je eentje stoppen helpt niet.'; }
-    else if (ik) t = z === 2 ? 'Jij ziet nu meer dan daarnet. Wie achter jou blijft zitten, ziet alleen ruggen. Daarom staan zij straks ook op.' : 'Je staat en je ziet het podium weer, maar niet beter dan toen iedereen zat.';
-    else t = z ? 'Voor jou verandert er nog niets. Wie achter een staande persoon zit, ziet niets meer.' : 'Er staat iemand voor je. Zolang jij zit, zie je niets meer. Sta je ook op, dan zie je het podium weer, maar wie achter jou zit niet.';
-    $('zaal-tekst').textContent = t; $('zaal-op').textContent = ik ? 'Ga zitten' : 'Sta op'; $('zaal-loop').disabled = !n || n >= N - 1;
+    const n = telt(), z = M.zicht(staat, JIJ), ik = staat[JIJ], voor = staat.slice(0, JIJ).some(Boolean), blind = staat.filter((s, i) => !M.zicht(staat, i)).length; let t;
+    const ruststaat = staat.every((s, i) => i === JIJ || M.zicht(staat, i));
+    if (!n) t = gezien ? 'Iedereen zit weer. Je ziet precies zoveel als toen de mensen stonden, en niemand heeft zere benen.' : 'Iedereen zit en iedereen ziet het podium. Tik op iemand vooraan om die te laten opstaan.';
+    else if (ik && voor) { if (ruststaat) gezien = true; t = ruststaat ? 'Alle mensen achter de eerste staander staan nu ook. Niemand ziet meer dan toen iedereen zat, en jullie benen worden moe. Wat gebeurt er als jij weer gaat zitten?' : 'Je staat en je ziet het podium weer, maar niet beter dan toen iedereen zat. Wie nog achter een staande persoon zit, ziet niets.'; }
+    else if (ik) t = blind ? 'Jij staat, bijvoorbeeld omdat je wilt dansen. Wie voor je zit, heeft daar geen last van en blijft zitten. Wie achter je zit, ziet nu niets meer. Druk op ‘Laat iedereen kiezen’ om te zien wat zij doen.' : 'De mensen achter je staan nu ook, omdat ze anders alleen jouw rug zien. De mensen voor je hebben nergens last van en blijven zitten. Laat ook eens iemand vooraan opstaan. Dan heeft bijna de hele zaal er last van.';
+    else if (voor) t = gezien && ruststaat ? 'Jij zit weer, en je ziet alleen ruggen. De rest blijft staan. In je eentje stoppen helpt niet.' : 'Er staat iemand voor je. Zolang jij zit, zie je niets meer. Sta je ook op, dan zie je het podium weer, maar wie achter jou zit niet.';
+    else t = blind ? 'Voor jou verandert er niets, want er staat niemand voor je. Wie achter een staande persoon zit, ziet niets meer.' : 'Voor jou verandert er niets, want er staat niemand voor je. Iedereen ziet nu het podium, ook wie achteraan staat.';
+    $('zaal-tekst').textContent = t; $('zaal-op').textContent = ik ? 'Ga zitten' : 'Sta op'; $('zaal-loop').disabled = !blind;
   }
   const stop = () => clearTimeout(bezig), wissel = i => { stop(); staat[i] = !staat[i]; teken(); };
-  /* steeds staat de voorste die er nu beter van wordt op; vooraan is er niets te winnen */
-  function loop() { stop(); const i = staat.findIndex((s, i) => i && !s && !M.zicht(staat, i)), j = i > 0 ? i : staat.findLastIndex((s, i) => i && !s); if (j < 0) return; staat[j] = true; teken(); if (staat.slice(1).some(s => !s)) { if (rustig) loop(); else bezig = setTimeout(loop, 380); } }
+  /* steeds staat de voorste op die niets ziet; wie wel iets ziet, heeft geen reden om op te staan */
+  function loop() { stop(); const j = staat.findIndex((s, i) => !s && M.zouStaan(staat, i)); if (j < 0) return; staat[j] = true; teken(); if (staat.some((s, i) => !s && M.zouStaan(staat, i))) { if (rustig) loop(); else bezig = setTimeout(loop, 380); } }
   tik(svg, 'rij', i => wissel(+i));
   $('zaal-op').addEventListener('click', () => wissel(JIJ)); $('zaal-loop').addEventListener('click', loop);
   $('zaal-zit').addEventListener('click', () => { stop(); if (telt() > 3) gezien = true; staat.fill(false); teken(); });
