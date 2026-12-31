@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'synthesizers', vragen: [
+  { vraag: 'Een gitaar heeft een snaar en een fluit heeft lucht die trilt. Waarmee begint het geluid in een synthesizer?', naar: 'oscillator',
+    goed: ['Met een elektrische golf die zich steeds herhaalt', 'Het onderdeel dat die golf maakt, heet de oscillator. Pas de luidspreker brengt er lucht mee in beweging.'],
+    fout: [['Met korte opnames van echte instrumenten', 'Zo werkt een sampler. Een gewone synthesizer maakt de golf zelf.'], ['Met een kleine snaar die elektrisch wordt versterkt', 'Zo werkt een elektrische gitaar. In een synthesizer trilt geen snaar.']] },
+  { vraag: 'Twee synthesizers spelen dezelfde noot, even hoog en even hard. De ene golf heeft scherpe hoeken, de andere is mooi rond. Wat hoor je?', naar: 'oscillator',
+    goed: ['De hoekige golf klinkt feller', 'In een hoekige golf zitten veel hogere tonen bovenop de grondtoon. Die heten boventonen, en ze bepalen de klank.'],
+    fout: [['De hoekige golf klinkt hoger', 'De hoogte hangt af van hoe vaak de golf zich per seconde herhaalt. Dat is bij allebei gelijk.'], ['Geen verschil, want de noot is hetzelfde', 'De noot is gelijk, maar de vorm van de golf bepaalt de klank.']] },
+  { vraag: 'Een filter in een synthesizer wordt vaak vergeleken met een beeldhouwer. Waarom?', naar: 'filter',
+    goed: ['Het maakt klank door iets weg te halen', 'De oscillator levert te veel tonen. Het filter haalt er een deel af, vaak de hoge.'],
+    fout: [['Het voegt stap voor stap nieuwe tonen toe tot de klank af is', 'Een filter kan alleen doorlaten, wegnemen of benadrukken wat er al in de golf zit.'], ['Het bepaalt hoe hard elke noot begint en eindigt', 'Dat doet het verloop, een ander onderdeel. Het filter gaat over welke tonen je hoort.']] },
+  { vraag: 'Je maakt met een synthesizer een lange, zwevende toon en wilt er een kort getokkel van maken. Wat verander je?', naar: 'verloop',
+    goed: ['Hoe het geluid begint en uitsterft', 'Een snelle start en snel uitsterven maken er getokkel van. Hoe een toon begint en eindigt, vertelt je oor vaak meer dan de golf.'],
+    fout: [['De toonhoogte, want een hogere noot is vanzelf korter', 'Een hoge noot kan net zo lang klinken als een lage. De lengte regel je apart.'], ['Het aantal oscillatoren', 'Meer oscillatoren maken de klank dikker, maar niet korter.']] },
+  { vraag: 'Een LFO is een oscillator die zo langzaam gaat dat je hem niet hoort. Waar gebruik je hem dan voor?', naar: 'lfo',
+    goed: ['Om een knop vanzelf heen en weer te laten draaien', 'Laat hem bijvoorbeeld aan de toonhoogte draaien, en je hoort een trilling zoals bij een zanger.'],
+    fout: [['Om extra lage bastonen toe te voegen', 'De golf is te traag om als toon te horen. Hij stuurt alleen een ander onderdeel aan.'], ['Om de synthesizer in de maat te laten spelen', 'Hij beweegt wel regelmatig, maar zijn taak is de klank laten veranderen terwijl een noot klinkt.']] },
+  { vraag: 'De TB-303 van Roland was bedoeld om een basgitaar na te doen. Dat mislukte, en de verkoop stopte. Hoe werd het toch het geluid van acid, een stijl in de dansmuziek?', naar: 'acid',
+    goed: ['Jongeren in Chicago kochten er goedkoop een en draaiden aan de knoppen terwijl hij speelde', 'Dat draaien werd het geluid. Tweedehands kostte het kastje weinig, dus iedereen kon ermee proberen.'],
+    fout: [['Roland verbeterde het apparaat en bracht het opnieuw uit voor de dansvloer', 'Het kastje bleef hetzelfde. Alleen de manier waarop mensen het gebruikten, was nieuw.'], ['Een beroemde bassist ontdekte dat het beter klonk dan zijn eigen gitaar', 'Als basgitaar beviel het niemand. Het werd bekend door er iets anders mee te doen.']] },
+  { vraag: 'Een patroon van zestien noten blijft op de TB-303 steeds hetzelfde. Toch verveelt het niet snel. Wat zorgt voor de afwisseling?', naar: 'acid',
+    goed: ['Het filter gaat steeds anders open en dicht', 'Je draait aan de knop van het filter, en noten met een accent duwen het verder open. De noten zelf veranderen niet.'],
+    fout: [['Het apparaat kiest elke ronde nieuwe noten', 'De noten liggen vast. Alleen als je de batterijen eruit haalde, raakte het geheugen in de war.'], ['Het tempo gaat langzaam omhoog', 'Het tempo blijft gelijk. De beweging zit in de klank.']] },
+  { vraag: 'In de geschiedenis van de synthesizer keert één patroon steeds terug. Wat gebeurde er telkens als nieuwe techniek een perfect geluid gaf?', naar: 'geschiedenis',
+    goed: ['Mensen gingen de gebreken van de oude techniek missen', 'Daarom bestaan oude en nieuwe techniek nu naast elkaar. Fabrikanten maken zelfs oude apparaten na.'],
+    fout: [['De oude techniek verdween binnen een paar jaar', 'Oude techniek verdwijnt zelden. Ze blijft vaak nog tientallen jaren in gebruik.'], ['Muzikanten hielden op met zelf klanken maken', 'Er kwamen juist steeds meer manieren bij om klanken te maken.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'metal', vragen: [
+  { vraag: 'Een versterker die te hard staat, gaat kraken. Waarom vonden bluesgitaristen in de jaren vijftig dat mooi?', naar: 'een', kop: 'Draai hem open',
+    goed: ['De toon klinkt voller en houdt langer aan', 'De versterker snijdt de toppen van de golf af. Daardoor maakt hij er zelf tonen bij die je niet speelde.'],
+    fout: [['De toon wordt er een stuk lager van', 'De noot die je speelt, blijft even hoog. Er komen juist hogere tonen bij.'], ['De versterker gaat er langer van mee', 'Fabrikanten zagen het als een fout. De gitaristen hoorden er iets in.']] },
+  { vraag: 'Metalgitaristen spelen vaak maar twee noten tegelijk: de grondtoon en de vijfde toon erboven. Waarom geen vol akkoord?', naar: 'een', kop: 'Waar de extra tonen vandaan komen',
+    goed: ['Met vervorming klinkt een vol akkoord al snel rommelig', 'De versterker maakt van elke combinatie van tonen nieuwe tonen. Bij deze twee passen die netjes bij elkaar.'],
+    fout: [['Een vol akkoord is op een elektrische gitaar niet te spelen', 'Dat kan prima, en zonder vervorming klinkt het ook goed.'], ['Twee noten klinken altijd harder dan drie of vier', 'Het gaat om helderheid. Vervormd klinken die twee noten als één groot akkoord.']] },
+  { vraag: 'Tony Iommi van Black Sabbath verloor als tiener de toppen van twee vingers in een fabriek. Wat had dat met de klank van metal te maken?', naar: 'drie', kop: 'Een ongeluk als begin',
+    goed: ['Slappere snaren en eenvoudige grepen deden minder pijn', 'Later stemde Iommi de gitaar lager. Dat zware geluid werd de norm, ook voor gitaristen met tien gezonde vingers.'],
+    fout: [['Hij kon alleen nog langzame nummers spelen', 'Black Sabbath speelde ook snelle nummers. Het verschil zat in de snaren en de grepen.'], ['Hij liet een ander zijn partijen spelen, met een andere stijl', 'Iommi speelde zelf door, met zelfgemaakte vingerhoedjes van een afwasmiddelfles.']] },
+  { vraag: 'Je stemt een gitaarsnaar drie halve tonen lager. Wat gebeurt er met de snaar?', naar: 'drie', kop: 'Stem de gitaar lager',
+    goed: ['Hij wordt slapper en slaat verder uit', 'De spanning zakt met bijna een derde. Wie dat te los vindt, neemt een dikkere snaar.'],
+    fout: [['Hij wordt strakker en daardoor zwaarder om in te drukken', 'Strakker maakt een snaar juist hoger.'], ['Er verandert niets aan, alleen de versterker klinkt lager', 'De toon komt van de snaar zelf. Die moet losser om lager te trillen.']] },
+  { vraag: 'Je hoort vaak dat de kerk in de middeleeuwen een dreigend klinkende toonafstand verbood, de tritonus. Klopt dat?', naar: 'drie', kop: 'Was de tritonus echt verboden door de kerk?',
+    goed: ['Daar is geen bewijs voor', 'De bijnaam "duivel in de muziek" staat pas vanaf ongeveer 1700 op papier. In de middeleeuwen raadde men hem af omdat hij lastig te zingen was.'],
+    fout: [['Ja, zangers konden er streng voor gestraft worden', 'Die verhalen zijn later verzonnen, al staan ze in veel boeken.'], ['Ja, en daarom koos Black Sabbath hem', 'Black Sabbath gebruikte hem omdat hij dreigend klinkt. Een verbod is er nooit gevonden.']] },
+  { vraag: 'Onderzoekers maakten 39 metalfans boos. De helft luisterde daarna naar eigen extreme muziek, de rest zat in stilte. Wat kwam eruit?', naar: 'zes', kop: 'Maakt metal agressief? Een rechtszaak en een proef',
+    goed: ['De boosheid zakte in beide groepen ongeveer evenveel', 'De muziek maakte de fans dus niet bozer. Het was wel een kleine proef, en alleen met liefhebbers.'],
+    fout: [['De luisteraars werden bozer', 'Dat verwachtten veel mensen. Alleen hun hartslag bleef hoger.'], ['De muziek maakte iedereen veel sneller rustig dan stilte', 'Ook dat niet. Wel voelden de luisteraars zich na afloop actiever.']] },
+  { vraag: 'Een zanger maakt een diepe grom, een grunt. Wat is er anders dan bij gewoon zingen?', naar: 'acht', kop: 'Hoe maak je een grunt?',
+    goed: ['Ook plooien boven de stemplooien trillen mee', 'Normaal gebruik je die alleen bij slikken en hoesten. Het is een techniek, en verkeerd gedaan kun je je stem beschadigen.'],
+    fout: [['De zanger schreeuwt gewoon zo hard als hij kan', 'Zo klinkt het, maar het volume komt vooral van de microfoon.'], ['De computer maakt de stem achteraf lager', 'Zangers doen het ook live. Onderzoekers hebben het met een camera in de keel gefilmd.']] },
+  { vraag: 'Een drummer verandert van patroon, maar de gitarist speelt precies dezelfde riff. Wat hoor je?', naar: 'zeven', kop: 'De drummer bepaalt hoe snel het voelt',
+    goed: ['De muziek kan ineens veel sneller of trager lijken', 'Je lichaam volgt vooral de drums. Daarom maakte de drummer het grote verschil toen metal in de jaren tachtig sneller werd.'],
+    fout: [['Niets, want de gitaar bepaalt het tempo', 'Zelfs bij hetzelfde tempo voelt een ander drumpatroon heel anders.'], ['De riff klinkt hoger of lager dan eerst', 'De tonen veranderen niet. Alleen het gevoel van snelheid.']] }
+] };

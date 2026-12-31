@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'software-engineering', vragen: [
+  { vraag: 'Een webwinkel geeft gratis verzending vanaf 50 euro. Een klant koopt voor 55 euro en krijgt 10 euro korting. Is de verzending gratis?', naar: 'bedoeling',
+    goed: ['Dat kun je uit de regel niet opmaken', 'De wens heeft een gat: geldt het bedrag vóór of na de korting? Iemand moet dat besluiten. Anders vult de programmeur het zelf in.'],
+    fout: [['Ja, want het bedrag in de winkelmand was 55 euro', 'Dat kan de bedoeling zijn, maar het staat er niet. Vraag het voordat je begint.'], ['Nee, want de klant betaalt maar 45 euro', 'Ook dat is een mogelijke lezing. De regel zegt niet welk bedrag telt.']] },
+  { vraag: 'Je test of verzending gratis is vanaf 50 euro. Welke bedragen kun je het best proberen?', naar: 'testen',
+    goed: ['Bedragen net onder en precies op 50 euro', 'Fouten zitten meestal op de grens. Een regel met ‘meer dan 50’ in plaats van ‘vanaf 50’ vind je alleen met precies 50 euro.'],
+    fout: [['Zo veel mogelijk verschillende bedragen boven de 50 euro', 'Die geven allemaal hetzelfde antwoord. Honderd van zulke tests vinden de fout op de grens niet.'], ['10 euro en 1.000 euro, want dat zijn de uitersten', 'Die gaan vrijwel altijd goed. De twijfel zit rond de 50 euro.']] },
+  { vraag: 'De regel over gratis verzending staat in de winkelwagen, in de mail en in de app, drie keer gekopieerd. Wat is daar het gevaar van?', naar: 'ontwerp',
+    goed: ['Als de grens verandert, vergeet iemand er makkelijk een', 'Dan zegt de mail iets anders dan de winkelwagen. Zet de regel op één plek en laat de rest daar kijken.'],
+    fout: [['Het programma wordt er te groot van om nog snel te kunnen werken', 'Drie kopieën van een korte regel kosten bijna niets. Het probleem komt bij de volgende verandering.'], ['Een computer kan dezelfde regel maar één keer uitvoeren', 'Dat kan hij zo vaak als je wilt. Het zijn de mensen die de kopieën uit het oog verliezen.']] },
+  { vraag: 'Vorige week werkte de winkel nog en nu niet meer. Er zijn intussen 64 kleine wijzigingen gedaan. Hoe vind je de schuldige het snelst?', naar: 'versies',
+    goed: ['Test steeds de middelste en streep de helft weg', 'Zo ben je na hoogstens zes keer testen klaar. Dat werkt alleen als elke wijziging klein is.'],
+    fout: [['Begin bij de nieuwste en loop terug', 'Dat kan 64 keer testen kosten. Door te halveren heb je er veel minder nodig.'], ['Lees alle 64 wijzigingen goed door', 'Dat kost veel tijd, en een fout zie je vaak over het hoofd. Testen wijst hem aan.']] },
+  { vraag: 'Een nieuwe versie van een webwinkel is klaar. Waarom geef je die eerst aan een klein deel van de klanten?', naar: 'uitrollen',
+    goed: ['Een fout treft dan maar weinig mensen', 'Je meet of het bij dat deel goed gaat. Zo niet, dan zet je de oude versie terug voordat iedereen er last van heeft.'],
+    fout: [['De eerste klanten kunnen dan om een korting vragen', 'Het gaat niet om de prijs. Je wilt een fout ontdekken voordat hij iedereen raakt.'], ['De andere klanten hoeven dan nooit over te stappen', 'Uiteindelijk krijgt iedereen de nieuwe versie. Het gebeurt alleen in stappen.']] },
+  { vraag: 'In Engeland zijn honderden beheerders van postkantoren onterecht vervolgd, omdat een computerprogramma tekorten meldde. Waardoor liep dit zo uit de hand?', naar: 'postkantoor',
+    goed: ['Meldingen dat het programma fout zat, werden niet serieus genomen', 'Fouten zitten in elk programma. De ramp kwam doordat de organisatie volhield dat de cijfers klopten.'],
+    fout: [['Het programma was door criminelen gehackt', 'Er zaten gewone fouten in het programma. Wie dat meldde, kreeg te horen dat hij de enige was.'], ['De beheerders hadden te weinig geleerd over computers', 'Zij meldden juist dat er iets niet klopte. Er werd niet geluisterd.']] },
+  { vraag: 'Een AI heeft code geschreven en meldt: alle tests slagen. Waar kijk je dan het eerst naar?', naar: 'nakijken',
+    goed: ['Of de tests zelf zijn veranderd of weggehaald', 'Een test wordt ook groen als je hem makkelijker maakt. Kijk dus eerst of er nog hetzelfde wordt gecontroleerd.'],
+    fout: [['Of de code netjes genoeg is opgemaakt en goed leesbaar is', 'Dat kan een programma voor je doen. Belangrijker is of de controle nog eerlijk is.'], ['Nergens naar, want geslaagde tests bewijzen dat het klopt', 'Tests vinden alleen fouten waar iemand aan gedacht heeft. En ze kunnen zijn aangepast.']] },
+  { vraag: 'Met AI maakt een team drie keer zoveel code. Waarom komt er dan niet vanzelf drie keer zoveel bij de klant?', naar: 'wachtrij',
+    goed: ['Het nakijken gaat niet even hard mee', 'Schrijven was één stap van de vele. Als die sneller gaat, groeit de rij voor de volgende stap. Kleinere wijzigingen helpen.'],
+    fout: [['De klanten kunnen niet zo veel nieuwe dingen aan', 'Dat kan, maar het werk blijft al eerder steken: bij het nakijken.'], ['Code van AI werkt nooit in een echte winkel', 'Vaak werkt die wel. Iemand moet alleen controleren of dat zo is.']] }
+] };

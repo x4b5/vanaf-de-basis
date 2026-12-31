@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'multiple-sclerose', vragen: [
+  { vraag: 'Bij multiple sclerose, MS, breekt de afweer de isolatie rond zenuwen af. Waarom geeft dat klachten?', naar: 'draad-stuk',
+    goed: ['Signalen gaan langzamer of komen niet aan', 'Door de isolatie springt een signaal snel van opening naar opening. Zonder die laag wordt het traag, of het dooft uit.'],
+    fout: [['Signalen springen over op zenuwen ernaast, zodat alles door elkaar loopt', 'Het probleem is vooral dat het signaal zelf vertraagt of stopt voordat het op zijn plek is.'], ['Spieren worden te zwak om te bewegen', 'De spieren zijn gezond. Het bericht vanuit de hersenen komt niet goed door.']] },
+  { vraag: 'Iemand met MS ziet onder een hete douche waziger dan anders. Wat is er aan de hand?', naar: 'draad-stuk',
+    goed: ['Warmte remt het signaal tijdelijk, en na afkoelen herstelt het', 'Een beschadigde zenuw haalt het nog net. Een halve graad warmer kan al te veel zijn, maar er gaat niets nieuws stuk.'],
+    fout: [['De warmte beschadigt een nieuw stuk zenuw', 'Er komt geen schade bij. Als het lichaam afkoelt, is het zicht weer zoals daarvoor.'], ['Er begint een nieuwe aanval van de ziekte', 'Een aanval duurt minstens een etmaal en meestal weken. Dit verdwijnt als je afkoelt.']] },
+  { vraag: 'Bij MS krijgen veel mensen aanvallen met klachten, die na weken grotendeels verdwijnen. Is de schade dan ook weg?', naar: 'weken',
+    goed: ['Nee, een deel herstelt en de rest vangen de hersenen op', 'De ontsteking dooft uit en een deel van de isolatie groeit terug. Maar volledig herstel is zeldzaam, en elke aanval kost reserve.'],
+    fout: [['Ja, want zonder klachten is er geen schade meer', 'Hersenen kunnen schade een tijd verbergen, doordat andere banen het werk overnemen.'], ['Nee, want na een aanval herstelt er helemaal niets', 'Het lichaam herstelt wel iets. Daarom kunnen klachten na een aanval bijna verdwijnen.']] },
+  { vraag: 'Er bestaat geen losse test die MS aantoont. Waar zoeken artsen dan naar?', naar: 'bewijs',
+    goed: ['Schade op verschillende plaatsen en op verschillende momenten', 'Eén ontstoken zenuw kan veel oorzaken hebben. Hoe meer plekken en momenten, hoe minder andere verklaringen overblijven.'],
+    fout: [['Een bepaald gen dat iedereen met de ziekte heeft, en verder niemand', 'Zo’n gen bestaat niet. Meer dan 200 plaatsen in het DNA dragen elk een beetje bij.'], ['Eén grote plek op een hersenscan', 'Eén plek is juist niet genoeg. Het woord multiple betekent: meer dan één.']] },
+  { vraag: 'Bijna iedereen met MS heeft ooit het epstein-barrvirus gehad, dat ook de ziekte van Pfeiffer geeft. Betekent dit dat je na dat virus MS krijgt?', naar: 'waarom',
+    goed: ['Nee, want de meeste mensen met dat virus krijgen nooit MS', 'Het virus lijkt nodig, maar het is lang niet genoeg. Ook aanleg en omgeving spelen mee.'],
+    fout: [['Ja, maar het kan tientallen jaren duren voordat je het merkt', 'Verreweg de meeste mensen die het virus hadden, krijgen de ziekte nooit.'], ['Nee, het verband is toeval', 'Bij een onderzoek onder miljoenen militairen was de kans na besmetting 32 keer zo groot. Dat is geen toeval.']] },
+  { vraag: 'Eén variant in het DNA maakt de kans op MS ongeveer drie keer zo groot. Toch komt die in Noordwest-Europa veel voor. Wat denken onderzoekers dat de reden is?', naar: 'waarom',
+    goed: ['Vroeger hielp de variant waarschijnlijk tegen infecties', 'Herders leefden dicht op hun dieren en liepen zo veel ziekten op. Dragers overleefden die vermoedelijk vaker en gaven de variant door.'],
+    fout: [['De variant is pas kort geleden ontstaan, door ons moderne leven', 'Onderzoekers vonden hem in duizenden jaren oud DNA van herders van de steppe.'], ['Mensen met MS krijgen gemiddeld meer kinderen', 'Daar gaat de verklaring niet over. Het voordeel zat waarschijnlijk in het overleven van infecties.']] },
+  { vraag: 'Waarom beginnen artsen bij MS liefst vroeg met medicijnen, ook als het tussen twee aanvallen goed gaat?', naar: 'rem',
+    goed: ['De medicijnen voorkomen schade, maar kunnen haar niet herstellen', 'Wat verloren is, komt nauwelijks terug. Vroeg beginnen spaart de reserve waarmee de hersenen verlies opvangen.'],
+    fout: [['De medicijnen werken alleen tijdens de allereerste aanval', 'Ze werken ook later nog. Maar wat er in de tussentijd verloren gaat, krijg je er niet mee terug.'], ['Na een paar jaar vroeg behandelen is de ziekte genezen', 'MS is nog niet te genezen. De middelen verlagen het aantal aanvallen.']] },
+  { vraag: 'Bij een deel van de mensen gaat MS op den duur langzaam achteruit, zonder aanvallen. Waarom helpen de bekende medicijnen dan weinig?', naar: 'later',
+    goed: ['Ze houden afweercellen in het bloed tegen, maar de ontsteking zit nu binnen', 'In deze fase speelt de ontsteking zich vooral af in de hersenen en het ruggenmerg zelf. Daar komen de meeste middelen niet goed bij.'],
+    fout: [['Het lichaam is na al die jaren aan de medicijnen gewend, waardoor je steeds meer nodig hebt', 'Het gaat niet om gewenning. De ontsteking zit op een andere plek dan waar de middelen werken.'], ['Er is dan geen ontsteking meer', 'Die is er nog wel, maar vooral binnen het zenuwstelsel zelf.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'aphex-twin', vragen: [
+  { vraag: 'In het nummer Digeridoo van Aphex Twin hoor je een didgeridoo, een lange blaasbuis uit Australië. Hoe kwam die klank op de plaat?', naar: 'didgeridoo',
+    goed: ['Hij bouwde de klank elektronisch na', 'Daar was hij drie dagen mee bezig. Je hoeft een instrument niet te bezitten, als je weet waar het oor op let.'],
+    fout: [['Hij nam een didgeridoospeler op en versnelde de opname', 'Er speelt geen echte didgeridoo mee. Alles kwam uit apparaten.'], ['Hij speelde zelf didgeridoo', 'Dat zou je denken als je het hoort, maar de klank is nagemaakt met elektronica.']] },
+  { vraag: 'De eerste stukken van Aphex Twin kwamen van oude cassettebandjes. Wat hoor je daaraan?', naar: 'bandje',
+    goed: ['Doffe klank, ruis en een toon die licht golft', 'Een bandje raakt hoge tonen kwijt en loopt nooit helemaal gelijk. Veel luisteraars vinden dat bij deze muziek horen.'],
+    fout: [['Lage tonen die langzaam verdwijnen, zodat alles dun en schel klinkt', 'Het is andersom: een cassette verliest de hoge tonen, en klinkt daardoor dof.'], ['Een tik bij elke ronde van het bandje', 'Tikken horen bij een kras op een grammofoonplaat, omdat die steeds rondgaat.']] },
+  { vraag: 'Op een van zijn platen staat bijna geen ritme. Toch lijken de akkoorden, tonen die samen klinken, te bewegen terwijl ze stilstaan. Hoe komt dat?', naar: 'stemming',
+    goed: ['Tonen die bijna gelijk zijn, versterken en verzwakken elkaar om de beurt', 'Daardoor hoor je een langzame golf in het geluid. Dat gebeurt als je tonen net naast de toetsen van een piano stemt.'],
+    fout: [['Hij draaide tijdens de opname steeds het volume op en neer', 'Dat is niet nodig. De tonen veroorzaken de beweging zelf, doordat ze elkaar storen.'], ['De tonen zijn precies zuiver op elkaar gestemd', 'Zuiver gestemde tonen klinken juist rustig. De golf ontstaat als het net niet klopt.']] },
+  { vraag: 'Je laat een tik steeds sneller achter elkaar klinken: eerst twee keer per seconde, later honderd keer. Wat gebeurt er?', naar: 'hakken',
+    goed: ['De losse tikken worden samen één toon', 'Vanaf ongeveer dertig tikken per seconde hoor je een toon. Ritme en toonhoogte zijn hetzelfde, op een ander tempo.'],
+    fout: [['Je hoort een ritme dat alleen maar sneller wordt', 'Dat klopt tot een grens. Daarboven kan je oor de tikken niet meer los horen.'], ['Het geluid valt weg, omdat je oor het niet bijhoudt', 'Je oor maakt er juist iets anders van: een toon.']] },
+  { vraag: 'Hij nam op een tweedehands viool één toon op en speelde die sneller en trager af. Zo kreeg hij alle andere tonen. Waaraan hoor je dat er geen echte violist speelt?', naar: 'hakken',
+    goed: ['Hoge tonen duren korter en trillen sneller dan lage', 'Wie een opname sneller afspeelt, versnelt alles tegelijk: de toon, de lengte en het trillen.'],
+    fout: [['Alle tonen duren precies even lang', 'Dat zou zo zijn als alleen de toonhoogte veranderde. Hier verandert de lengte mee.'], ['Hoge tonen klinken langer door dan lage', 'Het is omgekeerd: een hoge toon is de opname op hogere snelheid, en die is dus eerder klaar.']] },
+  { vraag: 'Een klankfoto laat zien welke tonen er op elk moment klinken, met lage tonen onderin en hoge bovenin. In een nummer van Aphex Twin verscheen daarop zijn gezicht. Hoe kan dat?', naar: 'gezicht',
+    goed: ['Hij had een plaatje omgezet in geluid', 'Elke rij beeldpunten kreeg een eigen toon, die klinkt waar het beeld donker is. Zonder klankfoto hoor je alleen gekrijs.'],
+    fout: [['Het was toeval, en luisteraars zagen er een gezicht in', 'Het plaatje zat er met opzet in. Luisteraars moesten alleen de goede schaal vinden om het te zien.'], ['Hij zong zo dat zijn stem de vorm van een gezicht kreeg', 'Een stem maakt strepen en vlekken, geen portret. Hij gebruikte er een computerprogramma voor.']] },
+  { vraag: 'Aphex Twin vertelde graag wilde verhalen, bijvoorbeeld dat hij een tank bezat. Wat blijkt meestal als je zulke verhalen nakijkt?', naar: 'verhalen',
+    goed: ['Er zit een kern van waarheid in, die is opgeblazen', 'Zijn tank was een pantserwagen. Omdat journalisten zulke antwoorden overschreven, werden ze vanzelf een feit.'],
+    fout: [['Ze zijn van begin tot eind verzonnen', 'Meestal zit er iets echts onder. Hij verbouwde bijvoorbeeld echt apparaten, maar kocht er ook veel gewoon in de winkel.'], ['Ze kloppen, maar niemand wilde hem geloven', 'Ze werden juist te makkelijk geloofd en jarenlang overgeschreven.']] },
+  { vraag: 'Het programma Samplebrain bouwt een geluid na met snippers van een ander geluid. Hoe kiest het welke snipper waar komt?', naar: 'brein',
+    goed: ['Het zoekt voor elk moment de snipper die er het meest op lijkt', 'Van elke snipper maakt het een vingerafdruk van getallen. Die vergelijkt het met het geluid dat je wilt horen.'],
+    fout: [['Het heeft geleerd van duizenden nummers en verzint nieuwe klanken', 'Het programma leert niets en verzint niets. Het zoekt alleen op in de snippers die je het geeft.'], ['Het legt de snippers in een willekeurige volgorde', 'Dan zou je het voorbeeld er nooit in herkennen. Elke plek krijgt de best passende snipper.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'computerscience', vragen: [
+  { vraag: 'Een computer legt alles vast in enen en nullen. Waarom gebruikt hij niet tien verschillende standen, zoals onze cijfers?', naar: 'bits',
+    goed: ['Twee standen zijn ook bij storing nog goed uit elkaar te houden', 'De spanning in een draad schommelt altijd iets. Met tien standen liggen de grenzen zo dicht bij elkaar dat er snel iets misgaat.'],
+    fout: [['Rekenen met tien cijfers is voor een machine wiskundig onmogelijk', 'Het kan wel, en er zijn zulke machines gebouwd. Twee standen zijn alleen veel betrouwbaarder.'], ['Met twee cijfers heb je minder ruimte nodig om een getal op te schrijven', 'Je hebt juist meer plaatsen nodig. Daar staat tegenover dat er weinig fout gaat.']] },
+  { vraag: 'Eén telefoon kan foto’s maken, muziek afspelen en rekenen. Hoe kan hetzelfde apparaat zo veel verschillende dingen?', naar: 'processor',
+    goed: ['Hij voert een lijst opdrachten uit, en die lijst kun je verwisselen', 'De lijst staat gewoon in het geheugen, net als je gegevens. Een andere lijst laden is genoeg voor een andere taak.'],
+    fout: [['Voor elke taak zit er een apart rekenapparaat in', 'Er zijn een paar hulpjes voor beeld en radio. Maar de meeste apps draaien op dezelfde processor.'], ['De processor begrijpt wat je wilt en kiest zelf een manier', 'Hij begrijpt niets. Hij haalt een opdracht op, voert die uit en gaat naar de volgende.']] },
+  { vraag: 'Een telefoon doet veel meer dingen tegelijk dan hij rekenkernen heeft. Hoe gaat dat?', naar: 'planner',
+    goed: ['Elk programma krijgt om de beurt een paar duizendsten van een seconde', 'Het wisselen gaat zo snel dat jij niets merkt. Kortere beurten reageren vlotter, maar kosten meer tijd aan wisselen.'],
+    fout: [['De programma’s wachten tot het vorige helemaal klaar is', 'Dan zou je muziek stoppen zodra je gaat typen. De beurten wisselen elkaar juist snel af.'], ['Kleine programma’s worden samengevoegd tot één groot programma dat alles tegelijk doet', 'In één beurt draait op een kern één programma. Het snelle wisselen maakt dat het tegelijk lijkt.']] },
+  { vraag: 'Je zoekt een naam in een lijst van duizend namen op alfabet. Je kijkt steeds in het midden en houdt de helft over. Hoeveel keer moet je ongeveer kijken?', naar: 'zoeken',
+    goed: ['Hoogstens tien keer', 'Na elke keer is de helft weg: 500, 250, 125, enzovoort. Bij tweeduizend namen kost het maar één keer extra.'],
+    fout: [['Gemiddeld vijfhonderd keer', 'Dat geldt als je vooraan begint en alle namen langsgaat. Door te halveren gaat het veel sneller.'], ['Ongeveer honderd keer', 'Zoveel is niet nodig. Elke keer valt de helft van wat over is weg.']] },
+  { vraag: 'Er zijn twee manieren om een lijst te sorteren. De ene doet er bij een grote lijst veel langer over. Helpt een tien keer zo snelle computer dan?', naar: 'sorteren',
+    goed: ['Nauwelijks, want een slechte manier groeit te hard mee met de lijst', 'Verdubbel je de lijst, dan wordt het werk bij de trage manier vier keer zoveel. Bij een lange lijst wint de goede manier altijd.'],
+    fout: [['Ja, dan maakt het niet meer uit welke manier je kiest', 'Een snellere computer versnelt beide manieren evenveel. Het verschil ertussen blijft.'], ['Nee, want sorteren gaat op elke computer even snel', 'Een snellere computer is wel sneller klaar. Maar een betere manier scheelt bij grote lijsten veel meer.']] },
+  { vraag: 'Internet knipt een bericht in pakketjes, en onderweg raken er soms kwijt. Waarom komt je bericht dan toch compleet aan?', naar: 'internet',
+    goed: ['De ontvanger meldt wat hij heeft, en de rest wordt opnieuw gestuurd', 'Elk pakketje heeft een nummer, dus een gat valt op. Verlies maakt het trager, maar niet onvolledig.'],
+    fout: [['Het netwerk belooft dat elk pakketje aankomt', 'Dat doet het juist niet. De apparaten aan de twee uiteinden lossen het zelf op.'], ['Alle pakketjes reizen samen over dezelfde kabel, en die wordt goed bewaakt', 'Zij reizen los van elkaar en kunnen in een andere volgorde aankomen. De nummers zetten ze weer op rij.']] },
+  { vraag: 'Twee computers lezen allebei dat er 3 ongelezen berichten zijn, tellen er één bij op en schrijven 4. Het hadden er 5 moeten zijn. Hoe voorkom je dit?', naar: 'database',
+    goed: ['Laat lezen en schrijven samen als één stap gebeuren', 'De tweede computer moet dan wachten tot de eerste klaar is, en leest daarna 4. De prijs is een beetje wachten.'],
+    fout: [['Gebruik snellere computers', 'Ook snelle computers kunnen door elkaar heen werken. De fout wordt hooguit zeldzamer, en daardoor lastiger te vinden.'], ['Laat elke computer zijn som twee keer doen als controle', 'Hun sommen kloppen al. Het gaat mis doordat ze door elkaar heen lezen en schrijven.']] },
+  { vraag: 'Je wilt een programma dat van elk ander programma kan voorspellen of het ooit stopt. Kan dat?', naar: 'grenzen',
+    goed: ['Nee, het is bewezen dat zo’n programma niet kan bestaan', 'Je kunt altijd een programma bedenken dat precies het omgekeerde doet van wat er voorspeld is. De voorspeller zit er dan altijd naast.'],
+    fout: [['Nu nog niet, maar wel als computers snel genoeg zijn', 'Snelheid helpt hier niet. Het is geen kwestie van tijd, maar een bewezen grens.'], ['Ja, je laat het programma gewoon lopen en wacht af', 'Als het na een jaar nog loopt, weet je nog niet of het morgen stopt.']] }
+] };

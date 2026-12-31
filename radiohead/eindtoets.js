@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'radiohead', vragen: [
+  { vraag: 'Creep, de eerste hit van Radiohead, draait om vier akkoorden. Waarom klinkt het toch een beetje vreemd?', naar: 'creep',
+    goed: ['Twee akkoorden horen niet in de toonsoort', 'Daardoor kruipt één toon met kleine stapjes omhoog en weer terug.'],
+    fout: [['De gitaren zijn met opzet een klein beetje vals gestemd', 'De gitaren zijn zuiver. Het vreemde zit in de keuze van de akkoorden.'], ['Elk couplet staat in een andere maat', 'De maat blijft gelijk en de vier akkoorden gaan steeds rond.']] },
+  { vraag: 'Radiohead heeft drie gitaristen. Op de tweede plaat klonk dat veel beter dan op de eerste. Wat hadden ze veranderd?', naar: 'bends',
+    goed: ['Ieder kreeg een eigen taak', 'Een speelt akkoorden, een speelt lijnen en een maakt de ruimte eromheen. Eerst speelden ze vaak alle drie hetzelfde.'],
+    fout: [['Twee van de drie stapten over op een ander instrument', 'Dat kwam pas jaren later. Nu verdeelden ze eerst het gitaarwerk.'], ['Ze gingen alle drie harder spelen', 'Meer volume maakt een brij alleen luider. De verdeling maakte het helder.']] },
+  { vraag: 'Voor het nummer Airbag nam Radiohead een paar seconden drums op en knipte die in stukjes op de computer. Wat leverde dat op?', naar: 'ok',
+    goed: ['Een echte drummer die iets speelt wat geen mens zou spelen', 'Je hoort echte trommels in een echte kamer, maar in een onmogelijke volgorde. Die twijfel past bij de plaat.'],
+    fout: [['Een drumcomputer die bijna niet van een mens te onderscheiden is', 'Het is andersom: het begon met een mens aan een drumstel.'], ['Een foutloze opname, zonder de vergissingen van de drummer', 'Het doel was niet om fouten te verbeteren. Ze wilden iets nieuws maken.']] },
+  { vraag: 'Na het succes van OK Computer legde Radiohead de gitaren grotendeels weg. Waarom?', naar: 'kid',
+    goed: ['Zanger Thom Yorke was op en kon geen gitaarliedje meer horen', 'Hij kocht een piano die hij nauwelijks kon bespelen. De band vond opnieuw uit hoe ze muziek maakte, en stopte daar bijna door.'],
+    fout: [['De platenmaatschappij wilde meer elektronische muziek', 'Een platenmaatschappij wil meestal juist nog eens hetzelfde. De band koos hier zelf voor.'], ['De drie gitaristen waren uit de band gestapt', 'De bezetting is nooit veranderd. Iedereen moest wel een nieuwe rol zoeken.']] },
+  { vraag: 'In 2007 mochten kopers van de plaat In Rainbows zelf de prijs bepalen, ook nul. Waarom kon dat voor de band toch gunstig zijn?', naar: 'rainbows',
+    goed: ['Er zat geen platenmaatschappij tussen die het meeste geld kreeg', 'Van elke betaalde euro hield de band veel meer over. Dan mag een groot deel van de mensen niets betalen.'],
+    fout: [['Bijna iedereen betaalde meer dan de gewone winkelprijs', 'Volgens een onderzoeksbureau betaalde een groot deel juist niets.'], ['De plaat was daarna nergens meer gewoon te koop', 'Hij kwam later ook in de winkel, en stond daar op nummer één.']] },
+  { vraag: 'Je speelt twee korte lussen tegelijk af. De ene duurt vijf stappen, de andere zeven. Wat hoor je?', naar: 'limbs',
+    goed: ['Ze vallen steeds anders over elkaar, tot ze na 35 stappen weer gelijk beginnen', 'Zo krijg je met heel weinig materiaal lang afwisseling. Radiohead bouwde er de plaat The King of Limbs mee.'],
+    fout: [['Na zeven stappen begint alles weer opnieuw, want de langste lus wint', 'Na zeven stappen is de korte lus al aan zijn tweede ronde bezig. Ze beginnen dan niet gelijk.'], ['Ze lopen steeds verder uit elkaar en komen nooit meer samen uit', 'Ze komen weer samen na vijf keer zeven stappen.']] },
+  { vraag: 'Bij het nummer Videotape hoor je piano-akkoorden en tik je mee. Toch zit je er steeds net naast. Hoe komt dat?', naar: 'rainbows', kop: 'Je hoort de tel waar hij niet is',
+    goed: ['De akkoorden vallen een halve tel vóór de echte tel', 'Je oor neemt aan dat een akkoord op de tel valt. Er is bijna niets in de muziek dat je verbetert.'],
+    fout: [['De pianist speelt niet strak in de maat', 'De pianist is juist heel precies, maar speelt op een plek die je niet verwacht.'], ['Het nummer wordt langzaam steeds sneller', 'Het tempo blijft gelijk. Alleen jouw begin van de maat klopt niet.']] },
+  { vraag: 'In The Smile spelen maar drie mensen. Hoe maakt gitarist Jonny Greenwood de muziek toch vol?', naar: 'smile', kop: 'De echo als vierde man',
+    goed: ['Hij speelt tonen die samen met hun echo een nieuw ritme maken', 'Een pedaal herhaalt elke toon na een vaste tijd. Die tijd moet dan wel precies bij het tempo passen.'],
+    fout: [['Hij laat tijdens het concert een band met extra gitaren meelopen', 'Wat je extra hoort, is de herhaling van wat hij net speelde.'], ['Hij zet de galm zo hard dat de gaten vanzelf dichtlopen', 'Galm is een waas op de achtergrond. Hij gebruikt de echo als een echte partij.']] }
+] };
