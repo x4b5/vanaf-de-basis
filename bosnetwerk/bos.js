@@ -41,7 +41,7 @@
     if (!t) {
       const best = [...mee].sort((a, b) => win[b] - win[a]), hoog = best[0], laag = best[best.length - 1];
       t = win[hoog] < .015 && win[laag] > -.015 ? 'Deze verbinding verandert bijna niets. ' : (win[hoog] < .015 ? 'Niemand wint er merkbaar bij. ' : `${B[hoog].naam} wint het meest: ${verschil(win[hoog])}. `) + (win[laag] < -.015 ? `${B[laag].naam} levert in: ${verschil(win[laag])}. ` : 'Niemand levert merkbaar in. ');
-      if (mee.has(1)) t += regel === 'deelt' ? (z > .5 ? 'De zaailing krijgt suiker die hij in de schaduw zelf niet kan maken.' : '') : (z < -.05 ? 'De zaailing betaalt weinig, dus de voeding gaat naar bomen die meer betalen.' : '');
+      if (mee.has(1)) t += regel === 'deelt' ? (z > .5 ? 'De zaailing krijgt suiker die hij in de schaduw zelf niet kan maken.' : '') : (z < -.05 ? 'De zaailing in de schaduw kan weinig suiker betalen, dus de voeding gaat naar bomen die meer betalen.' : '');
     }
     $('bos-tekst').textContent = t.trim();
     $('bos-regel').textContent = regel === 'deelt' ? 'De schimmel geeft suiker door van bomen in het licht aan bomen in de schaduw.' : 'De schimmel houdt de suiker zelf en levert voeding aan wie het best betaalt.';
@@ -51,7 +51,7 @@
     melding = '';
     if (kies < 0) kies = i; else if (kies === i) kies = -1; else {
       const a = kies, k = heeft(a, i); kies = -1;
-      if (k >= 0) lijnen.splice(k, 1); else if (B[a].kring !== B[i].kring) melding = 'Dat lukt niet. De esdoorn werkt met een heel andere groep schimmels, die niet met de paarse draden vergroeit. Onderzoekers gebruiken zulke bomen als controle.'; else lijnen.push([a, i]);
+      if (k >= 0) lijnen.splice(k, 1); else if (B[a].kring !== B[i].kring) melding = 'Dat lukt niet. De esdoorn werkt met een heel andere groep schimmels, die niet met de paarse draden vergroeit. Onderzoekers gebruiken zulke bomen ter vergelijking: krijgt zo’n boom toch koolstof van zijn buren, dan kwam die niet door de paarse draden.'; else lijnen.push([a, i]);
     }
     alles();
   }
@@ -69,8 +69,8 @@
   keuzes($('kaart-wie'), [['1', 'Zaailing in de schaduw'], ['3', 'Zaailing in het licht'], ['2', 'Berk'], ['0', 'Oude beuk']], '1', id => { wie = Number(id); kaart(); });
   function kaart() {
     const net = lijnen.some(l => l.includes(wie)) ? lijnen : VOL, deel = w('deel') / 100, loon = w('loon') / 100, v = M.winst(net, { deel, loon })[wie];
-    $('o-deel').textContent = deel ? nl(deel * 100, 1) + ' procent' : 'niets'; $('o-loon').textContent = loon < .15 ? 'iedereen naar grootte' : loon < .6 ? 'een beetje naar betaling' : 'vooral naar betaling';
-    $('kaart-net').textContent = net === VOL ? 'Dit is het bos van bovenaan met alle paarse bomen verbonden.' : 'Dit is het netwerk dat je bovenaan hebt gebouwd.';
+    $('o-deel').textContent = deel ? nl(deel * 100, 1) + ' procent' : 'niets'; $('o-loon').textContent = loon < .15 ? 'naar grootte van de boom' : loon < .6 ? 'een beetje naar betaling' : 'vooral naar betaling';
+    $('kaart-net').textContent = net === VOL ? 'Dit is het bos van bovenaan met alle bomen verbonden, behalve de esdoorn.' : 'Dit is het netwerk dat je bovenaan hebt gebouwd.';
     $('kaart-tekst').textContent = `${B[wie].naam}: ` + (Math.abs(v) < .015 ? 'het netwerk maakt niets uit.' : v > 0 ? `beter af met het netwerk, ${verschil(v)}.` : `slechter af met het netwerk, ${verschil(v)}.`);
     const svg = $('kaart-svg'), b = maat(svg, b => b < 500 ? 330 : 400); if (!b) return; const h = b < 500 ? 330 : 400, l = 40, o = 44, bb = (b - l - 10) / DEEL, hh = (h - o - 12) / LOON;
     let s = '';

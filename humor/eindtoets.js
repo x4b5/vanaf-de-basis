@@ -19,7 +19,7 @@ window.EINDTOETS = { pagina: 'humor', vragen: [
     goed: ['Niets', 'Vervang de naam en de grap blijft gelijk. Het slachtoffer is steeds een groep aan de rand die veel op de vertellers lijkt.'],
     fout: [['Dat er een kern van waarheid in zit', 'Dan zouden de grappen per land moeten verschillen. Het zijn overal dezelfde, met een andere naam.'], ['Dat ze erg anders zijn dan de vertellers', 'Het is omgekeerd. Ze lijken juist veel op de vertellers en praten net iets anders.']] },
   { vraag: 'Provine luisterde wat mensen zeiden vlak voor een lach. Wat vond hij?', naar: 'lachen',
-    goed: ['Meestal ging er geen grap aan vooraf', 'Hooguit een op de vijf keer leek het erop. Lachen is eerst een signaal tussen mensen: wij zitten goed.'],
+    goed: ['Meestal ging er geen grap aan vooraf', 'Hooguit een op de vijf keer leek het erop. Lachen is eerst een signaal tussen mensen: het zit goed tussen ons.'],
     fout: [['Vooral de luisteraar lacht, om wat de ander zegt', 'De spreker lachte juist vaker, bijna anderhalf keer zo vaak.'], ['Mensen lachen alleen even vaak als in gezelschap', 'In gezelschap kwam lachen dertig keer zo vaak voor.']] },
   { vraag: 'Kun je met één theorie alle humor verklaren?', naar: 'theorieen',
     goed: ['Nee, ze beantwoorden verschillende vragen', 'De ene gaat over de bouw van een grap, de andere over wanneer iets leuk is, over de groep of over het gevoel.'],

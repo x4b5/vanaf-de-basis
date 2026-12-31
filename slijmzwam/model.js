@@ -18,14 +18,14 @@
 
   /* ---- een net van buizen ---- */
   class Net {
-    constructor(knopen, randen, { zaad = 1, g = 1.8, I0 = 2, dt = .05, weg = .012, oud = 60 } = {}) {
+    constructor(knopen, randen, { zaad = 1, g = 1.8, I0 = 2, dt = .05, weg = .012, oud = 60, plafond = true } = {}) {
       this.x = knopen.map(k => k[0]); this.y = knopen.map(k => k[1]); this.n = knopen.length; this.r = gooi(zaad);
       this.a = randen.map(r => r[0]); this.b = randen.map(r => r[1]); this.m = randen.length;
       this.L = randen.map(([a, b]) => Math.hypot(this.x[a] - this.x[b], this.y[a] - this.y[b]));
       const gem = this.L.reduce((s, v) => s + v, 0) / this.m; this.gem = gem; this.l = this.L.map(v => v / gem);
       this.D = new Float64Array(this.m); this.leeft = new Uint8Array(this.m); this.tijd = new Int32Array(this.m); this.was = new Uint8Array(this.n); this.hier = new Uint8Array(this.n); this.dicht = new Uint8Array(this.n);
       this.buur = Array.from({ length: this.n }, () => []); randen.forEach(([a, b], e) => { this.buur[a].push([b, e]); this.buur[b].push([a, e]); });
-      this.voer = []; this.nieuw = []; Object.assign(this, { g, I0, dt, weg, oud }); this.stap = 0;
+      this.voer = []; this.nieuw = []; Object.assign(this, { g, I0, dt, weg, oud, plafond }); this.stap = 0;
     }
     naast(x, y) { let k = -1, w = Infinity; for (let i = 0; i < this.n; i++) { if (this.dicht[i]) continue; const d = (this.x[i] - x) ** 2 + (this.y[i] - y) ** 2; if (d < w) { w = d; k = i; } } return k; }
     begin(i) { this.hier[i] = this.was[i] = 1; if (!this.voer.includes(i)) this.voer.push(i); }
@@ -72,7 +72,7 @@
       const k = this.voer.length, i = Math.floor(this.r() * k), j = (i + 1 + Math.floor(this.r() * (k - 1))) % k, s = this.voer[i], t = this.voer[j]; if (!this.vast(s, t)) { this.hecht(s, t); return; }
       const p = this.druk(s, t), { a, b, g, dt } = this;
       for (let e = 0; e < this.m; e++) if (this.leeft[e]) {
-        const Q = Math.pow(Math.abs(this.C[e] * (p[a[e]] - p[b[e]])), g); this.D[e] += dt * (Q / (1 + Q) - this.D[e]);
+        const Q = Math.pow(Math.abs(this.C[e] * (p[a[e]] - p[b[e]])), g); this.D[e] += dt * ((this.plafond ? Q / (1 + Q) : Q) - this.D[e]);
         if (this.D[e] < this.weg && this.stap - this.tijd[e] > this.oud) { this.leeft[e] = 0; this.D[e] = 0; }
       }
       if (this.stap % 10 === 0) { this.hier.fill(0); for (let e = 0; e < this.m; e++) if (this.leeft[e]) this.hier[a[e]] = this.hier[b[e]] = 1; this.voer.forEach(v => { this.hier[v] = 1; }); }

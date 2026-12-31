@@ -21,7 +21,7 @@ window.EINDTOETS = { pagina: 'geheimschrift', vragen: [
   { vraag: 'Je appt met eind-tot-eindversleuteling. Wat kan het bedrijf ertussen nog wel zien?', naar: 'berichten',
     goed: ['Met wie je appt en wanneer', 'De tekst niet, maar de gegevens eromheen wel. Wie ’s nachts een hulplijn appt, vertelt daarmee al iets.'],
     fout: [['Helemaal niets', 'Het bedrijf moet het bericht bezorgen. Daarvoor moet het weten waar het heen gaat.'], ['Alles, als het wil', 'Alleen de twee telefoons hebben de sleutel.']] },
-  { vraag: 'Enigma, de dubbel gedrukte sovjetsleutels, het bericht zonder L. Wat hebben die gemeen?', naar: 'gok', kop: 'Mavis Lever en het bericht zonder L',
-    goed: ['Mensen maakten het de brekers makkelijk', 'Haast, luiheid en voorspelbare berichten. De grootste fout zit vaak op een stoel.'],
+  { vraag: 'De Enigma, de dubbel gedrukte Sovjetsleutels en het bericht zonder L werden gekraakt. Wat hebben die gevallen gemeen?', naar: 'gok', kop: 'Mavis Lever en het bericht zonder L',
+    goed: ['Mensen maakten het de brekers makkelijk', 'Door haast, luiheid en voorspelbare berichten kregen de brekers iets om mee te beginnen.'],
     fout: [['De methode had steeds te weinig sleutels', 'Aan sleutels was er geen gebrek. De Enigma had er 159 miljard maal een miljard.'], ['Een spion verraadde telkens de sleutel', 'Spionnen speelden soms mee, maar hier ging het om fouten in het gebruik.']] }
 ] };

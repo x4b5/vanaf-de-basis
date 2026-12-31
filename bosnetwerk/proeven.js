@@ -5,7 +5,7 @@
 
   /* ---- Stofzaad: haal een schakel weg ---- */
   let weg = 'niets';
-  const STOF = { niets: 'De den maakt suiker, de ridderzwam krijgt daar een deel van, en Stofzaad tapt die suiker af. Alle drie leven.', blad: 'Zonder naalden komt er geen suiker meer binnen. Eerst krimpt de schimmel, daarna sterft Stofzaad, ook al staat die plant zelf in de volle zon.', schimmel: 'Zonder schimmel krijgt Stofzaad niets, want zijn wortels raken de boom niet. De den overleeft, maar haalt minder voeding uit de bodem.', stof: 'De den en de schimmel gaan gewoon door. Voor zover bekend levert Stofzaad niets terug. Het is dus geen ruil, maar diefstal.' };
+  const STOF = { niets: 'De den maakt suiker. De ridderzwam, een schimmel op zijn wortels, krijgt daar een deel van. Stofzaad haalt die suiker weer uit de schimmel. Alle drie leven.', blad: 'Zonder naalden komt er geen suiker meer binnen. Eerst krimpt de schimmel, daarna sterft Stofzaad, ook al staat die plant zelf in de volle zon.', schimmel: 'Zonder schimmel krijgt Stofzaad niets, want zijn wortels raken de boom niet. De den overleeft, maar haalt minder voeding uit de bodem.', stof: 'De den en de schimmel gaan gewoon door. Voor zover bekend levert Stofzaad niets terug. Het is dus geen ruil, maar diefstal.' };
   keuzes($('stof-knoppen'), [['niets', 'Alles heel'], ['blad', 'Naalden weg'], ['schimmel', 'Schimmel weg'], ['stof', 'Stofzaad weg']], weg, id => { weg = id; stof(); });
   const plant = (x, y, h, dood) => { const kl = dood ? '#b9a78f' : '#f6e2a4', d = dood ? 26 : 0; return [[-26, .72, -14], [0, 1, 6], [24, .8, 16]].map(([dx, q, z]) => { const t = y - h * q + d, tx = x + dx + z; return pad(`M${x + dx * .5} ${y}Q${x + dx} ${f1(y - h * q * .6)} ${tx} ${f1(t)}q4 -16 16 -4`, 'none', 9, kl) + [.25, .45, .65].map(e => vlek(`M${f1(x + dx * .8)} ${f1(y - h * q * e)}q-12 -4 -14 -16q12 2 14 16Z`, dood ? '#a48f74' : '#e8c878')).join('') + [0, 1, 2].map(k => vlek(`M${f1(tx + 14 - k * 9)} ${f1(t - 2 - k * 2 + (k ? 6 * k : 0))}q-9 14 0 22q9 -8 0 -22Z`, dood ? '#a48f74' : '#ffd98a', `stroke="${dood ? '#8a785f' : '#c79a3a'}" stroke-width="1.5"`)).join(''); }).join(''); };
   function stof() {
@@ -24,7 +24,7 @@
   bij(stof);
 
   /* ---- Het gaas ---- */
-  const POT = { geen: ['Geen gaas', ['wortel', 'draad', 'water', 'lucht']], grof: ['Gaas met gaatjes van 35', ['draad', 'water', 'lucht']], fijn: ['Gaas met gaatjes van 0,5', ['water', 'lucht']], plaat: ['Dichte plaat', ['lucht']] };
+  const POT = { geen: ['Geen gaas', ['wortel', 'draad', 'water', 'lucht']], grof: ['Gaas, gaatjes van 35 duizendste mm', ['draad', 'water', 'lucht']], fijn: ['Gaas, gaatjes van 0,5 duizendste mm', ['water', 'lucht']], plaat: ['Dichte plaat', ['lucht']] };
   const WEG = { wortel: ['wortels die elkaar raken', K.wortel], draad: ['schimmeldraden', K.schimmel], water: ['bodemwater', K.voeding], lucht: ['lucht', '#8aa0b4'] };
   const kies = ['geen', 'grof'];
   $('gaas-a').innerHTML = $('gaas-b').innerHTML = Object.entries(POT).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('');
@@ -40,7 +40,7 @@
   }
   function gaas() {
     const [a, c] = kies, A = POT[a][1], C = POT[c][1], v = A.filter(x => !C.includes(x)).concat(C.filter(x => !A.includes(x)));
-    $('gaas-tekst').innerHTML = !v.length ? 'Twee keer dezelfde pot. Een verschil kan dan alleen toeval zijn.' : v.length === 1 && v[0] === 'draad' ? '<b>Dit is de goede vergelijking.</b> Het enige verschil tussen deze potten zijn de schimmeldraden. Komt er bij het grove gaas meer suiker aan dan bij het fijne, dan ging dat verschil door de draden.' : `Het verschil kan komen door ${v.map(x => WEG[x][0]).join(', of door ').replace(/, of door (?=.*, of door )/g, ', door ')}. ` + (v.includes('draad') ? 'Je weet dus nog niet of het de draden waren.' : 'Over de schimmeldraden zegt dit niets.');
+    $('gaas-tekst').innerHTML = !v.length ? 'Twee keer dezelfde pot. Een verschil kan dan alleen toeval zijn.' : v.length === 1 && v[0] === 'draad' ? '<b>Dit is de goede vergelijking.</b> Het enige verschil tussen deze potten zijn de schimmeldraden. Komt er bij het grove gaas meer gemerkte koolstof in de zaailing dan bij het fijne, dan is dat extra deel door de draden gegaan.' : `Het verschil kan komen door ${v.map(x => WEG[x][0]).join(', of door ').replace(/, of door (?=.*, of door )/g, ', door ')}. ` + (v.includes('draad') ? 'Je weet dus nog niet of het de draden waren.' : 'Over de schimmeldraden zegt dit niets.');
     const svg = $('gaas-svg'), b = maat(svg, b => b < 560 ? 622 : 306); if (!b) return; const smal = b < 560, bb = smal ? b : b / 2;
     svg.innerHTML = vak(0, 0, b, 640, '#fff') + pot(0, bb, a) + `<g transform="translate(${smal ? 0 : bb} ${smal ? 316 : 0})">${pot(0, bb, c)}</g>`;
   }
@@ -52,7 +52,7 @@
     const g = w('gok'); $('o-gok').textContent = nl(g) + ' van de 28';
     const svg = $('gok-svg'), b = maat(svg, b => b < 560 ? 4 * b / 7 : 2 * b / 14); if (!b) return; const n = b < 560 ? 7 : 14, m = b / n;
     svg.innerHTML = Array.from({ length: 28 }, (_, i) => { const x = (i % n + .5) * m, y = (Math.floor(i / n) + .5) * m, ja = open28 ? i < 5 : i < g; return vak(x - m * .42, y - m * .42, m * .84, m * .84, ja ? (open28 ? '#cfeacb' : '#fff2c4') : '#fff', open28 && i < 5 ? 2.5 : 1.2, 8, open28 && i < 5 ? K.goed : '#b9c4bb') + `<g opacity="${ja ? 1 : .32}">${boom('zaailing', x, y + m * .36, m * (ja ? .72 : .5))}</g>`; }).join('');
-    $('gok-tekst').innerHTML = open28 ? `<b>Vijf van de 28, ofwel 18 procent.</b> ${g > 7 ? 'Jij schatte hoger, en dat is niet vreemd na alle boeken en films over sprekende bomen.' : g < 4 ? 'Jij schatte nog lager.' : 'Jij zat er dichtbij.'} Alleen in die vijf hielpen de draden zaailingen zonder dat de wortels van de grote boom dat voordeel weer opaten. Meestal maakte het geen verschil.` : 'Zet de schuif op jouw schatting.';
+    $('gok-tekst').innerHTML = open28 ? `<b>Vijf van de 28, ofwel 18 procent.</b> ${g > 7 ? 'Jij schatte hoger, en dat is niet vreemd na alle boeken en films over sprekende bomen.' : g < 4 ? 'Jij schatte nog lager.' : 'Jij zat er dichtbij.'} Alleen in die vijf groeiden zaailingen met het netwerk duidelijk beter, ook al namen de wortels van de grote boom daar water en voeding weg. Meestal maakte het geen verschil.` : 'Zet de schuif op jouw schatting.';
   }
   $('gok').addEventListener('input', () => { open28 = false; proeven28(); }); $('gok-open').addEventListener('click', () => { open28 = true; proeven28(); }); bij(proeven28);
 

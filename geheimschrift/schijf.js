@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { $, L, zet, tekst, lijn, rond, strook, schuif, KLAAR, GEHEIM, SLEUTEL, GOED, INKT, WIT } = T;
-  const BRIEF = 'WIE ZESENTWINTIG KEER WIL DRAAIEN LEEST ALLES', K = 11;
+  const BRIEF = 'WIE VIJFENTWINTIG KEER WIL DRAAIEN LEEST ALLES', K = 11;
   const metSpatie = (t, k) => Array.from(t, c => c === ' ' ? c : L(C.mod(c.charCodeAt(0) - 65 + k, 26))).join('');
   const geheim = metSpatie(BRIEF, K); let gehaald = false;
   strook('brief', geheim, 'geheim');
@@ -19,7 +19,7 @@
     u += tekst(c, c - 4, 'sleutel', { anker: 'middle', maat: 15 }) + tekst(c, c + 32, String(s.v), { anker: 'middle', maat: 36, vet: true, mono: true });
     strook('gelezen', metSpatie(geheim, -s.v), goed ? 'goed' : 'klaar');
     if (goed) gehaald = true;
-    $('schijf-tekst').textContent = goed ? 'Gekraakt. De sleutel is 11: elke letter is elf plekken doorgeschoven.' : gehaald ? 'Zo is het weer onleesbaar. Je hebt hem al gevonden bij 11.' : 'Buiten staat de letter in de brief, binnen de letter die er bedoeld is. Draai tot de onderste strook Nederlands wordt.';
+    $('schijf-tekst').textContent = goed ? 'Gekraakt. De sleutel is 11: elke letter is elf plekken doorgeschoven.' : gehaald ? 'Zo is het weer onleesbaar. Je hebt hem al gevonden bij 11.' : 'Dit is nog geen Nederlands. Draai verder tot je in de onderste strook gewone woorden leest.';
     return { h, s: u };
   }, null);
 })();
