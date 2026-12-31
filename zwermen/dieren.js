@@ -1,14 +1,14 @@
 /* Vissen, mieren, vuurvliegjes en mensen. */
 (function () {
   'use strict';
-  const { $, T, K, nl, f1, rustig, doek, bij, een, tekst, keuzes, w, zeg } = window.Teken, M = window.Zwermmodel;
+  const { hemel, $, T, K, nl, f1, rustig, doek, bij, een, tekst, keuzes, w, zeg } = window.Teken, M = window.Zwermmodel;
 
   /* ---- school vissen ---- */
   let s = M.school(60, 3), glad = { recht: 0, rond: 0 }; for (let i = 0; i < 500; i++) M.schoolstap(s, 3);
   const vis = (c, x, y, a, l) => { c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.ellipse(0, 0, l, l * .34, 0, 0, 7); c.moveTo(-l * .75, 0); c.lineTo(-l * 1.55, l * .42); c.lineTo(-l * 1.3, 0); c.lineTo(-l * 1.55, -l * .42); c.closePath(); c.fill(); c.restore(); };
   let cx = 0, cy = 0, st = 0; const med = l => l.slice().sort((a, b) => a - b)[l.length >> 1];
   const school = doek('school', { hoog: b => Math.min(b * .68, 460), tempo: 75, stap() { M.schoolstap(s, w('zicht')); const m = M.schoolmaat(s); glad.recht += (m.recht - glad.recht) * .01; glad.rond += (m.rond - glad.rond) * .01; if (++st % 40 === 0) visvertel(); }, teken(c, b, h) {
-    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#bfe9ee'); g.addColorStop(1, '#6fbfd6'); c.fillStyle = g; c.fillRect(0, 0, b, h); const k = h / 28, mx = med(s.x), my = med(s.y); if (Math.hypot(mx - cx, my - cy) > 15) { cx = mx; cy = my; } cx += (mx - cx) * .12; cy += (my - cy) * .12;
+    hemel(c, b, h, '#c9ece9', '#4fa6c9'); const k = h / 28, mx = med(s.x), my = med(s.y); if (Math.hypot(mx - cx, my - cy) > 15) { cx = mx; cy = my; } cx += (mx - cx) * .12; cy += (my - cy) * .12;
     c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; const v = 8; for (let x = Math.floor((cx - b / k / 2) / v) * v; x < cx + b / k / 2; x += v) for (let y = Math.floor((cy - 17) / v) * v; y < cy + 18; y += v) { c.beginPath(); c.arc(b / 2 + (x - cx) * k, h / 2 + (y - cy) * k, 3, 0, 7); c.stroke(); } // stippen in het water laten zien dat de school vooruitgaat
     c.fillStyle = T; for (let i = 0; i < s.n; i++) vis(c, b / 2 + (s.x[i] - cx) * k, h / 2 + (s.y[i] - cy) * k, s.w[i], Math.max(5, k * .5));
   } });
@@ -38,7 +38,7 @@
   let N = 1, tijd = 300, lijst = []; const DUUR = 40000, vul = () => { lijst = M.vliegjes(N, DUUR, 5); };
   vul();
   const vlieg = doek('vlieg', { hoog: b => b > 700 ? 360 : 320, stap() { tijd += 10 / 60; if (tijd > DUUR - 50) tijd = 300; }, teken(c, b, h) {
-    const q = c.createLinearGradient(0, 0, 0, h); q.addColorStop(0, '#20275a'); q.addColorStop(1, '#12302f'); c.fillStyle = q; c.fillRect(0, 0, b, h); const laatste = lijst.filter(e => e.t <= tijd).pop(), oud = laatste ? tijd - laatste.t : 99, licht = rustig ? 1 : Math.max(0, 1 - oud / 7);
+    hemel(c, b, h, '#141c4e', '#1d4a55'); const laatste = lijst.filter(e => e.t <= tijd).pop(), oud = laatste ? tijd - laatste.t : 99, licht = rustig ? 1 : Math.max(0, 1 - oud / 7);
     for (let i = 0; i < N; i++) { const x = plek[i][0] * b, y = plek[i][1] * h, eerst = laatste && laatste.wie === i, a = rustig || eerst ? licht : oud < 1 ? 0 : Math.max(0, 1 - (oud - 1) / 7); if (a > .02) { const r = c.createRadialGradient(x, y, 1, x, y, 26); r.addColorStop(0, `rgba(240,255,110,${a})`); r.addColorStop(1, 'rgba(240,255,110,0)'); c.fillStyle = r; c.beginPath(); c.arc(x, y, 26, 0, 7); c.fill(); if (eerst) { c.strokeStyle = `rgba(255,160,90,${a})`; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 13, 0, 7); c.stroke(); } } c.fillStyle = a > .3 ? '#fbffc2' : '#6f7a6a'; c.beginPath(); c.arc(x, y, 3.6, 0, 7); c.fill(); }
     const y = h * .84, W = 300; c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 2; c.beginPath(); c.moveTo(14, y); c.lineTo(b - 14, y); c.stroke(); for (const e of lijst) if (e.t > tijd - W && e.t <= tijd) { const x = b - 14 - (tijd - e.t) / W * (b - 28); c.fillStyle = '#f0ff6e'; c.fillRect(x - 2, y - 24, 4, 24); }
     tekst(c, 14, y + 24, 'vijf minuten geleden', 14, 'left', 600, '#fff'); tekst(c, b - 14, y + 24, 'nu', 14, 'right', 600, '#fff');

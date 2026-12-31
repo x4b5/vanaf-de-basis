@@ -40,7 +40,7 @@
     for (let i = 0; i < 70; i++) { const a = i * 2.4, r = Math.sqrt(i / 70) * 40; h += `<ellipse cx="${200 + Math.cos(a) * r}" cy="${208 + Math.sin(a) * r * .9}" rx="3.4" ry="2.2" fill="#6e4710"/>`; }
     if (z) { let i = 0; z.b.forEach(v => { if (v.p < 0 || v.weg) return; const a = i++ * 2.4, r = Math.sqrt(i / 60) * 42; h += `<circle cx="${200 + Math.cos(a) * Math.min(r, 46)}" cy="${206 + Math.sin(a) * Math.min(r, 46)}" r="4.6" fill="${PLEK[v.p].kl}" stroke="#fff" stroke-width="1.5"/>`; }); }
     h += `<text x="200" y="304" text-anchor="middle" style="font-size:15px;font-weight:600">${!z ? 'De zwerm hangt te wachten' : z.klaar >= 0 && z.klaar < 3 ? `Besluit na ${uur(z.t)}: ${PLEK[z.klaar].n.toLowerCase()}` : uur(z.t) + ' onderweg'}</text>`;
-    svg.innerHTML = h;
+    svg.innerHTML = h; window.Teken.druk(svg);
   }
   function zeg() {
     const q = +$('bij-quorum').value; $('o-bij-quorum').textContent = q + ' verkenners';

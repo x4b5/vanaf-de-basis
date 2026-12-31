@@ -4,7 +4,7 @@
   const K = window.Korrel, { $ } = K, r = K.dobbel(31), P = []; for (let j = 0; j < 9; j++) for (let i = 0; i < 15; i++) P.push([(i + 0.5 + (r() - 0.5) * 0.85) / 15, (j + 0.5 + (r() - 0.5) * 0.85) / 9]);
   let hier = P.findIndex(([x, y]) => Math.hypot(x - 0.3, y - 0.35) < 0.06); if (hier < 0) hier = 50; let sinds = 0, getoond = 0.2, bekeken = 1;
   function teken() {
-    const { c, b, h } = K.canvas($('p-mid')), g = getoond, [hx, hy] = P[hier]; c.fillStyle = K.BLEEK; c.fillRect(0, 0, b, h); const m = b < 520 ? 0.72 : 1;
+    const { c, b, h } = K.canvas($('p-mid')), g = getoond, [hx, hy] = P[hier]; K.grond(c, K.BLEEK, b, h); const m = b < 520 ? 0.72 : 1;
     P.forEach(([x, y], i) => { const x0 = x * b, y0 = y * h, x1 = (hx + (x - hx) * (1 + g)) * b, y1 = (hy + (y - hy) * (1 + g)) * h; c.strokeStyle = '#f3a9bd'; c.lineWidth = 3 * m; if (i !== hier) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); K.bol(c, x0, y0, 5 * m, '#fff', '#b98aa0'); K.bol(c, x1, y1, 6.5 * m, K.PROTON); } });
     const x = hx * b, y = hy * h; c.lineWidth = 4; K.bol(c, x, y, 13 * m, '#ffd23f', K.INKT); c.font = `600 ${b < 520 ? 15 : 17}px Inter, sans-serif`; const t = 'jij bent hier', w = c.measureText(t).width + 18, tx = Math.min(b - w - 4, Math.max(4, x - w / 2)), ty = y > 60 ? y - 48 : y + 20; c.fillStyle = K.INKT; c.beginPath(); c.roundRect(tx, ty, w, 28, 14); c.fill(); c.fillStyle = '#fff'; c.fillText(t, tx + 9, ty + 20);
   }
