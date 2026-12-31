@@ -1,7 +1,7 @@
 /* De hoogtekaart in de kop en de kaart met plekken. Beide rekenen met de echte hoogtes uit hoogte.js. */
 (function () {
   'use strict';
-  const { $, nl, bij, op, w, keuzes } = window.Teken, H = window.HOOGTE;
+  const K = window.Teken, { $, nl, bij, op, w, keuzes } = K, H = window.HOOGTE;
   const X = x => (x * 1000 - H.x0) / H.stap, Y = y => (H.y1 - y * 1000) / H.stap;
   const hoogte = v => v < 150 ? v / 10 - 7 : 8 + ((v - 150) / 5.9) ** 2;
   let punten = null; const klaar = [];
@@ -25,7 +25,7 @@
   let prik = null;
   function kaart() {
     const d = doek($('kaart')); if (!d) return; const { x, b, s } = d, p = w('peil');
-    x.drawImage(kleur(p), 0, 0, b, b * H.h / H.b);
+    K.kust(x, kleur(p), b, b * H.h / H.b); K.tegels(x, b, b * H.h / H.b);
     x.textAlign = 'left'; const smal = b < 440;
     STAD.forEach(([n, a, c], i) => { if (smal && i > 5) return; const u = X(a) * s, v = Y(c) * s; x.beginPath(); x.arc(u, v, 3.5, 0, 7); x.fillStyle = '#0a1f3a'; x.fill(); const boven = n === 'Groningen'; x.textAlign = boven ? 'center' : 'left'; label(x, n, u + (boven ? 0 : 7), v + (boven ? -9 : 5), 13.5); });
     if (prik) { x.beginPath(); x.arc(prik.x * s, prik.y * s, 8, 0, 7); x.fillStyle = '#ff9a3d'; x.fill(); x.lineWidth = 2.5; x.strokeStyle = '#0a1f3a'; x.stroke(); }
@@ -62,7 +62,7 @@
   function plekken() {
     [...lijst.children].forEach((l, i) => { l.firstChild.setAttribute('aria-pressed', i === gekozen); l.lastChild.hidden = i !== gekozen; });
     const d = doek($('plek-kaart')); if (!d) return; const { x, b, s } = d;
-    x.drawImage(kleur(0, .3), 0, 0, b, b * H.h / H.b); x.textAlign = 'center'; x.textBaseline = 'middle';
+    K.kust(x, kleur(0, .3), b, b * H.h / H.b); K.tegels(x, b, b * H.h / H.b); x.textAlign = 'center'; x.textBaseline = 'middle';
     const rij = PLEK.map((p, i) => [p, i]).filter(([, i]) => i !== gekozen).concat([[PLEK[gekozen], gekozen]]);
     rij.forEach(([p, i]) => { const aan = i === gekozen, u = X(p[2]) * s, v = Y(p[3]) * s, r = aan ? 15 : 11.5; x.beginPath(); x.arc(u, v, r, 0, 7); x.fillStyle = aan ? '#ff9a3d' : '#0a1f3a'; x.fill(); x.lineWidth = 2; x.strokeStyle = aan ? '#0a1f3a' : '#fff'; x.stroke(); x.fillStyle = aan ? '#0a1f3a' : '#fff'; x.font = `600 ${aan ? 17 : 14}px Inter, sans-serif`; x.fillText(i + 1, u, v + 1); });
   }
