@@ -8,10 +8,10 @@
   const tijd = m => m >= 1000 ? `${nl(m / 1000, 1)} miljard jaar` : `${nl(m)} miljoen jaar`; let keus = ['mens', 'eik'], laatst = 0;
   function teken() {
     const svg = $('boom'), smal = svg.clientWidth < 700, rij = smal ? 47 : 44, h = S.length * rij + 44, b = maat(svg, h); if (!b) return;
-    const R = b - (smal ? 138 : 190), L = 26, X = m => R - Math.sqrt(m / 4200) * (R - L), Y = i => 24 + i * rij, a = S.findIndex(s => s[0] === keus[0]), z = S.findIndex(s => s[0] === keus[1]), laag = Math.min(a, z), hoog = Math.max(a, z), M = S[hoog][2];
+    const R = b - (smal ? 144 : 190), L = 26, X = m => R - Math.sqrt(m / 4200) * (R - L), Y = i => 24 + i * rij, a = S.findIndex(s => s[0] === keus[0]), z = S.findIndex(s => s[0] === keus[1]), laag = Math.min(a, z), hoog = Math.max(a, z), M = S[hoog][2];
     // de hoofdlijn loopt over rij 0; elke soort hangt met een haak aan de lijn van de mens
     const lijf = (i, k, w) => i ? pad(`M${f1(X(S[i][2]))} ${Y(0)}V${Y(i)}H${R}`, 'none', w, k) : pad(`M${f1(L - 14)} ${Y(0)}H${R}`, 'none', w, k);
-    let s = [0, 100, 500, 1000, 2000, 4000].filter(m => !smal || ![500, 100].includes(m)).map(m => `<path d="M${f1(X(m))} 10V${h - 30}" class="rooster"/>` + woord(X(m), h - 10, m ? m >= 1000 ? `${m / 1000} miljard` : m : 'nu', 14, 'text-anchor="middle"')).join('');
+    let s = [0, 100, 500, 1000, 2000, 4000].filter(m => !smal || ![500, 100, 2000].includes(m)).map(m => `<path d="M${f1(X(m))} 10V${h - 30}" class="rooster"/>` + woord(X(m), h - 10, m ? m >= 1000 ? `${m / 1000} miljard` : m : 'nu', 14, 'text-anchor="middle"')).join('');
     s += S.map((_, i) => lijf(i, '#b8aaa2', 4)).reverse().join('');
     const pad2 = `M${R} ${Y(hoog)}H${f1(X(M))}V${Y(0)}` + (laag ? `H${f1(X(S[laag][2]))}V${Y(laag)}H${R}` : `H${R}`); s += pad(pad2, 'none', 7, '#a33c0c') + rond(X(M), Y(0), 10, '#ffcf4a', `stroke="${T}" stroke-width="3"`);
     s += S.map(([id, naam, , vorm], i) => { const aan = keus.includes(id), x = R + 22; return `<g class="soort" data-id="${id}" role="button" tabindex="0" aria-pressed="${aan}" aria-label="${naam}">` + vak(R + 2, Y(i) - 20, b - R - 4, 40, aan ? '#ffcf4a' : '#fff', 20, `stroke="${T}" stroke-width="${aan ? 2.5 : 1.2}"`) + `<g transform="translate(${x} ${Y(i)})">${pad(vorm, '#2b1a12')}</g>` + woord(x + 22, Y(i) + 5, naam, smal ? 14 : 16, `class="${aan ? 'vet' : ''}"`) + '</g>'; }).join('');

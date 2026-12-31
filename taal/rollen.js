@@ -15,7 +15,7 @@
     const g = G[nu]; let h = '<rect width="400" height="280" rx="14" fill="#fbf1e4"/><path d="M200 14V262" stroke="#b97a3f" stroke-width="1.5" stroke-dasharray="3 6"/>';
     h += '<text x="18" y="32" style="font-size:16px;font-weight:600">Tegelijk</text><text x="218" y="32" style="font-size:16px;font-weight:600">Na elkaar</text>' + spoor(52, false, t) + spoor(252, true, t);
     [[18, g[1], '#b97a3f'], [218, g[2], '#2f55c4']].forEach(([x, v, k]) => { h += `<rect x="${x}" y="206" width="164" height="18" rx="5" fill="#fff"/><rect x="${x}" y="206" width="${1.64 * v}" height="18" rx="5" fill="${k}"/><text x="${x}" y="246" style="font-size:16px;font-weight:600">${v} van de 100</text>`; });
-    svg.innerHTML = h; $('rol-tekst').textContent = g[3];
+    svg.innerHTML = h; T.klei(svg); $('rol-tekst').textContent = g[3];
   }
   function speel() { cancelAnimationFrame(klok); if (stil) { t = 1; teken(); return; } const b = performance.now(); const stap = n => { t = Math.min(1, (n - b) / 2600); t = Math.max(.01, t); teken(); if (t < 1) klok = requestAnimationFrame(stap); }; klok = requestAnimationFrame(stap); }
   G.forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = g[0]; b.setAttribute('aria-pressed', i === 0); b.addEventListener('click', () => { nu = i; [...$('rol-kies').children].forEach((k, j) => k.setAttribute('aria-pressed', j === i)); speel(); }); $('rol-kies').append(b); });

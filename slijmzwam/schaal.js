@@ -1,7 +1,7 @@
 /* De petrischaal bovenaan, het doolhof en het net rond Tokio: drie keer hetzelfde buizenmodel (model.js, klasse Net). */
 (function () {
   'use strict';
-  const S = window.Slijm, { $, K, T, nl, rond, vak, woord, omrand, bij, w, keuzes, rustig, loop, doek, vlok, slijmnet, pad, f1 } = window.Teken;
+  const S = window.Slijm, { $, K, T, nl, rond, vak, woord, omrand, bij, w, keuzes, rustig, loop, doek, vlok, slijmnet, pad, f1, kunst } = window.Teken, { glazuur, lak, verf } = kunst;
   const punt = (c, e, B, H) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * B, (e.clientY - r.top) / r.height * H]; };
 
   /* ---- de schaal ---- */
@@ -32,8 +32,8 @@
     }
     function teken(t) {
       const p = doek(c, B, B); if (!p) return;
-      p.beginPath(); p.arc(M, M, 296, 0, 7); p.fillStyle = '#fff'; p.fill(); p.lineWidth = 5; p.strokeStyle = '#cfc6b4'; p.stroke();
-      p.beginPath(); p.arc(M, M, 282, 0, 7); p.fillStyle = K.agar; p.fill(); p.lineWidth = 2; p.strokeStyle = K.agarD; p.stroke();
+      p.beginPath(); p.arc(M, M, 296, 0, 7); p.fillStyle = verf(p, glazuur('#b9d9cb', '60 100 85 / .3'), 1.4); p.fill(); p.lineWidth = 4; p.strokeStyle = '#7fae9b'; p.stroke(); // de rand van zeegroen glazuur
+      p.beginPath(); p.arc(M, M, 280, 0, 7); p.fillStyle = verf(p, glazuur('#fbfaf5'), 1.6); p.fill(); p.lineWidth = 3; p.strokeStyle = '#fff'; p.stroke(); p.beginPath(); p.arc(M, M, 277, 3.3, 5.9); p.lineWidth = 5; p.strokeStyle = 'rgb(60 90 80 / .16)'; p.stroke();
       slijmnet(p, net, { t }); lampen.forEach(l => { const g = p.createRadialGradient(l[0], l[1], 6, l[0], l[1], LR); g.addColorStop(0, '#fff'); g.addColorStop(.75, '#cfe4ff'); g.addColorStop(1, '#a9cdfb'); p.beginPath(); p.arc(l[0], l[1], LR - 6, 0, 7); p.fillStyle = g; p.fill(); p.lineWidth = 3; p.strokeStyle = '#4f86c9'; p.setLineDash([7, 7]); p.stroke(); p.setLineDash([]); });
       vlokken.forEach(i => vlok(p, net.x[i], net.y[i], 15));
     }
@@ -67,11 +67,12 @@
       if (t.textContent !== s) t.textContent = s; $('doolhof-los').disabled = kort < 0 || los;
     }
     function teken(t) {
-      const p = doek(c, B, H); if (!p) return; p.fillStyle = '#fff'; p.fillRect(0, 0, B, H);
-      for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) { p.fillStyle = hok[y][x] ? K.agar : K.muur; p.fillRect(x - .01, y - .01, 1.02, 1.02); }
+      const p = doek(c, B, H); if (!p) return; const gang = verf(p, glazuur('#fbfaf5'), B / c.clientWidth), muur = verf(p, lak(K.muur), B / c.clientWidth);
+      for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) { p.fillStyle = hok[y][x] ? gang : muur; p.fillRect(x - .01, y - .01, 1.02, 1.02); }
+      for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) if (!hok[y][x]) { if (y + 1 < H && hok[y + 1][x]) { p.fillStyle = 'rgb(42 31 64 / .22)'; p.fillRect(x, y + 1, 1, .1); } if (y && hok[y - 1][x]) { p.fillStyle = 'rgb(255 255 255 / .35)'; p.fillRect(x, y, 1, .06); } }
       p.save(); p.translate(.5, .5); p.lineCap = 'round'; const { a, b, x, y, D, leeft } = net;
       p.strokeStyle = '#e0d6f0'; p.lineWidth = .74; p.beginPath(); for (let e = 0; e < net.m; e++) { p.moveTo(x[a[e]], y[a[e]]); p.lineTo(x[b[e]], y[b[e]]); } p.stroke();
-      const br = e => (los ? .2 + .5 * Math.min(1, Math.pow(D[e], .5)) : .74) * (1 + .06 * Math.sin(t / 260 + x[a[e]] + y[a[e]])); [[K.rand, .1], [K.slijm, 0]].forEach(([kl, extra]) => { p.strokeStyle = kl; for (let e = 0; e < net.m; e++) if (leeft[e]) { p.lineWidth = br(e) + extra; p.beginPath(); p.moveTo(x[a[e]], y[a[e]]); p.lineTo(x[b[e]], y[b[e]]); p.stroke(); } });
+      const br = e => (los ? .2 + .5 * Math.min(1, Math.pow(D[e], .5)) : .74) * (1 + .06 * Math.sin(t / 260 + x[a[e]] + y[a[e]])); [['#9a6400', .1], [verf(p, kunst.goud(), B / c.clientWidth), 0]].forEach(([kl, extra]) => { p.strokeStyle = kl; for (let e = 0; e < net.m; e++) if (leeft[e]) { p.lineWidth = br(e) + extra; p.beginPath(); p.moveTo(x[a[e]], y[a[e]]); p.lineTo(x[b[e]], y[b[e]]); p.stroke(); } });
       [S0, E0].forEach(q => { const [u, v] = q.split(',').map(Number); vlok(p, u, v, .42); }); p.restore();
     }
     const start = loop(c, t => { if (los && !klaar) { for (let i = 0; i < (rustig ? 1500 : 2); i++) { net.stroom(); teller++; } const l = net.lijst().length; if (teller > 260 && (l === kort || teller > 1300)) klaar = true; zeg(); } teken(rustig ? 0 : t); return !rustig || (los && !klaar); });
@@ -104,7 +105,7 @@
       if ($('tokio-tekst').textContent !== s) $('tokio-tekst').textContent = s;
     }
     function teken(t) {
-      const p = doek(c, B, B); if (!p) return; p.fillStyle = K.zee; p.fillRect(0, 0, B, B); p.beginPath(); kust.forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](...q)); p.closePath(); p.fillStyle = '#f4f0e2'; p.fill(); p.lineWidth = 3; p.strokeStyle = '#8fbcd3'; p.stroke();
+      const p = doek(c, B, B); if (!p) return; p.fillStyle = verf(p, glazuur(K.zee, '60 110 140 / .22'), B / c.clientWidth); p.fillRect(0, 0, B, B); p.beginPath(); kust.forEach((q, i) => p[i ? 'lineTo' : 'moveTo'](...q)); p.closePath(); p.fillStyle = verf(p, glazuur('#fbfaf5'), B / c.clientWidth); p.fill(); p.lineWidth = 3; p.strokeStyle = '#8fbcd3'; p.stroke();
       if (stand === 'slijm') slijmnet(p, net, { dik: 12, t, spoor: false }); else { p.lineCap = 'round'; [['#17408f', 9], [K.jij, 6]].forEach(([kl, d]) => { p.strokeStyle = kl; p.lineWidth = d; p.beginPath(); lijnen().forEach(([a, b]) => { p.moveTo(...st[a]); p.lineTo(...st[b]); }); p.stroke(); }); }
       st.forEach((q, i) => vlok(p, ...q, i ? 10 : 17));
     }

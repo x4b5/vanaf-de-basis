@@ -17,7 +17,7 @@
     const vlek = Math.min(g, bodem * .9) * (1 - o.lens * .97), q = Math.min(g * .86, h * .42);
     [-1, 1].forEach(k => { s1 += pad(`M0 ${f1(cy + k * q)}H${f1(mond)}L${f1(bodem - o.R * s + Math.sqrt(Math.max(0, (o.R * s) ** 2 - Math.min(q, vlek) ** 2)))} ${f1(cy + k * Math.min(q, vlek))}`, 'none', 3, '#e0a800'); });
     const lab = (x, y, t, naar, e) => `<path d="M${f1(x)} ${f1(y)}L${naar.map(f1).join(' ')}" stroke="${T}" stroke-width="1.5"/>` + woord(x + (e ? 5 : -5), y + 5, t, 14.5, `text-anchor="${e ? 'start' : 'end'}" paint-order="stroke" stroke="#f3c9ae" stroke-width="5"`);
-    s1 += woord(10, cy - q - 9 > 16 ? cy - q - 9 : 18, 'licht', 14.5) + lab(b - 108, 28, 'zintuigcellen', punt(-o.boog * .22, 8), true) + lab(b - 108, h - 22, 'donkere laag', punt(o.boog * .25, 25), true) + (o.lens > .4 ? woord(mond + 4, cy + (14 + o.gat / 2 * o.lens) * s + 18, 'lens', 14.5, 'text-anchor="middle"') : '');
+    s1 += woord(10, cy - q - 9 > 16 ? cy - q - 9 : 18, 'licht', 14.5) + lab(b - 108, 28, 'zintuigcellen', punt(-o.boog * .22, 8), true) + lab(b - 108, h - 22, 'donkere laag', punt(o.boog * .25, 25), true) + (o.lens > .4 ? woord(mond + 4, cy + (14 + o.gat / 2 * o.lens) * s + 18, 'lens', 14.5, 'text-anchor="middle" paint-order="stroke" stroke="#f3c9ae" stroke-width="5"') : '');
     svg.innerHTML = s1;
   }
   function beeld(stap) {

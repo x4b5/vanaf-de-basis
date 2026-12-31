@@ -1,7 +1,7 @@
 /* In de trog en weer omhoog: de vis op zijn grens, de duikbol en de kaart. */
 (function () {
   'use strict';
-  const { $, K, nl, meter, water, vak, rond, ei, pad, woord, zet, maat, bij, op, w, keuzes, reeks, stil, f1 } = window.Teken, M = window.Model, { dier } = window.Dieren;
+  const { $, K, nl, meter, water, vak, rond, ei, pad, woord, zet, maat, bij, op, w, keuzes, reeks, stil, f1, barst } = window.Teken, M = window.Model, { dier } = window.Dieren;
   const wit = 'class="wit"', witv = 'class="wit vet"', midden = 'text-anchor="middle"';
 
   /* vis: genoeg stof om eiwitten te steunen, niet zoveel dat er zeewater naar binnen trekt */
@@ -75,6 +75,7 @@
     const im = new ImageData(NX, NY), P = [[9, 26, 64], [20, 60, 124], [38, 122, 196], [126, 205, 238], [255, 226, 122], [238, 75, 58]];
     for (let i = 0; i < NX * NY; i++) { const g = gezien[i], h = g ? hoogte[i] : vaag[i], q = Math.min(.999, Math.max(0, (h - .1) / .82)) * 5, k = Math.floor(q), f = q - k; let l = 1; if (g) { const x = i % NX; l = 1 + Math.max(-.4, Math.min(.4, (hoogte[i] - hoogte[i - (x ? 1 : 0)]) * 13)); } for (let c = 0; c < 3; c++) im.data[i * 4 + c] = (P[k][c] + (P[k + 1][c] - P[k][c]) * f) * l * (g ? 1 : .62) + (g ? 0 : 46); im.data[i * 4 + 3] = 255; }
     beeld.getContext('2d').putImageData(im, 0, 0); cx.imageSmoothingEnabled = true; cx.drawImage(beeld, 0, 0, cv.width, cv.height);
+    const was = cx.createPattern(barst, 'repeat'); was.setTransform(new DOMMatrix().scale(z / 2)); cx.fillStyle = was; cx.fillRect(0, 0, cv.width, cv.height); // barstjes van de batik
     const s = cv.width / NX; punten.forEach(([x, y, r]) => { cx.beginPath(); cx.arc(x * s, y * s, 6 * z, 0, 7); cx.fillStyle = r ? K.gloed : '#fff'; cx.fill(); cx.lineWidth = 2.5 * z; cx.strokeStyle = K.inkt; cx.stroke(); });
     let n = 0; gezien.forEach(v => { n += v; }); $('ka-deel').textContent = nl(n / NX / NY * 100) + '%'; $('ka-uur').textContent = nl(uren); $('ka-cam').textContent = nl(punten.length);
   }

@@ -23,7 +23,7 @@
     [spoor, buf] = [buf, spoor];
   }
   function teken() {
-    const d = beeld.data; for (let k = 0; k < W * H; k++) { const v = Math.min(1, spoor[k] / 9), q = v * v * (3 - 2 * v); d[k * 4] = 24 + q * 225; d[k * 4 + 1] = 18 + q * 190; d[k * 4 + 2] = 46 + q * 20 * (1 - q); d[k * 4 + 3] = 255; }
+    const d = beeld.data; for (let k = 0; k < W * H; k++) { const v = Math.min(1, spoor[k] / 9), q = v * v * (3 - 2 * v); const h = Math.max(0, q - .72) * 3.4; /* donkere lak, goud, en licht op de dikste naden */ d[k * 4] = 24 + q * 222; d[k * 4 + 1] = 18 + q * 162 + h * 60; d[k * 4 + 2] = 46 - q * 26 + h * 130; d[k * 4 + 3] = 255; }
     kc.putImageData(beeld, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(klad, 0, 0, W * 3, H * 3);
     if ($('kos-stelsels').getAttribute('aria-pressed') === 'true') st.forEach(([sx, sy]) => { c.fillStyle = '#8fe3c4'; c.strokeStyle = '#241a3a'; c.lineWidth = 3; c.beginPath(); c.arc(sx * 3 + 1.5, sy * 3 + 1.5, 8, 0, 7); c.fill(); c.stroke(); });
     $('kos-tekst').textContent = !t ? `${st.length} sterrenstelsels, verder niets. Welke horen bij elkaar? Teken de draden eerst zelf in gedachten.` : t < 120 ? 'De slijmzwam bestaat in dit model uit duizenden losse deeltjes, die rondzwerven en het voer ruiken. Je ziet alleen het gele spoor dat ze achterlaten.' : t < 420 ? 'Waar veel deeltjes lopen, ligt meer spoor, en dat trekt weer nieuwe deeltjes aan. Dunne sporen vervagen.' : 'Er is een net. Tussen stelsels die dicht bij elkaar liggen loopt een draad, en ertussen blijven gaten leeg. Wie te ver weg ligt, blijft soms los. Tik erbij om te zien hoe het zich aanpast.';
