@@ -4,7 +4,7 @@ window.EINDTOETS = { pagina: 'radiohead', vragen: [
     goed: ['Twee akkoorden horen niet in de toonsoort', 'Daardoor kruipt één toon met kleine stapjes omhoog en weer terug.'],
     fout: [['De gitaren zijn met opzet een klein beetje vals gestemd', 'De gitaren zijn zuiver. Het vreemde zit in de keuze van de akkoorden.'], ['Elk couplet staat in een andere maat', 'De maat blijft gelijk en de vier akkoorden gaan steeds rond.']] },
   { vraag: 'Radiohead heeft drie gitaristen. Op de tweede plaat klonk dat veel beter dan op de eerste. Wat hadden ze veranderd?', naar: 'bends',
-    goed: ['Ieder kreeg een eigen taak', 'Een speelt akkoorden, een speelt lijnen en een maakt de ruimte eromheen. Eerst speelden ze vaak alle drie hetzelfde.'],
+    goed: ['Ieder kreeg een eigen taak', 'Eén gitarist speelt akkoorden, één speelt lijnen en één maakt de ruimte eromheen. Eerst speelden ze vaak alle drie hetzelfde.'],
     fout: [['Twee van de drie stapten over op een ander instrument', 'Dat kwam pas jaren later. Nu verdeelden ze eerst het gitaarwerk.'], ['Ze gingen alle drie harder spelen', 'Meer volume maakt een brij alleen luider. De verdeling maakte het helder.']] },
   { vraag: 'Voor het nummer Airbag nam Radiohead een paar seconden drums op en knipte die in stukjes op de computer. Wat leverde dat op?', naar: 'ok',
     goed: ['Een echte drummer die iets speelt wat geen mens zou spelen', 'Je hoort echte trommels in een echte kamer, maar in een onmogelijke volgorde. Die twijfel past bij de plaat.'],

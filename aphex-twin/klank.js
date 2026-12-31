@@ -112,6 +112,6 @@
   function fft(re, im) { const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } } for (let l = 2; l <= n; l <<= 1) { const h = l >> 1, st = n / l, tab = tafel(n); for (let i = 0; i < n; i += l) for (let k = 0; k < h; k++) { const wr = tab.c[k * st], wi = tab.s[k * st], a = i + k, b = a + h, xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr; re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi; } } }
   const tafels = {}; function tafel(n) { return tafels[n] || (tafels[n] = { c: Float32Array.from({ length: n / 2 }, (_, k) => Math.cos(TAU * k / n)), s: Float32Array.from({ length: n / 2 }, (_, k) => -Math.sin(TAU * k / n)) }); }
 
-  const Reken = { SR, hz, STUK, stukje: k => eens('stuk' + k, STUK[k]), cassette, brom, akkoord, slagen, stuiter, hakken, beeldklank, plek, LAAG, HOOG, machinepiano, SNAREN, piano, bron, klankbrein, fft, piek };
+  const Reken = { SR, hz, viool, STUK, stukje: k => eens('stuk' + k, STUK[k]), cassette, brom, akkoord, slagen, stuiter, hakken, beeldklank, plek, LAAG, HOOG, machinepiano, SNAREN, piano, bron, klankbrein, fft, piek };
   if (typeof window === 'undefined') module.exports = Reken; else window.Reken = Reken;
 })();

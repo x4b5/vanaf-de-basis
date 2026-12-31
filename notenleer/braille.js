@@ -3,7 +3,7 @@
   'use strict';
   const $ = id => document.getElementById(id), vak = $('br-cel'); if (!vak) return;
   const TOON = { c: [[1, 4, 5], 60], d: [[1, 5], 62], e: [[1, 2, 4], 64], f: [[1, 2, 4, 5], 65], g: [[1, 2, 5], 67], a: [[2, 4], 69], b: [[2, 4, 5], 71] };
-  const DUUR = { achtste: [[], .5, 'geen van beide onderste punten'], kwart: [[6], 1, 'alleen het onderste punt rechts'], halve: [[3], 2, 'alleen het onderste punt links'], hele: [[3, 6], 4, 'allebei de onderste punten'] };
+  const DUUR = { achtste: [[], .5, 'geen enkel punt'], kwart: [[6], 1, 'alleen het onderste punt rechts'], halve: [[3], 2, 'alleen het onderste punt links'], hele: [[3, 6], 4, 'allebei de onderste punten'] };
   const VADER = [['c', 'kwart'], ['d', 'kwart'], ['e', 'kwart'], ['c', 'kwart'], ['c', 'kwart'], ['d', 'kwart'], ['e', 'kwart'], ['c', 'kwart'], ['e', 'kwart'], ['f', 'kwart'], ['g', 'halve']];
   const LANG = { achtste: 'achtste noot', kwart: 'kwartnoot', halve: 'halve noot', hele: 'hele noot' };
   let toon = 'c', duur = 'kwart', regel = false;

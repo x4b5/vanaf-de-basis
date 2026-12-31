@@ -57,7 +57,7 @@
       pad(`M${f1(x0 + laag * s)} ${y + 46}H${f1(x0 + hoog * s)}`, 'none', 7, '#f08a00') + `<text x="${f1(x0 + hoog * s + 12)}" y="${y + 52}">${waar}</text>`;
     svg.innerHTML = `<rect width="${B}" height="208" fill="#fff"/>` + balk(28, 'Eeneiige tweeling', twee, 15, 25, 'gemeten: 15 tot 25%') + balk(124, 'Kind van een ouder met MS', kind, 2, 4, 'gemeten: 2 tot 4%');
     const past = twee >= 15 && twee <= 25 && kind >= 1.95 && kind <= 4;
-    $('m-drempel-uit').textContent = `Er blijft ${nl(Math.max(0, 1 - a - c) * 100)}% over voor toeval en eigen omstandigheden. ${past ? 'Met deze verdeling kloppen beide uitkomsten met de metingen.' : twee > 25 ? 'Tweelingen zouden dan vaker allebei MS hebben dan in werkelijkheid.' : twee < 15 ? 'Tweelingen zouden dan te weinig op elkaar lijken.' : 'Tweelingen kloppen nu, maar de kans voor een kind niet.'}`;
+    $('m-drempel-uit').textContent = `Er blijft ${nl(Math.max(0, 1 - a - c) * 100)}% over voor toeval en eigen omstandigheden. ${past ? 'Met deze verdeling kloppen beide uitkomsten met de metingen.' : twee > 25 ? 'Tweelingen zouden dan vaker allebei MS hebben dan in werkelijkheid.' : twee < 15 ? 'Tweelingen zouden dan minder vaak allebei MS hebben dan in werkelijkheid.' : 'De kans voor een tweeling klopt nu met de metingen, maar de kans voor een kind van een ouder met MS niet.'}`;
   });
 
   /* ---------- Poisson: kans op geen enkele schub ---------- */
