@@ -1,15 +1,15 @@
 /* Een klap die wordt doorgegeven, tot iemand hem houdt. */
 (function () {
   'use strict';
-  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, lijn, rond, figuur, vak, zet, klik, raak, $ } = T;
+  const { LICHT, LOOD, INKT, BLEEK, ROOD, WIT, tekst, glas, vier, krans, steen, toon, figuur, hond, vak, zet, klik, raak, $ } = T;
   const M = ['directeur', 'chef', 'Els', 'zoon', 'zusje', 'hond'], D = ['De directeur scheldt de chef uit.', 'De chef geeft Els een sneer over haar werk.', 'Els valt thuis uit tegen haar zoon.', 'De zoon pest zijn zusje.', 'Het zusje schopt de hond.', 'De hond kan het aan niemand doorgeven.'];
   let houder = -1, waar = 0, klok = 0;
   const teken = zet('ketenplaat', b => {
     const h = 250, st = b / 6, m = Math.min(st * 1.15, 104), y = i => 126 + i * 15, x = i => st * (i + 0.5); let s = '';
     M.forEach((naam, i) => {
-      const vast = i === houder; if (vast) s += rond(x(i), y(i) - m * 0.45, m * 0.62, waar === i ? LICHT : '#fff1a8', 'none', 0);
-      s += lijn(x(i) - st / 2, y(i), x(i) + st / 2, y(i), INKT) + `<g ${raak('p', i, `${naam}: ${vast ? 'houdt de klap vast' : 'geeft de klap door'}`)}>${vak(x(i) - st / 2, y(i) - m, st, m + 24, 'transparent')}${figuur(x(i), y(i), i === 5 ? m * 0.62 : m * (i > 2 ? 0.8 : 1), i < waar || i === waar ? '#e2dcee' : WIT)}</g>` + tekst(x(i), y(i) + 19, naam, { anker: 'middle', maat: b < 480 ? 12.5 : 15, vet: vast });
-      if (i === waar) s += rond(x(i), y(i) - m * 0.34, Math.min(17, st * 0.26), LOOD, WIT, 2.5);
+      const vast = i === houder; if (vast) s += krans(x(i), y(i) - m * 0.45, m * 0.6, 12);
+      s += glas(vier(x(i) - st / 2, y(i), st, h - y(i)), ['#fbf8ee', '#f4eefb'][i % 2], 3) + `<g ${raak('p', i, `${naam}: ${vast ? 'houdt de klap vast' : 'geeft de klap door'}`)}>${vak(x(i) - st / 2, y(i) - m, st, m + 24, 'transparent')}${i === 5 ? hond(x(i), y(i), m * 0.56, waar === 5 ? '#a79dc4' : '#c9a06a') : figuur(x(i), y(i), m * (i > 2 ? 0.8 : 1), i <= waar ? '#a79dc4' : ['#7fa2ea', '#c48ad6', '#8fc7e8', '#8a9cf0', '#e0a3cf', '#c9b48a'][i])}</g>` + tekst(x(i), y(i) + 21, naam, { anker: 'middle', maat: b < 480 ? 12 : 15, vet: vast });
+      if (i === waar) s += i === 5 ? steen(x(i) - m * 0.1, y(i) - m * 0.1, Math.min(10, st * 0.16), LOOD, 2.5) : steen(x(i), y(i) - m * 0.34, Math.min(17, st * 0.26), LOOD, 2.5);
     });
     return { h, s };
   });

@@ -18,7 +18,7 @@
     // balken
     const n = S[k][2], ys = n === 1 ? [t0 + 10] : n === 2 ? [t0 + 10, wl + 14] : [t0 + 10, wl + 4, wl + 46];
     ys.forEach((y, i) => { const w = (i === 0 ? B - 12 : i === 1 ? B - in_ - 14 : B * 0.86 - in_ - 12), d = buig * 26;
-      s += stuk ? pad(`M${m - w} ${y}L${m - 6} ${y - 24}M${m + 7} ${y - 13}L${m + w} ${y}`, 'none', INKT, 14) + pad(`M${m - w} ${y}L${m - 6} ${y - 24}M${m + 7} ${y - 13}L${m + w} ${y}`, 'none', ROOD, 9) : pad(`M${m - w} ${y}Q${m} ${y - d * 2} ${m + w} ${y}`, 'none', INKT, 14) + pad(`M${m - w} ${y}Q${m} ${y - d * 2} ${m + w} ${y}`, 'none', p / st > 0.75 ? '#e88a3a' : LICHTHOUT, 9); });
+      s += stuk ? pad(`M${m - w} ${y}L${m - 6} ${y - 24}M${m + 7} ${y - 13}L${m + w} ${y}`, 'none', INKT, 14) + pad(`M${m - w} ${y}L${m - 6} ${y - 24}M${m + 7} ${y - 13}L${m + w} ${y}`, 'none', ROOD, 9) : pad(`M${m - w} ${y}Q${m} ${y - d * 2} ${m + w} ${y}`, 'none', INKT, 14) + pad(`M${m - w} ${y}Q${m} ${y - d * 2} ${m + w} ${y}`, 'none', p / st > 0.75 ? '#f08a2c' : '#f2c27c', 9); });
     s += naam(m, t0 + H * 0.82, 'machinekamer', { anker: 'middle' }) + naam(10, wl + 22, 'ijs') + naam(b - 10, wl + 22, 'ijs', { anker: 'end' }) + naam(10, 22, stuk ? 'De balken zijn gebroken' : 'De balken houden', { maat: 17 });
     return { h, s: vak(0, 0, b, h, '#e4f0f2') + s };
   });

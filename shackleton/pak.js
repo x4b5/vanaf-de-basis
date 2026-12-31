@@ -8,8 +8,8 @@
   const som = () => D.reduce((a, d) => a + (keus.has(d[0]) ? d[2] : 0), 0);
   const teken = zet('pakplaat', b => {
     const h = 128, w = som(), te = w > GRENS, max = 1500, x0 = 14, br = b - 28, x = g => x0 + Math.min(g, max) / max * br;
-    let s = vak(x0, 46, br, 40, WIT, 4, INKT, 2), a = 0;
-    D.forEach((d, i) => { if (!keus.has(d[0]) || a > max) return; const v = x(a), t = x(a + d[2]); s += vak(v, 46, t - v, 40, te ? '#f0a0a0' : i % 2 ? '#c99663' : '#e0b98c', 0, INKT, 1.5); a += d[2]; });
+    let s = vak(x0, 46, br, 40, '#f6e9cd', 9, INKT, 2) + `<path d="M${x0 + 8} 51H${x0 + br - 8}M${x0 + 8} 81H${x0 + br - 8}" stroke="#b98d55" stroke-width="1.6" stroke-dasharray="6 5"/>`, a = 0;
+    D.forEach((d, i) => { if (!keus.has(d[0]) || a > max) return; const v = x(a), t = x(a + d[2]); s += vak(v, 46, t - v, 40, te ? '#ee8f8a' : i % 2 ? '#c99663' : '#e8b45f', 0, INKT, 1.5); a += d[2]; });
     s += lijn(x(GRENS), 34, x(GRENS), 98, ROOD, 4) + tekst(x(GRENS), 26, 'grens: 907 gram', { anker: 'middle', vet: 1 });
     s += tekst(x0, 118, w ? `${nl(w)} gram${te ? ', dat is ' + nl(w - GRENS) + ' gram te zwaar' : ''}` : 'Je zak is leeg', { vet: 1, maat: 16 });
     return { h, s };
