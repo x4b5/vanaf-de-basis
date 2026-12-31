@@ -7,7 +7,7 @@
   const ket = i => i.toString(2).padStart(n, '0'), gem = a => a.reduce((s, v) => s + v, 0) / N;
   function staven() {
     const svg = $('amplitudes'), [B, H] = T.doek(svg, 330), m = 170, s = 140, b = B / N, g = gem(toon);
-    svg.innerHTML = (uit < 0 ? '' : T.vak(b * uit, 0, b, H, T.GEEL, 6)) + reeks(N, i => T.vak(b * i + b * .12, toon[i] >= 0 ? m - toon[i] * s : m, b * .76, Math.abs(toon[i]) * s, toon[i] >= 0 ? T.OP[i === goed ? 2 : 1] : T.NEER[2], Math.min(5, b * .2)) + (N <= 16 && b > 40 ? T.tekst(b * i + b / 2, H - 8, ket(i), N > 8 ? 13 : 16, i === goed ? 'font-weight="800"' : '') : i === goed ? T.tekst(Math.max(34, Math.min(B - 34, b * i + b / 2)), H - 8, ket(i), 15, 'font-weight="800"') : '')) +
+    svg.innerHTML = (uit < 0 ? '' : T.vak(b * uit, 0, b, H, T.GEEL, 6)) + reeks(N, i => T.vak(b * i + b * .12, toon[i] >= 0 ? m - toon[i] * s : m, b * .76, Math.abs(toon[i]) * s, toon[i] >= 0 ? T.OP[i === goed ? 2 : 1] : T.NEER[2], Math.min(5, b * .2)) + (N <= 16 && b > 40 ? T.tekst(b * i + b / 2, H - 8, ket(i), N > 8 ? 13 : 16, i === goed ? 'font-weight="800"' : '') : i === goed ? T.tekst(Math.max(42, Math.min(B - 42, b * i + b / 2)), H - 8, ket(i), 15, 'font-weight="800"') : '')) +
       T.pad(`M0 ${m}H${B}`, 'none', 2, T.INKT) + T.pad(`M0 ${f1(m - g * s)}H${B}`, 'none', 2.5, T.INKT, 'stroke-dasharray="2 8"') + `<text x="6" y="${f1(m - g * s - 8)}" style="font-size:14px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px">gemiddelde</text>`;
   }
   function vlak() {
