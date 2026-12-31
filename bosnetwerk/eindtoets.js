@@ -6,7 +6,7 @@ window.EINDTOETS = { pagina: 'bosnetwerk', vragen: [
   { vraag: 'Waarom zoekt een schimmeldraad beter naar voeding dan een wortel?', naar: 'ruil', kop: 'Waarom een draad beter zoekt dan een wortel',
     goed: ['Hij is veel dunner', 'Van dezelfde hoeveelheid materiaal krijg je dan een veel langere draad, die meer grond bereikt.'],
     fout: [['Hij is sterker en duwt stenen opzij', 'Hij past juist door gaatjes waar een wortel niet in kan.'], ['Hij groeit altijd recht naar het voedsel toe', 'Hij waaiert uit in alle richtingen. De winst zit in de lengte.']] },
-  { vraag: 'In arme grond geeft een boom meer suiker, en toch krijgt hij niet meer stikstof. Hoe kan dat?', naar: 'handel',
+  { vraag: 'In arme grond geven alle bomen meer suiker, en toch krijgen ze samen nauwelijks meer stikstof. Hoe kan dat?', naar: 'handel',
     goed: ['De schimmel groeit ervan en houdt meer zelf', 'Ook hij heeft stikstof nodig om te groeien. In een Zweeds dennenbos bleef het meeste in de bodem steken.'],
     fout: [['De schimmel straft bomen die te veel betalen', 'Er is geen straf nodig. In proeven leverden schimmels juist meer aan wie meer gaf.'], ['De stikstof stroomt dan naar de grootste boom', 'Het meeste kwam bij geen enkele boom aan.']] },
   { vraag: 'Gemerkte koolstof uit een berk zit na een paar dagen in een spar. Is bewezen dat die door de schimmeldraden ging?', naar: 'gaas',

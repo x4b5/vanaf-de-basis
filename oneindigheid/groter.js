@@ -29,7 +29,7 @@
   function clubs() {
     const mis = M.anders(club), wie = mis.map((v, i) => v ? i + 1 : 0).filter(Boolean), rij = a => a.length === 0 ? 'niemand' : a.length === 1 ? `alleen gast ${a[0]}` : `gast ${a.slice(0, -1).join(', ')} en ${a[a.length - 1]}`;
     $('clubs').innerHTML = '<span></span>' + [1, 2, 3, 4, 5].map(i => `<b class="kop-gast">${i}</b>`).join('') + club.map((r, i) => `<b class="nr">club ${i + 1}</b>` + r.map((v, j) => `<button type="button" class="vakje${i === j ? ' diag' : ''}" data-p="${i},${j}" aria-pressed="${!!v}" aria-label="Zit gast ${j + 1} in club ${i + 1}?">${v ? '<i class="t1"></i>' : ''}</button>`).join('')).join('') + '<b class="nr ster">over</b>' + mis.map(v => `<span class="vakje ant">${v ? '<i class="t1"></i>' : ''}</span>`).join('');
-    $('club-tekst').textContent = `De club die niemand noemde: ${rij(wie)}. Dat zijn de gasten die niet in hun eigen club zitten.`;
+    $('club-tekst').textContent = wie.length ? `Deze club is naar niemand genoemd: ${rij(wie)}. Dat zijn de gasten die niet in hun eigen club zitten.` : 'De club zonder leden is naar niemand genoemd. Elke gast zit nu namelijk in de eigen club.';
   }
   $('clubs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const [i, j] = b.dataset.p.split(',').map(Number); club[i][j] = 1 - club[i][j]; clubs(); $('clubs').querySelector(`[data-p="${i},${j}"]`).focus(); });
   clubs();

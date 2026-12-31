@@ -26,7 +26,7 @@
     stop = loop(telt, meld, r => {
       bezig = false; stop = null; $('bombe').textContent = 'Laat de bombe draaien'; const sec = nl((performance.now() - t0) / 1000, 1), b = r.raak.sort((x, y) => y.score - x.score)[0];
       if (b && b.score > 18) { const paren = []; b.stekker.forEach((v, i) => { if (v > i) paren.push(L(i) + L(v)); }); $('bombe-tekst').textContent = `Gevonden in ${sec} seconden: rollen ${b.orde.map(i => ROM[i]).join(' ')}, stand ${C.van(b.stand)}, stekkers ${paren.join(' ')}.`; $('bo-gelezen').hidden = false; strook('bo-gelezen', C.van(b.tekst), 'goed klein'); }
-      else $('bombe-tekst').textContent = `Alle ${nl(1054560)} standen bekeken in ${sec} seconden. ` + (r.raak.length ? `Er ${r.raak.length === 1 ? 'bleef 1 stand' : `bleven ${r.raak.length} standen`} over, maar die ${r.raak.length === 1 ? 'levert' : 'leveren'} wartaal op.` : 'Geen enkele stand past.') + ' De gok staat dus op de verkeerde plek. Schuif verder.';
+      else $('bombe-tekst').textContent = `Alle ${nl(1054560)} standen bekeken in ${sec} seconden. ` + (r.raak.length ? `Er ${r.raak.length === 1 ? 'bleef 1 stand' : `bleven ${r.raak.length} standen`} over, maar die ${r.raak.length === 1 ? 'levert' : 'leveren'} wartaal op.` : 'Geen enkele stand past.') + ' De geraden zin staat dus op de verkeerde plek. Probeer een andere plek waar niets botst.';
     });
   });
   toon();

@@ -7,7 +7,7 @@ window.EINDTOETS = { pagina: 'slijmzwam', vragen: [
     goed: ['Een olifantenpaadje', 'Waar veel mensen lopen, loopt het makkelijker, en dan komen er nog meer. Waar niemand komt, groeit het dicht.'],
     fout: [['Een routeplanner met een kaart', 'Er is geen kaart. Elk stukje buis merkt alleen wat er doorheen stroomt.'], ['Een filmploeg met een regisseur', 'Niemand heeft de leiding. De regel werkt op elke plek apart.']] },
   { vraag: 'Je maakt die regel veel strenger: drukte wordt extra beloond. Wat kan er dan misgaan?', naar: 'regel',
-    goed: ['Een slechte route wint omdat hij al dik was', 'Hij wordt een meeloper. Alleen als de beloning gelijk op gaat, wint de korte route altijd.'],
+    goed: ['Een slechte route wint omdat hij al dik was', 'Dan telt vooral welke buis al dik was. Alleen als de beloning gelijk op gaat, wint de korte route altijd.'],
     fout: [['Alle routes blijven even dik en hij kiest nooit', 'Dat gebeurt juist als je drukte te slap beloont.'], ['Niets, de kortste route wint dan alleen sneller', 'De voorsprong van het begin telt dan zwaarder dan de lengte.']] },
   { vraag: 'Je leest: "Slijmzwam loopt van de ingang naar de uitgang van een doolhof." Wat klopt daar niet aan?', naar: 'doolhof-deel',
     goed: ['Hij zat al overal in het doolhof', 'Hij trok zich terug uit de gangen die niets opleverden. Dat is knap, maar iets anders dan de weg zoeken.'],
@@ -16,12 +16,12 @@ window.EINDTOETS = { pagina: 'slijmzwam', vragen: [
     goed: ['Bij een breuk raakt er minder snel een stad los', 'Lengte en reisafstand waren ongeveer gelijk. Bij het spoor sneed 4 procent van de breuken iets af, bij de slijmzwam 14.'],
     fout: [['Het spoor had veel minder rails nodig', 'De lengte was ongeveer gelijk.'], ['De reizen waren over het spoor veel korter', 'De gemiddelde reis was even kort.']] },
   { vraag: 'Hoe wisten de sterrenkundigen dat de draden uit het slijmzwammodel echt bestaan?', naar: 'heelal',
-    goed: ['Waar het model een draad tekende, zat ook gas', 'Dat lieten metingen van de Hubble zien. Het licht van verre stelsels draagt een vingerafdruk van het gas onderweg.'],
+    goed: ['Waar het model een draad tekende, zat ook gas', 'Dat lieten metingen van de Hubble zien. Gas onderweg houdt een klein deel van het licht van verre stelsels tegen, en dat is te meten.'],
     fout: [['Het beeld leek sprekend op een echte slijmzwam', 'Dat gaf het idee, maar gelijkenis is geen bewijs. Daarom keken ze het na met metingen.'], ['De draden waren op gewone foto’s goed te zien', 'Het gas is zo ijl dat je het bijna niet ziet. Daarom was er een model nodig.']] },
   { vraag: 'Smeer de hele bodem vooraf in met slijm, en de slijmzwam komt veel minder vaak uit een val. Waarom?', naar: 'spoor-van-slijm',
     goed: ['Zijn eigen spoor zegt hem dan niets meer', 'Hij leest aan het slijm waar hij al was. Ligt het overal, dan is dat geheugen onleesbaar.'],
     fout: [['Hij glijdt weg op de gladde ondergrond', 'Zonder val maakte het slijm geen aantoonbaar verschil. Hij kon er gewoon overheen.'], ['Hij ruikt de suiker niet meer door het slijm', 'Zonder val vond hij de suiker nog prima, ook op slijm.']] },
   { vraag: 'Een slijmzwam went aan een brug met kinine. Hoe weet je dat hij niet gewoon moe of verdoofd is?', naar: 'wennen',
-    goed: ['Voor cafeïne aarzelt hij nog steeds', 'Een vermoeid of verdoofd dier zou op alles minder reageren. Dit wennen hoort bij één stof.'],
-    fout: [['Hij steekt de brug daarna sneller over dan zonder kinine', 'Gewende dieren bleven juist iets trager dan de andere.'], ['Hij blijft er zijn hele leven aan gewend', 'Na twee dagen rust was de gewenning aan kinine zo goed als weg.']] }
+    goed: ['Voor cafeïne aarzelt hij nog steeds', 'Een vermoeide of verdoofde slijmzwam zou op alles minder reageren. Dit wennen hoort bij één stof.'],
+    fout: [['Hij steekt de brug daarna sneller over dan zonder kinine', 'Gewende slijmzwammen bleven juist iets trager dan de andere.'], ['Hij blijft er zijn hele leven aan gewend', 'Na twee dagen rust was de gewenning aan kinine zo goed als weg.']] }
 ] };

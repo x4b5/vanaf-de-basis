@@ -18,7 +18,7 @@
     ['lucht-ja', 'lucht-nee'].forEach(i => { $(i).disabled = open; }); $('keer').disabled = open; $('lucht-nieuw').hidden = !open; $('vlekken').setAttribute('aria-pressed', sterk);
     if (!open) $('lucht-tekst').textContent = n < 6 ? 'Een handvol waarnemingen geeft vooral ruis. Kies hoe vaak je kijkt en geef dan je oordeel.' : 'Zie je een bult of verbeeld je je dat? Geef je oordeel.';
   }
-  function kies(k) { open = true; ronde++; const ok = k === echt; if (ok) goed++; teken(); $('lucht-tekst').textContent = `${ok ? 'Goed.' : 'Mis.'} ${echt ? 'Deze planeet had wel lucht: de groene lijn is het echte signaal.' : 'Deze planeet was kaal: de groene lijn hoort vlak te zijn.'} ${sterk && !ok ? 'De vlekken op de ster zetten je op het verkeerde been. ' : ''}Stand: ${goed} van de ${ronde} goed. Met gokken haal je de helft.`; $('lucht-nieuw').focus({ preventScroll: true }); }
+  function kies(k) { open = true; ronde++; const ok = k === echt; if (ok) goed++; teken(); $('lucht-tekst').textContent = `${ok ? 'Goed.' : 'Mis.'} ${echt ? 'Deze planeet had wel lucht: de groene lijn is het echte signaal.' : 'Deze planeet was kaal. De groene lijn is het echte signaal, en die is vlak omdat er geen lucht is.'} ${sterk && !ok ? 'De vlekken op de ster zetten je op het verkeerde been. ' : ''}Stand: ${goed} van de ${ronde} goed. Met gokken haal je de helft.`; $('lucht-nieuw').focus({ preventScroll: true }); }
   $('lucht-ja').addEventListener('click', () => kies(true)); $('lucht-nee').addEventListener('click', () => kies(false)); $('lucht-nieuw').addEventListener('click', nieuw); $('vlekken').addEventListener('click', () => { sterk = !sterk; nieuw(); });
   nieuw(); T.volg(['keer'], teken);
 
@@ -26,7 +26,7 @@
   T.volg(['aantal-pl', 'opmerk'], () => {
     const n = +$('aantal-pl').value, q = +$('opmerk').value / 100, g = Z.grens(n, q), svg = $('p-niets'), b = T.doek(svg, 108), vol = b - 24; $('o-aantal-pl').textContent = n; $('o-opmerk').textContent = `${Math.round(q * 100)} procent`;
     svg.innerHTML = vak(12, 38, vol, 34, '#e4e1ee', 10) + vak(12, 38, Math.max(5, vol * g), 34, '#7fc79c', 10) + tekst(12, 26, 'kan nog', { aan: 'start', maat: 15, vet: 600 }) + (g < .8 ? tekst(b - 12, 26, 'uitgesloten', { aan: 'end', maat: 15, vet: 600 }) : '') + tekst(12, 94, '0', { aan: 'start', maat: 15 }) + tekst(b - 12, 94, 'alle planeten', { aan: 'end', maat: 15 });
-    $('niets-tekst').textContent = g >= 1 ? 'Je hebt nog niets geleerd: zelfs als overal leven is, kun je dit hebben gemist.' : `Hooguit ${T.procent(g)} van zulke planeten heeft dan leven. ${g < .15 ? 'Dat is veel kennis uit niets vinden.' : 'Er blijft dus nog veel ruimte over.'}`;
+    $('niets-tekst').textContent = g >= 1 ? 'Je hebt nog niets geleerd: zelfs als overal leven is, kun je dit hebben gemist.' : `Hooguit ${T.procent(g)} van zulke planeten heeft dan leven. ${g < .15 ? 'Je weet dan dat leven op zulke planeten vrij zeldzaam is.' : 'Leven kan dan nog steeds op veel planeten voorkomen.'}`;
   });
 
   /* zenders in de Melkweg */
@@ -40,6 +40,6 @@
     if (n >= 1) { c.save(); c.beginPath(); c.arc(x0, y0, R + 4, 0, 7); c.clip(); c.strokeStyle = T.JIJ; c.lineWidth = 3; c.setLineDash([7, 6]); c.beginPath(); c.arc(wx, wy, Math.max(7, d / Z.R * R), 0, 7); c.stroke(); c.restore(); }
     c.fillStyle = T.JIJ; c.beginPath(); c.arc(wx, wy, 5, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
     $('melk-n').textContent = n >= 1 ? T.veel(n) : 'meestal geen'; $('melk-d').textContent = n >= 1 ? `${T.veel(d)} lichtjaar` : 'niemand';
-    $('melk-tekst').textContent = n < 1 ? `De ene zender is allang stil voordat de volgende begint. Maar ${T.rond(n * 100, 1)} procent van de tijd is er iemand.` : 2 * d > duur ? `Een vraag en een antwoord duren samen ${T.veel(2 * d)} jaar. Zolang zendt niemand. Je hoort hooguit een groet van wie er al niet meer is.` : `Een vraag en een antwoord duren samen ${T.veel(2 * d)} jaar. Dat past binnen de tijd dat zij zenden, dus een gesprek kan.`;
+    $('melk-tekst').textContent = n < 1 ? `De ene beschaving is meestal al stil voordat de volgende begint te zenden. Er is slechts ${T.rond(n * 100, 1)} procent van de tijd iemand te horen.` : 2 * d > duur ? `Een vraag en een antwoord duren samen ${T.veel(2 * d)} jaar. Dat is langer dan een beschaving hier blijft zenden. Je kunt dus hooguit een bericht opvangen van een zender die intussen is gestopt.` : `Een vraag en een antwoord duren samen ${T.veel(2 * d)} jaar. Dat past binnen de tijd dat zij zenden, dus een gesprek kan.`;
   });
 })();

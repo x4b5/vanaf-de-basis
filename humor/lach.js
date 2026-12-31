@@ -57,7 +57,7 @@
   $('lach-speel').addEventListener('click', speel); zeg(); wijs(5);
 
   // na welke zinnen werd er gelachen?
-  const zk = [...document.querySelectorAll('[data-gezegd]')];
+  $('gezegd-na').hidden = true; const zk = [...document.querySelectorAll('[data-gezegd]')];
   zk.forEach(k => k.addEventListener('click', () => k.setAttribute('aria-pressed', k.getAttribute('aria-pressed') !== 'true')));
   $('gezegd-af').addEventListener('click', () => { const n = zk.filter(k => k.getAttribute('aria-pressed') === 'true').length; zk.forEach(k => k.setAttribute('aria-pressed', 'true')); $('gezegd-tekst').textContent = (n === 6 ? 'Alle zes, precies goed.' : `Je koos er ${n || 'geen'}. Het waren ze alle zes.`) + ' Gewone zinnen, uit het echte leven opgeschreven, en op elk ervan volgde gelach.'; $('gezegd-na').hidden = false; });
 })();

@@ -13,13 +13,13 @@
     const t = DUUR[s1.v][0], smal = b < 560, x0 = smal ? 16 : 230, rij = smal ? 56 : 46, br = b - x0 - (smal ? 70 : 86); let s = '';
     KANS.forEach(([naam, f], i) => {
       const y = 20 + i * rij, p = f(t), by = smal ? y + 22 : y;
-      s += tekst(16, smal ? y + 14 : y + 20, naam, { vet: 1 }) + vak(x0, by, br, 26, WIT, 6, BLEEK, 1.5) + vak(x0, by, br * p, 26, p > 0.995 ? GIFT : '#5fb9b6', 6) + tekst(x0 + br + 10, by + 19, p > 0.995 ? 'zeker' : p < 0.005 ? '0%' : nl(p * 100, p < 0.1 ? 1 : 0) + '%', { vet: 1 });
+      s += tekst(16, smal ? y + 14 : y + 20, naam, { vet: 1 }) + vak(x0, by, br, 26, WIT, 6, BLEEK, 1.5) + vak(x0, by, br * p, 26, p === 1 ? GIFT : '#5fb9b6', 6) + tekst(x0 + br + 10, by + 19, p === 1 ? 'zeker' : p > 0.99 ? '>99%' : p < 0.005 ? '0%' : nl(p * 100, p < 0.1 ? 1 : 0) + '%', { vet: 1 });
     });
     return { h: 20 + KANS.length * rij + 8, s };
   });
   function tijd() {
     tTijd(); const t = DUUR[s1.v][0];
-    $('blijf-tekst').textContent = t < 0.05 ? 'Je ziet hoe mensen eten, en vooral hoe ze zich gedragen als er bezoek is.' : t < 0.4 ? 'De kans dat je een begrafenis meemaakt is ' + nl(ooit(DOOD, t) * 100) + '%. Wat mensen met hun doden doen, moet je nu nog navragen.' : t < 1 ? 'De meeste gebeurtenissen in een leven heb je wel eens gezien. De feesten van de andere helft van het jaar ken je alleen uit verhalen.' : t === 1 ? 'Een heel jaar rond: elk feest en elk seizoen één keer. Alleen weet je niet of het dit jaar gewoon ging, of juist vreemd.' : 'Nu kun je vergelijken. Wat vorig jaar vaste regel leek, was misschien een ruzie of een slechte oogst.';
+    $('blijf-tekst').textContent = t < 0.05 ? 'Je ziet hoe mensen eten, en vooral hoe ze zich gedragen als er bezoek is.' : t < 0.4 ? 'De kans dat je een begrafenis meemaakt is ' + nl(ooit(DOOD, t) * 100) + '%. Wat mensen met hun doden doen, moet je nu nog navragen.' : t < 1 ? 'Waarschijnlijk heb je nu een begrafenis en een geboorte meegemaakt. De feesten van de andere helft van het jaar ken je alleen uit verhalen.' : t === 1 ? 'Een heel jaar rond: elk feest en elk seizoen één keer. Alleen weet je niet of het dit jaar gewoon ging, of juist vreemd.' : 'Nu kun je vergelijken. Wat vorig jaar vaste regel leek, was misschien een ruzie of een slechte oogst.';
   }
 
   // --- zeggen en doen: richting van het verschil in het afvalonderzoek
@@ -34,7 +34,7 @@
   });
 
   // --- de knipoog van Ryle en Geertz
-  const OOG = { tic: ['een zenuwtrek', 'Een spiertje trekt samen. Er is geen bedoeling, en dus geen boodschap.'], knip: ['een knipoog', 'Iemand geeft je in het geheim een teken: wij weten samen iets. Het werkt alleen omdat jullie allebei die afspraak kennen.'], na: ['iemand die een ander nadoet', 'Het gaat nu over de onhandige knipoog van een derde. De bedoeling is spot, en het publiek is iemand anders.'], oefen: ['iemand die voor de spiegel oefent', 'Er is niemand om iets te vertellen. Toch heeft de beweging alleen zin omdat er straks iemand zal zijn.'] };
+  const OOG = { tic: ['een zenuwtrek', 'Een spiertje trekt samen. Er is geen bedoeling, en dus geen boodschap.'], knip: ['een knipoog', 'Iemand geeft je in het geheim een teken: wij weten samen iets. Het werkt alleen omdat jullie allebei die afspraak kennen.'], na: ['iemand die een ander nadoet', 'Iemand anders knipoogde onhandig, en deze persoon doet dat na om hem voor de groep belachelijk te maken. De beweging is nu geen geheim teken meer, maar spot.'], oefen: ['iemand die voor de spiegel oefent', 'Er is niemand om iets te vertellen. Toch heeft de beweging alleen zin omdat er straks iemand zal zijn.'] };
   let oog = null, dicht = 0;
   const tOog = zet('oogplaat', b => {
     const h = 190, cx = b / 2, d = Math.min(120, b * 0.2), y = 92; let s = '';

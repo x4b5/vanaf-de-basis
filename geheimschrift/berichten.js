@@ -24,7 +24,7 @@
     const n = s.v; let h = '', open = 0;
     B.forEach(([w, t], i) => { if (i === n) h += '<li class="dief">Hier steelt iemand de sleutels van Anna</li>'; const o = leesbaar(i, n); open += o; h += `<li class="${w}${o ? '' : ' dicht'}"><small>${w === 'a' ? 'Anna' : 'Bram'}, bericht ${i + 1}</small>${o ? t : KRABBEL[i]}</li>`; });
     $('chat').innerHTML = h;
-    $('dief-tekst').textContent = `De dief leest ${open} van de 10 berichten. ` + { vast: 'Eén sleutel voor alles betekent ook: één diefstal van alles, tot jaren terug.', ratel: 'De oude sleutels zijn gewist, dus het verleden blijft dicht. De toekomst ligt open.', dubbel: 'Zodra Bram heeft geantwoord en Anna weer iets stuurt, staat de dief buiten.' }[slot];
+    $('dief-tekst').textContent = `De dief leest ${open} van de 10 berichten. ` + { vast: 'Alle berichten hebben dezelfde sleutel, dus wie die steelt, leest alles, ook berichten van jaren geleden.', ratel: 'De oude sleutels zijn gewist, dus berichten van vóór de diefstal kan hij niet lezen. Elke nieuwe sleutel wordt uit de vorige berekend, dus alles daarna kan hij wel lezen.', dubbel: 'Zodra Bram heeft geantwoord en Anna weer iets stuurt, gebruiken ze een sleutel die de dief niet kent, en kan hij niet verder meelezen.' }[slot];
   }
   T.keuze('slot', v => { slot = v; toon(); }); toon();
 
@@ -35,7 +35,7 @@
     if (!S) return; k2 = k2 || await S.generateKey({ name: 'AES-CBC', length: 128 }, false, ['encrypt']);
     const blok = async t => { const r = new Uint8Array(await S.encrypt({ name: 'AES-CBC', iv: new Uint8Array(16) }, k2, enc.encode(t.padEnd(16).slice(0, 16)))).slice(0, 16); return Array.from({ length: 128 }, (_, i) => r[i >> 3] >> (7 - i % 8) & 1); };
     const p = await blok('morgen om negen'), q = await blok('morgen om negem'); bits = anders ? p.map((x, i) => x ^ q[i]) : p; aantal = bits.reduce((x, y) => x + y); teken();
-    $('lawine-tekst').textContent = anders ? `Oranje is nu elk bit dat omklapte: ${aantal} van de 128. Rond de 64 is wat je bij kop of munt verwacht.` : 'Dit zijn de 128 bits van ‘morgen om negen’, versleuteld met een sleutel die je browser net heeft geloot.';
+    $('lawine-tekst').textContent = anders ? `Oranje is nu elk bit dat omklapte: ${aantal} van de 128. Rond de 64 is wat je bij kop of munt verwacht.` : 'Dit zijn de 128 bits van ‘morgen om negen’, versleuteld met een sleutel die je browser net heeft geloot. Oranje is nu een 1 en wit een 0.';
   }
   $('lawine').addEventListener('click', () => { anders = !anders; $('lawine').textContent = anders ? 'Terug naar het eerste blok' : 'Verander de laatste letter'; lawine(); }); lawine();
 })();

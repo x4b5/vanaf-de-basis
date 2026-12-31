@@ -46,7 +46,7 @@
   });
   const wis = () => { om = false; in_ = uit = ''; pad = null; };
   document.querySelectorAll('[data-rol]').forEach((b, i) => b.addEventListener('click', () => { stand[i] = (stand[i] + 1) % 26; begin = stand.slice(); wis(); toon(); zeg('Nieuwe beginstand. Dit is een deel van de sleutel van die dag.'); }));
-  $('en-voorbeeld').addEventListener('click', () => { stand = begin.slice(); wis(); C.naar('GEHEIMSCHRIFT').forEach(typ); toon(); zeg(`GEHEIMSCHRIFT werd ${uit}. Geen enkele letter staat op zijn eigen plek.`); });
+  $('en-voorbeeld').addEventListener('click', () => { stand = begin.slice(); wis(); C.naar('GEHEIMSCHRIFT').forEach(typ); toon(); zeg(`GEHEIMSCHRIFT werd ${uit}. Vergelijk de twee woorden letter voor letter: nergens staat dezelfde letter op dezelfde plek, want een Enigma verandert een letter nooit in zichzelf.`); });
   $('en-terug').addEventListener('click', () => { if (!uit) { zeg('Typ eerst iets.'); return; } const g = C.naar(uit); stand = begin.slice(); wis(); om = true; g.forEach(typ); toon(); zeg(`De machine staat weer in de beginstand en kreeg het geheimschrift te typen. Er komt ${uit.slice(0, 36)} uit.`); });
   $('en-wis').addEventListener('click', () => { stand = begin.slice(); wis(); toon(); zeg('Leeg, en terug in de beginstand.'); });
   $('en-stekkers').addEventListener('click', e => { metStekker = !metStekker; e.target.setAttribute('aria-pressed', metStekker); e.target.textContent = metStekker ? '10 stekkers erin' : 'Stekkers eruit'; stand = begin.slice(); wis(); toon(); zeg(metStekker ? 'Tien snoeren verwisselen elk twee letters, vóór en na de rollen.' : 'Zonder stekkers gaat elke letter recht naar de rollen, zoals bij de machine die in winkels te koop was.'); });
