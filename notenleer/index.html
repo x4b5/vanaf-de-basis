@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="notenleer.css?v=1">
+<link rel="stylesheet" href="notenleer.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -84,7 +84,7 @@
   <h2>De notenbalk is een grafiek</h2>
   <div class="met-foto"><div class="tekst">
     <p>Van links naar rechts loopt de tijd. Van onder naar boven loopt de hoogte. Elke lijn en elke ruimte ertussen is één witte toets. Meer is het niet.</p>
-    <p>Rond 1020 bedacht de monnik Guido van Arezzo een balk met vier lijnen, telkens een terts uit elkaar. Tot dan leerden zangers alles van voorzingen. De tekentjes boven de tekst zeiden hooguit of het omhoog of omlaag ging, niet hoe ver. Met Guido’s balk kon je een melodie zingen die je nog nooit had gehoord. De opleiding van een zanger werd volgens zijn tijdgenoten jaren korter.</p>
+    <p>Rond 1020 bedacht de monnik Guido van Arezzo een balk met vier lijnen, telkens een terts uit elkaar. Tot dan leerden zangers alles van voorzingen. De tekentjes boven de tekst zeiden hooguit of het omhoog of omlaag ging, niet hoe ver. Met Guido’s balk kon je een melodie zingen die je nog nooit had gehoord. De opleiding van een zanger ging volgens hemzelf van tien jaar naar <a href="https://en.wikipedia.org/wiki/Guido_of_Arezzo" target="_blank" rel="noopener">een of twee</a>. Zijn medemonniken in het klooster waren daar niet blij mee, en Guido vertrok. Later vroeg de paus hem naar Rome te komen om het voor te doen.</p>
     <p>Hij gaf de tonen ook lettergrepen, uit een hymne waarvan elke regel één toon hoger begint: ut, re, mi, fa, sol, la. Ut werd later do.</p>
   </div><figure class="foto"><img src="foto/hand.jpg" width="960" height="1126" alt="Oud handschrift met een getekende hand. Op elk vingerkootje staat de naam van een toon." loading="lazy"><figcaption>Zangers onthielden de tonen ook als plekken op hun hand. Deze hand heet naar Guido, maar is waarschijnlijk niet door hem in deze vorm bedacht. Foto: <a href="https://commons.wikimedia.org/wiki/File:Guidonian_hand.jpg" target="_blank" rel="noopener">handschrift, maker onbekend</a>, publiek domein, verkleind.</figcaption></figure></div>
   <h3>Sleep de noot</h3>
@@ -204,7 +204,22 @@
   <p>Zelfs met alle tekens blijft er ruimte over. Hoe zacht is zacht? Hoe lang wacht je op een fermate? Een partituur is geen opname. Dat verschil tussen twee uitvoeringen is precies wat je hoort als je zegt dat iemand mooi speelt.</p>
 </section>
 
-<section id="lezen">
+<section id="braille">
+  <h2>Bladmuziek voor je vingers</h2>
+  <div class="scene"><div><h3>Een organist die de notenbalk niet kon zien</h3><p>Louis Braille is vijf als hij blind is, na een ongeluk in de werkplaats van zijn vader. Op zijn vijftiende bedenkt hij op een blindenschool in Parijs het <a href="https://www.nationalgeographic.com/history/article/louis-braille-writing-system-creator" target="_blank" rel="noopener">schrift met zes punten</a> dat nu naar hem heet. Hij speelt ook cello en orgel, en verdient bij als organist in Parijse kerken. Een notenbalk kun je met je vingers niet goed lezen, want je voelt niet snel op welke lijn een noot staat.</p>
+    <p>Daarom laat hij de balk weg. In <a href="https://nfb.org/node/9802" target="_blank" rel="noopener">1834</a> is zijn systeem af: elke noot is één groepje punten, dat vertelt welke toon het is en hoe lang hij duurt. Een pianist leest met de vingers en kan dus niet tegelijk spelen. Je leert het stuk hand voor hand uit je hoofd. Het systeem wordt nog steeds gebruikt.</p></div><figure class="foto"><img src="foto/braille.jpg" width="560" height="720" alt="Gravure van Louis Braille met gesloten ogen, in een jas met geborduurde kraag." loading="lazy"><figcaption>Louis Braille, gravure uit 1887. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_(cropped).jpg" target="_blank" rel="noopener">Henri Thiriat</a>, publiek domein, verkleind.</figcaption></figure></div>
+  <p class="kijkwijzer">Eén cel heeft zes plekken voor een punt. De bovenste vier zeggen welke toon het is, de onderste twee hoe lang hij duurt. Kies een toon en een lengte, en let op welke punten veranderen.</p>
+  <figure class="proef vast">
+    <svg id="br-cel" role="img" aria-label="Braillecel"></svg>
+    <div class="rij" role="group" aria-label="Kies een toon"><button type="button" data-br-toon="c" aria-pressed="false">c</button><button type="button" data-br-toon="d" aria-pressed="false">d</button><button type="button" data-br-toon="e" aria-pressed="false">e</button><button type="button" data-br-toon="f" aria-pressed="false">f</button><button type="button" data-br-toon="g" aria-pressed="false">g</button><button type="button" data-br-toon="a" aria-pressed="false">a</button><button type="button" data-br-toon="b" aria-pressed="false">b</button></div>
+    <div class="rij" role="group" aria-label="Kies een lengte"><button type="button" data-br-duur="achtste" aria-pressed="false">Achtste</button><button type="button" data-br-duur="kwart" aria-pressed="false">Kwart</button><button type="button" data-br-duur="halve" aria-pressed="false">Halve</button><button type="button" data-br-duur="hele" aria-pressed="false">Hele</button></div>
+    <button type="button" class="hoor" id="br-vader">Vader Jacob in braille</button>
+    <p id="br-tekst" class="uitkomst" aria-live="polite"></p>
+  </figure>
+  <p>In een echt boek staat er nog een <a href="https://en.wikipedia.org/wiki/Braille_music" target="_blank" rel="noopener">octaafteken</a> voor. Dat zegt hoe hoog of laag op het klavier je begint. Hier is het weggelaten.</p>
+</section>
+
+    <section id="lezen">
   <h2>Welk liedje staat hier?</h2>
   <p class="kijkwijzer">Luister nog niet. Kijk waar de noten omhoog gaan, waar ze blijven hangen en welke lang duren. Neurie het in je hoofd. Kies daarna de titel.</p>
   <figure class="proef vast">
@@ -229,6 +244,17 @@
     <li>J. Haines, <a href="https://edisciplinas.usp.br/pluginfile.php/5344411/mod_resource/content/0/The%20origins%20of%20the%20musical%20staff_John%20Haines.pdf" target="_blank" rel="noopener">The Origins of the Musical Staff</a> (2008). Wat Guido wel en niet zelf bedacht.</li>
   </ol></div></details>
 </section>
+<section id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../zingen/"><img src="../foto/zingen.jpg" alt="" loading="lazy"><b>Zingen</b><span>Hoe je keel een toon maakt en raakt.</span></a></li>
+    <li><a href="../muziek-in-je-brein/"><img src="../foto/muziek-in-je-brein.jpg" alt="" loading="lazy"><b>Muziek in je brein</b><span>Waarom mineur droevig klinkt, en voor wie niet.</span></a></li>
+    <li><a href="../jazz/"><img src="../foto/jazz.jpg" alt="" loading="lazy"><b>Jazz</b><span>Wat er gebeurt als het blad alleen een begin is.</span></a></li>
+    <li><a href="../blues/"><img src="../foto/blues.jpg" alt="" loading="lazy"><b>Blues</b><span>Tonen die net naast de toets liggen.</span></a></li>
+    <li><a href="../taal/"><img src="../foto/taal.jpg" alt="" loading="lazy"><b>Taal</b><span>Nog een stelsel van klanken dat je op papier kunt zetten.</span></a></li>
+    <li><a href="../muziekproductie/"><img src="../foto/muziek.jpg" alt="" loading="lazy"><b>Muziekproductie</b><span>Van noten op papier naar een opname.</span></a></li>
+  </ul>
+</section>
 </main>
 
 <footer class="kolom">
@@ -248,7 +274,8 @@
 <script src="samen.js?v=2"></script>
 <script src="mineur.js?v=1"></script>
 <script src="blad.js?v=1"></script>
-<script src="verdieping.js?v=1"></script>
+<script src="braille.js?v=1"></script>
+    <script src="verdieping.js?v=1"></script>
 <script src="../stijl/telefoon.js?v=1"></script>
 </body>
 </html>
