@@ -20,13 +20,13 @@
     s = M.stap(s, soort, 0.25); const v = Math.max(0, s.aan - s.rem); lijst.push({ v, soort }); if (lijst.length > 40) lijst.splice(1, 1); plaat();
     const p = nl(100 * v) + '%';
     $('hond-tekst').textContent = soort === 'samen' ? `De reactie op alleen de bel zou nu ${p} zijn. ${v > 0.8 ? 'Er valt weinig meer te leren: de hond is niet meer verrast.' : 'Elke keer dat het eten verrast, groeit de verwachting.'}`
-      : soort === 'bel' ? `Bel zonder eten: de reactie zakt naar ${p}. ${v < 0.15 && s.aan > 0.5 ? 'Hij lijkt vergeten. Wacht nu eens een week.' : ''}`
-        : `Na een week rust is de reactie ${p}.` + (s.aan > 0.4 && v > 0.1 && s.rem > 0.05 ? ' Zij is deels terug, zonder één nieuwe les. Het oude spoor was dus niet gewist.' : ' Er was weinig afgeleerd, dus er komt ook weinig terug.');
+      : s.aan === 0 ? 'De hond kent de bel nog niet, dus er komt geen reactie.' : soort === 'bel' ? `Bel zonder eten: de reactie zakt naar ${p}. ${v < 0.15 && s.aan > 0.5 ? 'De bel lijkt weer niets te betekenen. Wacht nu eens een week.' : ''}`
+        : `Na een week rust is de reactie ${p}.` + (s.aan > 0.4 && v > 0.1 && s.rem > 0.05 ? ' De reactie is deels terug, zonder één nieuwe les. Het oude spoor was dus niet gewist.' : ' Er was weinig geleerd of weinig afgeleerd, dus er komt ook weinig terug.');
   }
   document.querySelectorAll('[data-hond]').forEach(k => k.addEventListener('click', () => { for (let i = 0; i < +(k.dataset.keer || 1); i++) doe(k.dataset.hond); }));
   $('hond-weg').addEventListener('click', () => { s = { aan: 0, rem: 0 }; lijst = [{ v: 0, soort: 'begin' }]; plaat(); $('hond-tekst').textContent = 'Een nieuwe hond, die nog niets weet van de bel.'; });
 
-  const bij = () => { blok(); const u = M.blokkeren(sf.v, 10, 0.2).pop(); $('blok-tekst').textContent = `Na ${sf.v ? sf.v + ' keer alleen de bel met eten' : 'geen voorsprong voor de bel'} en tien keer bel en lamp samen: de bel voorspelt ${nl(100 * u[0])}%, de lamp ${nl(100 * u[1])}%.` + (sf.v > 8 ? ' De lamp voegt niets toe en wordt bijna niet geleerd.' : ''); };
+  const bij = () => { blok(); const u = M.blokkeren(sf.v, 10, 0.2).pop(); $('blok-tekst').textContent = `Na ${sf.v ? sf.v + ' keer alleen de bel met eten' : 'nul keer de bel vooraf'} en tien keer bel en lamp samen: de reactie op de bel is ${nl(100 * u[0])}%, die op de lamp ${nl(100 * u[1])}%.` + (sf.v > 8 ? ' De lamp voegt niets toe en wordt bijna niet geleerd.' : ''); };
   const sf = schuif('voorsprong', n => n + ' keer', () => bij());
   const blok = zet('blokplaat', b => {
     const u = M.blokkeren(sf.v, 10, 0.2), y = v => 186 - v * 150, x = i => 16 + (b - 90) * i / (u.length - 1);

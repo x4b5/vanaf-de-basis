@@ -4,11 +4,12 @@
   'use strict';
   const T = window.Teken, C = T.C, f1 = T.f1, M = window.Model;
   const BR = 1000, HG = 250, L = 64, R = 16, BO = 20, ON = 50;
-  const x = u => L + (u - 7) / 24 * (BR - L - R);
+  let eind = 31; // de strook loopt tot zeven uur, of tot de wekker als die later gaat
+  const x = u => L + (u - 7) / (eind - 7) * (BR - L - R);
   const y = v => BO + (1 - v) * (HG - BO - ON);
 
   function teken(n, opt = {}) {
-    const rij = n.rij;
+    const rij = n.rij; eind = Math.max(31, rij[rij.length - 1].t);
     let s = '';
     // het blok slaap, als donkere band achter de lijnen
     let begin = null;
@@ -21,7 +22,7 @@
     });
     // de uren
     s += T.pad(`M${L} ${HG - ON}H${BR - R}`, 'none', C.inkt, 2.5);
-    for (let u = 8; u <= 31; u += 2) {
+    for (let u = 8; u <= eind; u += 2) {
       s += T.pad(`M${f1(x(u))} ${HG - ON}v7`, 'none', C.lijn, 2);
       if (u % 4 === 0) s += T.tekst(x(u), HG - ON + 34, (u % 24) + 'u', 24, 600, 'middle', C.inkt);
     }

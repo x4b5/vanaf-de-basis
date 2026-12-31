@@ -6,7 +6,7 @@
   const DEEL = [
     { naam: 'Frame', goed: 1, opties: ['A', 'B', 'C'], weet: 'De stang loopt van de trappers schuin omhoog naar het stuur. Zit er een stang aan de voorste as vast, dan kan het wiel niet meer draaien en kun je niet sturen.', fout: 'het frame' },
     { naam: 'Trappers', goed: 2, opties: ['Voorwiel', 'Achterwiel', 'Ertussenin'], weet: 'De trappers zitten tussen de wielen, onder je zadel.', fout: 'de trappers' },
-    { naam: 'Ketting', goed: 0, opties: ['Naar achteren', 'Naar voren', 'Om beide wielen'], weet: 'De ketting gaat van de trappers naar het achterwiel. Zou hij om beide wielen lopen, dan zou hij knellen zodra je stuurt.', fout: 'de ketting' }];
+    { naam: 'Ketting', goed: 0, opties: ['Naar achteren', 'Naar voren', 'Om beide wielen'], weet: 'De ketting gaat van de trappers naar het achterwiel. Liep hij ook naar het voorwiel, dan zou hij klem komen te zitten zodra je stuurt.', fout: 'de ketting' }];
   const keus = [-1, -1, -1]; let na = false;
   const p = (...a) => 'M' + a.map(x => x.join(' ')).join('L');
   function teken() {
@@ -25,6 +25,6 @@
     el.innerHTML = t;
   }
   const zetters = DEEL.map((d, i) => T.keuze($(`fiets-${i}`), d.opties, k => { keus[i] = k; na = false; teken(); knop.disabled = keus.includes(-1); tekst.textContent = keus.includes(-1) ? 'Kies alle drie de onderdelen.' : 'Tevreden? Laat hem dan nakijken.'; }));
-  knop.addEventListener('click', () => { na = true; teken(); const mis = DEEL.filter((d, i) => keus[i] !== d.goed); tekst.textContent = mis.length ? `Deze fiets rijdt niet. Mis: ${mis.map(d => d.fout).join(' en ')}. ${mis.map(d => d.weet).join(' ')}` : 'Deze fiets rijdt. Nu je weet waar je op moet letten, zie je ook hoe zelden je dat doet.'; B.zet('fiets', 3 - mis.length); });
+  knop.addEventListener('click', () => { na = true; teken(); const mis = DEEL.filter((d, i) => keus[i] !== d.goed); tekst.textContent = mis.length ? `Deze fiets rijdt niet. Mis: ${mis.map(d => d.fout).join(' en ')}. ${mis.map(d => d.weet).join(' ')}` : 'Deze fiets rijdt. Frame, trappers en ketting zitten alle drie goed. Dat lukt lang niet iedereen.'; B.zet('fiets', 3 - mis.length); });
   knop.disabled = true; T.opnieuw(teken); void zetters;
 })();

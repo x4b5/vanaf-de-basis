@@ -32,6 +32,6 @@
     knop.hidden = true; i = -1; fase = 'wacht'; let n = 200 + Math.floor(Math.random() * 90); for (let s = 12; s > 0; s--) { tekst.textContent = `Tel eerst in stappen van drie terug vanaf ${n}. Nog ${s} seconden.`; await T.pauze(1000); } void n;
     fase = 'vraag'; form.hidden = false; i = 0; vraag();
   });
-  form.addEventListener('submit', e => { e.preventDefault(); goed[i] = M.klopt(inp.value, dingen[i]); if (i < 7) { i++; return vraag(); } i = -1; fase = 'na'; form.hidden = true; knop.hidden = false; knop.textContent = 'Acht andere dingen'; const n = goed.filter(Boolean).length; B.zet('huis', n); teken(); tekst.textContent = `${n} van de acht, op volgorde. ${n >= 7 ? 'En je kunt ze nu ook achterstevoren opzeggen: loop van de zolder naar de deurmat.' : 'Wat misging, had vaak een te gewoon plaatje. Probeer het nog eens en maak het gekker.'}`; });
+  form.addEventListener('submit', e => { e.preventDefault(); goed[i] = M.klopt(inp.value, dingen[i]); if (i < 7) { i++; return vraag(); } i = -1; fase = 'na'; form.hidden = true; knop.hidden = false; knop.textContent = 'Opnieuw, met acht andere dingen'; const n = goed.filter(Boolean).length; B.zet('huis', n); teken(); tekst.textContent = `${n} van de acht, op volgorde. ${n >= 7 ? 'En je kunt ze nu ook achterstevoren opzeggen: loop van de zolder naar de deurmat.' : 'Wat je vergat, had misschien een te gewoon plaatje. Probeer het nog eens en maak de plaatjes vreemder, want die vallen meer op.'}`; });
   form.hidden = true; T.opnieuw(teken);
 })();

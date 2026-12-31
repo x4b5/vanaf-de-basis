@@ -33,7 +33,7 @@
   const klok = zet('knipplaat', b => {
     const r = sr.v / 100, rng = M.loterij(5), x = z => b / 2 + z * (b - 40) / 6.4, y = z => 150 - z * 130 / 3.2; let u = vak(b / 2, 20, b / 2 - 12, 130, '#fff') + vak(12, 150, b / 2 - 12, 130, '#fff') + lijn(b / 2, 20, b / 2, 280, INKT, 1.5) + lijn(12, 150, b - 12, 150, INKT, 1.5), om = 0;
     for (let i = 0; i < 400; i++) { const a = M.normaal(rng), c = r * a + Math.sqrt(1 - r * r) * M.normaal(rng); if (Math.abs(a) > 3 || Math.abs(c) > 3) continue; const w = a * c < 0; om += w; u += rond(x(a), y(c), 3, w ? '#c9342b' : ANDER, 'opacity=".7"'); }
-    return { h: 320, s: u + tekst(16, 308, 'Eerste keer: links van het midden of rechts', { maat: 14 }) + tekst(b - 16, 40, 'Zelfde letter', { maat: 14, anker: 'end', vet: true }) + tekst(16, 40, 'Andere letter', { maat: 14, vet: true }) };
+    return { h: 320, s: u + tekst(16, 308, 'Eerste keer: links laag, rechts hoog', { maat: 14 }) + tekst(b - 16, 40, 'Zelfde kant', { maat: 14, anker: 'end', vet: true }) + tekst(16, 40, 'Andere kant', { maat: 14, vet: true }) };
   });
-  const zeg = () => { const r = sr.v / 100; $('knip-tekst').textContent = `Per schaal belandt ${nl(100 * M.wissel(r))}% aan de andere kant van het midden. Bij vier schalen krijgt ${nl(100 * M.anderType(r))}% de tweede keer een ander type.`; }; zeg();
+  const zeg = () => { const r = sr.v / 100; $('knip-tekst').textContent = `Per schaal belandt ${nl(100 * M.wissel(r))}% aan de andere kant van het midden. Bij vier schalen, zoals bij de MBTI, krijgt ${nl(100 * M.anderType(r))}% de tweede keer een ander type.`; }; zeg();
 })();

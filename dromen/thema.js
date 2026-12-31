@@ -9,7 +9,7 @@
   function teken() {
     const el = $('p-thema'), h = D.length * 46 + 8, W = svg(el, h); el.innerHTML = D.map(([n, p], i) => { const y = i * 46; return zeg(n, 0, y + 16, { maat: 15, vet: true }) + zeg(getal(p, 1) + '%', W, y + 16, { maat: 15, anker: 'end' }) + balk(0, y + 23, W, 14, '#efe6ee', 3) + balk(0, y + 23, W * p / 100, 14, ROZE, 3) + stip(Math.min(W - 9, Math.max(9, W * gok[i] / 100)), y + 30, 8, GEEL, INK, 2.5); }).join('');
     const mis = D.reduce((s, d, i) => s + Math.abs(d[1] - gok[i]), 0) / D.length, erg = D.map((d, i) => [Math.abs(d[1] - gok[i]), i]).sort((a, b) => b[0] - a[0])[0][1];
-    $('thema-tekst').textContent = `Je zat er gemiddeld ${Math.round(mis)} procentpunt naast, het verst bij ‘${D[erg][0].toLowerCase()}’. De gele stip is jouw schatting.`; B.zet('thema', Math.round(mis));
+    $('thema-tekst').textContent = `Je zat er gemiddeld ${Math.round(mis)} procentpunt naast, het verst bij ‘${D[erg][0].toLowerCase()}’. De roze balk is het onderzoek, de gele stip jouw schatting.`; B.zet('thema', Math.round(mis));
   }
   $('thema-knop').addEventListener('click', () => { open = true; $('p-thema').hidden = false; teken(); }); addEventListener('resize', () => { if (open) teken(); });
 })();

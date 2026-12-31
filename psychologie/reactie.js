@@ -29,7 +29,7 @@
     const { a, b, c } = tijd;
     if (!(a && b && c)) return `${TAAK[bezig || 'a'].naam}: gemeten. Doe nu ${!a ? 'taak 1' : !c ? 'taak 2' : 'taak 3'}.`;
     const h = Math.round(c - a), k = Math.round(b - c); noteer('donders', { h, k, a: Math.round(a) });
-    return `Herkennen kostte je ${nl(h)} milliseconden, kiezen ${nl(k)}.` + (h < 0 || k < 0 ? ' Een van de twee komt onder nul uit, en een gedachte kan geen negatieve tijd duren. Zo merk je dat acht metingen weinig zijn en dat je onderweg beter wordt.' : ' Je hebt de duur gemeten van iets wat niemand kan zien.');
+    return `Herkennen kostte je ${nl(h)} milliseconden, kiezen ${nl(k)}.` + (h < 0 || k < 0 ? ' Minstens een van de twee komt onder nul uit, en een gedachte kan geen negatieve tijd duren. Zo merk je dat acht metingen weinig zijn en dat je onderweg beter wordt.' : ' Je hebt de duur gemeten van iets wat niemand kan zien.');
   };
   function volgende() {
     if (goed.length >= N || !rij.length) return klaar();

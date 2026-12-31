@@ -14,7 +14,7 @@
       stuk(balk(196, 92, 214, 214, '#8a5fc0', 5) + balk(218, 126, 170, 100, '#fff6d8', 3) + balk(218, 92, 170, 26, GEEL, 3) + zeg('KAARTJES', 303, 111, { anker: 'middle', maat: 17, vet: true }), 'boven', 0) +
       stuk(vlak('M264 226Q262 178 270 158L262 128L290 146H316L344 128L336 158Q344 178 342 226Z', '#ee7a2c') + vlak('M303 200L280 172Q292 168 303 178Q314 168 326 172Z', '#fff') + stip(290, 162, 4, INK) + stip(316, 162, 4, INK) + stip(303, 198, 5, INK), 'onder', 1) +
       stuk(balk(196, 226, 214, 16, '#5f3b94', 2) + vlak('M322 206L372 194L376 212L326 224Z', '#fff', INK, 2), 'rechts', 2) + stuk(mens(156, 332, .74, BLAUW), 'links', 3) },
-    water: { tekst: 'De gang staat vol water, tot aan je knieën. Droog blijf je ook.', lucht: '#e3dcf5', vloer: '#8d7ab8', stukken: () =>
+    water: { tekst: 'De gang staat vol water, tot aan je knieën. Toch word je niet nat.', lucht: '#e3dcf5', vloer: '#8d7ab8', stukken: () =>
       stuk(deur(150, 116, 58, 150, '#f4a259') + deur(392, 116, 58, 150, '#f4a259') + deur(268, 142, 64, 124, '#5fb49c'), 'boven', 0) + stuk(mens(300, 338, .95, ROZE), 'onder', 1) +
       stuk(vlak('M34 346V288Q67 270 100 288T166 288T232 288T298 288T364 288T430 288T496 288T566 288V346Z', '#4aa8e0'), 'links', 2) + stuk(vlak('M34 346V314Q67 298 100 314T166 314T232 314T298 314T364 314T430 314T496 314T566 314V346Z', '#2f86c6'), 'rechts', 3) },
     buurman: { tekst: 'Je buurman staat voor je. Hij is ook je leraar van vroeger. Allebei tegelijk.', lucht: '#d9f3d0', vloer: '#8cc07a', stukken: () =>

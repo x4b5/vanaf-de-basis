@@ -4,7 +4,7 @@
   const T = window.Teken, M = window.Model, { $, INK, ROZE, BLAUW, GEEL, svg, zeg, lijn, vlak, stip, balk, opnieuw, getal } = T;
   const uur = $('wek-uur'), tekst = $('wek-tekst'), tel = { REM: [0, 0], NREM: [0, 0] }; let laatste = null;
   const DROOM = { REM: ['“Ik was in een winkel, maar het was ook het huis van mijn oma. Er liep iemand achter me aan en ik zocht mijn schoenen. Toen begon iedereen te zingen.”', '“Ik fietste over het strand met een collega van vroeger. We waren te laat. Het zand werd steeds zachter en ik kwam niet vooruit.”', '“Er was een feest in een zwembad zonder water. Ik moest een toespraak houden en had de tekst van iemand anders bij me.”'],
-    NREM: ['“Ik dacht na over de boodschappen van morgen. Iets met de lijst.”', '“Een straat. Alleen dat, een stille straat met een lantaarn.”', '“Ik was bezig iets op te ruimen, meer weet ik niet.”'], niets: ['“Niets. Ik sliep gewoon.”', '“Er was iets, maar het is al weg.”', '“Nee, niks.”'] };
+    NREM: ['“Ik dacht na over de boodschappen van morgen. Iets met de lijst.”', '“Een straat. Alleen dat, een stille straat met een lantaarn.”', '“Ik was bezig iets op te ruimen, meer weet ik niet.”'], niets: ['“Niets. Ik sliep gewoon.”', '“Nee, er was niets. Ik weet van niks.”', '“Nee, niks.”'] };
   const NAAM = { N1: 'net wegzakkend', N2: 'lichte slaap', N3: 'diepe slaap', REM: 'REM-slaap' }, H = { N1: 1, REM: 0, N2: 2, N3: 3 };
   const soort = s => s === 'REM' ? 'REM' : 'NREM', kies = a => a[Math.floor(Math.random() * a.length)];
   const tijd = m => { const t = (23 * 60 + m) % 1440; return `${Math.floor(t / 60)}.${String(t % 60).padStart(2, '0')} uur`; };
@@ -25,6 +25,6 @@
   function wek(m) { const st = M.blokOp(m).stadium, k = soort(st), ja = Math.random() < M.kans(st); tel[k][1]++; if (ja) tel[k][0]++; return { st, k, ja }; }
   uur.addEventListener('input', teken);
   $('wek-nu').addEventListener('click', () => { const u = wek(+uur.value); laatste = u; tekst.innerHTML = `<b>${u.ja ? 'Een droom.' : 'Geen droom.'}</b> ${kies(u.ja ? DROOM[u.k] : DROOM.niets)}`; score(); });
-  $('wek-veel').addEventListener('click', () => { for (let i = 0; i < 100; i++) wek(Math.floor(Math.random() * M.DUUR)); tekst.textContent = `Honderd keer gewekt op een willekeurig moment. Uit REM kwam er ${tel.REM[1] ? Math.round(tel.REM[0] / tel.REM[1] * 100) : 0} procent van de keren een droom, uit de rest ${Math.round(tel.NREM[0] / tel.NREM[1] * 100)} procent.`; score(); });
+  $('wek-veel').addEventListener('click', () => { for (let i = 0; i < 100; i++) wek(Math.floor(Math.random() * M.DUUR)); tekst.textContent = `Honderd keer gewekt op een willekeurig moment. Alle pogingen tot nu toe samen: uit REM kwam er ${tel.REM[1] ? Math.round(tel.REM[0] / tel.REM[1] * 100) : 0} procent van de keren een droom, uit de rest ${Math.round(tel.NREM[0] / tel.NREM[1] * 100)} procent.`; score(); });
   opnieuw(teken);
 })();
