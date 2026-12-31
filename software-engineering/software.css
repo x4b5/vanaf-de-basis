@@ -18,7 +18,7 @@ button.groot { background: var(--fel); color: var(--ti); border-color: var(--ti)
 .stuk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 64px; align-items: start; margin-top: 88px; padding: 0; border: 0; }
 .stuk > * { grid-column: auto; grid-row: auto; margin: 0; max-width: none; } .stuk.om { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .stuk.om > .praat { order: 2; }
 .praat > * + * { margin-top: 14px; } .praat ul { margin-bottom: 0; }
-.vol { margin-top: 88px; } .vol > * + * { margin-top: 18px; } .vol > p { max-width: 46rem; } .vol > h3 { margin-top: 40px; }
+section:is(.vol, .eindtoets) { margin-top: 88px; } .vol > * + * { margin-top: 18px; } .vol > p { max-width: 46rem; } .vol > h3 { margin-top: 40px; }
 .onder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; margin-top: 28px !important; align-items: start; } .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .duo img { height: 300px; object-fit: cover; object-position: 50% 30%; } .foto img { border-radius: 10px; }
 .proef { padding: 24px; border-radius: 14px; background: var(--papier-diep); } .proef > * + * { margin-top: 16px; } .licht { background: #fff; color: var(--ti); border-radius: 10px; padding: 14px; } .licht svg text, .kaart svg text, #processor text { fill: var(--ti); }
 .klein-kop { font-weight: 600; }
@@ -81,7 +81,7 @@ details.diep { border: 0; padding: 0; margin-top: 18px !important; border-radius
 math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding: 14px 18px; border-radius: 10px; background: #fff; color: var(--ti); overflow-x: auto; } .formule math { font-size: 1.2rem; margin: 2px 0 10px; } .formule p { font-size: .9375rem; line-height: 1.5; }
 
 @media (max-width: 900px) {
-  .aanhef, .stuk, .stuk.om, .onder, .tweekolom, .uitrol, .opdracht, .ruimte, .regels, .regels.drie, .twee { grid-template-columns: minmax(0, 1fr); } .stuk, .vol { margin-top: 64px; } .stuk { gap: 24px; } .stuk.om > .praat { order: -1; } .brief, .scherm { min-height: 0; }
+  .aanhef, .stuk, .stuk.om, .onder, .tweekolom, .uitrol, .opdracht, .ruimte, .regels, .regels.drie, .twee { grid-template-columns: minmax(0, 1fr); } .stuk, section:is(.vol, .eindtoets) { margin-top: 64px; } .stuk { gap: 24px; } .stuk.om > .praat { order: -1; } .brief, .scherm { min-height: 0; }
   .feiten { grid-template-columns: minmax(0, 1fr); } .stappen li { grid-template-columns: 52px minmax(0, 1fr); } .stappen .kopieer { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {

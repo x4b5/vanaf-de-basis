@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'kernenergie', vragen: [
+  { vraag: 'In een kerncentrale splijten atoomkernen. Elke splijting maakt losse deeltjes, neutronen, die weer andere kernen kunnen splijten. Wanneer draait een centrale stabiel?', naar: 'flits', kop: 'De kettingreactie',
+    goed: ['Als elke splijting gemiddeld precies één volgende veroorzaakt', 'Bij meer dan één groeit de reactie, en bij minder dooft zij uit. Regelstaven vangen neutronen weg om dat bij te stellen.'],
+    fout: [['Als alle neutronen een nieuwe splijting veroorzaken', 'Dan groeit de reactie steeds sneller. Een splijting maakt namelijk twee of drie neutronen.'], ['Als er geen neutronen meer vrijkomen', 'Dan stopt de reactie. De centrale heeft neutronen nodig om door te gaan.']] },
+  { vraag: 'In de meeste kerncentrales staat water tussen de brandstof. Dat koelt, maar het doet nog iets. Wat?', naar: 'flits', kop: 'Waarom water nodig is',
+    goed: ['Het remt neutronen af, zodat ze makkelijker een kern splijten', 'Een langzaam neutron splijt honderden keren zo vaak. Wordt het water te heet, dan remt het minder en zakt het vermogen vanzelf.'],
+    fout: [['Het lost de radioactieve stoffen op en maakt ze onschadelijk', 'Water maakt radioactieve stoffen niet onschadelijk. Zij verdwijnen alleen met de tijd.'], ['Het brandt mee en levert extra warmte', 'Water brandt niet. De warmte komt van splijtende kernen.']] },
+  { vraag: 'Kan een kerncentrale ontploffen als een atoombom?', naar: 'flits', kop: 'Waarom het geen atoombom is',
+    goed: ['Nee, daarvoor is de brandstof te weinig verrijkt', 'In een centrale is 3 tot 5% van het uranium goed splijtbaar, in een wapen ongeveer 90%. Wel kan een oververhitte centrale stoom of waterstof laten exploderen.'],
+    fout: [['Ja, dat is in Tsjernobyl gebeurd', 'Dat was een stoomexplosie. Zij was zeer ernstig, omdat er radioactieve stoffen vrijkwamen, maar het was geen kernexplosie.'], ['Nee, want een kerncentrale kan op geen enkele manier exploderen', 'Stoom en waterstof kunnen wel ontploffen. In Tsjernobyl en Fukushima is dat gebeurd.']] },
+  { vraag: 'Je zet een kerncentrale uit. Waarom moet je haar daarna nog lang koelen?', naar: 'dag', kop: 'Nawarmte',
+    goed: ['De resten van de splijting blijven zelf warmte maken', 'Zij zijn radioactief en vallen langzaam verder uiteen. Dat kun je niet stoppen. In Fukushima viel de koeling weg, en smolten er drie kernen.'],
+    fout: [['De kettingreactie loopt nog weken door', 'Die stopt vrijwel meteen. De warmte erna komt van radioactieve resten.'], ['Het beton van het gebouw houdt de warmte nog jaren vast en geeft die langzaam terug', 'Beton maakt zelf geen warmte. De brandstof blijft warmte maken, ook als de reactie stil ligt.']] },
+  { vraag: 'Een week lang waait het nauwelijks en schijnt de zon weinig. Waarom helpen twee keer zoveel windmolens dan bijna niet?', naar: 'week-halte',
+    goed: ['Twee keer bijna niets is nog steeds bijna niets', 'Voor zo’n week is iets anders nodig: opslag, stroom uit het buitenland, een gascentrale of een kerncentrale.'],
+    fout: [['Windmolens nemen elkaar de laatste wind af', 'In een windstille week is er gewoon geen wind om af te nemen.'], ['Het stroomnet kan dan niet meer stroom aan', 'Er is in zo’n week juist te weinig stroom. Het net zit dan niet vol door wind.']] },
+  { vraag: 'Uranium is maar een klein deel van de kosten van kernstroom. Wat bepaalt de prijs vooral?', naar: 'bouwen',
+    goed: ['De bouw en de rente over het geleende geld', 'Er gaan jarenlang miljarden uit voordat er stroom wordt verkocht. Een hogere rente of uitstel maakt dezelfde centrale daardoor veel duurder.'],
+    fout: [['De mensen die er dag en nacht moeten werken', 'Zij kosten geld, maar veel minder dan de bouw en de lening.'], ['Het opruimen van het afval na afloop', 'Dat kost miljarden, maar verdeeld over tientallen jaren stroom telt de bouw zwaarder.']] },
+  { vraag: 'Je wilt eerlijk vergelijken hoe gevaarlijk kernenergie, kolen en wind zijn. Wat moet je dan tellen?', naar: 'gevaar',
+    goed: ['De doden per hoeveelheid stroom, ook door vuile lucht', 'Kolen maken elk jaar veel slachtoffers zonder dat het nieuws haalt. Alleen grote ongelukken tellen geeft daardoor een scheef beeld.'],
+    fout: [['Het aantal ongelukken dat in het nieuws kwam', 'Dan mis je de langzame schade, zoals ziekte door de rook van kolen.'], ['De doden per centrale die er op de wereld staat', 'De ene centrale maakt veel meer stroom dan de andere. Je moet delen door de hoeveelheid stroom.']] },
+  { vraag: 'Waarom haalt men plutonium en uranium uit gebruikte brandstof voordat het afval wordt opgeborgen?', naar: 'afval',
+    goed: ['Zonder plutonium neemt het gevaar veel sneller af', 'Het duurt dan duizenden in plaats van honderdduizenden jaren. Bovendien kan een deel opnieuw als brandstof dienen.'],
+    fout: [['Daarna is het restafval niet meer radioactief en kan het bij het gewone afval', 'Het blijft sterk radioactief. Het wordt in glas gesmolten en streng bewaakt.'], ['Plutonium zou door het glas heen branden', 'Dat is niet de reden. Plutonium blijft zeer lang gevaarlijk, en daarom scheelt weghalen zo veel.']] }
+] };

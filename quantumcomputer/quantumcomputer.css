@@ -37,7 +37,7 @@ main > .band { margin-top: 88px; padding: 64px 0; background: var(--band); } .ba
 .bediening { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 56px; align-items: start; } .bediening .keus { margin-bottom: 14px; }
 
 
-.vol { margin-top: 88px; } .vol > * { max-width: none; } .vol > * + * { margin-top: 18px; } .vol > p { max-width: 46rem; }
+section:is(.vol, .eindtoets) { margin-top: 88px; } .vol > * { max-width: none; } .vol > * + * { margin-top: 18px; } .vol > p { max-width: 46rem; }
 #binnen .deel { cursor: pointer; } #binnen .deel.aan { filter: drop-shadow(0 0 5px #ffb300); }
 .onder { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; } .duo { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; } .duo img { width: 100%; height: 280px; object-fit: cover; }
 
@@ -50,7 +50,7 @@ main > .band { margin-top: 88px; padding: 64px 0; background: var(--band); } .ba
 
 @media (max-width: 860px) {
   .stuk, .stuk.om { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 64px; } .stuk.om > .praat { order: -1; }
-  .band .top, .bediening, .onder { grid-template-columns: minmax(0, 1fr); } main > .band { padding: 44px 0; margin-top: 64px; } .vol { margin-top: 64px; }
+  .band .top, .bediening, .onder { grid-template-columns: minmax(0, 1fr); } main > .band { padding: 44px 0; margin-top: 64px; } section:is(.vol, .eindtoets) { margin-top: 64px; }
 }
 @media (max-width: 640px) {
   .proef { margin-inline: calc(var(--rand) * -1); border-radius: 0; padding: 22px var(--rand); }

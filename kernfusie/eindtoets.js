@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'kernfusie', vragen: [
+  { vraag: 'Bij kernfusie smelten twee lichte atoomkernen samen. Waarom moet het daarvoor zo heet zijn?', naar: 'botsen',
+    goed: ['Kernen stoten elkaar af, en alleen heel snelle komen dicht genoeg bij elkaar', 'Temperatuur is een maat voor hoe snel deeltjes bewegen. Pas vlak bij elkaar wint de kracht die ze samentrekt.'],
+    fout: [['De brandstof moet eerst vlam vatten, net als hout', 'Er brandt niets. De hitte is nodig om de kernen hard genoeg te laten botsen.'], ['Bij lage temperatuur zijn waterstofkernen te groot', 'De kernen veranderen niet van grootte. Ze bewegen alleen te langzaam om elkaar te bereiken.']] },
+  { vraag: 'Geen enkel materiaal houdt een gas van 150 miljoen graden tegen. Hoe kan een fusiereactor het dan toch vasthouden?', naar: 'magneten',
+    goed: ['Met magneten, want de deeltjes in het gas zijn elektrisch geladen', 'Geladen deeltjes draaien in kringetjes om een magneetveld heen. Zo blijft het gas bij de wand vandaan.'],
+    fout: [['Met een wand van een speciaal metaal dat pas boven 150 miljoen graden smelt', 'Zo’n metaal bestaat niet. Elk materiaal is al bij een paar duizend graden gesmolten.'], ['Door het vat van buiten te koelen met ijs', 'Koelen helpt niet genoeg. Bovendien verliest het gas zijn hitte zodra het de wand raakt.']] },
+  { vraag: 'In het midden van de zon is het 15 miljoen graden. Een reactor op aarde moet tien keer zo heet zijn. Waarom?', naar: 'zon',
+    goed: ['De zon is traag, maar enorm groot', 'Per kubieke meter geeft de zon weinig warmte. Een kleine reactor moet per kubieke meter duizenden keren meer leveren.'],
+    fout: [['Op aarde verdwijnt negen tiende van de warmte door de lucht om ons heen', 'Er zit geen lucht bij het gas. Een reactor moet gewoon veel sneller fuseren dan de zon.'], ['De zwaartekracht van de aarde remt de deeltjes af', 'Bij die snelheden merkt een deeltje daar niets van. Het verschil zit in de grootte van de zon.']] },
+  { vraag: 'In 2022 kwam er uit een fusieproef met lasers meer energie dan het laserlicht erin stopte. Leverde de installatie dus stroom op?', naar: 'flits',
+    goed: ['Nee, de lasers zelf gebruikten veel meer stroom', 'Lasers maken van stroom maar een klein beetje licht. Tel je alles vanaf het stopcontact, dan kostte de proef veel meer dan hij gaf.'],
+    fout: [['Ja, maar te weinig om te verkopen', 'Er werd helemaal geen stroom gemaakt. Het ging om de energie van het laserlicht tegenover die van de fusie.'], ['Nee, want de meting bleek later fout', 'De meting klopt. Zij telt alleen niet alle stroom mee die de installatie gebruikt.']] },
+  { vraag: 'Een van de twee brandstoffen voor fusie, tritium, komt in de natuur bijna niet voor. Hoe moet een fusiecentrale daar toch aan komen?', naar: 'mantel',
+    goed: ['Zij moet het zelf maken, in haar eigen wand', 'Neutronen uit de fusie vliegen de wand in. Zit daar het goede materiaal in, dan ontstaat er nieuw tritium.'],
+    fout: [['Zij haalt het uit zeewater, waar voor miljoenen jaren in zit', 'Dat geldt voor de andere brandstof, deuterium. Van tritium ligt er in de hele wereld ongeveer 20 kilo klaar.'], ['Zij kan er een voorraad van aanleggen voor honderd jaar', 'Tritium verdwijnt vanzelf: na twaalf jaar is de helft weg. Een voorraad houdt dus geen stand.']] },
+  { vraag: 'Wat gebeurt er in een fusiereactor als er iets belangrijks stukgaat?', naar: 'uit',
+    goed: ['Het gas koelt binnen seconden af en de fusie stopt', 'Fusie gaat alleen door als alles precies klopt. Een kettingreactie die uit de hand loopt, kan daarom niet ontstaan.'],
+    fout: [['Het gas wordt steeds heter tot het vat ontploft', 'Het gas verliest zijn hitte juist zodra het iets raakt, en er zit minder dan een gram in het vat.'], ['Er gebeurt niets, want fusie is zonder enig risico', 'Het gas dooft wel uit, maar tritium is radioactief en mag niet ontsnappen. Ook de wand wordt langzaam radioactief.']] },
+  { vraag: 'Voor een heel mensenleven stroom is bij fusie maar een paar gram brandstof nodig. Wordt fusiestroom dus goedkoop?', naar: 'stopcontact',
+    goed: ['Dat is niet te zeggen, want de machine is duur', 'De kosten zitten in het bouwen van een zeer ingewikkelde reactor. Weinig brandstof maakt dat niet goedkoop.'],
+    fout: [['Ja, want brandstof is bij elke centrale verreweg de grootste kostenpost', 'Bij gas klopt dat vaak. Bij fusie, en ook bij gewone kernenergie, is het vooral de bouw.'], ['Nee, want de brandstof is duurder dan goud', 'Het gaat om zo weinig brandstof dat de prijs ervan niet beslist. De machine zelf kost het meeste.']] },
+  { vraag: 'Fusieproeven hebben veel energie gehaald, lang geduurd en winst gemaakt. Wat ontbreekt er dan nog voor een centrale?', naar: 'wanneer',
+    goed: ['Eén machine die dat allemaal tegelijk kan', 'De records komen van verschillende machines. Ook moet er meer uitkomen dan de hele installatie verbruikt.'],
+    fout: [['Een bewijs dat fusie op aarde mogelijk is', 'Dat bewijs is er al lang. Er zijn kernen gefuseerd in Engeland, Frankrijk en Amerika, maar nog nooit als centrale.'], ['Alleen nog een vergunning, want de techniek is klaar', 'Er is nog geen machine die lang genoeg meer energie geeft dan zij verbruikt.']] }
+] };

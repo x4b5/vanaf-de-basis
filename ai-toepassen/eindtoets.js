@@ -1,0 +1,24 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'ai-toepassen', vragen: [
+  { vraag: 'In het bestand CLAUDE.md zet je vaste instructies, die Claude bij elk gesprek leest. Waarom zet je daar niet alles in wat je kunt bedenken?', naar: 'regels', kop: 'CLAUDE.md, vaste instructies',
+    goed: ['Hoe meer er staat, hoe vaker Claude een regel overslaat', 'Elke regel telt bij elke vraag mee, ook als hij niet nodig is. Zet er dus alleen in wat steeds terugkomt.'],
+    fout: [['Claude onthoudt na één gesprek alles vanzelf, dus zijn vaste regels dubbel werk', 'Een taalmodel onthoudt uit zichzelf niets tussen twee gesprekken. Daarom is het bestand er juist.'], ['Het bestand kan maar tien regels bevatten', 'Er kan veel meer in. Alleen werkt een kort bestand beter.']] },
+  { vraag: 'Eén keer per maand maakt Claude voor jou een nieuwsbrief, volgens vaste stappen. Waar bewaar je die stappen het best?', naar: 'skills', kop: 'Skills, kennis die laadt als ze nodig is',
+    goed: ['In een skill, die pas geladen wordt als hij nodig is', 'Claude ziet altijd alleen de naam en de beschrijving. De stappen zelf komen er pas bij als je om de nieuwsbrief vraagt.'],
+    fout: [['In CLAUDE.md, zodat Claude ze altijd bij de hand heeft', 'Dan tellen ze de hele maand mee bij elke vraag, terwijl je ze één keer nodig hebt.'], ['Nergens, je typt ze elke maand opnieuw', 'Dat werkt, maar je vergeet zo makkelijk een stap. Een skill bewaart ze voor je.']] },
+  { vraag: 'Claude moet zestig mails lezen om er drie te vinden die ertoe doen. Wat is het voordeel van een subagent, een tweede Claude die alleen deze taak krijgt?', naar: 'subagents', kop: 'Subagents, werk met een eigen context',
+    goed: ['Alleen de samenvatting komt in jouw gesprek', 'De zestig mails blijven bij de subagent. Let wel op: wat niet in de samenvatting staat, ben je kwijt.'],
+    fout: [['De subagent kent jouw hele gesprek en begrijpt dus beter wat je bedoelt', 'Hij begint juist met een leeg geheugen. Je moet de opdracht daarom precies omschrijven.'], ['De subagent maakt geen fouten', 'Het is hetzelfde soort model, en dat kan zich ook vergissen.']] },
+  { vraag: 'Claude mag nooit telefoonnummers versturen. Waarom is een regel in de instructies daarvoor niet genoeg?', naar: 'hooks', kop: 'Hooks, regels zonder uitzondering',
+    goed: ['Claude volgt een regel meestal, maar niet altijd', 'Een hook is een klein programma dat vlak voor het versturen controleert. Het model beslist daar niet over, dus het gebeurt elke keer.'],
+    fout: [['Claude leest instructies over veiligheid niet', 'Claude leest ze wel en weegt ze mee. Dat is alleen geen garantie.'], ['Een regel in de instructies werkt alleen als je hem in hoofdletters schrijft', 'Nadruk helpt weinig. Wat zonder uitzondering moet, laat je door gewone software controleren.']] },
+  { vraag: 'Je vraagt Claude om een uitnodiging en het antwoord bevat een verkeerde datum. Je had zelf geen datum genoemd. Wat gebeurde er?', naar: 'prompt', kop: 'De opdracht, geef wat het model niet kan weten',
+    goed: ['Claude vulde iets waarschijnlijks in', 'Het model kent jouw situatie niet. Wat je weglaat, vult het soms in met iets dat overtuigend klinkt. Geef het dus mee.'],
+    fout: [['Claude zocht de datum op in je agenda en las die verkeerd', 'Zonder koppeling kan het je agenda niet zien. De datum is verzonnen.'], ['Je had je vraag beleefder moeten stellen', 'Beleefdheid verandert hier weinig. Het gaat om de informatie die ontbreekt.']] },
+  { vraag: 'Je kunt elke stap van Claude eerst zelf goedkeuren. Waarom is dat niet altijd de veiligste manier?', naar: 'toestemming', kop: 'Toestemming, wie beslist over welke stap?',
+    goed: ['Wie steeds op ja klikt, leest na een tijdje niet meer', 'Gebruikers keuren 97 procent van de losse stappen goed. Een plan vooraf beoordelen ze veel kritischer.'],
+    fout: [['Claude voert de stap al uit voordat je antwoord geeft', 'Claude wacht op je antwoord. Het zwakke punt is dat jij niet meer kijkt.'], ['Je mag maar een beperkt aantal stappen per dag goedkeuren', 'Zo’n grens is het probleem niet. Je aandacht raakt op.']] },
+  { vraag: 'Hoe zorg je dat Claude zijn eigen fouten vindt voordat jij het resultaat krijgt?', naar: 'controle', kop: 'Controle, maak goed en fout meetbaar',
+    goed: ['Geef iets om tegen te controleren, zoals een bron of een test', 'Vraag bijvoorbeeld om naast elke datum de mail te zetten waar die uit komt. Dan zijn verschillen te zien.'],
+    fout: [['Schrijf erbij dat het geen fouten mag maken', 'Claude stopt als het werk af lijkt. Zonder iets om mee te vergelijken, ziet het de fout niet.'], ['Vraag of het zeker is van zijn antwoord, en geloof wat het dan zegt', 'Een zeker antwoord kan nog steeds fout zijn. Een bron of een test zegt meer.']] }
+] };
