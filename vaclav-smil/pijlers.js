@@ -6,8 +6,8 @@
   const UITLEG = {
     cement: 'Cement plakt zand en grind tot beton. Kalksteen moet ervoor tot ruim 1.400 graden worden verhit, en uit de steen zelf komt ook CO₂ vrij. Met schone warmte ben je er dus nog niet. De wereld maakt nu minder dan Smil noteerde: vooral in China wordt minder gebouwd.',
     staal: 'Staal zit in bruggen, schepen, auto’s, windmolens en in het beton van je huis. Uit erts maak je het met cokes, een brandstof van steenkool, die ook de zuurstof uit het erts trekt. Waterstof kan dat overnemen. De eerste grote fabriek daarvoor, Stegra in Noord-Zweden, moet begin 2027 beginnen en zocht eind 2026 nog geld.',
-    kunststof: 'Kunststof is van olie en gas gemaakt en wordt er ook op gestookt. Smil denkt minder aan tasjes dan aan slangen, handschoenen en bloedzakken in een ziekenhuis. Van alle nieuwe kunststof in 2024 kwam ongeveer een tiende uit gebruikt plastic.',
-    ammoniak: 'Ammoniak is de kleinste van de vier in gewicht, en volgens Smil de belangrijkste. Bijna alles gaat naar kunstmest. De waterstof erin komt uit aardgas of kolen. Met waterstof uit stroom kan het ook, maar dat gebeurt nog nauwelijks.'
+    kunststof: 'Kunststof wordt van olie en gas gemaakt, en de fabrieken gebruiken die ook als brandstof. Smil denkt minder aan tasjes dan aan slangen, handschoenen en bloedzakken in een ziekenhuis. Van alle nieuwe kunststof in 2024 kwam ongeveer een tiende uit gebruikt plastic.',
+    ammoniak: 'Ammoniak is de kleinste van de vier in gewicht, en volgens Smil de belangrijkste. Het grootste deel gaat naar kunstmest. De waterstof erin komt uit aardgas of kolen. Met waterstof uit stroom kan het ook, maar dat gebeurt nog nauwelijks.'
   };
   let aan = 'cement';
   function pijlers() {
@@ -33,7 +33,7 @@
     svg.innerHTML = uit; $('o-deel').textContent = `${getal(deel * 100)}%, ${getal(twh)} miljard kWh`;
     const pct = km2 => { const p = km2 / S.NL_LAND * 100; return p < 1 ? 'minder dan 1%' : getal(p) + '%'; }, km = n => getal(n < 100 ? n : Math.round(n / 10) * 10);
     $('land-getal').textContent = `${d.naam}: ${km(klein)} tot ${km(groot)} km²`;
-    $('land-tekst').textContent = `Dat is ${pct(klein) === pct(groot) ? pct(klein) : pct(klein) + ' tot ' + pct(groot)} van het land, met de getallen van Smil uit 2010. Met de middelste waarde uit een overzicht van 2018 is het ${km(nieuw)} km²${nieuw > S.NL_LAND ? ', meer dan het hele land' : ''}.`;
+    $('land-tekst').textContent = `Dat is ${pct(klein) === pct(groot) ? pct(klein) : pct(klein) + ' tot ' + pct(groot)} van het land, met de getallen van Smil uit 2010. Met de middelste waarde uit een overzicht van 2018 is het ${km(nieuw)} km²${nieuw > S.NL_LAND ? ', meer dan het hele land' : ''}.` + (bron === 'hout' ? ' Dat overzicht telt ook gewassen mee die voor brandstof worden verbouwd, en die leveren per vierkante meter veel minder op.' : '');
   }
   $('deel').addEventListener('input', land); keuze($('bronnen'), Object.fromEntries(Object.entries(S.DICHT).map(([k, d]) => [k, d.naam])), 'zon', k => { bron = k; land(); }); opnieuw(land);
 })();

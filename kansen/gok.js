@@ -29,7 +29,7 @@
     blok.querySelector('.inleg').hidden = true;
     const uit = blok.querySelector('.uitkomst'); uit.hidden = false;
     const verschil = g === undefined ? 0 : Math.round(g - v.uit);
-    blok.querySelector('.zin').innerHTML = `<span class="munt rood"></span>Uitkomst: <b>${eenheid(v, v.getal ? v.uit : Math.round(v.uit))}</b>.` + (g === undefined ? '' : ` <span class="munt blauw"></span>Jouw gok: <b>${eenheid(v, g)}</b>. ` + (Math.abs(verschil) <= 5 ? 'Dat is dichtbij.' : `Dat is ${Math.abs(verschil)}${v.getal ? '' : ' procentpunt'} te ${verschil > 0 ? 'hoog' : 'laag'}.`));
+    blok.querySelector('.zin').innerHTML = `<span class="munt rood"></span>Uitkomst: <b>${eenheid(v, v.getal ? v.uit : Math.round(v.uit))}</b>.` + (g === undefined ? '' : ` <span class="munt blauw"></span>Jouw gok: <b>${eenheid(v, g)}</b>. ` + (Math.abs(g - v.uit) <= (v.getal ? 1 : 5) ? 'Dat is dichtbij.' : `Dat is ${Math.abs(verschil)}${v.getal ? '' : ' procentpunt'} te ${verschil > 0 ? 'hoog' : 'laag'}.`));
     zet('strook-' + naam, b => ({ h: 88, s: strook(b, v, g) }));
     dispatchEvent(new Event('resize')); slot();
     if (scroll) blok.querySelector('.zin').focus({ preventScroll: true });
@@ -56,10 +56,10 @@
     const t = $('slot-tekst');
     if (!klaar.length) { t.textContent = 'Je hebt nog niets gegokt. De rode fiches zijn de uitkomsten; jouw gokken komen er in blauw naast.'; return; }
     const af = n => gokken[n] - VRAGEN[n].uit, gem = klaar.reduce((s, n) => s + Math.abs(af(n)), 0) / klaar.length;
-    const laag = klaar.filter(n => af(n) < -5 && ['reeks', 'jarig', 'peil', 'zoek'].includes(n)).length, hoog = klaar.filter(n => af(n) > 5 && ['test', 'worst'].includes(n)).length;
+    const laag = klaar.filter(n => af(n) < -5 && ['reeks', 'jarig', 'peil', 'zoek'].includes(n)).length, hoog = klaar.filter(n => af(n) > (VRAGEN[n].getal ? 1 : 5) && ['test', 'worst'].includes(n)).length;
     t.textContent = `Je zat er bij ${klaar.length === 1 ? 'één gok' : klaar.length + ' gokken'} gemiddeld ${nl(gem)} punten naast.` +
       (laag >= 2 ? ` Bij ${laag} vragen over toeval gokte je te laag: het aantal kansen was groter dan het voelde.` : '') +
-      (hoog ? ` ${hoog === 2 ? 'Bij de test en de worst' : af('test') > 5 ? 'Bij de test' : 'Bij de worst'} gokte je te hoog: de groep waarvan het getal een deel is, was groter dan de vraag liet merken.` : '') +
+      (hoog ? ` ${hoog === 2 ? 'Bij de test en de worst' : af('test') > 5 ? 'Bij de test' : 'Bij de worst'} gokte je te hoog: de ziekte komt vooraf bij weinig mensen voor, en dat stond niet in de vraag.` : '') +
       (laag < 2 && !hoog ? ' Een vaste richting zit er niet in.' : '');
   }
   tekenSlot = zet('slot-plaat', b => {

@@ -11,9 +11,9 @@
     kaartjes($('later-keus'), [[euro(100), q.a], [euro(s.vraag), q.b]], i => { q.antw.push(i === 1); vraag(); });
   }
   function klaar() {
-    $('later-keus').innerHTML = ''; $('later-vraag').textContent = 'Zo veel moest het later worden'; $('later-stap').textContent = 'Bedrag dat voor jou ongeveer evenveel waard is als € 100 een maand eerder.'; $('later-uit').hidden = false;
+    $('later-keus').innerHTML = ''; $('later-vraag').textContent = 'Zo veel wilde je hebben voor een maand wachten'; $('later-stap').textContent = 'Bedrag dat voor jou ongeveer evenveel waard is als € 100 een maand eerder.'; $('later-uit').hidden = false;
     const [p, q] = blok.map(o => o.prijs), b = M.beta(p, q); staaf();
-    $('later-tekst').textContent = b < .97 ? 'Wachten viel je zwaarder toen het om vandaag ging. Over een jaar is dezelfde maand wachten opeens minder erg. Dat heet voorkeur voor het heden.' : b > 1.03 ? 'Je had juist meer geduld als het om vandaag ging. Dat komt ook voor.' : 'Je was twee keer ongeveer even geduldig. Zo hoort het volgens de rekenaar, en met geld doen veel mensen dat.';
+    $('later-tekst').textContent = b < .97 ? 'Wachten viel je zwaarder toen het om vandaag ging. Over een jaar is dezelfde maand wachten opeens minder erg. Dat heet voorkeur voor het heden.' : b > 1.03 ? 'Je had juist meer geduld als het om vandaag ging. Dat komt ook voor.' : 'Je was twee keer ongeveer even geduldig. Dat past bij de rekenaar, de denkbeeldige mens die alles nuchter uitrekent. Bij geld kiezen veel mensen zo.';
     if (p > 125 || blok[0].open) $('later-tekst').textContent += ` Let op: je vraagt per maand ${blok[0].open ? 'meer dan 100' : 'ongeveer ' + Math.round(p - 100)} procent rente.`;
     window.Bewaar.zet('later', [Math.round(p), Math.round(q)]);
   }
@@ -28,7 +28,7 @@
     for (let u = 24; u >= -10; u -= .5) d2 += `${u === 24 ? 'M' : 'L'}${x(u)} ${y(M.hyper(G, u + 10, k))}`;
     const v1 = M.hyper(K, t, k), v2 = M.hyper(G, t + 10, k), wint = v1 > v2;
     el.innerHTML = lijn(`M10 ${y(0)}H${b - 10}`, '#b9b19c', 1.5) + balk(x(0) - 5, y(K), 10, 1.95 * K, ANDER, 2) + balk(x(-10) - 10, y(G), 10, 1.95 * G, WINST, 2) + lijn(d1, ANDER, 4.5) + lijn(d2, WINST, 4.5) + lijn(`M${x(t)} ${y(0)}V${y(Math.max(v1, v2)) - 4}`, INK, 2, 'stroke-dasharray="4 5"') + stip(x(t), y(v1), 7, wint ? JIJ : WIT, INK, 2.5) + stip(x(t), y(v2), 7, wint ? WIT : JIJ, INK, 2.5)
-      + zeg('uitslapen', x(0) - 12, y(K) - 8, { anker: 'end', vet: true, kleur: '#7a3590' }) + zeg('fit zijn', x(-10) - 4, y(G) - 10, { anker: 'end', vet: true, kleur: '#14724a' }) + zeg('avond ervoor', x(20), 258, { anker: 'middle', maat: 14 }) + zeg('de wekker', x(0), 258, { anker: 'middle', maat: 14 }) + zeg('later die dag', b - 10, 276, { anker: 'end', maat: 14 });
+      + zeg('uitslapen', x(0) - 12, y(K) - 8, { anker: 'end', vet: true, kleur: '#7a3590' }) + zeg('fit zijn', x(-10) - 4, y(G) - 10, { anker: 'end', vet: true, kleur: '#14724a' }) + zeg('avond', x(9), 258, { anker: 'middle', maat: 14 }) + zeg('de wekker', x(0), 258, { anker: 'middle', maat: 14 }) + zeg('later die dag', b - 10, 276, { anker: 'end', maat: 14 });
     $('kruis-tekst').textContent = (t === 0 ? 'De wekker gaat. ' : `Nog ${t} uur tot de wekker. `) + (wint ? 'Nu weegt uitslapen het zwaarst, en je blijft liggen.' : 'Nu weegt fit zijn het zwaarst, en je bent vast van plan om op te staan.');
   });
 })();

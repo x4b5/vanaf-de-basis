@@ -7,9 +7,9 @@
   const PLEK = { voor: [3, .35], links: [-1.75, 3.1], rechts: [7.75, 3.1], achter: [3, 5.25], midden: [3, 3.15] };
   const ZEG = {
     voor: 'Van hieruit haalt hij de rode schepen niet. En hier vaart ook nog een bewaker in de buurt.',
-    links: 'Te ver. Zijn torpedo’s komen niet verder dan de buitenste rijen, als ze daar al komen.',
-    rechts: 'Te ver. Zijn torpedo’s komen niet verder dan de buitenste rijen, als ze daar al komen.',
-    achter: 'Van hier haalt hij ze net niet. Maar je bent warm: achteraan keek bijna niemand. Wat als hij doorvaart?',
+    links: 'Dit is te ver weg. Zelfs de buitenste rij schepen ligt buiten de afstand waarvan een kapitein schoot.',
+    rechts: 'Dit is te ver weg. Zelfs de buitenste rij schepen ligt buiten de afstand waarvan een kapitein schoot.',
+    achter: 'Van hieruit komt hij niet ver genoeg voor de rode schepen. Hij kwam wel van deze kant, want achteraan keek bijna niemand. Daarna voer hij verder. Probeer ‘Ertussenin’.',
     midden: 'Ja. Alleen hier ligt hij dicht genoeg bij allebei. Hij kwam ’s nachts van achteren, boven water, en voer gewoon mee tussen de schepen. De bewakers zochten buiten het konvooi.'
   };
   let nu = null; const af = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);

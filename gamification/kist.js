@@ -13,8 +13,8 @@
     return { h: 152, s: t };
   });
   const zeg = () => {
-    $('kist-tekst').textContent = !open ? 'De kans op de gouden prijs is 1 op 100 per kist. Hoeveel wil je er besteden?'
-      : !goud ? `${nl(open)} ${open === 1 ? 'kist' : 'kisten'}, geen goud. De kans op pech tot hier was ${nl(100 * R.zonder(open))}%. De volgende kist heeft weer gewoon 1%.`
+    $('kist-tekst').textContent = !open ? 'De kans op de gouden prijs is 1 op 100 per kist. Hoeveel wil je uitgeven om hem te krijgen?'
+      : !goud ? `${nl(open)} ${open === 1 ? 'kist' : 'kisten'}, en nog geen gouden prijs. De kans dat je na zoveel kisten nog niets hebt, is ${nl(100 * R.zonder(open))}%. Bij de volgende kist is je kans op de prijs weer gewoon 1%.`
       : `Je eerste gouden prijs zat in kist ${nl(eerste)}.` + (euro ? ` Die kostte je € ${nl(eerste * R.PRIJS, 2)}.` : ' Wat dat in geld was? Zet de prijs in euro’s.');
   };
   const pak = () => { open++; vorige = Math.random() < R.KANS; if (vorige) { goud++; if (!eerste) eerste = open; } };
@@ -28,7 +28,7 @@
     else for (let i = 0; i < n; i++) tel[i] = 1000 * (R.zonder(i * bak) - (i === n - 1 ? 0 : R.zonder((i + 1) * bak)));
     const hoogst = 430; tel.forEach((v, i) => { const h = H * Math.min(1, v / hoogst), k = i < 2 ? GOUD : i < 6 ? '#b9a5f5' : ROOD; t += spelers ? vak(x0 + i * stap + 2, top + H - h, stap - 4, h, k, 2) : vak(x0 + i * stap + 2, top + H - h, stap - 4, h, 'none', 2, `stroke="${RAND}" stroke-width="1.5" stroke-dasharray="4 4"`); if (spelers && v && stap > 30) t += tekst(x0 + (i + 0.5) * stap, top + H - h - 6, nl(v), { anker: 'middle', maat: 14 }); });
     t += lijn(x0, top + H, x0 + w, top + H, INKT, 2) + [0, 2, 6, 11].map(i => tekst(x0 + i * stap + (i ? 0 : 2), top + H + 20, i === 11 ? '550+' : nl(i * bak), { maat: 14 })).join('') + tekst(x0, top + H + 44, 'Kisten tot de eerste gouden prijs', { maat: 14 });
-    if (spelers) { const g = [...spelers].sort((a, c) => a - c), gem = spelers.reduce((a, c) => a + c, 0) / 1000; $('velen-tekst').textContent = `De helft was klaar binnen ${nl(g[499])} kisten. De ongelukkigste vijftig hadden er minstens ${nl(g[950])} nodig, dus ${geld(g[950])} of meer. Het gemiddelde was ${nl(gem)}.`; }
+    if (spelers) { const g = [...spelers].sort((a, c) => a - c), gem = spelers.reduce((a, c) => a + c, 0) / 1000; $('velen-tekst').textContent = `Na honderd kisten hadden ${nl(g.filter(v => v <= 100).length)} van de 1.000 spelers de gouden prijs. De helft was klaar binnen ${nl(g[499])} kisten. De ongelukkigste vijftig hadden er minstens ${nl(g[950])} nodig, dus ${geld(g[950])} of meer. Het gemiddelde was ${nl(gem)}.`; }
     return { h: top + H + 56, s: t };
   });
   $('velen').addEventListener('click', () => { spelers = reeks(1000, () => R.trek(Math.random())); tekenVelen(); $('velen').textContent = 'Nog eens duizend spelers'; });

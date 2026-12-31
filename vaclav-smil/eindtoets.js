@@ -1,6 +1,6 @@
 /* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
 window.EINDTOETS = { pagina: 'vaclav-smil', vragen: [
-  { vraag: 'De Canadese schrijver Vaclav Smil rekent uit hoeveel diesel er in een tomaat zit. Wat bedoelt hij daarmee?', naar: 'maat',
+  { vraag: 'De Tsjechisch-Canadese wetenschapper Vaclav Smil rekent uit hoeveel diesel er in een tomaat zit. Wat bedoelt hij daarmee?', naar: 'maat',
     goed: ['Alle energie die nodig was om hem te maken, uitgedrukt in diesel', 'Hij telt kas, kunstmest, plastic en vrachtwagen bij elkaar op. Een glas diesel zie je voor je, een megajoule niet.'],
     fout: [['De diesel die de vrachtwagen verbruikte', 'Het vervoer telt mee, maar een verwarmde kas kost vaak veel meer.'], ['De energie die je lichaam uit de tomaat haalt', 'Dat zijn de calorieën. Het gaat hier om wat erin gestopt is.']] },
   { vraag: 'Volgens Smil is het maken van ammoniak uit lucht de belangrijkste uitvinding van de twintigste eeuw. Waarom?', naar: 'kunstmest',

@@ -5,7 +5,7 @@
   const { $, keuze, stil } = window.Ger, Sp = window.Speler, M = window.Motor, SR = 44100;
   const STEM = {
     zing: ['Zingen', 'De stemplooien raken elkaar tientallen tot honderden keren per seconde, heel regelmatig. De valse stemplooien erboven staan wijd open en doen niets.', 196, [560, 900, 2500, 3200], 0, 0.02],
-    rauw: ['Rauw zingen', 'De stemplooien zingen gewoon door, maar de valse stemplooien komen dichterbij en gaan af en toe meetrillen. Zo klinken Lemmy en Brian Johnson.', 196, [600, 1050, 2500, 3200], 0.55, 0.12],
+    rauw: ['Rauw zingen', 'De stemplooien zingen gewoon door, maar de valse stemplooien komen dichterbij en gaan af en toe meetrillen. Zo klinken Lemmy van Motörhead en Brian Johnson van AC/DC.', 196, [600, 1050, 2500, 3200], 0.55, 0.12],
     grunt: ['Grunt', 'De valse stemplooien trillen nu zelf, traag en zwaar. Het strottenhoofd zakt en de mond wordt een grote holte. Je hoort een toon die lager is dan de zanger kan zingen.', 98, [380, 760, 2100, 2900], 0.95, 0.3],
     gil: ['Blackmetalgil', 'Het strottenhoofd gaat omhoog, de keel wordt nauw. De trilling wordt onregelmatig: er is bijna geen toon meer, vooral ruis.', 330, [900, 1700, 3100, 4200], 0.5, 0.95]
   };

@@ -9,8 +9,8 @@
     ['Overgang van slaap- naar wandkwab', 'Slaat aan bij iets onverwachts dat ertoe kan doen, en verlegt dan je aandacht. Rechts is dit gebied actiever dan links.', [212, 214], [24, 128]],
     ['Onderkant van de voorhoofdskwab', 'Werkt samen met nummer 3. Samen vormen ze het netwerk dat je onderbreekt.', [450, 212], [592, 150]],
     ['Zichtgebied', 'Hier komt het beeld binnen. De cellen voor de plek waar je op let reageren sterker, en de rest zwakker.', [98, 236], [24, 340]],
-    ['Pulvinar, in de thalamus', 'Ligt diep in het midden. Zet hersengebieden die met hetzelfde bezig zijn in de pas.', [318, 222], [592, 300]],
-    ['Blauwe kern, in de hersenstam', 'Een piepklein kerntje dat noradrenaline over de hele schors verspreidt. Het bepaalt hoe wakker en hoe prikkelbaar het geheel is.', [316, 372], [450, 420]]
+    ['Pulvinar, in de thalamus', 'Ligt diep in het midden, in de thalamus: een schakelstation voor signalen in de hersenen. Zorgt dat gebieden die met hetzelfde bezig zijn, in hetzelfde ritme werken.', [318, 222], [592, 300]],
+    ['Blauwe kern, in de hersenstam', 'Een piepklein kerntje dat noradrenaline, een stof die je alert maakt, over de hele hersenschors verspreidt. Het bepaalt hoe wakker en hoe prikkelbaar het geheel is.', [316, 372], [450, 420]]
   ];
   const SIT = [['Je zoekt je sleutels', [0, 1, 4, 5], 'Jij hebt het stuur. Nummer 1 en 2 sturen het zichtgebied: zoek iets kleins dat glimt. Nummer 3 wordt intussen onderdrukt, zodat je minder snel afgeleid raakt.'], ['Er valt een glas', [2, 3, 6, 4], 'De wereld neemt het stuur over. Nummer 3 en 4 breken in op wat je deed, en de blauwe kern geeft een stoot noradrenaline.'], ['Je dommelt weg', [], 'De blauwe kern wordt stil. Zonder die basis kunnen de andere gebieden weinig, hoe graag je ook wilt opletten.']];
   const teken = () => {

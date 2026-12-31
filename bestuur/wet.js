@@ -42,7 +42,7 @@
     $('o-jaren').textContent = j ? `${nl(j, j % 1 ? 1 : 0)} jaar` : 'geen'; $('o-rijk').textContent = `${rijk.value * 5}%`;
     vlak = kaart($('wetkaart'), ja, p); balk($('wet-tk'), ja, 'tk', 76); balk($('wet-ek'), ja, 'ek', 38, !bekend);
     $('stem').textContent = fase === 'tk' ? 'Breng in stemming in de Tweede Kamer' : fase === 'ek' ? 'Breng in stemming in de Eerste Kamer' : 'Begin aan een nieuwe wet';
-    $('intrek').hidden = fase !== 'ek'; jaren.disabled = rijk.disabled = fase !== 'tk';
+    $('intrek').hidden = fase !== 'ek' || ek >= 38; jaren.disabled = rijk.disabled = fase !== 'tk';
     $('wet-tekst').textContent = zin || (tk >= 76 ? `Met deze tekst heb je ${tk} stemmen in de Tweede Kamer.` : `Met deze tekst heb je ${tk} stemmen in de Tweede Kamer, ${76 - tk} te weinig. Schuif aan de tekst, of klik op de kaart.`);
     $('dagen').textContent = dagen ? `Onderweg: ongeveer ${dagen} dagen` : '';
   }
@@ -51,11 +51,11 @@
   $('stem').addEventListener('click', () => {
     const ja = steun(F, punt()), tk = tel(ja, 'tk'), ek = tel(ja, 'ek');
     if (fase === 'klaar') { fase = 'tk'; dagen = beurt = 0; bekend = false; zin = ''; jaren.value = 6; rijk.value = 4; }
-    else if (fase === 'tk') { dagen += 188; beurt++; if (tk < 76) zin = `Verworpen met ${tk} tegen ${150 - tk}. Verander de tekst en probeer het opnieuw.`; else { fase = 'ek'; bekend = true; zin = `Aangenomen met ${tk} tegen ${150 - tk}. In de Eerste Kamer zijn dezelfde fracties anders verdeeld, en de tekst ligt nu vast. ` + (ek >= 38 ? 'Het ziet er goed uit.' : `Je komt er ${38 - ek} stemmen tekort. Neem je het risico, of dien je een novelle in?`); } }
+    else if (fase === 'tk') { dagen += 188; beurt++; if (tk < 76) zin = `Verworpen met ${tk} tegen ${150 - tk}. Verander de tekst en probeer het opnieuw.`; else { fase = 'ek'; bekend = true; zin = `Aangenomen met ${tk} tegen ${150 - tk}. In de Eerste Kamer zijn dezelfde fracties anders verdeeld, en de tekst ligt nu vast. ` + (ek >= 38 ? 'Het ziet er goed uit.' : `Je komt er ${38 - ek} stemmen tekort. Breng je de wet toch in stemming, of verander je hem eerst met een novelle, een extra wet die de tekst aanpast?`); } }
     else { dagen += 33; if (ek >= 38) { fase = 'klaar'; zin = `Aangenomen met ${ek} tegen ${75 - ek}. Je wet staat in het Staatsblad, na ${beurt} ${beurt === 1 ? 'ronde' : 'rondes'} langs de Tweede Kamer.`; } else { fase = 'tk'; zin = `Verworpen met ${ek} tegen ${75 - ek}. De wet is van tafel. Je moet helemaal terug naar de Tweede Kamer, met een andere tekst.`; } }
     alles();
   });
-  $('intrek').addEventListener('click', () => { fase = 'tk'; zin = 'Met een novelle mag je de tekst aanpassen, maar de Tweede Kamer moet er opnieuw over stemmen. Zoek een tekst waar beide Kamers mee leven.'; alles(); });
+  $('intrek').addEventListener('click', () => { fase = 'tk'; zin = 'Met een novelle mag je de tekst aanpassen, maar de Tweede Kamer moet er opnieuw over stemmen. Zoek een tekst waar beide Kamers mee kunnen leven.'; alles(); });
   altijd(alles);
 
   /* Geen enkele tekst is veilig: zoek steeds een tekst die een meerderheid liever heeft dan de vorige (McKelvey 1976).
@@ -65,7 +65,7 @@
   function dwaal() {
     const nu = pad.at(-1), s = pad.length;
     kaart($('dwaalkaart'), F.map(() => false), nu, (X, Y) => `<path d="M${pad.map(q => `${f1(X(q[0]))} ${f1(Y(q[1]))}`).join('L')}" fill="none" stroke="${ROOD}" stroke-width="3" stroke-linejoin="round"/>` + pad.slice(0, -1).map(q => `<circle cx="${f1(X(q[0]))}" cy="${f1(Y(q[1]))}" r="5" fill="${ROOD}"/>`).join(''));
-    $('dwaal-tekst').textContent = s < 2 ? 'De tekst begint in het gewogen midden van alle wensen. Is er een tekst die een meerderheid liever heeft?' : `Tegenvoorstel ${s - 1} wint van de vorige tekst met ${liever(nu, pad.at(-2))} stemmen. De tekst ligt nu ${nl(afstand(nu, MID))} punten van het midden.`;
+    $('dwaal-tekst').textContent = s < 2 ? 'De tekst begint bij het gemiddelde van alle wensen, waarbij grote fracties zwaarder meetellen. Is er een tekst die een meerderheid liever heeft?' : `Tegenvoorstel ${s - 1} wint van de vorige tekst met ${liever(nu, pad.at(-2))} stemmen. De tekst ligt nu ${nl(afstand(nu, MID))} punten van het midden, op een kaart van 100 bij 100 punten.`;
   }
   $('dwaal').addEventListener('click', () => { const nu = pad.at(-1); let best = null, ver = -1; for (let x = 0; x <= 100; x += 2) for (let y = 0; y <= 100; y += 2) { const q = [x, y], d = afstand(q, MID); if (d > ver && liever(q, nu) >= 76) { best = q; ver = d; } } if (best) pad.push(best); dwaal(); });
   $('dwaal-weer').addEventListener('click', () => { pad = [MID]; dwaal(); }); altijd(dwaal);

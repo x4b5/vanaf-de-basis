@@ -1,5 +1,5 @@
 /* De geschiedenis: per tijdvak een rij momenten en een paneel, en een knop die alles achter elkaar laat horen.
-   Bovenaan de tijdreis: hetzelfde liedje in tien stijlen. Gegevens in tijdperken.js, foto's in fotos.js. */
+   Bovenaan de tijdreis: hetzelfde liedje in elf stijlen. Gegevens in tijdperken.js, foto's in fotos.js. */
 (function () {
   'use strict';
   const S = window.Speler, K = window.Klank, { $, INKT, LAAG, doek, lijn, vlak, rond, tekst, lagen, riddimbaan, loop, getal } = window.Teken, T = window.TIJDPERKEN, FOTO = window.FOTOS || {};
@@ -19,7 +19,7 @@
     [1974, 'Dub', { s: 'dub', t: 72, b: 'praat', w: ['melodica', 3, .8] }, 'Bijna alles is weg. De echo vult de ruimte die overblijft.'],
     [1976, 'Rockers', { s: 'rockers', t: 76, b: 'trap' }, 'De bastrom slaat nu op elke tel en duwt vooruit.'],
     [1985, 'Digitaal', { s: 'digitaal', t: 86, b: 'acht' }, 'Geen band meer. Een toetsenbord speelt alles.'],
-    [1992, 'Dancehall', { s: 'ragga', t: 98, b: 'marcheer', w: ['praat', 1, 1.2] }, 'De klap valt op drie, drie, twee. De zanger is een prater geworden.'],
+    [1992, 'Dancehall', { s: 'ragga', t: 98, b: 'marcheer', w: ['praat', 1, 1.2] }, 'De slagen zijn ongelijk verdeeld: ze volgen elkaar na drie, drie en twee stapjes op. In plaats van een zanger hoor je iemand die ritmisch praat.'],
     [2022, 'Nu', { s: 'modern', t: 100, b: 'stip' }, 'Een lage toon, een dunne hihat en veel lucht.']];
   let r = 5; const beat = i => K.riddim({ ...lied, ...REIS[i][2] }), el = $('p-reis'), Xj = (j, b) => 30 + (j - 1949) / (2025 - 1949) * (b - 60);
   function reis() {

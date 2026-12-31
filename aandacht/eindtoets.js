@@ -18,10 +18,10 @@ window.EINDTOETS = { pagina: 'aandacht', vragen: [
   { vraag: 'Mensen wisselen sneller van scherm dan twintig jaar geleden. Kunnen ze zich dus slechter concentreren?', naar: 'korter',
     goed: ['Dat volgt er niet uit, want gedrag is geen vermogen', 'Op een test met letters scoorden volwassenen door de jaren heen zelfs iets beter.'],
     fout: [['Ja, onze aandacht is gekrompen tot acht seconden', 'Dat getal heeft geen meting als bron. Een vaste aandachtsspanne bestaat niet.'], ['Nee, want mensen wisselen in werkelijkheid niet sneller', 'Dat doen ze wel. Er zijn ook veel meer vensters om naartoe te gaan.']] },
-  { vraag: 'Je krijgt 24 meldingen per dag en wilt langere rustige stukken. Wat werkte in de proef het best?', naar: 'schermen', kop: 'Hak je eigen dag in stukken',
+  { vraag: 'Je hebt last van alle meldingen op je telefoon. Wat hielp in het onderzoek in India het best?', naar: 'schermen', kop: 'Hak je eigen dag in stukken',
     goed: ['Ze drie keer per dag gebundeld krijgen', 'Het gaat minder om hoeveel meldingen dan om wanneer. Het is wel maar één onderzoek.'],
-    fout: [['Alle meldingen helemaal uitzetten', 'Die groep werd juist onrustiger.'], ['Ze elk uur in een bundel krijgen', 'Dat hielp nauwelijks. De stukken ertussen blijven dan te kort.']] },
-  { vraag: 'Een vriendin zegt: "Ik slaap zo slecht de laatste tijd." Welk antwoord laat de aandacht bij haar?', naar: 'geven', kop: 'Wie heeft het licht?',
+    fout: [['Alle meldingen helemaal uitzetten', 'Die groep werd juist onrustiger.'], ['Ze elk uur in een bundel krijgen', 'Dat hielp in het onderzoek nauwelijks.']] },
+  { vraag: 'Een vriendin zegt: "Ik slaap zo slecht de laatste tijd." Welk antwoord laat de aandacht bij haar?', naar: 'geven', kop: 'Bij wie blijft de aandacht in een gesprek?',
     goed: ['"Waar lig je dan wakker van?"', 'Een vraag die verdergaat op wat ze zei, kun je alleen stellen als je het gehoord hebt.'],
     fout: [['"O, ik ook! Vannacht lag ik weer tot drie uur te woelen."', 'Het is vaak troostend bedoeld, maar het gesprek gaat nu over jou.'], ['"Hm-hm. Vervelend zeg."', 'Dat trekt de aandacht niet weg, maar het is makkelijk na te doen zonder te luisteren.']] }
 ] };

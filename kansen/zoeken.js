@@ -9,7 +9,7 @@
   function vertel() {
     const v = verdacht(); let t;
     if (!v.length) t = 'Geen enkele steen valt op. Dat bericht haalt de krant niet. Gooi nog eens.';
-    else { const i = v.reduce((a, c) => stenen[c] > stenen[a] ? c : a), p = K.binMinstens(N, stenen[i], 1 / 6); t = `Ontdekking: steen ${i + 1} gooit te vaak zes, ${stenen[i]} keer in ${N} worpen. De kans daarop is bij een eerlijke steen ${pct(p, 1)}.` + (v.length > 1 ? ` Er ${v.length === 2 ? 'is nog een verdachte' : `zijn nog ${v.length - 1} verdachten`}.` : ''); }
+    else { const i = v.reduce((a, c) => stenen[c] > stenen[a] ? c : a), p = K.binMinstens(N, stenen[i], 1 / 6); t = `Ontdekking: steen ${i + 1} gooit te vaak zes, ${stenen[i]} keer in ${N} worpen. De kans op minstens zoveel zessen is bij een eerlijke steen ${pct(p, 1)}.` + (v.length > 1 ? ` Er ${v.length === 2 ? 'is nog een verdachte' : `zijn nog ${v.length - 1} verdachten`}.` : ''); }
     $('zoek-tekst').textContent = t + (ronde > 1 ? ` Bij ${metAlarm} van de ${ronde} rondes was er minstens één verdachte.` : '');
   }
   nieuw();

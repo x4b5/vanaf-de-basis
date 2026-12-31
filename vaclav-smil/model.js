@@ -6,11 +6,11 @@
 
   /* SMIL, How the World Really Works (2022), hoofdstuk 2: milliliter diesel per kilo eten, laag en hoog. Tomaat van het veld: IEEE Spectrum, 2021 (0,8 MJ/kg). */
   const ETEN = {
-    brood: { naam: 'Brood', stuk: 'twee boterhammen', gram: 70, laag: 250, hoog: 600, kleur: 'graan', waarom: 'Laag is graan, malen en bakken dichtbij. Hoog is brood uit een fabriek dat ver is gereden.' },
+    brood: { naam: 'Brood', stuk: 'twee boterhammen', gram: 70, laag: 250, hoog: 600, kleur: 'graan', waarom: 'De minste energie kost brood waarvan het graan dichtbij is gemalen en gebakken. De meeste energie kost brood uit een fabriek dat ver is vervoerd.' },
     kip: { naam: 'Kip', stuk: 'een kipfilet', gram: 150, laag: 200, hoog: 1000, kleur: 'vlees', waarom: 'Bijna alles zit in het voer: mais en soja, gemest, geoogst en verscheept. Daarbij komt een verwarmde stal.' },
-    kas: { naam: 'Tomaat uit een Spaanse kas', stuk: 'één tomaat', gram: 125, laag: 500, hoog: 650, kleur: 'rood', waarom: 'De energie zit in plastic, kunstmest en water, en bij het hoge getal ook in de vrachtwagen naar Scandinavië.' },
-    veld: { naam: 'Tomaat van het veld', stuk: 'één tomaat', gram: 125, laag: 22, hoog: 22, kleur: 'rood', waarom: 'Zelfde tomaat, geen kas, geen lange rit. Dit is het zuinigste geval dat Smil noemt, gemeten bij de boer.' },
-    sardine: { naam: 'Sardines', stuk: 'een portie', gram: 100, laag: 100, hoog: 100, kleur: 'vis', waarom: 'Ze zwemmen in dichte scholen vlak onder de oppervlakte. Eén net is snel vol.' },
+    kas: { naam: 'Tomaat uit een Spaanse kas', stuk: 'één tomaat', gram: 125, laag: 500, hoog: 650, kleur: 'rood', waarom: 'De energie zit in plastic, kunstmest en water. Bij ‘Meeste energie’ komt de rit met de vrachtwagen naar Scandinavië erbij.' },
+    veld: { naam: 'Tomaat van het veld', stuk: 'één tomaat', gram: 125, laag: 22, hoog: 22, kleur: 'rood', waarom: 'Deze tomaat heeft geen kas nodig. Dit is het zuinigste geval dat Smil noemt. Het vervoer vanaf de boer is niet meegeteld.' },
+    sardine: { naam: 'Sardines', stuk: 'een portie', gram: 100, laag: 100, hoog: 100, kleur: 'vis', waarom: 'Ze zwemmen in dichte scholen vlak onder de oppervlakte. Een net is dus snel vol, en dat kost weinig brandstof per kilo vis.' },
     garnaal: { naam: 'Wilde garnalen', stuk: 'een portie', gram: 100, laag: 10000, hoog: 10000, kleur: 'vis', waarom: 'Een schip sleept urenlang een net over de bodem voor een kleine vangst. Smil noemt dit als uitschieter, niet elke garnaal kost zoveel.' }
   };
   const diesel = (soort, aantal, hoog) => ETEN[soort].gram / 1000 * ETEN[soort][hoog ? 'hoog' : 'laag'] * aantal;   // ml

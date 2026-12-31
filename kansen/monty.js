@@ -45,7 +45,7 @@
   $('monty-weer').addEventListener('click', () => { nieuw(); zeg('Kies een deur.'); bij(); document.querySelector('[data-deur="0"]').focus({ preventScroll: true }); });
   $('monty-duizend').addEventListener('click', () => {
     let weg = 0; for (const k of ['blijf', 'wissel']) for (let i = 0; i < 1000;) { const a = los(3), e = los(3), o = opent(a, e, weet); if (o === a) { weg++; continue; } stand[k][0] += (k === 'blijf' ? e : 3 - e - o) === a; stand[k][1]++; i++; }
-    zeg(weet ? 'Wisselen wint twee keer zo vaak. Je eerste keus is in twee van de drie gevallen een geit, en dan brengt wisselen je altijd bij de auto.' : `Nu maakt het niets uit. ${nl(weg)} rondes vielen af, omdat hij zelf de auto opende. Dat gebeurt alleen als jij een geit had, en juist die rondes had je met wisselen gewonnen.`); plaat();
+    zeg(weet ? 'Wisselen wint twee keer zo vaak. Je eerste keus is in twee van de drie gevallen een geit, en dan brengt wisselen je altijd bij de auto.' : `Nu maakt het niets uit. ${nl(weg)} rondes vielen af, omdat hij zelf de auto opende. Dat gebeurt alleen als je eerste keus een geit was. Een presentator die weet waar de auto staat, had in die rondes de andere geit geopend, en dan had je met wisselen gewonnen.`); plaat();
   });
   document.querySelectorAll('[data-monty]').forEach(k => k.addEventListener('click', () => { weet = k.dataset.monty === 'weet'; stand = leeg(); document.querySelectorAll('[data-monty]').forEach(q => q.setAttribute('aria-pressed', q === k)); nieuw(); zeg(weet ? 'Hij weet waar de auto staat en opent altijd een geit. Kies een deur.' : 'Hij weet niets en gokt. Opent hij de auto, dan telt de ronde niet. Kies een deur.'); bij(); }));
   nieuw(); zeg('Kies een deur.'); bij();

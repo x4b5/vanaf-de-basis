@@ -24,7 +24,7 @@
     let i = 0, s = `<rect width="${w}" height="${cy + 18}" rx="12" fill="${VEL}"/>`, rood = 0;
     lijst.forEach((f, k) => {
       const stuk = plek.slice(i, i + f.n), ja = aan.has(f.id); i += f.n; if (ja) rood += f.n;
-      s += `<g data-fractie="${f.id}" style="cursor:pointer"><title>${f.naam}: ${f.n} ${f.n === 1 ? 'zetel' : 'zetels'}</title>${stuk.map(p => zetel(p.x, p.y, r, ja, '', k % 2 ? '#dfe5ee' : '#fff')).join('')}</g>`;
+      s += `<g data-fractie="${f.id}" ${f.tk === 0 ? '' : ' style="cursor:pointer"'}><title>${f.naam}: ${f.n} ${f.n === 1 ? 'zetel' : 'zetels'}</title>${stuk.map(p => zetel(p.x, p.y, r, ja, '', k % 2 ? '#dfe5ee' : '#fff')).join('')}</g>`;
       if (marge > 12 && f.n >= n / 22) { const h = stuk.reduce((a, p) => a + p.h, 0) / f.n, q = R + r + 11, c = Math.cos(h); if (Math.abs(c) * q + Helder.wijd(f.kort || f.naam, 600) * 14 < w / 2 || Math.abs(c) < .2) s += t(cx + q * c, cy - q * Math.sin(h) + 4, f.kort || f.naam, { m: 14, v: ja, a: c < -.2 ? 'end' : c > .2 ? 'start' : 'middle' }); }
     });
     // de streep waar de meerderheid begint, precies in het midden

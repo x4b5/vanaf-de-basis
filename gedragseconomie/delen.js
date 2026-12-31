@@ -16,7 +16,7 @@
   }
   $('delen-doe').addEventListener('click', () => {
     if (stap === 0) { bod = sb.v; const p = Math.round(M.weiger(bod) * 20) * 5; $('delen-tekst').textContent = p < 5 ? 'Bijna niemand weigert dit bod.' : `Van de 100 mensen zouden er naar schatting ${p} weigeren.` + (p > 40 ? ' Ze hebben dan liever niets dan een bod dat ze oneerlijk vinden.' : ''); stap = 1; }
-    else { gift = sb.v; $('delen-tekst').textContent = gift < bod ? `Je gaf er nu ${bod - gift} minder. Dat stuk van je bod was dus geen vrijgevigheid. Je hield rekening met een weigering.` : gift === bod ? 'Je gaf precies evenveel, ook nu de ander niets kon doen. Angst voor een weigering speelde dus geen rol.' : 'Je gaf nu zelfs meer dan toen de ander kon weigeren.'; stap = 3; $('delen-uit').hidden = false; $('delen-opnieuw').hidden = false; staaf(); window.Bewaar.zet('delen', [bod, neem, gift]); }
+    else { gift = sb.v; $('delen-tekst').textContent = gift < bod ? `Je gaf er nu ${bod - gift} minder. Waarschijnlijk bood je eerst meer omdat de ander toen kon weigeren.` : gift === bod ? 'Je gaf precies evenveel, ook nu de ander niets kon doen. Angst voor een weigering speelde dus geen rol.' : 'Je gaf nu zelfs meer dan toen de ander kon weigeren.'; stap = 3; $('delen-uit').hidden = false; $('delen-opnieuw').hidden = false; staaf(); window.Bewaar.zet('delen', [bod, neem, gift]); }
     scherm();
   });
   kaartjes($('delen-keus'), [['Aannemen', 'Jij 2, de ander 8'], ['Weigeren', 'Allebei niets']], i => { neem = i === 0; stap = 2; $('delen-tekst').textContent = neem ? 'De rekenaar zou ook aannemen: 2 is meer dan niets. Bij zulke lage biedingen weigert ongeveer de helft van de mensen.' : 'Je betaalde 2 munten om de ander te straffen. Voor de rekenaar is dat onzin, maar ongeveer de helft van de mensen doet het.'; [...$('delen-keus').children].forEach(k => k.setAttribute('aria-pressed', false)); sb.v = 0; scherm(); });
@@ -28,7 +28,7 @@
 
   // de pot
   const RONDES = 5, pot = $('p-pot'), si = schuif('inleg', v => `${v} van je 20 munten`, () => {}); let boete = false, anderen, reeks, geld;
-  const begin = () => { anderen = M.potBegin(); reeks = []; geld = 0; $('pot-tekst').textContent = boete ? 'Nu met boetes. Wie minder inlegt dan de rest, betaalt.' : 'Kies je inleg voor ronde 1. De anderen kiezen tegelijk met jou.'; $('pot-leg').hidden = false; $('pot-boete').hidden = true; $('pot-opnieuw').hidden = true; potje(); };
+  const begin = () => { anderen = M.potBegin(); reeks = []; geld = 0; $('pot-tekst').textContent = boete ? 'Nu zijn er boetes. Wie minder inlegt dan de rest, krijgt er automatisch een, en die is hoger naarmate het verschil groter is. In de echte proef deelden spelers de boetes zelf uit en betaalden ze daar ook voor.' : 'Kies je inleg voor ronde 1. De anderen kiezen tegelijk met jou.'; $('pot-leg').hidden = false; $('pot-boete').hidden = true; $('pot-opnieuw').hidden = true; potje(); };
   const oud = [null, null];
   const potje = opnieuw(() => {
     if (!reeks) return; const b = svg(pot, 260), x = i => 40 + (b - 60) * (i + .5) / RONDES, y = v => 214 - 9.2 * v, br = Math.min(20, (b - 60) / RONDES / 5);
@@ -41,7 +41,7 @@
   $('pot-leg').addEventListener('click', () => {
     const alle = [si.v, ...anderen], r = M.potRonde(si.v, anderen, boete); reeks.push({ alle, gem: r.gem }); geld += r.uit[0]; anderen = r.volgende; const n = reeks.length;
     let t = `Ronde ${n}: jij houdt ${getal(r.uit[0], 0)} munten over.` + (r.straf[0] >= .5 ? ` De boete kostte je er ${getal(r.straf[0])}.` : '');
-    const slot = alle.slice(1).reduce((a, c) => a + c, 0) / 3; if (n === RONDES) { oud[boete ? 1 : 0] = reeks.map(q => q.gem); t += boete ? ` Samen ${getal(geld)} munten in vijf rondes. De anderen legden aan het eind gemiddeld ${getal(alle.slice(1).reduce((a, c) => a + c, 0) / 3)} van de 20 in.` : ` Samen ${getal(geld)} munten in vijf rondes. De anderen begonnen gemiddeld op 10 en leggen nu ${getal(slot)} in.` + (slot < 9.5 ? ' Niemand wil de enige zijn die betaalt.' : ' Jouw inleg hield de groep bij elkaar.'); $('pot-leg').hidden = true; $('pot-boete').hidden = boete; $('pot-opnieuw').hidden = false; window.Bewaar.zet(boete ? 'potboete' : 'pot', Math.round(reeks.reduce((a, q) => a + q.alle[0], 0) / RONDES)); }
+    const slot = alle.slice(1).reduce((a, c) => a + c, 0) / 3; if (n === RONDES) { oud[boete ? 1 : 0] = reeks.map(q => q.gem); t += boete ? ` Samen ${getal(geld)} munten in vijf rondes. De anderen legden aan het eind gemiddeld ${getal(alle.slice(1).reduce((a, c) => a + c, 0) / 3)} van de 20 in.` : ` Samen ${getal(geld)} munten in vijf rondes. De anderen begonnen gemiddeld op 10 en leggen nu ${getal(slot)} in.` + (slot < 9.5 ? ' Wie ziet dat anderen minder inleggen, legt zelf ook minder in.' : ' Jouw inleg hield de groep bij elkaar.'); $('pot-leg').hidden = true; $('pot-boete').hidden = boete; $('pot-opnieuw').hidden = false; window.Bewaar.zet(boete ? 'potboete' : 'pot', Math.round(reeks.reduce((a, q) => a + q.alle[0], 0) / RONDES)); }
     $('pot-tekst').textContent = t; potje();
   });
   $('pot-boete').addEventListener('click', () => { boete = true; begin(); }); $('pot-opnieuw').addEventListener('click', () => { boete = false; begin(); }); begin();

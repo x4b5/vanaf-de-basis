@@ -23,5 +23,5 @@ window.EINDTOETS = { pagina: 'muziek-in-je-brein', vragen: [
     fout: [['De computer kiest elke keer betere tonen', 'Hij speelt steeds exact hetzelfde rijtje af.'], ['Je oren wennen aan het volume', 'Het gaat niet om hard of zacht. Je herkent wat er komt.']] },
   { vraag: 'Een lied stelt het refrein nog even uit. Waarom kan juist dat zo lekker zijn?', naar: 'kippenvel',
     goed: ['Het wachten zelf werkt ook in het beloningssysteem', 'In de seconden vóór het kippenvel is een gebied actief dat hoort bij verwachten. Op het moment zelf neemt een ander gebied het over.'],
-    fout: [['Je brein komt in die tijd tot rust en krijgt nieuwe energie', 'Het is dan juist druk bezig met verwachten.'], ['Tijdens de stilte maak je alvast het troosthormoon prolactine aan', 'Dat idee ging over droevige muziek, en bij een meting klopte het niet.']] }
+    fout: [['Je brein komt in die tijd tot rust en krijgt nieuwe energie', 'Het is dan juist druk bezig met verwachten.'], ['Tijdens het wachten maak je alvast het troosthormoon prolactine aan', 'Dat idee ging over droevige muziek, en bij een meting klopte het niet.']] }
 ] };

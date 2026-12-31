@@ -27,7 +27,7 @@
   let klaarMet = false;
   start.addEventListener('click', () => {
     if (bezig) return;
-    if (klaarMet) { tekst.textContent = 'Dezelfde vijftien seconden. Het kruis komt na vijf seconden van rechts.'; speel(true, () => { start.textContent = 'Kijk nog eens'; tekst.textContent = 'Er is aan het filmpje niets veranderd, behalve de groene markering. Jouw opdracht is wel anders.'; }); return; }
+    if (klaarMet) { tekst.textContent = 'Dezelfde vijftien seconden. Het kruis komt na vijf seconden van rechts.'; speel(true, () => { start.textContent = 'Kijk nog eens'; tekst.textContent = 'Er is aan het filmpje niets veranderd, behalve de groene markering. Nu je niet meer telt en weet dat het kruis komt, zie je het veel makkelijker.'; }); return; }
     nieuw(); antw.innerHTML = ''; tekst.textContent = 'Tel alleen de witte letters. Elke keer dat er een de rand raakt, telt mee.';
     speel(false, () => { const o = Math.max(0, ronde.tel - 3 - Math.floor(Math.random() * 3)); tekst.textContent = 'Klaar. Hoeveel keer raakte een witte letter de rand?'; antw.innerHTML = '<div class="rij"></div>'; keuze(antw.firstChild, Array.from({ length: 7 }, (_, i) => String(o + i)), i => { gegokt = o + i; vraag2(); }); });
   });

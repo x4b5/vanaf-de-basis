@@ -16,7 +16,7 @@
   function speel(w) {
     if (!aan()) { S.tik(K.trom(w), .9); $('trom-tekst').textContent = 'Zo klinkt hij. Start eerst de andere twee trommels, dan komt je slag elke ronde terug.'; return; }
     S.tik(K.trom(w), .9); const lat = (S.ctx.outputLatency || S.ctx.baseLatency || 0), f = ((S.fase() - lat / DUUR) % 1 + 1) % 1; tik.push({ f, w }); if (tik.length > 40) tik.shift(); ververs();
-    const st = f * 32, dicht = Math.round(st), ms = Math.round((st - dicht) * 15000 / T), op = dicht % 4 === 2 ? 'op ‘en’, samen met de funde' : dicht % 4 === 0 ? 'op de tel, samen met de bastrommel' : 'in een gat waar nog niemand zat'; $('trom-tekst').textContent = `Je viel ${op}. ${Math.abs(ms) < 25 ? 'Strak erop.' : `${Math.abs(ms)} milliseconden te ${ms > 0 ? 'laat' : 'vroeg'}.`} ${dicht % 2 ? 'Dit zijn de plekken die de repeater zoekt.' : 'Probeer ook eens de plek ernaast.'}`;
+    const st = f * 32, dicht = Math.round(st), ms = Math.round((st - dicht) * 15000 / T), op = dicht % 4 === 2 ? 'op ‘en’, samen met de funde' : dicht % 4 === 0 ? 'op de tel, samen met de bastrommel' : 'in een gat waar nog niemand zat'; $('trom-tekst').textContent = `Je slag viel ${op}. ${Math.abs(ms) < 25 ? 'Strak erop.' : `${Math.abs(ms)} milliseconden te ${ms > 0 ? 'laat' : 'vroeg'}.`} ${dicht % 2 ? 'Dit zijn de plekken die de repeater zoekt.' : 'Probeer ook eens de plek ernaast.'}`;
   }
   document.querySelectorAll('[data-trom]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); speel(b.dataset.trom); }));
   document.querySelectorAll('[data-trom]').forEach(b => b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); speel(b.dataset.trom); } }));

@@ -30,7 +30,7 @@
     keuze = i; const goed = i === echt; stand[0] += goed; stand[1]++;
     const e = K.langste(rijen[echt]).lengte, n = K.langste(rijen[1 - echt]).lengte;
     $('munt-tekst').textContent = (goed ? 'Goed gezien. ' : 'Mis. ') + `Reeks ${'AB'[echt]} komt van een eerlijke munt. ` +
-      (e > n ? `Daarin ligt ${e} keer achter elkaar dezelfde kant, in de nagemaakte reeks hooguit ${n} keer. Wie toeval nadoet, wisselt te vaak.` : `Dit keer is ook de echte reeks kort, ${e} op zijn langst. Dat komt in ongeveer 1 op de 10 gevallen voor.`) +
+      (e > n ? `Daarin ligt ${e} keer achter elkaar dezelfde kant, in de nagemaakte reeks hooguit ${n} keer. Wie toeval nadoet, wisselt te vaak.` : `Dit keer is ook de echte reeks kort, ${e} op zijn langst. Dat komt maar in ongeveer 1 op de 40 gevallen voor.`) +
       (stand[1] > 1 ? ` Je hebt er ${stand[0]} van de ${stand[1]} goed.` : '');
     document.querySelectorAll('[data-reeks]').forEach(k => { k.disabled = true; }); $('munt-weer').hidden = false; teken();
   }

@@ -11,12 +11,12 @@
     el.innerHTML = rijen.map(([n, k], r) => { const y = r * 104; let x = 0; return zeg(n, 0, y + 18, { vet: true, maat: 16 }) + M.samen(k[0], k[1]).map(({ x: uit, p }) => { const br = b * p, s = balk(x + 1, y + 28, br - 2, 34, KL(uit), 3) + (br > 58 ? zeg(euro(uit), x + br / 2, y + 51, { anker: 'middle', vet: true, kleur: WIT }) + zeg(`${String(Math.round(p * 1000) / 10).replace('.', ',')}%`, x + br / 2, y + 80, { anker: 'middle' }) : ''); x += br; return s; }).join(''); }).join('');
   });
   const T = {
-    AD: 'Dat is de combinatie die de meeste mensen kiezen. Tel op: je hebt 25% kans op € 240 winst en 75% kans op € 760 verlies. B en C samen geven dezelfde kansen, maar € 250 winst en € 750 verlies. In beide gevallen tien euro beter.',
+    AD: 'Dat is de combinatie die de meeste mensen kiezen. Tel op: je hebt 25% kans op € 240 winst en 75% kans op € 760 verlies. B en C samen geven dezelfde kansen, maar € 250 winst en € 750 verlies. Met B en C ben je dus altijd tien euro beter af, of je nu wint of verliest.',
     BC: 'Zo koos maar 3% van de mensen in 1981. Je hebt 25% kans op € 250 winst en 75% kans op € 750 verlies. Dat is in beide gevallen tien euro beter dan A en D, de populairste combinatie.',
     AC: 'Je koos twee keer zekerheid. Je verliest dan altijd € 510. De meeste mensen kiezen A en D: zeker bij winst, gokken bij verlies.',
     BD: 'Je gokte twee keer. Gemiddeld verlies je € 500, met een kleine kans op € 1.000 winst. De meeste mensen kiezen A en D: zeker bij winst, gokken bij verlies.'
   };
-  const bij = () => { if (!een || !twee) { $('samen-tekst').textContent = een || twee ? 'Kies nu ook bij de andere vraag.' : 'Kies bij allebei.'; return; } $('samen-uit').hidden = false; $('samen-tekst').textContent = T[een + twee]; teken(); window.Bewaar.zet('samen', een + twee); };
+  const bij = () => { if (!een || !twee) { $('samen-tekst').textContent = een || twee ? 'Kies nu ook bij de andere vraag.' : 'Maak bij beide vragen een keuze.'; return; } $('samen-uit').hidden = false; $('samen-tekst').textContent = T[een + twee]; teken(); window.Bewaar.zet('samen', een + twee); };
   kaartjes($('samen-1'), [['A', 'Zeker € 240 winst'], ['B', '25% kans op € 1.000 winst, anders niets']], i => { een = 'AB'[i]; bij(); });
   kaartjes($('samen-2'), [['C', 'Zeker € 750 verlies'], ['D', '75% kans op € 1.000 verlies, anders niets']], i => { twee = 'CD'[i]; bij(); }); bij();
 

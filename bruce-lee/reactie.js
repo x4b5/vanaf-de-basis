@@ -20,10 +20,10 @@
   function toon() {
     teken(); if (fase !== 'rust') return; const m = mid() / 1000, op = m + STOOT <= komt(afstand.v), veilig = ARM + m * STAP;
     if (!tijden.length) { zeg.textContent = 'Druk op Klaar. Zodra de ander rood wordt en toestoot, druk je opnieuw. Tot je dat doet, rekent de tekening met 250 milliseconden.'; return; }
-    zeg.textContent = `${r ? `Dat was ${r} milliseconden. ` : ''}Je middelste tijd over ${tijden.length} ${tijden.length === 1 ? 'poging' : 'pogingen'} is ${Math.round(m * 1000)}. ${op ? 'Op deze afstand ben je op tijd.' : 'Op deze afstand ben je te laat, hoe goed je techniek ook is.'} Jouw grens ligt bij ${nl(veilig, 1)} meter.`;
+    zeg.textContent = `${r ? `Dat was ${r} milliseconden. ` : ''}Je middelste tijd over ${tijden.length} ${tijden.length === 1 ? 'poging' : 'pogingen'} is ${Math.round(m * 1000)} milliseconden. ${op ? 'Op deze afstand ben je op tijd.' : 'Op deze afstand ben je te laat, hoe goed je techniek ook is.'} Jouw grens ligt bij ${nl(veilig, 1)} meter.`;
   }
   const druk = () => {
-    if (fase === 'wacht') { clearTimeout(klok); fase = 'rust'; knop.textContent = 'Klaar'; r = 0; toon(); zeg.textContent = 'Te vroeg: er kwam nog niets. Wie gokt, trapt in een schijnbeweging. Probeer het nog eens.'; return; }
+    if (fase === 'wacht') { clearTimeout(klok); fase = 'rust'; knop.textContent = 'Klaar'; r = 0; toon(); zeg.textContent = 'Te vroeg: er kwam nog niets. In een gevecht kan de ander daar gebruik van maken, door te doen alsof hij slaat. Probeer het nog eens.'; return; }
     if (fase === 'nu') { r = Math.round(performance.now() - t0); fase = 'rust'; knop.textContent = 'Nog een keer'; if (r > 90) tijden.push(r); toon(); return; }
     fase = 'wacht'; knop.textContent = 'Wacht op rood'; zeg.textContent = 'Kijk naar de ander.'; teken();
     klok = setTimeout(() => { fase = 'nu'; teken(); knop.textContent = 'Nu!'; requestAnimationFrame(() => { t0 = performance.now(); }); t0 = performance.now(); }, 1300 + Math.random() * 2400);
@@ -49,7 +49,7 @@
   function einde() {
     start = -1; klaar = true; rk.textContent = 'Nog een keer'; plaat();
     const maat = [1, 2, 3, 4].filter(i => tikken[i] != null).map(i => Math.abs(tikken[i])), gem = maat.length ? Math.round(maat.reduce((p, q) => p + q, 0) / maat.length) : 0, z = tikken[5];
-    rz.textContent = !maat.length ? 'Je hebt bijna niets geblokt. Druk bij elke slag een keer op de knop.' : `In de maat zat je er gemiddeld ${gem} milliseconden naast. ` + (z == null ? 'De zesde slag miste je helemaal: die kwam een halve tel later dan je verwachtte.' : z < -110 ? `Bij de zesde was je ${Math.round(-z)} milliseconden te vroeg. Je blokte een slag die er nog niet was, en stond daarna open.` : z > 110 ? `Bij de zesde was je ${Math.round(z)} milliseconden te laat. Je moest wachten tot je hem zag, en dan ben je gewoon aan het reageren.` : 'De zesde had je ook. Je keek dus, in plaats van mee te tellen.');
+    rz.textContent = !maat.length ? 'Je hebt bijna niets geblokt. Druk bij elke slag een keer op de knop.' : `In de maat zat je er gemiddeld ${gem} milliseconden naast. ` + (z == null ? 'De zesde slag miste je helemaal: die kwam een halve tel later dan je verwachtte.' : z < -110 ? `Bij de zesde was je ${Math.round(-z)} milliseconden te vroeg. Je blokte een slag die er nog niet was, en kon de echte slag daarna niet meer tegenhouden.` : z > 110 ? `Bij de zesde was je ${Math.round(z)} milliseconden te laat. Je moest wachten tot je hem zag, en dan ben je gewoon aan het reageren.` : 'De zesde had je ook. Je keek dus, in plaats van mee te tellen.');
   }
   function beeld() { if (start < 0) return; plaat(); if (performance.now() - start > SLAG[N - 1] + 700) { einde(); return; } raf = requestAnimationFrame(beeld); }
   tik(rk, () => {

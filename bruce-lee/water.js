@@ -34,7 +34,7 @@
   function toon() {
     wat.textContent = klap >= 0 && stof === 'water' ? 'De klap maakt golven. Een tel later ligt het water weer stil, en er is niets stuk.'
       : klap >= 0 ? 'IJs is harder dan water, en juist daarom breekt het.'
-        : stof === 'water' ? `Water wordt een ${V[vorm].naam.toLowerCase()} zonder dat het ophoudt water te zijn.` : V[vorm].mond > 100 ? 'Het blok past er net in, en blijft een blok. De hoeken van de kom blijven leeg.' : 'Het blok past niet door de opening. Het heeft maar één vorm.';
+        : stof === 'water' ? `Water wordt een ${V[vorm].naam.toLowerCase()} zonder dat het ophoudt water te zijn.` : V[vorm].mond > 100 ? 'Het blok past in de kom, maar blijft een blok. Naast het ijs blijft de kom leeg.' : 'Het blok past niet door de opening. Het heeft maar één vorm.';
     teken();
   }
   const weer = () => { cancelAnimationFrame(raf); klap = -1; kapot = false; toon(); };

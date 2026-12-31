@@ -12,7 +12,7 @@
     relatief: ['Elke dag worst: 18% meer kans op darmkanker', `Klopt. De kans stijgt met een factor 1,18. De kop zegt niet waarvan het 18% is, en dat blijkt ${pct(BASIS, 1)} te zijn.`],
     absoluut: ['Elke dag worst: ruim één extra geval per honderd mensen', `Klopt. Van ongeveer ${nl(BASIS * 100, 1)} naar ${nl(NA * 100, 1)} per honderd. Dit is het getal dat je nodig hebt om zelf te kiezen.`],
     niet: ['91 van de 100 dagelijkse worsteters krijgen geen darmkanker', `Klopt ook. Zonder dagelijkse worst zijn het er ongeveer 93. Zo’n kop stelt gerust door de andere kant te tellen.`],
-    land: ['Dagelijks worst: ruim 1.300 extra gevallen', `Klopt, als je er honderdduizend dagelijkse worsteters bij denkt: ${nl(BASIS * 18000)} op 100.000. Voor beleid is dat een zinnig getal. Zonder die honderdduizend zegt het niets over jouw boterham.`]
+    land: ['Elke dag worst: ruim 1.300 extra gevallen', `Klopt, als het gaat om honderdduizend mensen die hun leven lang elke dag worst eten. Van hen krijgen er ${nl(BASIS * 18000)} extra darmkanker. Voor de overheid is dat een nuttig getal. Staat die honderdduizend er niet bij, dan zegt het niets over jouw eigen kans.`]
   };
   document.querySelectorAll('[data-kop]').forEach(k => k.addEventListener('click', () => { document.querySelectorAll('[data-kop]').forEach(q => q.setAttribute('aria-pressed', q === k)); $('kop-groot').textContent = KOP[k.dataset.kop][0]; $('kop-tekst').textContent = KOP[k.dataset.kop][1]; }));
   document.querySelector('[data-kop=relatief]').click();
@@ -42,12 +42,12 @@
       totaal.push(t);
     });
     const [a, c] = totaal, echt = s1.v === 75 && s2.v === 23;
-    $('nier-tekst').textContent = (echt ? 'Zo was het in 1986. ' : '') + (Math.abs(a - c) < 0.005 ? 'Samengeteld doen ze het nu even goed.' : a > c ? 'Samengeteld wint de open operatie.' : 'Samengeteld wint het gaatje.') + ' Per soort steen is de open operatie steeds beter, waar je de schuiven ook zet.' + (s1.v === s2.v ? ' Bij een gelijke verdeling klopt het totaal met de delen.' : '');
+    $('nier-tekst').textContent = (echt ? 'Zo was het in 1986. ' : '') + (Math.abs(a - c) < 0.005 ? 'Samengeteld doen ze het nu even goed.' : a > c ? 'Samengeteld wint de open operatie.' : 'Samengeteld wint het gaatje.') + ' Per soort steen is de open operatie steeds beter, waar je de schuiven ook zet.' + (s1.v === s2.v ? ' Beide behandelingen hebben nu evenveel grote stenen. Daarom wint de open operatie ook in het totaal.' : '');
     return { h, s };
   });
   document.querySelectorAll('[data-nier]').forEach(k => k.addEventListener('click', () => {
     keuze = k.dataset.nier; document.querySelectorAll('[data-nier]').forEach(q => q.setAttribute('aria-pressed', q === k)); $('nier-na').hidden = false;
-    $('nier-keus').textContent = keuze === 'gaatje' ? 'Op het totaal af is dat de logische keuze. Splits nu uit naar de grootte van de steen, en de keuze keert om.' : 'Tegen het totaal in, en toch verdedigbaar. Splits maar uit naar de grootte van de steen.';
+    $('nier-keus').textContent = keuze === 'gaatje' ? 'Op het totaal af is dat de logische keuze. Splits nu uit naar de grootte van de steen, en de keuze keert om.' : 'Je kiest tegen de totaalcijfers in, en daar is een goede reden voor. Die zie je als je uitsplitst naar de grootte van de steen.';
     dispatchEvent(new Event('resize'));
   }));
   $('nier-na').hidden = true;

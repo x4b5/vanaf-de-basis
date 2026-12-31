@@ -10,7 +10,7 @@ window.EINDTOETS = { pagina: 'soul-en-funk', vragen: [
     goed: ['Elke stad had studio’s met een eigen vaste band', 'Die speelde daar elke dag samen. Zo kreeg Detroit een andere klank dan Memphis.'],
     fout: [['Elke stad had zijn eigen liedjes en toonladders', 'Dezelfde melodie klonk per stad anders. Het verschil zat in de band.'], ['De naam van de stad werd aan het begin gezongen', 'Dat hoefde niet. Je hoorde het aan drums, bas en blazers.']] },
   { vraag: 'James Brown haalde bijna alle akkoorden uit zijn liedjes. Wat hield de muziek toch bij elkaar?', naar: 'tel-een',
-    goed: ['Iedereen kwam samen op de eerste tel', 'Tussendoor kon elke speler zijn eigen patroon spelen. Brown noemde dat "the one".'],
+    goed: ['Iedereen kwam samen op de eerste tel', 'Tussendoor kon elke speler zijn eigen patroon spelen. Brown noemde dat ‘the one’, de één.'],
     fout: [['Een klap van iedereen op tel twee en vier', 'Dat is soul. Funk legt het gewicht juist op de eerste tel.'], ['Een melodie die alle spelers samen speelden', 'De melodie ging er ook grotendeels uit. Ritme bleef over.']] },
   { vraag: 'Een beginnende funkband klinkt vol en rommelig, omdat iedereen de hele maat speelt. Welk advies past bij funk?', naar: 'weven',
     goed: ['Speel minder, en vul de gaten van een ander', 'In een goede funkband speelt bijna niemand veel. Het patroon ontstaat uit wat ze samen doen.'],

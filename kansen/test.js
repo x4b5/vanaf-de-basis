@@ -17,7 +17,7 @@
     const onder = rij(1000 - positief, r2, 16, w, y + 18, i => i < mist ? 'open' : 'wit'); s += onder.s;
     $('t-echt').textContent = nl(echt); $('t-loos').textContent = nl(loos); $('t-mis').textContent = nl(mist); $('t-rust').textContent = nl(1000 - positief - mist);
     const p = positief ? echt / positief : 0;
-    $('test-tekst').textContent = positief ? `Van de ${nl(positief)} mensen met een slechte uitslag ${echt === 1 ? 'is er 1' : `zijn er ${nl(echt)}`} echt ziek. Dat is ${pct(p)}.` + (naam === 'borst' ? ' Met de cijfers achter de komma komt het RIVM op 32%.' : naam === 'arts' ? ' De meeste artsen antwoordden 95%.' : naam === 'klacht' ? ' De test is geen haar beter geworden. Er zijn alleen meer zieken om te vinden.' : '') : 'Niemand krijgt een slechte uitslag.';
+    $('test-tekst').textContent = positief ? `Van de ${nl(positief)} mensen met een slechte uitslag ${echt === 1 ? 'is er 1' : `zijn er ${nl(echt)}`} echt ziek. Dat is ${pct(p)}.` + (naam === 'borst' ? ' Met de cijfers achter de komma komt het RIVM op 32%.' : naam === 'arts' ? ' Het antwoord dat artsen en studenten het vaakst gaven, was 95%.' : naam === 'klacht' ? ' De test is geen haar beter geworden. Er zijn alleen meer zieken om te vinden.' : '') : 'Niemand krijgt een slechte uitslag.';
     return { h: y + 18 + onder.h + 14, s };
   });
   const STAND = { borst: [10, 16, 0.71], klacht: [200, 16, 0.71], arts: [1, 50, 1] };
