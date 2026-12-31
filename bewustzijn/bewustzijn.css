@@ -81,3 +81,8 @@ main > section > .verwanten { max-width: none; } .verwanten { list-style: none; 
 main .scene p a { color: inherit; }
 /* links op een donker scherm leesbaar; een proef ligt altijd op een licht vlak */
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(main p a, main li a, main td a):not(.proef a) { color: var(--kleur); } } :root[data-theme=dark] :is(main p a, main li a, main td a):not(.proef a) { color: var(--kleur); }
+
+/* het geschilderde doek in een smalle lijst van notenhout met een gouden bies. Zie kunst.js */
+.schilderij { box-sizing: border-box; padding: 16px; background: var(--grond) 0 0 / 260px, #fdf3d6; border: 7px solid #6d4526; border-top-color: #80532f; border-bottom-color: #583619; box-shadow: inset 0 0 0 3px #d9a93f, inset 0 0 0 4px #7d5a1c, inset 2px 3px 7px 3px #20204a40; }
+.schilderij > svg, .schilderij > canvas { display: block; width: 100%; } .schilderij:has(> [hidden]) { display: none; }
+@media (max-width: 700px) { .schilderij { padding: 12px; border-width: 5px; margin-inline: -14px; } }
