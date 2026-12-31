@@ -59,3 +59,8 @@ main blockquote { margin: 22px 0 !important; padding-left: 20px; border-left: 6p
 /* verwante onderwerpen */
 main > section > .verwanten { max-width: none; } .verwanten { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; } main .verwanten a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .verwanten img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; } .verwanten b { font: 400 1.35rem/1.15 var(--titel); overflow-wrap: break-word; hyphens: auto; } .verwanten a:hover b { text-decoration: underline; } .verwanten span { font-size: 1rem; line-height: 1.45; }
 @media (max-width: 860px) { .scene { grid-template-columns: minmax(0, 1fr); } .scene .foto { max-width: 20rem; } .scene .foto.breed { max-width: none; } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.15rem; } .verwanten span { font-size: .9375rem; } }
+
+/* de plak klei waar het reliëf op ligt, met een rand die met de hand is aangedrukt. Zie kunst.js */
+.kleibord { box-sizing: border-box; padding: 18px; border-radius: 26px 20px 28px 18px / 20px 28px 18px 26px; background: var(--klei) 0 0 / 200px, #fdeef0; box-shadow: inset 0 0 0 7px #f3b9c4, inset 0 0 0 8px #c9818f66, inset 2px 3px 3px #fffb, inset -3px -4px 5px #7a1c3a55, inset 3px 4px 6px 7px #7a1c3a2e; }
+.kleibord > svg { display: block; width: 100%; } .kleibord:has(> svg[hidden]) { display: none; }
+@media (max-width: 700px) { .kleibord { padding: 13px; margin-inline: -11px; box-shadow: inset 0 0 0 5px #f3b9c4, inset 0 0 0 6px #c9818f66, inset 2px 2px 3px #fffb, inset -2px -3px 4px #7a1c3a55, inset 2px 3px 5px 5px #7a1c3a2e; } }
