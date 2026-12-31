@@ -38,7 +38,7 @@
       for (let q = 0; q <= 2200; q += 20) { const a = M.kookpunt(M.totaal(q)); if (a > 1e3) break; P += `L${f1(x(a))} ${f1(y(q))}`; pd = `${f1(x(a))} ${f1(y(q))}`; }
       const eind = pd.split(' ')[1]; s += pad(`M${x(450)} 14${P}L${x(450)} ${eind}Z`, '#ffb3a0') + pad('M' + P.slice(1), 'none', 3, K.roodDof);
       s += woord(x(395), y(420), 'stoom', 17, `class="vet" ${midden}`) + woord(x(140), y(2100), 'vloeibaar', 17, `class="vet" ${midden}`);
-      [0, 1000, 2000, 3000].forEach(q => { s += woord(l - 8, y(q) + 5, nl(q), 14.5, 'text-anchor="end"'); }); [100, 200, 300, 400].forEach(q => { s += woord(x(q), H - 24, q + '°', 14.5, midden); }); s += woord(l, H - 4, 'onder: temperatuur, links: diepte in meter', 14.5);
+      [0, 1000, 2000, 3000].forEach(q => { s += woord(l - 8, y(q) + 5, nl(q), 14.5, 'text-anchor="end"'); }); [100, 200, 300, 400].forEach(q => { s += woord(x(q), H - 24, q + '°', 14.5, midden); }); s += woord(6, H - 4, 'onder: temperatuur, links: diepte in meter', 14.5);
       s += rond(x(t), y(d), 11, K.lamp, `stroke="${K.inkt}" stroke-width="3"`); $('kk-svg').innerHTML = s;
     }
     $('kk-tekst').textContent = k === Infinity ? 'Op deze diepte bestaat koken niet meer. Verhit je het water, dan wordt het geleidelijk iets tussen vloeistof en gas in. Belletjes ontstaan er niet.' : t > k ? `Stoom. Op ${meter(d)} kookt water bij ${nl(k)} graden, en dit water is heter. Zak verder, dan knijpt de druk de belletjes dicht.` : `Vloeibaar. Op ${meter(d)} kookt water pas bij ${nl(k)} graden.`;
