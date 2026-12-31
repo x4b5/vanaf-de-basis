@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'elektronische-muziek', vragen: [
+  { vraag: 'Rond 1950 kon je geluid opnemen op band en die band in stukken knippen. Wat veranderde er daardoor voor een componist?', naar: 'band',
+    goed: ['Je kon het geluid zelf bewerken, zonder noten op papier', 'Eerst schreef je op wat een ander moest spelen. Nu kon je een trein opnemen en er met een schaar muziek van maken.'],
+    fout: [['Orkesten konden voortaan zonder fouten spelen', 'Je kon wel fouten wegknippen, maar het nieuwe was dat elk geluid muziek kon worden.'], ['Je kon het tempo veranderen zonder dat de toon veranderde', 'Bij band zitten die twee aan elkaar vast. Sneller is ook hoger.']] },
+  { vraag: 'Twee bandjes spelen precies dezelfde melodie, maar het ene loopt een heel klein beetje sneller. Wat hoor je na een tijdje?', naar: 'herhaling', kop: 'Laat twee lussen uit elkaar lopen',
+    goed: ['Nieuwe ritmes die niemand heeft gespeeld', 'De lussen schuiven langzaam uit elkaar. Wat je hoort, ontstaat tussen die twee in je eigen oor.'],
+    fout: [['Een steeds hardere versie van dezelfde melodie', 'Ze versterken elkaar niet. Ze gaan langzaam uit de pas lopen.'], ['Alleen rommel, die nooit meer goed komt', 'Het snelle bandje haalt het andere uiteindelijk een hele ronde in. Dan lopen ze weer even gelijk.']] },
+  { vraag: 'King Tubby kreeg in Jamaica een band met een bestaand nummer. Hoe maakte hij er met zijn mengtafel iets nieuws van?', naar: 'mengtafel',
+    goed: ['Hij liet instrumenten wegvallen en stuurde klanken een echo in', 'Drums, bas en gitaar stonden elk op een eigen spoor. Het idee van de remix komt hiervandaan.'],
+    fout: [['Hij knipte de band in kleine stukjes en plakte ze in een andere volgorde', 'Dat deden componisten in Parijs. Tubby deed het live, met de schuiven.'], ['Hij speelde er zelf nieuwe melodieën overheen', 'Tubby haalde vooral dingen weg. De mengtafel was zijn instrument.']] },
+  { vraag: 'Discoplaten kregen een bastrom op elke tel en duurden langer. Welk probleem in de club loste dat op?', naar: 'dansvloer',
+    goed: ['Het dansen stopte niet meer tussen twee nummers', 'Een gewone single duurde drie minuten, en dan stond de zaal stil. Met een vaste tel kan een dj nummers in elkaar laten overlopen.'],
+    fout: [['De luidsprekers konden zang niet goed weergeven', 'Er zat juist veel zang in disco. Het ging om doordansen.'], ['Een band laten spelen was voor de meeste clubs te duur', 'Er werden al platen gedraaid. Die waren alleen te kort.']] },
+  { vraag: 'In 1979 werd in een honkbalstadion in Chicago een berg discoplaten opgeblazen. Wat gebeurde er daarna met deze muziek?', naar: 'dansvloer', kop: 'De avond dat disco werd opgeblazen',
+    goed: ['In de clubs ging het door, en daar ontstond house', 'De grote platenmaatschappijen haakten af. Zonder nieuwe platen gingen dj’s oude platen verlengen met een drumcomputer.'],
+    fout: [['Dansmuziek verdween in Amerika tot aan de komst van grote festivals in 2010', 'Alleen de grote platenmaatschappijen lieten het vallen. In dezelfde stad ontstond juist iets nieuws.'], ['Disco werd daarna nog populairder op de radio', 'Op de radio werd het minder. De clubs hielden het in leven.']] },
+  { vraag: 'Makers van jungle wilden een oud drumstukje veel sneller laten klinken, zonder dat de trommels piepstemmen kregen. Hoe deden ze dat?', naar: 'rave', kop: 'Zeven seconden drums',
+    goed: ['Ze knipten het in stukjes en zetten die sneller achter elkaar', 'Een sampler maakte dat mogelijk. Draai je gewoon de plaat sneller, dan gaat ook de toon omhoog.'],
+    fout: [['Ze lieten een drummer het stukje opnieuw en sneller inspelen', 'Dat kan, maar juist het knippen gaf jungle zijn eigen, verknipte klank.'], ['Ze draaiden de plaat sneller en zetten de bas harder', 'Dan klinken de trommels nog steeds te hoog.']] },
+  { vraag: 'Een zuivere lage bastoon hoor je niet op een telefoon, maar een zwaar vervormde bastrom uit gabber wel. Waarom?', naar: 'hard', kop: 'Sloop een bastrom',
+    goed: ['Vervorming maakt er hogere tonen bij, en die kan de telefoon wel weergeven', 'Je oor vult de lage toon daarna zelf aan.'],
+    fout: [['Een vervormde bastrom is zo laag dat je hem in je hand voelt trillen', 'Hij wordt er niet lager van. Er komen juist hogere tonen bij.'], ['De telefoon herkent de muziek en past het geluid aan', 'Het zit in het geluid zelf. Ook een oud radiootje doet het.']] },
+  { vraag: 'Vlak voor de grote klap in een dansnummer, de drop, valt de bas weg. Waarom werkt dat zo goed?', naar: 'nu', kop: 'Bouw een drop',
+    goed: ['Je oor went eraan, en dan voelt de terugkeer als een sprong', 'De muziek wordt nauwelijks harder. Je hoort vooral het verschil, en je zat er al op te wachten.'],
+    fout: [['De luidsprekers kunnen dan even afkoelen en daarna harder', 'Het effect zit in je oor en je verwachting, en niet in de luidspreker.'], ['Niemand ziet het aankomen, en daar schrik je van', 'Iedereen weet juist dat hij komt. Dat wachten is de helft van het plezier.']] }
+] };

@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'triphop', vragen: [
+  { vraag: 'Eind jaren tachtig werd dansmuziek in Engeland steeds sneller. Wat deden producers in de stad Bristol?', naar: 'vak-langzaam', kop: 'De rem erop',
+    goed: ['Ze maakten hiphopbeats juist langzamer, met zware bas eronder', 'Zo ontstond er ruimte tussen de klappen. Later kreeg dat de naam triphop.'],
+    fout: [['Ze speelden dezelfde snelle muziek met echte instrumenten', 'Ze gingen de andere kant op en remden de muziek af.'], ['Ze lieten de drums weg en maakten achtergrondmuziek', 'De drums bleven belangrijk. Er zat alleen meer ruimte tussen.']] },
+  { vraag: 'Waarom ontstond deze mengeling van stijlen in Bristol, en niet zo snel in Londen?', naar: 'stad',
+    goed: ['Er waren weinig clubs, dus iedereen kwam elkaar tegen', 'Punks stonden er naast reggaefans. In Londen had elke stijl een eigen club.'],
+    fout: [['Bristol had de grootste studio’s van het land', 'Die stonden in Londen. In Bristol namen ze soms gewoon thuis op.'], ['Er mocht in Bristol geen andere muziek worden gedraaid', 'Er werd juist van alles door elkaar gedraaid.']] },
+  { vraag: 'Je draait een plaat met drums veel langzamer af. Wat hoor je, behalve een lager tempo?', naar: 'rem',
+    goed: ['De trommels klinken lager en langer', 'Alles op de plaat wordt trager, ook de trillingen zelf. Het lijkt alsof de drummer in een grotere ruimte zit.'],
+    fout: [['De trommels klinken precies hetzelfde, met meer stilte ertussen', 'Zo klinkt een drummer die langzamer speelt. Bij een plaat zakt ook de toon.'], ['De trommels klinken hoger en korter', 'Dat hoor je als je de plaat juist sneller draait.']] },
+  { vraag: 'In triphop lijkt de zangeres vlak bij je oor te zingen. Hoe krijg je dat in een studio voor elkaar?', naar: 'kamer',
+    goed: ['Zacht zingen, met de mond vlak bij de microfoon', 'Je hoort dan de adem en bijna niets van de kamer. Ook worden de lage tonen dikker.'],
+    fout: [['Hard zingen in een kleine kamer', 'Dan hoor je juist iemand die een zaal wil vullen. Dichtbij klinkt zacht.'], ['Veel galm toevoegen aan de stem', 'Galm zet een stem verder weg. Hier hoor je de kamer juist bijna niet.']] },
+  { vraag: 'De groep Portishead liet eigen muziek op een plaat persen en liep er daarna met schoenen overheen. Waarom?', naar: 'slijten',
+    goed: ['Zo klonk hun nieuwe muziek als een oude, versleten plaat', 'Daarna zetten ze er schone drums bij. Je hoort dan twee tijden tegelijk.'],
+    fout: [['Ze waren ontevreden en wilden de opname vernietigen', 'De beschadigde plaat ging juist de sampler in en werd gebruikt.'], ['Zo hoefden ze de makers van oude platen niet te vragen of het mocht', 'Dat voordeel had het ook, omdat ze alles zelf speelden. Maar lopen deden ze voor het gekraak.']] },
+  { vraag: 'Een producer wil twee oude platen tegelijk laten lopen. Hij draait aan de snelheid tot de tellen gelijk zijn. Welk nieuw probleem kan ontstaan?', naar: 'stapelen',
+    goed: ['De tonen passen niet meer bij elkaar', 'Bij een plaat zitten tempo en toon aan dezelfde knop vast. Tricky liet dat wringen vaak gewoon staan.'],
+    fout: [['Een van de twee platen wordt te zacht', 'Het volume verandert niet door sneller draaien. De toonhoogte wel.'], ['De platen lopen na één maat altijd weer uit elkaar', 'Met de goede snelheid blijven de tellen gelijk. Het probleem zit in de toon.']] },
+  { vraag: 'Portishead en Tricky gebruikten allebei hetzelfde stukje strijkers van Isaac Hayes. Toch lijken hun nummers niet op elkaar. Wat zegt dat over een sample?', naar: 'bron',
+    goed: ['Het is een begin, en je maakt er zelf iets van', 'De ene versie heeft een zingende stem en zware drums. De andere is mager, met gefluister.'],
+    fout: [['Het bepaalt voor een groot deel hoe een nummer wordt', 'Dan hadden deze twee veel meer op elkaar moeten lijken.'], ['Je hoort er niets van terug', 'De strijkers zijn in beide nummers goed te horen. Wat eromheen zit, maakt het verschil.']] },
+  { vraag: 'Ruim zevenhonderd mensen vertelden wat ze voelen bij droevige muziek. Welk gevoel noemden ze het vaakst?', naar: 'somber',
+    goed: ['Nostalgie', 'Verdriet kwam pas op de vierde plaats, na rust en tederheid. Dat verklaart waarom mensen sombere platen opzetten om zich beter te voelen.'],
+    fout: [['Verdriet', 'Dat ligt voor de hand, maar het kwam pas op de vierde plaats.'], ['Boosheid', 'Dat hoort niet bij de meest genoemde gevoelens. Rust en tederheid wel.']] }
+] };
