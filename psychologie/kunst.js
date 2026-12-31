@@ -18,9 +18,11 @@
   const vormen = svg => [...svg.querySelectorAll('path, rect, circle, ellipse')].filter(v => !v.closest('defs, clipPath') && !(+(v.getAttribute('opacity') || 1) < .6) && !v.getAttribute('stroke-dasharray')).map(v => ({ v, k: kleur(v.getAttribute('fill')), l: kleur(v.getAttribute('stroke')), w: +v.getAttribute('stroke-width') || 1, op: v.getAttribute('transform') || '', m: maat(v) }));
   const schuif = (op, x, y) => `translate(${x} ${y})${op}`;
   // loopt langs de rand van een vorm en scheurt die: elk punt gaat een beetje naar buiten, de ene keer meer dan de andere
-  const scheur = (v, m) => { let lang; try { lang = v.getTotalLength(); } catch { return ''; } if (!lang) return ''; const n = Math.min(240, Math.max(20, Math.round(lang / 4))), p = []; for (let i = 0; i < n; i++) { const a = v.getPointAtLength(i / n * lang); p.push([a.x, a.y]); }
+  const reken = (v, m) => { let lang; try { lang = v.getTotalLength(); } catch { return ''; } if (!lang) return ''; const n = Math.min(240, Math.max(20, Math.round(lang / 4))), p = []; for (let i = 0; i < n; i++) { const a = v.getPointAtLength(i / n * lang); p.push([a.x, a.y]); }
     let o = 0; p.forEach((a, i) => { const b = p[(i + 1) % n]; o += a[0] * b[1] - b[0] * a[1]; }); const s = o > 0 ? 1 : -1; let ruim = 2; const top = Math.min(4.5, 1.6 + m / 40);
     return 'M' + p.map((a, i) => { const e = p[(i + n - 1) % n], b = p[(i + 1) % n], dx = b[0] - e[0], dy = b[1] - e[1], l = Math.hypot(dx, dy) || 1; ruim += tussen(-1.3, 1.3); ruim = Math.max(.7, Math.min(top, ruim)); return `${(a[0] + s * dy / l * ruim).toFixed(1)} ${(a[1] - s * dx / l * ruim).toFixed(1)}`; }).join('L') + 'Z'; };
+  // dezelfde vorm houdt dezelfde scheur, ook als de tekening opnieuw wordt gemaakt
+  const kast = new Map(), scheur = (v, m) => { const s = v.tagName + ['d', 'x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r', 'ry'].map(a => v.getAttribute(a) || '').join(); if (!kast.has(s)) { if (kast.size > 900) kast.clear(); kast.set(s, reken(v, m)); } return kast.get(s); };
   const los = d => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); for (const a in d) e.setAttribute(a, d[a]); e.setAttribute('class', 'kunst'); e.setAttribute('pointer-events', 'none'); return e; };
   const KAAL = ['stroop-plaat', 'lampen', 'kamerplaat', 'knipplaat'];
   function bewerk(svg) {
