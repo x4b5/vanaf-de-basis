@@ -7,7 +7,7 @@
     strek: { knop: 'Zich strekken', vraag: 'Kan een losse arm een vloeiende strekbeweging maken?', ja: true, uitleg: 'Ja. Onderzoekers prikkelden in 2001 de zenuwstreng van een arm die van het brein was losgemaakt. Er liep een bocht van de wortel naar de punt, bijna gelijk aan die van een levend dier dat naar iets reikt. Het brein hoeft dus alleen te zeggen dát de arm moet strekken. Hoe dat moet, zit in de arm.' },
     knijp: { knop: 'Terugtrekken bij pijn', vraag: 'Trekt een losse arm zich terug als je erin knijpt?', ja: true, uitleg: 'Ja, binnen een seconde. Losse armen van tien octopussen krompen ineen en bogen van de prikkel weg. Dat heet een reflex. Jij trekt je hand ook van een hete pan voordat je brein het weet.' },
     pak: { knop: 'Iets vastpakken', vraag: 'Kan een losse arm nog iets vastgrijpen?', ja: true, uitleg: 'Ja. Tot ongeveer een uur na het losmaken grepen de zuignappen alles wat ze raakten, op één ding na: de huid van een octopus. In die huid zit een stof die het grijpen remt. Zo raakt een dier met acht plakkende armen niet in zichzelf verward.' },
-    leer: { knop: 'Kiezen wat hij leerde', vraag: 'Kiest een arm zelf de buis waar gisteren eten lag?', ja: false, uitleg: 'Nee. In een doolhof met twee buizen leerden vijf van de zes octopussen links of rechts te kiezen. Daarna deden ze het ook goed met een arm die nog nooit had geoefend. De les zat dus niet in de arm maar in het brein, waar alle armen er iets aan hebben.' },
+    leer: { knop: 'Kiezen wat hij leerde', vraag: 'Kiest een arm zelf de buis waar gisteren eten lag?', ja: false, uitleg: 'Nee. Dat bleek bij levende octopussen, met al hun armen er nog aan. Vijf van de zes leerden in een doolhof met twee buizen links of rechts te kiezen. Daarna deden ze het ook goed met een arm die nog nooit had geoefend. De les zat dus niet in de arm maar in het brein, waar alle armen er iets aan hebben.' },
     oog: { knop: 'Reiken naar wat het oog ziet', vraag: 'Vindt een losse arm een doel dat alleen de ogen zien?', ja: false, uitleg: 'Nee. Een octopus kan zijn arm door een buis en buiten het water naar een zichtbaar doel sturen, maar daarvoor moeten beeld en arm samenkomen in het brein. De arm heeft zelf geen beeld.' }
   };
   let taak = 'strek', gok = {}, vast = false, q = 0, stop = () => {};
@@ -39,7 +39,7 @@
   function krab(x, y, s) { return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})">${pad('M-22 6l-16 10M-20 12l-12 16M22 6l16 10M20 12l12 16M-20 -4l-14 -12M20 -4l14 -12', 'none', 5, '#8d2517')}${rond(-38, -20, 9, '#d1462f', `stroke="${K.inkt}" stroke-width="2.5"`)}${rond(38, -20, 9, '#d1462f', `stroke="${K.inkt}" stroke-width="2.5"`)}${ei(0, 4, 27, 19, '#d1462f', `stroke="${K.inkt}" stroke-width="2.5"`)}${rond(-9, -8, 4, K.inkt)}${rond(9, -8, 4, K.inkt)}</g>`; }
   function toon() {
     const t = TAAK[taak], g = gok[taak]; $('a-vraag').textContent = t.vraag; $('a-ja').setAttribute('aria-pressed', g === true); $('a-nee').setAttribute('aria-pressed', g === false);
-    $('a-tekst').textContent = g === undefined ? 'Wat denk je? Kies ja of nee, dan zie je wat er gebeurt.' : (g === t.ja ? 'Goed gezien. ' : 'Toch niet. ') + t.uitleg;
+    $('a-tekst').textContent = g === undefined ? 'Wat denk je? Kies ja of nee, dan zie je wat er gebeurt.' : (g === t.ja ? 'Je voorspelling klopt. Het antwoord: ' : 'Je voorspelling klopt niet. Het juiste antwoord: ') + t.uitleg;
     const n = Object.keys(gok).length, goed = Object.keys(gok).filter(k => gok[k] === TAAK[k].ja).length; $('a-stand').textContent = n ? `${goed} van ${n} goed voorspeld` + (n === 5 ? '. De grens: bewegen en reageren kan de arm zelf, leren en plannen doet het brein.' : '') : '';
   }
   const kies = keuzes('a-taak', Object.entries(TAAK).map(([k, t]) => [k, t.knop]), taak, k => { stop(); taak = k; q = 0; vast = false; toon(); teken(); });
@@ -53,7 +53,7 @@
     { x: 31, naam: 'een verse krab', hard: 82, eet: 78, rot: 8, zelf: 0, goed: true, zin: 'Hard, met de smaak van prooi en bijna geen bacteriën.' },
     { x: 50, naam: 'je eigen arm', hard: 14, eet: 10, rot: 5, zelf: 92, goed: false, zin: 'Zacht, met de stof uit octopushuid die het grijpen remt.' },
     { x: 69, naam: 'een dode krab van dagen oud', hard: 74, eet: 52, rot: 94, zelf: 0, goed: false, zin: 'Prooi, maar dik bedekt met bacteriën. In het laboratorium lieten octopussen zulke krabben liggen.' },
-    { x: 88, naam: 'een mossel', hard: 97, eet: 61, rot: 10, zelf: 0, goed: true, zin: 'Zo hard als de steen, maar met smaak.' }];
+    { x: 88, naam: 'een mossel', hard: 97, eet: 61, rot: 10, zelf: 0, goed: true, zin: 'Zo hard als de steen, maar met de smaak van prooi.' }];
   const keus = {}; const bijDing = p => DING.find(d => Math.abs(d.x - p) <= 6);
   function hol() {
     const p = w('t-plek'), d = bijDing(p), W = maat($('t-svg'), 250); $('t-pak').disabled = $('t-laat').disabled = !d;
@@ -78,7 +78,7 @@
   function vezels() {
     const W = maat($('v-svg'), 230); if (!W) return; const [a, b] = RICHT[kant], h = n => Math.max(2.5, 150 * Math.sqrt(n / 18e6)), A = h(a[1]), B = h(b[1]), l = 16, r = W - 16, m = 88;
     $('v-svg').innerHTML = vak(0, 0, W, 230, '#fff') + pad(`M${l} ${m - A / 2}C${W * .5} ${m - A / 2} ${W * .5} ${m - B / 2} ${r} ${m - B / 2}V${m + B / 2}C${W * .5} ${m + B / 2} ${W * .5} ${m + A / 2} ${l} ${m + A / 2}Z`, K.zenuwLicht, 2.5, K.zenuw) + pad(`M${W / 2 - 12} ${m - 9}l12 9l-12 9`, 'none', 4, K.zenuw) + woord(l, 196, nl(a[1]), 20, 'class="vet"') + woord(l, 218, W < 480 ? a[0].replace(' in de zuignappen', '').replace(' vanuit het brein', ' uit het brein') : a[0], 15) + woord(r, 196, nl(b[1]), 20, 'class="vet" text-anchor="end"') + woord(r, 218, W < 480 ? b[0].replace('cellen die spieren aansturen', 'spierzenuwcellen') : b[0], 15, 'text-anchor="end"');
-    $('v-tekst').textContent = kant === 'op' ? 'Van elke 130 cellen die iets voelen of proeven, gaat er ongeveer één lijn naar het brein. De rest wordt in de arm zelf verwerkt. Het brein krijgt een samenvatting.' : 'Voor alle acht armen samen zijn er maar 32 duizend lijnen omlaag. Eén lijn staat tegenover bijna honderd cellen die spieren aansturen. Voor een bevel per spier is dat veel te weinig, voor een opdracht als strek of pak is het genoeg.';
+    $('v-tekst').textContent = kant === 'op' ? 'Van elke 130 cellen die iets voelen of proeven, gaat er ongeveer één lijn naar het brein. De rest wordt in de arm zelf verwerkt. Het brein krijgt dus alleen een samenvatting van wat de armen voelen.' : 'Voor alle acht armen samen zijn er maar 32 duizend lijnen omlaag. Eén lijn staat tegenover bijna honderd cellen die spieren aansturen. Voor een bevel per spier is dat veel te weinig, voor een opdracht als ‘strek je’ of ‘pak dat’ is het genoeg.';
   }
   keuzes('v-kant', [['op', 'Van arm naar brein'], ['neer', 'Van brein naar arm']], kant, k => { kant = k; vezels(); }); bij(vezels);
 })();

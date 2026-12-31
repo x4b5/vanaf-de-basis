@@ -22,7 +22,7 @@
   function bij() {
     teken(); const n = knip.size + 1, een = [...knip][0];
     $('rijn-tekst').textContent = !knip.size ? 'Zonder grens is het één taal, van Nijmegen tot Karlsruhe. Toch verstaan mensen uit die twee steden elkaars streektaal slecht.' :
-      knip.has(1) ? `Je hebt ${n} talen. Een van je grenzen ligt tussen Nijmegen en Kleef, waar de staatsgrens loopt. Bij deze vijf woorden verandert daar niets.` :
+      knip.has(1) ? `Je hebt ${n} talen. Tussen Nijmegen en Kleef loopt de staatsgrens. Toch zijn de vijf woorden aan beide kanten gelijk: deze grens komt van de landen en niet van de streektaal.` :
       n === 2 ? `Twee talen, met de grens tussen ${PLAATS[een - 1]} en ${PLAATS[een]}. Het verschil tussen die twee buren is één woord van de vijf.` :
       n < 6 ? `Je hebt nu ${n} talen. Overal waar je knipt, verschillen de buren maar één woord van elkaar.` : 'Elk verschil is nu een taalgrens. Zo kun je doorgaan tot ieder dorp zijn eigen taal heeft.';
   }

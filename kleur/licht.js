@@ -48,8 +48,8 @@
   function zeg() {
     const l = lamp.v; $('kraam-tekst').textContent = l === 'natrium' ? 'Een natriumlamp geeft maar één golflengte, 589 nanometer. Er valt niets te kiezen: elk ding kan alleen meer of minder van dat ene oranjegeel terugkaatsen. Kleur bestaat hier niet meer, alleen licht en donker.'
       : l === 'dag' ? `Daglicht bevat alle golflengtes. De ${NAAM[ding]} houdt een deel vast en kaatst de rest terug.`
-      : brein.checked ? 'Bijna elk ding lijkt weer op zichzelf. Dat doet je brein de hele dag, zonder dat je het merkt. Het lukt niet helemaal: vergelijk de korenbloem en de aubergine met die in daglicht.'
-      : l === 'gloei' ? 'Een gloeilamp geeft veel rood en weinig blauw. Zo ziet een camera zonder correctie de kraam. Vink hieronder aan wat je brein ermee doet.' : 'Een witte led is een blauwe lamp met een gele fosforlaag. Tussen het blauw en het geel zit een dal, en in het dieprood houdt hij vroeg op.';
+      : brein.checked ? 'Bijna elk ding lijkt weer op zichzelf. Dat doet je brein de hele dag, zonder dat je het merkt. Het lukt niet helemaal: vergelijk de sinaasappel met die in daglicht.'
+      : l === 'gloei' ? 'Een gloeilamp geeft veel rood en weinig blauw. Zo ziet een camera zonder correctie de kraam. Zet het vinkje bij ‘Reken het lamplicht weg’ om te zien wat je brein ermee doet.' : 'Een witte led is een blauwe lamp met een gele fosforlaag. Tussen het blauw en het geel zit een dal, en in het dieprood houdt hij vroeg op.';
   }
   zeg();
   zet('sokken', b => {

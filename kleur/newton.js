@@ -18,7 +18,7 @@
     } else {
       const L = 212; K.forEach((k, i) => { const y = 78 + i * 13; h += straal(P1, [L, y], k[1], 4) + straal([L, y], [MUUR, 117], k[1], 4); });
       h += prisma(P1[0], P1[1]) + `<ellipse cx="${L}" cy="117" rx="12" ry="58" fill="#cfe6ff" fill-opacity=".38" stroke="#e9f3ff" stroke-width="1.8"/><circle cx="${MUUR + 1}" cy="117" r="10" fill="#fff" stroke="#241432" stroke-width="2"/><text x="${P1[0]}" y="26" text-anchor="middle" class="nw">prisma</text><text x="${L}" y="46" text-anchor="middle" class="nw">lens</text><text x="${MUUR - 10}" y="92" text-anchor="end" class="nw">wit</text>`;
-      $('nw-tekst').textContent = 'Een lens brengt alle kleuren weer op één plek. Daar is het wit terug. Wit is dus geen kleur op zichzelf, het is alles bij elkaar.';
+      $('nw-tekst').textContent = 'Een lens brengt alle kleuren weer op één plek. Daar is het wit terug. Wit licht is dus geen aparte kleur, maar alle kleuren bij elkaar.';
     }
     svg.innerHTML = h; $('o-nw-draai').textContent = K[n][0]; s.closest('.nw-schuif').style.visibility = stand === 'een' ? '' : 'hidden';
     document.querySelectorAll('#nw-kies button').forEach(b => b.setAttribute('aria-pressed', b.dataset.stand === stand));
