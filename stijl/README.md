@@ -127,6 +127,7 @@ Kleuren en letter staan boven in `helder.css`. De kolom rechts is het uitgangspu
 | Big History | lila met acht strepen | Abril Fatface | Een boorkern met acht lagen. Geel oerknal, oranje sterren, rood zware elementen, bruin zon en aarde, groen leven, blauw samen leren, turkoois landbouw, paars moderne tijd |
 | Belangrijk, maar weinig bekend | perzik met inkt | Hepta Slab | Een oude landkaart met witte vlekken die je inkleurt. Groen is goed beantwoord of veilig, oranje nieuw of let op, rood verlies of gevaar, geel jouw keuze |
 | Opkomende technologie | helder cyaan met inkt | Tektur | Bruggen in aanbouw. Groen is af of werkt, oranje is in aanbouw of een plan, rood is waar het misgaat, blauw is gewoon, geel jouw keuze, stippellijn is er nog niet |
+| ADHD | lichtblauw met geel | Josefin Sans | Hangende mobiles van beschilderd metaal met schaduw op de muur. Oranje is met ADHD, blauw zonder, geel de taak of je keuze, groen wat helpt of overeind blijft, bleek wat afvalt |
 
 Een nieuw thema krijgt een regel in deze tabel en in `helder.css`:
 
