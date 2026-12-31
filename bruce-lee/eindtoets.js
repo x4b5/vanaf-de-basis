@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'bruce-lee', vragen: [
+  { vraag: 'Bruce Lee zette zijn vuist vlak voor iemands borst en stootte hem zonder uithalen omver. Hoe kon dat?', naar: 'stoot',
+    goed: ['Hij duwde na het raken door, met kracht uit zijn benen en heupen', 'Een vuist is licht en een mens is zwaar. Zonder doorduwen blijft de ander staan, ook na een harde klap.'],
+    fout: [['Zijn vuist was in die paar centimeter al sneller dan een gewone stoot', 'De vuist haalt over zo’n korte afstand maar een deel van zijn snelheid. De klap zelf is dus niet genoeg.'], ['Het was bedrog, want de ander liet zich expres vallen', 'De stoot werkt echt. Wel hielp het dat de ander met zijn voeten naast elkaar stond. Dan val je makkelijk naar achteren.']] },
+  { vraag: 'Eind 1964 vocht Lee achter een dichte deur tegen de vechter Wong Jack Man. Er is geen film van, en de aanwezigen vertellen iets anders. Wat staat wel vast?', naar: 'oakland',
+    goed: ['Dat er gevochten is en dat Lee als eerste sloeg', 'Daarover zijn de verhalen het eens. De meeste aanwezigen zagen Lee winnen, maar Wong zelf niet.'],
+    fout: [['Dat het ging om het recht om les te geven aan niet-Chinezen', 'Dat is een mooi verhaal dat er later omheen is gegroeid. Er waren in de stad al scholen die dat deden.'], ['Niets, want getuigen die elkaar tegenspreken zijn waardeloos', 'Je kunt de verhalen naast elkaar leggen. Waar ze het allemaal over eens zijn, daar kun je het meest op bouwen.']] },
+  { vraag: 'Volgens de meeste getuigen won Lee dat gevecht. Waarom veranderde hij daarna toch zijn training?', naar: 'oakland',
+    goed: ['Hij raakte buiten adem en zijn stoten pasten niet bij iemand die wegliep', 'Hij ging hardlopen, met gewichten trainen en boksfilms bekijken. Ook begon hij te twijfelen aan vaste stijlen.'],
+    fout: [['Hij was gewond geraakt en kon zijn oude stijl niet meer uitvoeren', 'Zijn zware rugblessure kwam pas in 1970, bij een oefening met een halter.'], ['Zijn tegenstander had afgedwongen dat hij met kungfu zou stoppen', 'Hij bleef vechten en lesgeven. De twijfel kwam van hemzelf.']] },
+  { vraag: 'Iemand slaat van heel dichtbij naar je. Waarom ben je te laat als je wacht tot je de vuist ziet komen?', naar: 'jeet-kune-do',
+    goed: ['Zien en reageren duurt langer dan de stoot', 'Je hersenen hebben ongeveer een kwart seconde nodig. Lee raadde daarom aan om afstand te houden, op schouder en voet te letten, of zelf te beginnen.'],
+    fout: [['Je hebt dan nog te weinig geoefend', 'Oefenen haalt er maar weinig af. Ook een kampioen heeft tijd nodig om te zien en te bewegen.'], ['Je spieren zijn van dichtbij minder sterk', 'Kracht is hier het probleem niet. Je komt tijd tekort.']] },
+  { vraag: 'Lee sloeg graag een paar keer in dezelfde maat, en dan ineens net ernaast. Wat had hij daaraan?', naar: 'jeet-kune-do', kop: 'Maak van je ritme geen gewoonte',
+    goed: ['De ander blokt op het moment dat hij de slag verwacht', 'Mensen tellen vanzelf mee. Kom je net te vroeg of te laat, dan zit de blok op de verkeerde plek.'],
+    fout: [['Hij kon in de pauzes uitrusten en daarna harder slaan', 'Het ging niet om kracht of rust. Het ging om de verwachting van de ander.'], ['Zijn slagen werden er sneller van', 'Ze hoeven niet sneller. Dat is juist het handige van een gebroken ritme.']] },
+  { vraag: 'In 1967 gaf Lee zijn manier van vechten een naam. Waarom kreeg hij daar al snel spijt van?', naar: 'jeet-kune-do', kop: 'Een stijl zonder stijl',
+    goed: ['Een naam maakt er weer een vaste stijl van', 'Hij wilde juist dat een vechter vrij bleef. Hij vergeleek zijn methode met een boot: handig om over te steken, daarna laat je hem achter.'],
+    fout: [['Een andere school gebruikte de naam al', 'Daar ging het niet om. Zijn bezwaar gold elke naam.'], ['De naam was voor Amerikanen te moeilijk om te onthouden', 'Zijn bezwaar zat dieper: een naam wordt een hek om iets wat open moet blijven.']] },
+  { vraag: 'Bruce Lee stierf op zijn 32e. Wat weten we over de oorzaak?', naar: 'dood',
+    goed: ['Zijn hersenen zwollen op, maar waardoor is niet bewezen', 'Er zijn meerdere verklaringen, van een reactie op een pijnstiller tot te weinig zout. Bij elke verklaring blijven er vragen over.'],
+    fout: [['Hij is vergiftigd, en dat is lang verzwegen', 'Er is geen gif gevonden. Wel loog zijn filmbedrijf over de plek waar hij instortte, en dat voedde de geruchten.'], ['Een hitteberoerte, dat is in 2018 bewezen', 'Dat is de verklaring van een van zijn biografen. Er pleit iets voor en iets tegen, en bewezen is het niet.']] },
+  { vraag: 'Je leest een wijze spreuk met de naam van Bruce Lee eronder. Waarom is het slim om te kijken waar die vandaan komt?', naar: 'denken',
+    goed: ['Zijn aantekeningen staan vol zinnen die hij uit andere boeken overnam', 'Na zijn dood zijn ze gedrukt alsof alles van hem was. Wat hij zelf liet drukken of voor een camera zei, is betrouwbaarder.'],
+    fout: [['Lee heeft nooit zelf iets geschreven', 'Hij schreef juist veel, ook opstellen en een artikel in een vechtsportblad.'], ['Lee wilde lezers met opzet bedriegen', 'Het waren aantekeningen voor hemzelf. Hij had besloten het boek niet uit te geven.']] }
+] };

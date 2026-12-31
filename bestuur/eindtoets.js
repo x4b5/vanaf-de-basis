@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'bestuur', vragen: [
+  { vraag: 'De Tweede Kamer heeft 150 zetels. Waarom moeten partijen in Nederland altijd samenwerken?', naar: 'coalitie',
+    goed: ['Geen enkele partij haalt in haar eentje 76 zetels', 'Voor een meerderheid van de zetels heb je er 76 nodig. De grootste fractie had er eind 2026 maar 26.'],
+    fout: [['De wet verbiedt een regering van één partij', 'Dat staat nergens. Een partij met 76 zetels zou het alleen mogen doen.'], ['De Koning wijst altijd meer dan één partij aan', 'De Koning kiest geen regering. Sinds 2012 regelt de Tweede Kamer de formatie zelf.']] },
+  { vraag: 'Een kabinet heeft samen maar 66 zetels in de Tweede Kamer. Mag het dan regeren?', naar: 'formatie', kop: 'Waarom een minderheid soms genoeg is',
+    goed: ['Ja, zolang de Kamer het niet wegstuurt', 'Een kabinet hoeft in Nederland geen stemming te winnen om te beginnen. Wel moet het voor elk plan steun zoeken bij andere partijen.'],
+    fout: [['Nee, 76 zetels is verplicht om te mogen beginnen', 'In Duitsland moet een kanselier eerst door een meerderheid gekozen worden. In Nederland hoeft dat niet.'], ['Ja, en dan hoeft het de Kamer ook niets te vragen', 'Voor elke wet blijven 76 stemmen nodig. Juist dit kabinet moet dus veel vragen.']] },
+  { vraag: 'Duitsland laat partijen pas toe in het parlement als ze 5 procent van de stemmen halen. Nederland heeft zo’n drempel niet. Wat is het gevolg?', naar: 'zetel',
+    goed: ['Kleine partijen komen hier makkelijker in de Kamer', 'Genoeg stemmen voor één zetel is al genoeg. Dat was in 2025 ongeveer 70.000 stemmen.'],
+    fout: [['Een stem uit een grote stad telt hier zwaarder', 'Voor de Tweede Kamer telt elke stem in het land even zwaar.'], ['Grote partijen krijgen hier veel meer zetels dan stemmen', 'De zetels volgen de stemmen vrij precies. Een drempel zou de grote partijen juist extra zetels geven.']] },
+  { vraag: 'Wie kiest de leden van de Eerste Kamer?', naar: 'zetel', kop: 'De Eerste Kamer kies je via een omweg',
+    goed: ['De leden van de Provinciale Staten', 'Jij kiest de Provinciale Staten, en die kiezen de senatoren. Daarom kan de Eerste Kamer er heel anders uitzien dan de Tweede.'],
+    fout: [['De kiezers, op dezelfde dag als de Tweede Kamer', 'Je kiest ze niet rechtstreeks, en het gebeurt op een ander moment.'], ['De Tweede Kamer, na elke verkiezing opnieuw', 'De Tweede Kamer gaat er niet over. Dan zouden de twee Kamers elkaar ook niet goed kunnen controleren.']] },
+  { vraag: 'Een minister maakt een grote fout. Kan die zeggen dat het de schuld van de Koning is?', naar: 'tegenmacht', kop: 'De man die de Koning buitenspel zette',
+    goed: ['Nee, de minister is altijd zelf verantwoordelijk', 'Dat staat sinds 1848 in de Grondwet. De Koning kan zonder minister ook niets besluiten.'],
+    fout: [['Ja, als de Koning het besluit heeft ondertekend', 'Een handtekening van de Koning verandert niets. De minister legt er verantwoording over af.'], ['Ja, want ministers besturen namens de Koning', 'Zo was het vóór 1848. Daarna leggen ze verantwoording af aan het parlement.']] },
+  { vraag: 'De Eerste Kamer vindt een wet bijna goed, op één zin na. Wat kan ze doen?', naar: 'wet', kop: 'Oordelen zonder te mogen verbeteren',
+    goed: ['Alleen de hele wet aannemen of verwerpen', 'Ze mag zelf niets veranderen. Wel passen ministers een plan soms aan, omdat ze een nee zien aankomen.'],
+    fout: [['De zin zelf veranderen en de wet dan aannemen', 'Veranderen kan alleen eerder, als de wet nog bij de Tweede Kamer ligt.'], ['De wet met een lijst verbeteringen terugsturen', 'Er ligt een voorstel om dat mogelijk te maken, maar eind 2026 kon het nog niet.']] },
+  { vraag: 'In 1999 stemde senator Hans Wiegel als enige van zijn partij tegen een wijziging van de Grondwet. Waarom was die ene stem genoeg?', naar: 'wet', kop: 'Half twee ’s nachts, één stem te weinig',
+    goed: ['Er was twee derde nodig, en de voorstanders hadden precies genoeg', 'Ze hadden 50 van de 75 zetels. Met 49 stemmen ging het niet door, en het kabinet bood zijn ontslag aan.'],
+    fout: [['Elke senator mag een wijziging van de Grondwet tegenhouden', 'Eén senator heeft dat recht niet. Het lukte alleen omdat er geen stem over was.'], ['Een partij moet in de Eerste Kamer altijd als één geheel stemmen', 'Elke senator stemt voor zichzelf. Daarom kon Wiegel ook afwijken van zijn partij.']] },
+  { vraag: 'In 1883 wilde de arts Aletta Jacobs op de kiezerslijst. In de wet stond niet dat een kiezer een man moest zijn. Wat gebeurde er?', naar: 'kiesrecht', kop: 'De wet zei het niet',
+    goed: ['Ze werd geweigerd, en daarna kwam ‘mannelijk’ in de Grondwet', 'Dat gebeurde in 1887. Pas in 1919 kregen vrouwen het kiesrecht.'],
+    fout: [['Ze kreeg gelijk en stemde als eerste vrouw', 'Ze moest nog bijna veertig jaar wachten. Pas in 1922 konden vrouwen de Tweede Kamer kiezen.'], ['Ze werd geweigerd omdat ze te weinig belasting betaalde', 'Ze betaalde genoeg. Volgens het stadsbestuur was de wet gewoon niet zo bedoeld.']] }
+] };
