@@ -19,7 +19,7 @@
       s += `<g class="noot" data-i="${i}">${g}</g>`; tel += n.d;
     });
     el.innerHTML = s; const v = +$('morf').value;
-    $('kop-tekst').textContent = v < 15 ? 'Hoger is hoger, breder is langer. Zo zou je het zelf tekenen. Schuif naar rechts.' : v < 85 ? 'De blokken schuiven naar de lijnen en ruimtes. De breedte verdwijnt en wordt een vorm: open of dicht, met of zonder balk.' : 'Dezelfde tonen, op dezelfde plek. Zo ziet Vader Jacob eruit in een zangbundel. Hieronder lees je waarom.';
+    $('kop-tekst').textContent = v < 15 ? 'Zo zou je het liedje misschien zelf tekenen als je geen noten kende. Schuif naar rechts om te zien wat het notenschrift ervan maakt.' : v < 85 ? 'De blokken schuiven naar de lijnen en ruimtes. Hoe lang een toon duurt, zie je straks niet meer aan de breedte maar aan de vorm: open of dicht, los of met een dikke streep aan de volgende vast.' : 'Dit zijn dezelfde tonen in dezelfde volgorde. Zo ziet Vader Jacob eruit in een zangbundel. Hieronder lees je hoe dit schrift werkt.';
   }
   $('morf').addEventListener('input', teken); S.opnieuw(teken);
   window.Klank.knop($('hoor-kop'), () => ({ noten: window.Klank.rij(lied), bpm: 116, bij: i => S.licht(el, i) }));

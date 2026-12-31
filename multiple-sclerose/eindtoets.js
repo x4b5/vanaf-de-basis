@@ -4,10 +4,10 @@ window.EINDTOETS = { pagina: 'multiple-sclerose', vragen: [
     goed: ['Signalen gaan langzamer of komen niet aan', 'Door de isolatie springt een signaal snel van opening naar opening. Zonder die laag wordt het traag, of het dooft uit.'],
     fout: [['Signalen springen over op zenuwen ernaast, zodat alles door elkaar loopt', 'Het probleem is vooral dat het signaal zelf vertraagt of stopt voordat het op zijn plek is.'], ['Spieren worden te zwak om te bewegen', 'De spieren zijn gezond. Het bericht vanuit de hersenen komt niet goed door.']] },
   { vraag: 'Iemand met MS ziet onder een hete douche waziger dan anders. Wat is er aan de hand?', naar: 'draad-stuk',
-    goed: ['Warmte remt het signaal tijdelijk, en na afkoelen herstelt het', 'Een beschadigde zenuw haalt het nog net. Een halve graad warmer kan al te veel zijn, maar er gaat niets nieuws stuk.'],
+    goed: ['Warmte remt het signaal tijdelijk, en na afkoelen herstelt het', 'Een beschadigde zenuw geeft het signaal soms nog maar net door. Een halve graad warmer kan dan al te veel zijn, maar er gaat niets nieuws stuk.'],
     fout: [['De warmte beschadigt een nieuw stuk zenuw', 'Er komt geen schade bij. Als het lichaam afkoelt, is het zicht weer zoals daarvoor.'], ['Er begint een nieuwe aanval van de ziekte', 'Een aanval duurt minstens een etmaal en meestal weken. Dit verdwijnt als je afkoelt.']] },
   { vraag: 'Bij MS krijgen veel mensen aanvallen met klachten, die na weken grotendeels verdwijnen. Is de schade dan ook weg?', naar: 'weken',
-    goed: ['Nee, een deel herstelt en de rest vangen de hersenen op', 'De ontsteking dooft uit en een deel van de isolatie groeit terug. Maar volledig herstel is zeldzaam, en elke aanval kost reserve.'],
+    goed: ['Nee, een deel herstelt en de hersenen vangen vaak een deel van de rest op', 'De ontsteking dooft uit en een deel van de isolatie groeit terug. Er blijft vaak wel schade achter, en die gaat ten koste van de reserve van de hersenen.'],
     fout: [['Ja, want zonder klachten is er geen schade meer', 'Hersenen kunnen schade een tijd verbergen, doordat andere banen het werk overnemen.'], ['Nee, want na een aanval herstelt er helemaal niets', 'Het lichaam herstelt wel iets. Daarom kunnen klachten na een aanval bijna verdwijnen.']] },
   { vraag: 'Er bestaat geen losse test die MS aantoont. Waar zoeken artsen dan naar?', naar: 'bewijs',
     goed: ['Schade op verschillende plaatsen en op verschillende momenten', 'Eén ontstoken zenuw kan veel oorzaken hebben. Hoe meer plekken en momenten, hoe minder andere verklaringen overblijven.'],
@@ -21,7 +21,7 @@ window.EINDTOETS = { pagina: 'multiple-sclerose', vragen: [
   { vraag: 'Waarom beginnen artsen bij MS liefst vroeg met medicijnen, ook als het tussen twee aanvallen goed gaat?', naar: 'rem',
     goed: ['De medicijnen voorkomen schade, maar kunnen haar niet herstellen', 'Wat verloren is, komt nauwelijks terug. Vroeg beginnen spaart de reserve waarmee de hersenen verlies opvangen.'],
     fout: [['De medicijnen werken alleen tijdens de allereerste aanval', 'Ze werken ook later nog. Maar wat er in de tussentijd verloren gaat, krijg je er niet mee terug.'], ['Na een paar jaar vroeg behandelen is de ziekte genezen', 'MS is nog niet te genezen. De middelen verlagen het aantal aanvallen.']] },
-  { vraag: 'Bij een deel van de mensen gaat MS op den duur langzaam achteruit, zonder aanvallen. Waarom helpen de bekende medicijnen dan weinig?', naar: 'later',
+  { vraag: 'Een deel van de mensen met MS gaat op den duur langzaam achteruit, zonder aanvallen. Waarom helpen de bekende medicijnen dan weinig?', naar: 'later',
     goed: ['Ze houden afweercellen in het bloed tegen, maar de ontsteking zit nu binnen', 'In deze fase speelt de ontsteking zich vooral af in de hersenen en het ruggenmerg zelf. Daar komen de meeste middelen niet goed bij.'],
     fout: [['Het lichaam is na al die jaren aan de medicijnen gewend, waardoor je steeds meer nodig hebt', 'Het gaat niet om gewenning. De ontsteking zit op een andere plek dan waar de middelen werken.'], ['Er is dan geen ontsteking meer', 'Die is er nog wel, maar vooral binnen het zenuwstelsel zelf.']] }
 ] };

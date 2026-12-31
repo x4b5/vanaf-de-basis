@@ -6,13 +6,13 @@
   /* ---- het venster ---- */
   const DELEN = [
     ['Bedieningsbalk', 'Start, stop en opnemen, plus alles wat voor het hele nummer geldt: het tempo, de maatsoort en de metronoom.'],
-    ['Browser', 'Het magazijn. Hier zoek je instrumenten, effecten en samples, en sleep je ze naar een spoor.'],
+    ['Browser', 'Het magazijn. Hier zoek je instrumenten, effecten en samples (korte stukjes opgenomen geluid), en sleep je ze naar een spoor.'],
     ['Sporen', 'Eén spoor per instrument. Een audiospoor bevat opgenomen geluid, een MIDI-spoor bevat noten. In het raster staan sporen naast elkaar, op de tijdlijn onder elkaar. Het zijn dezelfde sporen.'],
     ['Clips', 'Een clip is een stukje muziek: een opname, of een rijtje noten. Per spoor klinkt er altijd maar één clip tegelijk.'],
-    ['Mixer', 'Onder elk spoor een strook met volume, links en rechts, solo en uit. Het is de mengtafel van hierboven.'],
+    ['Mixer', 'Elk spoor heeft een strook met volume, links en rechts, solo en uit. In het raster staat die onder het spoor, op de tijdlijn ernaast. Hij werkt als de mengtafel uit het onderdeel Mixen.'],
     ['Returns', 'Sporen zonder clips, met alleen een effect. Elk gewoon spoor kan er een beetje geluid heen sturen. Zo delen alle instrumenten één galm, en klinken ze alsof ze in dezelfde ruimte staan.'],
-    ['Main', 'Hier komen alle sporen samen. Wat je op dit spoor zet, werkt op het hele nummer. Het is de plek voor de master.'],
-    ['Apparaten', 'Wat er op het gekozen spoor gebeurt, van links naar rechts. Zie je hier niets bekends, dan heb je waarschijnlijk een ander spoor aangeklikt. Shift en Tab wisselt met de inhoud van de clip.'],
+    ['Main', 'Hier komen alle sporen samen. Wat je op dit spoor zet, werkt op het hele nummer. Hier zet je dus de effecten voor het masteren.'],
+    ['Apparaten', 'Wat er op het gekozen spoor gebeurt, van links naar rechts. Zie je hier niets bekends, dan heb je waarschijnlijk een ander spoor aangeklikt. Met Shift en Tab wissel je op deze plek tussen de apparaten en de inhoud van de clip.'],
   ];
   let deel = 4, zicht = 'raster';
   const KL = ['#ff8a3d', '#8bb0ff', '#ff9dbd'], NAAM = ['Drums', 'Bas', 'Zang'];

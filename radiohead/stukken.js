@@ -20,7 +20,7 @@
       SP('thom', 'Koor', per((a, i) => a.slice(1).map(m => n('thom', 'koor', i * 4, 3.9, m, 0.34, { galm: 0.5 })))),
       SP('colin', 'Bas', per((a, i) => [n('colin', 'bas', i * 4, 1.4, a[0], 0.9), n('colin', 'bas', i * 4 + 2.5, 1.2, a[0] + 7, 0.7)])),
       SP('philip', 'Geknipte drums', [0, 4, 8, 12].flatMap((o, i) => [...slag('philip', 'kick', [0, 0.75, 2.5].map(t => t + o)), ...slag('philip', 'snare', [1, 3].map(t => t + o)), ...(i % 2 ? slag('philip', 'snare', [3.5, 3.625, 3.75, 3.875].map(t => t + o), 0.6) : slag('philip', 'open', [3.5 + o])), ...slag('philip', 'hat', stap(0, 2.5, 0.25).map(t => t + o), 0.8)]))] },
-    2000: { naam: '2000', bpm: 124, len: 20, streep: [10], tekst: 'De gitaren zijn weg. Synthesizer, drumcomputer en een maat van tien tellen.', maak: () => [
+    2000: { naam: '2000', bpm: 124, len: 20, streep: [10], tekst: 'De gitaren zijn weg. Je hoort een synthesizer, een drumcomputer en een ondes Martenot, een zingend elektronisch instrument uit 1928. De maat heeft tien tellen.', maak: () => [
       SP('thom', 'Synthesizer', [[0, 3, 0], [3, 3, 1], [6, 4, 2], [10, 3, 0], [13, 3, 1], [16, 4, 3]].flatMap(([t, d, k]) => AK[k].slice(1).map(m => n('thom', 'toets', t, d - 0.15, m, 0.6, { galm: 0.2 })))),
       SP('jonny', 'Ondes Martenot', [n('jonny', 'koor', 6, 3.8, 74, 0.55, { galm: 0.9 }), n('jonny', 'koor', 16, 3.8, 71, 0.55, { galm: 0.9 })]),
       SP('philip', 'Drumcomputer', [...slag('philip', 'kick', stap(0, 20, 1)), ...slag('philip', 'rand', [1.5, 3.25, 6.5, 8.25, 11.5, 13.25, 16.5, 18.25, 19.5]), ...slag('philip', 'hat', stap(0.5, 20.5, 1).filter(t => t < 20), 0.9)])] },
@@ -28,7 +28,7 @@
       SP('jonny', 'Gitaar', stap(0, 14, 1).map((t, k) => n('jonny', 'gitaar', t, 1.4, (k < 7 ? [64, 59, 66, 59, 64, 71, 66] : [64, 60, 67, 60, 64, 71, 67])[k % 7], 0.8, { galm: 0.15 }))),
       SP('colin', 'Bas', [[0, 40], [4, 40], [7, 36], [11, 43]].map(([t, m]) => n('colin', 'bas', t, 2.6, m, 0.9))),
       SP('philip', 'Drumcomputer', [...slag('philip', 'kick', [0, 4, 7, 11, 13]), ...slag('philip', 'snare', [2, 9]), ...slag('philip', 'hat', stap(0, 14, 0.5), 0.7)])] },
-    2007: { naam: '2007', bpm: 150, len: 16, streep: [4, 8, 12], tekst: 'Warm en dichtbij. Drie gitaren tokkelen snelle patronen die telkens net anders in elkaar vallen.', maak: () => [
+    2007: { naam: '2007', bpm: 150, len: 16, streep: [4, 8, 12], tekst: 'Warm en dichtbij. Twee gitaren tokkelen snelle patronen die telkens net anders in elkaar vallen.', maak: () => [
       SP('jonny', 'Gitaar 1', per((a, i) => stap(0, 4, 0.5).map((t, k) => n('jonny', 'gitaar', i * 4 + t, 0.8, a[1 + k % 3] + 12, 0.62, { kant: -0.6, galm: 0.12 })))),
       SP('ed', 'Gitaar 2', per((a, i) => stap(0, 4, 0.5).map((t, k) => n('ed', 'gitaar', i * 4 + t, 0.8, a[1 + (k * 3 >> 2) % 3], 0.6, { kant: 0.6, galm: 0.12 })))),
       SP('colin', 'Bas', per((a, i) => [[0, 0], [1.5, 0], [2.5, 7], [3.5, 12]].map(([t, h]) => n('colin', 'bas', i * 4 + t, 0.9, a[0] + h, 0.85)))),

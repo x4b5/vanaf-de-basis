@@ -19,7 +19,7 @@
     $('sel').innerHTML = g + pad(hoog[0], 'none', 4, '#d9641a') + pad(laag[0], 'none', 4, '#8f1d5e');
     $('sel-s-uit').textContent = nl(s * 100) + '%'; $('sel-t-uit').textContent = nl(t * 100, 0) + '%';
     $('sel-tekst').textContent = ster === null ? 'Zonder verschil in overleving verandert er in dit model niets.'
-      : s === 0 ? `Zonder malaria is het evenwicht nul. Vanaf 30 procent is na 150 generaties nog ${nl(hoog[1] * 100)} procent over: de letter verdwijnt, maar steeds langzamer, omdat hij zich in dragers verbergt.`
+      : s === 0 ? `Zonder malaria is het evenwicht nul. Vanaf 30 procent is na 150 generaties nog ${nl(hoog[1] * 100)} procent over: de letter verdwijnt, maar steeds langzamer, omdat dragers er in dit model geen last van hebben en hem blijven doorgeven.`
         : `Evenwicht bij ${nl(ster * 100)} procent. Dan is ${nl(2 * ster * (1 - ster) * 100, 0)} procent van de pasgeborenen drager en heeft ${nl(ster * ster * 100)} procent sikkelcelziekte.`;
   });
 
