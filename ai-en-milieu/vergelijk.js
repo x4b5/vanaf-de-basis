@@ -10,7 +10,7 @@
   $('gok').addEventListener('input', () => { $('o-gok').textContent = C.grof(gok()); if (bekend) oordeel(); });
   function oordeel() {
     const v = gok() / echt, keer = C.grof(v < 1 ? 1 / v : v);
-    $('gok-uit').textContent = `Het zijn er ongeveer ${C.grof(echt)}. ` + (v > 0.67 && v < 1.5 ? 'Je zat er dicht bij.' : v < 1 ? `Dat is ${keer} keer zoveel als jij dacht. Eén korte vraag weegt dus minder dan je schatte.` : `Jij zat ${keer} keer te hoog. Eén korte vraag weegt dus meer dan je schatte.`);
+    $('gok-uit').textContent = `Het zijn er ongeveer ${C.grof(echt)}. ` + (v > 0.67 && v < 1.5 ? 'Je zat er dicht bij.' : v < 1 ? `Dat is ${keer} keer zoveel als jij dacht. Eén korte vraag stoot dus minder uit dan je schatte.` : `Jouw schatting was ${keer} keer zo hoog. Eén korte vraag stoot dus meer uit dan je schatte.`);
   }
   $('toon').addEventListener('click', () => { bekend = true; $('vergelijk').hidden = false; oordeel(); dispatchEvent(new Event('resize')); });
   $('vergelijk').hidden = true;
@@ -37,13 +37,13 @@
       bijschrift = `Het hele vierkant is ${d.de}: ${C.gewicht(d.kg)} CO₂. Elk blauw hokje is ${per === 1 ? 'één ' + t.los : C.nl(per, 0) + ' ' + t.veel}.`;
       s = `<clipPath id="hok"><rect x="${f1(x0)}" y="${y0}" width="${f1(L)}" height="${f1(L)}"/></clipPath><g clip-path="url(#hok)">${s}</g>` + vak(x0, y0, L, L, 'none', 3);
       $('aantal').textContent = C.grof(n) + ' keer';
-      $('aantal-tekst').textContent = `Zoveel keer past ${art(t)} in ${d.de}. ${d.som}`;
+      $('aantal-tekst').textContent = `Zoveel keer past de CO₂ van ${art(t)} in de CO₂ van ${d.de}. ${d.som}`;
     } else {
       const k = L * Math.sqrt(n);
       s += vak(x0, y0, L, L, AI, 3) + vak(x0, y0 + L - k, k, k, kleur, 3) + woord(x0 + 16, y0 + 32, t.naam, 16, 'class="vet wit"');
       bijschrift = `Hier is AI groter. Het blauwe vierkant is ${art(t)}: ${C.gewicht(kgT)} CO₂. Het kleine vierkant linksonder is ${d.de}: ${C.gewicht(d.kg)}.`;
       $('aantal').textContent = C.grof(1 / n) + ' keer zoveel';
-      $('aantal-tekst').textContent = `Zoveel stoot ${art(t)} uit, vergeleken met ${d.de}. ${d.som}`;
+      $('aantal-tekst').textContent = `Zoveel CO₂ geeft ${art(t)}, vergeleken met ${d.de}. ${d.som}`;
     }
     svg.innerHTML = s; $('hokjes-bij').textContent = bijschrift;
   }

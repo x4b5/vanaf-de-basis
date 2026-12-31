@@ -1,8 +1,8 @@
 /* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
 window.EINDTOETS = { pagina: 'filosofie', vragen: [
   { vraag: 'Het programma Eliza uit 1966 herkende alleen patronen en draaide zinnen om. Toch voelden mensen zich begrepen. Wat laat dat zien?', naar: 'praat',
-    goed: ['Dat wij achter taal snel iemand vermoeden', 'Dat gevoel zegt eerst iets over ons. Of er echt iemand is, weet je er niet mee.'],
-    fout: [['Dat zelfs een eenvoudig programma al iets kan voelen', 'Er zaten alleen een paar vaste regels in. Het gevoel zat bij de lezer.'], ['Dat mensen in 1966 nog niet wisten wat een computer was', 'Ook iemand die het programma had zien maken, wilde er alleen mee praten. Vandaag gebeurt hetzelfde.']] },
+    goed: ['Dat wij achter taal snel iemand vermoeden', 'Dat gevoel zegt vooral iets over hoe wij op taal reageren. Of er echt iemand is, weet je er niet mee.'],
+    fout: [['Dat zelfs een eenvoudig programma al iets kan voelen', 'Er zaten alleen een paar vaste regels in. Het gevoel zat bij de lezer.'], ['Dat mensen in 1966 nog niet wisten wat een computer was', 'De secretaresse van de maker had hem eraan zien werken, en vroeg hem toch de kamer te verlaten toen ze ermee praatte. Ook nu vermoeden mensen snel iemand achter een chatbot.']] },
   { vraag: 'Een chatbot zei tegen de een dat hij bang was voor de dood, en tegen de ander dat hij geen persoon was. Wat leer je daarvan?', naar: 'praat',
     goed: ['Wat hij over zichzelf zegt, bewijst niet of hij iets ervaart', 'Het antwoord hangt af van hoe je vraagt. Je kunt de twee uitspraken niet allebei geloven.'],
     fout: [['Dat hij loog tegen een van de twee', 'Liegen betekent dat je weet hoe het zit en iets anders zegt. Dat weten we hier juist niet.'], ['Dat hij van gedachten was veranderd, wat bewijst dat hij echt nadenkt', 'Een ander antwoord op een andere vraag is nog geen bewijs voor nadenken.']] },

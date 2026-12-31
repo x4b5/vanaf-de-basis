@@ -45,7 +45,7 @@
   function zegHeet() {
     const t = temp(), m = MERK.reduce((a, b) => Math.abs(Math.log(b[0] / t)) < Math.abs(Math.log(a[0] / t)) ? b : a), scheel = t / m[0];
     $('o-heet').textContent = graden(t);
-    $('heet-tekst').textContent = `${scheel > 1.25 ? 'Heter dan ' : scheel < 0.8 ? 'Nog kouder dan ' : 'Zo heet als '}${m[1]}. Op een thermometer waar kokend water 1 millimeter hoog staat, staat dit ${hoogte(t)} hoog.`;
+    $('heet-tekst').textContent = `${scheel > 1.25 ? 'Heter dan ' : scheel < 0.8 ? 'Minder heet dan ' : 'Ongeveer de temperatuur van '}${m[1]}. Op een thermometer waar kokend water 1 millimeter hoog staat, staat dit ${hoogte(t)} hoog.`;
   }
   function vat(dt) {
     const { c, b, h } = canvas(el), f = schuif.value / 1000, snel = 0.02 + f * f * 1.1, plasma = Math.max(0, Math.min(1, (f - 0.36) / 0.12));
@@ -58,7 +58,9 @@
       c.strokeStyle = 'rgb(255 79 200 / .35)'; c.lineWidth = 9; c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(d.h) * s, y - Math.sin(d.h) * s); c.stroke();
       c.lineWidth = 2.5; c.strokeStyle = INKT;
       // eerst zit het elektron om de kern, later vliegt het los
-      const los = r + 5 + plasma * 22, ex = x + Math.cos(d.h * 3 + performance.now() / 260) * los, ey = y + Math.sin(d.h * 3 + performance.now() / 260) * los;
+      const los = r + 5 + plasma * 22; let ex = x + Math.cos(d.h * 3 + performance.now() / 260) * los, ey = y + Math.sin(d.h * 3 + performance.now() / 260) * los;
+      const w = (p, q) => { const u = ((p + q) % 2 + 2) % 2; return u < 1 ? u : 2 - u; }, nu = performance.now() / 1000;
+      ex += (16 + w(d.h, nu * 0.9 * Math.cos(d.h * 5)) * (b - 32) - ex) * plasma; ey += (16 + w(d.h * 1.7, nu * 0.9 * Math.sin(d.h * 5)) * (h - 32) - ey) * plasma;
       c.fillStyle = '#ff4fc8'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke();
       c.fillStyle = '#3d8bff'; c.beginPath(); c.arc(ex, ey, 4, 0, 7); c.fill();
     }

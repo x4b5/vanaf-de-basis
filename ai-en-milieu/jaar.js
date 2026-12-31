@@ -41,8 +41,8 @@
       svg.setAttribute('viewBox', `0 0 ${b} ${f1(y + 6)}`); svg.innerHTML = s;
     }
     const pct = ai.kg / C.VOETAFDRUK * 100, km = ai.kg / 0.196;
-    $('jaar-tekst').innerHTML = ai.kg === 0 ? 'Zonder AI blijft de rest gewoon staan. Zet een schuif bij AI open.' :
-      `Jouw AI kost ${C.nl(ai.kwh)} kWh per jaar en geeft <b>${C.gewicht(ai.kg)} CO₂</b>. Dat is evenveel als ${C.nl(km, km < 10 ? 1 : 0)} kilometer rijden, en ${C.nl(pct, pct < 0.1 ? 3 : 2)} procent van een gemiddelde Nederlandse voetafdruk.` + (zonder > 0 ? (ai.kg > zonder ? ' Het is meer dan de andere vier samen.' : ` De andere vier geven samen ${C.grof(zonder / ai.kg)} keer zoveel.`) : '');
+    $('jaar-tekst').innerHTML = ai.kg === 0 ? 'Je hebt nu geen AI-gebruik ingevuld. Verschuif een schuif bij AI om de uitstoot daarvan te zien.' :
+      `Jouw AI kost ${C.nl(ai.kwh)} kWh per jaar en geeft <b>${C.gewicht(ai.kg)} CO₂</b>. Dat is evenveel als ${C.nl(km, km < 10 ? 1 : 0)} kilometer rijden, en ${C.nl(pct, pct < 0.1 ? 3 : 2)} procent van een gemiddelde Nederlandse voetafdruk.` + (zonder > 0 ? (ai.kg > zonder ? ' Het is meer dan autorijden, vliegen, rundvlees en douchen samen.' : ` Autorijden, vliegen, rundvlees en douchen geven samen ${C.grof(zonder / ai.kg)} keer zoveel.`) : '');
   }
   bij(teken);
 

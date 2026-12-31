@@ -3,8 +3,8 @@
   'use strict';
 
   /* De zaal. staat[i] is waar als de persoon op rij i staat; rij 0 zit vooraan.
-     Zicht: 0 = niets, 1 = goed, 2 = goed met iets extra. Staan kost een halve punt (zere benen). */
-  const zicht = (staat, i) => { const voor = staat.slice(0, i).some(Boolean); return staat[i] ? (voor || !i ? 1 : 2) : voor ? 0 : 1; };
+     Zicht: 0 = niets, 1 = goed. Staan kost een halve punt (zere benen). Alleen wie achter een staande persoon zit, wint er dus iets mee om zelf op te staan. */
+  const zicht = (staat, i) => staat[i] || !staat.slice(0, i).some(Boolean) ? 1 : 0;
   const waarde = (staat, i) => zicht(staat, i) - (staat[i] ? 0.5 : 0);
   const zouStaan = (staat, i) => { const a = staat.slice(), b = staat.slice(); a[i] = true; b[i] = false; return waarde(a, i) > waarde(b, i); };
 

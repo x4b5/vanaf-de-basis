@@ -8,7 +8,7 @@
     { n: 2, naam: 'Rekenchips', wh: 0.14, kleur: AI, tekst: 'De grafische chips doen de vermenigvuldigingen van het model. Meer dan de helft van alle energie gaat hierheen. In deze chips ontstaat ook de meeste warmte.' },
     { n: 3, naam: 'Processor en geheugen', wh: 0.06, kleur: '#9aa4ff', tekst: 'De gewone processor en het werkgeheugen regelen het verkeer: vragen verdelen, gegevens klaarzetten, antwoorden versturen. Samen een kwart van het verbruik.' },
     { n: 4, naam: 'Reserve', wh: 0.02, kleur: '#c9b6a3', tekst: 'Een deel van de machines staat klaar voor drukke momenten of storingen. Ook stilstaand gebruiken ze stroom. Veel metingen laten dit deel weg.' },
-    { n: 5, naam: 'Koeling en verlies', wh: 0.02, kleur: '#ff9a8f', tekst: 'Pompen, ventilatoren en het omzetten van stroom. Bij Google is dit nog maar 8 procent. In oudere datacenters kan het veel meer zijn.' },
+    { n: 5, naam: 'Koeling en verlies', wh: 0.02, kleur: '#ff9a8f', tekst: 'Dit is de stroom voor pompen en ventilatoren, en het verlies bij het omzetten van stroom. Bij Google is dit nog maar 8 procent. In oudere datacenters kan het veel meer zijn.' },
     { n: 6, naam: 'Water', tekst: 'In de koeltoren verdampt water en dat voert warmte af. Google komt op 0,26 milliliter per vraag, ongeveer vijf druppels. Er bestaan ook gesloten systemen. Die verdampen bijna niets, maar gebruiken vaak meer stroom.' },
     { n: 7, naam: 'Noodstroom', tekst: 'Dieselgeneratoren nemen het over als het net uitvalt. Ze draaien weinig, maar moeten wel geregeld worden getest. Dat geeft lokaal uitlaatgassen.' },
   ];
@@ -105,7 +105,7 @@
   }
   function kiesTaak(id) {
     taak = id; zetTaak(id); const t = C.TAKEN.find(x => x.id === id);
-    $('ladder-tekst').innerHTML = `<b>${t.naam}: ongeveer ${C.nl(t.wh)} wattuur</b> (schattingen van ${C.nl(t.van)} tot ${C.nl(t.tot)}). ${t.uitleg}${id === 'kort' ? '' : ` Dat is ${C.grof(t.wh / 0.34)} keer een kort antwoord.`} Een ledlamp van 8 watt brandt er ${duur(t.wh / 8 * 60)} op.`;
+    $('ladder-tekst').innerHTML = `<b>${t.naam}: ongeveer ${C.nl(t.wh)} wattuur</b> (schattingen van ${C.nl(t.van)} tot ${C.nl(t.tot)}). Dat is ${id === 'kort' ? '' : `${C.grof(t.wh / 0.34)} keer zoveel als een kort antwoord, en `}genoeg om een ledlamp van 8 watt ${duur(t.wh / 8 * 60)} te laten branden. ${t.uitleg}`;
     ladder();
   }
   const duur = min => min >= 60 ? C.nl(min / 60, min < 600 ? 1 : 0) + ' uur' : C.nl(min, min < 10 ? 1 : 0) + ' minuten';

@@ -19,8 +19,8 @@
     t += T.pad(`M${f1(x(s))} ${y - 14}V${y + 14}`, 'none', 6, T.INKT) + (meting ? '' : T.tekst(x(s), y - 24, 'S', 18, 'font-weight="800"'));
     svg.innerHTML = t; ID.forEach(i => { $('o-' + i).textContent = hoek(i) + '°'; });
     $('chsh-som').innerHTML = `S = ${PAREN.map(([p, q, k], i) => `${i ? (k > 0 ? ' + ' : ' − ') : ''}${E(hoek(p), hoek(q)) < 0 ? '(' + T.vast(E(hoek(p), hoek(q))) + ')' : T.vast(E(hoek(p), hoek(q)))}`).join('')} = <b>${T.vast(s)}</b>`;
-    $('chsh-tekst').textContent = meting ? `${meting[2]} paren gemeten: S = ${T.vast(meting[0])} ± ${T.vast(meting[1])}. ${meting[0] - 2 * meting[1] > 2 ? 'Dat ligt duidelijk boven 2.' : meting[0] > 2 ? 'Boven 2, maar de foutmarge is nog groot. Meer paren maken hem kleiner.' : 'Deze steekproef komt niet boven 2 uit.'}`
-      : Math.abs(s) > 2.82 ? 'De theorie voorspelt 2,83. Hoger laat de quantummechanica niet toe. Controleer het met een meting.' : Math.abs(s) > 2.005 ? 'Hoger dan 2. Met antwoorden die vooraf vastliggen is dit niet te halen.' : 'S komt niet boven 2 uit. Bij deze richtingen kan de handschoenverklaring nog kloppen.';
+    $('chsh-tekst').textContent = meting ? `${meting[2]} paren gemeten: S = ${T.vast(meting[0])} ± ${T.vast(meting[1])}. ${meting[0] - 2 * meting[1] > 2 ? 'Dat ligt duidelijk boven 2.' : meting[0] > 2 ? 'Dat is iets boven 2, maar het verschil is klein vergeleken met de foutmarge. Het kan dus toeval zijn.' : 'Deze steekproef komt niet boven 2 uit.'}`
+      : Math.abs(s) > 2.82 ? 'Voor deze richtingen voorspelt de theorie een score van 2,83. Dat is het hoogste wat met verstrengeling kan. Meet nu 245 paren en kijk of het klopt.' : Math.abs(s) > 2.005 ? 'De voorspelde score is hoger dan 2. Als de uitkomsten vooraf vastlagen, zou dat niet kunnen.' : 'S komt niet boven 2 uit. Bij deze richtingen kan de handschoenverklaring nog kloppen.';
   }
   function proef(n) {
     const som = [0, 0, 0, 0], tel = [0, 0, 0, 0];
