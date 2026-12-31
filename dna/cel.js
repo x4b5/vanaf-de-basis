@@ -42,9 +42,10 @@
       s += bordje({ x: x + (smal ? 8 : 0), y, n: c, naam: smal ? '' : DELEN[c][0], naar: [a, b], maat, aan: c === plek });
     });
     svg.innerHTML = s;
-    $('bloed').innerHTML = vak(0, 0, 760, 74, '#ff9f92') + vak(0, 10, 760, 54, '#fff0e6') + reeks(19, i => { const z = toeval(i + 2)(), krom = z > (f - 0.12) * 2.6 + 0.12; return bloedcel(28 + i * 39, 30 + (i % 3) * 7, 15, krom, krom ? z * 300 : 0); });
+    const q2 = toeval(1), lot = Array.from({ length: 19 }, () => q2());
+    $('bloed').innerHTML = vak(0, 0, 760, 74, '#ff9f92') + vak(0, 10, 760, 54, '#fff0e6') + reeks(19, i => { const z = lot[i], krom = z > 0.2 + (f - 0.06) * 2; return bloedcel(28 + i * 39, 30 + (i % 3) * 7, 15, krom, krom ? z * 300 : 0); });
     $('fabriek-tekst').textContent = geknipt
-      ? (m < 4 ? 'De rem is weg. Op deze leeftijd maakt dat nog niets uit, want het foetale gen staat al aan.' : 'Het foetale gen levert ongeveer 44 procent van het hemoglobine. De mutatie zit er nog, maar bijna alle cellen blijven rond.')
+      ? (m < 3 ? 'De rem is weg. Op deze leeftijd maakt dat nog niets uit, want het foetale gen staat al aan.' : 'Het foetale gen levert ongeveer 44 procent van het hemoglobine. De mutatie zit er nog, maar bijna alle cellen blijven rond.')
       : f > 0.4 ? 'Het foetale gen levert een groot deel van het hemoglobine. Het kind heeft sikkelcelziekte, maar nog weinig klachten.'
         : f > 0.2 ? 'De rem komt op het foetale gen en het volwassen gen neemt het over. De eerste cellen worden krom.' : 'Bijna al het hemoglobine komt nu van het volwassen gen, met de mutatie. Veel cellen worden krom.';
     $('knip-rem').textContent = geknipt ? 'Zet de rem terug' : 'Schakel de rem uit';
@@ -88,7 +89,7 @@
 
   /* ---- 5. wie erft de verandering ---- */
   const CEL = {
-    lever: { eigen: 'lever', kop: 'Alleen deze ene persoon', tekst: 'In 2025 werd KJ behandeld, een baby in Philadelphia. Door een zeldzame mutatie kon zijn lever het giftige ammoniak niet omzetten. Artsen ontwikkelden binnen een half jaar een middel voor hem alleen: een base editor, die één letter omzet, verpakt in vetdeeltjes die naar de lever gaan. Een jaar later liep en praatte hij. Hij is niet genezen, maar verdraagt meer eiwit en heeft minder medicijnen nodig. Eventuele kinderen erven de verandering naar verwachting niet.' },
+    lever: { eigen: 'lever', kop: 'Alleen deze ene persoon', tekst: 'In 2025 werd in Philadelphia een baby behandeld die in het nieuws KJ heet. Door een zeldzame mutatie kon zijn lever het giftige ammoniak niet omzetten. Artsen ontwikkelden binnen een half jaar een middel voor hem alleen: een base editor, die één letter omzet, verpakt in vetdeeltjes die naar de lever gaan. Een jaar later liep en praatte hij. Hij is niet genezen, maar verdraagt meer eiwit en heeft minder medicijnen nodig. Eventuele kinderen erven de verandering naar verwachting niet.' },
     bloed: { eigen: 'bloed', kop: 'Alleen deze ene persoon', tekst: 'Dit is de behandeling van sikkelcelziekte. De verandering zit in de stamcellen in het merg en in het bloed dat daaruit ontstaat, niet in eicellen of zaadcellen. De sikkelmutatie zelf kan dus nog steeds worden doorgegeven.' },
     embryo: { eigen: 'alles', kop: 'Deze persoon, en misschien iedereen erna', tekst: 'Alle cellen van het lichaam komen voort uit het embryo, ook de eicellen of zaadcellen. Is één van de twee kopieën veranderd, dan heeft elk kind een kans van 50 procent om die te erven. In 2018 werd in China een tweeling geboren uit embryo’s die de onderzoeker He Jiankui had bewerkt, met als doel bescherming tegen hiv. De beoogde verandering werd niet bereikt en hij kreeg drie jaar celstraf. In Nederland is dit verboden zodra er een zwangerschap uit volgt.' }
   };
@@ -112,7 +113,7 @@
     svg.setAttribute('viewBox', `0 0 ${b} 400`); svg.innerHTML = s;
     const n = wie.filter(Boolean).length, o = klein.filter(Boolean).length;
     $('erf-kop').textContent = CEL[cel].kop; $('erf-verhaal').textContent = CEL[cel].tekst;
-    $('erf-tekst').textContent = alles ? `In deze trekking dragen ${n} van de 3 kinderen en ${o} van de 6 kleinkinderen de verandering.` : 'Kinderen en kleinkinderen erven niets van de behandeling.';
+    $('erf-tekst').textContent = alles ? `Elk kind van iemand met de verandering heeft 50 procent kans om haar te erven. Bij deze loting kregen ${n} van de 3 kinderen en ${o} van de 6 kleinkinderen de verandering.` : 'Kinderen en kleinkinderen erven deze verandering naar verwachting niet.';
     $('erf-weer').hidden = !alles;
     document.querySelectorAll('#cellen button').forEach(k => k.setAttribute('aria-pressed', k.dataset.cel === cel));
   }

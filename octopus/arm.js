@@ -59,7 +59,7 @@
     const p = w('t-plek'), d = bijDing(p), W = maat($('t-svg'), 250); $('t-pak').disabled = $('t-laat').disabled = !d;
     if (W) {
       const x = v => 20 + (W - 40) * v / 100, r = W < 500 ? 20 : 30; let s = vak(0, 0, W, 250, '#4a2a44') + pad(`M0 0H${W}V50Q${W * .8} 84 ${W * .55} 60T0 70Z`, '#6d4a63') + pad(`M0 250V208Q${W * .3} 196 ${W * .6} 210T${W} 204V250Z`, '#6d4a63');
-      DING.forEach((q, i) => { const k = i in keus; s += k ? tekenDing(i, x(q.x), 186, r / 30) : `<ellipse cx="${f1(x(q.x))}" cy="188" rx="${r}" ry="${r * .8}" fill="#5c3854"/><text x="${f1(x(q.x))}" y="194" text-anchor="middle" style="font-size:18px;fill:#fff">?</text>`; });
+      DING.forEach((q, i) => { const k = i in keus; s += k ? tekenDing(i, x(q.x), 186, r / 30) : `<ellipse cx="${f1(x(q.x))}" cy="188" rx="${r}" ry="${r * .8}" fill="#5c3854" class="vraag"/><text x="${f1(x(q.x))}" y="194" text-anchor="middle" style="font-size:18px;fill:#fff">?</text>`; });
       const L = [[-20, 96], [x(p) * .5, 92], [x(p) - 10, 104], [x(p), 128], [x(p) + (d ? 6 : 14), d ? 160 : 146]]; const P = window.Teken.langs(L, 44, 70, .3); s += arm(P, -1) + pad(midden(P, 0, .97), 'none', 4, K.zenuw);
       $('t-svg').innerHTML = s;
     }

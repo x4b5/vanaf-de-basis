@@ -16,7 +16,7 @@ window.EINDTOETS = { pagina: 'notenleer', vragen: [
     goed: ['Een melodie zingen die ze nog nooit hadden gehoord', 'De oude tekens zeiden hooguit of het omhoog of omlaag ging, niet hoe ver. Daarom moest iemand alles voorzingen.'],
     fout: [['Zien hoe lang elke toon moest duren', 'Dat stond er toen nog niet bij. De vorm van een noot kreeg pas in de dertiende eeuw die betekenis.'], ['Met een groep tegelijk zingen', 'Samen zingen deden monniken al lang. Ze leerden de melodieën alleen op het gehoor.']] },
   { vraag: 'Vader Jacob kun je zingen als canon: een tweede groep begint later met hetzelfde liedje. Waarom klinkt dat niet als een puinhoop?', naar: 'samen',
-    goed: ['Op bijna elke tel zingen de groepen tonen die samen één akkoord vormen', 'Een akkoord is een groep tonen die goed samengaat. Het hele lied draait om C, E en G.'],
+    goed: ['Op de meeste tellen zingen de groepen tonen die samen één akkoord vormen', 'Een akkoord is een groep tonen die goed samengaat. Het hele lied draait om C, E en G.'],
     fout: [['De groepen zingen steeds precies dezelfde toon', 'Ze zijn op een andere plek in het lied, dus vaak zingen ze verschillende tonen. Die passen alleen bij elkaar.'], ['Elk liedje kun je zo over zichzelf zingen', 'Bij de meeste liedjes botsen de tonen dan. Het moet erop gemaakt zijn.']] },
   { vraag: 'De componist Mahler maakte van Vader Jacob een treurmars. Maakt mineur, de ladder met een lagere derde toon, muziek vanzelf droevig?', naar: 'mineur',
     goed: ['Nee, traag, laag en zacht spelen doet minstens zoveel', 'Veel dansmuziek staat in mineur. En waar mensen weinig westerse muziek kennen, vond onderzoek geen overtuigend verschil met majeur.'],

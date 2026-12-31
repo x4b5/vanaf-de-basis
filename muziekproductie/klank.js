@@ -137,11 +137,11 @@
       { cents: [10, -14, 8, 0, -9, 6], hard: [0.55, 0.5, 0.6, 0.45, 0.5, 0.6], ms: [120, 150, 170, 140, 160, 90], oordeel: 1, zin: 'Zuiver, maar te laat en te zacht. Op weg naar het eind is de energie weg.' }],
     [{ cents: [-30, 40, -45, 35, -50, 30, -40], hard: [1, 0.7, 1, 0.6, 1.1, 0.8, 0.7], oordeel: 1, zin: 'Zwalkt om de noten heen.' },
       { cents: [8, -6, 10, 12, -8, 5], hard: [1, 0.85, 1.1, 0.85, 0.8, 1], oordeel: 2, zin: 'Raak, en de lange laatste noot blijft staan.' },
-      { cents: [12, -10, 15, 10, -8, 6, 5], hard: [1, 0.9, 1.05, 0.9, 1, 0.8, 0.9], bons: 3.1, oordeel: 0, zin: 'Mooi gezongen, maar iemand stoot tegen de standaard.' },
+      { cents: [12, -10, 15, 10, -8, 6, 5], hard: [1, 0.9, 1.05, 0.9, 1, 0.8, 0.9], bons: 3.1, oordeel: 0, zin: 'Mooi gezongen, maar iemand stoot tegen de microfoonstandaard en dat hoor je.' },
       { cents: [-18, 25, -30, 40, 35, -28], hard: [1, 0.8, 1, 0.8, 0.8, 1.05], oordeel: 1, zin: 'Vol overtuiging, een paar noten naast de toon. Dat is te corrigeren.' }],
     [{ cents: [5, 9, -4, 8, -7, 5, 9], hard: [0.6, 0.5, 0.65, 0.5, 0.6, 0.5, 0.5], ms: [-90, -70, -80, -60, -85, -60, -70], oordeel: 1, zin: 'Zuiver, maar steeds te vroeg.' },
       { cents: [15, -20, 25, 0, 10, -60], hard: [1.1, 1, 1.1, 0.8, 0.9, 0.7], bons: 5.2, oordeel: 0, zin: 'Goed op weg, tot de bons halverwege de laatste noot.' },
-      { cents: [18, -12, 22, 14, -10, 12, -8], hard: [1.05, 0.95, 1.2, 1, 1, 0.8, 0.95], oordeel: 2, zin: 'De hoogste noot komt eruit zoals bedoeld. Dit is hem.' },
+      { cents: [18, -12, 22, 14, -10, 12, -8], hard: [1.05, 0.95, 1.2, 1, 1, 0.8, 0.95], oordeel: 2, zin: 'De hoogste noot komt er zuiver en krachtig uit. Dit is de beste van de drie.' },
       { cents: [4, -5, 6, 8, -4, 3], hard: [0.95, 0.8, 1, 0.8, 0.9, 1.05], oordeel: 2, zin: 'Zuiver, op tijd, en het eind blijft staan.' }],
   ];
   const zinnen = {};

@@ -9,8 +9,8 @@
     const n = Number($('aantal').value), her = document.querySelector('input[name=herkomst]:checked').value, gif = $('spuit').checked, straks = document.querySelector('input[name=wanneer]:checked').value === 'straks';
     if (her === 'vreemd') return { etiket: true, zaad: true, kop: 'Strenge regels', tekst: 'De plant bevat DNA van een soort waarmee een tomaat niet kan kruisen. Daarvoor blijven de bestaande regels gelden: een risicobeoordeling, een vergunning en een vermelding op het etiket.' };
     if (!straks) return { etiket: true, zaad: true, kop: 'Strenge regels', tekst: 'Tot 17 juli 2028 telt de omvang van de aanpassing niet mee. Ook bij één veranderde letter zijn een vergunning en een etiket nodig.' };
-    if (gif || n > 20) return { etiket: true, zaad: true, kop: 'Strengere regels', tekst: (gif ? 'Een plant die tegen onkruidverdelger kan, valt nooit onder de lichtere regels, hoe klein de aanpassing ook is.' : 'Meer dan twintig aanpassingen is te veel voor de lichtere categorie.') + ' Hij heeft een vergunning nodig en het moet op het etiket.' };
-    return { etiket: false, zaad: true, kop: 'Lichtere regels', tekst: 'De EU ziet deze tomaat als gelijkwaardig aan een plant uit gewone veredeling. Na een controle gelden er geen extra eisen meer. Op de zak met zaad staat de techniek vermeld, op de verpakking in de winkel niet.' };
+    if (gif || n > 20) return { etiket: true, zaad: true, kop: 'Strenge regels', tekst: (gif ? 'Een plant die tegen onkruidverdelger kan, valt nooit onder de lichtere regels, hoe klein de aanpassing ook is.' : 'Meer dan twintig aanpassingen is te veel voor de lichtere categorie.') + ' Er is een vergunning nodig, en op het etiket moet staan dat het product genetisch gemodificeerd is.' };
+    return { etiket: false, zaad: true, kop: 'Lichtere regels', tekst: 'De EU ziet deze tomaat als gelijkwaardig aan een plant uit gewone veredeling. Na een controle is er geen vergunning meer nodig. Op de zak met zaad staat de techniek vermeld, op de verpakking in de winkel niet.' };
   }
   function tekenRegels() {
     const o = oordeel(), n = Number($('aantal').value);
@@ -35,7 +35,7 @@
     ['De bloedcellen van een volwassene', 'die ernstig ziek is door sikkelcelziekte', 'Mag. Het middel is in februari 2024 in Europa goedgekeurd. Het Zorginstituut wil het pas in het basispakket als de prijs flink daalt.', true],
     ['De lever van een zieke baby', 'met een middel dat maar bij één kind past', 'Kan alleen als onderzoek. In de Verenigde Staten kreeg de eerste baby het in 2025.', true],
     ['Een embryo met een dodelijke ziekte', 'zodat ook de nakomelingen gezond blijven', 'Mag niet. De Embryowet verbiedt het als er een zwangerschap uit komt.', false],
-    ['Een embryo, voor een langer kind', 'zonder medische reden', 'Mag niet. Het kan ook niet: ruim twaalfduizend plaatsen in het DNA hangen samen met lengte.', false]
+    ['Een embryo, voor een langer kind', 'zonder medische reden', 'Mag niet. Het kan ook niet: met lengte hangen ruim twaalfduizend plaatsen in het DNA samen, die elk maar een klein beetje uitmaken. Eén aanpassing maakt een kind dus niet merkbaar langer.', false]
   ];
   const keus = GRENS.map(() => null);
   $('grens').innerHTML = GRENS.map((g, i) => `<li data-i="${i}"><p><b>${g[0]}</b> ${g[1]}</p><div class="twee" role="group" aria-label="${g[0]}"><button type="button" data-k="1" aria-pressed="false">Toestaan</button><button type="button" data-k="0" aria-pressed="false">Niet toestaan</button></div><p class="nl" aria-live="polite" hidden><b>Nu in Nederland:</b> ${g[2]}</p></li>`).join('');

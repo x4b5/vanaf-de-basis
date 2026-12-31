@@ -35,7 +35,7 @@
     $('eps-uit').textContent = $('eps').value + '%'; $('respons-uit').textContent = 'dag ' + dag;
     $('baan').innerHTML = [0, 3, 6].map(e => `<path d="M40 ${y(10 ** e)}H390" stroke="${C.inkt}" stroke-opacity=".18"/><text x="34" y="${y(10 ** e) + 4}" text-anchor="end">10<tspan dy="-5" font-size="10">${e}</tspan></text>`).join('') + [0, 4, 8, 12, 16].map(d => `<text x="${x(d)}" y="150" text-anchor="middle">${d}</text>`).join('') + lijn(baan.map(p => [x(p[0]), y(p[1])]), C.stekel) + lijn(baan.map(p => [x(p[0]), 132 - p[2] * 118]), C.anti, 1) + `<path id="nu-lijn" d="" stroke="${C.inkt}" stroke-width="2"/>`;
     const deel = 1 - U / U0;
-    zeg('model-tekst', r < 1 ? 'Het virus komt niet op gang. Er zijn al zoveel antistoffen dat elke besmette cel gemiddeld minder dan één andere besmet.' : top > 1e7 ? `De piek ligt rond de 10<sup>${Math.round(Math.log10(top))}</sup> virusdeeltjes per milliliter. Bijna alle cellen die het virus kan bereiken, raken besmet. De antistoffen komen te laat.` : `Je raakt wel besmet, maar de piek is ongeveer ${getal(Number((PIEK / top).toPrecision(1)))} keer lager dan zonder afweer. Van de bereikbare cellen raakt ${deel < .001 ? 'minder dan 0,1%' : pct(deel, deel < .01 ? 1 : 0)} besmet.`, r < 1 ? 'ok' : top > 1e7 ? 'fout' : '');
+    zeg('model-tekst', r < 1 ? 'Het virus komt niet op gang. Er zijn al zoveel antistoffen dat elke besmette cel gemiddeld minder dan één andere besmet.' : top > 1e7 ? `De piek ligt rond de 10<sup>${Math.round(Math.log10(top))}</sup> virusdeeltjes per milliliter. Bijna alle cellen die het virus kan bereiken, raken besmet. De antistoffen komen te laat.` : `Je raakt wel besmet, maar de piek is ongeveer ${getal(Number((PIEK / top).toPrecision(1)))} keer lager dan wanneer je afweer het virus nog niet kent. Van de cellen die het virus kan bereiken, raakt ${deel < .001 ? 'minder dan 0,1%' : pct(deel, deel < .01 ? 1 : 0)} besmet.`, r < 1 ? 'ok' : top > 1e7 ? 'fout' : '');
     $('model-r').innerHTML = `Reproductiegetal bij besmetting: ${getal(R0, 1)} × (1 − ${getal(start, 2)}) = <b>${getal(r, 1)}</b>. Besmet: ${pct(deel, deel < .01 ? 2 : 0)} van de vatbare cellen.`; dagzet();
   }
   function dagzet() { const d = Number($('dag').value), [, v, e] = baan[Math.min(baan.length - 1, Math.round(d * 10))], x = 40 + d / DAGEN * 350; S.dag = d; S.ziek = klem((Math.log10(Math.max(v, 1)) - .5) / 7); S.anti = e; $('dag-uit').textContent = 'dag ' + String(d).replace('.', ','); $('nu-lijn').setAttribute('d', `M${x} 10V132`); Z.teken(); }
@@ -45,9 +45,9 @@
 
   /* ---- 2. platforms ---- */
   const SPUIT = {
-    zwak: ['Een virus dat zich nog kan vermeerderen, maar je nauwelijks ziek maakt. Het gedraagt zich als een echte besmetting en is dus vanzelf verdacht. De bescherming is vaak sterk en duurt lang.', 'Niet geschikt bij een ernstig verzwakte afweer of in de zwangerschap. Voorbeelden: BMR, waterpokken, gele koorts.', 'Het virus besmet cellen, dus het antigeen verschijnt op MHC I én MHC II. Zijn eigen RNA of DNA activeert het aangeboren afweersysteem.'],
+    zwak: ['Een virus dat zich nog kan vermeerderen, maar je nauwelijks ziek maakt. Het gedraagt zich als een echte besmetting en is dus vanzelf verdacht. De bescherming is vaak sterk en duurt lang.', 'Niet geschikt bij een ernstig verzwakte afweer of in de zwangerschap. Voorbeelden: de vaccins tegen bof, mazelen en rodehond (samen de BMR-prik), tegen waterpokken en tegen gele koorts.', 'Het virus besmet cellen, dus het antigeen verschijnt op MHC I én MHC II. Zijn eigen RNA of DNA activeert het aangeboren afweersysteem.'],
     dood: ['Hele virusdeeltjes, onschadelijk gemaakt met bijvoorbeeld formaldehyde. Ze besmetten geen cellen meer. Je hebt daardoor vaak meer prikken nodig.', 'Voorbeeld: de prik tegen polio.', 'Het antigeen komt vooral van buiten op MHC II. De respons bestaat vooral uit CD4-T-cellen en antistoffen. De behandeling kan epitopen, de herkenningsplekken, vervormen.'],
-    stuk: ['Eén gezuiverd eiwit van het virus. Dat is op zichzelf niet verdacht. Daarom gaat er een hulpstof bij die de afweer wekt, een <b>adjuvans</b>. Dat is bijvoorbeeld een aluminiumzout.', 'Voorbeelden: hepatitis B en HPV.', 'Geeft weinig CD8-T-cellen. De eiwitten worden meestal in gist- of insectencellen gemaakt. Bij HPV vormen ze lege virusmantels.'],
+    stuk: ['Eén gezuiverd eiwit van het virus. Dat is op zichzelf niet verdacht. Daarom gaat er een hulpstof bij die de afweer wekt, een <b>adjuvans</b>. Dat is bijvoorbeeld een aluminiumzout.', 'Voorbeelden: de vaccins tegen hepatitis B, een leverontsteking, en tegen HPV, een virus dat onder meer baarmoederhalskanker kan veroorzaken.', 'Geeft weinig CD8-T-cellen. De eiwitten worden meestal in gist- of insectencellen gemaakt. Bij HPV vormen ze lege virusmantels.'],
     mrna: ['Alleen de bouwinstructie voor één eiwit. Je eigen cellen maken het antigeen. Het vetdeeltje eromheen geeft het teken van gevaar.', 'Moet koud bewaard worden en geeft vrij vaak korte klachten. Voorbeelden: de vaccins tegen COVID-19 van Pfizer/BioNTech en Moderna.', 'Het antigeen komt via het cytosol op MHC I, en na afgifte of celdood ook op MHC II. Het lipidedeeltje werkt zelf als adjuvans.']
   };
   alle('#soort button').forEach(b => b.addEventListener('click', () => { S.soort = b.dataset.soort; druk(alle('#soort button'), b); const [t, v, d] = SPUIT[S.soort]; zeg('soort-tekst', t); $('soort-bij').textContent = v; $('soort-diep').textContent = d; speel(900, f => { S.vol = f; Z.teken(); }); }));
@@ -55,7 +55,7 @@
   /* ---- 3. de cel in ---- */
   const CELTEKST = {
     los: ['Enzymen buiten de cel knippen het RNA in stukken. Wat heel blijft, komt niet binnen: de streng is groot en negatief geladen, en kan niet door de vette wand van de cel.', 'fout'],
-    vet: ['De wand van de cel stulpt naar binnen en neemt het deeltje op in een blaasje, het <b>endosoom</b>. Daar moet het RNA nog uit. Bij een vergelijkbaar deeltje lukte dat maar 1 tot 2%.', 'ok'],
+    vet: ['De wand van de cel stulpt naar binnen en neemt het deeltje op in een blaasje, het <b>endosoom</b>. Daar moet het RNA nog uit. Bij een vergelijkbaar deeltje kwam maar 1 tot 2% van het RNA vrij.', 'ok'],
     kern: ['Het blijft buiten de kern. Om naar binnen te gaan is een signaal nodig dat dit molecuul niet heeft. Het hoeft er ook niet heen, want de ribosomen zitten buiten de kern.', '']
   };
   alle('#cel-proef button').forEach(b => b.addEventListener('click', () => {
@@ -66,10 +66,10 @@
   /* ---- 4. het lipidenanodeeltje ---- */
   const DEELTEKST = [
     'De bouwinstructie: één streng van 4.284 letters, sterk negatief geladen.',
-    'Het vet dat van lading wisselt, bij dit vaccin <b>ALC-0315</b>. Positief houdt het RNA vast, neutraal valt het in het bloed niet op. Het is bijna de helft van alle vetmoleculen.',
+    'Het vet dat van lading wisselt. In het vaccin van Pfizer/BioNTech heet het <b>ALC-0315</b>. Bij het maken van het vaccin is het positief geladen, zodat het negatieve RNA eraan hecht. In het bloed is het vrijwel neutraal en valt het deeltje niet op. Het is bijna de helft van alle vetmoleculen.',
     '<b>DSPC</b>, familie van de vetten in de wand van een cel. Het vormt mee de buitenlaag en houdt het deeltje stabiel.',
     '<b>Cholesterol</b> vult de gaten tussen de andere vetten en regelt hoe stijf het deeltje is.',
-    '<b>PEG</b>, een laagje haartjes dat voorkomt dat deeltjes aan elkaar plakken. Het wordt genoemd als mogelijke oorzaak van sommige allergische reacties. Bewezen is dat niet.'
+    '<b>PEG-lipide</b>, een vet met een lange keten die naar buiten steekt. Die ketens voorkomen dat deeltjes aan elkaar plakken. PEG wordt genoemd als mogelijke oorzaak van sommige allergische reacties, maar dat is niet bewezen.'
   ];
   $('delen').innerHTML = P.DELEN.map(([, naam], i) => `<button type="button" data-cijfer="${i + 1}"><b>${i + 1}</b>${naam}</button>`).join('');
   function deel(i) { S.deel = i; druk(alle('#delen button'), alle('#delen button')[i]); zeg('deel-tekst', DEELTEKST[i]); Z.teken(); }
@@ -79,7 +79,7 @@
     $('ph-uit').textContent = 'pH ' + pH.toFixed(1).replace('.', ','); $('pka-uit').textContent = 'pKa ' + pK.toFixed(1).replace('.', ',');
     $('zuur').innerHTML = `<rect x="${x(7.35)}" y="10" width="${x(7.45) - x(7.35)}" height="106" fill="${C.stekel}" opacity=".35"/><rect x="${x(5)}" y="10" width="${x(6.5) - x(5)}" height="106" fill="#ffe1d3"/><text x="${x(5.75)}" y="24" text-anchor="middle">endosoom</text><text x="${x(7.5)}" y="24">bloed</text><path d="M40 116H390" stroke="${C.inkt}" stroke-opacity=".3"/>` + [4, 5, 6, 7, 8, 9].map(p => `<text x="${x(p)}" y="134" text-anchor="middle">${p}</text>`).join('') + lijn(Array.from({ length: 51 }, (_, i) => { const p = 4 + i / 10; return [x(p), y(1 / (1 + 10 ** (p - pK)))]; }), '#e8590c') + `<circle cx="${x(pH)}" cy="${y(f)}" r="8" fill="#ffe04d" stroke="${C.inkt}" stroke-width="3"/>`;
     const bloed = 1 / (1 + 10 ** (7.4 - pK)), endo = 1 / (1 + 10 ** (5.5 - pK));
-    zeg('zuur-tekst', `Geladen: <b>${pct(f, f < .1 ? 1 : 0)}</b> bij deze pH. Met deze pKa is ${pct(bloed, bloed < .1 ? 1 : 0)} geladen in bloed en ${pct(endo)} in een laat endosoom. ${bloed > .3 ? 'Te veel lading in het bloed: het deeltje kleeft aan eiwitten en celmembranen.' : endo < .5 ? 'Te weinig lading in het endosoom: het RNA blijft opgesloten.' : 'Dat is de schakelaar die je zoekt.'}`, bloed > .3 || endo < .5 ? 'fout' : 'ok'); Z.teken();
+    zeg('zuur-tekst', `Geladen: <b>${pct(f, f < .1 ? 1 : 0)}</b> bij deze pH. Met deze pKa is ${pct(bloed, bloed < .1 ? 1 : 0)} geladen in bloed en ${pct(endo)} in een laat endosoom. ${bloed > .3 ? 'Te veel lading in het bloed: het deeltje kleeft aan eiwitten en celmembranen.' : endo < .5 ? 'Te weinig lading in het endosoom: het RNA blijft opgesloten.' : 'Er is weinig lading in het bloed en veel in het endosoom, en dat is wat je zoekt.'}`, bloed > .3 || endo < .5 ? 'fout' : 'ok'); Z.teken();
   }
   ['ph', 'pka'].forEach(i => $(i).addEventListener('input', zuur));
 
@@ -113,7 +113,7 @@
   }
   alle('#vermomming button').forEach((b, i) => b.addEventListener('click', () => {
     S.vermomd = i === 1; druk(alle('#vermomming button'), b); Z.teken();
-    zeg('vermom-tekst', S.vermomd ? 'Het ribosoom leest de aangepaste letter gewoon als U, maar de sensor TLR7 herkent hem slecht. Er komt minder ontsteking en veel meer eiwit.' : 'De sensor TLR7 herkent het RNA als vreemd en slaat alarm. De cel remt dan haar eiwitproductie. Het vaccin schakelt zo zichzelf uit.', S.vermomd ? 'ok' : 'fout');
+    zeg('vermom-tekst', S.vermomd ? 'Het ribosoom leest de aangepaste letter gewoon als U, maar de sensor TLR7 herkent hem slecht. Er komt minder ontsteking en veel meer eiwit.' : 'De sensor TLR7 herkent het RNA als vreemd en slaat alarm. De cel remt dan haar eiwitproductie. Daardoor levert het vaccin minder eiwit op.', S.vermomd ? 'ok' : 'fout');
   }));
 
   /* ---- 6. kinetiek van mRNA en eiwit: dm = -Lm, dE = km - GE ---- */
@@ -144,7 +144,7 @@
     const x = k => 20 + (5.5 - k) / 6.5 * 360, bak = Array(26).fill(0); pop.forEach(k => { bak[klem(Math.floor((5.5 - k) / .25), 0, 25)]++; }); const top = Math.max(20, ...bak);
     $('gc').innerHTML = bak.map((n, i) => `<rect x="${x(5.5 - i * .25)}" y="${112 - n / top * 92}" width="13" height="${n / top * 92}" fill="${P.tint(5.4 - i * .25)}" stroke="${n ? C.antiD : 'none'}" stroke-width="1"/>`).join('') + lijn(Array.from({ length: 53 }, (_, i) => { const k = 5.5 - i / 8; return [x(k), 112 - bezet(k) * 92]; }), C.stekel, 1) + `<path d="M20 112H380" stroke="${C.inkt}" stroke-opacity=".4"/>` + [[20, 'start', 'past slecht'], [380, 'end', 'past goed']].map(([q, a, t]) => `<text x="${q}" y="130" text-anchor="${a}">${t}</text>`).join('');
     const nu = spoor.at(-1), f = 10 ** (spoor[0] - (nu ?? 0));
-    zeg('gc-tekst', nu === null ? 'Uitgestorven. Met zo weinig antigeen kreeg geen enkele cel genoeg hulp. Begin opnieuw met meer.' : ronde ? f > 1.3 ? `Ronde ${ronde}: de middelste cel bindt nu <b>${getal(Number(f.toPrecision(2)))} keer sterker</b> dan bij het begin.` : `Ronde ${ronde}: nauwelijks beter dan bij het begin. Als iedereen hulp krijgt, is er geen selectie.` : 'Dit is het begin: geen enkele cel past goed.', nu === null ? 'fout' : f > 10 ? 'ok' : '');
+    zeg('gc-tekst', nu === null ? 'Uitgestorven. Met zo weinig antigeen kreeg geen enkele cel genoeg hulp. Begin opnieuw met meer.' : ronde ? f > 1.3 ? `Ronde ${ronde}: de middelste cel bindt nu <b>${getal(Number(f.toPrecision(2)))} keer sterker</b> dan bij het begin.` : `Ronde ${ronde}: de cellen passen niet of nauwelijks beter dan bij het begin. Speel nog een paar rondes. Verandert er dan nog steeds weinig, dan is er zoveel antigeen dat bijna elke cel hulp krijgt en er nauwelijks wordt geselecteerd.` : 'Dit is het begin: geen enkele cel past goed.', nu === null ? 'fout' : f > 10 ? 'ok' : '');
     $('gc-maat').innerHTML = `Antigeen: ${KD(Math.log10(AG()))}. ${nu === null ? '' : `Mediane K<sub>D</sub> van de cellen in de grafiek: <b>${KD(nu)}</b>. De horizontale as loopt van ongeveer 300 µM links tot 0,1 nM rechts. De stippellijn is θ.`}`; Z.teken();
   }
   $('gc-1').addEventListener('click', () => { gcRonde(); gcToon(); }); $('gc-5').addEventListener('click', () => { for (let i = 0; i < 5; i++) gcRonde(); gcToon(); }); $('gc-0').addEventListener('click', gcNieuw); $('ag').addEventListener('input', gcToon);
@@ -161,7 +161,7 @@
     $('ve-lat').innerHTML = `<path d="M20 34H380" stroke="${C.inkt}" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/><path d="M${x(laag)} 34H${x(hoog)}" stroke="${C.anti}" stroke-width="12" stroke-linecap="round"/><circle cx="${x(ve)}" cy="34" r="8" fill="#ffe04d" stroke="${C.inkt}" stroke-width="3"/>` + [-.5, 0, .5, 1].map(q => `<text x="${x(q)}" y="66" text-anchor="middle">${q < 0 ? '−50%' : q * 100 + '%'}</text>`).join('') + `<path d="M${x(0)} 18V50" stroke="${C.inkt}" stroke-width="2" stroke-dasharray="3 4"/>`;
     const ard = ar0 - ar1;
     zeg('ve-tekst', laag <= 0 ? 'De marge loopt tot onder 0%. Met zo weinig gevallen kan het verschil toeval zijn. Je weet dan niet of het vaccin iets doet.' : laag > .8 ? 'De hele marge ligt ver boven 0%. Toeval is hier geen redelijke verklaring.' : 'De hele marge ligt boven 0%, maar hoe goed het vaccin precies werkt, is nog onzeker.', laag > 0 ? 'ok' : 'fout');
-    $('ve-abs').innerHTML = ard > 0 ? `Absoluut verschil: ${pct(ar0, 2)} − ${pct(ar1, 2)} = ${getal(ard * 100, 2)} procentpunt. In deze periode waren er dus ongeveer <b>${getal(Math.round(1 / ard))}</b> vaccinaties nodig om één ziektegeval te voorkomen.` : 'In de vaccingroep waren niet minder zieken dan in de placebogroep.';
+    $('ve-abs').innerHTML = ard > 0 ? `Absoluut verschil: ${pct(ar0, 2)} − ${pct(ar1, 2)} = ${getal(ard * 100, 2)} procentpunt. In deze periode moesten er dus ongeveer <b>${getal(Math.round(1 / ard))}</b> mensen worden gevaccineerd om één ziektegeval te voorkomen.` : 'In de vaccingroep waren niet minder zieken dan in de placebogroep.';
   }
   ['vz', 'pz'].forEach(i => $(i).addEventListener('input', werkzaam)); $('ve-echt').addEventListener('click', () => { $('vz').value = 8; $('pz').value = 162; werkzaam(); }); $('ve-klein').addEventListener('click', () => { $('vz').value = 2; $('pz').value = 6; werkzaam(); });
 
@@ -170,7 +170,7 @@
     moe: { n: 5900, nep: 2300, tekst: '59% was moe na het vaccin, maar ook 23% na de nepprik. Alleen het verschil, 36 van de 100 mensen, komt door het vaccin.', diep: 'Klachten na placebo komen deels door verwachting, het nocebo-effect, en deels door iets anders dat toevallig in die week viel.' },
     koorts: { n: 1600, tekst: '16% kreeg 38 °C of hoger. Koorts laat zien dat de afweer reageert, maar zegt weinig over de bescherming. Wie geen koorts krijgt, is niet slechter beschermd.', diep: 'Signaaleiwitten zoals interleukine-6 verhogen in de hypothalamus de ingestelde lichaamstemperatuur.' },
     allergie: { n: 0, tekst: 'Ongeveer 5 per miljoen prikken. In dit veld hoort dus meestal geen enkele stip. Een proef met tienduizenden mensen is te klein om zoiets te vinden. Daarom gaat het tellen na de toelating door.', diep: 'Anafylaxie: 5 per miljoen doses, dat is 0,05 per 10.000. De bewaking gebeurt met meldsystemen en registers.' },
-    hart: { n: 0, tekst: 'Ongeveer 0,3 tot 2 extra gevallen per 10.000 jonge mannen, vooral na de tweede prik. Bij Moderna vaker dan bij Pfizer.', diep: 'Een Noordse registerstudie vond bij mannen van 16 tot 24 binnen 28 dagen 0,57 extra gevallen per 10.000 na Pfizer en 1,9 na Moderna. Een Franse studie vond bij 12 tot 29 jaar binnen 7 dagen 0,26 en 1,3. De leeftijd en het tijdvenster verschillen, dus de getallen ook.' }
+    hart: { n: 0, tekst: 'Ongeveer 0,3 tot 2 extra gevallen per 10.000 jonge mannen, vooral na de tweede prik. Bij Moderna komt het vaker voor dan bij Pfizer. In dit veld zouden dus hooguit twee stippen horen. Omdat het aantal per onderzoek verschilt, is er geen gekleurd.', diep: 'Een Noordse registerstudie vond bij mannen van 16 tot 24 binnen 28 dagen 0,57 extra gevallen per 10.000 na Pfizer en 1,9 na Moderna. Een Franse studie vond bij 12 tot 29 jaar binnen 7 dagen 0,26 en 1,3. De leeftijd en het tijdvenster verschillen, dus de getallen ook.' }
   };
   let nep = false;
   function klacht(k = S.klacht) {
@@ -189,7 +189,7 @@
   function dorp() {
     clearTimeout(klok); const { R, E, v } = stand(), pc = (1 - 1 / R) / E, Re = R * (1 - E * v); $('graad-uit').textContent = pct(v); $('r0-uit').textContent = getal(R, 1); $('ve2-uit').textContent = pct(E);
     S.dorp = Array(AANTAL).fill('vrij'); RIJ.slice(0, Math.round(v * AANTAL)).forEach(i => { S.dorp[i] = 'prik'; }); Z.teken();
-    $('drempel').innerHTML = pc > 1 ? 'Drempel: onhaalbaar, zelfs bij 100%' : `Drempel: ${pct(pc, 1)}`;
+    $('drempel').innerHTML = pc > 1 ? 'Drempel: niet haalbaar, ook niet als iedereen is ingeënt' : `Drempel: ${pct(pc, 1)} moet zijn ingeënt`;
     $('re-uit').innerHTML = `R<sub>e</sub> = ${getal(R, 1)} × (1 − ${getal(E, 2)} × ${getal(v, 2)}) = <b>${getal(Re, 2)}</b>`;
     $('drempel').dataset.z = eind(R, 1 - E * v);
   }
@@ -201,8 +201,8 @@
       const nieuw = []; ziek.forEach(i => { S.dorp[i] = 'beter'; const n = Math.floor(R) + (Math.random() < R % 1 ? 1 : 0); for (let k = 0; k < n; k++) { const j = Math.floor(Math.random() * AANTAL); if (vat[j]) { vat[j] = false; S.dorp[j] = 'ziek'; nieuw.push(j); } } });
       ziek = nieuw; totaal += nieuw.length; g++; Z.teken();
       if (ziek.length) { zeg('dorp-tekst', `Ronde ${g}: ${totaal} besmettingen.`); klok = setTimeout(stap, 650); return; }
-      vorige.push(totaal); vorige = vorige.slice(-8); const z = eind(R, 1 - E * v) * AANTAL;
-      zeg('dorp-tekst', `${totaal} ${totaal === 1 ? 'besmetting' : 'besmettingen'} op 400 mensen. ${z < 4 ? 'Boven de drempel loopt een uitbraak vanzelf dood.' : totaal < 12 ? 'Dit keer liep het door toeval goed af. Probeer het nog eens.' : 'Onder de drempel vindt het virus steeds nieuwe mensen.'}`, totaal < 12 ? 'ok' : 'fout');
+      vorige.push(totaal); vorige = vorige.slice(-8); const Re = R * (1 - E * v);
+      zeg('dorp-tekst', `${totaal} ${totaal === 1 ? 'besmetting' : 'besmettingen'} op 400 mensen. ${Re < 1 ? 'Je zit boven de drempel. Een uitbraak loopt dan vanzelf dood, al worden er door toeval soms eerst nog een aantal mensen besmet.' : totaal < 12 ? 'Dit keer liep het door toeval goed af. Probeer het nog eens.' : 'Onder de drempel vindt het virus steeds nieuwe mensen.'}`, totaal < 12 || Re < 1 ? 'ok' : 'fout');
       $('dorp-lijst').innerHTML = `<li>Vorige uitbraken: <b>${vorige.join(', ')}</b></li>`;
     };
     klok = setTimeout(stap, 800);
@@ -212,7 +212,7 @@
   const STRAKS = {
     griep: ['In Europa: positief advies, besluit volgt', 'Gewone griepvaccins worden meestal in eieren gekweekt, en de keuze voor een variant valt maanden vooruit. mRNA heeft geen eieren nodig. In een grote proef bij mensen van 50 en ouder was er 26,6% minder griep dan met een gewoon griepvaccin.', 'half'],
     samen: ['Toegelaten in de EU sinds april 2026', 'Twee bouwinstructies in één prik, voor mensen van 50 en ouder. De toelating steunt op hoeveel antistoffen mensen maakten, niet op hoeveel er ziek werden.', 'ja'],
-    kanker: ['Grote proef gedaan, nog niet toegelaten', 'Een behandeling voor mensen bij wie een melanoom is verwijderd. Het mRNA wordt per patiënt gemaakt en leert de afweer de eigen tumor herkennen. Na twee jaar was 82% vrij van terugkeer, tegen 70% met alleen het gewone middel. Of mensen er langer door leven, is nog niet aangetoond.', 'nee']
+    kanker: ['Grote proef gedaan, nog niet toegelaten', 'Een behandeling voor mensen bij wie een melanoom, een ernstige vorm van huidkanker, is verwijderd. Het mRNA wordt per patiënt gemaakt en leert de afweer de eigen tumor herkennen. In de proef kreeg iedereen pembrolizumab, een gebruikelijk middel dat de afweer tegen kanker versterkt. Bij 82% van de mensen die ook het mRNA kregen, was de kanker na twee jaar niet teruggekomen. Zonder mRNA was dat 70%. Of mensen er langer door leven, is nog niet aangetoond.', 'nee']
   };
   alle('#recept button').forEach(b => b.addEventListener('click', () => { S.recept = b.dataset.recept; druk(alle('#recept button'), b); const [s, t, k] = STRAKS[S.recept]; $('recept-stand').textContent = s; $('recept-stand').className = 'stempel ' + k; zeg('recept-tekst', t); Z.teken(); }));
 
