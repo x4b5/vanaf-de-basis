@@ -15,10 +15,10 @@
   /* ---- de drie delen ----
      fout: hoeveel seconde hij per seconde kan afwijken */
   const KLOK = {
-    slinger: { naam: 'Slinger, 1656', tril: 'Slinger', teller: 'Tandrad met anker', soort: 'slinger', fout: 15 / 86400, keer: '1 zwaai per seconde', uitleg: 'De slinger geeft bij elke zwaai een tandwiel één tand vrij. Het raderwerk maakt daar minuten en uren van.' },
-    kwarts: { naam: 'Kwarts, nu', tril: 'Kristal', teller: 'Chip', soort: 'vork', fout: 0.5 / 86400, keer: '32.768 trillingen per seconde', uitleg: 'Een stemvorkje van kwarts trilt onder spanning. Een chip deelt het aantal vijftien keer door twee, en dan blijft er één tik per seconde over. Zo werkt bijna elk horloge.' },
-    cesium: { naam: 'Cesiumfontein', tril: 'Atomen', teller: 'Teller voor microgolven', soort: 'atoom', fout: 1.6e-16, keer: '9,2 miljard trillingen per seconde', uitleg: 'Cesiumatomen vangen alleen microgolven met precies de goede trilling. Zodra ze minder vangen, wordt de bron bijgestuurd. Elk cesiumatoom is gelijk, dus hoeft niemand de klok te ijken.' },
-    licht: { naam: 'Lutetiumion, 2026', tril: 'Eén ion', teller: 'Laser met frequentiekam', soort: 'ion', fout: 1e-19, keer: 'honderden biljoenen trillingen per seconde', uitleg: 'Hetzelfde idee met zichtbaar licht, dat veel sneller trilt. Geen teller kan dat bijhouden. Een frequentiekam, een laser met duizenden kleuren op gelijke afstand, brengt het tempo terug tot iets telbaars.' }
+    slinger: { naam: 'Slinger, 1656', tril: 'Slinger', teller: 'Tandrad met anker', soort: 'slinger', fout: 15 / 86400, keer: '1 zwaai per seconde bij een slinger van een meter', uitleg: 'De slinger geeft bij elke zwaai een tandwiel één tand vrij. Het raderwerk maakt daar minuten en uren van.' },
+    kwarts: { naam: 'Kwarts, nu', tril: 'Kristal', teller: 'Chip', soort: 'vork', fout: 0.5 / 86400, keer: '32.768 trillingen per seconde', uitleg: 'Een stemvorkje van kwarts, een soort kristal, gaat trillen als er elektrische spanning op staat. Een chip deelt het aantal vijftien keer door twee, en dan blijft er één tik per seconde over. Zo werkt bijna elk horloge.' },
+    cesium: { naam: 'Cesiumfontein', tril: 'Atomen', teller: 'Teller voor microgolven', soort: 'atoom', fout: 1.6e-16, keer: '9,2 miljard trillingen per seconde', uitleg: 'Een wolkje cesiumatomen wordt omhoog geschoten en valt terug, als water in een fontein. Onderweg worden ze bestraald met microgolven, onzichtbare straling zoals in een magnetron. De atomen vangen die alleen op als de straling precies het goede aantal keer per seconde trilt. Vangen ze minder, dan is de bron van de straling iets verlopen en wordt hij bijgestuurd. Elk cesiumatoom is gelijk, dus hoeft niemand de klok te ijken.' },
+    licht: { naam: 'Lutetiumion, 2026', tril: 'Eén ion', teller: 'Laser met frequentiekam', soort: 'ion', fout: 1e-19, keer: 'honderden biljoenen trillingen per seconde', uitleg: 'Een ion is een atoom met een elektrische lading. Hier is het een ion van het metaal lutetium. Het idee is hetzelfde als bij cesium, maar met zichtbaar licht, dat veel sneller trilt. Geen teller kan dat bijhouden. Een frequentiekam, een laser met duizenden kleuren op gelijke afstand, brengt het tempo terug tot iets telbaars.' }
   };
   let soort = 'slinger', deel = 0, tijd = 0.25;
   const NAMEN = () => [KLOK[soort].tril, KLOK[soort].teller, 'Wijzer'];
@@ -78,7 +78,7 @@
   function slingerTekst() {
     const l = +$('lengte').value, t = zwaai(), fout = (1 / t - 1) * 86400, g = PLEK[plek][1], goed = g / Math.PI ** 2 * 100; $('o-lengte').textContent = `${getal(l, 1)} cm`;
     let z = `Eén zwaai duurt ${getal(t, 3)} seconde. `;
-    if (Math.abs(fout) < 45) z += `Raak. Deze klok loopt hooguit ${duur(Math.max(1, Math.abs(fout)))} per dag ${fout > 0 ? 'voor' : 'achter'}${Math.abs(fout) > 15 ? ', nog iets slechter dan die van Huygens' : ', zo goed als die van Huygens'}. ${plek === 'utrecht' ? 'Neem hem nu mee naar Cayenne.' : ''}`;
+    if (Math.abs(fout) < 45) z += `Raak. Deze klok loopt ${duur(Math.max(1, Math.abs(fout)))} per dag ${fout > 0 ? 'voor' : 'achter'}${Math.abs(fout) > 15 ? ', nog iets slechter dan die van Huygens' : ', zo goed als die van Huygens'}. ${plek === 'utrecht' ? 'Neem hem nu mee naar Cayenne.' : ''}`;
     else z += `Je klok loopt ${duur(Math.abs(fout))} per dag ${fout > 0 ? 'voor: de slinger is te kort' : 'achter: de slinger is te lang'}. `;
     if (goed < 60) z += `Hier zou hij maar ${getal(goed, 0)} centimeter mogen zijn, omdat de zwaartekracht zoveel zwakker is.`;
     $('slinger-tekst').textContent = z; slinger();

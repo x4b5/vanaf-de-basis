@@ -1,0 +1,24 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'dna', vragen: [
+  { vraag: 'Sikkelcelziekte komt door een fout van één letter in het DNA en maakt mensen ernstig ziek. Toch verdween die letter in Afrika niet. Waarom?', naar: 'malaria',
+    goed: ['Wie de letter van één ouder krijgt, is beter beschermd tegen malaria', 'Zulke dragers zijn meestal niet ziek en overleven malaria vaker. Daardoor geven zij de letter door.'],
+    fout: [['De letter ontstaat bij elke generatie vanzelf opnieuw, bij alle mensen die er wonen', 'De letter wordt vooral geërfd. Hij bleef bestaan omdat dragers er voordeel van hadden.'], ['De ziekte is niet erfelijk', 'Sikkelcelziekte is wel erfelijk. Je krijgt haar als je de letter van allebei je ouders krijgt.']] },
+  { vraag: 'CRISPR is een techniek om DNA op één plek te knippen. Een gids, een kort stukje RNA van ongeveer twintig letters, zoekt de plek. Waarom mag die gids niet veel korter zijn?', naar: 'zoeken',
+    goed: ['Dan past hij op te veel plaatsen', 'Je DNA telt drie miljard letters. Een kort rijtje komt daarin vaak voor, en dan wordt er ook op verkeerde plekken geknipt.'],
+    fout: [['Dan gaat hij te snel stuk in de cel', 'Het gaat om vinden. Hoe korter het rijtje letters, hoe vaker het toevallig ergens anders ook staat.'], ['Dan herkent hij alleen het DNA van bacteriën', 'De techniek komt uit bacteriën, maar de gids werkt op elk DNA waarvan de letters erbij passen.']] },
+  { vraag: 'Waarom is een gen uitschakelen met een knip in het DNA veel makkelijker dan een gen netjes herstellen?', naar: 'knippen',
+    goed: ['De cel plakt de knip slordig dicht, en dat maakt het gen al kapot', 'Eén letter te veel of te weinig verschuift alles wat erachter staat. Voor herstel moet juist elke letter kloppen.'],
+    fout: [['Voor herstellen moet je het hele DNA van de cel vervangen', 'Eén letter veranderen kan genoeg zijn. Het lastige is dat de cel de knip zelden precies goed dichtmaakt.'], ['Uitschakelen kan zonder dat er in het DNA geknipt wordt', 'Er wordt wel geknipt. Het gen gaat stuk doordat de cel de einden slordig aan elkaar plakt.']] },
+  { vraag: 'De eerste goedgekeurde CRISPR-behandeling tegen sikkelcelziekte laat de foute letter gewoon staan. Hoe helpt zij dan toch?', naar: 'behandeling',
+    goed: ['Zij zet een ander gen weer aan', 'Voor de geboorte maak je hemoglobine, de stof die zuurstof draagt, met een ander gen. Door de rem daarop uit te schakelen, maakt het lichaam weer gezond hemoglobine.'],
+    fout: [['Zij leert de afweer om de kromme bloedcellen op te ruimen', 'De afweer doet hier niet mee. De behandeling zorgt dat er bloedcellen komen die niet krom worden.'], ['Zij vervangt het bloed steeds door dat van een gezonde donor', 'De patiënt krijgt eigen cellen terug, waarin een rem op een ander gen is uitgeschakeld.']] },
+  { vraag: 'Bij 29 van de 30 patiënten bleven ernstige aanvallen van sikkelcelziekte na de behandeling minstens een jaar weg. Wat weet je dan nog niet?', naar: 'behandeling',
+    goed: ['Of dat een leven lang zo blijft', 'De eerste patiënten zijn pas sinds 2019 behandeld. Hoe het na tientallen jaren gaat, kan nog niemand gezien hebben.'],
+    fout: [['Of het meer dan toeval was', 'Deze mensen hadden vooraf elk jaar minstens twee ernstige aanvallen. Dat het bij bijna iedereen stopt, is geen toeval.'], ['Of de behandeling bijwerkingen heeft', 'Dat is wel bekend: bijna iedereen had ernstige bijwerkingen, vooral door de chemotherapie vooraf.']] },
+  { vraag: 'Een arts verandert het DNA in de bloedcellen van een volwassen vrouw. Later krijgt zij een kind. Erft dat kind de verandering?', naar: 'erven',
+    goed: ['Nee, want eicellen zijn niet veranderd', 'Een verandering in lichaamscellen eindigt bij de patiënt. Alleen een aanpassing in een embryo, eicel of zaadcel gaat over op nakomelingen.'],
+    fout: [['Ja, want al haar cellen delen hetzelfde DNA', 'Alleen de behandelde cellen zijn aangepast. De verandering springt niet over naar andere cellen.'], ['Ja, maar alleen als zij een dochter krijgt', 'Het geslacht van het kind maakt niets uit. Het gaat erom welke cellen zijn aangepast.']] },
+  { vraag: 'Mensen veranderen planten al duizenden jaren door het beste zaad te bewaren. Wat is er anders als je het met CRISPR doet?', naar: 'eten',
+    goed: ['Je kiest gericht welk stukje DNA verandert', 'Bij gewoon veredelen wacht je op toevallige veranderingen en kies je daaruit. Met CRISPR gaat het gericht en veel sneller.'],
+    fout: [['Pas met CRISPR verandert het DNA van de plant echt, daarvoor bleef het gelijk', 'Ook bewaren van het beste zaad veranderde het DNA. Zo werd een wild gras met een paar harde korrels mais.'], ['De plant krijgt altijd DNA van een andere soort', 'Dat hoeft niet. Bij de Japanse tomaat is één eigen gen ingekort, zonder iets toe te voegen.']] }
+] };

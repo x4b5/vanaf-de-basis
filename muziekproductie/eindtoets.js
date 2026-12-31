@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'muziekproductie', vragen: [
+  { vraag: 'Een nummer wordt eerst opgenomen, dan geknipt, gemixt en gemasterd. De zangeres zingt één valse noot. Wanneer los je dat het beste op?', naar: 'producer',
+    goed: ['Zo vroeg mogelijk, dus bij het opnemen of knippen', 'Bij het mixen blijft een valse noot vals. Hoe eerder je iets oplost, hoe minder werk het kost.'],
+    fout: [['Bij het mixen, want dan hoor je alle instrumenten samen', 'Mixen regelt sterkte, klank en plaats. Je kunt de valse noot dan hooguit verstoppen.'], ['Bij het masteren, want dat is de laatste controle', 'Dan zitten alle instrumenten al in één bestand. De zang kun je niet meer los aanpassen.']] },
+  { vraag: 'Je neemt zang op. Het geluid mag niet boven een vast maximum komen. Waarom is te hard opnemen erger dan iets te zacht?', naar: 'opnemen',
+    goed: ['Wat boven het maximum komt, wordt afgekapt en is weg', 'Een zachte opname kun je later harder zetten. Je hoort dan alleen iets meer ruis.'],
+    fout: [['Een harde opname neemt meer ruimte in op de computer', 'De grootte van het bestand hangt niet af van hoe hard je zingt.'], ['Een harde opname kun je later niet zachter zetten', 'Zachter zetten kan altijd, maar de afgekapte golf komt daarmee niet terug.']] },
+  { vraag: 'Een zanger zingt een couplet drie keer. De ene keer is een zin zuiver maar vlak, de andere keer zit er veel gevoel in, met één valse noot. Welke zin kiest een producer meestal?', naar: 'editen',
+    goed: ['De zin met gevoel', 'Een valse noot kun je bijstellen met de computer. Overtuiging kun je er later niet in zetten.'],
+    fout: [['De zuivere zin', 'Zuiverheid is achteraf te herstellen, gevoel niet. Daarom weegt gevoel zwaarder.'], ['Geen van beide, de zanger moet het hele couplet opnieuw doen', 'Meestal plak je de beste zinnen uit verschillende pogingen aan elkaar.']] },
+  { vraag: 'In een mix is de zang slecht te verstaan, omdat de gitaar in de weg zit. Wat helpt vaak beter dan de zang harder zetten?', naar: 'mixen',
+    goed: ['Bij de gitaar de tonen zachter zetten waar de zang zit', 'Een hard geluid verbergt een zacht geluid met ongeveer dezelfde toonhoogte. Je maakt dus plek voor de zang.'],
+    fout: [['Meer galm op de zang zetten, zodat die groter klinkt', 'Galm zet een stem juist verder weg, en dan versta je haar minder goed.'], ['Alle instrumenten samen harder zetten', 'Dan blijft de verhouding gelijk, en zit de gitaar nog net zo in de weg.']] },
+  { vraag: 'Je laat twee versies van een mix horen, en de tweede staat iets harder. Bijna iedereen kiest de tweede. Wat weet je dan?', naar: 'masteren',
+    goed: ['Nog weinig, want harder klinkt al snel beter', 'Zet beide versies eerst even hard. Pas dan hoor je welke mix echt beter is.'],
+    fout: [['Dat de tweede mix beter is', 'Misschien, maar het verschil in volume kan de hele reden zijn.'], ['Dat de luisteraars geen verschil horen', 'Ze horen wel verschil. Ze merken alleen niet dat het om het volume gaat.']] },
+  { vraag: 'Een muzikant maakt zijn nummer zo hard mogelijk, zodat het op Spotify opvalt. Waarom werkt dat niet?', naar: 'masteren',
+    goed: ['Spotify zet nummers die te hard zijn weer zachter', 'Het nummer klinkt dan niet harder dan de rest. Het klinkt wel vlakker, omdat de pieken zijn platgedrukt.'],
+    fout: [['Spotify weigert nummers die te hard zijn', 'Het nummer wordt gewoon aangenomen, en bij het afspelen zachter gezet.'], ['Luisteraars zetten zelf bijna altijd het geluid zachter', 'Dat hoeven ze niet te doen. De dienst regelt het volume per nummer.']] },
+  { vraag: 'Je kunt het AI-programma Claude via een tussenprogramma laten werken in Ableton, een programma om muziek te maken. Wat kan Claude dan meestal niet?', naar: 'claude',
+    goed: ['Horen hoe het klinkt', 'De meeste tussenprogramma’s lezen alleen noten en knopstanden. Of het mooi is, beslis jij.'],
+    fout: [['Noten schrijven', 'Dat kan juist wel, net als sporen maken en het tempo aanpassen.'], ['Zien welke sporen er in je nummer zitten', 'Dat kan het wel. Het is zelfs slim om Claude daar eerst naar te laten kijken.']] },
+  { vraag: 'In het muziekprogramma Ableton kun je noten bewaren als MIDI of als audio. Je wilt een pianopartij later nog door een orgel laten spelen. Wat kies je?', naar: 'ableton',
+    goed: ['MIDI, want dat bewaart alleen welke noten je speelt', 'Het werkt als bladmuziek: een ander instrument kan dezelfde noten spelen.'],
+    fout: [['Audio, want dat bewaart de klank het nauwkeurigst', 'Dat klopt, maar dan ligt de pianoklank vast. Het instrument wisselen kan niet meer.'], ['Het maakt niet uit, want allebei kun je achteraf volledig veranderen', 'Een opname kun je wel bewerken, maar het instrument zit erin vast.']] }
+] };

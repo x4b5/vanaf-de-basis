@@ -53,7 +53,7 @@
     if (stand === 'los' && teller >= TERUG) return false; // genoeg gemengd: wacht op de lezer
     if (gas.kant < 0 && gas.stap <= 0) {
       noteer(); const l = Math.round(gas.links() * 100), duw = stand === 'duw'; stand = 'klaar'; zet(true, false); $('gas-los').textContent = 'Begin opnieuw';
-      $('gas-tekst').textContent = !duw ? 'Alles zit weer links, tot op het laatste cijfer. Geen enkele wet is overtreden, en toch zie je dit nooit gebeuren.' : l > 95 ? `Het gas is weer voor ${l} procent links. Zo kort na het begin, of met zo weinig deeltjes, richt één verschoven deeltje nog weinig aan. Wacht langer of neem er meer.` : `Mislukt: ${l} procent zit links. Elke botsing maakte de afwijking groter, tot geen enkel deeltje zijn oude weg nog vond.`; return false;
+      $('gas-tekst').textContent = !duw ? 'Alles zit weer links, elk deeltje precies op de plek waar het begon. Geen enkele natuurwet is overtreden, en toch zie je dit in het echt nooit gebeuren.' : l > 95 ? `Het gas is weer voor ${l} procent links. Zo kort na het begin, of met zo weinig deeltjes, richt één verschoven deeltje nog weinig aan. Wacht langer of neem er meer.` : `Mislukt: ${l} procent zit links. Elke botsing maakte de afwijking groter, zodat steeds meer deeltjes hun oude weg kwijtraakten.`; return false;
     }
     return true;
   }

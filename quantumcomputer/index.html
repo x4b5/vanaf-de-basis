@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=1">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="quantumcomputer.css?v=3">
+<link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
+<link rel="stylesheet" href="quantumcomputer.css?v=5">
 </head>
 <body>
 <header class="kop">
@@ -172,7 +173,11 @@
     </div>
     <details class="diep"><summary>Van herhaling naar factoren</summary><div class="diep-in"><p>De lengte van de herhaling heet de <b>orde</b> r van a modulo N.</p><p>Omdat a<sup>r</sup> gelijk is aan 1 modulo N, is a<sup>r</sup> − 1 deelbaar door N. Is r even, dan kun je dat ontbinden:</p><div class="formule"><math display="block"><mrow><msup><mi>a</mi><mi>r</mi></msup><mo>&#x02212;</mo><mn>1</mn><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>a</mi><mrow><mi>r</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x02212;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><msup><mi>a</mi><mrow><mi>r</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msup><mo>&#x0002B;</mo><mn>1</mn><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow></mrow></math><p>N deelt het product. Deelt N geen van beide factoren apart, dan heeft elke factor een echte deler met N gemeen. Die vind je met het algoritme van Euclides.</p></div><p>Voor een willekeurige a lukt dit met kans van minstens een half, als N oneven is en minstens twee verschillende priemfactoren heeft. Dit stuk is klassieke getaltheorie. Alleen het vinden van r is moeilijk.</p></div></details>
     <details class="diep"><summary>Van herhaling naar piek: de quantumfouriertransformatie</summary><div class="diep-in"><p>De quantumcomputer maakt een superpositie van alle x en berekent a<sup>x</sup> mod N erbij. De periode zit dan in de amplitudes, maar direct meten geeft één willekeurig punt. De <b>quantumfouriertransformatie</b> zet een periode om in een positie:</p><div class="formule"><math display="block"><mrow><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>x</mi><mi>&#x027E9;</mi><mspace width="0.278em" /><mo>&#x021A6;</mo><mspace width="0.278em" /><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mi>Q</mi></msqrt></mrow></mfrac><munderover><mo>&#x02211;</mo><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>0</mn></mrow><mrow><mi>Q</mi><mo>&#x02212;</mo><mn>1</mn></mrow></munderover><msup><mi>e</mi><mrow><mn>2</mn><mi>&#x003C0;</mi><mi>i</mi><mspace width="0.167em" /><mi>x</mi><mi>c</mi><mo>&#x0002F;</mo><mi>Q</mi></mrow></msup><mspace width="0.167em" /><mo lspace="0" rspace="0" stretchy="false">&#x0007C;</mo><mi>c</mi><mi>&#x027E9;</mi></mrow></math><p>Alle x uit dezelfde herhaling dragen bij aan elke c. Alleen rond veelvouden van Q/r wijzen die bijdragen dezelfde kant op. Elders heffen ze elkaar op.</p></div><p>Dit vraagt een aantal poorten dat ongeveer groeit met het aantal cijfers tot de derde macht. Het beste bekende klassieke algoritme, de getallenlichamenzeef, groeit sneller dan elke macht van het aantal cijfers. Of er een snel klassiek algoritme bestaat dat nog niemand kent, is niet bewezen.</p><p>De verdeling hierboven is exact uitgerekend, zonder ruis.</p></div></details>
-  </section>
+  <div class="vertelling"><div><h3>Het gerucht was sneller dan het bewijs</h3><p>Peter Shor werkt bij Bell Labs, het onderzoekslab van een Amerikaans telefoonbedrijf. Hij hoort daar een praatje over quantumcomputers, die dan alleen op papier bestaan. Hij zoekt uit of ze ergens goed voor zijn, en <a href="https://physicstoday.aip.org/features/peter-shor-on-the-genesis-of-shors-algorithm" target="_blank" rel="noopener">vertelt het aan niemand</a>.</p>
+    <p>In april 1994 laat hij op een dinsdag zien dat zo’n machine een bepaalde moeilijke som snel kan oplossen. Het is een som die lijkt op het splitsen van grote getallen, maar niet dezelfde. Splitsen kan hij nog niet. Zijn collega’s vertellen het door, en onderweg raakt dat verschil zoek. In het weekend ligt Shor verkouden thuis als de telefoon gaat. Het is Umesh Vazirani, een informaticus uit Californië:</p>
+    <blockquote><p>Ik hoor dat je getallen kunt splitsen met een quantumcomputer. Vertel.</p><footer>Naar “I heard you know how to factor on a quantum computer. Tell me about it.” Umesh Vazirani, naverteld door Peter Shor in <a href="https://physicstoday.aip.org/features/peter-shor-on-the-genesis-of-shors-algorithm" target="_blank" rel="noopener">Physics Today</a></footer></blockquote>
+    <p>Het gerucht klopte intussen. In die paar dagen had Shor ook het splitsen gevonden, en hij legde het door de telefoon uit. Daarna geloofden velen nog steeds niet dat zo’n machine ooit zou werken: fouten herstellen <a href="https://arxiv.org/pdf/2208.09964" target="_blank" rel="noopener">leek onmogelijk</a>. Hoe dat toch kan, lees je hieronder.</p></div><figure class="foto"><img src="foto/shor.jpg" width="640" height="824" alt="Peter Shor staat voor een schoolbord en legt iets uit, met een presentatieklikker in zijn hand." loading="lazy"><figcaption>Peter Shor in 2018, bij de uitreiking van de Diracmedaille. Beeld: <a href="https://commons.wikimedia.org/wiki/File:Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png" target="_blank" rel="noopener">International Centre for Theoretical Physics</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl" target="_blank" rel="noopener">CC BY 3.0</a>, verkleind.</figcaption></figure></div>
+</section>
 
   <section class="vol" id="ruis">
     <h2>Fouten herstellen zonder te kijken</h2>
@@ -292,7 +297,22 @@
     </ol></div></details>
   </section>
 
-  <footer>
+  <section class="eindtoets" id="eindtoets">
+    <h2>Wat weet je nog?</h2>
+  </section>
+
+  <section class="vol" id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../kwantummechanica/"><img src="../foto/kwantummechanica.jpg" alt="" loading="lazy"><b>Kwantummechanica</b><span>Waar de golven en de verstrengeling vandaan komen.</span></a></li>
+    <li><a href="../geheimschrift/"><img src="../foto/geheimschrift.jpg" alt="" loading="lazy"><b>Geheimschrift</b><span>Hoe de codes werken die zo’n machine kan breken.</span></a></li>
+    <li><a href="../computerscience/"><img src="../foto/cs.jpg" alt="" loading="lazy"><b>Computer science</b><span>Hoe een gewone computer rekent, met alleen 0 en 1.</span></a></li>
+    <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Wat het betekent dat iets vijftig procent kans heeft.</span></a></li>
+    <li><a href="../oneindigheid/"><img src="../foto/oneindigheid.jpg" alt="" loading="lazy"><b>Oneindigheid</b><span>Nog een plek waar het verstand de wiskunde moet volgen.</span></a></li>
+    <li><a href="../ontwikkelingen/"><img src="../foto/straks.jpg" alt="" loading="lazy"><b>Wat komt eraan?</b><span>Wanneer dit en andere techniek voor jou gaat tellen.</span></a></li>
+  </ul>
+</section>
+<footer>
     <p>Geschreven in december 2026. De bol, de interferometer, Grover en Shor zijn exact doorgerekend zonder ruis. De decoder zoekt echt de kortste verbinding, met foutloze controles.</p>
     <p>Overige bronnen: <a href="https://collaborate.princeton.edu/en/publications/millisecond-lifetimes-and-coherence-times-in-2d-transmon-qubits/" target="_blank" rel="noopener">Princeton over de levensduur van transmons</a>, <a href="https://www.natureasia.com/en/info/press-releases/detail/9362" target="_blank" rel="noopener">Nature over Helios</a>, <a href="https://www.dutchitchannel.nl/news/755727/delftse-quantumcomputer-tuna-17-nu-gratis-online-te-gebruiken" target="_blank" rel="noopener">Dutch IT Channel over Tuna-17</a>, <a href="https://www.ibm.com/quantum/blog/goldeneye-cryogenic-concept-system" target="_blank" rel="noopener">IBM over de koelkast</a>, het <a href="https://www.ncsc.nl/en/quantumveilige-cryptografie/maak-je-organisatie-quantumveilig" target="_blank" rel="noopener">Nationaal Cyber Security Centrum</a> en de <a href="https://digital-strategy.ec.europa.eu/nl/policies/post-quantum-cryptography" target="_blank" rel="noopener">Europese Commissie</a>.</p>
   </footer>
@@ -308,6 +328,8 @@
 <script src="ruis.js?v=2"></script>
 <script src="binnenkant.js?v=2"></script>
 <script src="verdieping.js?v=1"></script>
+<script src="eindtoets.js?v=1"></script>
+<script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=1"></script>
 </body>
 </html>

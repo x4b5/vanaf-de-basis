@@ -5,7 +5,7 @@
   const SOORT = [
     { id: 'zon', naam: 'De zon', bij: 'schommelt nauwelijks', kleur: '#e0a400' }, { id: 'vulkaan', naam: 'Vulkanen', bij: 'koelen een paar jaar', kleur: '#7a55b5' },
     { id: 'co2', naam: 'CO₂', bij: 'uit kolen, olie, gas, ontbossing', kleur: '#d6322b' }, { id: 'gassen', naam: 'Andere gassen', bij: 'vooral methaan, lachgas, ozon', kleur: '#e8772e' },
-    { id: 'aerosol', naam: 'Stof en roet', bij: 'en kaalgeslagen land: koelt', kleur: '#5f7d92' }];
+    { id: 'aerosol', naam: 'Stof in de lucht', bij: 'en ontbost land: kaatsen zonlicht terug', kleur: '#5f7d92' }];
   const aan = { zon: 1, vulkaan: 1 };
   $('oorzaken').innerHTML = SOORT.map(s => `<button type="button" data-id="${s.id}" style="--k:${s.kleur}" aria-pressed="${!!aan[s.id]}"><i></i><span>${s.naam}<br><small>${s.bij}</small></span><small></small></button>`).join('');
   $('oorzaken').addEventListener('click', e => { const k = e.target.closest('button'); if (!k) return; aan[k.dataset.id] = aan[k.dataset.id] ? 0 : 1; k.setAttribute('aria-pressed', !!aan[k.dataset.id]); dader(); });
@@ -13,7 +13,7 @@
   const fout = r => Math.sqrt(K.gem(r.map((t, i) => (t - G[i]) ** 2)));
   function dader() {
     const r = K.verleden(aan), n = SOORT.filter(s => aan[s.id]).map(s => s.id), eind = r.T[r.T.length - 1], mens = n.filter(i => i !== 'zon' && i !== 'vulkaan').length;
-    [...$('oorzaken').children].forEach(k => { const los = K.verleden({ [k.dataset.id]: 1 }).T[G.length - 1]; k.lastElementChild.textContent = (los > .005 ? '+' : '') + nl(Math.abs(los) < .005 ? 0 : los, 1) + '°'; });
+    [...$('oorzaken').children].forEach(k => { const los = K.verleden({ [k.dataset.id]: 1 }).T[G.length - 1]; k.lastElementChild.textContent = (los >= .05 ? '+' : '') + nl(Math.abs(los) < .005 ? 0 : los, 1) + '°'; });
     $('dader-tekst').textContent = !n.length ? 'Zonder oorzaken blijft het model op nul. Zet er een aan.' : n.length === 5 ? `Alle oorzaken samen geven in 2025 ${graad(eind, 1)} opwarming. De lijn volgt de metingen, op de grillen van losse jaren na. Die komen vooral van El Niño, en die zit niet in dit model.` : !mens ? `Met alleen natuurlijke oorzaken komt het model in 2025 op ${graad(eind, 1)}. De dalen na grote uitbarstingen kloppen, de opwarming ontbreekt.` : `Dit model komt in 2025 op ${graad(eind, 1)}. ` + (eind > 1.65 ? 'Dat is te warm. Er mist iets dat koelt.' : eind < 1.1 ? 'Dat is te koud. Er mist iets dat opwarmt.' : 'Het einde klopt aardig, maar kijk ook naar het verloop ervoor.');
     const jr = i => 1850 + i, pt = r.T.map((t, i) => [jr(i), t]);
     window.tekenGrafiek($('dader-svg'), { x: [1850, 2027], y: [-.8, 2.2], xas: [1850, 1900, 1950, 2000].map(v => [v, v]), yas: [-.5, 0, .5, 1, 1.5, 2].map(v => [v, nl(v, 1)]), xnaam: '', ynaam: 'graden boven 1850–1900',

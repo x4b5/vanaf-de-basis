@@ -70,7 +70,7 @@
     const h = +$('v-hoog').value * 1000, kmu = +$('v-snel').value, v = kmu / 3.6, t = 2 * Math.PI * M.R * Math.cos(LAT * Math.PI / 180) / v, q = M.vlucht(h, v, oost, LAT), ho = q.hoogte * t * 1e9, sn = q.snelheid * t * 1e9, som = ho + sn;
     $('o-v-hoog').textContent = `${getal(h / 1000, 1)} km`; $('o-v-snel').textContent = `${getal(kmu)} km/u`;
     const vz = n => `${rondaf(Math.abs(n), 3)} nanoseconde ${n >= 0 ? 'voor' : 'achter'}`;
-    $('vlucht-tekst').textContent = `Je bent ${duur(t)} onderweg. Door de hoogte loopt je klok ${vz(ho)}, door de beweging ${vz(sn)}. Bij thuiskomst: ${vz(som)}. ${som < 0 ? 'Je bent dus iets minder oud geworden dan de thuisblijvers.' : 'Je bent dus iets ouder geworden dan de thuisblijvers.'}${kmu === 900 && h === 10000 ? (oost > 0 ? ' Hafele en Keating maten naar het oosten 59 nanoseconde achter.' : ' Hafele en Keating maten naar het westen 273 nanoseconde voor.') : ''}`; vliegtuig();
+    $('vlucht-tekst').textContent = `Je bent ${duur(t)} onderweg. Door de hoogte loopt je klok ${vz(ho)}, door de beweging ${vz(sn)}. Bij thuiskomst: ${vz(som)}. ${som < 0 ? 'Voor jou is er dus iets minder tijd verstreken dan voor de thuisblijvers.' : 'Voor jou is er dus iets meer tijd verstreken dan voor de thuisblijvers.'}${kmu === 900 && h === 10000 ? (oost > 0 ? ' Hafele en Keating maten naar het oosten 59 nanoseconde achter.' : ' Hafele en Keating maten naar het westen 273 nanoseconde voor.') : ''}`; vliegtuig();
   }
   groep([...document.querySelectorAll('[data-oost]')], b => { oost = +b.dataset.oost; vluchtTekst(); });
   ['v-hoog', 'v-snel'].forEach(i => $(i).addEventListener('input', vluchtTekst)); vluchtTekst(); addEventListener('resize', vliegtuig);
@@ -85,7 +85,7 @@
     const el = $('p-reis'), w = doek(el, 176), l = 14, vol = w - 28;
     const strook = (y, deel, k, naam, t) => tekst(l, y - 10, naam, { aan: 'start', vet: 600 }) + tekst(w - l, y - 10, t, { aan: 'end', vet: 600, maat: 18 }) + vak(l, y, vol, 30, K.bleek) + vak(l, y, Math.max(3, vol * deel), 30, k);
     el.innerHTML = strook(38, jij / thuis, K.rood, 'Jij, onderweg', jaar(jij)) + strook(122, 1, K.blauw, 'Thuis', jaar(thuis));
-    $('reis-tekst').textContent = `Je bent heen en terug ${jaar(jij)} ouder. Op aarde is het ${jaar(thuis)} later. ${jij > 80 ? 'Dat haal je in één mensenleven niet. Ga harder.' : thuis > 1e5 ? 'Van iedereen die je kende is niets meer over, en van de mensheid misschien ook niet.' : thuis > 200 ? 'Je komt terug in een andere geschiedenis.' : jij / thuis < 0.5 ? 'Je zus is nu veel ouder dan jij.' : 'Het verschil is er, maar je zus herkent je nog.'}`;
+    $('reis-tekst').textContent = `Je bent heen en terug ${jaar(jij)} ouder. Op aarde is het ${jaar(thuis)} later. ${jij > 80 ? 'Dat haal je in één mensenleven niet. Ga harder.' : thuis > 1e5 ? 'Van iedereen die je kende is niets meer over, en van de mensheid misschien ook niet.' : thuis > 200 ? 'Op aarde zijn dan ongeveer tweeduizend generaties voorbijgegaan. Niemand weet er nog wie je was.' : jij / thuis < 0.5 ? 'Je zus is nu veel ouder dan jij.' : 'Het verschil is er, maar je zus herkent je nog.'}`;
   }
   const jaar = j => j >= 1 ? `${veel(j)} jaar` : duur(j * M.JAAR);
   keuze($('reis-doel'), Object.fromEntries(Object.entries(DOEL).map(([k, v]) => [k, v[0]])), 'proxima', k => { doel = k; reis(); });

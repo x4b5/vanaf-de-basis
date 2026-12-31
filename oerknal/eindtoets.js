@@ -16,7 +16,7 @@ window.EINDTOETS = { pagina: 'oerknal', vragen: [
     goed: ['Het uitgerekte licht van het hete begin', 'Ooit gloeide het oranje, nu zijn het microgolven. Het vult nog steeds de hele ruimte.'],
     fout: [['De echo van een klap die in één punt begon', 'Dan zou de ruis uit één richting komen. Juist omdat ze overal vandaan kwam, past ze bij een heelal zonder midden.'], ['Straling van de sterren in de Melkweg', 'Die is sterker in de richting van de Melkweg. Deze ruis was overal gelijk.']] },
   { vraag: 'In een berekend heelal zet je de donkere materie uit. Wat gebeurt er met de sterrenstelsels?', naar: 'eerste-sterren',
-    goed: ['Er is te weinig samengeklonterd', 'Donkere materie werd niet door het licht uit elkaar geduwd. Haar klonten lagen al klaar toen het gas vrijkwam.'],
+    goed: ['Ze ontstaan niet: het gas klontert te weinig samen', 'Donkere materie werd niet door het licht uit elkaar geduwd. Haar klonten lagen al klaar toen het gas vrijkwam.'],
     fout: [['Ze ontstaan sneller, want er zit minder in de weg', 'Donkere materie zit niet in de weg. Haar zwaartekracht gaf het gas juist een voorsprong.'], ['Er verandert weinig, want je kunt haar toch niet zien', 'Ze doet niets met licht, maar trekt wel aan alles eromheen. Zonder haar zijn de klonten nu ongeveer elf keer zo zwak.']] },
   { vraag: 'Welke atomen in je lichaam komen uit de oerknal zelf?', naar: 'atomen',
     goed: ['De waterstof', 'De rest, zoals koolstof en zuurstof, is later in sterren gemaakt. Je bent dus een mengsel van oud en jonger.'],

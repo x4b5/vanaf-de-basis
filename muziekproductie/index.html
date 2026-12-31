@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="muziek.css?v=2">
+<link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
+<link rel="stylesheet" href="muziek.css?v=3">
 </head>
 <body>
 <header class="kop">
@@ -143,6 +144,10 @@
   <details class="diep"><summary>Wat een compressor precies doet</summary><div class="diep-in"><p>Een compressor meet het niveau en past er een kromme op toe. Tot de drempel verandert er niets. Daarboven telt elke decibel nog maar voor een deel mee.</p><div class="formule"><math display="block"><mrow><msub><mi>y</mi><mrow><mtext>dB</mtext></mrow></msub><mo>=</mo><mi>T</mi><mo>+</mo><mfrac><mrow><msub><mi>x</mi><mrow><mtext>dB</mtext></mrow></msub><mo>−</mo><mi>T</mi></mrow><mrow><mi>R</mi></mrow></mfrac><mspace width="0.6em"/><mtext>voor</mtext><mspace width="0.4em"/><msub><mi>x</mi><mrow><mtext>dB</mtext></mrow></msub><mo>&gt;</mo><mi>T</mi></mrow></math><p>T is de drempel, R de ratio. Bij een ratio van 4 op 1 komt er van 8 decibel overschrijding nog 2 door. Rond de drempel gebruiken wij een vloeiende knie van 6 decibel.</p></div><p class="kijkwijzer">Links staat wat de compressor doet: tot de stippellijn blijft alles gelijk, daarboven wordt hard zachter. Rechts zie je dezelfde zin ervoor en erna. De dikke stukken zijn platter geworden.</p><canvas id="p-pers" role="img" aria-label="Links de kromme van de compressor, rechts dezelfde zin ervoor en erna."></canvas><label for="drempel">Drempel <output id="o-drempel" for="drempel"></output></label><input type="range" id="drempel" min="-40" max="0" step="1" value="-24"><label for="ratio">Ratio <output id="o-ratio" for="ratio"></output></label><input type="range" id="ratio" min="1" max="12" step="0.5" value="4"><button type="button" class="hoor" id="hoor-pers" data-hoor>Luister</button><p id="pers-tekst" class="uitkomst" aria-live="polite"></p><p>Tijd is minstens zo belangrijk. De <b>attack</b> bepaalt hoe snel hij ingrijpt, de <b>release</b> hoe snel hij loslaat. Een trage attack op een snare laat de klap door en drukt alleen het naklinken weg, waardoor de klap juist scherper lijkt. Hier staat de attack op 5 en de release op 120 milliseconden.</p></div></details>
   <details class="diep"><summary>Galm: hoe een kamer uitsterft</summary><div class="diep-in"><div class="formule"><math display="block"><mrow><msub><mi>T</mi><mrow><mn>60</mn></mrow></msub><mo>=</mo><mn>0,161</mn><mspace width="0.2em"/><mfrac><mrow><mi>V</mi></mrow><mrow><mi>S</mi><mspace width="0.2em"/><mi>α</mi></mrow></mfrac></mrow></math><p>De formule van Sabine. T<sub>60</sub> is de tijd waarin het geluid 60 decibel zakt, V het volume in kubieke meters, S het oppervlak van de wanden en α het deel dat bij elke weerkaatsing verdwijnt. We nemen een ruimte die iets langer is dan breed.</p></div><p class="kijkwijzer">Elk blauw streepje is hoe hard de galm nog is, van het begin links tot stil rechts. De rode lijn is de voorspelling. Maak de ruimte groter en de helling wordt flauwer.</p><canvas id="p-galm" role="img" aria-label="Een uitstervende galm met een rechte dalende lijn in decibel."></canvas><label for="inhoud">Inhoud van de ruimte <output id="o-inhoud" for="inhoud"></output></label><input type="range" id="inhoud" min="10" max="6000" step="10" value="200"><label for="demping">Wat de wanden opnemen <output id="o-demping" for="demping"></output></label><input type="range" id="demping" min="3" max="60" step="1" value="20"><button type="button" class="hoor" id="hoor-galm" data-hoor>Luister naar twee klappen</button><p id="galm-tekst" class="uitkomst" aria-live="polite"></p><p>Digitale galm werkt op twee manieren. De ene neemt de uitklank van een echte zaal op en rekent die uit over het geluid (<b>convolutie</b>, zoals hier, maar dan met berekende ruis). De andere laat het signaal rondgaan in vertragingslijnen, een idee van Manfred Schroeder uit 1962.</p><figure class="foto"><img src="foto/emt.jpg" width="960" height="976" alt="Een grote open kast met een opgehangen stalen plaat." loading="lazy"><figcaption>Voor de computer gebruikte men ook een opgehangen stalen plaat: de EMT 140, uit 1957. Een plaat van twee vierkante meter trilt lang na en klinkt als een ruimte. Foto: <a href="https://commons.wikimedia.org/wiki/File:EMT_140.jpg" target="_blank" rel="noopener">EMT-Archiv-Lahr</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleind.</figcaption></figure></div></details>
   <details class="diep"><summary>Waarom instrumenten elkaar wegdrukken</summary><div class="diep-in"><p>Je oor verdeelt geluid in banden van toonhoogtes die dicht bij elkaar liggen. Zitten er in zo'n band een hard en een zacht geluid, dan verdwijnt het zachte. Dat heet <b>maskering</b>. Ze werkt sterker naar boven dan naar beneden: een harde bas verbergt wat er net boven ligt.</p><p>Een equalizer lost dat op door plek te maken. Je haalt bij de gitaar het gebied weg waar de zang verstaanbaar wordt, ongeveer 2.000 tot 5.000 hertz, in plaats van de zang harder te zetten. Los klinkt die gitaar dun. In de mix mist niemand iets.</p><p>De filters op deze pagina volgen het <i>Audio EQ Cookbook</i> van Robert Bristow-Johnson. Vrijwel elke browser en veel studioprogramma's gebruiken dezelfde formules.</p></div></details>
+<div class="scene alleen"><div><h3>De mengtafel is stuk, en Prince speelt door</h3><p>Minnesota, 1986. Technicus Susan Rogers sluit in het huis van Prince een nieuwe mengtafel aan. Die is nog niet af als hij binnenkomt en meteen wil opnemen. Bij de eerste klanken schrikt ze: alle hoge tonen ontbreken, op elk spoor. Later blijkt dat een van de voedingen <a href="https://www.musicradar.com/news/prince-ballad-of-dorothy-parker-mixing-desk" target="_blank" rel="noopener">niet werkt</a>, zodat de tafel maar de helft van de stroom krijgt.</p>
+    <p>Ze wil stoppen om te meten wat er mis is. Prince speelt door, het ene instrument na het andere, tot het nummer af is. Al die tijd vraagt ze zich af of hij het merkt. Aan het eind zegt hij:</p>
+    <blockquote><p>Fijne mengtafel. Wel een beetje dof, hè?</p><footer>Naar “This console’s nice. It’s kind of dull, isn’t it?” Prince, naverteld door Susan Rogers bij <a href="https://daily.redbullmusicacademy.com/2017/03/the-ballad-of-dorothy-parker" target="_blank" rel="noopener">Red Bull Music Academy</a></footer></blockquote>
+    <p>Rogers repareerde de tafel, maar het nummer bleef zoals het was. <i>The Ballad of Dorothy Parker</i> klinkt alsof het onder water is opgenomen, en dat past bij de dromerige tekst. Een fout in het geluid hoeft een nummer dus niet slechter te maken. Rogers verliet later de studio, <a href="https://en.wikipedia.org/wiki/Susan_Rogers" target="_blank" rel="noopener">promoveerde</a> op hoe mensen muziek horen en werd docent.</p></div></div>
 </section>
 
 <section id="masteren">
@@ -366,6 +371,21 @@
     <li>E. Vickers, <a href="https://aes2.org/publications/elibrary-page/?id=15598" target="_blank" rel="noopener">The Loudness War: Background, Speculation, and Recommendations</a> (2010). Waar de wedstrijd vandaan kwam en of ze iets opleverde.</li>
   </ol></div></details>
 </section>
+<section class="eindtoets" id="eindtoets">
+  <h2>Wat weet je nog?</h2>
+</section>
+
+<section id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../notenleer/"><img src="../foto/notenleer.jpg" alt="" loading="lazy"><b>Notenleer</b><span>De tonen en maten waar je nummer op rust.</span></a></li>
+    <li><a href="../synthesizers/"><img src="../foto/synth.jpg" alt="" loading="lazy"><b>Synthesizers</b><span>Zelf de klank bouwen die je opneemt.</span></a></li>
+    <li><a href="../zingen/"><img src="../foto/zingen.jpg" alt="" loading="lazy"><b>Zingen</b><span>Wat er in de keel gebeurt voor de microfoon.</span></a></li>
+    <li><a href="../hiphop/"><img src="../foto/hiphop.jpg" alt="" loading="lazy"><b>Hiphop</b><span>Een nummer maken uit stukjes van andere platen.</span></a></li>
+    <li><a href="../soul-en-funk/"><img src="../foto/soul-en-funk.jpg" alt="" loading="lazy"><b>Soul en funk</b><span>De groove waar Prince mee opgroeide.</span></a></li>
+    <li><a href="../ai-toepassen/"><img src="../foto/toepassen.jpg" alt="" loading="lazy"><b>Werken met Claude</b><span>Opdrachten geven, ook buiten Ableton.</span></a></li>
+  </ul>
+</section>
 </main>
 
 <footer class="kolom">
@@ -393,6 +413,8 @@
 <script src="claude.js?v=2"></script>
 <script src="diep.js?v=1"></script>
 <script src="verdieping.js?v=1"></script>
+<script src="eindtoets.js?v=1"></script>
+<script src="../stijl/eindtoets.js?v=4"></script>
 <script src="../stijl/telefoon.js?v=1"></script>
 </body>
 </html>

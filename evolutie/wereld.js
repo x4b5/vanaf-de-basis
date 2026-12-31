@@ -39,11 +39,11 @@
 
   function tekst() {
     const v = verloop[verloop.length - 1]; let t;
-    if (uit) t = `<b>Uitgestorven in generatie ${nl(uit)}.</b> De omgeving veranderde sneller dan de groep kon volgen. Te weinig dieren haalden het om de volgende generatie te vullen. Zet terug en laat de omgeving eens langzaam veranderen.`;
-    else if (!gen) t = 'Dit zijn 240 dieren in een gematigd landschap. Hun oren, vacht, poten en kleur verschillen een beetje. Kies een omgeving of laat ze eerst één generatie leven.';
+    if (uit) t = `<b>Uitgestorven in generatie ${nl(uit)}.</b> De omgeving veranderde sneller dan de groep kon volgen. Te weinig dieren haalden het om de volgende generatie te vullen. Druk op ‘Begin opnieuw’ en laat de omgeving eens langzaam veranderen.`;
+    else if (!gen) t = 'De groep telt 240 dieren en leeft in een gematigd landschap. Je ziet er een deel van. Hun oren, vacht, poten en kleur verschillen een beetje. Kies een omgeving of laat ze eerst één generatie leven.';
     else {
-      const ver = M.EIG.map(e => [e, v.i[e] - v.z[e]]).filter(([e]) => e !== 'kleur' || nu.jagers > .15).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0], meer = { oren: ['langere', 'kortere'], vacht: ['dikkere', 'dunnere'], poten: ['langere', 'kortere'], kleur: ['donkerder', 'lichtere'] }, wat = { oren: 'oren', vacht: 'vacht', poten: 'poten', kleur: 'vacht' };
-      t = `Van de vorige generatie haalde ${nl(100 * (1 - dood))} procent het tot de voortplanting. ` + (Math.abs(ver[1]) > .15 ? `Dieren met ${ver[1] > 0 ? meer[ver[0]][0] : meer[ver[0]][1]} ${wat[ver[0]]} zijn nu het meest in het voordeel.` : 'De groep past nu vrij goed bij de omgeving. Ze verandert nauwelijks nog, al gaat de selectie gewoon door.') + (nu.jagers < .08 ? ' Zonder roofdieren maakt de kleur niets uit. Die lijn zwerft op toeval.' : '');
+      const ver = M.EIG.map(e => [e, v.i[e] - v.z[e]]).filter(([e]) => e !== 'kleur' || nu.jagers > .15).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0], meer = { oren: ['langere', 'kortere'], vacht: ['een dikkere', 'een dunnere'], poten: ['langere', 'kortere'], kleur: ['een donkerdere', 'een lichtere'] }, wat = { oren: 'oren', vacht: 'vacht', poten: 'poten', kleur: 'vacht' };
+      t = `Van de vorige generatie haalde ${nl(100 * (1 - dood))} procent het tot de voortplanting. ` + (Math.abs(ver[1]) > .15 ? `Dieren met ${ver[1] > 0 ? meer[ver[0]][0] : meer[ver[0]][1]} ${wat[ver[0]]} zijn nu het meest in het voordeel.` : 'De groep past nu vrij goed bij de omgeving. Ze verandert nauwelijks nog, al gaat de selectie gewoon door.') + (nu.jagers < .08 ? ' Zonder roofvogels maakt de kleur niets uit. Die lijn gaat door toeval op en neer.' : '');
       if (v.n < 200) t = `<b>Nog ${nl(v.n)} dieren over.</b> ` + t;
     }
     $('w-tekst').innerHTML = t; $('w-gen').textContent = 'Generatie ' + nl(gen);
@@ -72,7 +72,7 @@
   const schuiven = () => SCHUIF.forEach(e => { $('w-' + e).value = doel[e] * 100; $('o-' + e).textContent = naam(e, doel[e]); });
   SCHUIF.forEach(e => $('w-' + e).addEventListener('input', () => { doel[e] = $('w-' + e).value / 100; $('o-' + e).textContent = naam(e, doel[e]); if (tempo === 'ineens') nu[e] = doel[e]; zetPlek(''); landschap(); }));
   const PLEK = { pool: [.04, .04, .4], woestijn: [.95, .15, .5], lava: [.7, .95, .9], eiland: [.6, .5, 0] };
-  const zetPlek = keuzes($('w-plek'), [{ id: 'pool', naam: 'Poolvlakte' }, { id: 'woestijn', naam: 'Woestijn' }, { id: 'lava', naam: 'Lavaveld' }, { id: 'eiland', naam: 'Eiland zonder roofdieren' }], '', id => { SCHUIF.forEach((e, i) => { doel[e] = PLEK[id][i]; }); schuiven(); loopt(); });
-  keuzes($('w-tempo'), [{ id: 'ineens', naam: 'Ineens' }, { id: 'traag', naam: 'In 300 generaties' }], 'ineens', id => { tempo = id; });
+  const zetPlek = keuzes($('w-plek'), [{ id: 'pool', naam: 'Poolvlakte' }, { id: 'woestijn', naam: 'Woestijn' }, { id: 'lava', naam: 'Lavaveld' }, { id: 'eiland', naam: 'Eiland zonder roofvogels' }], '', id => { SCHUIF.forEach((e, i) => { doel[e] = PLEK[id][i]; }); schuiven(); loopt(); });
+  keuzes($('w-tempo'), [{ id: 'ineens', naam: 'Ineens' }, { id: 'traag', naam: 'Langzaam' }], 'ineens', id => { tempo = id; });
   opnieuw(); schuiven(); bij(teken);
 })();

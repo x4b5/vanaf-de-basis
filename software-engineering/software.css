@@ -18,7 +18,7 @@ button.groot { background: var(--fel); color: var(--ti); border-color: var(--ti)
 .stuk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 64px; align-items: start; margin-top: 88px; padding: 0; border: 0; }
 .stuk > * { grid-column: auto; grid-row: auto; margin: 0; max-width: none; } .stuk.om { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .stuk.om > .praat { order: 2; }
 .praat > * + * { margin-top: 14px; } .praat ul { margin-bottom: 0; }
-.vol { margin-top: 88px; } .vol > * + * { margin-top: 18px; } .vol > p { max-width: 46rem; } .vol > h3 { margin-top: 40px; }
+section:is(.vol, .eindtoets) { margin-top: 88px; } .vol > * + * { margin-top: 18px; } .vol > p { max-width: 46rem; } .vol > h3 { margin-top: 40px; }
 .onder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 56px; margin-top: 28px !important; align-items: start; } .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .duo img { height: 300px; object-fit: cover; object-position: 50% 30%; } .foto img { border-radius: 10px; }
 .proef { padding: 24px; border-radius: 14px; background: var(--papier-diep); } .proef > * + * { margin-top: 16px; } .licht { background: #fff; color: var(--ti); border-radius: 10px; padding: 14px; } .licht svg text, .kaart svg text, #processor text { fill: var(--ti); }
 .klein-kop { font-weight: 600; }
@@ -81,7 +81,7 @@ details.diep { border: 0; padding: 0; margin-top: 18px !important; border-radius
 math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding: 14px 18px; border-radius: 10px; background: #fff; color: var(--ti); overflow-x: auto; } .formule math { font-size: 1.2rem; margin: 2px 0 10px; } .formule p { font-size: .9375rem; line-height: 1.5; }
 
 @media (max-width: 900px) {
-  .aanhef, .stuk, .stuk.om, .onder, .tweekolom, .uitrol, .opdracht, .ruimte, .regels, .regels.drie, .twee { grid-template-columns: minmax(0, 1fr); } .stuk, .vol { margin-top: 64px; } .stuk { gap: 24px; } .stuk.om > .praat { order: -1; } .brief, .scherm { min-height: 0; }
+  .aanhef, .stuk, .stuk.om, .onder, .tweekolom, .uitrol, .opdracht, .ruimte, .regels, .regels.drie, .twee { grid-template-columns: minmax(0, 1fr); } .stuk, section:is(.vol, .eindtoets) { margin-top: 64px; } .stuk { gap: 24px; } .stuk.om > .praat { order: -1; } .brief, .scherm { min-height: 0; }
   .feiten { grid-template-columns: minmax(0, 1fr); } .stappen li { grid-template-columns: 52px minmax(0, 1fr); } .stappen .kopieer { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
@@ -102,3 +102,12 @@ math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding:
 .race { display: grid; gap: 10px; } .race p { display: grid; grid-template-columns: 13em minmax(0, 1fr) 8.5em; gap: 14px; align-items: center; } .staaf { height: 26px; border-radius: 6px; background: #fff; overflow: hidden; } .staaf i { display: block; height: 100%; border-right: 2px solid #171b2b; }
 @media (max-width: 900px) { .flow { grid-template-columns: minmax(0, 1fr); gap: 36px; } .flow > div + div::before { left: calc(50% - 12px); top: -33px; transform: rotate(90deg); } .mbalk { grid-template-columns: minmax(0, 1fr); } .mcode { min-height: 0; } #processor { max-width: 420px; margin-inline: auto; } }
 @media (max-width: 640px) { .race p { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .race .staaf { grid-column: 1 / -1; grid-row: 2; } }
+
+/* een scene: verhaal met een foto ernaast */
+main > section > .vertelling { max-width: none; margin-top: 48px; } .vertelling { display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 20rem); gap: 20px 48px; align-items: start; justify-content: space-between; } .vertelling h3 { margin: 0; } .vertelling > div > * + * { margin-top: 14px; } .vertelling .foto { margin: 0; }
+.vertelling.solo { grid-template-columns: minmax(0, 44rem); }
+.vertelling blockquote { margin: 22px 0 !important; padding-left: 20px; border-left: 6px solid var(--fel); } .vertelling blockquote p { font: 400 clamp(1.25rem, 2.2vw, 1.6rem)/1.35 var(--titel); } .vertelling blockquote footer { margin: 8px 0 0; padding: 0; border: 0; display: block; font: 400 .9375rem/1.5 var(--tekst); }
+/* verwante onderwerpen */
+main > section > .verwanten { max-width: none; } .verwanten { list-style: none; padding: 0; margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; } main .verwanten a { display: grid; gap: 4px; color: inherit; text-decoration: none; } .verwanten img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 6px; } .verwanten b { font: 400 1.35rem/1.15 var(--titel); overflow-wrap: break-word; hyphens: auto; } .verwanten a:hover b { text-decoration: underline; } .verwanten span { font-size: 1rem; line-height: 1.45; }
+@media (max-width: 860px) { .vertelling { grid-template-columns: minmax(0, 1fr); } .vertelling .foto { max-width: 20rem; } .vertelling .foto.breed { max-width: none; } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1.15rem; } .verwanten span { font-size: .9375rem; } }
+.vol > .vertelling { max-width: none; } #postkantoor { margin-top: 72px; } .vol > .verwanten { max-width: none; } .verwanten b { font-size: 1.1rem; line-height: 1.3; } .vertelling blockquote p { font-size: clamp(1.1rem, 2vw, 1.4rem); line-height: 1.45; }
