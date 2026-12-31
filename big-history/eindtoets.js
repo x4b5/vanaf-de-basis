@@ -1,0 +1,27 @@
+/* De vragen voor de toets onder aan de pagina. Het onderdeel zelf staat in stijl/eindtoets.js, de vorm in stijl/README.md. */
+window.EINDTOETS = { pagina: 'big-history', vragen: [
+  { vraag: 'Waarom kon iemand rond 1900 nog geen Big History met jaartallen schrijven?', naar: 'klokken',
+    goed: ['Voor de tijd vóór het schrift was er geen klok', 'Aardlagen lieten wel zien wat ouder was, maar niet hoeveel jaar. Koolstof-14 en uranium kwamen pas later als klok in gebruik.'],
+    fout: [['Niemand was op het idee gekomen om alles samen te nemen', 'Dat idee is ouder. Humboldt en later Wells probeerden het al. Het ontbrak aan jaartallen.'], ['Er waren nog te weinig geschreven bronnen gevonden', 'Meer teksten hadden niet geholpen. Schrift bestaat pas ruim vijfduizend jaar, en het verhaal is miljarden jaren lang.']] },
+  { vraag: 'In een pan boven het vuur ontstaan nette rollen. Botst dat met de regel dat wanorde altijd toeneemt?', naar: 'pan',
+    goed: ['Nee, want alles samen wordt er wel wanordelijker', 'De rollen voeren extra warmte af. De wanorde die daarbij ontstaat, is groter dan de orde in de pan.'],
+    fout: [['Ja, stromende vloeistof is een uitzondering op die regel', 'Er zijn geen uitzonderingen bekend. De regel gaat over de pan én zijn omgeving samen.'], ['Nee, want in de pan komt geen energie binnen', 'Er stroomt juist energie doorheen. Zet je het vuur uit, dan verdwijnen de rollen.']] },
+  { vraag: 'Waarom is één soort ster niet genoeg om leven zoals op aarde te krijgen?', naar: 'sterren',
+    goed: ['Zware sterren geven de atomen, lichte de tijd', 'Zuurstof en ijzer komen vooral van sterren die snel ontploffen. Een planeet heeft daarna een rustige ster nodig die miljarden jaren schijnt.'],
+    fout: [['Een ster maakt altijd maar één soort atoom', 'Een zware ster maakt er juist veel. Het gaat om hoe lang hij brandt.'], ['Leven heeft het licht van twee sterren tegelijk nodig', 'Eén zon is genoeg. De andere sterren waren al dood toen de aarde ontstond.']] },
+  { vraag: 'Wie geeft per kilo de meeste warmte af: jij in rust of de zon?', naar: 'energie',
+    goed: ['Jij, en het verschil is duizenden keren', 'De zon wint alleen door haar enorme massa. Per kilo geeft ze minder dan een duizendste watt.'],
+    fout: [['De zon, want die is veel heter', 'Heet zijn is iets anders dan veel warmte per kilo maken. De zon is heet omdat de warmte er zo moeilijk uit kan.'], ['Ongeveer gelijk, want alle energie komt van de zon', 'Je energie komt inderdaad van de zon, maar je zet per kilo veel meer om dan zij.']] },
+  { vraag: 'Wat bedoelt David Christian met collectief leren?', naar: 'leren',
+    goed: ['Kennis stapelt zich op, ook als mensen sterven', 'Omdat mensen precies kunnen vertellen wat ze weten, hoeft niemand opnieuw te beginnen.'],
+    fout: [['Mensen zijn slimmer geboren dan andere dieren', 'Het gaat niet om één slim hoofd. Een kind dat alleen opgroeit, vindt zelf geen telefoon uit.'], ['Leren gaat beter in een klas dan alleen', 'Het gaat niet om lesmethoden, maar om wat er tussen generaties bewaard blijft.']] },
+  { vraag: 'Landbouw begon op veel plekken los van elkaar, en niet lang na de ijstijd. Wat zegt dat?', naar: 'akkers',
+    goed: ['De omstandigheden waren er rijp voor', 'Mensen waren al lang slim genoeg. Pas een stabiel klimaat maakte een vaste oogst mogelijk.'],
+    fout: [['Eén volk vond het uit en trok de wereld rond', 'Mexico en China hadden geen contact, en kweekten heel andere planten.'], ['Mensen werden rond die tijd ineens slimmer', 'Mensen met net zulke hersenen leefden al meer dan honderdduizend jaar eerder.']] },
+  { vraag: 'In de proef langs de muur worden sommige soorten steeds ingewikkelder. Waar komt dat door?', naar: 'richting',
+    goed: ['Er is alleen aan één kant ruimte', 'Eenvoudiger dan het eenvoudigste kan niet. Zuiver toeval levert dan vanzelf een paar ingewikkelde uitschieters op.'],
+    fout: [['Ingewikkelde soorten winnen altijd van eenvoudige', 'Dan zou de hele berg opschuiven. De meeste soorten blijven juist bij de muur.'], ['Er zit een vast doel in de natuur', 'In de proef is er geen doel en geen voorkeur, en toch ontstaan uitschieters.']] },
+  { vraag: 'Wat is het zwaarste bezwaar van historicus Ian Hesketh tegen Big History?', naar: 'bezwaren',
+    goed: ['Mensen lijken er geen keuzes meer te maken', 'Als energie en drempels alles verklaren, verdwijnen macht, politiek en verantwoordelijkheid uit het verhaal.'],
+    fout: [['De natuurkunde in het verhaal is fout', 'Daar gaat zijn kritiek niet over. Het gaat hem om wat het verhaal weglaat.'], ['Geschiedenis mag niet over de natuur gaan', 'Hij bestrijdt niet dat de natuur ertoe doet, maar dat zij de hoofdrol krijgt ten koste van mensen.']] }
+] };

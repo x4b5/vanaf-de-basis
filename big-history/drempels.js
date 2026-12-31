@@ -1,0 +1,35 @@
+/* De acht drempels op één tijdbalk, op ware schaal of met elke stap tien keer zo ver terug. */
+(function () {
+  'use strict';
+  const { INKT, LAGEN, $, tekst, vak, lijn, stip, doek, keuze } = window.Boor;
+  // wat was er al, wat was er net goed, wat kwam erbij, hoe zeker, link
+  const D = [null,
+    ['Dat weet niemand. Geen enkele theorie beschrijft het nulpunt zelf.', 'De ruimte rekte uit en koelde snel af. Daardoor hield het samensmelten van kernen na een paar minuten op, en bleef er veel waterstof over als brandstof voor later.', 'Waterstof, helium en donkere materie, bijna gelijk verdeeld.', 'Zeer zeker, vanaf een fractie van een seconde na het begin.', '../oerknal/', 'De oerknal'],
+    ['Een heelal vol gas, op sommige plekken een heel klein beetje dichter dan elders.', 'Die kleine verschillen waren groot genoeg. Zwaartekracht trok dichte plekken verder samen, tot het binnenste miljoenen graden heet werd.', 'Plekken die miljoenen tot miljarden jaren licht en warmte geven, met koude ruimte eromheen.', 'Dat het gebeurde is zeker. Wanneer precies nog niet. Het vroegste sterrenstelsel dat is gezien, scheen al 280 miljoen jaar na de oerknal.', '../oerknal/#eerste-sterren', 'De eerste sterren'],
+    ['Sterren van waterstof en helium.', 'Sommige sterren waren zwaar genoeg om te ontploffen. Dan is het heet genoeg voor zware atomen, en vliegt alles de ruimte in.', 'Koolstof, zuurstof, ijzer, goud: genoeg soorten atomen om scheikunde mee te doen.', 'Zeer zeker. Je ziet de elementen in het licht van ontplofte sterren.', '../zwarte-gaten/#ster', 'Als een ster opbrandt'],
+    ['Gas en stof met een paar procent zware elementen, het afval van oudere sterren.', 'Rond de jonge zon bleef een schijf van stof over. Dicht bij de zon was het te heet voor ijs, dus bleven daar steen en metaal over.', 'Een rotsplaneet met water, een warme binnenkant en een ster die er al miljarden jaren op schijnt.', 'Zeer zeker. De leeftijd is gemeten aan meteorieten, op een paar miljoen jaar nauwkeurig.', '../klimaat/#planeet', 'Bouw een planeet'],
+    ['Een natte planeet met veel soorten moleculen en overal verschillen in warmte en lading.', 'Water bleef miljarden jaren vloeibaar. In een vloeistof kunnen moleculen elkaar vinden zonder meteen uit elkaar te vallen.', 'Iets wat zichzelf kopieert, met kleine fouten. Vanaf dat moment is er evolutie.', 'Hoe het begon is onbekend. Sporen in gesteente zijn 3,5 miljard jaar oud, rekenwerk met genen wijst op ongeveer 4,2 miljard.', '../evolutie/', 'Evolutie'],
+    ['Een mensaap met grote hersenen, handige handen en een leven in groepen.', 'Taal werd rijk genoeg om niet alleen “kijk uit” te zeggen, maar ook hoe je iets doet, en waarom.', 'Kennis die niet meer verdwijnt als iemand sterft. David Christian noemt dat collectief leren.', 'Omstreden. Christian legt de grens bij onze eigen soort. Een onderzoek van stenen werktuigen uit 2024 ziet de sprong al bij 600.000 jaar geleden.', '../taal/', 'Taal'],
+    ['Mensen op bijna elk continent, met diepe kennis van planten en dieren.', 'De ijstijd liep af. Het werd warmer, natter en vooral stabieler, zodat een oogst van jaar tot jaar te vertrouwen was.', 'Meer voedsel per vierkante kilometer. Daardoor dorpen, voorraden, beroepen, koningen en belasting.', 'Zeker, op meer dan tien plekken los van elkaar gevonden. Waarom mensen eraan begonnen, is nog een strijdpunt.', '../antropologie/', 'Antropologie'],
+    ['Een bevolking van bijna een miljard, en sinds 1500 scheepvaart tussen alle werelddelen.', 'Kennis ging sneller rond dan ooit, en in de grond lag steenkool: zonlicht dat planten honderden miljoenen jaren eerder hadden vastgelegd.', 'Energie uit motoren in plaats van spieren. In twee eeuwen werd het verbruik bijna vijftig keer zo groot.', 'Zeker dat het gebeurde. Waarom het in Engeland begon en niet in China of India, daarover verschillen historici.', '../vaclav-smil/', 'Vaclav Smil']];
+  let nu = 5, soort = 'tien'; const O = 13.8e9;
+  function teken() {
+    const svg = $('p-drempels'), smal = svg.clientWidth < 560, H = 190, b = doek(svg, H), y = 92, h = 44, L = 12, R = b - 12;
+    const X = j => soort === 'echt' ? R - j / O * (R - L) : L + (Math.log10(O) - Math.log10(Math.max(j, 100))) / (Math.log10(O) - 2) * (R - L);
+    let s = ''; const xs = LAGEN.map((l, i) => i ? X(l.jaar) : 0);
+    for (let k = 1; k <= 8; k++) s += vak(xs[k], y, (k < 8 ? xs[k + 1] : R) - xs[k], h, LAGEN[k].kleur);
+    s += `<rect x="${L}" y="${y}" width="${R - L}" height="${h}" fill="none" stroke="${INKT}" stroke-width="2"/>`;
+    // nummers met een lijntje naar hun echte plek; ze duwen elkaar opzij
+    const r = smal ? 15 : 17, p = xs.map(v => v); for (let k = 1; k <= 8; k++) p[k] = Math.max(p[k], (k > 1 ? p[k - 1] : L - r) + 2 * r + 4); p[8] = Math.min(p[8], R - r); for (let k = 7; k >= 1; k--) p[k] = Math.min(p[k], p[k + 1] - 2 * r - 4);
+    for (let k = 1; k <= 8; k++) s += `<g data-d="${k}" style="cursor:pointer">${lijn([[p[k], 34], [xs[k], y]], INKT, 1.5)}${stip(p[k], 26, r, LAGEN[k].kleur, `stroke="${INKT}" stroke-width="${k === nu ? 5 : 1.5}"`)}${tekst(p[k], 32, k, { aan: 'middle', vet: 700, kleur: [1, 2].includes(k) ? INKT : '#fff' })}</g>`;
+    const as = soort === 'echt' ? [[1e10, '10 miljard'], [5e9, '5 miljard'], [0, 'nu']] : smal ? [[1e9, '1 mld'], [1e6, '1 mln'], [1e4, '10.000'], [100, '100']] : [[1e9, '1 miljard'], [1e8, '100 miljoen'], [1e6, '1 miljoen'], [1e4, '10.000'], [100, '100 jaar geleden']];
+    as.forEach(([j, n], i) => { const x = j ? X(j) : R; s += lijn([[x, y + h], [x, y + h + 8]], INKT, 2) + tekst(x, y + h + 28, n, { maat: 15, aan: i === as.length - 1 ? 'end' : 'middle' }); });
+    svg.innerHTML = s; const [al, net, nieuw, zeker, link, wat] = D[nu], l = LAGEN[nu];
+    $('d-kop').textContent = `${nu}. ${l.naam}`; $('d-toen').textContent = l.toen; $('d-al').textContent = al; $('d-net').textContent = net; $('d-nieuw').textContent = nieuw; $('d-zeker').textContent = zeker; $('d-link').href = link; $('d-link').textContent = `Verder op deze site: ${wat}`; $('d-vak').style.borderColor = l.kleur;
+    [...$('d-knop').children].forEach((k, i) => k.setAttribute('aria-pressed', i + 1 === nu));
+    $('d-schaal').textContent = soort === 'echt' ? 'Zo lang duurde alles echt. De drempels 6, 7 en 8 vallen samen in een streepje van minder dan een pixel. Maar je ziet ook hoe lang het leven alleen bestond.' : 'Elke stap naar rechts is tien keer zo dichtbij. Nu krijgt de mensentijd ruimte, maar het lijkt of alles in gelijke stappen ging. Dat is niet zo.';
+  }
+  $('d-knop').innerHTML = LAGEN.slice(1).map((l, i) => `<button type="button" data-d="${i + 1}"><i style="background:${l.kleur}"></i>${l.naam}</button>`).join('');
+  [$('d-knop'), $('p-drempels')].forEach(el => el.addEventListener('click', e => { const g = e.target.closest('[data-d]'); if (g) { nu = +g.dataset.d; teken(); } }));
+  keuze('d-soort', [['tien', 'Elke stap tien keer dichterbij'], ['echt', 'Ware schaal']], 'tien', k => { soort = k; teken(); }); teken(); addEventListener('resize', teken);
+})();
