@@ -7,13 +7,13 @@
   let erbij = 0;
   function teken() {
     const i = +s.value, [e, naam, uit] = R[i]; $('o-zand-stap').textContent = naam;
-    let h = '<rect width="400" height="292" fill="#fff6de"/>';
+    const { knip, schijf, strook, korrel } = window.T; let h = '<rect width="400" height="292" fill="#fff6de"/>' + knip('M0 196Q70 168 150 190T290 186T400 178V292H0Z', '#ffe9b8') + knip('M0 214Q90 194 190 210T400 202V292H0Z', '#ffdc93') + knip('M0 262Q110 244 220 260T400 250V292H0Z', '#ffcf72');
     // het getal, voluit
     h += '<text x="16" y="30" style="font-size:15px;font-weight:600">Zoveel korrels, hooguit</text>';
     for (let k = 0; k <= e; k++) { const rij = Math.floor(k / 16), x = 22 + (k % 16) * 22.5 + Math.floor((k % 16) / 4) * 5, laatst = k === e && erbij; h += `<text x="${x}" y="${62 + rij * 30}" text-anchor="middle" style="font-size:23px;font-weight:600;fill:${laatst ? '#a3123f' : k ? '#3b0d24' : '#a3123f'}">${k ? (laatst ? 1 : 0) : 1}</text>`; }
     // de liniaal: links nul, rechts oneindig
-    h += '<path d="M16 226H366" stroke="#3b0d24" stroke-width="3"/><path d="M366 217l18 9-18 9z" fill="#3b0d24"/><circle cx="16" cy="226" r="8" fill="#f8b62d" stroke="#3b0d24" stroke-width="3"/><text x="16" y="258" style="font-size:15px;font-weight:600">jij bent hier</text><text x="384" y="258" text-anchor="end" style="font-size:15px;font-weight:600">oneindig</text><text x="200" y="282" text-anchor="middle" style="font-size:14px">afgelegd: 0 procent</text>';
-    svg.innerHTML = h;
+    h += '' + strook(16, 226, 368, 226, 8, '#2a9490') + knip('M364 214l22 12-22 12z', '#2a9490') + schijf(16, 226, 12, '#fff') + schijf(16, 226, 8, '#f8b62d', 0.4) + '<text x="16" y="256" style="font-size:15px;font-weight:600">jij bent hier</text><text x="384" y="256" text-anchor="end" style="font-size:15px;font-weight:600">oneindig</text><text x="200" y="282" text-anchor="middle" style="font-size:14px">afgelegd: 0 procent</text>';
+    svg.innerHTML = h + korrel(400, 292);
     $('zand-tekst').textContent = erbij ? (i === 9 ? 'Ook als het hele heelal vol zand zit, kun je er in gedachten nog een korrel bij tellen. Dan krijg je een groter getal. Bij oneindig is dat anders: oneindig veel korrels en nog één erbij is evenveel.' : 'Eén korrel erbij. Dat kan na elk getal, hoe groot ook. De gele stip blijft op nul staan, want oneindig is daarmee niet dichterbij gekomen.') : uit;
   }
   s.addEventListener('input', () => { erbij = 0; teken(); }); $('zand-erbij').addEventListener('click', () => { erbij = 1; teken(); }); teken();

@@ -1,7 +1,7 @@
 /* Het herhaalde prisoner's dilemma: zelf spelen tegen een onbekende, en een toernooi tussen vijf strategieën. */
 (function () {
   'use strict';
-  const { K, $, nl, pad, streep, rond, vak, tekst, doek, pion, keuze, schuif, opnieuw } = T, S = M.STRAT, sleutels = Object.keys(S);
+  const { K, $, nl, pad, streep, rond, vak, tekst, doek, pion, keuze, schuif, opnieuw, wand, plank, staaf, gleuf, toon: tint } = T, S = M.STRAT, sleutels = Object.keys(S);
   const UITLEG = { trouw: 'werkt altijd samen, wat je ook doet', pakker: 'verraadt je altijd', echo: 'begint aardig en doet daarna wat jij de vorige ronde deed', mild: 'doet na wat jij de vorige ronde deed, maar laat één op de drie keer een verraad passeren', wrok: 'werkt samen tot de eerste keer dat jij verraadt, en daarna nooit meer' };
 
   /* ---------- zelf spelen ---------- */
@@ -15,7 +15,7 @@
   }
   function teken() {
     const b = doek(svg, 178), m = 78, st = (b - m - 8) / 12, s = Math.min(46, st * 1.15); let u = '';
-    [['Jij', 66], ['De ander', 146]].forEach(([t, y], i) => { u += vak(m - 4, y - 52, b - m, 60, i ? '#f4eef6' : '#fff6d1', 4) + tekst(0, y - 14, t, { aan: 'start', vet: 600, maat: 15 }) + tekst(0, y + 5, `${tel(i)} punten`, { aan: 'start', maat: 14 }); rij.forEach((z, j) => { u += pion(m + st * (j + 0.5), y + 2, s, !z[i], !i); }); });
+    [['Jij', 66], ['De ander', 146]].forEach(([t, y], i) => { u += wand(m - 4, y - 56, b - m, 62) + plank(m - 4, y + 2, b - m, 7) + tekst(0, y - 14, t, { aan: 'start', vet: 600, maat: 15 }) + tekst(0, y + 5, `${tel(i)} punten`, { aan: 'start', maat: 14 }); rij.forEach((z, j) => { u += pion(m + st * (j + 0.5), y + 2, s, !z[i], !i); }); });
     svg.innerHTML = u;
   }
   function toon() {
@@ -37,8 +37,8 @@
   let gezien = false; const E = $('p-echt'), gok = schuif('gok', v => v + '%', () => { if (!gezien) tekenE(); });
   function tekenE() {
     const b = doek(E, gezien ? 216 : 76), X = v => 2 + (b - 4) * v / 100; let u = '';
-    if (!gezien) u = vak(2, 16, b - 4, 34, K.rood, 4) + vak(2, 16, X(gok.v) - 2, 34, K.blauw, 4) + tekst(4, 70, 'werkt samen', { aan: 'start', maat: 14 }) + tekst(b - 4, 70, 'verraadt', { aan: 'end', maat: 14 });
-    else { ECHT.forEach(([n, v], i) => { const y = 24 + i * 70; u += tekst(2, y - 6, n, { aan: 'start', vet: 600, maat: 15 }) + vak(2, y, b - 4, 30, K.rood, 4) + vak(2, y, X(v) - 2, 30, K.blauw, 4) + tekst(12, y + 21, `${nl(v)}%`, { aan: 'start', vet: 600, maat: 15, kleur: '#fff' }) + streep(X(gok.v), y - 3, X(gok.v), y + 33, 4, K.inkt); }); }
+    if (!gezien) u = staaf(2, 16, b - 4, 32, K.rood) + staaf(2, 16, X(gok.v) - 2, 32, K.blauw) + tekst(4, 70, 'werkt samen', { aan: 'start', maat: 14 }) + tekst(b - 4, 70, 'verraadt', { aan: 'end', maat: 14 });
+    else { ECHT.forEach(([n, v], i) => { const y = 24 + i * 70; u += tekst(2, y - 6, n, { aan: 'start', vet: 600, maat: 15 }) + staaf(2, y, b - 4, 30, K.rood) + staaf(2, y, X(v) - 2, 30, K.blauw) + tekst(12, y + 21, `${nl(v)}%`, { aan: 'start', vet: 600, maat: 15, kleur: '#fff' }) + streep(X(gok.v), y - 3, X(gok.v), y + 33, 4, K.inkt); }); }
     E.innerHTML = u;
   }
   $('gok-toon').addEventListener('click', () => { gezien = true; $('gok').disabled = true; $('gok-toon').hidden = true; tekenE(); $('echt-tekst').textContent = `Jij gokte ${gok.v}% (de donkere streep). Blauw is samenwerken. Wie alleen naar zijn eigen winst kijkt, zou in een spel dat je één keer speelt altijd verraden. Toch werkte in deze groepen ruim een derde tot ruim de helft samen, ook toen er veel geld te winnen was.`; });
@@ -49,8 +49,9 @@
   const sR = schuif('rondes', v => v === 1 ? '1 ronde' : `${v} rondes`, () => tekenT()), sF = schuif('fout', v => v ? `${v}% van de zetten` : 'nooit', () => tekenT());
   function tekenT() {
     const g = M.toernooi(sR.v, sF.v / 100), smal = P.clientWidth < 520, H = 300, b = doek(P, H), R = smal ? 4 : 196, y0 = H - 30, X = i => (b - R) * i / (g.length - 1), Y = v => y0 - (y0 - 6) * v, onder = g.map(() => 0), eind = g[g.length - 1]; let u = '';
-    VOLG.forEach(n => { const j = sleutels.indexOf(n), bo = g.map((x, i) => onder[i] + x[j]); u += pad('M' + bo.map((v, i) => `${T.f1(X(i))} ${T.f1(Y(v))}`).join('L') + 'L' + onder.map((v, i) => `${T.f1(X(i))} ${T.f1(Y(v))}`).reverse().join('L') + 'Z', KL[n], 1, '#fff'); if (!smal && eind[j] > 0.045) u += tekst(b - R + 10, Y(onder[onder.length - 1] + eind[j] / 2) + 5, `${S[n].naam} ${nl(eind[j] * 100)}%`, { aan: 'start', maat: 14, vet: 600 }); bo.forEach((v, i) => { onder[i] = v; }); });
+    VOLG.forEach(n => { const j = sleutels.indexOf(n), bo = g.map((x, i) => onder[i] + x[j]); u += pad('M' + bo.map((v, i) => `${T.f1(X(i))} ${T.f1(Y(v))}`).join('L') + 'L' + onder.map((v, i) => `${T.f1(X(i))} ${T.f1(Y(v))}`).reverse().join('L') + 'Z', KL[n], 0) + pad('M' + bo.map((v, i) => `${T.f1(X(i))} ${T.f1(Y(v) + (v - onder[i] > 0.012 ? 2 : 0))}`).join('L'), 'none', eind[j] > 0.01 || g[4][j] > 0.03 ? 3 : 0, tint(KL[n], 0.45)); if (!smal && eind[j] > 0.045) u += tekst(b - R + 10, Y(onder[onder.length - 1] + eind[j] / 2) + 5, `${S[n].naam} ${nl(eind[j] * 100)}%`, { aan: 'start', maat: 14, vet: 600 }); bo.forEach((v, i) => { onder[i] = v; }); });
     u += tekst(0, H - 8, 'begin: ieder een vijfde', { aan: 'start', maat: 14 }) + tekst(b - R, H - 8, 'na 80 generaties', { aan: 'end', maat: 14 });
+    u += vak(b - R - 7, 6, 7, y0 - 6, 'rgb(43 18 51 / .18)') + vak(0, y0, b - R, 5, 'rgb(43 18 51 / .3)');
     P.innerHTML = u;
     $('legenda').innerHTML = [...VOLG].reverse().map(n => `<li><i style="background:${KL[n]}"></i>${S[n].naam}${smal ? ` ${nl(eind[sleutels.indexOf(n)] * 100)}%` : ''}</li>`).join('');
     const pk = eind[sleutels.indexOf('pakker')], md = eind[sleutels.indexOf('mild')], top = VOLG.map(n => [eind[sleutels.indexOf(n)], n]).sort((a, c) => c[0] - a[0])[0];
