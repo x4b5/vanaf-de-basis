@@ -10,7 +10,7 @@
     { wat: 'De onderste plank van de kast schoof op en neer.', plek: [446, 226, 166, 66] },
     { wat: 'Het schilderij hing afwisselend hoger en lager.', plek: [316, 40, 100, 120] }
   ];
-  let ronde = 0, beeld = 0, loopt = false, begin = 0, klok = 0, gevonden = false, tussen = true; const tijden = [];
+  let ronde = 0, beeld = 0, loopt = false, begin = 0, al = 0, klok = 0, gevonden = false, tussen = true; const tijden = [];
   function kamer(r, twee) {
     const anders = k => r === k && twee, P = 'stroke="#16303a" stroke-width="2"';
     let s = vak(0, 0, B, H, '#dfe7dc') + vak(0, 300, B, 80, '#c9ab86') + vak(0, 294, B, 7, '#8f7658');
@@ -44,11 +44,11 @@
     if (tussen && beeld !== 2) { kant = beeld; beeld = 2; plaat(); klok = setTimeout(tik, 100); }
     else { beeld = tussen ? 1 - kant : 1 - (beeld === 2 ? kant : beeld); plaat(); klok = setTimeout(tik, tussen ? 400 : 500); }
   }
-  function begint() { gevonden = false; loopt = true; beeld = 0; begin = performance.now(); start.hidden = true; geef.hidden = false; clearTimeout(klok); klok = setTimeout(tik, 500); zeg.textContent = 'Tik op de plek die verandert.'; plaat(); }
+  function begint() { gevonden = false; loopt = true; beeld = 0; begin = performance.now() - al; al = 0; start.hidden = true; geef.hidden = false; clearTimeout(klok); klok = setTimeout(tik, 500); zeg.textContent = 'Tik op de plek die verandert.'; plaat(); }
   function einde(zelf) {
     const t = (performance.now() - begin) / 1000; gevonden = true; geef.hidden = true; start.hidden = false;
     if (zelf && tussen) { tijden.push(t); noteer('kamer', { t: Math.max(...tijden), n: tijden.length }); }
-    zeg.textContent = `${zelf ? `Gevonden na ${nl(t, 1)} seconden.` : 'Hier zat het.'} ${RONDE[ronde].wat}` + (tussen ? ' Nu je het weet, kun je het niet meer niet zien.' : ' Zonder grijs beeld springt de beweging er vanzelf uit.');
+    zeg.textContent = `${zelf ? `Gevonden na ${nl(t, 1)} seconden.` : 'Hier zat het.'} ${RONDE[ronde].wat}` + (tussen ? ' Nu je weet waar het zit, zie je het meteen.' : ' Zonder grijs beeld springt de beweging er vanzelf uit.');
     start.textContent = ronde < 2 ? 'Volgende kamer' : 'Begin opnieuw';
   }
   start.addEventListener('click', () => { if (gevonden) ronde = (ronde + 1) % 3; begint(); });
@@ -60,5 +60,5 @@
   });
   $('kamer-tussen').addEventListener('click', e => { tussen = !tussen; e.target.setAttribute('aria-pressed', !tussen); if (beeld === 2) beeld = kant; plaat(); });
   // buiten beeld staat het stil
-  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && loopt) { loopt = false; clearTimeout(klok); beeld = beeld === 2 ? 0 : beeld; if (!gevonden) { start.hidden = false; geef.hidden = true; start.textContent = 'Zoek verder'; } plaat(); } })).observe(svg);
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && gevonden && !loopt) { loopt = true; tik(); } if (!e.isIntersecting && loopt) { loopt = false; clearTimeout(klok); beeld = beeld === 2 ? 0 : beeld; if (!gevonden) { al = performance.now() - begin; start.hidden = false; geef.hidden = true; start.textContent = 'Zoek verder'; } plaat(); } })).observe(svg);
 })();

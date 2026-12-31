@@ -10,7 +10,7 @@
     puzzel: ['De laatste drie vakjes van een sudoku', 'Zo kijkt iemand die nadenkt. Aan de spieren is niets veranderd.'],
     finish: ['Net gewonnen, na een sprint', 'Nu lijkt het opluchting of triomf. Het gezicht is nog steeds hetzelfde.']
   };
-  const los = () => plaat(), sw = schuif('g-w', v => v < 35 ? 'gefronst' : v > 65 ? 'opgetrokken' : 'gewoon', los), sm = schuif('g-m', v => v < 35 ? 'omlaag' : v > 65 ? 'omhoog' : 'recht', los), so = schuif('g-o', v => v < 35 ? 'geknepen' : v > 65 ? 'wijd open' : 'gewoon', los);
+  const los = () => { plaat(); $('gezicht-tekst').textContent = 'Je hebt het gezicht zelf veranderd. Welk gevoel lees je er nu in?'; }, sw = schuif('g-w', v => v < 35 ? 'gefronst' : v > 65 ? 'opgetrokken' : 'gewoon', los), sm = schuif('g-m', v => v < 35 ? 'omlaag' : v > 65 ? 'omhoog' : 'recht', los), so = schuif('g-o', v => v < 35 ? 'geknepen' : v > 65 ? 'wijd open' : 'gewoon', los);
   const plaat = zet('gezichtplaat', b => {
     const h = 380, cx = b / 2, cy = 214, w = (sw.v - 50) / 50, m = (sm.v - 50) / 50, o = 0.35 + 0.9 * so.v / 100;
     const HUID = '#c98f68', SCH = '#ad7551';

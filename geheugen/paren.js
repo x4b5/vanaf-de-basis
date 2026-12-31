@@ -45,12 +45,12 @@
       tekst.textContent = `Je bent hier eerder geweest. ${geleden(Date.now() - s.t0)} geleden leerde je tien woordparen. Aan het eind wist je er ${Object.values(s.eind.goed).filter(Boolean).length}. Hoeveel hangen er nu nog?`;
       knop.textContent = 'Haal ze opnieuw op';
     } else if (s) { tekst.textContent = s.eind ? 'Je hebt deze tien paren geleerd en opgehaald. Kom morgen of volgende week terug, dan vraag ik ze nog eens.' : 'Je hebt de tien paren gezien. Lees verder, ik vraag ze straks terug.'; knop.textContent = 'Begin opnieuw'; }
-    else tekst.textContent = 'Tien paren, elk drieënhalve seconde. Samen een kleine minuut.';
+    else tekst.textContent = 'Tien paren, elk drieënhalve seconde. Samen duurt het ruim een halve minuut.';
     tekenKop();
   }
   knop.addEventListener('click', () => {
     if (knop.textContent !== 'Haal ze opnieuw op') return leer();
-    knop.disabled = true; vraag(doos, [...Array(10).keys()], { klaar: goed => { const s = st(); zet({ later: [...(s.later || []), { t: Date.now(), goed }] }); knop.disabled = false; doos.innerHTML = ''; const n = Object.values(goed).filter(Boolean).length; tekst.textContent = `${n} van de tien. Rood hangt nog, grijs is kwijt.`; knop.textContent = 'Begin opnieuw'; tekenKop(); uitslag(); } });
+    knop.disabled = true; vraag(doos, [...Array(10).keys()], { klaar: goed => { const s = st(); zet({ later: [...(s.later || []), { t: Date.now(), goed }] }); knop.disabled = false; doos.innerHTML = ''; const n = Object.values(goed).filter(Boolean).length; tekst.textContent = `${n} van de tien goed. Een rode draad is een paar dat je nog weet, een grijze een paar dat je kwijt bent.`; knop.textContent = 'Begin opnieuw'; tekenKop(); uitslag(); } });
   });
 
   /* ---- halverwege: vijf ophalen, vijf herlezen ---- */
@@ -81,8 +81,8 @@
   function uitslag() {
     const s = st(); if (!s?.eind) return; const l = s.later?.at(-1) || s.eind, som = lijst => lijst.filter(i => l.goed[i]).length;
     weefsel(esvg, PAREN.map((_, i) => l.goed[i] ? 'vast' : 'kwijt'), { woorden: true });
-    const tot = som([...Array(10).keys()]); let t = `Na ${geleden(l.t - s.t0)} hangen er nog ${tot} van de tien.`;
-    if (s.mid) { const a = som(s.ophaal), h = tot - a; t += ` Van de vijf die je halverwege zelf ophaalde ${a}, van de vijf die je herlas ${h}. ` + (l === s.eind ? 'Zo kort na het leren scheelt dat vaak weinig. Het verschil hoort pas na dagen te komen. Kom over een paar dagen terug, dan staat de vraag bovenaan klaar.' : a > h ? 'Dat is de kant op van het onderzoek.' : 'Dat is anders dan in het onderzoek, maar met vijf woorden per groep kan dat makkelijk toeval zijn.'); }
+    const tot = som([...Array(10).keys()]); let t = `Na ${geleden(l.t - s.t0)} weet je er nog ${tot} van de tien. Een rode draad is een paar dat je nog weet, een grijze een paar dat je kwijt bent.`;
+    if (s.mid) { const a = som(s.ophaal), h = tot - a; t += ` Van de vijf die je halverwege zelf ophaalde ${a}, van de vijf die je herlas ${h}. ` + (l === s.eind ? 'Zo kort na het leren scheelt dat vaak weinig. Het verschil hoort pas na dagen te komen. Kom over een paar dagen terug, dan staat de vraag bovenaan klaar.' : a > h ? 'Dat past bij het onderzoek: wat je zelf ophaalt, blijft beter hangen dan wat je herleest.' : 'In het onderzoek bleef juist beter hangen wat mensen zelf hadden opgehaald. Met vijf woorden per groep kan jouw uitkomst makkelijk toeval zijn.'); }
     etekst.textContent = t;
   }
   T.opnieuw(tekenKop); kop(); mid(); eind(); T.opnieuw(uitslag);

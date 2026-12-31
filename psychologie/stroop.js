@@ -38,7 +38,7 @@
     if (g.length < 5 || a.length < 5) { zeg.textContent = 'Te weinig goede antwoorden om iets te zeggen. Probeer het nog eens, iets rustiger.'; return; }
     const mg = M.mediaan(g), ma = M.mediaan(a), v = Math.round(ma - mg);
     $('stroop-uit').hidden = false;
-    zeg.textContent = v > 0 ? `Botste het woord met de inkt, dan had je ${nl(v)} ms meer nodig, duizendsten van een seconde. In die tijd won de kleur het van het woord.` : `Bij jou kostte een botsend woord nu geen extra tijd (${nl(v)} milliseconden). Met twaalf kaarten per soort kan toeval dat doen. Probeer het nog eens.`;
+    zeg.textContent = v > 0 ? `Botste het woord met de inkt, dan had je ${nl(v)} milliseconden (duizendsten van een seconde) meer nodig. Zo lang duurde het om het gelezen woord opzij te zetten.` : `Bij jou kostte een botsend woord nu geen extra tijd (verschil: ${nl(v)} milliseconden; een min betekent dat je juist sneller was). Met twaalf kaarten per soort kan toeval dat doen. Probeer het nog eens.`;
     const vol = tijden.slice(); tekenUit = uitslag(vol, mg, ma); noteer('stroop', v);
   }
   let laatste = null;

@@ -3,9 +3,9 @@
   'use strict';
   const svg = document.getElementById('hans-svg'), keus = document.getElementById('hans-keus'), vraag = document.getElementById('hans-vraag'), uit = document.getElementById('hans-tekst'); if (!svg) return;
   const M = [
-    { n: 'Vraagsteller weet het antwoord', p: 98, weet: 1, ziet: 1, t: 'Met getalkaarten had Hans 98 van de 100 keer gelijk. Kijk nog eens, maar dan naar de man: op het goede getal gaat zijn hoofd een stukje omhoog.' },
-    { n: 'Vraagsteller weet het niet', p: 8, weet: 0, ziet: 1, t: 'Nu zag niemand welk getal op de kaart stond, behalve het paard. Hans had het nog 8 van de 100 keer goed. De man kan niets verraden, dus het paard tikt maar door.' },
-    { n: 'Hans kan hem niet zien', p: 6, weet: 1, ziet: 0, t: 'Met kleppen naast zijn ogen had Hans het 6 van de 100 keer goed. Zag hij de man wel, dan was dat 89. Het sein is er, alleen ziet niemand het.' }];
+    { n: 'Vraagsteller weet het antwoord', p: 98, weet: 1, ziet: 1, t: 'In de echte proef moest Hans het getal tikken dat op een kaart stond. Kende de vraagsteller dat getal, dan had Hans het 98 van de 100 keer goed. Kijk nog eens, maar dan naar de man: bij het goede getal gaat zijn hoofd een stukje omhoog.' },
+    { n: 'Vraagsteller weet het niet', p: 8, weet: 0, ziet: 1, t: 'In de echte proef liet de vraagsteller Hans een kaart met een getal zien, zonder er zelf naar te kijken. Hans tikte toen maar 8 van de 100 keer het goede getal. De man kan niets verraden, dus het paard tikt te lang door.' },
+    { n: 'Hans kan hem niet zien', p: 6, weet: 1, ziet: 0, t: 'Met kleppen naast zijn ogen had Hans het 6 van de 100 keer goed. Zag hij de man wel, dan was dat in deze reeks 89. De man beweegt zijn hoofd nog steeds, maar Hans ziet het niet.' }];
   const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let m = 0, a = 3, b = 4, tel = 0, op = 0, klok = 0, klaar = false;
   function teken() {
@@ -31,5 +31,5 @@
     teken(); klok = setInterval(() => { op = !op; if (!op) tel++; teken(); if (tel >= stop && !op) { clearInterval(klok); af(); } }, 230);
   }
   M.forEach((k, i) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = k.n; x.addEventListener('click', () => start(i)); keus.append(x); });
-  vraag.textContent = '“Hans, hoeveel is 3 plus 4?”'; uit.textContent = 'Kies wie de vraag stelt, en tel mee.'; teken(); keus.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false));
+  vraag.textContent = '“Hans, hoeveel is 3 plus 4?”'; uit.textContent = 'Kies een situatie en tel de tikken mee.'; teken(); keus.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', false));
 })();

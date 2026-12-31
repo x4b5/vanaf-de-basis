@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   const T = window.Teken, { $, INK, ROZE, BLAUW, GROEN, GEEL, ROOD, WIT, vlak, lijn, stip, balk, zeg, keuze, opnieuw } = T; let droomt = true, rem = true;
-  const U = { '11': ['Gewone REM-slaap', 'Je rent in je droom en ligt stil in bed. De opdracht om te rennen vertrekt wel, maar strandt in de hersenstam. Alleen je ogen en je ademhaling gaan door. Daarom bewegen je ogen, en daarom kan iemand in een droom toch een teken geven.'],
+  const U = { '11': ['Gewone REM-slaap', 'Je rent in je droom en ligt stil in bed. De opdracht om te rennen vertrekt wel, maar de rem houdt hem in de nek tegen. Je ogen en je ademhaling vallen buiten de rem. Daarom kan iemand in een droom met zijn ogen toch een teken geven.'],
     '10': ['Dromen zonder rem', 'De opdracht komt aan. Mensen praten, slaan of trappen in hun slaap en vertellen daarna een droom die erbij past. Dit heet de REM-slaapgedragsstoornis. Wie dit herkent, kan er het beste mee naar de huisarts.'],
     '01': ['Slaapverlamming', 'Je bent wakker, maar de rem staat er nog op. Je kunt niet bewegen en soms loopt er nog een stuk droom door in je slaapkamer. Het duurt meestal seconden tot een paar minuten en gaat vanzelf over.'],
     '00': ['Gewoon wakker', 'Geen droom, geen rem. Wat je hersenen opdragen, doen je benen.'] };
   function teken() {
-    const el = $('p-rem'), hol = !rem, loopt = droomt || !rem; el.setAttribute('viewBox', '0 0 760 330'); el.style.aspectRatio = '760 / 330'; const beenA = hol && droomt, op = droomt ? ROZE : GROEN; let s = '';
+    const el = $('p-rem'), hol = !rem, loopt = droomt || !rem; el.setAttribute('viewBox', '0 0 760 330'); el.style.aspectRatio = '760 / 330'; const beenA = hol, op = droomt ? ROZE : GROEN; let s = '';
     s += balk(10, 232, 740, 34, '#e7dff0', 6) + balk(20, 266, 16, 48, '#cbbfd6') + balk(724, 266, 16, 48, '#cbbfd6') + balk(36, 200, 150, 38, WIT, 14, `stroke="${INK}" stroke-width="2"`);
     // benen, romp, arm, hoofd met het gezicht omhoog
     s += beenA ? vlak('M430 184Q500 170 560 110L590 132Q530 212 440 230Z', BLAUW) + vlak('M430 188H694V232H430Z', '#3b72d3') + vlak('M556 112L586 82L612 104L590 134Z', '#f3c9a6') : vlak('M430 184H694V232H430Z', BLAUW);

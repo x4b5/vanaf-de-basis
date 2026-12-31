@@ -1,5 +1,5 @@
 /* Het rekenwerk van de slaappagina. Dit bestand gebruikt de browser niet, dus je kunt het ook in Node narekenen:
-     node -e "const M=require('./model.js');console.log(M.nacht({bed:23,op:7}).duur)"
+     node -e "const M=require('./model.js').Model;console.log(M.nacht({bed:23,op:31}).duur)"
    Alle tijden zijn uren na middernacht van dag 1; 23.5 is half twaalf 's avonds, 31 is zeven uur de volgende ochtend.
 
    Twee-procesmodel (Borbély 1982, parameters van Daan, Beersma en Borbély 1984):
@@ -47,7 +47,7 @@
   /* ---- de nacht ----
      bed: hoe laat je in bed gaat, op: hoe laat de wekker gaat (uren, de volgende ochtend telt door: 7 wordt 31),
      kopjes: [{mg, t}], licht: lux in het uur voor bed, S0: slaapdruk bij het opstaan die ochtend. */
-  function nacht({ bed = 23, op = 7, kopjes = [], licht = 100, wakkerOm = 7, S0 = 0.25, halfwaarde = 5, gevoelig = 1, tauw = TAU_W, taus = TAU_S, amp = AMP, fase = 0 } = {}) {
+  function nacht({ bed = 23, op = 7, kopjes = [], licht = 100, wakkerOm = 7, S0 = 0.25, halfwaarde = 5, gevoelig = 1, tauw = TAU_W, taus = TAU_S, amp = AMP, fase = 0, dut = null } = {}) {
     const eind = op > bed ? op : op + 24, stap = 1 / 60;
     const rij = [];
     let S = S0, slaapt = false, inslaap = null, S_bed = 0, druk_bed = 0, marge_in = 0, wakkers = 0, sinds = 0;
@@ -56,6 +56,8 @@
       /* Cafeïne blokkeert de melder, niet de druk zelf: het sein dat de hersenen krijgen is lager dan S. Niet alle slaapdruk
          loopt via adenosine, dus telt de bezetting voor iets meer dan de helft mee (KAPPA, geijkt op de proeven met 400 mg). */
       const sein = S * (1 - KAPPA * blok);
+      const dutje = dut && t >= dut.t && t < dut.t + dut.duur; // een dutje slaap je ook als de druk nog onder de drempel ligt
+      if (dut && t < bed + stap) slaapt = t < bed && !!dutje;
       if (!slaapt && t >= bed) {
         // in bed: je valt in slaap zodra het sein boven de bovendrempel komt
         if (sein >= bovendrempel(t, amp, fase)) {
@@ -69,16 +71,16 @@
       rij.push({ t, S, sein, c, blok, slaapt, boven: bovendrempel(t, amp, fase), onder: onderdrempel(t, amp, fase) });
       S = slaapt ? S * Math.exp(-stap / taus) : 1 - (1 - S) * Math.exp(-stap / tauw);
     }
-    const slaapuren = rij.filter(p => p.slaapt).length * stap;
-    const laatste = rij.filter(p => p.slaapt).pop();
+    const inbed = rij.filter(p => p.slaapt && p.t >= bed), slaapuren = inbed.length * stap, laatste = inbed[inbed.length - 1];
     /* Inslapen gaat niet op slag: hoe krapper het sein boven de drempel ligt, hoe langer het duurt. Vijf tot twintig minuten,
        geijkt op wat gezonde slapers in een slaaplaboratorium halen. */
     const basis = 5 + 15 * Math.exp(-6 * Math.max(0, marge_in));
+    const netto = Math.max(0, slaapuren - (inslaap === null ? 0 : basis / 60)), cycli = stadia(netto); // de minuten inslapen gaan van de slaap af
     return {
-      rij, inslaap, duur: slaapuren, wakkers, waso: inslaap === null ? 0 : Math.max(0, ((laatste ? laatste.t : inslaap) - inslaap - slaapuren) * 60),
+      rij, inslaap, duur: netto, wakkers, waso: inslaap === null ? 0 : Math.max(0, ((laatste ? laatste.t : inslaap) - inslaap - slaapuren) * 60),
       latentie: inslaap === null ? null : (inslaap - bed) * 60 + basis,
       wakker: laatste ? laatste.t : null, S_bed, S_eind: rij[rij.length - 1].S, marge: druk_bed,
-      diep: stadia(slaapuren).reduce((s, c) => s + c.n3, 0), rem: stadia(slaapuren).reduce((s, c) => s + c.rem, 0), cycli: stadia(slaapuren)
+      diep: cycli.reduce((s, c) => s + c.n3, 0), rem: cycli.reduce((s, c) => s + c.rem, 0), cycli
     };
   }
 
@@ -89,8 +91,10 @@
     const cycli = [];
     let over = duur, i = 0;
     while (over > 0.05 && i < 7) {
-      const lang = Math.min(over, i === 0 ? 1.3 : 1.55), deelN3 = Math.max(0, 0.45 - i * 0.12), deelRem = Math.min(0.32, 0.05 + i * 0.075);
-      cycli.push({ n: i + 1, lang, n3: lang * deelN3, rem: lang * deelRem, licht: lang * (1 - deelN3 - deelRem) });
+      const vol = i === 0 ? 1.3 : 1.55, lang = Math.min(over, vol), deelN3 = Math.max(0, 0.45 - i * 0.12), deelRem = Math.min(0.32, 0.05 + i * 0.075);
+      // een afgebroken cyclus houdt zijn begin en mist zijn eind: eerst diep, dan licht, dan REM
+      const n3 = Math.min(lang, vol * deelN3), licht = Math.min(lang - n3, vol * (1 - deelN3 - deelRem));
+      cycli.push({ n: i + 1, lang, n3, licht, rem: lang - n3 - licht });
       over -= lang; i++;
     }
     return cycli;
@@ -104,7 +108,9 @@
       if (u < t + c.lang) return 'REM-slaap';
       t += c.lang;
     }
-    return 'wakker';
+    // een restje van een paar minuten hoort nog bij de laatste cyclus
+    const e = stadia(duur).pop();
+    return !e ? 'wakker' : e.rem > 0 ? 'REM-slaap' : e.licht > 0 ? 'lichte slaap' : 'diepe slaap';
   }
 
   /* ---- twee weken korter slapen ----
@@ -116,8 +122,9 @@
     const per = Math.max(0, 24 - WAAK - uren), op = per * dagen;
     return { per, op, lapses: BASIS + PER_UUR * op, nachten: PER_UUR * op / (NACHT_OP - BASIS), slaapt: uren };
   }
-  // Wat je er zelf van merkt, loopt achter: de ervaren slaperigheid vlakt af (Van Dongen e.a. 2003, figuur 4).
-  const gevoel = op => 1 + 6 * (1 - Math.exp(-op / 22));
+  // Wat je er zelf van merkt, loopt achter: de ervaren slaperigheid springt eerst omhoog en vlakt dan af, bij 4 en 6 uur bijna gelijk
+  // (Van Dongen e.a. 2003). De hoogte van de lijn is een schets op de schaal van 1 tot 7.
+  const gevoel = op => 1.5 + 2.3 * (1 - Math.exp(-op / 6));
 
   uit.Model = { C, bovendrempel, onderdrempel, kopje, cafeine, bezetting, onderdrukking, verschuiving, nacht, stadia, stadiumOp, tekort, gevoel, klem, IC50, ED50, WAAK };
 })(typeof module === 'object' ? module.exports : window);

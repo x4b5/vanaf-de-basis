@@ -44,11 +44,11 @@
     s += rond(850, 450, 46, C.wit, C.inkt, 4) + tekst(850, 459, uurtekst(uur), 26, 700);
     // labels
     const aan = i => S.deel === i;
-    s += B({ x: 152, y: 350, n: 1, naam: S.breed ? 'slaapdruk' : '', tekst: Math.round(klem(S.druk / 0.9) * 100) + '%', naar: [230, 406], maat, aan: aan(1) });
+    s += B({ x: 152, y: 350, n: 1, naam: S.breed ? 'slaapdruk' : '', tekst: Math.round(klem(S.druk) * 100) + '%', naar: [230, 406], maat, aan: aan(1) });
     s += B({ x: 420, y: 230, n: 2, naam: S.breed ? 'licht' : '', tekst: Math.round(S.lux) + ' lux', naar: [470, 110], maat, aan: aan(2) });
     s += B({ x: 392, y: 612, n: 3, naam: S.breed ? 'melatonine' : '', naar: [318, 460], maat, aan: aan(3) });
     s += B({ x: 612, y: 388, n: 4, naam: S.breed ? 'cafeïne' : '', tekst: Math.round(S.blok * 100) + '%', naar: [412, 420], maat, aan: aan(4), links: false });
-    s += B({ x: 850, y: 350, n: 5, naam: S.breed ? 'de wekker' : '', naar: [850, 406], maat, aan: aan(5), links: true });
+    s += B({ x: 850, y: 350, n: 5, naam: S.breed ? 'de wandklok' : '', naar: [850, 406], maat, aan: aan(5), links: true });
     return s;
   }
 
@@ -69,10 +69,10 @@
     // de biologische klok (SCN): een groen bolletje met wijzers, vlak boven de kruising van de oogzenuwen
     s += rond(400, 456, 20, C.klok, C.inkt, 3.4) + pad('M400 456v-10M400 456l8 6', 'none', C.wit, 3);
     // een receptor met adenosine of cafeïne erin, uitvergroot
-    const vol = S.blok > 0.25 ? g(T.cafeine(0.9), 0, 8) : g(T.adenosine(0.9), 0, 8);
+    const vol = S.blok > 0.03 ? g(T.cafeine(0.9), 0, 8) : g(T.adenosine(0.9), 0, 8);
     s += vak(620, 120, 300, 250, C.wit, C.inkt, 4, 14) + tekst(770, 160, 'uitvergroot: één receptor', 21, 600);
     s += pad('M650 300h240', 'none', C.lijn, 10) + g(T.receptor(vol), 770, 236, 1.5);
-    if (S.blok > 0.25) s += g(T.adenosine(0.8), 876, 232) + pad('M846 232h-26', 'none', C.fout, 4) + tekst(884, 300, 'past niet', 19, 600, 'middle', C.fout);
+    if (S.blok > 0.03) s += g(T.adenosine(0.8), 876, 232) + pad('M846 232h-26', 'none', C.fout, 4) + tekst(876, 346, 'past niet', 19, 600, 'middle', C.fout);
     // de weegschaal tussen slapen en wakker
     const kant = klem(S.waak, 0, 1) * 2 - 1;
     s += g(pad('M-96 0h192', 'none', C.inkt, 5) + pad(`M-96 ${f1(kant * -22)}L96 ${f1(kant * 22)}`, 'none', C.inkt, 7) +
@@ -120,9 +120,9 @@
 
   const PLATEN = { kamer, hersenen, oog };
   const NAMEN = {
-    kamer: ['de slaapdruk', 'het licht in de kamer', 'de melatonine', 'de cafeïne', 'de wekker'],
+    kamer: ['de slaapdruk', 'het licht in de kamer', 'de melatonine', 'de cafeïne', 'de wandklok'],
     hersenen: ['de slaapkern', 'de wakkernen', 'de receptor', 'de grote hersenen', 'de klok'],
-    oog: ['het licht', 'de lichtmelder', 'de zenuw', 'de klok', 'de melatonine']
+    oog: ['het licht', 'de lichtmelder', 'de zenuw', 'de klok', 'de pijnappelklier']
   };
   window.Platen = { PLATEN, NAMEN, uurtekst };
 })();

@@ -5,7 +5,7 @@
   const RIJ = ['keuken', 'vos', 'water', 'buurman', 'brood', 'piano', 'lift', 'examen'], el = $('p-doos'), tekst = $('doos-tekst'), knop = $('doos-start'); let nr = -1, klok = 0;
   const toon = () => { const s = S[RIJ[nr]]; el.innerHTML = s ? doos({ ...s, stukken: s.stukken() }) : doos({ ...bed, stukken: bed.stukken() }); };
   function verder() {
-    nr++; if (nr >= RIJ.length) { nr = -1; toon(); tekst.textContent = 'Wakker. Onthoud niets met opzet: lees gewoon door. Verderop vraag ik wat je nog weet.'; knop.disabled = false; knop.textContent = 'Droom hem nog eens'; B.zet('gedroomd', true); return; }
+    nr++; if (nr >= RIJ.length) { nr = -1; toon(); tekst.textContent = 'Je bent weer wakker. Doe geen moeite om de droom te onthouden en lees gewoon door. Verderop vraag ik wat je nog weet.'; knop.disabled = false; knop.textContent = 'Bekijk de droom nog eens'; B.zet('gedroomd', true); return; }
     toon(); tekst.textContent = S[RIJ[nr]].tekst; klok = setTimeout(verder, 3400);
   }
   knop.addEventListener('click', () => { clearTimeout(klok); knop.disabled = true; nr = -1; verder(); }); toon();
@@ -24,7 +24,7 @@
     na.addEventListener('click', () => {
       const goed = items.filter((x, i) => x[1] && aan.has(i)).length, fout = items.filter((x, i) => !x[1] && aan.has(i)).length, v = +vrij.value;
       [...rij.children].forEach((b, i) => { b.disabled = true; b.style.opacity = 1; b.textContent = (items[i][1] ? '✓ ' : '✗ ') + items[i][0]; }); na.remove(); vrij.disabled = false;
-      uit.textContent = `Zonder hulp dacht je aan ${v} van de 8 scènes. Met de lijst erbij herkende je er ${goed}` + (fout ? `, en ${fout === 1 ? 'één scène' : fout + ' scènes'} zag je nooit.` : '. Je koos geen enkele verzonnen scène.') + (goed > v ? ' Er zat dus meer in je geheugen dan je zelf kon vinden. Bij een echte droom krijg je zo’n lijst nooit.' : ' Bij een echte droom heb je alleen dat eerste getal: een lijst om uit te kiezen krijg je nooit.');
+      uit.textContent = `Zonder hulp dacht je aan ${v} van de 8 scènes. Met de lijst erbij herkende je er ${goed}` + (fout ? `. Je koos ook ${fout === 1 ? 'één scène die er niet in zat' : fout + ' scènes die er niet in zaten'}.` : '. Je koos geen enkele verzonnen scène.') + (goed > v ? ' Er zat dus meer in je geheugen dan je zelf kon vinden. Bij een echte droom krijg je zo’n lijst nooit.' : ' Bij een echte droom heb je alleen dat eerste getal: een lijst om uit te kiezen krijg je nooit.');
       B.zet('test', { vrij: v, goed, fout }); $('test-start').textContent = 'Probeer het nog eens';
     });
   });

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { $, nl, zet, hoofd, reeks, GROEN, ANDER, WIT, LIJN } = T;
-  const STAND = { therapie: [41, 'Met gesprekstherapie knappen er 41 van de 100 duidelijk op.'], zorg: [17, 'Met de zorg die iemand anders ook zou krijgen, zijn het er 17.'], lijst: [16, 'Op de wachtlijst zijn het er 16. Een deel van de mensen herstelt dus zonder behandeling.'] };
+  const STAND = { therapie: [41, 'Met gesprekstherapie knappen er 41 van de 100 duidelijk op.'], zorg: [17, 'Met de zorg die mensen ook buiten het onderzoek zouden krijgen, zijn het er 17 van de 100.'], lijst: [16, 'Op de wachtlijst zijn het er 16. Een deel van de mensen herstelt dus zonder behandeling.'] };
   let nu = 'therapie';
   const plaat = zet('honderd', b => {
     const kol = b < 560 ? 10 : 20, w = (b - 24) / kol, hh = Math.min(w * 1.05, 50), n = STAND[nu][0];
