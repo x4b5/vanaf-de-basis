@@ -15,12 +15,12 @@ window.DINGEN = {
     ['Koolstof en stikstof', 'De koolstof in het zetmeel en de stikstof in de gluten zijn in sterren gemaakt. In het heelal van vlak na de oerknal kon je geen brood bakken, want die atomen bestonden nog niet.'],
     ['De akkergrond', 'Akkergrond is gesteente dat door water, vorst en leven tot korrels is gemalen. Daar haalt tarwe fosfor en kalium uit.'],
     ['Gras en gist', 'Tarwe is een gras. Gist is een eencellige schimmel die suiker omzet in gas, en dat gas maakt de gaatjes in je brood.'],
-    ['Brood is ouder dan de akker', 'Het oudste brood dat is gevonden, lag in Jordanië en is 14.400 jaar oud. Dat is ongeveer 4.000 jaar ouder dan de landbouw daar. Mensen konden dus al bakken voordat ze zaaiden, met wild graan.'],
+    ['Brood is ouder dan de akker', 'Het oudste brood dat is gevonden, lag in Jordanië en is 14.400 jaar oud. Dat is duizenden jaren ouder dan de eerste akkers. Mensen konden dus al bakken voordat ze zaaiden, met wild graan.'],
     ['De tarwe', 'Rond 9500 voor Christus begonnen mensen in het Midden-Oosten graan te verbouwen. Wilde tarwe laat zijn korrels vallen, gekweekte tarwe houdt ze vast. Zonder boer kan ons broodgraan zich nauwelijks verspreiden.'],
     ['Kunstmest uit de lucht', 'Sinds 1913 maken fabrieken kunstmest met stikstof uit de lucht. Ongeveer de helft van de mensen eet dankzij die uitvinding.']] },
   telefoon: { naam: 'Telefoon', lagen: [null,
     ['Een beetje lithium in de accu', 'Bij de oerknal ontstond naast waterstof en helium ook een spoortje lithium. Een klein deel van het lithium in je accu is dus zo oud als het heelal. De rest is later in de ruimte gemaakt.'],
-    ['De ovens', 'Alle andere atomen in je telefoon zijn zwaarder dan lithium. Die konden pas ontstaan in sterren, want nergens anders is het lang genoeg heet en dicht genoeg.'],
+    ['De ovens', 'Op waterstof na zijn alle andere atomen in je telefoon zwaarder dan lithium. Vrijwel allemaal komen ze uit sterren of uit wat sterren achterlieten, want nergens anders was het lang genoeg heet en dicht genoeg.'],
     ['Silicium, koper en goud', 'Zware sterren maakten het silicium van de chip. Het goud op de contacten vraagt nog meer geweld. Een deel komt van botsende neutronensterren: de samengeperste resten van ontplofte sterren.'],
     ['Zand en erts', 'Chips en glas beginnen als kwartszand, metalen als erts. In een jonge planeet zitten zulke stoffen door elkaar. Water en vulkanen brachten ze op sommige plekken bij elkaar, zodat ze te winnen zijn.'],
     ['Plastic uit oude zee', 'Plastic wordt meestal van aardolie gemaakt. Aardolie is wat er overbleef van piepkleine zeewezens die miljoenen jaren geleden naar de bodem zakten.'],
@@ -48,12 +48,14 @@ window.DINGEN = {
 };
 /* Voor een ding dat de lezer zelf kiest: welk materiaal vraagt om welke laag? */
 window.STOFFEN = {
-  metaal: { naam: 'metaal', 3: 'IJzer, koper en aluminium zijn in sterren gemaakt.', 4: 'Het metaal lag als erts in de aardkorst.', 5: 'Is het ijzer of staal, dan heeft leven geholpen. Bacteriën brachten zuurstof in zee, waardoor opgelost ijzer ging roesten en neersloeg. De grootste lagen ijzererts zijn zo ruim 2 miljard jaar geleden ontstaan.', 6: 'Metaal uit erts halen is kennis die is doorgegeven.' },
+  ijzer: { naam: 'ijzer of staal', 3: 'IJzer is in sterren gemaakt.', 4: 'Het ijzer lag als erts in de aardkorst.', 5: 'Bacteriën brachten zuurstof in zee, waardoor opgelost ijzer ging roesten en neersloeg. De grootste lagen ijzererts zijn zo ruim 2 miljard jaar geleden ontstaan.', 6: 'IJzer uit erts halen is kennis die is doorgegeven.' },
+  metaal: { naam: 'ander metaal', 3: 'Koper, aluminium en zilver zijn in en door sterren gemaakt.', 4: 'Het metaal lag als erts in de aardkorst.', 6: 'Metaal uit erts halen is kennis die is doorgegeven.' },
   plastic: { naam: 'plastic', 3: 'Plastic heeft koolstof als ruggengraat, en koolstof komt uit sterren.', 4: 'Onder lagen gesteente werden resten van leven langzaam aardolie.', 5: 'De aardolie komt van piepkleine zeewezens van miljoenen jaren geleden.', 8: 'Plastic op grote schaal bestaat pas sinds de twintigste eeuw.' },
   hout: { naam: 'hout, papier of karton', 2: 'Een boom groeit op licht van de zon.', 3: 'Hout is voor ongeveer de helft koolstof, gemaakt in sterren.', 5: 'Bomen bestaan sinds bijna 400 miljoen jaar.', 6: 'Hout bewerken deden mensen al lang voor er boeren waren.' },
   stof: { naam: 'katoen of wol', 2: 'De plant of het gras voor het schaap groeide op zonlicht.', 5: 'Katoen is een zaadpluis, wol is haar.', 6: 'Spinnen en weven leer je van een ander.', 7: 'Schapen en katoen zijn door boeren gefokt en gekweekt.' },
   eten: { naam: 'eten of drinken', 2: 'De energie erin is zonlicht dat een plant heeft vastgelegd.', 5: 'Alles wat je eet, op water en zout na, heeft geleefd.', 6: 'Weten wat eetbaar is en hoe je het klaarmaakt, is doorgegeven kennis.', 7: 'Bijna al ons eten komt van gekweekte planten en dieren.', 8: 'De meeste akkers krijgen kunstmest uit de fabriek.' },
-  steen: { naam: 'glas, steen of aardewerk', 3: 'Silicium en zuurstof, de hoofdmoot van zand en steen, komen uit sterren.', 4: 'Zand en klei zijn verweerd gesteente.', 6: 'Klei bakken en glas smelten vraagt kennis van vuur.' },
+  steen: { naam: 'steen', 3: 'Silicium en zuurstof, de hoofdmoot van de meeste steen, komen uit sterren.', 4: 'Steen ontstaat in en op een rotsplaneet.' },
+  glas: { naam: 'glas of aardewerk', 3: 'Silicium en zuurstof, de hoofdmoot van zand en steen, komen uit sterren.', 4: 'Zand en klei zijn verweerd gesteente.', 6: 'Klei bakken en glas smelten vraagt kennis van vuur.' },
   chip: { naam: 'iets elektronisch', 3: 'Silicium, koper en goud zijn in en door stervende sterren gemaakt.', 4: 'Het zand en de ertsen komen uit de aardkorst.', 6: 'Niemand kan een chip in zijn eentje maken. De kennis zit in duizenden hoofden.', 7: 'Ingenieurs bestaan pas sinds boeren eten voor anderen overhouden.', 8: 'De transistor bestaat sinds 1947.' },
   fabriek: { naam: 'gemaakt in een fabriek', 6: 'Een fabriek is opgeslagen kennis: elke machine is ooit door iemand bedacht.', 7: 'Fabrieksarbeiders eten wat anderen verbouwen.', 8: 'De machines draaien op stroom of brandstof.' }
 };

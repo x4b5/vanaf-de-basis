@@ -11,7 +11,7 @@
     eigen: '<path d="M-42-54L0-74l42 20V-8L0 12l-42-20z" fill="#fff" stroke="#2a1420" stroke-width="4" stroke-linejoin="round"/><path d="M-42-54L0-34l42-20M0-34v46" fill="none" stroke="#2a1420" stroke-width="4" stroke-linejoin="round"/>'
   };
   /* tekent een kern. lagen: [null, [kop, uitleg]|null × 8], diep: hoeveel lagen er al bloot liggen, aan: gekozen laag */
-  function teken(svg, lagen, { diep = 8, aan = 0, icoon = 'eigen' } = {}) {
+  function teken(svg, lagen, { diep = 8, aan = 0, icoon = 'eigen', leeg = false } = {}) {
     const B0 = svg.clientWidth, smal = B0 < 560, h = smal ? 58 : 54, top = 134, b = doek(svg, top + 8 * h + 34), kb = smal ? 78 : 150, x = smal ? 10 : Math.min(200, b * .22), rond = smal ? 9 : 14, tx = x + kb + (smal ? 22 : 40), ruim = b - tx - 8;
     let s = `<g transform="translate(${x + kb / 2} ${top - 6})">${ICOON[icoon]}</g>`;
     for (let k = 8; k >= 1; k--) {
@@ -23,7 +23,7 @@
       if (open) {
         const my = y + h / 2 + 8; if (aan === k) s += vak(tx - 12, y + 6, b - tx + 10, h - 4, '#fff', `rx="10" stroke="${INKT}" stroke-width="2"`);
         s += lijn([[x + kb + 4, my], [tx - 14, my]], INKT, 2);
-        const r = heb ? regels(heb[0], ruim, 16, 600).slice(0, 2) : ['niet nodig voor dit ding'];
+        const r = heb ? regels(heb[0], ruim, 16, 600).slice(0, 2) : [leeg ? 'nog niets gekozen' : 'niet nodig voor dit ding'];
         const op = smal || r.length > 1 ? [L.naam] : [`${L.naam}, ${L.toen}`];
         const y0 = my - (r.length * 19 + 17) / 2 + 13; s += tekst(tx, y0, op[0], { maat: 14.5 }); r.forEach((q, i) => { s += tekst(tx, y0 + 19 * (i + 1), q, { vet: heb ? 600 : 400 }); });
       }
@@ -50,12 +50,12 @@
 
   // onderaan de pagina: een eigen ding, uit materialen opgebouwd
   const S = window.STOFFEN, aan = new Set();
-  const VAST = [null, ['Waterstof om sterren van te maken', 'Zonder de waterstof van de oerknal waren er geen sterren gekomen, en dus ook geen andere atomen.'], ['De sterren die de atomen maakten', 'Alles op aarde wat geen waterstof of helium is, komt uit een ster of uit wat een ster achterliet.'], ['Atomen uit dode sterren', ''], ['Een planeet om te staan', 'Het ding en jij hebben allebei een bodem nodig, en stoffen die in de aardkorst bij elkaar zijn gekomen.'], null, null, null, null];
+  const VAST = [null, ['Waterstof om sterren van te maken', 'Zonder de waterstof van de oerknal waren er geen sterren gekomen, en dus ook geen andere atomen.'], ['De sterren die de atomen maakten', 'Alles op aarde wat geen waterstof of helium is, komt uit een ster of uit wat een ster achterliet.'], ['Atomen uit dode sterren', 'Koolstof, zuurstof en bijna alle andere atomen in je ding zijn in en door sterren gemaakt.'], ['Een planeet om te staan', 'Het ding en jij hebben allebei een bodem nodig, en stoffen die in de aardkorst bij elkaar zijn gekomen.'], null, null, null, null];
   function eigen() {
     const l = VAST.slice(), naam = ($('zelf-naam').value.trim() || 'jouw ding').slice(0, 40);
-    for (let k = 1; k <= 8; k++) { const t = [...aan].filter(m => S[m][k]).map(m => S[m][k]), n = [...aan].filter(m => S[m][k]).map(m => S[m].naam); if (t.length) l[k] = [`Door: ${n.join(', ')}`, t.join(' ')]; }
+    for (let k = 1; k <= 8; k++) { const t = [...aan].filter(m => S[m][k]).map(m => S[m][k]), n = [...aan].filter(m => S[m][k]).map(m => S[m].naam); if (t.length) l[k] = [n.length > 1 ? `Nodig voor ${n.length} van je stoffen` : `Nodig voor: ${n[0]}`, t.join(' ')]; }
     if (!aan.size) l[1] = l[2] = l[3] = l[4] = null;
-    teken($('p-zelf'), l, { diep: 8 });
+    teken($('p-zelf'), l, { diep: 8, leeg: !aan.size });
     const ul = $('zelf-uit'); ul.replaceChildren();
     if (!aan.size) { const p = document.createElement('p'); p.textContent = 'Vink aan waar je ding van gemaakt is. Dan vult de kern zich.'; ul.append(p); return; }
     const n = l.filter(Boolean).length, p = document.createElement('p'); p.className = 'uitkomst'; p.textContent = `Voor ${naam} zijn ${n} van de 8 lagen nodig. De jongste laag is: ${LAGEN[l.reduce((a, q, i) => q ? i : a, 0)].naam.toLowerCase()}.`; ul.append(p);

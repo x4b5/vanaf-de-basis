@@ -6,7 +6,7 @@
   const LAGEN = [null,
     { naam: 'Oerknal', kleur: '#ffd23f', jaar: 13.8e9, toen: '13,8 miljard jaar geleden' },
     { naam: 'Sterren', kleur: '#ff8a2b', jaar: 13.65e9, toen: 'ongeveer 13,6 miljard jaar geleden' },
-    { naam: 'Zware elementen', kleur: '#d8334a', jaar: 13.6e9, toen: 'kort daarna, en nog steeds' },
+    { naam: 'Zware elementen', kleur: '#d8334a', jaar: 13.6e9, toen: 'vanaf 13,6 miljard jaar geleden' },
     { naam: 'Zon en aarde', kleur: '#8f5d3b', jaar: 4.57e9, toen: '4,6 miljard jaar geleden' },
     { naam: 'Leven', kleur: '#3f9d4f', jaar: 4e9, toen: 'ongeveer 4 miljard jaar geleden' },
     { naam: 'Samen leren', kleur: '#2f6fd0', jaar: 3e5, toen: 'minstens 300.000 jaar geleden' },

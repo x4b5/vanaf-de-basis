@@ -5,7 +5,7 @@
   const duur = M => 1e10 * M ** -2.5, NODIG = 4e9;
   const kleur = M => M < .08 ? '#7a4a3a' : M < .5 ? '#ff6a3d' : M < .9 ? '#ffa64a' : M < 1.4 ? '#ffd84a' : M < 2.5 ? '#fff3c4' : '#a9ccff';
   function teken() {
-    const M = 10 ** (Math.log10(.04) + $('massa').value / 1000 * (Math.log10(40) - Math.log10(.04))), ster = M >= .08, D = duur(M), zwaar = M >= 8, svg = $('p-ster'), h = 330, b = doek(svg, h), cx = b / 2, cy = 112, r = klem(26 * M ** .55, 9, 92), dob = dobbel(8); let s = '';
+    const M = 10 ** (Math.log10(.04) + $('massa').value / 1000 * (Math.log10(25) - Math.log10(.04))), ster = M >= .08, D = duur(M), zwaar = M >= 8, svg = $('p-ster'), h = 330, b = doek(svg, h), cx = b / 2, cy = 112, r = klem(26 * M ** .55, 9, 92), dob = dobbel(8); let s = '';
     s += vak(0, 0, b, 224, '#e4e5fb', 'rx="12"');
     const wolk = !ster ? 0 : zwaar ? 46 : M >= .5 ? 16 : 0, RO = '#d8334a'; for (let i = 0; i < wolk; i++) { const a = dob() * 6.283, d = r + 14 + dob() * (Math.min(b / 2, 170) - r - 10); const x = cx + Math.cos(a) * d * 1.25, y = cy + Math.sin(a) * Math.min(d, 100); if (x > 8 && x < b - 8 && y > 8 && y < 216) s += stip(x, y, zwaar ? 3 + dob() * 4 : 3, RO); }
     s += stip(cx, cy, r, kleur(M), `stroke="${INKT}" stroke-width="${ster ? 2.5 : 1.5}"`);
