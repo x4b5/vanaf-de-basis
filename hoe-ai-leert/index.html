@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../stijl/plaat.css?v=2">
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=1">
-<link rel="stylesheet" href="leren.css?v=2">
+<link rel="stylesheet" href="leren.css?v=3">
 </head>
 <body>
 <header class="kop"><div class="kolom">
@@ -97,7 +97,11 @@
       <p class="uitkomst" id="u-cel" aria-live="polite"></p>
       <div class="knoppen"><button type="button" class="hoofd" id="cel-leer">Laat de cel zelf leren</button><button type="button" id="cel-leeg">Begin leeg</button></div>
       <p>Als de cel zelf leert, krijgt hij steeds één voorbeeld. Klopt zijn antwoord niet, dan verschuiven de gewichten van de hokjes waar inkt lag een klein beetje. Meer gebeurt er niet. Na duizenden van zulke verschuivingen staat er een sjabloon dat niemand heeft ontworpen.</p>
-      <details class="diep"><summary>Wat één cel niet kan: een rechte grens en het XOR-probleem</summary><div class="diep-in">
+      <div class="vertelling solo"><div><h3>De eerste machine die zo leerde</h3><p>Juli 1958. Psycholoog Frank Rosenblatt laat journalisten een computer van <a href="https://psychology.cornell.edu/news/professors-perceptron-paved-way-ai-60-years-too-soon" target="_blank" rel="noopener">vijf ton</a> zien, die een hele kamer vult. Hij krijgt kaartjes te lezen met een merkteken aan de linker- of de rechterkant. Niemand heeft een regel voor links en rechts ingevoerd. Na vijftig pogingen heeft hij het verschil zelf geleerd. De krant zet erboven:</p>
+        <blockquote><p>Nieuw apparaat van de marine leert door te doen</p><footer>Naar “New Navy Device Learns by Doing”, New York Times, juli 1958, aangehaald door <a href="https://psychology.cornell.edu/news/professors-perceptron-paved-way-ai-60-years-too-soon" target="_blank" rel="noopener">Cornell</a></footer></blockquote>
+        <p>De marine betaalde het onderzoek, en de verwachtingen waren enorm. In 1969 beschreven Marvin Minsky en Seymour Papert in een boek precies wat zo’n cel nooit kan. Velen lazen daarin dat het hele idee <a href="https://en.wikipedia.org/wiki/Frank_Rosenblatt" target="_blank" rel="noopener">niet deugde</a>, en het geld voor dit onderzoek droogde op. Rosenblatt verdronk in 1971, op zijn 43e verjaardag.</p>
+        <p>Pas veel later bleek dat je de cellen in lagen achter elkaar moet zetten, en hoe je zulke lagen laat leren. Zo werkt ook het netwerk op deze pagina.</p></div></div>
+    <details class="diep"><summary>Wat één cel niet kan: een rechte grens en het XOR-probleem</summary><div class="diep-in">
         <p>De cel zegt ja als zijn gewogen som boven de grens komt. Alle punten waar die som precies op de grens ligt, vormen een recht vlak:</p>
         <div class="formule"><math display="block"><mrow><mi>&#x1D430;</mi><mo>&#x000B7;</mo><mi>&#x1D431;</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math><p>w is de rij gewichten, x de rij inktwaarden, b de verschuiving van de grens. Bij 196 hokjes is dit een vlak met 195 dimensies. Bij twee ingangen is het een lijn, en die kun je tekenen.</p></div>
         <p>Hieronder heeft de cel twee ingangen, die elk 0 of 1 zijn. Zoek een lijn met alle oranje punten aan de ja-kant.</p>
@@ -299,6 +303,19 @@
   </main>
 </div>
 
+<div class="kolom raakt">
+<section id="verwant">
+  <h2>Hier raakt dit aan iets anders</h2>
+  <ul class="verwanten">
+    <li><a href="../filosofie/"><img src="../foto/filosofie.jpg" alt="" loading="lazy"><b>AI en filosofie</b><span>Begrijpt een machine iets, of lijkt het maar zo?</span></a></li>
+    <li><a href="../geheugen/"><img src="../foto/geheugen.jpg" alt="" loading="lazy"><b>Geheugen</b><span>Hoe echte hersencellen iets vastleggen.</span></a></li>
+    <li><a href="../ai-en-werk/"><img src="../foto/ai-en-werk.jpg" alt="" loading="lazy"><b>AI en werk</b><span>Wat er met banen gebeurt als machines dit kunnen.</span></a></li>
+    <li><a href="../ai-en-milieu/"><img src="../foto/milieu.jpg" alt="" loading="lazy"><b>AI en het milieu</b><span>Hoeveel stroom al dat rekenen kost.</span></a></li>
+    <li><a href="../taal/"><img src="../foto/taal.jpg" alt="" loading="lazy"><b>Taal</b><span>Hoe kinderen leren wat een taalmodel uit voorbeelden haalt.</span></a></li>
+    <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Wat negentig procent zeker wel en niet zegt.</span></a></li>
+  </ul>
+</section>
+</div>
 <footer class="kolom">
   <p>Alles op deze pagina wordt in je eigen browser uitgerekend. Je tekeningen worden nergens naartoe gestuurd en verdwijnen als je de pagina sluit. Elk netwerk begint met andere toevallige gewichten, dus jouw uitkomsten kunnen afwijken. Waar “onze metingen” staat, gaat het om acht netwerken met elk een ander begin.</p>
   <p>De cijfers: 4.000 oefenvoorbeelden en 1.000 examenvoorbeelden uit <a href="https://huggingface.co/datasets/ylecun/mnist" target="_blank" rel="noopener">MNIST</a> van Yann LeCun, Corinna Cortes en Christopher Burges, door ons verkleind van 28 bij 28 naar 14 bij 14 hokjes.</p>
