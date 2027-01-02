@@ -12,7 +12,7 @@
   };
   /* tekent een kern. lagen: [null, [kop, uitleg]|null × 8], diep: hoeveel lagen er al bloot liggen, aan: gekozen laag */
   function teken(svg, lagen, { diep = 8, aan = 0, icoon = 'eigen', leeg = false } = {}) {
-    const B0 = svg.clientWidth, smal = B0 < 560, h = smal ? 58 : 54, top = 134, b = doek(svg, top + 8 * h + 34), kb = smal ? 78 : 150, x = smal ? 10 : Math.min(200, b * .22), rond = smal ? 9 : 14, tx = x + kb + (smal ? 22 : 40), ruim = b - tx - 8;
+    const B0 = svg.clientWidth, smal = B0 < 560, h = smal ? 58 : 54, top = 134, b = doek(svg, top + 8 * h + 34), kb = smal ? 78 : 150, x = smal ? 10 : Math.max(10, Math.min(200, b * .22, b - 545)), rond = smal ? 9 : 14, tx = x + kb + (smal ? 22 : 40), ruim = b - tx - 8;
     let s = `<g transform="translate(${x + kb / 2} ${top - 6})">${ICOON[icoon]}</g>`;
     for (let k = 8; k >= 1; k--) {
       const y = top + (8 - k) * h, L = LAGEN[k], open = 8 - k < diep, heb = lagen[k], kl = open ? (heb ? L.kleur : '#fff') : '#e6dfe6', dob = dobbel(k * 77);

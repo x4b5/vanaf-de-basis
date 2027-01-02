@@ -19,7 +19,7 @@
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return; const al = vormen(svg), veel = al.length > 200;
     al.forEach(({ v, k, l, w, op, m }) => {
-      if (!k || v.closest('.bordje') || m < 9 || /^#f{3,6}$/.test(k) || (veel && m < 16)) return; const na = [], donker = k === '#1c2a4f';
+      if (!k || v.closest('.bordje') || m < 9 || /^#f{3,6}$/.test(k) || (veel && m < 16) || (v.getAttribute('d') || '').length > 2500) return; const na = [], donker = k === '#1c2a4f';
       if (donker && v.tagName === 'circle') return; na.push(kopie(v, { fill: 'url(#k-nerf)' }));
       // de moet: de stempel drukt de rand in, dus boven een donkere en onder een lichte lijn
       if (!veel && m > 14 && m < 240) na.push(kopie(v, { fill: 'none', stroke: '#1c2a4f', 'stroke-opacity': .26, 'stroke-width': (l ? w : 0) + 3 }), kopie(v, { fill: 'none', stroke: '#fff', 'stroke-opacity': .5, 'stroke-width': 1.1, transform: schuif(op, .9, 1.3) }));

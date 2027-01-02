@@ -21,7 +21,7 @@
   function bewerk(svg) {
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return; const al = vormen(svg), veel = al.length > 170;
     al.forEach(({ v, k, l, w, op, m }) => {
-      if (!k || v.closest('.bordje') || m < 8 || /^#f{3,6}$/.test(k) || KAAL.includes(k) || (v.tagName === 'rect' && m > 90 && +v.getAttribute('width') > 200)) return; const na = []; // grote achtergronden blijven effen
+      if (!k || v.closest('.bordje') || m < 8 || /^#f{3,6}$/.test(k) || KAAL.includes(k) || (v.tagName === 'rect' && m > 90 && +v.getAttribute('width') > 200 && ['#e4e4fa', '#d4e4f7', '#e3e3fa', '#d3e3f7'].some(z => [1, 3, 5].every(i => Math.abs(parseInt(z.slice(i, i + 2), 16) - parseInt(k.slice(i, i + 2), 16)) < 14)))) return; const na = []; // grote achtergronden blijven effen
       if (m < 260 && !(v.tagName === 'circle' && m < 34)) na.push(kopie(v, { fill: `url(#k-agaat${m < 34 ? 'k' : ''})` })); if (m < 260 && !veel) na.push(kopie(v, { fill: 'url(#k-glans)' }));
       if (l && na.length) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); v.after(...na);
     });
