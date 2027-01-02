@@ -63,3 +63,8 @@ math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding:
 }
 .paar { grid-column: 1 / -1; order: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; } .paar img { aspect-ratio: 4 / 3; object-fit: cover; } .echt { max-width: 46rem; } .echt img { max-height: 170px; object-fit: cover; }
 @media (max-width: 700px) { .paar { grid-template-columns: minmax(0, 1fr); } }
+
+/* de plak agaat met acht banden om elke tekening. Zie kunst.js */
+div.agaat { box-sizing: border-box; position: relative; padding: 22px; border-radius: 15px; background: #fffaf4; } .agaat > svg, .agaat > canvas { display: block; width: 100% !important; margin-inline: 0 !important; border-radius: 0 !important; } .agaat:has(> [hidden]) { display: none; }
+.agaat::after { content: ''; position: absolute; inset: 0; border: 22px solid transparent; border-image: var(--plak) 22 / 22px stretch; pointer-events: none; }
+@media (max-width: 700px) { div.agaat { padding: 17px; margin-inline: -13px; } .agaat::after { border-width: 17px; border-image-width: 17px; } }

@@ -52,3 +52,8 @@ math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding:
 .zoekveld { cursor: crosshair; touch-action: manipulation; } .krant { padding: 18px 20px; background: #fff; color: #10203c; font: 700 clamp(1.25rem, 2.6vw, 1.75rem)/1.25 var(--titel); border-left: 8px solid #b03e08; }
 #koppen .proef { max-width: 56rem; margin-top: 24px; } #koppen .antwoorden { grid-template-columns: 1fr 1fr; } #koppen .antwoorden button { text-align: left; font-weight: 400; } #koppen .antwoorden .goed { background: #23845a; color: #fff; opacity: 1; font-weight: 600; } #koppen .antwoorden .mis { background: #ff9a55; color: #10203c; opacity: 1; }
 @media (max-width: 700px) { .stukken, #koppen .antwoorden { grid-template-columns: 1fr; } }
+
+/* de rand van golfkarton om elke tekening. Zie kunst.js */
+div.karton { box-sizing: border-box; position: relative; padding: 20px; background: linear-gradient(#fff, #fff) content-box, var(--kraft) 0 0 / 120px, #d3a56c; box-shadow: 0 3px 7px #10203c33; } .karton > svg, .karton > canvas { display: block; width: 100% !important; margin-inline: 0 !important; border-radius: 0 !important; } .karton:has(> [hidden]) { display: none; }
+.karton::after { content: ''; position: absolute; inset: 0; border: 20px solid transparent; border-image: var(--golfrand) 17 / 20px round; pointer-events: none; }
+@media (max-width: 700px) { div.karton { padding: 16px; margin-inline: -13px; } .karton::after { border-width: 16px; border-image-width: 16px; } }
