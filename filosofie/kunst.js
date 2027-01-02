@@ -20,7 +20,7 @@
     if (!svg.firstElementChild || svg.querySelector('.kunst')) return; const al = vormen(svg), veel = al.length > 150;
     al.forEach(({ v, k, l, w, op, m }) => {
       if (!k || v.closest('.raam, .bordje') || m < 14 || (veel && m < 40)) return; const na = [], groot = m > 250 || (v.tagName === 'rect' && +v.getAttribute('width') > 330), wit = /^#f{3,6}$/.test(k);
-      na.push(kopie(v, { fill: 'url(#k-papier)' })); if (!groot && !wit && m > 22) na.push(kopie(v, { fill: 'url(#k-rib)' })); if (!groot && !wit) na.push(kopie(v, { fill: 'url(#k-rond)' }));
+      na.push(kopie(v, { fill: 'url(#k-papier)' })); if (k === '#ffe45c') { v.after(...na); return; } if (!groot && !wit && m > 22) na.push(kopie(v, { fill: 'url(#k-rib)' })); if (!groot && !wit) na.push(kopie(v, { fill: 'url(#k-rond)' }));
       if (l) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); v.after(...na);
     });
   }
@@ -30,5 +30,5 @@
   const bol = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 -13V13" stroke="#341346" stroke-width="2"/><ellipse rx="11" ry="9.500" fill="#f05a28" stroke="#341346" stroke-width="1.300"/><ellipse rx="6" ry="9.500" fill="#ffb066" fill-opacity=".55"/><path d="M-9.400 -5H9.400M-10.900 -1.500H10.900M-10.900 2H10.900M-9.300 5.300H9.300" stroke="#8f2408" stroke-opacity=".55" stroke-width=".9"/><path d="M-5 -10H5M-5 10H5" stroke="#341346" stroke-width="2.600" stroke-linecap="round"/></g>`;
   zetVar('--lampion', url(`<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110"><rect x="14" y="14" width="82" height="82" fill="none" stroke="#341346" stroke-width="9"/><rect x="11.500" y="11.500" width="87" height="87" fill="none" stroke="#a77bc0" stroke-width="1.200"/><rect x="17.500" y="17.500" width="75" height="75" fill="none" stroke="#ffc46b" stroke-width="1.300"/>${bol(14, 14)}${bol(96, 14)}${bol(14, 96)}${bol(96, 96)}</svg>`));
   addEventListener('DOMContentLoaded', () => document.querySelectorAll('.rij svg, .beklaagden svg').forEach(e => volg(e)));
-  document.querySelectorAll('svg[role]:not(.eindtoets svg)').forEach(e => { const d = document.createElement('div'); d.className = 'lampionlijst'; d.style.cssText = e.style.marginTop ? 'margin-top:' + e.style.marginTop : ''; e.style.marginTop = 0; e.before(d); d.append(e); if (e.tagName !== 'CANVAS') volg(e); });
+  document.querySelectorAll('svg[role]:not(.eindtoets svg)').forEach(e => { const d = document.createElement('div'); d.className = 'lampionlijst'; d.style.cssText = e.style.marginTop ? 'margin-top:' + e.style.marginTop : ''; e.style.marginTop = 0; e.before(d); d.append(e); if (e.tagName === 'svg') volg(e); });
 })();

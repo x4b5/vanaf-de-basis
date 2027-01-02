@@ -18,16 +18,20 @@
   const vormen = svg => [...svg.querySelectorAll('path, rect, circle, ellipse')].filter(v => !v.closest('defs, clipPath') && !(+(v.getAttribute('opacity') || 1) < .6) && !v.getAttribute('stroke-dasharray')).map(v => ({ v, k: kleur(v.getAttribute('fill')), l: v.getAttribute('stroke-width') === '0' ? '' : kleur(v.getAttribute('stroke')), w: +v.getAttribute('stroke-width') || 1, op: v.getAttribute('transform') || '', m: maat(v) }));
   const schuif = (op, x, y) => `translate(${x} ${y})${op}`;
   function bewerk(svg) {
-    if (!svg.firstElementChild || svg.querySelector('.kunst')) return; const al = vormen(svg), veel = al.length > 200;
+    if (!svg.firstElementChild || svg.querySelector('.kunst')) return; const al = vormen(svg), veel = al.length > 200, stel = {};
     al.forEach(({ v, k, l, w, op, m }) => {
       if (!k || v.closest('.bordje') || m < 9 || /^#f{3,6}$/.test(k) || /^#ffe?[0-9a-f]?f?[0-9a-f]*$/.test(k) && k === '#fff3ea') return;
-      if (v.getAttribute('fill-opacity') && +v.getAttribute('fill-opacity') < .6) return; const na = [kopie(v, { fill: `url(#k-steen${m < 30 ? 'k' : ''})` })];
+      if (v.getAttribute('fill-opacity') && +v.getAttribute('fill-opacity') < .6) return;
+      // honderden gelijke hokjes krijgen samen één laag: dat tekent veel sneller
+      if (veel && v.tagName === 'rect' && !op && !l && m < 30) { const g = n => +v.getAttribute(n), s = stel[k] = stel[k] || { d: '' }; s.d += `M${g('x')} ${g('y')}h${g('width')}v${g('height')}h${-g('width')}Z`; s.v = v; return; }
+      const na = [kopie(v, { fill: `url(#k-steen${m < 30 ? 'k' : ''})` })];
       if (!veel) na.push(kopie(v, { fill: 'url(#k-glans)' })); if (l && !v.getAttribute('stroke-dasharray')) na.push(kopie(v, { fill: 'none', stroke: l, 'stroke-width': w })); v.after(...na);
     });
+    Object.values(stel).forEach(({ d, v }) => v.insertAdjacentHTML('afterend', `<path class="kunst" pointer-events="none" d="${d}" fill="url(#k-steenk)"/>`));
   }
   const volg = svg => { const k = new MutationObserver(() => { bewerk(svg); k.takeRecords(); }); k.observe(svg, { childList: true, subtree: true }); bewerk(svg); };
   const url = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`, zetVar = (n, w) => document.documentElement.style.setProperty(n, w);
   /* de lijst: een band terrazzo met een messing strip aan beide kanten */
   zetVar('--vloer', `url("${vloer}")`);
-  document.querySelectorAll('svg[role]:not(.eindtoets svg)').forEach(e => { const d = document.createElement('div'); d.className = 'terrazzo'; d.style.cssText = e.style.marginTop ? 'margin-top:' + e.style.marginTop : ''; e.style.marginTop = 0; e.before(d); d.append(e); if (e.tagName !== 'CANVAS') volg(e); });
+  document.querySelectorAll('svg[role]:not(.eindtoets svg)').forEach(e => { const d = document.createElement('div'); d.className = 'terrazzo'; d.style.cssText = e.style.marginTop ? 'margin-top:' + e.style.marginTop : ''; e.style.marginTop = 0; e.before(d); d.append(e); if (e.tagName === 'svg') volg(e); });
 })();
