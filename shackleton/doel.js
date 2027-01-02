@@ -16,5 +16,5 @@
     const e = p(...E); s += bol(...e, ORANJE, 10) + naam(e[0] + 14, e[1] + 22, 'Elephant Island') + naam(b - 12, 24, 'witte pijlen: de wind', { anker: 'end', vet: 0 });
     return { h, s: raam(b, h, s, '#7fbad0') };
   });
-  rij('doel-kies', [['hoorn', 'Kaap Hoorn'], ['falkland', 'Falklandeilanden'], ['georgie', 'Zuid-Georgië'], ['wachten', 'Blijven']], n => { k = n; teken(); $('doel-tekst').textContent = D[n][2]; }, '');
+  rij('doel-kies', [['hoorn', 'Kaap Hoorn'], ['falkland', 'Falklandeilanden'], ['georgie', 'Zuid-Georgië'], ['wachten', 'Blijven']], n => { k = n; teken(); $('doel-tekst').textContent = D[n][2]; window.Logboek?.zet('doel', n === 'wachten' ? 'Je bleef op het eiland wachten.' : `Je koos ${D[n][1]}.`, n === 'georgie'); }, '');
 })();

@@ -1,0 +1,17 @@
+/* Noten in de tekst, hoort bij noten.js. Hoe je ze aansluit staat in README.md.
+   Een gevuld blokje is door vakgenoten beoordeeld onderzoek, een open blokje is iets anders. Zo zie je al in de zin hoe stevig hij staat. */
+a.noot { position: relative; display: inline-block; min-width: 1.5em; margin: 0 1px 0 3px; padding: 0 .3em; border: 1.5px solid currentColor; border-radius: 4px; color: var(--inkt) !important; font: 600 .6875rem/1.35 var(--tekst); text-align: center; text-decoration: none !important; vertical-align: .42em; letter-spacing: 0; }
+a.noot:empty::before { content: 'noot'; } a.noot::after { content: ''; position: absolute; inset: -9px -5px; }
+a.noot[data-soort=vak] { background: var(--inkt); border-color: var(--inkt); color: var(--papier) !important; } a.noot[data-soort=eigen] { border-style: dashed; }
+a.noot:hover, a.noot[aria-expanded=true] { background: var(--fel); border-color: var(--ti); color: var(--ti) !important; } a.noot:focus-visible { outline: 3px solid var(--inkt); outline-offset: 2px; }
+.nootkaart { position: absolute; z-index: 20; width: min(23rem, calc(100vw - 24px)); padding: 14px 16px 12px; border: 2px solid #14181f; border-radius: 10px; background: #fff; color: #14181f; font: 400 1rem/1.45 var(--tekst); box-shadow: 0 6px 24px rgb(0 0 0 / .28); }
+.nootkaart:focus { outline: 0; } .nootkaart p { margin: 6px 0 0; max-width: none; color: inherit; } .nootkaart a { color: #14181f; } .nootkaart .nootsoort { margin: 0; padding-right: 40px; font-weight: 700; font-size: .9375rem; }
+.nootkaart button { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: #14181f; font: 400 1.5rem/1 var(--tekst); text-align: center; }
+.notentelling { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; } .notentelling li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 12px; align-items: baseline; margin: 0; } .notentelling li::before { content: none; }
+.notentelling b { padding: 2px 0; border: 2px solid var(--inkt); border-radius: 5px; text-align: center; font-variant-numeric: lining-nums tabular-nums; } .notentelling [data-soort=vak] b { background: var(--inkt); color: var(--papier); } .notentelling [data-soort=eigen] b { border-style: dashed; }
+ol.noten { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: noot; max-width: 48rem !important; }
+ol.noten > li { counter-increment: noot; display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 2px 12px; margin: 0; line-height: 1.5; scroll-margin-top: 90px; } ol.noten > li > * { grid-column: 2; }
+ol.noten > li::before { content: counter(noot); grid-row: 1 / 3; align-self: start; padding: 1px 0; border: 2px solid var(--inkt); border-radius: 5px; font-weight: 600; font-size: .9375rem; text-align: center; }
+ol.noten > li[data-soort=vak]::before { background: var(--inkt); color: var(--papier); } ol.noten > li[data-soort=eigen]::before { border-style: dashed; } ol.noten > li:target { outline: 3px solid var(--fel); outline-offset: 6px; border-radius: 2px; }
+.nootlabel { font-size: .9375rem; font-weight: 600; } .nootlabel + span { display: block; }
+@media print { .nootkaart { display: none; } }
