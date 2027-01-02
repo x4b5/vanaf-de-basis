@@ -20,7 +20,9 @@ server.listen(0, '127.0.0.1', async () => {
       const tekeningen = [...d.querySelectorAll('svg')].map(s => [...s.querySelectorAll('text')].map(t => t.textContent).join(' | ')).filter(Boolean); if (tekeningen.length) uit.push('  [woorden in de tekeningen] ' + tekeningen.join(' // ')); d.querySelectorAll('svg text').forEach(t => gezien.add(schoon(t.textContent)));
       if (d.id === 'eindtoets') { uit.push(JSON.stringify(window.EINDTOETS?.vragen, null, 1)); continue; }
       for (const s of d.querySelectorAll('input[type=range]')) for (let i = 0; i <= 10; i++) { s.value = +s.min + (s.max - s.min) * i / 10; s.dispatchEvent(new Event('input', { bubbles: true })); await wacht(15); nieuw(`schuif op ${s.value}`); }
-      for (let ronde = 0; ronde < 3; ronde++) for (let i = 0; i < 120; i++) { const k = [...d.querySelectorAll('button:not(.reactieknop, #alles-open)')].filter(x => !x.disabled && x.offsetParent)[i]; if (!k) break; const naam = schoon(k.innerText); k.click(); await wacht(20); nieuw(`knop ‘${naam}’`); }
+      for (let ronde = 0; ronde < 3; ronde++) for (let i = 0; i < 120; i++) { const k = [...d.querySelectorAll('button:not(.reactieknop, #alles-open)')].filter(x => !x.disabled && x.offsetParent)[i]; if (!k) break; const naam = schoon(k.innerText); k.click(); await wacht(20); nieuw(`knop ‘${naam}’`);
+        // een knop als Volgende: doorklikken zolang er iets nieuws komt
+        for (let n = 0; n < 12 && /^(volgende|verder|klaar)/i.test(naam); n++) { const v = [...d.querySelectorAll('button')].find(x => /^(volgende|verder)/i.test(schoon(x.innerText)) && !x.disabled && x.offsetParent) || d.querySelector('#waar-kies button:not(:disabled)'); if (!v) break; v.click(); await wacht(20); nieuw(`doorklikken ${n + 2}`); } }
     }
     return uit.join('\n');
   }));

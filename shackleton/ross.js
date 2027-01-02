@@ -4,7 +4,7 @@
   const { ORANJE, PAARS, ROOD, INKT, IJS, WIT, pool, kust, route, naam, bol, rond, raam, zet, schuif, $ } = T;
   const SG = [-36.6, -54.3], EI = [-54.8, -61.1], EV = [166.4, -77.6];
   const M = [['December 1914', SG, 'De Endurance verlaat Zuid-Georgië en vaart het ijs in.', [155, -56], 'De Aurora, het schip van de tweede ploeg, vertrekt uit Australië. Kapitein Aeneas Mackintosh denkt dat Shackleton misschien deze zomer al oversteekt. Er is haast.'],
-    ['Januari 1915', [-31.5, -76.6], 'Het schip zit vast. Er komt geen oversteek. Niemand kan dat doorgeven.', EV, 'Ze landen en beginnen meteen met voedsel wegbrengen. Alle tien honden die meegaan, sterven.'],
+    ['Januari 1915', [-31.5, -76.6], 'Het schip zit vast. Van een oversteek komt deze zomer niets. Niemand kan dat doorgeven.', EV, 'Ze landen en beginnen meteen met voedsel wegbrengen. De tien honden die meegaan, sterven allemaal.'],
     ['7 mei 1915', [-42, -75.5], 'Winter. Het schip drijft mee met het ijs.', EV, 'Een storm rukt de Aurora los en blaast haar de zee op, met bijna alle voorraden nog aan boord. Tien mannen staan op de kust. Ze hebben de kleren die ze aanhebben en resten uit oude hutten.'],
     ['Oktober 1915', [-51.5, -69.1], 'De Endurance wordt verpletterd. De 28 mannen gaan het ijs op.', [168, -78.8], 'Zij trekken sleden met honderden kilo’s naar het zuiden. Ze maken broeken van een oude tent.'],
     ['26 januari 1916', [-52.6, -65.2], 'De mannen wonen op een drijvende ijsschots, in Patience Camp, en wachten tot het ijs hen bij open water brengt.', [171.5, -83.5], 'Het laatste voedsel ligt klaar aan de voet van de bergen. De opdracht is volbracht, voor iemand die niet komt. Een van hen, dominee Arnold Spencer-Smith, ligt dan al ziek alleen in een tent op de terugweg.'],

@@ -56,7 +56,7 @@
     laat = +q.dataset.laat; verloop.push(laat); s = s.map((v, i) => Math.max(0, v + W[n][2][i] - (i === laat ? 0 : WEG))); n++;
     const mis = s.findIndex(v => v >= 100);
     if (mis >= 0) { klaar = true; toon(); $('dag-tekst').innerHTML = `${EIND[mis]} Je hield het ${n === 1 ? 'één wacht' : `${n} wachten`} vol. Kijk bij een volgende poging welke balk het hardst oploopt, en laat liggen wat nog kan wachten.`; window.Logboek?.zet('wacht', `De boot verging in wacht ${n} van de 6.`, false); }
-    else if (n === 6) { klaar = true; toon(); $('dag-tekst').innerHTML = '<b>De boot drijft nog.</b> Je hebt een etmaal gehad. Zij deden er zestien, met zijn zessen in een ruimte waar niemand rechtop kon zitten. Op de zesde dag was hakken alleen niet genoeg. Toen gooiden ze de losse riemen en twee bevroren slaapzakken van elk 18 kilo overboord.<a class="noot" href="#n-south9"></a> Daarna kwam de boot weer los van de golven.'; window.Logboek?.zet('wacht', 'Je hield de boot zes wachten drijvend.', true); }
+    else if (n === 6) { klaar = true; toon(); $('dag-tekst').innerHTML = '<b>De boot drijft nog.</b> Je hebt een etmaal gehad. Zij deden er zestien, met zijn zessen in een ruimte waar niemand rechtop kon zitten. Op de zesde dag was hakken alleen niet genoeg. Toen gooiden ze de losse riemen en twee bevroren slaapzakken van elk 18 kilo overboord.<a class="noot" href="#n-south9"></a> Daarna lag de boot weer hoger en rees ze weer mee met de golven.'; window.Logboek?.zet('wacht', 'Je hield de boot zes wachten drijvend.', true); }
     else { over = ['Het ijs groeit door.', 'Het water stijgt tot over je enkels.', 'Niemand heeft iets warms gehad.'][laat]; toon(); }
     $('dag-knoppen').querySelector('button')?.focus({ preventScroll: true });
   });

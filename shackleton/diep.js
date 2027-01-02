@@ -12,6 +12,6 @@
     if (d.v > 2950) s += naam(b * 0.76 + 26, h - 9, 'Endurance', { anker: 'middle' });
     return { h, s };
   });
-  function bij() { teken(); const v = d.v, e = $('diep-tekst'); if (e) e.textContent = v < 200 ? 'Boven je ligt pakijs. Er komt nog wat licht door.' : v < 1000 ? 'Vanaf ongeveer 200 meter is er te weinig licht voor planten.' : v < 2950 ? 'Het is hier volkomen donker en net boven het vriespunt of eronder. De druk is honderden keren die aan de oppervlakte.' : 'Daar staat ze, rechtop op de bodem. Op de achtersteven is de naam te lezen: ENDURANCE. In dit water leven geen wormen die hout eten.'; }
+  function bij() { teken(); const v = d.v, e = $('diep-tekst'); if (e) e.textContent = v < 200 ? 'Boven je ligt pakijs. Er komt nog wat licht door.' : v < 1000 ? 'Vanaf ongeveer 200 meter is er te weinig licht voor planten.' : v < 2950 ? 'Het is hier volkomen donker en net boven het vriespunt of eronder. De druk is hier meer dan honderd keer zo hoog als aan de oppervlakte.' : 'Daar staat ze, rechtop op de bodem. Op de achtersteven is de naam te lezen: ENDURANCE. Het hout is nog gaaf, want in dit koude water leven geen wormen die hout eten.'; }
   bij();
 })();

@@ -19,12 +19,12 @@
     const uit = [], h = d => keus.has(d);
     if (!keus.size) uit.push('Je neemt niets mee. Dat scheelt gewicht bij het lopen. Maar je hebt ook niets om de lange maanden op het ijs mee door te komen.');
     else if (som() > GRENS && !h('banjo')) uit.push('Je bent te zwaar. Er moet iets in de sneeuw blijven.');
-    if (h('banjo')) uit.push('De banjo woog zes keer zoveel als was toegestaan en ging toch mee. Hij was van Leonard Hussey, de weerkundige. Shackleton gaf er zelf toestemming voor. Hij noemde muziek onmisbaar medicijn voor het hoofd.<a class="noot" href="#n-lansing"></a>');
+    if (h('banjo')) uit.push('De banjo woog zes keer zoveel als was toegestaan en ging toch mee. Hij was van Leonard Hussey, de weerkundige. Shackleton gaf er zelf toestemming voor. Hij noemde muziek een onmisbaar medicijn voor het hoofd.<a class="noot" href="#n-lansing"></a>');
     else uit.push('Je laat de banjo liggen. Dat ligt voor de hand, want hij weegt zes keer zoveel als mag. Shackleton maakte juist daarvoor een uitzondering.');
     if (h('goud') || h('horloge')) uit.push('Goud is op het ijs niets waard. Shackleton gooide zijn eigen gouden munten in de sneeuw, waar iedereen bij stond.<a class="noot" href="#n-lansing"></a>');
     if (h('bijbel')) uit.push('De bijbel was een geschenk van koningin Alexandra. Shackleton scheurde het blad met haar handschrift eruit en nog een paar bladzijden, en liet de rest achter.<a class="noot" href="#n-south4"></a>');
     if (h('foto')) uit.push('Foto’s van thuis gingen juist wel mee.<a class="noot" href="#n-south4"></a>');
-    if (h('dagboek')) uit.push('Dagboeken telden in het echt niet mee voor het gewicht, in deze proef wel. Zonder die uitzondering kon jij dit verhaal nu niet lezen.');
+    if (h('dagboek')) uit.push('Dagboeken hoefden in het echt niet onder de twee pond te blijven, in deze proef wel. Dat de mannen ze mochten meenemen, is de reden dat wij weten wat er gebeurde.');
     window.Logboek?.zet('banjo', h('banjo') ? 'Je nam de banjo mee.' : 'Je liet de banjo liggen.', h('banjo')); $('pak-tekst').innerHTML = uit.join(' ');
   });
 })();
