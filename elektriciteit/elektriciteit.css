@@ -57,3 +57,8 @@ math { font-family: "STIX Two Math", "Cambria Math", math; } .formule { padding:
   .praat > .lasdoos + * { margin-top: 0; } .praat:has(> .lasdoos)::before, .tussen::before { content: ''; position: absolute; left: calc(var(--rand) * -1); right: calc(var(--rand) * -1); top: 24px; width: auto; height: 12px; margin: 0; background: linear-gradient(#8f4a22 0 50%, #2b6cd4 50%); } .tussen { padding-top: 58px; }
   .proef { margin-inline: calc(var(--rand) * -1); padding: 18px var(--rand); border-radius: 0; } .weten, .tweefoto { grid-template-columns: minmax(0, 1fr); } .verwanten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; } .verwanten b { font-size: 1rem; hyphens: auto; overflow-wrap: break-word; } .verwanten span { font-size: .9375rem; } h2 { hyphens: auto; overflow-wrap: break-word; } .diep-in { padding-inline: 14px; } .formule math { font-size: 1.1rem; } .onder { gap: 64px; }
 }
+
+/* de gehamerde koperen lijst om elke tekening. Zie kunst.js */
+div.koperlijst { box-sizing: border-box; position: relative; padding: 20px; border-radius: 4px; background: linear-gradient(#fff, #fff) content-box, var(--slag) 0 0 / 130px, #cf7d48; box-shadow: 0 3px 7px #14233f38; } .koperlijst > svg, .koperlijst > canvas { display: block; width: 100%; } .koperlijst:has(> [hidden]) { display: none; } .koperlijst > svg, .koperlijst > canvas { border-radius: 0 !important; background: #fff; }
+.koperlijst::after { content: ''; position: absolute; inset: 0; border: 20px solid transparent; border-image: var(--parels) 19 / 20px round; pointer-events: none; }
+@media (max-width: 700px) { div.koperlijst { padding: 16px; margin-inline: -14px; } .koperlijst::after { border-width: 16px; border-image-width: 16px; } }
