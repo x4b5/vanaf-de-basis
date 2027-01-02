@@ -225,6 +225,38 @@ window.EINDTOETS = { pagina: 'klimaat', vragen: [
 Wat fout ging, komt aan het eind van de ronde terug. De uitslag blijft in de browser bewaard onder `toetsen-vanaf-de-basis-v1`, met een
 datum om te herhalen: na 2 dagen, en bij minstens 80 procent goed daarna na 7, 21 en 60 dagen.
 
+## Noten in de tekst
+
+Een cijfertje achter een zin leidt naar de bron van die zin. Een gevuld blokje is onderzoek dat door vakgenoten is beoordeeld, een open blokje niet. Voorbeeld: `shackleton/`.
+
+```html
+<link rel="stylesheet" href="../stijl/noten.css?v=1">              <!-- na eindtoets.css -->
+
+… tijd met meer ijs dan nu.<a class="noot" href="#n-edinburgh"></a>
+
+<ul class="notentelling"></ul>                                     <!-- telt vanzelf hoeveel bronnen van elke soort -->
+<ol class="noten">
+  <li id="n-edinburgh" data-soort="vak">T. Edinburgh en J. Day, <a href="…" target="_blank" rel="noopener">titel</a>, tijdschrift, jaar. Waarvoor we het gebruiken.</li>
+</ol>
+
+<script src="../stijl/noten.js?v=1"></script>                      <!-- na de scripts van de pagina, voor telefoon.js -->
+```
+
+- Laat de link leeg: het nummer is de plaats in de lijst en komt er vanzelf in, ook in tekst die JavaScript maakt. Zet de lijst op volgorde van eerste vermelding.
+- `data-soort` is `vak` (door vakgenoten beoordeeld), `hand` (iemand die erbij was), `naslag` (naslagwerk, boek, museum, journalist) of `eigen` (onze schatting).
+- Weet je niet zeker of een tijdschrift laat beoordelen, kies dan `naslag` en zeg dat erbij. Las je alleen de samenvatting, zeg dat ook.
+- Schrijf boven de lijst waarvoor je géén beoordeeld onderzoek vond.
+
+## Reageren
+
+Onder elk onderdeel staat een knop waarmee een lezer laat weten wat onduidelijk is, niet klopt, ontbreekt of goed werkt. Dat zet een mail klaar met de pagina,
+het onderdeel en de geselecteerde tekst erin. Er is met opzet geen database. Sluit aan met `<link rel="stylesheet" href="../stijl/reactie.css?v=1">` en
+`<script src="../stijl/reactie.js?v=1"></script>`, voor `telefoon.js`. Wil je bij een onderdeel geen knop, geef de `section` dan `data-geen-reactie`. Het adres staat bovenin `reactie.js`.
+
+## Bruggetjes
+
+Begin elk onderdeel met een zin die zegt waarom het op het vorige volgt: wat weet je nu, en welke vraag blijft open? Doe dat ook tussen een proef en de alinea erna.
+
 ## Genummerde labels
 
 - `Helder.bordje({ x, y, n, naam, tekst, naar: [x, y], maat, aan, links })` tekent een cijfer met een naam, zo nodig een getal en een

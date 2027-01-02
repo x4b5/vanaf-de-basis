@@ -60,3 +60,17 @@ main > section > .kijkwijzer { margin-top: 34px; } main > section > .kijkwijzer 
 .datum { margin-top: 10px; font: 700 clamp(1.5rem, 3vw, 2rem)/1.2 var(--titel); }
 .oordeel { min-height: 9em; }
 @media (max-width: 640px) { .keuze { padding: 16px 14px 18px; } .tweeluik { grid-template-columns: 1fr; } .dingen { grid-template-columns: 1fr 1fr; } .dingen button { padding: 7px 10px; } }
+
+/* waar en wanneer je bent, boven elk onderdeel */
+.plek { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 10px 0; border-block: 2px solid var(--inkt); line-height: 1.4; } .plek b { font: 700 1.35rem/1.2 var(--titel); } .plek span { flex: 1 1 18em; }
+/* een etmaal in de boot */
+@keyframes dein { 0%, 100% { transform: rotate(-1.6deg) translateY(3px); } 50% { transform: rotate(1.6deg) translateY(-5px); } }
+.deint { transform-box: fill-box; transform-origin: 50% 70%; animation: dein 5s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .deint { animation: none; } }
+.dagmeters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 22px; margin-top: 14px; max-width: 44rem; } .dagmeter { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-items: baseline; font-size: .9375rem; line-height: 1.3; } .dagmeter span { font-weight: 600; } .dagmeter em { font-style: normal; } .dagmeter i { grid-column: 1 / -1; display: block; height: 16px; border: 2px solid var(--inkt); border-radius: 4px; overflow: hidden; } .dagmeter i b { display: block; height: 100%; background: #5fb2cb; transition: width .4s; } .dagmeter.hoog i b { background: #d12f3c; } .dagmeter.hoog em { font-weight: 700; }
+.proef .dagtekst { min-height: 7.5em; font-weight: 400; } .dagover { display: block; margin-bottom: 4px; }
+/* twee paar ogen naast elkaar */
+.ogen { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; margin-top: 18px; } .ogen .veld { font-weight: 600; } .ogen .kies { align-content: start; gap: 8px; min-height: 104px; margin-top: 8px; }
+.oogkaart { margin-top: 16px; padding: 16px 18px 20px; border: 3px solid var(--inkt); border-radius: 6px; min-height: 25em; } .ogen > div + div .oogkaart { background: color-mix(in srgb, var(--kleur) 26%, var(--papier)); } .oogkaart h4 { margin: 0; font: 700 1.5rem/1.2 var(--titel); } .oogkaart small { display: block; margin-top: 3px; font: 400 .9375rem/1.4 var(--tekst); } .oogkaart p { margin-top: 12px; line-height: 1.5; } .oogkaart .antwoord { font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.oogbrug { max-width: 44rem; min-height: 6em; margin-top: 18px; padding-left: 18px; border-left: 8px solid var(--fel); font-size: 1.125rem; line-height: 1.5; }
+.logkop { text-align: left; padding-bottom: 8px; font: 700 1.4rem/1.3 var(--titel); } .klein { font-size: .9375rem; line-height: 1.5; margin-top: 12px; }
+@media (max-width: 720px) { .ogen { grid-template-columns: minmax(0, 1fr); } .ogen .kies, .oogkaart { min-height: 0; } .dagmeters { gap: 8px 10px; } .dagmeter { grid-template-columns: 1fr; } .dagmeter i { grid-row: 2; } }

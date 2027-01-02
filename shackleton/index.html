@@ -13,7 +13,9 @@
 <link rel="stylesheet" href="../stijl/helder.css?v=18">
 <link rel="stylesheet" href="../stijl/telefoon.css?v=3">
 <link rel="stylesheet" href="../stijl/eindtoets.css?v=4">
-<link rel="stylesheet" href="shackleton.css?v=1">
+<link rel="stylesheet" href="../stijl/noten.css?v=1">
+<link rel="stylesheet" href="../stijl/reactie.css?v=1">
+<link rel="stylesheet" href="shackleton.css?v=2">
 </head>
 <body>
 <header class="kop">
@@ -23,7 +25,7 @@
     <p class="lede">Ernest Shackleton wilde als eerste dwars over Antarctica lopen. Hij kwam er niet eens aan land. Zijn schip werd door het ijs verpletterd, met 28 mannen aan boord en niemand die wist waar ze waren. Dit is het waargebeurde verhaal van hoe die 28 thuiskwamen, en van drie anderen voor wie dat niet gold.</p>
     <figure class="foto breedfoto"><img src="foto/nacht.jpg" width="1228" height="914" alt="Een driemaster met schoorsteen ligt scheef vast in een vlakte van sneeuw en ijs, onder een lila lucht."><figcaption>De Endurance, vast in het ijs in 1915. De kleur is echt: Hurley had een vroege soort kleurenplaten bij zich. Foto: Frank Hurley, State Library of New South Wales, <a href="https://commons.wikimedia.org/wiki/File:Endurance_in_Antarctica,_1915_Hurley_a090007.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
     <h2>Twee pond per man</h2>
-    <p>27 oktober 1915. Het schip is verloren. Je staat op een ijsschots, honderden kilometers van het dichtstbijzijnde land, en je moet lopen. Shackleton geeft een bevel: iedereen mag naast zijn kleren en slaapzak twee Engelse ponden aan eigen spullen meenemen, samen 907 gram. De rest blijft liggen.</p>
+    <p>27 oktober 1915. Het schip is verloren. Je staat op een ijsschots, honderden kilometers van het dichtstbijzijnde land, en je moet lopen. Shackleton geeft een bevel: iedereen mag naast zijn kleren en slaapzak twee Engelse ponden aan eigen spullen meenemen, samen 907 gram. De rest blijft liggen.<a class="noot" href="#n-south4"></a></p>
     <div class="proef">
       <p class="kijkwijzer"><b>De balk is je zak, de rode streep is de grens.</b> Tik aan wat je meeneemt. Druk op Klaar en lees wat zij deden.</p>
       <div class="dingen" id="pak-dingen" role="group" aria-label="Kies wat je meeneemt"></div>
@@ -31,13 +33,15 @@
       <div class="kies"><button type="button" class="hoofd" id="pak-klaar">Klaar</button></div>
       <p class="zeg" id="pak-tekst" aria-live="polite"></p>
     </div>
-    <div class="leeswijzer"><p>Overal op deze pagina is oranje de ploeg van Shackleton en paars de ploeg aan de andere kant van Antarctica. Voor de gewone tekst heb je geen voorkennis nodig. De uitklapblokken gaan dieper. Citaten zijn door ons uit het Engels vertaald. Links naar andere sites openen in een nieuw venster.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
+    <div class="leeswijzer"><p>Overal op deze pagina is oranje de ploeg van Shackleton en paars de ploeg aan de andere kant van Antarctica. Voor de gewone tekst heb je geen voorkennis nodig. De uitklapblokken gaan dieper. Citaten zijn door ons uit het Engels vertaald. Een cijfertje achter een zin is een noot: tik erop en je ziet de bron. Een gevuld cijfer betekent dat vakgenoten het onderzoek hebben beoordeeld, een open cijfer dat de bron iets anders is, zoals een dagboek of een krant.</p><button type="button" id="alles-open" aria-pressed="false">Klap alle verdieping open</button></div>
     <noscript><p>De proeven op deze pagina hebben JavaScript nodig. De tekst kun je gewoon lezen.</p></noscript>
   </div>
 </header>
 <main class="kolom">
 <section id="plan">
   <h2>Een plan met twee kanten</h2>
+  <p class="plek"><b>De zomer van 1914</b><span>Engeland, een half jaar voor het ijs</span></p>
+  <p>Je hebt je zak gepakt, maar hoe kwam je eigenlijk op die ijsschots terecht? Daarvoor moeten we ruim een jaar terug, naar een plan dat op papier klopte.</p>
   <p>In 1914 was de Zuidpool al bereikt. De Noor Roald Amundsen was er in 1911 als eerste, de Brit Robert Scott een maand later. Scott en zijn vier metgezellen stierven op de terugweg. Shackleton had het eerder geprobeerd en was in 1909 op 180 kilometer van de pool omgekeerd, omdat ze anders dood zouden gaan. Wat bleef er nu nog over om de eerste in te zijn? Een oversteek, van zee naar zee.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Dit is Antarctica, recht van boven gezien.</b> Een doorgetrokken lijn is gevaren of gelopen, een stippellijn is het plan of het drijven met het ijs. Let op waar oranje en paars elkaar hadden moeten vinden.</p>
@@ -45,22 +49,24 @@
     <figure class="plaat"><svg id="planplaat" role="img" aria-labelledby="plan-tekst"></svg><figcaption>Kustlijn: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, vereenvoudigd. Routes zijn schetsmatig.</figcaption></figure>
     <p class="zeg" id="plan-tekst" aria-live="polite"></p>
   </div>
-  <p>Het plan had een zwakke plek. De twee ploegen hadden geen radio waarmee ze elkaar konden bereiken. Ging het aan de ene kant mis, dan zou de andere kant gewoon doorgaan.</p>
+  <p>In dat plan zit een zwakke plek. De twee ploegen hadden geen radio waarmee ze elkaar konden bereiken. Ging het aan de ene kant mis, dan zou de andere kant gewoon doorgaan.</p>
   <h3>De waarschuwingen</h3>
-  <p>In november 1914 kwam de Endurance aan op Zuid-Georgië, een eiland met een paar walvisstations. De walvisvaarders kenden de zee verder naar het zuiden. Ze waarschuwden dat er dat jaar uitzonderlijk veel pakijs lag: drijvende schotsen die de wind tot een dichte massa op elkaar schuift. Het begon veel noordelijker dan anders, dus Shackleton zou er lang doorheen moeten. Hij wachtte een maand, in de hoop dat het ijs zou smelten. Op 5 december vertrok hij toch. Twee dagen later zagen ze het eerste ijs.</p>
+  <p>Dat het aan zijn eigen kant mis kon gaan, kreeg Shackleton onderweg al te horen. In november 1914 kwam de Endurance aan op Zuid-Georgië, een eiland met een paar walvisstations. De walvisvaarders kenden de zee verder naar het zuiden. Ze waarschuwden dat er dat jaar uitzonderlijk veel pakijs lag: drijvende schotsen die de wind tot een dichte massa op elkaar schuift. Het begon veel noordelijker dan anders, dus Shackleton zou er lang doorheen moeten. Hij wachtte een maand, in de hoop dat het ijs zou smelten. Op 5 december vertrok hij toch. Binnen een paar dagen zagen ze het eerste ijs.<a class="noot" href="#n-south1"></a><a class="noot" href="#n-fogt"></a></p>
 <details class="diep"><summary>Was het een uitzonderlijk slecht jaar?</summary><div class="diep-in">
-<p>Een groep klimaatonderzoekers onder leiding van Ryan Fogt <a href="https://nora.nerc.ac.uk/id/eprint/537733/" target="_blank" rel="noopener">reconstrueerde in 2025 het weer van die jaren</a>. Op de plek waar de Endurance op 7 december het eerste ijs tegenkwam, ligt op die dag er volgens moderne satellietmetingen gemiddeld maar zo’n 5 procent ijs. In december 1914 tot februari 1915 waren de dagtemperaturen wekenlang uitzonderlijk laag. In het voorjaar van 1915 was de luchtdruk extreem hoog. El Niño, een opwarming van de Stille Oceaan die overal het weer verschuift, past bij zoveel ijs in dat gebied.</p>
-<p>De onderzoekers zeggen erbij dat ze niet kunnen bewijzen dat het schip in een ander jaar wel was doorgekomen. Pech speelde dus waarschijnlijk mee. De Duitser Wilhelm Filchner had in 1912 in dezelfde zee ook al maanden vastgezeten. Shackleton wist dat.</p>
+<p>Een groep klimaatonderzoekers onder leiding van Ryan Fogt <a href="https://nora.nerc.ac.uk/id/eprint/537733/" target="_blank" rel="noopener">reconstrueerde in 2025 het weer van die jaren</a>.<a class="noot" href="#n-fogt"></a> Op de plek waar de Endurance volgens hen op 8 december het eerste ijs tegenkwam, is in die tijd van het jaar tegenwoordig gemiddeld nog geen 5 procent van de zee met ijs bedekt. In 1914 was er dus veel meer ijs dan je daar verwacht. Van december 1914 tot februari 1915, in de zuidelijke zomer, was het wekenlang uitzonderlijk koud. In de lente daarna, van augustus tot november 1915, was de luchtdruk extreem hoog. Bij zulk weer kwam het ijs met het schip erin nauwelijks van zijn plaats. Van april 1914 tot mei 1915 was er bovendien een El Niño, een opwarming van de Stille Oceaan die overal het weer verschuift. Die kan het ijs verder naar het noorden hebben gebracht.</p>
+<p>Er is ook een andere verklaring: misschien was niet alleen dat jaar ijzig, maar die hele tijd. Tom Edinburgh en Jonathan Day vergeleken scheepslogboeken van 1897 tot 1917 met satellietbeelden van nu. In de Weddellzee lag de rand van het zomerijs toen 1,0 tot 1,7 breedtegraad noordelijker, dus zo’n 110 tot 190 kilometer.<a class="noot" href="#n-edinburgh"></a> Shackleton trof dus een koud jaar in een tijd die toch al meer zomerijs had dan nu.</p>
+<p>Fogt en zijn collega’s zeggen erbij dat ze niet kunnen bewijzen dat het schip in een ander jaar wel was doorgekomen. Pech kan dus hebben meegespeeld, maar zeker is dat niet. De Duitser Wilhelm Filchner had in 1912 in dezelfde zee ook al maanden vastgezeten. Shackleton wist dat.</p>
 </div></details>
 </section>
 
 <section id="vast">
   <h2>Vast</h2>
-  <p>Zes weken ramt en wringt het schip zich naar het zuiden. Op 18 januari 1915 is de kust van de Weddellzee vlakbij. Die nacht trekt de wind het ijs dicht. Ze hakken, zagen en stoken de ketels op. Het ijs vriest achter hen weer dicht.</p>
+  <p class="plek"><b>Dag 44</b><span>geteld vanaf het vertrek uit Zuid-Georgië op 5 december 1914. Het is 18 januari 1915, in het pakijs van de Weddellzee. 28 man aan boord</span></p>
+  <p>De walvisvaarders krijgen gelijk. Het ijs houdt niet op. Zes weken lang ramt en wringt het schip zich naar het zuiden. Op 18 januari 1915 is de kust van de Weddellzee vlakbij. Die nacht trekt de wind het ijs dicht. Ze hakken, zagen en stoken de ketels op. Het ijs vriest achter hen weer dicht.</p>
   <figure class="foto breedfoto"><img src="foto/ijs.jpg" width="1280" height="959" loading="lazy" alt="Manshoge brokken ijs vullen het beeld. Heel klein in de verte staan de drie masten van een schip."><figcaption>Februari 1915. Zoek het schip. Foto: Frank Hurley, <a href="https://commons.wikimedia.org/wiki/File:Endurance_trapped_in_pack_ice.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
-  <p>In mei gaat de zon onder en blijft weg. De mannen zitten met zijn allen in het warmste ruim, houden hondenraces en voeren stukken op. In de hut van Shackleton hoor je het ijs tegen de wand schuren.</p>
-  <h3>Hoeveel kan een schip hebben?</h3>
-  <p>Tegen ijs van opzij helpen vooral de dekbalken. Die staan als een stut tussen de twee wanden. In 2025 rekende scheepsbouwkundige Jukka Tuhkuri voor het eerst na hoe sterk ze waren, vergeleken met andere poolschepen.</p>
+  <p>Op het zuidelijk halfrond zijn de seizoenen omgekeerd: in mei begint de poolwinter. De zon gaat onder en blijft weg. Het is maandenlang donker. Jullie zitten met zijn allen in het warmste ruim, houden hondenraces en voeren stukken op. Ga je slapen, dan hoor je door de wand heen het ijs schuren.</p>
+  <h3>Hoeveel ijsdruk houdt een schip uit?</h3>
+  <p>Dat geluid is het ijs dat van twee kanten tegen het schip drukt, als een bankschroef. Alles hangt er nu van af of het hout dat volhoudt. Tegen ijs van opzij helpen vooral de dekbalken. Die staan als een stut tussen de twee wanden. In 2025 rekende scheepsbouwkundige Jukka Tuhkuri voor het eerst na hoe sterk ze waren, vergeleken met andere poolschepen.<a class="noot" href="#n-tuhkuri"></a></p>
   <div class="proef">
     <p class="kijkwijzer"><b>Je kijkt van voren in een doorgezaagd schip.</b> De lichte balken houden de wanden uit elkaar, de rode pijlen zijn het ijs. Kies een schip en schuif de druk omhoog tot het breekt. De Belgica overwinterde in 1898 in het zuidpoolijs, de Scotia voer kort na 1900 in dezelfde zee als de Endurance. Beide kwamen heel terug.</p>
     <div class="kies" id="schip-kies" role="group" aria-label="Kies een schip"></div>
@@ -68,9 +74,9 @@
     <figure class="plaat"><svg id="schipplaat" role="img" aria-labelledby="schip-tekst"></svg><figcaption>Vormen vereenvoudigd. Balksterktes naar <a href="https://www.cambridge.org/core/journals/polar-record/article/why-did-endurance-sink/6CC2C2D56087035A94DEB50930B81980" target="_blank" rel="noopener">Tuhkuri, 2025</a>. Die van de Belgica is een schatting.</figcaption></figure>
     <p class="zeg" id="schip-tekst" aria-live="polite"></p>
   </div>
-  <p>De Endurance was gebouwd om toeristen langs de rand van het ijs te varen, en niet om erin vast te zitten. De eigenaars kwamen in geldnood, waardoor Shackleton haar goedkoop kon kopen. Het pijnlijke is dat hij wist dat ze minder sterk was. Uit Buenos Aires schreef hij zijn vrouw Emily dat het schip ‘constructief niet zo sterk’ was als zijn vorige, de Nimrod. Een paar jaar eerder had hij de Duitse poolreiziger Wilhelm Filchner nog aangeraden om extra balken in zijn schip te zetten, als steun tegen het ijs. Dat schip zat acht maanden vast in dezelfde zee en overleefde het. In zijn eigen schip liet Shackleton zulke balken niet aanbrengen. Waarom niet, weten we niet.</p>
+  <p>De Endurance breekt in deze proef dus als eerste, en dat is geen toeval. Ze was gebouwd om toeristen langs de rand van het ijs te varen, en niet om erin vast te zitten. De eigenaars kwamen in geldnood, waardoor Shackleton haar goedkoop kon kopen. Het pijnlijke is dat hij wist dat ze minder sterk was. Uit Buenos Aires schreef hij zijn vrouw Emily dat het schip ‘constructief niet zo sterk’ was als zijn vorige, de Nimrod. Een paar jaar eerder had hij de Duitse poolreiziger Wilhelm Filchner nog aangeraden om extra balken in zijn schip te zetten, als steun tegen het ijs. Dat schip zat acht maanden vast in dezelfde zee en overleefde het. In zijn eigen schip liet Shackleton zulke balken niet aanbrengen. Waarom niet, weten we niet.<a class="noot" href="#n-tuhkuri"></a></p>
 <details class="diep"><summary>Vijf keer persen, en dan pas breken</summary><div class="diep-in">
-<p>Lang werd gezegd dat het schip zonk omdat het ijs het roer afbrak. Tuhkuri las de dagboeken en vond een langer verhaal. Hij telt vijf eerdere aanvallen, op 4 april, 14 juli, 1 augustus, 30 september en 17 oktober 1915. In augustus bogen dekbalken al door. In oktober knikte de vloer van de machinekamer. Pas op 24 oktober verwrong een schots het roer en begon het lekken. Aan het eind scheurde de kiel los. Kapitein Frank Worsley noemde de machinekamer in zijn dagboek ‘het zwakste deel van het schip’.</p>
+<p>Lang werd gezegd dat het schip zonk omdat het ijs het roer afbrak. Tuhkuri las de dagboeken en vond een langer verhaal.<a class="noot" href="#n-tuhkuri"></a> Hij telt vijf eerdere aanvallen, op 4 april, 14 juli, 1 augustus, 30 september en 17 oktober 1915. In augustus bogen dekbalken al door. In oktober knikte de vloer van de machinekamer. Pas op 24 oktober verwrong een schots het roer en begon het lekken. Aan het eind scheurde de kiel los. Kapitein Frank Worsley noemde de machinekamer in zijn dagboek ‘het zwakste deel van het schip’.</p>
 <p>De vergelijking kent grenzen. Tuhkuri gaat uit van hout van gelijke kwaliteit, en van sommige schepen zijn de tekeningen onvolledig. Ook was niet elk ander schip in alles sterker: de dekbalken van de Discovery van Scott waren volgens hem iets zwakker, haar spanten, de houten ribben van de romp, juist veel sterker.</p>
 <p>Voor ijs is ook de vorm van belang. Een schip met een ronde buik, zoals de Fram van de Noren, wordt door persend ijs omhoog geduwd. De Endurance was slank en had bijna rechte wanden. Haar lengte was 5,8 keer haar breedte, bij de Fram 3,5 keer.</p>
 </div></details>
@@ -78,40 +84,43 @@
 
 <section id="ijs">
   <h2>Een kamp dat drijft</h2>
-  <p>Op 27 oktober moet iedereen van boord. Arts Alexander Macklin herinnerde zich later hoe rustig Shackleton het zei: het schip en de voorraden zijn weg, dus nu gaan we naar huis. Shackleton schreef zelf over die dag:</p>
+  <p class="plek"><b>Dag 326</b><span>27 oktober 1915, op een ijsschots. 28 man, 49 honden, 3 sloepen. Het schip wordt verpletterd en zal drieënhalve week later zinken</span></p>
+  <p>De balken hebben verloren van het ijs. Daarmee zijn we terug op de plek waar je je zak pakte. Op 27 oktober moet iedereen van boord. Arts Alexander Macklin herinnerde zich later hoe rustig Shackleton het zei: het schip en de voorraden zijn weg, dus nu gaan we naar huis. Shackleton schreef zelf over die dag:</p>
   <blockquote>Een mens moet zich richten op een nieuw doel zodra het oude wegvalt.
-    <footer><i>A man must shape himself to a new mark directly the old one goes to ground.</i> Uit <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-4" target="_blank" rel="noopener">South</a>, zijn boek uit 1919.</footer></blockquote>
+    <footer><i>A man must shape himself to a new mark directly the old one goes to ground.</i> Uit <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-4" target="_blank" rel="noopener">South</a>, zijn boek uit 1919.<a class="noot" href="#n-south4"></a></footer></blockquote>
   <div class="naast">
     <figure class="foto"><img src="foto/zinkt.jpg" width="918" height="1248" loading="lazy" alt="Een verpletterd schip: gebroken masten en touwen steken uit het ijs. Op de voorgrond zitten sledehonden te kijken."><figcaption>November 1915, een paar weken voor het wrak zinkt. Foto: Frank Hurley, State Library of New South Wales, <a href="https://commons.wikimedia.org/wiki/File:Endurance_Final_Sinking.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
     <div><h3>De keerzijde</h3>
-    <p>Het nieuwe doel had een prijs, en die werd meteen betaald. ‘De kat van de timmerman moet worden doodgeschoten’, noteerde Shackleton op 29 oktober, samen met de jongste honden. De kat heette Mrs Chippy en was een kater. De grote honden trokken de sleden nog een half jaar. Toen het eten opraakte, werden ook zij geschoten en deels opgegeten.</p>
-    <p>Fotograaf Frank Hurley had zijn glasplaten uit het ondergelopen schip gedoken. Alles meenemen kon niet, want ze waren te zwaar. Samen met Shackleton koos hij er 120 uit. De rest, ongeveer 400, bleef voorgoed achter. Dat je het schip en het ijs hier kunt zien, komt doordat hij die platen meenam. Daarna had hij alleen nog een zakcamera met een paar rolletjes.</p></div>
+    <p>Dat klinkt mooi, maar het nieuwe doel had een prijs, en die werd meteen betaald. ‘De kat van de timmerman moet worden doodgeschoten’, noteerde Shackleton op 29 oktober. De jongste honden trof hetzelfde lot. De kat heette Mrs Chippy en was een kater.<a class="noot" href="#n-south4"></a><a class="noot" href="#n-chippy"></a> De grote honden leefden nog maanden en trokken sleden met zeehonden en spullen naar het kamp. Toen het eten opraakte, werden ook zij geschoten en deels opgegeten.</p>
+    <p>Fotograaf Frank Hurley was het ondergelopen schip in gedoken om zijn glasplaten te redden. Alles meenemen kon niet, want ze waren te zwaar. Samen met Shackleton koos hij er 120 uit. De rest, ongeveer 400, bleef voorgoed achter.<a class="noot" href="#n-rctplaat"></a> Dat je het schip en het ijs hier kunt zien, komt doordat hij die platen meenam. Daarna had hij alleen nog een zakcamera met een paar rolletjes.</p></div>
   </div>
-  <div class="keuze" data-keuze="lopen"><h3>Wat doe jij?</h3><p>Paulet Island ligt 557 kilometer verderop, met een hut en oud voedsel. Je hebt drie sloepen, de zwaarste ongeveer een ton. Het ijs is een veld van brokken zo hoog als een mens. Kies.</p></div>
+  <div class="keuze" data-keuze="lopen" id="keuze-lopen"><h3>Wat doe jij?</h3><p>Een doel is nog geen plan. Jullie willen naar huis, maar hoe? Paulet Island ligt 557 kilometer verderop, met een hut en oud voedsel. Je hebt drie sloepen, de zwaarste ongeveer een ton. Het ijs is een veld van brokken zo hoog als een mens. Kies.</p></div>
   <figure class="foto breedfoto"><img src="foto/sleep.jpg" width="1280" height="777" loading="lazy" alt="Een lange rij mannen hangt schuin in de touwen en trekt een sloep met twee masten over de sneeuw."><figcaption>Een sloep over het ijs trekken kostte de hele ploeg. Daarna moesten ze terug voor de volgende. Foto: Frank Hurley, <a href="https://commons.wikimedia.org/wiki/File:South_-_the_story_of_Shackleton%27s_last_expedition,_1914-1917_-_Relaying_the_James_Caird.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
+  <p>De mannen probeerden eerst te lopen. Na drie dagen trekken waren ze ongeveer 3 van de 557 kilometer verder. Toch stonden ze niet stil, want de vloer waarop ze liepen, dreef zelf. Het ijs in deze zee draait langzaam rond en nam eerst het schip en daarna het kamp mee.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>De oranje lijn is de weg die het ijs aflegde.</b> Schuif door vijftien maanden heen. De mannen hebben er bijna niets over te zeggen: twee keer proberen ze te lopen, en dat levert samen maar een kilometer of vijftien op. Let op hoe dicht ze langs land komen.</p>
     <label class="schuif">Datum<output id="o-drift"></output><input type="range" id="drift" min="0" max="452" step="1" value="0"></label>
     <p class="zeg" id="drift-tekst" aria-live="polite"></p>
     <figure class="plaat"><svg id="driftplaat" role="img" aria-label="Kaart van de Weddellzee met de weg die het schip en daarna het kamp met het ijs aflegden, van januari 1915 tot april 1916."></svg><figcaption>Vaste punten naar <a href="https://cms.canterburymuseum.com/assets/Navigation-of-the-Shackleton-Expedition-on-the-Weddell-Sea-pack-ice.pdf" target="_blank" rel="noopener">Bergman en Stuart</a>. Daartussen hebben we rechte lijnen getrokken. In werkelijkheid slingerde de schots.</figcaption></figure>
   </div>
-  <p>Lopen lukte niet, dus wachtten ze. Het ijs dreef langzaam naar het noorden, waar het uiteindelijk smelt. Daar hoopten ze open water te bereiken en in de sloepen naar land te varen. Vijf en een halve maand woonden ze op het ijs. Ze aten zeehonden en pinguïns, en kookten op het vet ervan. Er was bijna niets te doen, en dat maandenlang. Shackleton lette vooral op de stemming. Hij verdeelde de tenten zelf en hield lastige mannen dicht bij zich. De eerste ochtend op het ijs ging hij met Frank Wild, zijn tweede man, en Hurley de tenten langs met warme melk.</p>
+  <p>De lijn buigt naar het noorden, waar het ijs uiteindelijk smelt. Daarom kozen ze voor wachten. Aan de rand van het ijs hoopten ze open water te vinden en in de sloepen naar land te varen. Vijf en een halve maand woonden ze op het ijs. Ze aten zeehonden en pinguïns, en kookten op het vet ervan. Er was bijna niets te doen, en dat maandenlang. Shackleton lette vooral op de stemming. Hij verdeelde de tenten zelf en hield lastige mannen dicht bij zich. De eerste ochtend op het ijs ging hij met Frank Wild, zijn tweede man, en Hurley de tenten langs met warme melk.</p>
   <h3>De schots breekt</h3>
-  <p>Op 9 april 1916 scheurt het ijs onder het kamp. Ze gaan met zijn 28en in drie sloepen. Zes dagen en nachten varen ze tussen de schotsen, doorweekt, met bevroren handen en bijna zonder drinkwater. Dan bereiken ze een strook keien onder een rotswand, op het onbewoonde Elephant Island. Het is 497 dagen geleden dat ze voor het laatst vaste grond onder hun voeten hadden. Sommigen lachen en laten stenen door hun vingers glijden.</p>
+  <p>Waar ze op wachtten, kwam uiteindelijk ook, maar niet rustig. Op 9 april 1916 scheurt het ijs onder het kamp. Alle 28 mannen stappen in de drie sloepen. Zes dagen en nachten varen ze tussen de schotsen, doorweekt, met bevroren handen en bijna zonder drinkwater.<a class="noot" href="#n-south8"></a> Dan bereiken ze een strook keien onder een rotswand, op het onbewoonde Elephant Island. Het is 497 dagen geleden dat ze voor het laatst vaste grond onder hun voeten hadden. Sommigen lachen en laten stenen door hun vingers glijden.<a class="noot" href="#n-south8"></a></p>
 </section>
 
 <section id="boot">
   <h2>Waar vind je hulp?</h2>
-  <p>Ze hebben land, en verder niets. Er vaart nooit iemand langs. Er komt alleen hulp als iemand die gaat halen, in een roeiboot met zeilen, bij het begin van de winter.</p>
+  <p class="plek"><b>Dag 497</b><span>15 april 1916, Elephant Island. 28 man, 3 sloepen, geen honden meer</span></p>
+  <p>Je staat weer op iets dat niet beweegt. Dat lost één probleem op en maakt een ander zichtbaar: niemand weet dat jullie hier zijn. Er is land, en verder niets. Er vaart nooit iemand langs. Er komt alleen hulp als iemand die gaat halen, in een roeiboot met zeilen, bij het begin van de winter.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Vier mogelijkheden, gezien vanaf Elephant Island.</b> De witte pijlen zijn de wind, die hier bijna altijd uit het westen komt. Een kleine zeilboot kan niet recht tegen de wind in. Waar ga je heen?</p>
     <div class="kies" id="doel-kies" role="group" aria-label="Kies een bestemming"></div>
     <figure class="plaat"><svg id="doelplaat" role="img" aria-label="Kaart van de zee tussen Zuid-Amerika, Antarctica en Zuid-Georgië, met drie routes vanaf Elephant Island."></svg></figure>
     <p class="zeg" id="doel-tekst" aria-live="polite">Kies een bestemming.</p>
   </div>
-  <div class="keuze" data-keuze="mee"><h3>Wie neem je mee?</h3><p>Er kunnen zes man in de boot. Jij gaat zelf, met je beste navigator. Wie kies je nog, denk je?</p></div>
+  <div class="keuze" data-keuze="mee" id="keuze-mee"><h3>Wie neem je mee?</h3><p>Er kunnen zes man in de boot. Jij gaat zelf, met je beste navigator. Er zijn dus nog vier plaatsen. Aan wie denk je het eerst?</p></div>
   <h3>Een boot van 6,9 meter</h3>
-  <p>Ze nemen de grootste en sterkste van de drie sloepen. Die heet James Caird, naar een van de geldschieters. Timmerman McNish had de boorden al op het ijs verhoogd, met spijkers uit pakkisten en een kit van zeehondenbloed en meel. Op het strand maakt hij er een dek op.</p>
+  <p>Bestemming en bemanning staan vast. Nu de boot nog, want een sloep is niet gemaakt voor de open oceaan. Ze nemen de grootste en sterkste van de drie sloepen. Die heet James Caird, naar een van de geldschieters. Timmerman McNish had de boorden al op het ijs verhoogd, met spijkers uit pakkisten en een kit van zeehondenbloed en meel. Op het strand maakt hij er een dek van zeildoek op.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Dit is de boot van opzij, opengewerkt.</b> Voor is rechts. Tik op een cijfer en lees hoe zes mensen daar ruim twee weken in leefden.</p>
     <figure class="plaat"><svg id="bootplaat" role="img" aria-label="Doorsnede van de James Caird met masten, dek van zeildoek, stuurman, slaapplaats, ballast, water en brander."></svg></figure>
@@ -123,9 +132,10 @@
 
 <section id="zon">
   <h2>Een eiland vinden met een klok en de zon</h2>
-  <p>Op 24 april 1916 vertrekken ze met zes man: Shackleton, kapitein en navigator Frank Worsley, Tom Crean, timmerman Harry McNish en de matrozen Timothy McCarthy en John Vincent. Voor hen ligt zo’n 1.300 tot 1.500 kilometer zee, met golven die hoger zijn dan de mast. Aan het eind ligt een eiland van 170 kilometer lang. Zonder kaartplotter, zonder land, zonder radio. Hoe vind je dat?</p>
+  <p class="plek"><b>Dag 506</b><span>24 april 1916, in de James Caird. 6 man op zee, 22 op het strand</span></p>
+  <p>De boot drijft. Nu komt het op één man aan, de navigator, want wie dit eiland mist, heeft geen tweede kans. Op 24 april 1916 vertrekken ze met zes man: Shackleton, kapitein en navigator Frank Worsley, Tom Crean, timmerman Harry McNish en de matrozen Timothy McCarthy en John Vincent. Voor hen ligt bijna 1.500 kilometer zee, met golven die hoger zijn dan de mast. Aan het eind ligt een eiland van 170 kilometer lang. Zonder kaartplotter, zonder land, zonder radio. Hoe vind je dat?</p>
   <h3>Hoe ver naar het zuiden ben ik?</h3>
-  <p>Kijk hoe hoog de zon midden op de dag staat. In de tropen staat hij bijna boven je hoofd, bij de pool blijft hij laag. Uit die hoogte volgt je <b>breedte</b>: hoe ver je van de evenaar bent. Je meet met een sextant, een kijker met een spiegeltje dat de zon omlaag haalt tot hij op de horizon lijkt te staan.</p>
+  <p>Je plek op aarde bestaat uit twee getallen: hoe ver noord of zuid, en hoe ver oost of west. Het eerste getal lees je af aan de zon. Kijk hoe hoog de zon midden op de dag staat. In de tropen staat hij bijna boven je hoofd, bij de pool blijft hij laag. Uit die hoogte volgt je <b>breedte</b>: hoe ver je van de evenaar bent. Je meet met een sextant, een kijker met een spiegeltje dat de zon omlaag haalt tot hij op de horizon lijkt te staan.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Je kijkt door de sextant van Worsley.</b> De zon beweegt in beeld op en neer. Druk als de onderkant van de zon precies de horizon raakt: dan staat het instrument goed. Je leest de hoogte van de zon af, en daaruit volgt je breedte. Die rekenen wij voor je uit. Oefen eerst op een groot schip en stap dan over in de boot.</p>
     <div class="kies" id="zon-kies" role="group" aria-label="Kies waar je meet"></div>
@@ -134,9 +144,9 @@
     <p class="zeg" id="zon-tekst" aria-live="polite">Je zoekt de breedte die Worsley op 29 april 1916 vond. Breedte meet je in graden, en een graad heeft 60 minuten. Zit je één minuut mis, dan zit je er 1,85 kilometer naast.</p>
   </div>
   <h3>Hoe ver naar het oosten ben ik?</h3>
-  <p>Daarvoor heb je tijd nodig. De aarde draait in 24 uur rond. Als het bij jou middag is en je klok uit Londen zegt drie uur, dan zit je een achtste draai van Londen af. Die <b>lengte</b> is dus zo goed als je klok. Zeelieden gebruikten daarvoor heel nauwkeurige klokken, tijdmeters. De Endurance was met 24 stuks vertrokken. Na bijna anderhalf jaar onderweg liep er nog maar één goed.</p>
+  <p>Het tweede getal kun je niet aan de zon alleen zien, want midden op de dag staat die overal op dezelfde breedte even hoog. Daarvoor heb je tijd nodig. De aarde draait in 24 uur rond. Als het bij jou middag is en je klok uit Londen zegt drie uur, dan zit je een achtste draai van Londen af. Hoe ver je oostelijk of westelijk van Londen zit, heet je <b>lengte</b>. Die weet je dus maar zo precies als je klok loopt. Zeelieden gebruikten daarvoor heel nauwkeurige klokken, tijdmeters. De Endurance was met 24 stuks vertrokken. Na bijna anderhalf jaar onderweg liep er nog maar één goed.<a class="noot" href="#n-bergman18"></a></p>
   <div class="proef">
-    <p class="kijkwijzer"><b>Het oranje bolletje is de boot. Het witte is de plek die je uitrekent.</b> Zet de klok verkeerd en kijk hoe ver ze uit elkaar lopen. Zoek de fout waarbij je denkt al op het land te staan.</p>
+    <p class="kijkwijzer"><b>Het oranje bolletje is de boot. Het witte is de plek die je uitrekent.</b> Zet de klok verkeerd en kijk hoe ver ze uit elkaar lopen. Zoek de fout waarbij het witte bolletje op het eiland ligt. Je denkt dan dat je er al bent, terwijl je nog op zee zit.</p>
     <label class="schuif">De klok loopt achter<output id="o-klok"></output><input type="range" id="klok" min="0" max="300" step="5" value="0"></label>
     <figure class="plaat"><svg id="klokplaat" role="img" aria-label="Kaart van Zuid-Georgië met de echte en de berekende plek van de boot."></svg></figure>
     <p class="zeg" id="klok-tekst" aria-live="polite"></p>
@@ -145,11 +155,11 @@
 <p>Op 29 april mat Worsley om twaalf uur een hoogte van 16° 43′ voor de onderrand van de zon. Daar horen kleine verbeteringen bij: de straal van de zon erbij, breking in de lucht en de hoogte van je oog eraf. Samen is dat ongeveer 10′ erbij, dus 16° 53′. De zon stond die dag boven een punt op ongeveer 14° 25′ noorderbreedte. Voor wie op het zuidelijk halfrond naar het noorden kijkt, geldt:</p>
 <p><b>breedte = 90° − hoogte − stand van de zon</b><br>90° − 16° 53′ − 14° 25′ = 58° 42′ zuid.</p>
 <p>In het logboek staat 58° 38′. Het verschil van een paar minuten komt door onze afronding. Een boogminuut breedte is één zeemijl, 1.852 meter. Zo is de zeemijl ooit bedoeld.</p>
-<p>Voor de lengte draait de aarde een boogminuut in 4 seconden. Op de evenaar is dat een zeemijl, op 54 graden zuid nog maar 0,58 zeemijl, want de cirkel om de aarde is daar kleiner.</p>
-<p>Lars Bergman, George Huxtable, Bradley Morris en Robin Stuart <a href="https://cms.canterburymuseum.com/assets/Navigation-of-the-James-Caird-on-the-Shackleton-Expedition.pdf?v=1678156674" target="_blank" rel="noopener">rekenden in 2018 het hele logboek na</a>. In de berekeningen van de veertien dagen tot land in zicht vonden zij geen enkele rekenfout. De breedte bleek bij aankomst op ongeveer 2 zeemijl te kloppen. De lengte zat er ongeveer 20 zeemijl naast, want de som klopte wel, maar de tijdmeter was trager gaan lopen: aan het eind ongeveer twee en een kwart minuut achter.</p>
+<p>Voor de lengte telt hoe snel de aarde draait. In 4 seconden draait ze één boogminuut. Een klok die 4 seconden fout loopt, zet je op de evenaar dus één zeemijl verkeerd. Op 54 graden zuid is dat nog maar 0,58 zeemijl, want de cirkel om de aarde is daar kleiner.</p>
+<p>Lars Bergman, George Huxtable, Bradley Morris en Robin Stuart <a href="https://cms.canterburymuseum.com/assets/Navigation-of-the-James-Caird-on-the-Shackleton-Expedition.pdf?v=1678156674" target="_blank" rel="noopener">rekenden in 2018 het hele logboek na</a>.<a class="noot" href="#n-bergman18"></a> In de berekeningen van de veertien dagen tot land in zicht vonden zij geen enkele rekenfout. De breedte bleek bij aankomst op ongeveer 2 zeemijl te kloppen. De lengte zat er ongeveer 20 zeemijl naast, want de som klopte wel, maar de tijdmeter was trager gaan lopen: aan het eind ongeveer twee en een kwart minuut achter.</p>
 </div></details>
   <h3>Nu jij</h3>
-  <p>Het lastigste was dat de zon er bijna nooit was. De hele reis duurde zestien dagen, en op maar vijf daarvan kon Worsley de zon meten. De rest was gissen: hoe hard gaan we, welke kant op, hoe ver zette de stroom ons weg? Hij hield daarbij zijn sommen bij in boekjes waarvan de bladzijden door het water aan elkaar plakten.</p>
+  <p>Samen wijzen zon en klok één punt op de kaart aan. Het lastigste was alleen dat de zon er bijna nooit was. De hele reis duurde zestien dagen, en op maar vijf daarvan kon Worsley de zon meten.<a class="noot" href="#n-bergman18"></a> De rest was gissen: hoe hard gaan we, welke kant op, hoe ver zette de stroom ons weg? Zijn sommen schreef hij in boekjes waarvan de bladzijden door het water aan elkaar plakten.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Stuur de boot naar Zuid-Georgië.</b> De stippellijn is je koers: 0 graden is recht naar het noorden, 90 graden recht naar het oosten. De cirkel is het gebied waarin je zou kunnen zijn. Na elk stuk breekt de zon door en zie je in oranje waar je echt bent. Probeer het daarna zonder zon.</p>
     <div class="kies" id="koers-kies" role="group" aria-label="Met of zonder zon"></div>
@@ -159,18 +169,29 @@
     <p class="zeg" id="koers-tekst" aria-live="polite"></p>
     <p class="klein">Dagen en afstanden komen uit het logboek. Hoe ver je wordt weggezet, is elke keer geloot, met dezelfde grootte als toen.</p>
   </div>
+  <h3>Vier uur op, vier uur af</h3>
+  <p>Op de kaart is deze reis een lijn met vijf punten. In de boot merk je daar weinig van. Daar telt alleen de volgende golf. Drie man hebben vier uur lang de wacht, terwijl de andere drie proberen te slapen. Dan wisselen ze. Jij neemt zes wachten achter elkaar de plek van de stuurman over, zodat je een heel etmaal meemaakt. De stuurman kan het roer niet loslaten. De andere twee hebben drie klussen: ijs van de boot hakken, water eruit pompen en iets warms maken. Er is dus altijd één klus te veel.</p>
+  <div class="proef">
+    <p class="kijkwijzer"><b>Dit zie jij als stuurman.</b> Voor je ligt het dek van zeildoek met de mast, onderaan zit je met je benen in het gat. Let op drie dingen: de witte ijskorst groeit van voren naar je toe, het water stijgt om je heen en de kou kruipt als rijp vanaf de hoeken in beeld. Kies elke wacht wat je laat liggen. Komt een van de balken vol, dan is het voorbij.</p>
+    <figure class="plaat"><svg id="dagplaat" role="img" aria-label="Uitzicht vanaf de plek van de stuurman: het dek met twee mannen, de mast en hoge golven. IJs, water en rijp nemen toe of af met je keuzes."></svg></figure>
+    <div class="dagmeters" id="dag-meters" role="group" aria-label="Hoe de boot en jij eraan toe zijn"></div>
+    <p class="zeg dagtekst" id="dag-tekst" aria-live="polite"></p>
+    <div class="kies" id="dag-knoppen" role="group" aria-label="Kies welke klus je laat liggen"></div>
+    <p class="klein">De gebeurtenissen staan in South.<a class="noot" href="#n-south9"></a> Ze verdeelden zich in het echt over meer dagen, wij hebben er één etmaal van gemaakt. Hoe snel ijs, water en kou oplopen, hebben wij bedacht.<a class="noot" href="#n-model"></a></p>
+  </div>
   <div class="naast">
     <figure class="foto"><img src="foto/worsley.jpg" width="948" height="1150" loading="lazy" alt="Een man staat boven op een houten stellage op het ijs, met een meetinstrument voor zijn oog, gericht op de lucht."><figcaption>Worsley meet hoe hoog de zon staat, eerder op de tocht, vanaf een stevige stellage op het ijs. In de boot moest hetzelfde terwijl alles slingerde. Foto: Frank Hurley, <a href="https://commons.wikimedia.org/wiki/File:South_-_the_story_of_Shackleton%27s_last_expedition,_1914-1917_-_Worsley_taking_observations_of_the_sun_to_determine_our_position.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
     <div><h3>De golf</h3>
-    <p>In de nacht van 5 mei staat Shackleton aan het roer. Hij ziet een lichte streep in de lucht en roept naar de anderen dat het opklaart. Dan ziet hij dat de streep de kam van een golf is. In 26 jaar op zee had hij zoiets niet gezien. ‘Houd je in godsnaam vast! Hij heeft ons!’ De boot wordt opgetild en vooruitgesmeten, en komt halfvol water weer boven. Tien minuten lang scheppen ze voor hun leven.</p>
-    <p>Eerder waren ze bijna gezonken door ijs. Het stuifwater bevroor op het doek tot de boot zich gedroeg als een boomstam. Om de beurt kropen ze het gladde dek op om het eraf te hakken.</p></div>
+    <p>Eén wacht verliep anders dan alle andere. In de nacht van 5 mei staat Shackleton aan het roer. Hij ziet een lichte streep in de lucht en roept naar de anderen dat het opklaart. Dan ziet hij dat de streep de kam van een golf is. In 26 jaar op zee had hij zoiets niet gezien. ‘Houd je in godsnaam vast! Hij grijpt ons!’, roept hij. De boot wordt opgetild en vooruitgesmeten, en komt halfvol water weer boven. Tien minuten lang hozen ze uit alle macht om niet te zinken.<a class="noot" href="#n-south9"></a></p>
+    <p>Ze houden de boot drijvend. Maar het water dat ze nodig hebben, zit niet om hen heen, het zit in het vat. Een van de twee vaten is beschadigd en smaakt naar zee. Per man is er nog een kwart liter per dag.<a class="noot" href="#n-south9"></a> Ze moeten nu snel aan land.</p></div>
   </div>
-  <div class="keuze" data-keuze="landing"><h3>7 mei: waar kom je aan land?</h3><p>Het drinkwater is bijna op. Morgen moet je er zijn. De walvisstations liggen aan de noordoostkant. Aan de westkant woont niemand. Waar richt je op?</p></div>
-  <p>Op 8 mei, iets na half een ’s middags, ziet McCarthy door een scheur in de wolken zwarte kliffen. Precies veertien dagen na vertrek. Ze kunnen niet landen. Een orkaan duwt hen een nacht en een dag lang naar de rotsen toe. Op 10 mei glijden ze bij het laatste licht een baai in. Op het strand stroomt een beek. Ze gaan op hun knieën liggen en drinken.</p>
+  <div class="keuze" data-keuze="landing" id="keuze-landing"><h3>7 mei: waar kom je aan land?</h3><p>Je tong is opgezwollen van de dorst en volgens Worsley is het eiland dichtbij. Morgen moet je er zijn. De walvisstations liggen aan de noordoostkant. Aan de westkant woont niemand. Waar richt je op?</p></div>
+  <p>Op 8 mei, iets na half een ’s middags, ziet McCarthy door een scheur in de wolken zwarte kliffen. Precies veertien dagen na vertrek. Ze kunnen niet landen. Een orkaan duwt hen een nacht en een dag lang naar de rotsen toe. Op 10 mei glijden ze bij het laatste licht een baai in. Op het strand stroomt een beek. Ze gaan op hun knieën liggen en drinken.<a class="noot" href="#n-south9"></a></p>
 </section>
 
 <section id="bergen">
   <h2>Zesendertig uur</h2>
+  <p class="plek"><b>Dag 531</b><span>19 mei 1916, de westkust van Zuid-Georgië. 3 man lopen, 3 blijven bij de boot</span></p>
   <p>Ze zijn op het goede eiland, aan de verkeerde kant. De boot haalt de reis eromheen niet. Tussen hen en de mensen liggen bergen van bijna 3.000 meter en gletsjers waar nog nooit iemand overheen is gegaan. Eerst rusten ze uit en wachten ze op goed weer. In de nacht van 19 mei gaan Shackleton, Worsley en Tom Crean lopen. McNish, McCarthy en Vincent zijn te verzwakt en blijven bij de boot.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>De oranje lijn is hun tocht, van links naar rechts.</b> Loop hem in acht stappen mee. De stations liggen aan de overkant, hemelsbreed ruim 35 kilometer.</p>
@@ -178,34 +199,37 @@
     <div class="kies"><button type="button" id="tocht-terug">Terug</button><button type="button" class="hoofd" id="tocht-door">Volgende</button></div>
     <div class="zeg" id="tocht-tekst" aria-live="polite" style="font-weight:400"></div>
   </div>
-  <div class="keuze" data-keuze="glijden"><h3>Boven aan de vierde pas</h3><p>Het is bijna donker en het vriest. Voor je ligt een sneeuwhelling waarvan je het eind niet ziet. Je hebt een touw van vijftien meter en de bijl van de timmerman. Wat doe je?</p></div>
+  <div class="keuze" data-keuze="glijden" id="keuze-glijden"><h3>Boven aan de vierde pas</h3><p>Het is bijna donker en het vriest. Voor je ligt een sneeuwhelling waarvan je het eind niet ziet. Je hebt een touw van vijftien meter en de bijl van de timmerman. Wat doe je?</p></div>
   <figure class="foto breedfoto"><img src="foto/gletsjer.jpg" width="1280" height="921" loading="lazy" alt="Een gletsjer komt tussen twee steile bergen omlaag en eindigt in een baai vol drijvend ijs."><figcaption>Zuid-Georgië, met een van de gletsjers van de route. Tijdens de oversteek zelf is niets gefotografeerd: Hurley zat op Elephant Island. Foto: Frank Hurley, <a href="https://commons.wikimedia.org/wiki/File:South_-_the_story_of_Shackleton%27s_last_expedition,_1914-1917_-_One_of_the_Glaciers_we_crossed.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
   <h3>‘Mijn naam is Shackleton’</h3>
-  <p>Op 20 mei 1916 doet de baas van het walvisstation in Stromness open. Er staan drie mannen met haar tot op de schouders en kleren die ze volgens Shackleton bijna een jaar niet hebben verschoond. De man herkent hen niet. ‘Mijn naam is Shackleton’, zegt een van hen. Zo schreef Shackleton het gesprek op:</p>
-  <blockquote>‘Vertel me, wanneer was de oorlog voorbij?’ ‘De oorlog is niet voorbij. Er worden miljoenen gedood. Europa is gek. De wereld is gek.’
-    <footer>Uit <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-10" target="_blank" rel="noopener">South, hoofdstuk 10</a>. Toen zij vertrokken, was de Eerste Wereldoorlog vier maanden oud.</footer></blockquote>
-  <p>Diezelfde nacht haalt een schip de drie mannen op die bij de boot waren gebleven. In 1955 stak de Brit Duncan Carse het eiland opnieuw over, uitgerust en met een goede ploeg. Hij schreef over zijn drie voorgangers: ‘Ik weet niet hoe ze het gedaan hebben, behalve dat ze moesten.’</p>
+  <p>Op 20 mei 1916 doet de baas van het walvisstation in Stromness open. Er staan drie mannen met haar tot op de schouders en kleren die ze volgens Shackleton bijna een jaar niet hebben verschoond. De baas kent Shackleton van zijn bezoek in 1914, maar herkent hem nu niet. ‘Mijn naam is Shackleton’, zegt een van hen. Shackleton schreef op wat hij daarna vroeg en wat de man antwoordde:</p>
+  <blockquote>‘Wanneer is de oorlog afgelopen?’ ‘De oorlog is niet voorbij. Er worden miljoenen gedood. Europa is gek. De wereld is gek.’
+    <footer>Uit <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-10" target="_blank" rel="noopener">South, hoofdstuk 10</a>. Toen zij vertrokken, was de Eerste Wereldoorlog vier maanden oud.<a class="noot" href="#n-south10"></a></footer></blockquote>
+  <p>Diezelfde nacht haalt een schip de drie mannen op die bij de boot waren gebleven. In 1955 stak de Brit Duncan Carse het eiland opnieuw over, uitgerust en met een goede ploeg. Hij schreef over zijn drie voorgangers: ‘Ik weet niet hoe ze het gedaan hebben. Ik weet alleen dat ze wel moesten.’<a class="noot" href="#n-carse"></a></p>
 </section>
 
 <section id="wachten">
   <h2>Tweeëntwintig man onder twee boten</h2>
-  <p>Op Elephant Island weet niemand hier iets van. Ze zien de boot op 24 april kleiner worden en keren om. Frank Wild laat twee muurtjes van stenen bouwen en legt daar de twee overgebleven sloepen ondersteboven op. Het hoogste punt binnen is 1,37 meter. Daar wonen 22 mannen, zwart van de rook, want ze stoken op zeehondenvet.</p>
+  <p class="plek"><b>Dag 506 tot 634</b><span>24 april tot 30 augustus 1916, Elephant Island. 22 man, 2 sloepen</span></p>
+  <p>Zes mannen zijn gered. De andere 22 weten daar niets van. We gaan vier weken terug in de tijd en stappen deze keer niet in de boot, maar blijven op het strand staan. Ze zien de James Caird kleiner worden en keren om. Frank Wild, die nu de leiding heeft, laat twee muurtjes van stenen bouwen en legt daar de twee overgebleven sloepen ondersteboven op. Het hoogste punt binnen is 1,37 meter. Daar wonen ze, zwart van de rook, want ze stoken op zeehondenvet. Licht komt van een lont in een sardineblikje. Zich wassen kan niet. Wordt het warmer, dan loopt de hut vol smeltwater en scheppen ze met een steelpan honderden liters naar buiten.<a class="noot" href="#n-south12"></a></p>
   <figure class="foto breedfoto"><img src="foto/ploeg.jpg" width="1272" height="876" loading="lazy" alt="Een groep mannen met baarden en vuile kleren, dicht bij elkaar in de sneeuw. Achter hen steekt een kachelpijp boven de sneeuw uit."><figcaption>De achterblijvers op 10 mei 1916, dezelfde dag dat de James Caird op Zuid-Georgië landt. Dat weten ze hier niet. Foto: Frank Hurley, <a href="https://commons.wikimedia.org/wiki/File:Elephant_island_party.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
-  <p>De jongste is Perce Blackborow. Hij was in Buenos Aires als verstekeling aan boord gekropen. In juni opereren de twee artsen hem in de hut. Ze verdampen het laatste beetje verdovingsmiddel boven de kachel en halen de bevroren tenen van zijn linkervoet weg. Hij herstelt.</p>
-  <p>Wild rolt elke ochtend zijn slaapzak op en zegt: ‘Pak je spullen, jongens, de baas kan vandaag komen.’ Lang niet iedereen gelooft het. Hij zegt het toch.</p>
+  <p>De jongste is Perce Blackborow. Hij was in Buenos Aires als verstekeling aan boord gekropen. In juni opereren de twee artsen hem in de hut. Ze verdampen het laatste beetje verdovingsmiddel boven de kachel en halen de bevroren tenen van zijn linkervoet weg. Hij herstelt.<a class="noot" href="#n-south12"></a></p>
+  <p>Het moeilijkste is dat niemand weet waarop ze wachten. Is de boot aangekomen? Wild rolt elke ochtend zijn slaapzak op en zegt: ‘Pak je spullen, jongens, de baas kan vandaag komen.’ Hij kan het niet weten. Hij zegt het toch.<a class="noot" href="#n-south12"></a></p>
+  <p>De baas was inderdaad onderweg, en niet één keer. Wat de mannen op het strand niet konden zien, zie jij hier wel.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Boven zie je hoe dicht het schip bij het eiland kwam, onder hoe lang ze al wachtten.</b> Elke stip is een dag op Elephant Island, vanaf de landing op 15 april. Oranje is de poging die je kiest, grijs is de tijd ervoor, wit de tijd erna. Loop de vier pogingen af.</p>
     <div class="kies" id="wacht-kies" role="group" aria-label="Kies een reddingspoging"></div>
     <figure class="plaat"><svg id="wachtplaat" role="img" aria-labelledby="wacht-tekst"></svg></figure>
     <p class="zeg" id="wacht-tekst" aria-live="polite"></p>
   </div>
-  <p>Op 30 augustus 1916, tegen lunchtijd, ziet de tekenaar George Marston een schip in de mist. Ze slaan een gat in hun laatste blik brandstof voor een rooksignaal. Een sloep komt dichterbij, met een bekende gestalte rechtop voorin. Shackleton telt de mannen op het strand. ‘Alles goed met jullie?’ ‘Alles veilig, alles goed’, roept Wild terug. Alle 22 leven. Een uur later zijn ze weg, voor het ijs weer dichtgaat.</p>
-  <figure class="foto breedfoto"><img src="foto/redding.jpg" width="934" height="672" loading="lazy" alt="Een rij mannen staat met de rug naar ons toe op het strand te zwaaien naar een kleine roeiboot ver op zee."><figcaption>Komt die boot eraan, of gaat hij juist weg? Het antwoord krijg je <a href="#legende">verderop</a>. Foto: Frank Hurley, State Library of New South Wales, <a href="https://commons.wikimedia.org/wiki/File:AllSafeAllWell.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
+  <p>Op 30 augustus 1916, tegen lunchtijd, ziet de tekenaar George Marston een schip in de mist. Ze slaan een gat in hun laatste blik brandstof voor een rooksignaal. Een sloep komt dichterbij, met een bekende gestalte rechtop voorin. Shackleton telt de mannen op het strand. ‘Alles goed met jullie?’ ‘Alles veilig, alles goed’, roept Wild terug. Alle 22 leven. Een uur later zijn ze weg, voor het ijs weer dichtgaat.<a class="noot" href="#n-south12"></a></p>
+  <figure class="foto breedfoto"><img src="foto/redding.jpg" width="934" height="672" loading="lazy" alt="Een rij mannen staat met de rug naar ons toe op het strand te zwaaien naar een kleine roeiboot ver op zee."><figcaption>Deze foto werd verkocht als het moment van de redding. In werkelijkheid zwaaien de mannen de James Caird uit, vier maanden eerder.<a class="noot" href="#n-rctfoto"></a> Foto: Frank Hurley, State Library of New South Wales, <a href="https://commons.wikimedia.org/wiki/File:AllSafeAllWell.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, bijgesneden.</figcaption></figure>
 </section>
 
 <section id="ross">
   <h2>De andere kant</h2>
-  <p>Hier houden veel boeken op. Maar er stond nog een ploeg op het ijs, aan de Rosszee, met een opdracht. Zij wisten niet dat Shackletons schip was vergaan. Ze dachten dat hij onderweg was en zou sterven als er geen voedsel klaarlag. Dus legden ze het klaar. Drie van de tien mannen kostte dat het leven.</p>
+  <p class="plek"><b>Dezelfde jaren</b><span>De Rosszee, aan de overkant van Antarctica. 10 man aan land</span></p>
+  <p>Alle 28 mannen van de Endurance zijn veilig, en hier houden veel boeken op. Maar weet je nog van de zwakke plek in het plan? Er stond nog een ploeg op het ijs, aan de Rosszee, met een opdracht. Zij wisten niet dat Shackletons schip was vergaan. Ze dachten dat hij onderweg was en zou sterven als er geen voedsel klaarlag. Dus legden ze het klaar. Drie van de tien mannen kostte dat het leven.<a class="noot" href="#n-harrow15"></a><a class="noot" href="#n-south15"></a></p>
   <div class="proef">
     <p class="kijkwijzer"><b>Twee ploegen op dezelfde dag.</b> Oranje is Shackleton, paars de ploeg aan de Rosszee. Schuif door de tijd en lees beide vakken. Let op 8 mei 1916.</p>
     <label class="schuif">Datum<output id="o-rosstijd"></output><input type="range" id="rosstijd" min="0" max="8" step="1" value="0"></label>
@@ -215,20 +239,35 @@
   <div class="naast">
     <figure class="foto"><img src="foto/rossdrie.jpg" width="330" height="198" loading="lazy" alt="Schilderij: twee mannen en een paar honden trekken een lange slede over een kale sneeuwvlakte. Op de slede liggen ingepakte gestalten."><figcaption>Mackintosh en Spencer-Smith op de slede. Geen foto maar een schilderij, gemaakt op aanwijzing van overlevenden. Maker onzeker, Wikimedia noemt George Marshall, <a href="https://commons.wikimedia.org/wiki/File:Mackintosh_and_Spencer-Smith.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, publiek domein, verkleind.</figcaption></figure>
     <div><h3>Wat zij deden</h3>
-    <p>Ze trokken 160 dagen lang sleden, volgens Dick Richards, een van hen, bij elkaar 1.561 mijl, zo’n 2.500 kilometer. De laatste tocht deden ze met zes man en vier honden: Oscar, Con, Gunner en Towser. Zonder die vier, schreef Richards, waren ze nooit teruggekomen. Drie van de vier honden haalden Nieuw-Zeeland.</p>
-    <p>Dominee Arnold Spencer-Smith kreeg scheurbuik, een ziekte door gebrek aan vitamine C, en kon niet meer lopen. Hij stierf vlak voor de hut. Richards noteerde over hem: ‘Veertig dagen is hij in pijn op de slede voortgetrokken, zonder te mopperen of te klagen.’ Ernest Joyce, Ernest Wild, Victor Hayward en Richards kregen later de Albert Medal, een hoge onderscheiding voor het redden van levens. Hayward was toen al dood: hij verdween met kapitein Aeneas Mackintosh in een sneeuwstorm op zwak zee-ijs. Ook Ernest Wild, de broer van Frank Wild op Elephant Island, leefde niet meer. Hij stierf in 1918 aan tyfus, in dienst van de marine.</p></div>
+    <p>In de schuif staan de feiten op een rij. Zo zag het er op het ijs uit. Ze trokken 160 dagen lang sleden, volgens Dick Richards, een van hen, en legden daarbij 1.561 mijl af, zo’n 2.500 kilometer. De laatste tocht deden ze met zes man en vier honden: Oscar, Con, Gunner en Towser. Zonder die vier, schreef Richards, waren ze nooit teruggekomen. Drie van de vier honden haalden Nieuw-Zeeland.</p>
+    <p>Dominee Arnold Spencer-Smith kreeg scheurbuik, een ziekte door gebrek aan vitamine C, en kon niet meer lopen. Hij stierf op de terugweg, kort voor de anderen Hut Point bereikten, een oude hut aan de kust. Ernest Joyce schreef die dag in zijn dagboek: ‘Arme Smith, veertig dagen is hij in pijn op de slede voortgetrokken, maar hij mopperde of klaagde nooit.’<a class="noot" href="#n-south15"></a> Joyce, Ernest Wild, Victor Hayward en Richards kregen later de Albert Medal, een hoge onderscheiding voor het redden van levens. Hayward was toen al dood. Hij wilde met kapitein Aeneas Mackintosh van Hut Point naar Cape Evans, de hoofdhut van de ploeg, omdat daar meer eten was en misschien nieuws over hun schip.<a class="noot" href="#n-south15"></a> De kortste weg liep over jong zee-ijs. Ze verdwenen in een sneeuwstorm. Ook Ernest Wild, de broer van Frank Wild op Elephant Island, leefde niet meer. Hij stierf in 1918 aan tyfus, in dienst van de marine.</p></div>
   </div>
-  <p>Richards werd 91 jaar en overleefde iedereen van de expeditie. De tocht was achteraf niet nodig, vond hij, en toch <a href="https://en.wikipedia.org/wiki/Richard_W._Richards" target="_blank" rel="noopener">niet zinloos</a>. De tocht had volgens hem laten zien wat mensen in tegenspoed kunnen. Of dat drie levens waard was, vinden wij een moeilijke vraag. Die laten we aan jou. Het voedsel ligt er waarschijnlijk nog, diep onder de sneeuw.</p>
+  <p>Richards werd 91 jaar en overleefde iedereen van de expeditie. De tocht was achteraf niet nodig, vond hij, en toch <a href="https://en.wikipedia.org/wiki/Richard_W._Richards" target="_blank" rel="noopener">niet zinloos</a>.<a class="noot" href="#n-richards"></a> De tocht had volgens hem laten zien wat mensen in tegenspoed kunnen. Of dat drie levens waard was, vinden wij een moeilijke vraag. Die laten we aan jou. Het voedsel ligt er waarschijnlijk nog, diep onder de sneeuw.</p>
 <details class="diep"><summary>Wie is verantwoordelijk voor deze drie doden?</summary><div class="diep-in">
 <p>Er is geen eenduidig antwoord. Kapitein Mackintosh nam beslissingen die zijn mannen onverstandig vonden: te vroeg vertrekken in 1915, honden meenemen die nog niet gewend waren, en in 1916 over vers zee-ijs lopen. Hij handelde daarbij onder haast die van Shackleton kwam. Die had de mogelijkheid opengelaten dat hij al in de eerste zomer zou oversteken.</p>
-<p>Ook het geld telt mee. De Aurora vertrok met te weinig middelen en moest in Australië opgeknapt worden met giften. Ze lag voor anker op een plek die later te open bleek. Harrowfield, die <a href="https://www.cambridge.org/core/journals/polar-record/article/for-the-sake-of-science-and-country-the-ross-sea-party-19141917/B1868D888F6CFFF4036C4E5FFCA49039" target="_blank" rel="noopener">hun wetenschappelijke werk beschreef</a>, merkt op dat Shackleton in <i>South</i> weinig aandacht gaf aan de onderzoekers van deze ploeg.</p>
-<p>Scheurbuik komt door een tekort aan vitamine C. In 1916 was dat nog onbekend, vitamine C werd pas rond 1930 gevonden. Dat vers vlees hielp, wisten poolreizigers wel. Op de lange tocht aten ze te weinig zeehond. In de hut knapten de overlevenden er binnen weken van op.</p>
+<p>Ook het geld telt mee. De Aurora vertrok met te weinig middelen en moest in Australië opgeknapt worden met giften. Ze lag voor anker op een plek die later te open bleek. Historicus David Harrowfield, die <a href="https://www.cambridge.org/core/journals/polar-record/article/for-the-sake-of-science-and-country-the-ross-sea-party-19141917/B1868D888F6CFFF4036C4E5FFCA49039" target="_blank" rel="noopener">hun wetenschappelijke werk beschreef</a>, merkt op dat Shackleton in <i>South</i> weinig aandacht gaf aan de onderzoekers van deze ploeg.<a class="noot" href="#n-harrow15"></a></p>
+<p>Scheurbuik komt door een tekort aan vitamine C. Die zit niet alleen in groente en fruit, maar ook in vers vlees, zoals dat van zeehonden. In 1916 waren artsen het daar nog niet over eens. Sommigen dachten aan bedorven blikvoer. Pas rond 1920 werd het tekort algemeen als oorzaak aanvaard, en in 1932 was vitamine C zelf gevonden.<a class="noot" href="#n-guly"></a> Harrowfield en zijn collega Bill Alp vergeleken de twee ploegen. De mannen van Shackleton leefden aan het eind bijna alleen van vers vlees en bleven er vrij van. De ploeg aan de Rosszee kreeg het wel. Volgens de twee zat er op de sledetochten te weinig vitamine C en te weinig energie in het eten, terwijl de mannen te zware lasten trokken en zo sneller uitgeput raakten. Ook noemen ze slechte medische zorg en zwakke leiding.<a class="noot" href="#n-harrowalp"></a></p>
 </div></details>
+</section>
+
+<section id="ogen">
+  <h2>Wie heeft er gelijk?</h2>
+  <p>Je kent nu beide kanten: 28 mannen die thuiskwamen en drie die stierven. Hoe kan dat, binnen één expeditie met één leider? Het antwoord hangt af van wie je het vraagt. Wie erbij was, zag vooral zijn eigen stuk. Wie het later onderzoekt, ziet meer, maar ook alleen wat zijn vak meet.</p>
+  <div class="proef">
+    <p class="kijkwijzer"><b>Zet iemand van toen naast een vak van nu.</b> Aan beiden stellen we dezelfde vraag: waarom liep het zo af? Lees wat ieder ziet en wat ieder over het hoofd ziet. Onderaan staat waar de twee elkaar aanvullen of tegenspreken.</p>
+    <div class="ogen">
+      <div><p class="veld" id="oog-wie-p">Iemand die erbij was</p><div class="kies" id="oog-kies-p" role="group" aria-labelledby="oog-wie-p"></div><div class="oogkaart" id="oog-p" aria-live="polite"></div></div>
+      <div><p class="veld" id="oog-wie-v">Een vakgebied</p><div class="kies" id="oog-kies-v" role="group" aria-labelledby="oog-wie-v"></div><div class="oogkaart" id="oog-v" aria-live="polite"></div></div>
+    </div>
+    <p class="oogbrug" id="oog-b" aria-live="polite"></p>
+    <p class="klein">De korte antwoorden zijn onze samenvatting en geen citaten. Ook de vergelijking onderaan is van ons.<a class="noot" href="#n-ogen"></a></p>
+  </div>
+  <p>Geen van deze antwoorden is onzin, en geen ervan is het hele verhaal. Het schip was te zwak én het jaar was slecht. De leiding was goed én ze hadden geluk.</p>
 </section>
 
 <section id="legende">
   <h2>Wat klopt er van het verhaal?</h2>
-  <p>Over deze reis is zoveel verteld dat er dingen aan zijn blijven plakken. Zes bekende zinnen. Wat denk jij?</p>
+  <p>Over uitleg kun je van mening verschillen, over feiten niet. Toch zijn er in ruim honderd jaar navertellen dingen aan dit verhaal blijven plakken die nooit gebeurd zijn. Hier staan zes zinnen die je vaak hoort. Welke kloppen?</p>
   <div class="proef">
     <p class="kijkwijzer"><b>Lees de zin en kies een oordeel.</b> Daarna krijg je de uitleg met de bron.</p>
     <p class="datum" id="waar-vraag" aria-live="polite"></p>
@@ -237,42 +276,47 @@
     <div class="kies"><button type="button" class="hoofd" id="waar-door" hidden>Volgende</button></div>
   </div>
   <h3>Vier mannen zonder medaille</h3>
-  <p>Na afloop kreeg bijna iedereen de Polar Medal, de Britse onderscheiding voor poolreizigers. Shackleton droeg vier mannen niet voor. Eén van hen was Harry McNish. Hij had op het ijs een keer geweigerd om verder te lopen. Maar hij had ook de boot zeewaardig gemaakt die iedereen redde, en was erin meegevaren. ‘Iedereen werkt goed, behalve de timmerman’, schreef Shackleton in zijn dagboek. ‘Ik zal hem dat nooit vergeten.’</p>
-  <p>McNish stierf in 1930 arm in Nieuw-Zeeland. Of het besluit terecht was, daar wordt nog altijd over geschreven. In elk geval laat het een andere kant van Shackleton zien. Hij zette alles op alles om zijn mannen te redden, maar vergaf het niet als iemand zijn gezag aantastte.</p>
+  <p>Eén verhaal is waar en wordt toch vaak weggelaten, omdat het niet past bij de leider die iedereen thuisbracht. Na afloop kreeg bijna iedereen de Polar Medal, de Britse onderscheiding voor poolreizigers. Shackleton droeg vier mannen niet voor: John Vincent, William Stephenson, Ernest Holness en timmerman Harry McNish.<a class="noot" href="#n-mcnish"></a> Het geval van McNish is het meest besproken. Hij had op het ijs een keer geweigerd om verder te lopen. Maar hij had ook de boot zeewaardig gemaakt die iedereen redde, en was erin meegevaren. ‘Iedereen werkt goed, behalve de timmerman’, schreef Shackleton in zijn dagboek. ‘Ik zal nooit vergeten hoe hij zich in deze zware tijd gedroeg.’<a class="noot" href="#n-mcnish"></a></p>
+  <p>McNish stierf in 1930 arm in Nieuw-Zeeland. Of het besluit terecht was, daar wordt nog altijd over geschreven. Scheepsarts Macklin noemde het ‘een ernstig onrecht’.<a class="noot" href="#n-mcnish"></a> In elk geval laat het een andere kant van Shackleton zien. Hij zette alles op alles om zijn mannen te redden, maar vergaf het niet als iemand zijn gezag aantastte.</p>
 </section>
 
 <section id="wrak">
   <h2>Terug op de kaart</h2>
-  <p>Op 21 november 1915 zonk de Endurance door een gat in het ijs. Worsley berekende de plek en schreef die op. Meer dan een eeuw lag dat getal in een logboek. In februari 2022 voer een expeditie met een Zuid-Afrikaanse ijsbreker naar dezelfde zee, met onderwaterrobots.</p>
+  <p>De verhalen over de mannen zijn na te lopen in dagboeken. Over het schip zelf bleef één vraag meer dan honderd jaar open: waar ligt het? Het lag onder het zee-ijs, op drie kilometer diepte. Op 21 november 1915 zonk de Endurance door een gat in het ijs. Worsley berekende de plek en schreef die op.<a class="noot" href="#n-bergman19"></a> Meer dan een eeuw lag dat getal in een logboek. In februari 2022 voer een expeditie met een Zuid-Afrikaanse ijsbreker naar dezelfde zee, met onderwaterrobots.</p>
   <div class="proef">
     <p class="kijkwijzer"><b>De zee en de torens staan op schaal.</b> Schuif en laat de robot zakken. Het oranje bootje is de robot, bovenaan drijft het ijs.</p>
     <label class="schuif">Diepte<output id="o-diepte"></output><input type="range" id="diepte" min="0" max="3008" step="8" value="0"></label>
     <figure class="plaat"><svg id="diepplaat" role="img" aria-label="Doorsnede van de zee van 3.008 meter diep met negen Eiffeltorens op elkaar en onderaan het wrak."></svg><figcaption>Het wrak is groter getekend dan op schaal, anders zag je het niet.</figcaption></figure>
     <p class="zeg" id="diep-tekst" aria-live="polite"></p>
   </div>
-  <p>Op 5 maart 2022 vonden ze haar, op 3.008 meter diepte. Ze lag <a href="https://endurance22.org/endurance-is-found" target="_blank" rel="noopener">ongeveer vier zeemijl</a>, zeven kilometer, van de plek die Worsley had opgegeven. Andere onderzoekers kwamen op <a href="https://hgss.copernicus.org/articles/14/1/2023/" target="_blank" rel="noopener">9,4 kilometer</a>, omdat ze zijn getallen net anders lezen. Hij had de zon de dag van het zinken niet gezien, stond op drijvend ijs en gebruikte een klok die al maanden niet was gelijkgezet. Het wrak is beschermd onder het Antarctisch Verdrag. Niemand mag er iets van meenemen.</p>
+  <p>Op 5 maart 2022 vonden ze haar, op 3.008 meter diepte. Ze lag <a href="https://endurance22.org/endurance-is-found" target="_blank" rel="noopener">ongeveer vier zeemijl</a>, zeven kilometer, van de plek die Worsley had opgegeven.<a class="noot" href="#n-e22"></a> Andere onderzoekers kwamen op <a href="https://hgss.copernicus.org/articles/14/1/2023/" target="_blank" rel="noopener">9,4 kilometer</a>.<a class="noot" href="#n-devos"></a> Dat verschil hebben we niet kunnen verklaren. Worsley had de zon op de dag van het zinken niet gezien, stond op drijvend ijs en gebruikte een klok die al maanden niet was gelijkgezet.<a class="noot" href="#n-bergman19"></a><a class="noot" href="#n-bergman22"></a> Het wrak is beschermd onder het Antarctisch Verdrag. Niemand mag er iets van meenemen.</p>
 </section>
 
 <section id="nu">
   <h2>Wat je eruit mee kunt nemen</h2>
-  <p>Shackletons tocht wordt op managementcursussen verteld als bewijs dat goede leiding alles overwint. Daar is iets op aan te merken. We vertellen dit verhaal omdat het goed afliep. Was de grote golf een meter hoger geweest, dan stond hij in de boeken als de man die ondanks waarschuwingen met een te zwak schip vertrok. Wie alleen naar geslaagde waagstukken kijkt, leert dat wagen loont.</p>
+  <p>Het schip is terug op de kaart en het verhaal is nagelopen. Dan blijft over wat jij ermee kunt. Kijk eerst terug op je eigen tocht. Je hebt onderweg keuzes gemaakt, en hier liggen ze naast die van hen.</p>
+  <div class="tafel"><table><caption class="logkop">Jouw logboek</caption><thead><tr><th scope="col">Het moment</th><th scope="col">Jij</th><th scope="col">Zij</th></tr></thead><tbody id="log-lijf"></tbody></table></div>
+  <p class="zeg" id="log-tekst" aria-live="polite"></p>
+  <h3>Pas op voor de les</h3>
+  <p>Koos je anders dan zij, dan hoeft dat niet slechter te zijn. Je weet alleen hoe hun keuzes afliepen. Shackletons tocht wordt op managementcursussen verteld als bewijs dat goede leiding alles overwint. Daar is iets op aan te merken. We vertellen dit verhaal omdat het goed afliep. Was de grote golf een meter hoger geweest, dan stond hij in de boeken als de man die ondanks waarschuwingen met een te zwak schip vertrok. Wie alleen naar geslaagde waagstukken kijkt, leert dat wagen loont.<a class="noot" href="#n-denrell"></a></p>
   <p>Toch blijft er iets over dat niet van geluk afhing. Vier dingen die ze telkens weer deden:</p>
   <ul class="lijst">
-    <li><b>Ze ruilden het doel zodra het oude onmogelijk was.</b> De oversteek waar jaren aan gewerkt was, ging in één dag overboord.</li>
-    <li><b>Ze kozen de weg waar een fout te overleven viel.</b> Ze richtten op het midden van de onbewoonde westkust en namen de tocht over de bergen erbij. Op de punt van het eiland richten was korter, maar dan konden ze het hele eiland missen.</li>
+    <li><b>Ze ruilden het doel zodra het oude onmogelijk was.</b> De oversteek waar jaren aan gewerkt was, ging in één dag overboord. Ook los van de poolreis is dit onderzocht: mensen die een onhaalbaar doel kunnen loslaten en een nieuw doel kiezen, voelen zich gemiddeld beter.<a class="noot" href="#n-wrosch"></a></li>
+    <li><b>Ze kozen de weg waar een fout te overleven viel.</b> Ze richtten op het midden van de onbewoonde westkust en namen de tocht over de bergen erbij. Langs de noordpunt varen had hen meteen bij de walvisstations gebracht, maar dan konden ze het hele eiland missen.</li>
     <li><b>Ze maten zo vaak als het kon en geloofden de meting.</b> Een schatting zonder zon werd elke dag slechter.</li>
     <li><b>Ze zorgden dat er elke dag iets te doen was.</b> Een slaapzak oprollen, een lied zingen, warme melk voor iedereen.</li>
   </ul>
-  <p>Heb je zelf iets lopen dat niet meer gaat lukken? Schrijf in één zin op wat het doel was. Schrijf eronder wat er nu nog te redden valt. Dat tweede is misschien je nieuwe doel.</p>
+  <p>Het eerste punt kun je vandaag nog gebruiken. Heb je zelf iets lopen dat niet meer gaat lukken? Schrijf in één zin op wat het doel was. Schrijf eronder wat er nu nog te redden valt. Dat tweede is misschien je nieuwe doel.</p>
+  <p>Voor de mannen zelf was het verhaal bij thuiskomst nog niet klaar. Ze gingen van het ijs rechtstreeks de oorlog in. Shackleton droeg zijn boek op aan wie dat niet overleefde:</p>
   <blockquote>Aan mijn kameraden die vielen in de witte oorlog van het zuiden en op de rode velden van Frankrijk en Vlaanderen.
     <footer><i>To my comrades who fell in the white warfare of the south and on the red fields of France and Flanders.</i> Opdracht voor in <i>South</i>.</footer></blockquote>
-  <p>Tim McCarthy, de vrolijke matroos uit de James Caird, stierf op 16 maart 1917, 28 jaar oud. Zijn schip werd getorpedeerd. Er zat nog geen jaar tussen de landing op Zuid-Georgië en zijn dood. Shackleton zelf ging in 1921 weer naar het zuiden en stierf op 5 januari 1922 op Zuid-Georgië, 47 jaar oud. Hij ligt er begraven tussen de walvisvaarders.</p>
+  <p>Tim McCarthy, de vrolijke matroos uit de James Caird, stierf op 16 maart 1917, 28 jaar oud. Zijn schip werd getorpedeerd. Er zat nog geen jaar tussen de landing op Zuid-Georgië en zijn dood. Shackleton zelf ging in 1921 weer naar het zuiden en stierf op 5 januari 1922 op Zuid-Georgië aan een hartaanval, 47 jaar oud. Hij ligt er begraven tussen de walvisvaarders.</p>
   <ul class="verwanten">
     <li><a href="../oorlog/"><img src="../foto/oorlog.jpg" alt="" loading="lazy"><b>Oorlog</b><span>De wereld waarin ze terugkwamen, en waarom die niet kon stoppen.</span></a></li>
     <li><a href="../klimaat/"><img src="../foto/klimaat.jpg" alt="" loading="lazy"><b>Het klimaat</b><span>Wat er nu met het ijs gebeurt dat hen vasthield.</span></a></li>
     <li><a href="../kansen/"><img src="../foto/kansen.jpg" alt="" loading="lazy"><b>Kansen en statistiek</b><span>Waarom middelen helpt, en waarom je van winnaars alleen weinig leert.</span></a></li>
     <li><a href="../tijd/"><img src="../foto/tijd.jpg" alt="" loading="lazy"><b>Tijd</b><span>Een klok zegt ook waar je bent. Bij gps gaat het nog steeds zo.</span></a></li>
-    <li><a href="../bewustzijn/"><img src="../foto/bewustzijn.jpg" alt="" loading="lazy"><b>Bewustzijn</b><span>Hoe je brein een vierde man kan laten meelopen.</span></a></li>
+    <li><a href="../bewustzijn/"><img src="../foto/bewustzijn.jpg" alt="" loading="lazy"><b>Bewustzijn</b><span>Hoe je brein je iets kan laten voelen dat er niet is, zoals de metgezel in de bergen.</span></a></li>
     <li><a href="../sociale-dilemmas/"><img src="../foto/sociale-dilemmas.jpg" alt="" loading="lazy"><b>Sociale dilemma’s</b><span>Hoe een groep bij elkaar blijft als ieder voor zich verleidelijk is.</span></a></li>
   </ul>
 <details class="diep"><summary>Wat je kunt lezen en bekijken</summary><div class="diep-in">
@@ -291,35 +335,82 @@
   <h2>Wat weet je nog?</h2>
 </section>
 
+<section id="bronnen" data-geen-reactie>
+  <h2>Noten en bronnen</h2>
+  <p>Hoe stevig staat dit verhaal? Dat verschilt per zin. Over het schip, het ijs, de ziekte en de laatste plek van het schip bestaat onderzoek dat door andere vakmensen is beoordeeld voor het verscheen. Wat de mannen zeiden en voelden, weten we alleen van henzelf. Daarvan is het meeste opgeschreven door Shackleton, die zelf de hoofdpersoon is en er belang bij had hoe het werd verteld.</p>
+  <ul class="notentelling" aria-label="Aantal bronnen per soort"></ul>
+  <p>Voor deze dingen vonden we geen beoordeeld onderzoek: de ruzie met McNish en zijn medaille, het inpakken van de twee pond, de dood van de kat en de advertentie die nooit bestond. Daar leunen we op dagboeken, boeken en journalisten. Een zin zonder noot komt uit South of uit de naslagwerken onder aan de pagina.</p>
+  <ol class="noten">
+    <li id="n-south4" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-4" target="_blank" rel="noopener">South, hoofdstuk 4</a>, 1919. Het opgeven van het schip, de twee pond per man en de dieren.</li>
+    <li id="n-lansing" data-soort="naslag">A. Lansing, Endurance, 1959, <a href="https://www.artofmanliness.com/articles/what-they-left-and-what-they-kept-what-an-antarctic-expedition-can-teach-you-about-whats-truly-valuable/" target="_blank" rel="noopener">naverteld in dit artikel</a>. Een journalist die met overlevenden sprak. Het boek zelf heeft geen noten.</li>
+    <li id="n-south1" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-1" target="_blank" rel="noopener">South, hoofdstuk 1</a>, 1919. De waarschuwingen van de walvisvaarders en de eerste weken in het ijs.</li>
+    <li id="n-fogt" data-soort="vak">R. Fogt, A. Ziegler, J. King en J. Jones, <a href="https://nora.nerc.ac.uk/id/eprint/537733/" target="_blank" rel="noopener">The Role of the Weather in the Fate of Shackleton’s Endurance</a>, Bulletin of the American Meteorological Society, 2025. Het weer en het ijs van 1914 en 1915, teruggerekend.</li>
+    <li id="n-edinburgh" data-soort="vak">T. Edinburgh en J. Day, <a href="https://tc.copernicus.org/articles/10/2721/2016/" target="_blank" rel="noopener">Estimating the extent of Antarctic summer sea ice during the Heroic Age</a>, The Cryosphere, 2016. De ijsgrens uit oude scheepslogboeken.</li>
+    <li id="n-tuhkuri" data-soort="vak">J. Tuhkuri, <a href="https://www.cambridge.org/core/journals/polar-record/article/why-did-endurance-sink/6CC2C2D56087035A94DEB50930B81980" target="_blank" rel="noopener">Why did Endurance sink?</a>, Polar Record, 2025. De balken, de dagboeken en de brief aan Emily Shackleton.</li>
+    <li id="n-chippy" data-soort="naslag"><a href="https://en.wikipedia.org/wiki/Mrs_Chippy" target="_blank" rel="noopener">Mrs Chippy</a>, Wikipedia.</li>
+    <li id="n-rctplaat" data-soort="naslag"><a href="https://www.rct.uk/collection/themes/exhibitions/the-heart-of-the-great-alone/the-queens-gallery-buckingham-palace/the-death-of-the-endurance-1915" target="_blank" rel="noopener">The death of the Endurance</a>, Royal Collection Trust. Over de glasplaten van Hurley.</li>
+    <li id="n-mcnish" data-soort="naslag"><a href="https://en.wikipedia.org/wiki/Harry_McNish" target="_blank" rel="noopener">Harry McNish</a>, Wikipedia, met citaten uit dagboeken van Shackleton, Macklin en McNish. Wij zagen de dagboeken zelf niet in.</li>
+    <li id="n-nzhist" data-soort="naslag"><a href="https://nzhistory.govt.nz/media/photo/harry-mcneish-grave" target="_blank" rel="noopener">Harry McNeish’s grave</a>, New Zealand History, de geschiedenissite van de Nieuw-Zeelandse overheid. Over de ruzie op het ijs en de bedreiging.</li>
+    <li id="n-south8" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-8" target="_blank" rel="noopener">South, hoofdstuk 8</a>, 1919. De boottocht naar Elephant Island en de landing.</li>
+    <li id="n-bergman18" data-soort="naslag">L. Bergman, G. Huxtable, B. Morris en R. Stuart, <a href="https://cms.canterburymuseum.com/assets/Navigation-of-the-James-Caird-on-the-Shackleton-Expedition.pdf?v=1678156674" target="_blank" rel="noopener">Navigation of the James Caird</a>, Records of the Canterbury Museum, 2018. Onderzoek van vakmensen in het tijdschrift van een museum. Of vakgenoten het vooraf beoordeelden, konden we niet vaststellen.</li>
+    <li id="n-south9" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-9" target="_blank" rel="noopener">South, hoofdstuk 9</a>, 1919. De boottocht: de wachten, het ijs, de golf, de dorst en de landing.</li>
+    <li id="n-model" data-soort="eigen">Het rekenmodel van het etmaal in de boot. Van de 729 mogelijke reeksen keuzes houden er 258 de boot drijvend. Die verhouding zegt niets over de echte kans.</li>
+    <li id="n-south10" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-10" target="_blank" rel="noopener">South, hoofdstuk 10</a>, 1919. De tocht over de bergen en de aankomst in Stromness.</li>
+    <li id="n-carse" data-soort="naslag"><a href="https://www.cruisingworld.com/seafaring-history-shackleton-traverses-south-georgia-island" target="_blank" rel="noopener">Shackleton traverses South Georgia Island</a>, Cruising World. Het citaat van Duncan Carse.</li>
+    <li id="n-south12" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-12" target="_blank" rel="noopener">South, hoofdstuk 12</a>, 1919. Het leven op Elephant Island, naar dagboeken van de mannen die er zaten.</li>
+    <li id="n-rctfoto" data-soort="naslag"><a href="https://www.rct.uk/collection/2580123/sir-ernest-shackleton-arriving-at-elephant-island" target="_blank" rel="noopener">Sir Ernest Shackleton arriving at Elephant Island</a>, Royal Collection Trust. Over de foto die als redding werd verkocht.</li>
+    <li id="n-harrow15" data-soort="vak">D. Harrowfield, <a href="https://www.cambridge.org/core/journals/polar-record/article/for-the-sake-of-science-and-country-the-ross-sea-party-19141917/B1868D888F6CFFF4036C4E5FFCA49039" target="_blank" rel="noopener">For the sake of science and country</a>, Polar Record, 2015. De ploeg aan de Rosszee en haar vergeten onderzoek.</li>
+    <li id="n-south15" data-soort="hand">E. Shackleton, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-15" target="_blank" rel="noopener">South, hoofdstuk 15</a>, 1919. De laatste mars aan de Rosszee, met het dagboek van Joyce.</li>
+    <li id="n-richards" data-soort="naslag"><a href="https://en.wikipedia.org/wiki/Richard_W._Richards" target="_blank" rel="noopener">Richard W. Richards</a>, Wikipedia, naar een televisiegesprek.</li>
+    <li id="n-guly" data-soort="vak">H. Guly, <a href="https://www.cambridge.org/core/journals/polar-record/article/understanding-of-scurvy-during-the-heroic-age-of-antarctic-exploration/A4EE54FFA8FA3F5F5B1721635AB53ECD" target="_blank" rel="noopener">The understanding of scurvy during the heroic age of Antarctic exploration</a>, Polar Record, 2013. We lazen de samenvatting.</li>
+    <li id="n-harrowalp" data-soort="vak">D. Harrowfield en B. Alp, <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0032247419000238" target="_blank" rel="noopener">The diet and incidence of scurvy in the two branches of Shackleton’s expedition</a>, Polar Record, 2019. We lazen de samenvatting.</li>
+    <li id="n-ogen" data-soort="eigen">De korte antwoorden en de vergelijkingen tussen personen en vakken. Wij maakten ze op basis van de bronnen in deze lijst.</li>
+    <li id="n-palinkas" data-soort="vak">L. Palinkas en P. Suedfeld, Psychological effects of polar expeditions, The Lancet, 2008. We lazen <a href="https://www.eurekalert.org/news-releases/537875" target="_blank" rel="noopener">het persbericht</a>, niet het hele artikel.</li>
+    <li id="n-denrell" data-soort="vak">J. Denrell, <a href="https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management" target="_blank" rel="noopener">Vicarious Learning, Undersampling of Failure, and the Myths of Management</a>, Organization Science, 2003. Gaat over bedrijven, niet over poolreizen. We lazen de samenvatting.</li>
+    <li id="n-suedfeld" data-soort="vak">P. Suedfeld en J. Mocellin, <a href="https://www.julianjaynes.org/resources/articles/the-sensed-presence-in-unusual-environments/" target="_blank" rel="noopener">The sensed presence in unusual environments</a>, Environment and Behavior, 1987. We lazen de samenvatting.</li>
+    <li id="n-blanke" data-soort="vak">O. Blanke en anderen, <a href="https://pubmed.ncbi.nlm.nih.gov/25447995/" target="_blank" rel="noopener">Neurological and robot-controlled induction of an apparition</a>, Current Biology, 2014. We lazen de samenvatting.</li>
+    <li id="n-bergman19" data-soort="vak">L. Bergman en R. Stuart, <a href="https://www.cambridge.org/core/journals/journal-of-navigation/article/on-the-location-of-shackletons-vessel-endurance/5F1AD80B3445C2653F1C24EAD4B7460D" target="_blank" rel="noopener">On the Location of Shackleton’s Vessel Endurance</a>, Journal of Navigation, 2019. Waarom Worsleys plek er enkele zeemijlen naast kon zitten.</li>
+    <li id="n-e22" data-soort="naslag"><a href="https://endurance22.org/endurance-is-found" target="_blank" rel="noopener">Endurance is found</a>, bericht van de expeditie zelf, 2022.</li>
+    <li id="n-devos" data-soort="vak">M. de Vos en anderen, <a href="https://hgss.copernicus.org/articles/14/1/2023/" target="_blank" rel="noopener">Understanding the drift of Shackleton’s Endurance</a>, History of Geo- and Space Sciences, 2023. De laatste dagen van het schip, nagerekend met winddata.</li>
+    <li id="n-bergman22" data-soort="vak">L. Bergman, D. Mearns en R. Stuart, <a href="https://www.cambridge.org/core/journals/journal-of-navigation/article/abs/influence-of-chronometer-error-uncertainties-on-the-longitude-of-shackletons-vessel-endurance/9A0C79B045AEC8F65005DC5CB04C0AC3" target="_blank" rel="noopener">Influence of chronometer error uncertainties</a>, Journal of Navigation, 2022. Hoeveel de klokken afweken.</li>
+    <li id="n-wrosch" data-soort="vak">C. Wrosch en anderen, <a href="https://kilthub.cmu.edu/articles/journal_contribution/Adaptive_self-regulation_of_unattainable_goals_goal_disengagement_goal_reengagement_and_subjective_well-being_/6613328" target="_blank" rel="noopener">Adaptive self-regulation of unattainable goals</a>, Personality and Social Psychology Bulletin, 2003. Drie studies met samen 280 mensen. Ze tonen een verband, geen oorzaak.</li>
+  </ol>
+</section>
+
 <footer>
-  <p>Geschreven op 30 december 2026. De pagina is niet nagekeken door een kenner van de poolgeschiedenis. De routes over het ijs en over de bergen zijn schetsmatig. De gewichten in de eerste proef zijn schattingen, behalve de grens en de banjo.</p>
+  <p>Geschreven op 30 december 2026, later uitgebreid met noten, perspectieven en het etmaal in de boot. De pagina is niet nagekeken door een kenner van de poolgeschiedenis. De routes over het ijs en over de bergen zijn schetsmatig. De gewichten in de eerste proef zijn schattingen, behalve de grens en de banjo.</p>
   <p>Reis en data: <a href="https://nl.wikipedia.org/wiki/Endurance-expeditie" target="_blank" rel="noopener">Endurance-expeditie</a> en <a href="https://nl.wikipedia.org/wiki/Ross_Sea_Party" target="_blank" rel="noopener">Ross Sea Party</a> op de Nederlandse Wikipedia, <a href="https://en.wikipedia.org/wiki/Endurance_Expedition" target="_blank" rel="noopener">Imperial Trans-Antarctic Expedition</a>, <a href="https://en.wikipedia.org/wiki/James_Caird_(boat)" target="_blank" rel="noopener">James Caird</a> en <a href="https://en.wikipedia.org/wiki/Personnel_of_the_Imperial_Trans-Antarctic_Expedition" target="_blank" rel="noopener">de bemanning</a> op de Engelse. <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-12" target="_blank" rel="noopener">Elephant Island</a>, <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-11" target="_blank" rel="noopener">de reddingspogingen</a> en <a href="https://standardebooks.org/ebooks/ernest-shackleton/south/text/chapter-15" target="_blank" rel="noopener">de laatste mars aan de Rosszee</a> in South.</p>
   <p>Verder: <a href="https://www.pbs.org/wgbh/nova/shackletonexped/1914/lostmen.html" target="_blank" rel="noopener">The Lost Men</a> en <a href="https://www.pbs.org/wgbh/nova/shackletonexped/dispatches/20000412.html" target="_blank" rel="noopener">de uitrusting voor de bergen</a> bij PBS Nova, <a href="https://www.cruisingworld.com/seafaring-history-shackleton-traverses-south-georgia-island" target="_blank" rel="noopener">het citaat van Duncan Carse</a>, <a href="https://www.artofmanliness.com/articles/what-they-left-and-what-they-kept-what-an-antarctic-expedition-can-teach-you-about-whats-truly-valuable/" target="_blank" rel="noopener">wat ze achterlieten, naar Lansing</a>, <a href="https://www.rct.uk/collection/themes/exhibitions/the-heart-of-the-great-alone/the-queens-gallery-buckingham-palace/the-death-of-the-endurance-1915" target="_blank" rel="noopener">de glasplaten van Hurley</a> bij de Royal Collection Trust.</p>
-  <p>Kaarten: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, publiek domein. Je antwoorden worden niet bewaard of verstuurd.</p>
+  <p>Kaarten: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, publiek domein. Je keuzes worden niet verstuurd en zijn weg als je de pagina sluit. Alleen de uitslag van de toets blijft in je eigen browser staan.</p>
 </footer>
 </main>
 <script src="../stijl/helder.js?v=1"></script>
 <script src="geo.js?v=1"></script>
 <script src="teken.js?v=1"></script>
 <script src="kunst.js?v=1"></script>
-<script src="pak.js?v=3"></script>
+<script src="logboek.js?v=1"></script>
+<script src="pak.js?v=4"></script>
 <script src="plan.js?v=2"></script>
 <script src="schip.js?v=3"></script>
-<script src="keuze.js?v=2"></script>
-<script src="drift.js?v=2"></script>
-<script src="doel.js?v=3"></script>
-<script src="boot.js?v=3"></script>
+<script src="keuze.js?v=3"></script>
+<script src="drift.js?v=3"></script>
+<script src="doel.js?v=4"></script>
+<script src="boot.js?v=4"></script>
 <script src="zon.js?v=3"></script>
 <script src="klok.js?v=1"></script>
 <script src="koers.js?v=1"></script>
-<script src="tocht.js?v=2"></script>
+<script src="bootdag.js?v=1"></script>
+<script src="tocht.js?v=3"></script>
 <script src="wacht.js?v=3"></script>
-<script src="ross.js?v=2"></script>
-<script src="waar.js?v=1"></script>
-<script src="diep.js?v=2"></script>
+<script src="ross.js?v=3"></script>
+<script src="ogen.js?v=1"></script>
+<script src="waar.js?v=2"></script>
+<script src="diep.js?v=3"></script>
 <script src="verdieping.js?v=1"></script>
 <script src="eindtoets.js?v=2"></script>
 <script src="../stijl/eindtoets.js?v=4"></script>
+<script src="../stijl/noten.js?v=1"></script>
+<script src="../stijl/reactie.js?v=1"></script>
 <script src="../stijl/telefoon.js?v=2"></script>
 <script src="../stijl/begin.js?v=1"></script>
 </body>

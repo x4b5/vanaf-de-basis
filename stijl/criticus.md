@@ -35,6 +35,12 @@ kaartjes, uitkomsten, bijschriften, uitklapblokken, labels in tekeningen en de t
 - Past een langere tekst nog in de tekening, op telefoon en computer?
 - Kloppen de vragen van de toets nog?
 
+## De proeflezer
+
+De criticus is ook een vaste agent: [`.claude/agents/proeflezer.md`](../.claude/agents/proeflezer.md). Hij leest de pagina zonder voorkennis,
+vertelt elk onderdeel na, zegt waarom het op het vorige volgt en meldt waar hij afhaakt. Alle tekst, ook wat pas na een klik verschijnt, haalt hij op met
+`node .claude/proeflezer/tekst.js <map>`. Laat hem lezen voor een pull request opengaat, en laat een nieuwe proeflezer de verbeterde versie nog eens lezen.
+
 ## Voorbeeld
 
 Onduidelijk:
